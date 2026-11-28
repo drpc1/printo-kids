@@ -10,9 +10,6 @@ import { POSE_FAMILIES } from "./pictures/pozy.ts";
 import { SHEET_POSE_FAMILIES } from "./pictures/pozy-z-arkuszy.ts";
 import { MASK_SIZE, pathPolylines, shadowDifference, shadowMask, shapesMask } from "./raster.ts";
 
-/** Families that keep their old level for now; the next change moves them to the level their measure gives. */
-const MOVE_LATER: readonly string[] = ["rakiety", "balwanki", "stracharze", "koty"];
-
 /** The vector poses are drawn with arcs and have their own tests; the shape rules below are for the other vector pictures. */
 const POSE_IDS = new Set(POSE_FAMILIES.flatMap((family) => family.pictures.map((picture) => picture.id)));
 const SHAPE_PICTURES = SHADOW_PICTURES.filter((picture) => picture.raster === undefined && !POSE_IDS.has(picture.id));
@@ -20,9 +17,9 @@ const SHAPE_PICTURES = SHADOW_PICTURES.filter((picture) => picture.raster === un
 void describe("shadows catalog", () => {
   void test("families of every level, 6–13 pictures each, at least 300 pictures", () => {
     const byLevel = (level: string) => SHADOW_FAMILIES.filter((family) => family.level === level).length;
-    assert.equal(byLevel("sredni"), 9);
-    assert.equal(byLevel("trudny"), 17);
-    assert.equal(byLevel("pozy"), 15);
+    assert.equal(byLevel("sredni"), 11);
+    assert.equal(byLevel("trudny"), 19);
+    assert.equal(byLevel("pozy"), 11);
     for (const family of SHADOW_FAMILIES) {
       assert.ok(family.pictures.length >= 6 && family.pictures.length <= 13, family.id);
     }
@@ -99,7 +96,6 @@ void describe("shadows catalog", () => {
   void test("every family is at the level its measure gives (the cuts of levels.ts)", () => {
     assert.deepEqual(FAMILY_LEVEL_CUTS, { pozy: 0.14, trudny: 0.26 });
     for (const family of SHADOW_FAMILIES) {
-      if (MOVE_LATER.includes(family.id)) continue;
       const difficulty = familyDifficulty(family);
       assert.equal(family.level, levelOfDifficulty(difficulty), `${family.id}: ${difficulty.toFixed(3)}`);
     }
