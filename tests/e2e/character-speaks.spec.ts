@@ -48,7 +48,7 @@ for (const card of CARDS) {
     await page.getByRole("button", { name: "Generuj" }).click();
     const sheet = page.getByRole("img", { name: card.sheet });
     await expect(sheet).toBeVisible();
-    await expect(sheet.locator("image")).toHaveCount(0);
+    await expect(sheet.locator("image:not([data-picture] image)")).toHaveCount(0);
     await expect(sheet.locator("text", { hasText: card.sentence }).first()).toBeVisible();
 
     await pickCharacter(page, "Dinozaur");
@@ -57,7 +57,7 @@ for (const card of CARDS) {
     await expect(sheet.locator("text", { hasText: card.sentence }).first()).toBeVisible();
 
     await pickCharacter(page, "Brak");
-    await expect(sheet.locator("image")).toHaveCount(0);
+    await expect(sheet.locator("image:not([data-picture] image)")).toHaveCount(0);
   });
 
   test(`${card.path}: with a character the sheet fits the width and Generuj and Drukuj do not overlap`, async ({
@@ -67,7 +67,7 @@ for (const card of CARDS) {
     await pickCharacter(page, "Samochodzik");
     await page.getByRole("button", { name: "Generuj" }).click();
     const sheet = page.getByRole("img", { name: card.sheet });
-    await expect(sheet.locator("image")).toHaveCount(card.characterImages ?? 1);
+    await expect(sheet.locator("image:not([data-picture] image)")).toHaveCount(card.characterImages ?? 1);
 
     const size = page.viewportSize();
     const box = await sheet.boundingBox();

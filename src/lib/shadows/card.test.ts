@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, test } from "node:test";
 import { answerOf, shadowsCardKey, shadowsCardProblems } from "./card.ts";
-import { SHADOW_FAMILIES, SHADOW_POSE_FAMILIES, familyOfPicture, shadowPictureById } from "./families.ts";
+import { SHADOW_FAMILIES, familyOfPicture, shadowPictureById } from "./families.ts";
 import { generateShadowsCard } from "./generate.ts";
 import { layoutShadowsSheet } from "./layout.ts";
 import { DEFAULT_SHADOWS_LEVEL_ID, SHADOWS_LEVELS, shadowsLevelById } from "./levels.ts";
@@ -25,9 +25,9 @@ void describe("shadows levels", () => {
       SHADOWS_LEVELS.map((level) => [level.id, level.pairCount, level.familyRule]),
       [
         ["latwy", 4, "dowolne"],
-        ["sredni", 5, "rozne"],
-        ["trudny", 6, "warianty"],
-        ["pozy", 6, "pozy"],
+        ["sredni", 5, "poziom"],
+        ["trudny", 6, "poziom"],
+        ["pozy", 6, "poziom"],
       ],
     );
     assert.equal(DEFAULT_SHADOWS_LEVEL_ID, "latwy");
@@ -57,7 +57,7 @@ void describe("shadows card", () => {
           assert.equal(new Set(families.map((family) => family?.id)).size, level.pairCount);
         } else {
           assert.equal(new Set(families.map((family) => family?.id)).size, 1);
-          assert.equal(families[0]?.kind, level.familyRule);
+          assert.equal(families[0]?.level, level.id);
         }
         assert.deepEqual(
           [...card.shadowOrder].sort((a, b) => a - b),
@@ -84,39 +84,43 @@ void describe("shadows card", () => {
     });
   }
 
-  void test("level 4 draws six poses of one family; level 1 never draws a pose", () => {
+  void test("level 4 draws six pictures of one family that belongs to it; level 1 draws from families of every level", () => {
     const random = seeded(23);
-    const poses = new Set(SHADOW_POSE_FAMILIES.flatMap((family) => family.pictures.map((picture) => picture.id)));
-    for (let n = 0; n < 50; n++) {
+    const levelsSeen = new Set<string | undefined>();
+    for (let n = 0; n < 200; n++) {
       const card = generateShadowsCard(random, shadowsLevelById("pozy"));
       assert.ok(card);
       assert.equal(card.pictures.length, 6);
-      assert.ok(card.pictures.every((id) => poses.has(id)));
       assert.equal(new Set(card.pictures.map((id) => familyOfPicture(id)?.id)).size, 1);
+      assert.equal(familyOfPicture(card.pictures[0])?.level, "pozy");
       const easy = generateShadowsCard(random, shadowsLevelById("latwy"));
       assert.ok(easy);
-      assert.ok(easy.pictures.every((id) => !poses.has(id)));
+      for (const id of easy.pictures) levelsSeen.add(familyOfPicture(id)?.level);
     }
+    assert.deepEqual([...levelsSeen].sort(), ["pozy", "sredni", "trudny"]);
   });
 
   void test("families that do not fit the level are refused", () => {
-    const pose = SHADOW_POSE_FAMILIES[0].pictures;
-    const other = SHADOW_POSE_FAMILIES[1].pictures;
+    const hard = SHADOW_FAMILIES.filter((family) => family.level === "pozy");
+    const pose = hard[0].pictures;
+    const other = hard[1].pictures;
     const mixed = {
       levelId: "pozy" as const,
       pictures: [...pose.slice(0, 3), ...other.slice(0, 3)].map((p) => p.id),
       shadowOrder: [1, 2, 3, 4, 5, 0],
     };
     assert.ok(shadowsCardProblems(mixed, shadowsLevelById("pozy")).includes("families-not-level"));
-    const posesOnEasy = {
+    const familyOnEasy = {
       levelId: "latwy" as const,
       pictures: pose.slice(0, 4).map((p) => p.id),
       shadowOrder: [1, 2, 3, 0],
     };
-    assert.ok(shadowsCardProblems(posesOnEasy, shadowsLevelById("latwy")).includes("families-not-level"));
+    assert.ok(shadowsCardProblems(familyOnEasy, shadowsLevelById("latwy")).includes("families-not-level"));
     const catalog = {
       levelId: "pozy" as const,
-      pictures: SHADOW_FAMILIES[0].pictures.slice(0, 6).map((p) => p.id),
+      pictures: (SHADOW_FAMILIES.find((family) => family.level === "trudny")?.pictures ?? [])
+        .slice(0, 6)
+        .map((p) => p.id),
       shadowOrder: [1, 2, 3, 4, 5, 0],
     };
     assert.ok(shadowsCardProblems(catalog, shadowsLevelById("pozy")).includes("families-not-level"));

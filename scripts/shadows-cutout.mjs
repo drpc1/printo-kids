@@ -4,17 +4,18 @@
 // Nie jest kodem produktu; uruchamia się ręcznie, gdy dochodzą nowe rysunki:
 //   node scripts/shadows-cutout.mjs <katalog z arkuszami koty.jpg, balwanki.jpg, rakiety.jpg, stracharze.jpg>
 // Pozy numeruje w kolejności czytania (wiersz po wierszu). `drop` pomija pozę z arkusza (np. psa z arkusza kotów),
-// `rotate` obraca pozę (stopnie, zgodnie z ruchem wskazówek), `noses` dorysowuje czubek rakiecie ze ściętym szczytem, `flip` odbija pozę w poziomie, `cuts` rozcina stykające się rysunki pionową linią (x w pikselach arkusza).
+// `rotate` obraca pozę (stopnie, zgodnie z ruchem wskazówek), `noses` dorysowuje czubek rakiecie ze ściętym szczytem, `flip` odbija pozę w poziomie, `joins` łączy odcięte części rysunku, `cuts` rozcina stykające się rysunki pionową linią [x, y0, y1] albo odcinkiem [x0, y0, x1, y1] (piksele arkusza).
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { chromium } from "@playwright/test";
 
 const SIZE = 400; // bok PNG
 const MASK = 64; // bok maski, jak w src/lib/shadows/raster.ts
-const FLOOR = 0.025; // próg różnicy cieni Poziomu 4
+const GROUP = process.argv[3] ?? "pozy"; // "pozy": pozy Poziomu 4; "rodziny": rodziny Poziomów 2–3 (zmiana shadows-families-from-sheets)
+const FLOOR = GROUP === "pozy" ? 0.025 : 0.08; // próg różnicy cieni: Poziom 4 albo MIN_SHADOW_DIFFERENCE z raster.ts
 const FILL = 0.92; // jaką część pudełka zajmuje najdłuższy bok pozy
 
-const SHEETS = [
+const POSE_SHEETS = [
   { family: "koty", label: "koty", file: "koty.jpg", drop: [], cuts: [], flip: [2] },
   {
     family: "balwanki",
@@ -49,6 +50,45 @@ const SHEETS = [
   { family: "stracharze", label: "stracharze", file: "stracharze.jpg", drop: [], cuts: [] },
 ];
 
+// Rodziny Poziomów 2–3: arkusze użytkowniczki N.jpg, 3×3 rysunki. Rodzaj rodziny (rozne / warianty) wybiera kod w src.
+const FAMILY_SHEETS = [
+  { family: "korony", label: "korony", file: "2.jpg", drop: [], cuts: [] },
+  { family: "lokomotywy", label: "lokomotywy", file: "3.jpg", drop: [], cuts: [] },
+  { family: "kaktusy", label: "kaktusy", file: "4.jpg", drop: [], cuts: [] },
+  { family: "parasole", label: "parasole", file: "5.jpg", drop: [], cuts: [] },
+  { family: "ptaki", label: "ptaki", file: "6.jpg", drop: [], cuts: [] },
+  { family: "motyle", label: "motyle", file: "7.jpg", drop: [], cuts: [] },
+  { family: "czajniki", label: "czajniki", file: "8.jpg", drop: [], cuts: [] },
+  { family: "klucze", label: "klucze", file: "9.jpg", drop: [], cuts: [] },
+  { family: "dinozaury", label: "dinozaury", file: "10.jpg", drop: [], cuts: [] },
+  { family: "auta", label: "auta", file: "11.jpg", drop: [], cuts: [] },
+  { family: "lodki", label: "łódki", file: "12.jpg", drop: [], cuts: [] },
+  { family: "konewki", label: "konewki", file: "13.jpg", drop: [], cuts: [] },
+  { family: "wieze", label: "wieże zamkowe", file: "14.jpg", drop: [], cuts: [] },
+  { family: "drzewa", label: "drzewa", file: "15.jpg", drop: [], cuts: [] },
+  { family: "roboty", label: "roboty", file: "16.jpg", drop: [], cuts: [[575, 947, 608, 993]], grow: 1 },
+  {
+    family: "pojazdy-specjalne",
+    label: "pojazdy specjalne",
+    file: "n1.jpg",
+    drop: [],
+    cuts: [],
+    joins: [[150, 550, 255, 550]],
+    floor: 0.025,
+  },
+  { family: "morskie-kawaii", label: "zwierzątka morskie", file: "n2.jpg", drop: [], cuts: [], floor: 0.025 },
+  { family: "zwierzatka", label: "zwierzątka", file: "n3.jpg", drop: [], cuts: [], floor: 0.025 },
+  { family: "psy", label: "psy", file: "n5.jpg", drop: [], cuts: [], floor: 0.025 },
+  { family: "autka", label: "autka", file: "n6.jpg", drop: [], cuts: [], floor: 0.025 },
+  { family: "ryby-tropikalne", label: "ryby tropikalne", file: "n7.jpg", drop: [], cuts: [], grow: 3, floor: 0.025 },
+  { family: "plaszczki", label: "płaszczki i skorupiaki", file: "n8.jpg", drop: [], cuts: [], floor: 0.025 },
+  { family: "morskie-wydluzone", label: "zwierzęta morskie", file: "n9.jpg", drop: [], cuts: [], floor: 0.025 },
+  { family: "chrzaszcze", label: "chrząszcze", file: "n10.jpg", drop: [], cuts: [], floor: 0.025 },
+];
+const SHEETS = GROUP === "pozy" ? POSE_SHEETS : FAMILY_SHEETS;
+const DATA_FILE = GROUP === "pozy" ? "pozy-z-arkuszy.data.ts" : "rodziny-z-arkuszy.data.ts";
+const DATA_NAME = GROUP === "pozy" ? "SHEET_POSE_DATA" : "SHEET_FAMILY_DATA";
+const CHANGE = GROUP === "pozy" ? "shadows-poses-families" : "shadows-families-from-sheets";
 const sourceDir = process.argv[2];
 if (!sourceDir) {
   console.error("Podaj katalog z arkuszami.");
@@ -103,13 +143,35 @@ async function cutSheet(page, bytes, config) {
       const isBg = (p) => src[p] >= 238 && src[p + 1] >= 238 && src[p + 2] >= 238;
       // ciemna linia cięcia między stykającymi się rysunkami
       const cut = new Uint8Array(W * H);
-      for (const [x, y0, y1] of config.cuts)
-        for (let y = y0; y <= y1; y++) for (let d = -2; d <= 2; d++) cut[y * W + x + d] = 1;
+      // [x, y0, y1]: pionowa linia; [x0, y0, x1, y1]: odcinek ukośny (rysunki stykające się ukośnie)
+      for (const c of config.cuts) {
+        if (c.length === 3) {
+          const [x, y0, y1] = c;
+          for (let y = y0; y <= y1; y++) for (let d = -2; d <= 2; d++) cut[y * W + x + d] = 1;
+        } else {
+          const [x0, y0, x1, y1] = c;
+          const steps = Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0));
+          for (let k = 0; k <= steps; k++) {
+            const x = Math.round(x0 + ((x1 - x0) * k) / steps);
+            const y = Math.round(y0 + ((y1 - y0) * k) / steps);
+            for (let dx = -2; dx <= 2; dx++) for (let dy = -2; dy <= 2; dy++) cut[(y + dy) * W + x + dx] = 1;
+          }
+        }
+      }
       // maska pierwszego planu, rozszerzona o 12 px, żeby części jednej pozy (ptak na kapeluszu, dym) trzymały się razem
       const R = config.grow ?? 12;
       const fg = new Uint8Array(W * H);
       for (let y = 0; y < H; y++)
         for (let x = 0; x < W; x++) if (!cut[y * W + x] && !isBg((y * W + x) * 4)) fg[y * W + x] = 1;
+      // `joins` [x0, y0, x1, y1]: łączy odcinkiem część rysunku odciętą białym wnętrzem (np. krzyż na białej karetce)
+      for (const [x0, y0, x1, y1] of config.joins ?? []) {
+        const steps = Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0));
+        for (let k = 0; k <= steps; k++) {
+          const x = Math.round(x0 + ((x1 - x0) * k) / steps);
+          const y = Math.round(y0 + ((y1 - y0) * k) / steps);
+          fg[y * W + x] = 1;
+        }
+      }
       const tmp = new Uint8Array(W * H);
       for (let y = 0; y < H; y++) {
         let run = 0;
@@ -411,8 +473,11 @@ for (const sheet of SHEETS) {
     for (let i = 0; i < kept.length; i++)
       for (let j = 0; j < kept.length; j++) {
         if (i === j) continue;
-        const d = Math.min(difference(kept[i].bits, kept[j].bits), difference(mirror(kept[i].bits), kept[j].bits));
-        if (d < FLOOR && (worst === null || d < worst.d)) worst = { i, j, d };
+        const d =
+          GROUP === "pozy"
+            ? Math.min(difference(kept[i].bits, kept[j].bits), difference(mirror(kept[i].bits), kept[j].bits))
+            : difference(kept[i].bits, kept[j].bits);
+        if (d < (sheet.floor ?? FLOOR) && (worst === null || d < worst.d)) worst = { i, j, d };
       }
     if (worst === null) break;
     dropped.push(kept[worst.j].source);
@@ -433,9 +498,9 @@ for (const sheet of SHEETS) {
 
 // pliki PNG i dane
 const lines = [
-  "// Wygenerowane przez scripts/shadows-cutout.mjs (zmiana shadows-poses-families); nie edytować ręcznie.",
+  `// Wygenerowane przez scripts/shadows-cutout.mjs (zmiana ${CHANGE}); nie edytować ręcznie.`,
   "// Maska to 64×64 bity cienia (1 = cień) jako 1024 znaki szesnastkowe, wiersz po wierszu, w pudełku 100×100.",
-  "export const SHEET_POSE_DATA = [",
+  `export const ${DATA_NAME} = [`,
 ];
 for (const family of families) {
   lines.push(
@@ -460,7 +525,7 @@ for (const family of families) {
   lines.push(`    ],`, `  },`);
 }
 lines.push("] as const;", "");
-writeFileSync(resolve(ROOT, "src/lib/shadows/pictures/pozy-z-arkuszy.data.ts"), lines.join("\n"));
+writeFileSync(resolve(ROOT, "src/lib/shadows/pictures", DATA_FILE), lines.join("\n"));
 
 // arkusz kontrolny: obrazek nad cieniem
 const cell = 150;
@@ -476,9 +541,9 @@ const html = `<body style="margin:0;background:#fff;font:12px Arial"><div style=
         .join("")}</div></div>`,
   )
   .join("")}</div></body>`;
-const sheetPath = resolve(ROOT, "context/changes/shadows-poses-families/poses.html");
+const sheetPath = resolve(ROOT, `context/changes/${CHANGE}/poses.html`);
 writeFileSync(sheetPath, html);
 const view = await browser.newPage({ viewport: { width: cols * (cell + 4) + 16, height: 1000 }, deviceScaleFactor: 1 });
 await view.goto(`file:///${sheetPath.replaceAll("\\", "/")}`);
-await view.screenshot({ path: resolve(ROOT, "context/changes/shadows-poses-families/poses.png"), fullPage: true });
+await view.screenshot({ path: resolve(ROOT, `context/changes/${CHANGE}/poses.png`), fullPage: true });
 await browser.close();
