@@ -1,6 +1,15 @@
 import assert from "node:assert/strict";
 import { describe, test } from "node:test";
-import { groupLayout, groupOffsets, iconSize, layoutOddOneOutSheet, type OddSheetInput } from "./layout.ts";
+import { pathPolylines } from "../shadows/raster.ts";
+import { SUDOKU_SHAPES_4, sudokuShapePath } from "../sudoku/shapes.ts";
+import {
+  groupLayout,
+  groupOffsets,
+  iconSize,
+  layoutOddOneOutSheet,
+  shapeDrawSize,
+  type OddSheetInput,
+} from "./layout.ts";
 import { ODD_ONE_OUT_LEVELS, type OddOneOutLevel } from "./levels.ts";
 import { ODD_ONE_OUT_SHEET } from "./sheet.ts";
 
@@ -161,5 +170,28 @@ void describe("layout details a printed card shows", () => {
       () => layoutOddOneOutSheet({ ...input, rowCount: 100 }),
       new RegExp(`100 rows of ${input.itemCount} pictures do not fit inside the ${input.inset} page margin`),
     );
+  });
+});
+
+void describe("shapeDrawSize: every shape stands as big as the others", () => {
+  /** Longer side of the bounding box of the drawn outline, measured from the path, in page units. */
+  function extent(shape: (typeof SUDOKU_SHAPES_4)[number], unit: number): number {
+    const points = pathPolylines(sudokuShapePath(shape, 0, 0, shapeDrawSize(shape, unit))).flat();
+    const xs = points.map((point) => point[0]);
+    const ys = points.map((point) => point[1]);
+    return Math.max(Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys));
+  }
+
+  void test("the five shapes of the card have the same bounding box, within half a percent", () => {
+    const unit = 100;
+    const extents = SUDOKU_SHAPES_4.map((shape) => extent(shape, unit));
+    assert.ok(Math.max(...extents) - Math.min(...extents) < unit * 0.005, extents.join(", "));
+  });
+
+  void test("a small cross is clearly smaller than a big square, by at least a quarter", () => {
+    for (const level of ODD_ONE_OUT_LEVELS) {
+      const ratio = extent("cross", 100 * level.smallRatio) / extent("square", 100);
+      assert.ok(ratio <= 0.76, `${level.id}: ${ratio}`);
+    }
   });
 });

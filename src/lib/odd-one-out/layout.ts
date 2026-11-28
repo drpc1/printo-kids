@@ -1,3 +1,4 @@
+import type { SudokuShapeId } from "../sudoku/shapes.ts";
 import { ODD_ONE_OUT_SHEET } from "./sheet.ts";
 
 /** Dots of a die: offsets in steps from the center of the slot, x to the right and y down. */
@@ -57,6 +58,26 @@ export function groupLayout(count: number, slot: number, scale: number): GroupLa
   const unit = (count === 1 ? sheet.singleRatio : sheet.groupUnitRatio) * slot * scale;
   const step = unit * sheet.groupStepRatio;
   return { unit, points: groupOffsets(count).map(([dx, dy]) => ({ x: dx * step, y: dy * step })) };
+}
+
+/**
+ * How much of its nominal box each shape of the card draws, so that all of them stand as tall and wide as the square,
+ * the one that fills the least (`sudokuShapePath` lets the square reach 0.88 of its box and the circle, the cross and
+ * the heart nearly all of it, which made a big cross look bigger than a big square). Measured from the outlines by
+ * `context/changes/odd-one-out-shape-size/measure.mts` as 0.88 over the longer side of the bounding box; a test keeps
+ * the table true. A shape not listed fills its box.
+ */
+export const SHAPE_FILL: Partial<Record<SudokuShapeId, number>> = {
+  circle: 0.88,
+  square: 1,
+  triangle: 0.88,
+  heart: 0.88,
+  cross: 0.88,
+};
+
+/** The side to pass to `sudokuShapePath` for a shape whose nominal box has side `unit`. */
+export function shapeDrawSize(shape: SudokuShapeId, unit: number): number {
+  return unit * (SHAPE_FILL[shape] ?? 1);
 }
 
 /** Side of an icon in a slot, `scale` 1 for a big picture. */

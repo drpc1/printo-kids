@@ -36,7 +36,7 @@ import { DEFAULT_MONEY_LEVEL_ID, moneyLevelById } from "../src/lib/money/levels.
 import { MONEY_SHEET } from "../src/lib/money/sheet.ts";
 import { generateOddOneOutCard } from "../src/lib/odd-one-out/generate.ts";
 import { ICON_BOX, iconById } from "../src/lib/odd-one-out/icons.ts";
-import { groupLayout, iconSize, layoutOddOneOutSheet } from "../src/lib/odd-one-out/layout.ts";
+import { groupLayout, iconSize, layoutOddOneOutSheet, shapeDrawSize } from "../src/lib/odd-one-out/layout.ts";
 import { DEFAULT_ODD_ONE_OUT_LEVEL_ID, oddOneOutLevelById } from "../src/lib/odd-one-out/levels.ts";
 import { ODD_ONE_OUT_SHEET } from "../src/lib/odd-one-out/sheet.ts";
 import { generateCopyDrawingCard } from "../src/lib/copy-drawing/generate.ts";
@@ -686,7 +686,7 @@ oddCard.rows.forEach((row, rowIndex) => {
     const strokeWidth = Math.max(ODD.shapeStrokeMin, group.unit * ODD.shapeStrokeRatio);
     for (const point of group.points) {
       oddLines.push(
-        `<path d="${sudokuShapePath(item.shape, cx + point.x, cy + point.y, group.unit)}" fill="#fff" stroke="#000" stroke-width="${num(strokeWidth)}" stroke-linejoin="round"/>`,
+        `<path d="${sudokuShapePath(item.shape, cx + point.x, cy + point.y, shapeDrawSize(item.shape, group.unit))}" fill="#fff" stroke="#000" stroke-width="${num(strokeWidth)}" stroke-linejoin="round"/>`,
       );
     }
   });
