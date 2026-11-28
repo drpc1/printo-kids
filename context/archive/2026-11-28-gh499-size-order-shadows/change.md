@@ -1,10 +1,10 @@
 ---
 change_id: gh499-size-order-shadows
 title: Od najmniejszego: rysunki z katalogu Cienie jako obrazki rzędów
-status: impl_reviewed
+status: archived
 created: 2026-11-28
 updated: 2026-11-28
-archived_at: null
+archived_at: 2026-11-28T21:38:06Z
 ---
 
 ## Notes
