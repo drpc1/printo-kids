@@ -84,11 +84,34 @@ const FAMILY_SHEETS = [
   { family: "plaszczki", label: "płaszczki i skorupiaki", file: "n8.jpg", drop: [], cuts: [], floor: 0.025 },
   { family: "morskie-wydluzone", label: "zwierzęta morskie", file: "n9.jpg", drop: [], cuts: [], floor: 0.025 },
   { family: "chrzaszcze", label: "chrząszcze", file: "n10.jpg", drop: [], cuts: [], floor: 0.025 },
+  { family: "samoloty", label: "samoloty", file: "n15.jpg", drop: [], cuts: [], floor: 0.025 },
+  { family: "lody", label: "lody w rożku", file: "n13.jpg", drop: [], cuts: [], floor: 0.025 },
+  {
+    family: "lampki",
+    label: "lampki",
+    file: "n14.jpg",
+    drop: [],
+    cuts: [
+      [682, 0, 682, 2048],
+      [1365, 0, 1365, 2048],
+      [0, 682, 2048, 682],
+      [0, 1365, 2048, 1365],
+    ],
+    floor: 0.025,
+  },
+  { family: "czapki", label: "czapki", file: "n12.jpg", drop: [], cuts: [], floor: 0.025 },
+  { family: "buty", label: "buty", file: "n11.jpg", drop: [], cuts: [], floor: 0.025 },
+  { family: "astronauci", label: "astronauci", file: "n16.jpg", drop: [], cuts: [], floor: 0.025 },
+  { family: "pilkarze", label: "piłkarze", file: "n17.jpg", drop: [], cuts: [], floor: 0.025 },
+  { family: "baletnice", label: "baletnice", file: "n18.jpg", drop: [], cuts: [], floor: 0.025 },
+  { family: "rycerze", label: "rycerze", file: "n19.jpg", drop: [10], cuts: [], floor: 0.025 },
+  { family: "dziewczynki", label: "dziewczynki", file: "n20.jpg", drop: [], cuts: [], floor: 0.025 },
+  { family: "chlopcy", label: "chłopcy", file: "n21.jpg", drop: [], cuts: [], floor: 0.025 },
 ];
 const SHEETS = GROUP === "pozy" ? POSE_SHEETS : FAMILY_SHEETS;
 const DATA_FILE = GROUP === "pozy" ? "pozy-z-arkuszy.data.ts" : "rodziny-z-arkuszy.data.ts";
 const DATA_NAME = GROUP === "pozy" ? "SHEET_POSE_DATA" : "SHEET_FAMILY_DATA";
-const CHANGE = GROUP === "pozy" ? "shadows-poses-families" : "shadows-families-from-sheets";
+const CHANGE = GROUP === "pozy" ? "shadows-poses-families" : "shadows-families-level4";
 const sourceDir = process.argv[2];
 if (!sourceDir) {
   console.error("Podaj katalog z arkuszami.");
