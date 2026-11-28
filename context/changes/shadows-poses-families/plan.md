@@ -241,16 +241,16 @@ Brak: profile i ostatnie parametry pamiętają poziom, nie obrazki.
 
 #### Manual
 
-- [ ] 2.5 Poziom 4 na /shadows pokazuje obrazki z arkuszy z cieniami o tym samym kształcie
-- [ ] 2.6 Obrazki są widoczne od razu przy zmianie karty
+- [x] 2.5 Poziom 4 na /shadows pokazuje obrazki z arkuszy z cieniami o tym samym kształcie — 4d88ca40
+- [x] 2.6 Obrazki są widoczne od razu przy zmianie karty — 4d88ca40
 
 ### Phase 3: Wydruk i przegląd
 
 #### Automated
 
-- [x] 3.1 E2E karty Cienie przechodzą
+- [x] 3.1 E2E karty Cienie przechodzą — 4d88ca40
 
 #### Manual
 
 - [ ] 3.2 Karty Poziomu 4 z nowych rodzin drukują się jako jedna strona A4 z rozróżnialnymi cieniami
-- [x] 3.3 Przegląd implementacji zakończony bez uwag blokujących
+- [x] 3.3 Przegląd implementacji zakończony bez uwag blokujących — 4d88ca40
