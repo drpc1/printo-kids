@@ -1,9 +1,9 @@
 ---
 change_id: shadows-two-measures
 title: Cienie — poziom rodziny z dwóch miar (cień i iloczyn cień v7 × kolor rysunku)
-status: planned
+status: impl_reviewed
 created: 2026-11-28
-updated: 2026-11-28
+updated: 2026-11-29
 archived_at: null
 ---
 
