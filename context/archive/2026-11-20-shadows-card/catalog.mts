@@ -17,8 +17,8 @@ const FONT = 'font-family="Arial, Helvetica, sans-serif"';
 const CELL_W = 170;
 const PIC = 72;
 
-function familiesSheet(kind: "warianty" | "rozne", title: string): string {
-  const families = SHADOW_FAMILIES.filter((family) => family.kind === kind);
+function familiesSheet(level: "trudny" | "sredni", title: string): string {
+  const families = SHADOW_FAMILIES.filter((family) => family.level === level);
   const rowH = PIC + 50;
   const width = 30 + 8 * CELL_W;
   const height = 60 + families.length * rowH;
@@ -66,8 +66,8 @@ function pairsSheet(): { svg: string; lines: string[] } {
   };
 }
 
-writeFileSync(resolve(OUT, "catalog-warianty.svg"), familiesSheet("warianty", "Rodziny wariantów jednej rzeczy (trudny)"));
-writeFileSync(resolve(OUT, "catalog-rozne.svg"), familiesSheet("rozne", "Rodziny różnych rzeczy o podobnym kształcie (średni)"));
+writeFileSync(resolve(OUT, "catalog-warianty.svg"), familiesSheet("trudny", "Rodziny wariantów jednej rzeczy (trudny)"));
+writeFileSync(resolve(OUT, "catalog-rozne.svg"), familiesSheet("sredni", "Rodziny różnych rzeczy o podobnym kształcie (średni)"));
 const pairs = pairsSheet();
 writeFileSync(resolve(OUT, "catalog-pary.svg"), pairs.svg);
 writeFileSync(
