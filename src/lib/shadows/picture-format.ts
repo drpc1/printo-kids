@@ -66,12 +66,28 @@ export type ShadowShape = ShapeBase &
       }
   );
 
+/**
+ * A picture that is an image rather than a list of shapes (the poses cut from the author's sheets, see
+ * scripts/shadows-cutout.mjs). The card shows `image`; the shadow is `shadow`, the same drawing in black. `mask` is
+ * the shadow on the comparison grid, MASK_SIZE × MASK_SIZE bits as hex digits, row by row, in the drawing box.
+ */
+export interface RasterPicture {
+  /** Path of the colored image under public/. */
+  image: string;
+  /** Path of the black copy under public/. */
+  shadow: string;
+  mask: string;
+}
+
 export interface ShadowPicture {
   /** Unique in the whole catalog. */
   id: string;
   /** Polish name; only the catalog sheet and tests show it, the card never does. */
   label: string;
+  /** Empty for a raster picture. */
   shapes: readonly ShadowShape[];
+  /** Set for a picture that is an image; the shapes are then empty. */
+  raster?: RasterPicture;
 }
 
 export type ShadowFamilyKind = "warianty" | "rozne" | "pozy";

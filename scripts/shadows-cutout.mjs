@@ -1,0 +1,484 @@
+/* global Image, document, Buffer, Path2D */
+// Wycina pozy z arkuszy użytkowniczki dla Poziomu 4 karty „Cienie” (zmiana shadows-poses-families), usuwa tło,
+// zapisuje obrazek i czarny cień jako PNG w public/shadows/ i maskę cienia 64×64 jako dane w kodzie.
+// Nie jest kodem produktu; uruchamia się ręcznie, gdy dochodzą nowe rysunki:
+//   node scripts/shadows-cutout.mjs <katalog z arkuszami koty.jpg, balwanki.jpg, rakiety.jpg, stracharze.jpg>
+// Pozy numeruje w kolejności czytania (wiersz po wierszu). `drop` pomija pozę z arkusza (np. psa z arkusza kotów),
+// `rotate` obraca pozę (stopnie, zgodnie z ruchem wskazówek), `noses` dorysowuje czubek rakiecie ze ściętym szczytem, `flip` odbija pozę w poziomie, `cuts` rozcina stykające się rysunki pionową linią (x w pikselach arkusza).
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { resolve } from "node:path";
+import { chromium } from "@playwright/test";
+
+const SIZE = 400; // bok PNG
+const MASK = 64; // bok maski, jak w src/lib/shadows/raster.ts
+const FLOOR = 0.025; // próg różnicy cieni Poziomu 4
+const FILL = 0.92; // jaką część pudełka zajmuje najdłuższy bok pozy
+
+const SHEETS = [
+  { family: "koty", label: "koty", file: "koty.jpg", drop: [], cuts: [], flip: [2] },
+  {
+    family: "balwanki",
+    label: "bałwanki",
+    file: "balwanki.jpg",
+    drop: [],
+    cuts: [
+      [600, 1080, 1260],
+      [1000, 1000, 1095],
+    ],
+    grow: 2,
+  },
+  {
+    family: "rakiety",
+    label: "rakiety",
+    file: "rakiety.jpg",
+    drop: [],
+    cuts: [],
+    rotate: { 6: -40.5 },
+    noses: [
+      {
+        left: [327, 1384],
+        right: [440, 1384],
+        tip: [384, 1296],
+        fill: "#ec6a1f",
+        shade: "#d93a2a",
+        line: "#2a1a10",
+        width: 5,
+      },
+    ],
+  },
+  { family: "stracharze", label: "stracharze", file: "stracharze.jpg", drop: [], cuts: [] },
+];
+
+const sourceDir = process.argv[2];
+if (!sourceDir) {
+  console.error("Podaj katalog z arkuszami.");
+  process.exit(1);
+}
+const ROOT = resolve(import.meta.dirname, "..");
+const PUBLIC = resolve(ROOT, "public/shadows");
+mkdirSync(PUBLIC, { recursive: true });
+
+/** Praca na pikselach w przeglądarce: znajduje pozy arkusza i zwraca je jako PNG (obrazek, cień) z maską. */
+async function cutSheet(page, bytes, config) {
+  return page.evaluate(
+    async ({ dataUrl, config, SIZE, MASK, FILL }) => {
+      const img = await new Promise((ok, fail) => {
+        const i = new Image();
+        i.onload = () => ok(i);
+        i.onerror = fail;
+        i.src = dataUrl;
+      });
+      const W = img.naturalWidth;
+      const H = img.naturalHeight;
+      const cv = document.createElement("canvas");
+      cv.width = W;
+      cv.height = H;
+      const cx = cv.getContext("2d", { willReadFrequently: true });
+      cx.drawImage(img, 0, 0);
+      // poprawki rysunku arkusza: dorysowany czubek (nos) tam, gdzie oryginał ma płaski szczyt
+      for (const n of config.noses ?? []) {
+        const [lx, ly] = n.left;
+        const [rx, ry] = n.right;
+        const [tx, ty] = n.tip;
+        const cone = new Path2D(
+          `M${lx} ${ly + 6} L${lx} ${ly} C${lx + 8} ${ty + 42} ${tx - 24} ${ty + 10} ${tx} ${ty} C${tx + 24} ${ty + 10} ${rx - 8} ${ty + 42} ${rx} ${ry} L${rx} ${ry + 6} Z`,
+        );
+        cx.fillStyle = n.fill;
+        cx.fill(cone);
+        const shade = new Path2D(
+          `M${tx + 14} ${ty + 12} C${tx + 30} ${ty + 22} ${rx - 6} ${ty + 50} ${rx} ${ry} L${rx} ${ry + 6} L${tx + 20} ${ry + 6} Z`,
+        );
+        cx.fillStyle = n.shade;
+        cx.fill(shade);
+        const edge = new Path2D(
+          `M${lx} ${ly + 2} C${lx + 8} ${ty + 42} ${tx - 24} ${ty + 10} ${tx} ${ty} C${tx + 24} ${ty + 10} ${rx - 8} ${ty + 42} ${rx} ${ry + 2}`,
+        );
+        cx.strokeStyle = n.line;
+        cx.lineWidth = n.width;
+        cx.lineJoin = "round";
+        cx.lineCap = "round";
+        cx.stroke(edge);
+      }
+      const src = cx.getImageData(0, 0, W, H).data;
+      const isBg = (p) => src[p] >= 238 && src[p + 1] >= 238 && src[p + 2] >= 238;
+      // ciemna linia cięcia między stykającymi się rysunkami
+      const cut = new Uint8Array(W * H);
+      for (const [x, y0, y1] of config.cuts)
+        for (let y = y0; y <= y1; y++) for (let d = -2; d <= 2; d++) cut[y * W + x + d] = 1;
+      // maska pierwszego planu, rozszerzona o 12 px, żeby części jednej pozy (ptak na kapeluszu, dym) trzymały się razem
+      const R = config.grow ?? 12;
+      const fg = new Uint8Array(W * H);
+      for (let y = 0; y < H; y++)
+        for (let x = 0; x < W; x++) if (!cut[y * W + x] && !isBg((y * W + x) * 4)) fg[y * W + x] = 1;
+      const tmp = new Uint8Array(W * H);
+      for (let y = 0; y < H; y++) {
+        let run = 0;
+        for (let x = 0; x < W; x++) {
+          run = fg[y * W + x] ? R : run - 1;
+          if (run >= 0) tmp[y * W + x] = 1;
+        }
+        run = 0;
+        for (let x = W - 1; x >= 0; x--) {
+          run = fg[y * W + x] ? R : run - 1;
+          if (run >= 0) tmp[y * W + x] = 1;
+        }
+      }
+      const grown = new Uint8Array(W * H);
+      for (let x = 0; x < W; x++) {
+        let run = 0;
+        for (let y = 0; y < H; y++) {
+          run = tmp[y * W + x] ? R : run - 1;
+          if (run >= 0) grown[y * W + x] = 1;
+        }
+        run = 0;
+        for (let y = H - 1; y >= 0; y--) {
+          run = tmp[y * W + x] ? R : run - 1;
+          if (run >= 0) grown[y * W + x] = 1;
+        }
+      }
+      for (let k = 0; k < W * H; k++) if (cut[k]) grown[k] = 0;
+      // składowe spójne
+      const label = new Int32Array(W * H);
+      const comps = [];
+      for (let start = 0; start < W * H; start++) {
+        if (!grown[start] || label[start]) continue;
+        const id = comps.length + 1;
+        const stack = [start];
+        label[start] = id;
+        let x0 = W,
+          y0 = H,
+          x1 = 0,
+          y1 = 0,
+          area = 0;
+        while (stack.length) {
+          const k = stack.pop();
+          const x = k % W;
+          const y = (k - x) / W;
+          area++;
+          if (x < x0) x0 = x;
+          if (x > x1) x1 = x;
+          if (y < y0) y0 = y;
+          if (y > y1) y1 = y;
+          for (const n of [k - 1, k + 1, k - W, k + W]) {
+            if (n < 0 || n >= W * H || label[n] || !grown[n]) continue;
+            if ((n === k - 1 && x === 0) || (n === k + 1 && x === W - 1)) continue;
+            label[n] = id;
+            stack.push(n);
+          }
+        }
+        if (area > 4000) comps.push({ id, x0, y0, x1, y1 });
+      }
+      // kolejność czytania: wiersze według środka w pionie
+      comps.sort((a, b) => (a.y0 + a.y1) / 2 - (b.y0 + b.y1) / 2);
+      const rows = [];
+      for (const c of comps) {
+        const mid = (c.y0 + c.y1) / 2;
+        const row = rows.find((r) => Math.abs(r.mid - mid) < 160);
+        if (row) row.items.push(c);
+        else rows.push({ mid, items: [c] });
+      }
+      const ordered = rows.flatMap((r) => r.items.sort((a, b) => a.x0 - b.x0));
+      const out = [];
+      ordered.forEach((c, index) => {
+        if (config.drop.includes(index + 1)) return;
+        const w = c.x1 - c.x0 + 1;
+        const h = c.y1 - c.y0 + 1;
+        // wycinek: tylko piksele tej pozy; reszta jest tłem
+        const crop = new Uint8ClampedArray(w * h * 4);
+        for (let y = 0; y < h; y++)
+          for (let x = 0; x < w; x++) {
+            const s = (c.y0 + y) * W + (c.x0 + x);
+            const d = (y * w + x) * 4;
+            const own = label[s] === c.id && !cut[s];
+            crop[d] = own ? src[s * 4] : 255;
+            crop[d + 1] = own ? src[s * 4 + 1] : 255;
+            crop[d + 2] = own ? src[s * 4 + 2] : 255;
+            crop[d + 3] = 255;
+          }
+        // tło: biel połączona z brzegiem wycinka (białe wnętrza otoczone konturem zostają)
+        const bg = new Uint8Array(w * h);
+        const stack = [];
+        const push = (x, y) => {
+          const k = y * w + x;
+          const d = k * 4;
+          if (!bg[k] && crop[d] >= 238 && crop[d + 1] >= 238 && crop[d + 2] >= 238) {
+            bg[k] = 1;
+            stack.push(k);
+          }
+        };
+        for (let x = 0; x < w; x++) {
+          push(x, 0);
+          push(x, h - 1);
+        }
+        for (let y = 0; y < h; y++) {
+          push(0, y);
+          push(w - 1, y);
+        }
+        while (stack.length) {
+          const k = stack.pop();
+          const x = k % w;
+          const y = (k - x) / w;
+          if (x > 0) push(x - 1, y);
+          if (x < w - 1) push(x + 1, y);
+          if (y > 0) push(x, y - 1);
+          if (y < h - 1) push(x, y + 1);
+        }
+        // alfa z wygładzonym brzegiem (średnia 3×3)
+        const alpha = new Float32Array(w * h);
+        for (let k = 0; k < w * h; k++) alpha[k] = bg[k] ? 0 : 255;
+        const soft = new Float32Array(w * h);
+        for (let y = 0; y < h; y++)
+          for (let x = 0; x < w; x++) {
+            let sum = 0;
+            let n = 0;
+            for (let dy = -1; dy <= 1; dy++)
+              for (let dx = -1; dx <= 1; dx++) {
+                const xx = x + dx;
+                const yy = y + dy;
+                if (xx < 0 || yy < 0 || xx >= w || yy >= h) {
+                  n++;
+                  continue;
+                }
+                sum += alpha[yy * w + xx];
+                n++;
+              }
+            soft[y * w + x] = alpha[y * w + x] === 0 ? Math.min(sum / n, 255) * 0.6 : sum / n;
+          }
+        // obwiednia widocznych pikseli
+        let bx0 = w,
+          by0 = h,
+          bx1 = 0,
+          by1 = 0;
+        for (let y = 0; y < h; y++)
+          for (let x = 0; x < w; x++)
+            if (!bg[y * w + x]) {
+              if (x < bx0) bx0 = x;
+              if (x > bx1) bx1 = x;
+              if (y < by0) by0 = y;
+              if (y > by1) by1 = y;
+            }
+        let bw = bx1 - bx0 + 1;
+        let bh = by1 - by0 + 1;
+        let scale = (SIZE * FILL) / Math.max(bw, bh);
+        // obrazek w kwadracie z przezroczystym tłem
+        let piece = document.createElement("canvas");
+        let pw = w;
+        let ph = h;
+        piece.width = w;
+        piece.height = h;
+        const pc = piece.getContext("2d");
+        const pd = pc.createImageData(w, h);
+        for (let k = 0; k < w * h; k++) {
+          pd.data[k * 4] = crop[k * 4];
+          pd.data[k * 4 + 1] = crop[k * 4 + 1];
+          pd.data[k * 4 + 2] = crop[k * 4 + 2];
+          pd.data[k * 4 + 3] = soft[k];
+        }
+        pc.putImageData(pd, 0, 0);
+        const angle = config.rotate?.[index + 1];
+        if (angle) {
+          // obrót o `angle` stopni (dodatni zgodnie z ruchem wskazówek), np. rakieta lecąca na ukos staje pionowo
+          const D = Math.ceil(Math.hypot(w, h));
+          const rc = document.createElement("canvas");
+          rc.width = D;
+          rc.height = D;
+          const rctx = rc.getContext("2d", { willReadFrequently: true });
+          rctx.translate(D / 2, D / 2);
+          rctx.rotate((angle * Math.PI) / 180);
+          rctx.drawImage(piece, -w / 2, -h / 2);
+          const rd = rctx.getImageData(0, 0, D, D).data;
+          let rx0 = D;
+          let ry0 = D;
+          let rx1 = 0;
+          let ry1 = 0;
+          for (let y = 0; y < D; y++)
+            for (let x = 0; x < D; x++)
+              if (rd[(y * D + x) * 4 + 3] > 60) {
+                if (x < rx0) rx0 = x;
+                if (x > rx1) rx1 = x;
+                if (y < ry0) ry0 = y;
+                if (y > ry1) ry1 = y;
+              }
+          piece = rc;
+          pw = D;
+          ph = D;
+          bx0 = rx0;
+          by0 = ry0;
+          bw = rx1 - rx0 + 1;
+          bh = ry1 - ry0 + 1;
+          scale = (SIZE * FILL) / Math.max(bw, bh);
+        }
+        const pic = document.createElement("canvas");
+        pic.width = SIZE;
+        pic.height = SIZE;
+        const ctx = pic.getContext("2d", { willReadFrequently: true });
+        ctx.imageSmoothingQuality = "high";
+        const dx = (SIZE - bw * scale) / 2 - bx0 * scale;
+        const dy = (SIZE - bh * scale) / 2 - by0 * scale;
+        ctx.drawImage(piece, 0, 0, pw, ph, dx, dy, pw * scale, ph * scale);
+        if (config.flip?.includes(index + 1)) {
+          // odbicie w poziomie, żeby poza patrzyła w tę samą stronę co pozostałe w rodzinie
+          const mirrored = document.createElement("canvas");
+          mirrored.width = SIZE;
+          mirrored.height = SIZE;
+          const mc = mirrored.getContext("2d");
+          mc.translate(SIZE, 0);
+          mc.scale(-1, 1);
+          mc.drawImage(pic, 0, 0);
+          ctx.clearRect(0, 0, SIZE, SIZE);
+          ctx.drawImage(mirrored, 0, 0);
+        }
+        // cień: ten sam kształt w czerni
+        const data = ctx.getImageData(0, 0, SIZE, SIZE);
+        const sh = document.createElement("canvas");
+        sh.width = SIZE;
+        sh.height = SIZE;
+        const sc = sh.getContext("2d");
+        const sd = sc.createImageData(SIZE, SIZE);
+        for (let k = 0; k < SIZE * SIZE; k++) {
+          sd.data[k * 4] = 17;
+          sd.data[k * 4 + 1] = 17;
+          sd.data[k * 4 + 2] = 17;
+          sd.data[k * 4 + 3] = data.data[k * 4 + 3];
+        }
+        sc.putImageData(sd, 0, 0);
+        // maska 64×64: komórka jest cieniem, gdy co najmniej połowa jej pikseli jest widoczna
+        const cell = SIZE / MASK;
+        let hex = "";
+        let nibble = 0;
+        let bits = 0;
+        for (let my = 0; my < MASK; my++)
+          for (let mx = 0; mx < MASK; mx++) {
+            let on = 0;
+            let total = 0;
+            for (let y = Math.floor(my * cell); y < Math.floor((my + 1) * cell); y++)
+              for (let x = Math.floor(mx * cell); x < Math.floor((mx + 1) * cell); x++) {
+                total++;
+                if (data.data[(y * SIZE + x) * 4 + 3] >= 128) on++;
+              }
+            nibble = (nibble << 1) | (on * 2 >= total ? 1 : 0);
+            if (++bits === 4) {
+              hex += nibble.toString(16);
+              nibble = 0;
+              bits = 0;
+            }
+          }
+        out.push({
+          source: index + 1,
+          picture: pic.toDataURL("image/png"),
+          shadow: sh.toDataURL("image/png"),
+          mask: hex,
+          box: [c.x0, c.y0, c.x1, c.y1],
+        });
+      });
+      return { found: ordered.length, poses: out };
+    },
+    { dataUrl: `data:image/jpeg;base64,${bytes.toString("base64")}`, config, SIZE, MASK, FILL },
+  );
+}
+
+const unhex = (hex) => {
+  const bits = [];
+  for (const ch of hex) {
+    const n = parseInt(ch, 16);
+    bits.push(!!(n & 8), !!(n & 4), !!(n & 2), !!(n & 1));
+  }
+  return bits;
+};
+const difference = (a, b) => {
+  let xor = 0;
+  let union = 0;
+  for (let k = 0; k < a.length; k++) {
+    if (a[k] !== b[k]) xor++;
+    if (a[k] || b[k]) union++;
+  }
+  return union === 0 ? 0 : xor / union;
+};
+const mirror = (mask) => mask.map((_, k) => mask[Math.floor(k / MASK) * MASK + (MASK - 1 - (k % MASK))]);
+
+const browser = await chromium.launch();
+const page = await browser.newPage();
+const families = [];
+for (const sheet of SHEETS) {
+  const { found, poses } = await cutSheet(page, readFileSync(resolve(sourceDir, sheet.file)), sheet);
+  console.log(`${sheet.family}: znaleziono ${found} rysunków, po pominięciu ${poses.length}`);
+  poses.forEach((p) => console.log(`  ${p.source}: ${p.box.join(",")}`));
+  // zostaw tylko pozy o wyraźnie różnych cieniach: odpada ta z najbliższą parą, aż próg jest spełniony
+  let kept = poses.map((p) => ({ ...p, bits: unhex(p.mask) }));
+  const dropped = [];
+  for (;;) {
+    let worst = null;
+    for (let i = 0; i < kept.length; i++)
+      for (let j = 0; j < kept.length; j++) {
+        if (i === j) continue;
+        const d = Math.min(difference(kept[i].bits, kept[j].bits), difference(mirror(kept[i].bits), kept[j].bits));
+        if (d < FLOOR && (worst === null || d < worst.d)) worst = { i, j, d };
+      }
+    if (worst === null) break;
+    dropped.push(kept[worst.j].source);
+    kept = kept.filter((_, k) => k !== worst.j);
+  }
+  if (dropped.length) console.log(`  odpadają (za podobny cień): ${dropped.join(", ")}`);
+  let min = 1;
+  let minMirror = 1;
+  for (let i = 0; i < kept.length; i++)
+    for (let j = 0; j < kept.length; j++) {
+      if (i === j) continue;
+      if (i < j) min = Math.min(min, difference(kept[i].bits, kept[j].bits));
+      minMirror = Math.min(minMirror, difference(mirror(kept[i].bits), kept[j].bits));
+    }
+  console.log(`  ${kept.length} póz, najmniejsza różnica ${min.toFixed(3)}, z odbiciem ${minMirror.toFixed(3)}`);
+  families.push({ ...sheet, kept });
+}
+
+// pliki PNG i dane
+const lines = [
+  "// Wygenerowane przez scripts/shadows-cutout.mjs (zmiana shadows-poses-families); nie edytować ręcznie.",
+  "// Maska to 64×64 bity cienia (1 = cień) jako 1024 znaki szesnastkowe, wiersz po wierszu, w pudełku 100×100.",
+  "export const SHEET_POSE_DATA = [",
+];
+for (const family of families) {
+  lines.push(
+    `  {`,
+    `    id: ${JSON.stringify(family.family)},`,
+    `    label: ${JSON.stringify(family.label)},`,
+    `    poses: [`,
+  );
+  family.kept.forEach((pose, n) => {
+    const id = `${family.family}-${n + 1}`;
+    const save = (name, url) => writeFileSync(resolve(PUBLIC, name), Buffer.from(url.split(",")[1], "base64"));
+    save(`${id}.png`, pose.picture);
+    save(`${id}-cien.png`, pose.shadow);
+    lines.push(
+      `      {`,
+      `        id: ${JSON.stringify(id)},`,
+      `        label: ${JSON.stringify(`${family.label} ${n + 1}`)},`,
+      `        mask: ${JSON.stringify(pose.mask)},`,
+      `      },`,
+    );
+  });
+  lines.push(`    ],`, `  },`);
+}
+lines.push("] as const;", "");
+writeFileSync(resolve(ROOT, "src/lib/shadows/pictures/pozy-z-arkuszy.data.ts"), lines.join("\n"));
+
+// arkusz kontrolny: obrazek nad cieniem
+const cell = 150;
+const cols = Math.max(...families.map((f) => f.kept.length));
+const html = `<body style="margin:0;background:#fff;font:12px Arial"><div style="padding:8px">${families
+  .map(
+    (f) =>
+      `<div style="margin-bottom:10px"><b>${f.label}</b> (${f.kept.length})<div style="display:flex;gap:4px">${f.kept
+        .map(
+          (_, n) =>
+            `<div style="width:${cell}px;text-align:center"><img src="file:///${PUBLIC.replaceAll("\\", "/")}/${f.family}-${n + 1}.png" width="${cell}"><br><img src="file:///${PUBLIC.replaceAll("\\", "/")}/${f.family}-${n + 1}-cien.png" width="${cell}"><br>${n + 1}</div>`,
+        )
+        .join("")}</div></div>`,
+  )
+  .join("")}</div></body>`;
+const sheetPath = resolve(ROOT, "context/changes/shadows-poses-families/poses.html");
+writeFileSync(sheetPath, html);
+const view = await browser.newPage({ viewport: { width: cols * (cell + 4) + 16, height: 1000 }, deviceScaleFactor: 1 });
+await view.goto(`file:///${sheetPath.replaceAll("\\", "/")}`);
+await view.screenshot({ path: resolve(ROOT, "context/changes/shadows-poses-families/poses.png"), fullPage: true });
+await browser.close();

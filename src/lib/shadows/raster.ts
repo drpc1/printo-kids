@@ -156,8 +156,24 @@ export function shapesMask(shapes: readonly ShadowShape[], n = MASK_SIZE): boole
   return mask;
 }
 
-/** The shadow of a picture on an n×n grid: every shape except the details. */
+/** The bits of a hex mask (4 per digit, most significant first). */
+function unhex(hex: string): boolean[] {
+  const bits: boolean[] = [];
+  for (const digit of hex) {
+    const value = Number.parseInt(digit, 16);
+    bits.push((value & 8) > 0, (value & 4) > 0, (value & 2) > 0, (value & 1) > 0);
+  }
+  return bits;
+}
+
+/** The shadow of a picture on an n×n grid: the stored mask of a raster picture, else every shape except the details. */
 export function shadowMask(picture: ShadowPicture, n = MASK_SIZE): boolean[] {
+  if (picture.raster !== undefined) {
+    if (n !== MASK_SIZE) {
+      throw new Error(`A raster picture has a mask of ${MASK_SIZE} cells a side, not ${n}`);
+    }
+    return unhex(picture.raster.mask);
+  }
   return shapesMask(
     picture.shapes.filter((shape) => shape.detail !== true),
     n,
