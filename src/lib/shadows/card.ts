@@ -47,9 +47,9 @@ function familiesFit(card: ShadowsCard, level: ShadowsLevel): boolean {
   if (families.some((family) => family === undefined)) return false;
   const ids = new Set(families.map((family) => family?.id));
   if (level.familyRule === "dowolne") {
-    return ids.size === card.pictures.length && families.every((family) => family?.kind !== "pozy");
+    return ids.size === card.pictures.length;
   }
-  return ids.size === 1 && families[0]?.kind === level.familyRule;
+  return ids.size === 1 && families[0]?.level === level.id;
 }
 
 /**

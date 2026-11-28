@@ -1,5 +1,5 @@
-// The four "warianty" families of the shadows card: variants of one thing that differ in a detail of the outline
-// (handle, roof, fin, flower head). Details inside the outline (windows, eyes) are left out of the shadow,
+// The three "warianty" families of the shadows card: variants of one thing that differ in a detail of the outline
+// (handle, roof, flower head). Details inside the outline (windows, eyes) are left out of the shadow,
 // so a variant never differs by a detail alone.
 import { circle, ellipse, path, rect, stroke, type ShadowPicture } from "../picture-format.ts";
 
@@ -156,89 +156,6 @@ export const DOMKI: readonly ShadowPicture[] = [
       path("M40 94 V74 C40 62 60 62 60 74 V94 Z", "brown", true),
       rect(13, 40, 8, 12, "darkgray", 2, true),
       rect(79, 40, 8, 12, "darkgray", 2, true),
-    ],
-  },
-];
-
-export const RYBY: readonly ShadowPicture[] = [
-  {
-    id: "ryba",
-    label: "ryba",
-    shapes: [
-      path("M68 50 L94 28 L88 50 L94 72 Z", "orange"),
-      ellipse(40, 50, 32, 20, "orange"),
-      circle(22, 46, 3.5, "black", true),
-    ],
-  },
-  {
-    id: "ryba-dluga",
-    label: "długa ryba",
-    shapes: [
-      path("M80 50 L97 36 L97 64 Z", "gray"),
-      ellipse(44, 50, 40, 10, "gray"),
-      circle(12, 48, 2.5, "black", true),
-    ],
-  },
-  {
-    id: "ryba-zagiel",
-    label: "ryba z wysoką płetwą",
-    shapes: [
-      path("M28 54 C32 12 62 12 72 56 Z", "blue"),
-      path("M70 62 L94 44 L94 80 Z", "blue"),
-      ellipse(44, 62, 30, 16, "blue"),
-      circle(24, 58, 3, "black", true),
-    ],
-  },
-  {
-    id: "ryba-okragla",
-    label: "okrągła ryba",
-    shapes: [
-      path("M70 50 L90 36 L90 64 Z", "yellow"),
-      circle(42, 50, 30, "yellow"),
-      circle(26, 44, 3.5, "black", true),
-      rect(44, 26, 6, 48, "orange", 2, true),
-    ],
-  },
-  {
-    id: "ryba-miecznik",
-    label: "ryba z długim nosem",
-    shapes: [
-      path("M26 47 L3 50 L26 56 Z", "navy"),
-      path("M76 52 L96 32 L90 52 L96 72 Z", "navy"),
-      ellipse(52, 52, 28, 14, "navy"),
-      circle(34, 49, 2.5, "white", true),
-    ],
-  },
-  {
-    id: "ryba-welon",
-    label: "ryba z dużym ogonem",
-    shapes: [
-      path("M54 50 C68 18 98 16 96 40 C92 50 92 50 96 60 C98 84 68 82 54 50 Z", "red"),
-      ellipse(34, 50, 24, 18, "red"),
-      circle(20, 46, 3, "black", true),
-    ],
-  },
-  {
-    id: "rekin",
-    label: "rekin",
-    shapes: [
-      path("M38 42 L52 16 L62 42 Z", "gray"),
-      path("M36 62 L26 80 L48 64 Z", "gray"),
-      path("M4 54 C20 36 60 34 78 46 L94 28 L90 54 L96 76 L78 62 C60 72 24 72 4 54 Z", "gray"),
-      path("M10 57 C28 67 56 67 74 59 C56 63 28 63 10 57 Z", "white", true),
-      circle(18, 50, 2.5, "black", true),
-      stroke("M28 48 V56 M33 48 V56", 1.4, "darkgray", true),
-    ],
-  },
-  {
-    id: "rozdymka",
-    label: "rozdymka",
-    shapes: [
-      path("M70 50 L94 34 L90 66 Z", "yellow"),
-      path(star(44, 50, 14, 36, 28), "yellow"),
-      circle(34, 42, 6, "white", true),
-      circle(33, 43, 3, "black", true),
-      ellipse(20, 56, 3, 2, "darkred", 0, true),
     ],
   },
 ];

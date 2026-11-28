@@ -7,7 +7,7 @@ import { SHEET_POSE_DATA } from "./pozy-z-arkuszy.data.ts";
 export const SHEET_POSE_FAMILIES: readonly ShadowFamily[] = SHEET_POSE_DATA.map((family) => ({
   id: family.id,
   label: family.label,
-  kind: "pozy",
+  level: "pozy",
   pictures: family.poses.map((pose): ShadowPicture => ({
     id: pose.id,
     label: pose.label,

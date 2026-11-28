@@ -8,7 +8,7 @@ import { useCardSettings } from "@/hooks/useCardSettings";
 import type { ShadowsSettings } from "@/lib/card-settings";
 import type { ShadowsCard } from "@/lib/shadows/card";
 import { shadowsEngine, shadowsSpec } from "@/lib/shadows/engine";
-import { SHADOW_RASTER_PATHS, shadowPictureById } from "@/lib/shadows/families";
+import { shadowPictureById } from "@/lib/shadows/families";
 import { SHADOWS_LEVELS, shadowsLevelById, type ShadowsLevelId } from "@/lib/shadows/levels";
 import {
   applySettings,
@@ -36,16 +36,7 @@ export default function ShadowsGenerator() {
   const levelId = memory.settings.level;
   const view = sheetView(sheet, shadowsSpec.contentKey(memory.settings));
 
-  // Load the poses' images as soon as level 4 is on (also on a visit that starts there), so Generuj and Drukuj never wait.
-  useEffect(() => {
-    if (levelId === "pozy") {
-      for (const path of SHADOW_RASTER_PATHS) {
-        new Image().src = path;
-      }
-    }
-  }, [levelId]);
-
-  // Levels 1–3 draw from many image families, so only the images of the card on the sheet are loaded ahead of Drukuj.
+  // Every level draws from many image families, so only the images of the card on the sheet are loaded ahead of Drukuj.
   const shownCard = view.verified?.card;
   useEffect(() => {
     for (const id of shownCard?.pictures ?? []) {

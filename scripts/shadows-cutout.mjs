@@ -4,7 +4,7 @@
 // Nie jest kodem produktu; uruchamia się ręcznie, gdy dochodzą nowe rysunki:
 //   node scripts/shadows-cutout.mjs <katalog z arkuszami koty.jpg, balwanki.jpg, rakiety.jpg, stracharze.jpg>
 // Pozy numeruje w kolejności czytania (wiersz po wierszu). `drop` pomija pozę z arkusza (np. psa z arkusza kotów),
-// `rotate` obraca pozę (stopnie, zgodnie z ruchem wskazówek), `noses` dorysowuje czubek rakiecie ze ściętym szczytem, `flip` odbija pozę w poziomie, `cuts` rozcina stykające się rysunki pionową linią [x, y0, y1] albo odcinkiem [x0, y0, x1, y1] (piksele arkusza).
+// `rotate` obraca pozę (stopnie, zgodnie z ruchem wskazówek), `noses` dorysowuje czubek rakiecie ze ściętym szczytem, `flip` odbija pozę w poziomie, `joins` łączy odcięte części rysunku, `cuts` rozcina stykające się rysunki pionową linią [x, y0, y1] albo odcinkiem [x0, y0, x1, y1] (piksele arkusza).
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { chromium } from "@playwright/test";
@@ -67,6 +67,23 @@ const FAMILY_SHEETS = [
   { family: "wieze", label: "wieże zamkowe", file: "14.jpg", drop: [], cuts: [] },
   { family: "drzewa", label: "drzewa", file: "15.jpg", drop: [], cuts: [] },
   { family: "roboty", label: "roboty", file: "16.jpg", drop: [], cuts: [[575, 947, 608, 993]], grow: 1 },
+  {
+    family: "pojazdy-specjalne",
+    label: "pojazdy specjalne",
+    file: "n1.jpg",
+    drop: [],
+    cuts: [],
+    joins: [[150, 550, 255, 550]],
+    floor: 0.025,
+  },
+  { family: "morskie-kawaii", label: "zwierzątka morskie", file: "n2.jpg", drop: [], cuts: [], floor: 0.025 },
+  { family: "zwierzatka", label: "zwierzątka", file: "n3.jpg", drop: [], cuts: [], floor: 0.025 },
+  { family: "psy", label: "psy", file: "n5.jpg", drop: [], cuts: [], floor: 0.025 },
+  { family: "autka", label: "autka", file: "n6.jpg", drop: [], cuts: [], floor: 0.025 },
+  { family: "ryby-tropikalne", label: "ryby tropikalne", file: "n7.jpg", drop: [], cuts: [], grow: 3, floor: 0.025 },
+  { family: "plaszczki", label: "płaszczki i skorupiaki", file: "n8.jpg", drop: [], cuts: [], floor: 0.025 },
+  { family: "morskie-wydluzone", label: "zwierzęta morskie", file: "n9.jpg", drop: [], cuts: [], floor: 0.025 },
+  { family: "chrzaszcze", label: "chrząszcze", file: "n10.jpg", drop: [], cuts: [], floor: 0.025 },
 ];
 const SHEETS = GROUP === "pozy" ? POSE_SHEETS : FAMILY_SHEETS;
 const DATA_FILE = GROUP === "pozy" ? "pozy-z-arkuszy.data.ts" : "rodziny-z-arkuszy.data.ts";
@@ -146,6 +163,15 @@ async function cutSheet(page, bytes, config) {
       const fg = new Uint8Array(W * H);
       for (let y = 0; y < H; y++)
         for (let x = 0; x < W; x++) if (!cut[y * W + x] && !isBg((y * W + x) * 4)) fg[y * W + x] = 1;
+      // `joins` [x0, y0, x1, y1]: łączy odcinkiem część rysunku odciętą białym wnętrzem (np. krzyż na białej karetce)
+      for (const [x0, y0, x1, y1] of config.joins ?? []) {
+        const steps = Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0));
+        for (let k = 0; k <= steps; k++) {
+          const x = Math.round(x0 + ((x1 - x0) * k) / steps);
+          const y = Math.round(y0 + ((y1 - y0) * k) / steps);
+          fg[y * W + x] = 1;
+        }
+      }
       const tmp = new Uint8Array(W * H);
       for (let y = 0; y < H; y++) {
         let run = 0;
@@ -451,7 +477,7 @@ for (const sheet of SHEETS) {
           GROUP === "pozy"
             ? Math.min(difference(kept[i].bits, kept[j].bits), difference(mirror(kept[i].bits), kept[j].bits))
             : difference(kept[i].bits, kept[j].bits);
-        if (d < FLOOR && (worst === null || d < worst.d)) worst = { i, j, d };
+        if (d < (sheet.floor ?? FLOOR) && (worst === null || d < worst.d)) worst = { i, j, d };
       }
     if (worst === null) break;
     dropped.push(kept[worst.j].source);

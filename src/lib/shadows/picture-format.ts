@@ -90,13 +90,17 @@ export interface ShadowPicture {
   raster?: RasterPicture;
 }
 
-export type ShadowFamilyKind = "warianty" | "rozne" | "pozy";
+/** The level (by id) at which a family is drawn: "sredni" is Poziom 2, "trudny" Poziom 3, "pozy" Poziom 4. */
+export type ShadowFamilyLevel = "sredni" | "trudny" | "pozy";
 
 export interface ShadowFamily {
   id: string;
   label: string;
-  /** "warianty": variants of one thing (level 3); "rozne": different things of a similar shape (level 2); "pozy": one thing in poses (level 4). */
-  kind: ShadowFamilyKind;
+  /**
+   * The level that draws six (five on Poziom 2) pictures of this family. It follows from how alike the family's
+   * shadows are (`familyDifficulty`, bands in levels.ts), not from what the pictures show; a test pins it.
+   */
+  level: ShadowFamilyLevel;
   pictures: readonly ShadowPicture[];
 }
 

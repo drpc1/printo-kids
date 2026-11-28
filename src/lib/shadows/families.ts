@@ -3,50 +3,41 @@ import { OWOCE, UBRANIA, WARZYWA, ZABAWKI, ZWIERZETA } from "./pictures/rozne.ts
 import { POSE_FAMILIES } from "./pictures/pozy.ts";
 import { SHEET_POSE_FAMILIES } from "./pictures/pozy-z-arkuszy.ts";
 import { SHEET_FAMILIES } from "./pictures/rodziny-z-arkuszy.ts";
-import { DOMKI, KUBKI, KWIATY, RYBY } from "./pictures/warianty.ts";
+import { DOMKI, KUBKI, KWIATY } from "./pictures/warianty.ts";
 
 /**
- * The catalog of the shadows card: families of variants of one thing (the hard level takes six of one) and families of
- * different things of a similar shape (the medium level takes five of one); the easy level takes four pictures from
- * four different families of either kind. Four families are vector drawings, the rest images cut from the author's sheets.
+ * The catalog of the shadows card. Every family has the level that draws it (Poziom 2, 3 or 4), chosen by how alike its
+ * shadows are (`familyDifficulty`, bands in levels.ts), not by what it shows; Poziom 1 takes one picture from each of
+ * four different families of any level. Some families are vector drawings, the rest images cut from the author's sheets.
  */
 export const SHADOW_FAMILIES: readonly ShadowFamily[] = [
-  { id: "kubki", label: "naczynia", kind: "warianty", pictures: KUBKI },
-  { id: "domki", label: "domy", kind: "warianty", pictures: DOMKI },
-  { id: "ryby", label: "ryby", kind: "warianty", pictures: RYBY },
-  { id: "kwiaty", label: "kwiaty", kind: "warianty", pictures: KWIATY },
-  { id: "owoce", label: "owoce", kind: "rozne", pictures: OWOCE },
-  { id: "warzywa", label: "warzywa", kind: "rozne", pictures: WARZYWA },
-  { id: "zwierzeta", label: "zwierzęta", kind: "rozne", pictures: ZWIERZETA },
-  { id: "ubrania", label: "ubrania", kind: "rozne", pictures: UBRANIA },
-  { id: "zabawki", label: "zabawki", kind: "rozne", pictures: ZABAWKI },
+  { id: "kubki", label: "naczynia", level: "pozy", pictures: KUBKI },
+  { id: "domki", label: "domy", level: "trudny", pictures: DOMKI },
+  { id: "kwiaty", label: "kwiaty", level: "sredni", pictures: KWIATY },
+  { id: "owoce", label: "owoce", level: "trudny", pictures: OWOCE },
+  { id: "warzywa", label: "warzywa", level: "trudny", pictures: WARZYWA },
+  { id: "zwierzeta", label: "zwierzęta", level: "sredni", pictures: ZWIERZETA },
+  { id: "ubrania", label: "ubrania", level: "sredni", pictures: UBRANIA },
+  { id: "zabawki", label: "zabawki", level: "sredni", pictures: ZABAWKI },
   ...SHEET_FAMILIES,
+  ...POSE_FAMILIES,
+  ...SHEET_POSE_FAMILIES,
 ];
 
-/** The families of poses (level 4); kept apart so levels 1–3 never draw them. */
-export const SHADOW_POSE_FAMILIES: readonly ShadowFamily[] = [...POSE_FAMILIES, ...SHEET_POSE_FAMILIES];
-
-/** Every picture of levels 1–3, in family order. */
+/** Every picture of the catalog, in family order. */
 export const SHADOW_PICTURES: readonly ShadowPicture[] = SHADOW_FAMILIES.flatMap((family) => family.pictures);
 
-/** Every pose of level 4. */
-export const SHADOW_POSE_PICTURES: readonly ShadowPicture[] = SHADOW_POSE_FAMILIES.flatMap((family) => family.pictures);
-
-/** The image and shadow files of the raster poses (level 4), so the page can load them before a card is drawn. */
-export const SHADOW_RASTER_PATHS: readonly string[] = SHADOW_POSE_PICTURES.flatMap((picture) =>
-  picture.raster === undefined ? [] : [picture.raster.image, picture.raster.shadow],
+const FAMILY_OF = new Map<string, ShadowFamily>(
+  SHADOW_FAMILIES.flatMap((family) => family.pictures.map((picture) => [picture.id, family] as const)),
 );
+const PICTURE_OF = new Map<string, ShadowPicture>(SHADOW_PICTURES.map((picture) => [picture.id, picture] as const));
 
-/** The picture or pose with this id, or undefined. */
+/** The picture with this id, or undefined. */
 export function shadowPictureById(id: string): ShadowPicture | undefined {
-  return (
-    SHADOW_PICTURES.find((picture) => picture.id === id) ?? SHADOW_POSE_PICTURES.find((picture) => picture.id === id)
-  );
+  return PICTURE_OF.get(id);
 }
 
-/** The family of the picture or pose with this id, or undefined. */
+/** The family of the picture with this id, or undefined. */
 export function familyOfPicture(id: string): ShadowFamily | undefined {
-  return [...SHADOW_FAMILIES, ...SHADOW_POSE_FAMILIES].find((family) =>
-    family.pictures.some((picture) => picture.id === id),
-  );
+  return FAMILY_OF.get(id);
 }

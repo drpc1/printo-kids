@@ -182,6 +182,6 @@ function poses(definition: PoseDefinition): ShadowPicture[] {
 export const POSE_FAMILIES: readonly ShadowFamily[] = POSE_DEFINITIONS.map((definition) => ({
   id: definition.id,
   label: definition.label,
-  kind: "pozy",
+  level: "pozy",
   pictures: poses(definition),
 }));
