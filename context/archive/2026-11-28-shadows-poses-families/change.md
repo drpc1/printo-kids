@@ -1,10 +1,10 @@
 ---
 change_id: shadows-poses-families
 title: Nowe rodziny póz Poziomu 4 karty Cienie
-status: impl_reviewed
+status: archived
 created: 2026-11-28
 updated: 2026-11-28
-archived_at: null
+archived_at: 2026-11-28T15:10:24Z
 ---
 
 ## Notes

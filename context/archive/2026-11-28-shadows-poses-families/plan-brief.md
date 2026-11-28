@@ -17,15 +17,15 @@ Poziom 4 losuje z dziewięciu rodzin; nowe pokazują oryginalne rysunki z czarny
 
 ## Key Decisions Made
 
-| Decision | Choice | Why (1 sentence) | Source |
-| --- | --- | --- | --- |
-| Obrazki | Oryginały z arkuszy jako PNG z przezroczystym tłem | Użytkowniczka odrzuciła przerysowanie | Plan |
-| Cień | Czarna kopia obrazka, porównanie z maski 64×64 z kanału alfa | Ten sam próg 0,025 co dla wektorów | Plan |
-| Maski | Liczone skryptem, zapisane jako dane w kodzie | Karta nic nie liczy z obrazków | Plan |
-| Koty | Druga rodzina, 7 póz z arkusza, więcej od użytkowniczki | Arkusz ma 7 kotów, nie rysuję nowych | Plan |
-| Liczba póz | Rodzina 6–8 póz zamiast sztywnych 8 | Poziom 4 bierze 6 | Plan |
-| PR | Jeden PR z czterema rodzinami | Decyzja użytkowniczki | Plan |
-| Kolejność | Arkusz kontrolny do akceptacji, potem kod | Wycięcia trzeba obejrzeć | Plan |
+| Decision   | Choice                                                       | Why (1 sentence)                      | Source |
+| ---------- | ------------------------------------------------------------ | ------------------------------------- | ------ |
+| Obrazki    | Oryginały z arkuszy jako PNG z przezroczystym tłem           | Użytkowniczka odrzuciła przerysowanie | Plan   |
+| Cień       | Czarna kopia obrazka, porównanie z maski 64×64 z kanału alfa | Ten sam próg 0,025 co dla wektorów    | Plan   |
+| Maski      | Liczone skryptem, zapisane jako dane w kodzie                | Karta nic nie liczy z obrazków        | Plan   |
+| Koty       | Druga rodzina, 7 póz z arkusza, więcej od użytkowniczki      | Arkusz ma 7 kotów, nie rysuję nowych  | Plan   |
+| Liczba póz | Rodzina 6–8 póz zamiast sztywnych 8                          | Poziom 4 bierze 6                     | Plan   |
+| PR         | Jeden PR z czterema rodzinami                                | Decyzja użytkowniczki                 | Plan   |
+| Kolejność  | Arkusz kontrolny do akceptacji, potem kod                    | Wycięcia trzeba obejrzeć              | Plan   |
 
 ## Scope
 
@@ -39,11 +39,11 @@ Poziom 4 losuje z dziewięciu rodzin; nowe pokazują oryginalne rysunki z czarny
 
 ## Phases at a Glance
 
-| Phase | What it delivers | Key risk |
-| --- | --- | --- |
-| 1. Wycinanie i maski | Skrypt, PNG obrazków i cieni, maski, arkusz kontrolny | Stykające się bałwanki, resztki tła |
-| 2. Karta z rastrami | Format, maska, rysowanie, preload, 4 rodziny, testy, PRD | Obrazki nie wczytane przy druku |
-| 3. Wydruk i przegląd | A4, e2e, impl-review | Cienie za podobne na papierze |
+| Phase                | What it delivers                                         | Key risk                            |
+| -------------------- | -------------------------------------------------------- | ----------------------------------- |
+| 1. Wycinanie i maski | Skrypt, PNG obrazków i cieni, maski, arkusz kontrolny    | Stykające się bałwanki, resztki tła |
+| 2. Karta z rastrami  | Format, maska, rysowanie, preload, 4 rodziny, testy, PRD | Obrazki nie wczytane przy druku     |
+| 3. Wydruk i przegląd | A4, e2e, impl-review                                     | Cienie za podobne na papierze       |
 
 **Prerequisites:** pliki arkuszy z sesji (nie w repo), akceptacja arkusza kontrolnego przed Fazą 2.
 **Estimated effort:** ~3 sesje, jeden PR.
