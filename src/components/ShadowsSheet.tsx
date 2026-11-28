@@ -75,14 +75,25 @@ function shapeElement(shape: ShadowShape, color: string, pad: number, key: strin
  * (the Christmas tree, a bear's ears on its head). Details go last with their own outline; a detail line (whiskers,
  * onion skin) is a plain line in its own color. The shadow is the body shapes in black, without details.
  */
-function PictureInField({ picture, field, shadow }: { picture: ShadowPicture; field: PictureField; shadow: boolean }) {
+export function PictureInField({
+  picture,
+  field,
+  shadow,
+  tagged = true,
+}: {
+  picture: ShadowPicture;
+  field: PictureField;
+  shadow: boolean;
+  /** Mark the group with `data-picture` (the shadows card does); a sheet that tags its own pictures turns it off. */
+  tagged?: boolean;
+}) {
   if (picture.raster !== undefined) {
     // A picture that is an image: the colored image, or its black copy for the shadow (see RasterPicture).
     return (
       <g
         transform={`translate(${field.x} ${field.y}) scale(${field.size / PICTURE_BOX})`}
-        data-picture={picture.id}
-        data-shadow={shadow ? "" : undefined}
+        data-picture={tagged ? picture.id : undefined}
+        data-shadow={tagged && shadow ? "" : undefined}
       >
         <image href={shadow ? picture.raster.shadow : picture.raster.image} width={PICTURE_BOX} height={PICTURE_BOX} />
       </g>
@@ -117,8 +128,8 @@ function PictureInField({ picture, field, shadow }: { picture: ShadowPicture; fi
   return (
     <g
       transform={`translate(${field.x} ${field.y}) scale(${field.size / PICTURE_BOX})`}
-      data-picture={picture.id}
-      data-shadow={shadow ? "" : undefined}
+      data-picture={tagged ? picture.id : undefined}
+      data-shadow={tagged && shadow ? "" : undefined}
     >
       {parts}
     </g>

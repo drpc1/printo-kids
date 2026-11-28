@@ -1,5 +1,6 @@
 import type { SudokuShapeId } from "../sudoku/shapes.ts";
 import { iconById } from "./icons.ts";
+import { MIN_PICTURE_SHADOW_DIFFERENCE, pictureCategoryOf, pictureShadowDifference } from "./pictures.ts";
 import { rulesFor, type OddOneOutLevel, type OddOneOutLevelId, type OddRule } from "./levels.ts";
 
 export type { OddRule } from "./levels.ts";
@@ -18,10 +19,15 @@ export interface OddItem {
   shape: SudokuShapeId | null;
   /** Id of the icon (`icons.ts`), null for a shape. */
   icon: string | null;
+  /**
+   * Id of a picture of the shadows catalog (`pictures.ts`), only in a category row; null or missing for a shape or an
+   * icon. Shown in color with colors on, as a black shadow without.
+   */
+  picture?: string | null;
   size: "big" | "small";
   /** Shapes in the group, 1 to 6. An icon is always 1. */
   count: number;
-  /** Null without colors, and always null for an icon (icons stay black). */
+  /** Null without colors, and always null for an icon or a picture (they take their own look). */
   crayon: OddCrayon | null;
 }
 
@@ -44,6 +50,9 @@ export interface OddOneOutCard {
 export function itemFeature(item: OddItem, feature: OddRule): string {
   switch (feature) {
     case "shape":
+      if (item.picture != null) {
+        return `picture:${item.picture}`;
+      }
       return item.icon === null ? (item.shape ?? "none") : `icon:${item.icon}`;
     case "size":
       return item.size;
@@ -52,6 +61,9 @@ export function itemFeature(item: OddItem, feature: OddRule): string {
     case "color":
       return item.crayon ?? "none";
     case "category":
+      if (item.picture != null) {
+        return `picture:${pictureCategoryOf(item.picture) ?? "unknown"}`;
+      }
       return item.icon === null ? "shape" : (iconById(item.icon)?.category ?? "unknown");
   }
 }
@@ -65,7 +77,7 @@ export function loners(items: readonly OddItem[], feature: OddRule): number[] {
 }
 
 const itemKey = (item: OddItem): string =>
-  [item.shape ?? "", item.icon ?? "", item.size, item.count, item.crayon ?? ""].join(",");
+  [item.shape ?? "", item.icon ?? "", item.picture ?? "", item.size, item.count, item.crayon ?? ""].join(",");
 
 /** A row as shown, in order. */
 export function rowKey(row: OddRow): string {
@@ -77,6 +89,13 @@ export function rowContentKey(row: OddRow): string {
   return `${row.rule}:${row.items.map(itemKey).sort().join("|")}`;
 }
 
+/** True when two of the pictures have shadows closer than the bar of the rule: black, they would read as one. */
+function hasSimilarShadows(ids: readonly string[]): boolean {
+  return ids.some((left, index) =>
+    ids.slice(index + 1).some((right) => pictureShadowDifference(left, right) < MIN_PICTURE_SHADOW_DIFFERENCE),
+  );
+}
+
 export type OddRowProblem =
   | "ambiguous-row"
   | "answer"
@@ -84,7 +103,9 @@ export type OddRowProblem =
   | "count-range"
   | "crayon-without-colors"
   | "crayon-missing"
-  | "category-row";
+  | "category-row"
+  | "mixed-sources"
+  | "similar-shadows";
 
 export type OddCardProblem =
   | OddRowProblem
@@ -123,18 +144,25 @@ export function oddOneOutRowProblems(row: OddRow, colors: boolean): readonly Odd
     if (item.count < MIN_COUNT || item.count > MAX_COUNT || !Number.isInteger(item.count)) {
       problems.add("count-range");
     }
-    // A picture is a shape or an icon, never both and never neither; an icon is one picture, not a group.
+    // An item is a shape, an icon or a picture of the catalog: exactly one. An icon and a picture are one item, not a group.
     const isIcon = item.icon !== null;
-    if (isIcon === (item.shape !== null) || (isIcon && (item.count !== 1 || iconById(item.icon ?? "") === undefined))) {
+    const isPicture = item.picture != null;
+    if ([item.shape !== null, isIcon, isPicture].filter(Boolean).length !== 1) {
+      problems.add("item-kind");
+    }
+    if (isIcon && (item.count !== 1 || iconById(item.icon ?? "") === undefined)) {
+      problems.add("item-kind");
+    }
+    if (isPicture && (item.count !== 1 || pictureCategoryOf(item.picture ?? "") === undefined)) {
       problems.add("item-kind");
     }
     if (!colors && item.crayon !== null) {
       problems.add("crayon-without-colors");
     }
-    if (colors && item.icon === null && item.crayon === null) {
+    if (colors && item.icon === null && item.picture == null && item.crayon === null) {
       problems.add("crayon-missing");
     }
-    if (item.icon !== null && item.crayon !== null) {
+    if ((item.icon !== null || item.picture != null) && item.crayon !== null) {
       problems.add("item-kind");
     }
   }
@@ -143,12 +171,24 @@ export function oddOneOutRowProblems(row: OddRow, colors: boolean): readonly Odd
     // n - 1 different icons of one category and one icon of another.
     const categories = items.map((item) => itemFeature(item, "category"));
     const counts = [...new Set(categories)].map((name) => categories.filter((other) => other === name).length);
-    const distinct = new Set(items.map((item) => item.icon)).size === items.length;
-    const shapes = items.some((item) => item.icon === null);
+    const pictures = items.filter((item) => item.picture != null);
+    const icons = items.filter((item) => item.icon !== null);
+    const distinct = new Set(items.map((item) => item.icon ?? item.picture)).size === items.length;
+    const shapes = pictures.length + icons.length !== items.length;
+    if (pictures.length > 0 && icons.length > 0) {
+      problems.add("mixed-sources");
+    }
+    if (
+      pictures.length === items.length &&
+      pictures.every((item) => pictureCategoryOf(item.picture ?? "") !== undefined) &&
+      hasSimilarShadows(pictures.map((item) => item.picture ?? ""))
+    ) {
+      problems.add("similar-shadows");
+    }
     if (shapes || !distinct || counts.length !== 2 || !counts.includes(1) || !counts.includes(items.length - 1)) {
       problems.add("category-row");
     }
-  } else if (items.some((item) => item.icon !== null)) {
+  } else if (items.some((item) => item.icon !== null || item.picture != null)) {
     problems.add("item-kind");
   }
 
