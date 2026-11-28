@@ -34,6 +34,11 @@ export const SHADOW_PICTURES: readonly ShadowPicture[] = SHADOW_FAMILIES.flatMap
 /** Every pose of level 4. */
 export const SHADOW_POSE_PICTURES: readonly ShadowPicture[] = SHADOW_POSE_FAMILIES.flatMap((family) => family.pictures);
 
+/** The image and shadow files of the raster poses (level 4), so the page can load them before a card is drawn. */
+export const SHADOW_RASTER_PATHS: readonly string[] = SHADOW_POSE_PICTURES.flatMap((picture) =>
+  picture.raster === undefined ? [] : [picture.raster.image, picture.raster.shadow],
+);
+
 /** The picture or pose with this id, or undefined. */
 export function shadowPictureById(id: string): ShadowPicture | undefined {
   return (

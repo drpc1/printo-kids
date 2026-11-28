@@ -221,23 +221,23 @@ Brak: profile i ostatnie parametry pamiętają poziom, nie obrazki.
 
 #### Automated
 
-- [x] 1.1 Skrypt wycina cztery rodziny bez błędu
-- [x] 1.2 Najmniejsza różnica cieni w każdej rodzinie ≥ 0,025, bez bliskich odbić
-- [x] 1.3 Każda rodzina ma co najmniej 6 póz
+- [x] 1.1 Skrypt wycina cztery rodziny bez błędu — 36542909
+- [x] 1.2 Najmniejsza różnica cieni w każdej rodzinie ≥ 0,025, bez bliskich odbić — 36542909
+- [x] 1.3 Każda rodzina ma co najmniej 6 póz — 36542909
 
 #### Manual
 
-- [x] 1.4 Użytkowniczka akceptuje arkusz kontrolny z wyciętymi pozami
-- [x] 1.5 Użytkowniczka ocenia liczbę póz w rodzinie kotów
+- [x] 1.4 Użytkowniczka akceptuje arkusz kontrolny z wyciętymi pozami — 36542909
+- [x] 1.5 Użytkowniczka ocenia liczbę póz w rodzinie kotów — 36542909
 
 ### Phase 2: Obrazki rastrowe na karcie
 
 #### Automated
 
-- [x] 2.1 npm test przechodzi
-- [x] 2.2 npm run lint przechodzi
-- [x] 2.3 npx astro check przechodzi
-- [x] 2.4 npm run depcruise przechodzi
+- [x] 2.1 npm test przechodzi — 36542909
+- [x] 2.2 npm run lint przechodzi — 36542909
+- [x] 2.3 npx astro check przechodzi — 36542909
+- [x] 2.4 npm run depcruise przechodzi — 36542909
 
 #### Manual
 
@@ -253,4 +253,4 @@ Brak: profile i ostatnie parametry pamiętają poziom, nie obrazki.
 #### Manual
 
 - [ ] 3.2 Karty Poziomu 4 z nowych rodzin drukują się jako jedna strona A4 z rozróżnialnymi cieniami
-- [ ] 3.3 Przegląd implementacji zakończony bez uwag blokujących
+- [x] 3.3 Przegląd implementacji zakończony bez uwag blokujących
