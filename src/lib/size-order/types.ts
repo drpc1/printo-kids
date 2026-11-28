@@ -2,7 +2,9 @@ import type { OddCrayon } from "../odd-one-out/rules.ts";
 import type { SudokuShapeId } from "../sudoku/shapes.ts";
 import type { SizeOrderLevel } from "./levels.ts";
 
-export type SizeOrderPicture = { kind: "icon"; id: string } | { kind: "shape"; id: SudokuShapeId };
+/** A row picture: an icon of "Który nie pasuje", a sudoku shape, or a drawing of the "Cienie" catalog (GitHub 499). */
+export type SizeOrderPicture =
+  { kind: "icon"; id: string } | { kind: "shape"; id: SudokuShapeId } | { kind: "drawing"; id: string };
 
 /** One row: a single picture in several sizes. */
 export interface SizeRow {

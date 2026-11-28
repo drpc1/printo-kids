@@ -108,7 +108,7 @@ function sheetSvg(levelIndex: number, colors: boolean, withCharacter: boolean): 
         parts.push(
           `<g transform="translate(${f(tx)} ${f(ty)}) scale(${k.toFixed(4)})">${icon.figures.map((fig) => figureSvg(fig, ink)).join("")}</g>`,
         );
-      } else {
+      } else if (row.picture.kind === "shape") {
         const d = sudokuShapePath(
           row.picture.id,
           slot.cx,

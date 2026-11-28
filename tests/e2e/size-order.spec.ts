@@ -92,9 +92,12 @@ test("Kolory keeps the same card and gives each row one crayon", async ({ page }
     }),
   );
   for (const row of crayons) {
-    expect(row.length).toBe(1);
+    // A drawing of the "Cienie" catalog keeps its own colors, so its row has no crayon of the row.
+    expect(row.length).toBeLessThanOrEqual(1);
   }
-  expect(new Set(crayons.map((row) => row[0])).size).toBe(crayons.length);
+  const used = crayons.flat();
+  expect(used.length).toBeGreaterThan(0);
+  expect(new Set(used).size).toBe(used.length);
 
   await page.getByRole("switch", { name: "Kolory" }).click();
   expect(await cardKey(sheet)).toBe(before);
@@ -105,12 +108,12 @@ test("without a character the instruction stands alone; with one it is in the sp
   await page.getByRole("button", { name: /^Postać:/ }).click();
   await page.getByRole("button", { name: "Brak" }).click();
   await expect(page.getByRole("button", { name: "Postać: Brak" })).toBeVisible();
-  await expect(sheet.locator("image")).toHaveCount(0);
+  await expect(sheet.locator("image:not([data-picture] image)")).toHaveCount(0);
   await expect(sheet.locator("text", { hasText: "Ponumeruj od najmniejszego" }).first()).toBeVisible();
 
   await page.getByRole("button", { name: /^Postać:/ }).click();
   await page.getByRole("button", { name: "Dinozaur" }).click();
-  await expect(sheet.locator("image")).toHaveCount(1);
+  await expect(sheet.locator("image:not([data-picture] image)")).toHaveCount(1);
 });
 
 test("the level and colors are remembered in the profile and the level is on the catalog badge", async ({
