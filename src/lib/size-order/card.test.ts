@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
 import { describe, test } from "node:test";
 import { ICONS } from "../odd-one-out/icons.ts";
+import { SHADOW_FAMILIES } from "../shadows/families.ts";
+import { drawingFamilyId } from "./drawings.ts";
 import { answerOf, sizeOrderCardKey, sizeOrderCardProblems, type SizeOrderCard } from "./card.ts";
 import { generateSizeOrderCard } from "./generate.ts";
 import { SIZE_ORDER_LEVELS, sizeOrderLevelById, type SizeOrderLevelId } from "./levels.ts";
@@ -64,6 +66,45 @@ void describe("sizeOrderCardProblems", () => {
     );
     assert.ok(codes(rows({ ...first, crayon: "gray" as never }, second, ...rest)).includes("unknown-crayon"));
     assert.ok(!codes(c).includes("unknown-crayon"));
+  });
+
+  void test("a card needs a drawing, and not two of one family", () => {
+    const c = card("sredni");
+    const noDrawing: SizeOrderCard = {
+      ...c,
+      rows: c.rows.map((row) =>
+        row.picture.kind === "drawing" ? { ...row, picture: { kind: "shape" as const, id: "star" as const } } : row,
+      ),
+    };
+    assert.ok(codes(noDrawing).includes("missing-drawing"));
+    const drawings = c.rows.filter((row) => row.picture.kind === "drawing");
+    assert.equal(drawings.length >= 1, true);
+    const family = SHADOW_FAMILIES.find((candidate) => candidate.id === drawingFamilyId(drawings[0].picture.id));
+    assert.ok(family && family.pictures.length >= 2);
+    const other = c.rows.find((row) => row.picture.kind !== "drawing");
+    assert.ok(other);
+    const sibling = family.pictures.find((p) => p.id !== drawings[0].picture.id);
+    assert.ok(sibling);
+    const twice: SizeOrderCard = {
+      ...c,
+      rows: c.rows.map((row) =>
+        row === other
+          ? {
+              ...row,
+              picture: {
+                kind: "drawing" as const,
+                id: sibling.id,
+              },
+            }
+          : row,
+      ),
+    };
+    assert.ok(codes(twice).includes("duplicate-family"));
+    const unknown: SizeOrderCard = {
+      ...c,
+      rows: c.rows.map((row, i) => (i === 0 ? { ...row, picture: { kind: "drawing" as const, id: "nope" } } : row)),
+    };
+    assert.ok(codes(unknown).includes("unknown-picture"));
   });
 
   void test("a card of shapes only misses an icon, a card of icons only misses a shape", () => {

@@ -1,4 +1,4 @@
-import { PictureInField } from "@/components/ShadowsSheet";
+import { PictureInField } from "@/components/ShadowPicture";
 import { shadowPictureById } from "@/lib/shadows/families";
 import { groupLayout, iconSize } from "@/lib/odd-one-out/layout";
 import { iconById, ICON_BOX, type IconFigure, type IconTone } from "@/lib/odd-one-out/icons";
@@ -39,7 +39,7 @@ export function OddOneOutPicture({
         picture={picture}
         field={{ x: cx - size / 2, y: cy - size / 2, size }}
         shadow={!colors}
-        tagged={false}
+        marked={false}
       />
     );
   }

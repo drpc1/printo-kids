@@ -4,6 +4,7 @@ import { ICONS } from "../odd-one-out/icons.ts";
 import { CHARACTER_CHOICES, characterContentLeft, characterContentRight } from "../sheet/character.ts";
 import { estimatedTextWidth, instructionLines, layoutSpeechBand, SPEECH_BAND } from "../sheet/speech.ts";
 import { generateSizeOrderCard } from "./generate.ts";
+import { DRAWING_IDS, drawingBounds } from "./drawings.ts";
 import { iconBounds, layoutSizeOrderSheet, pictureAspect } from "./layout.ts";
 import { SIZE_ORDER_LEVELS } from "./levels.ts";
 import { SIZE_ORDER_SHEET } from "./sheet.ts";
@@ -31,6 +32,15 @@ void describe("iconBounds", () => {
       assert.ok(b.x1 > b.x0 && b.y1 > b.y0, icon.id);
       assert.ok(pictureAspect({ kind: "icon", id: icon.id }));
     }
+  });
+
+  void test("every drawing of the catalog has a box and an aspect, an unknown one has none", () => {
+    for (const id of DRAWING_IDS) {
+      const b = drawingBounds(id);
+      assert.ok(b && b.x1 > b.x0 && b.y1 > b.y0, id);
+      assert.ok(pictureAspect({ kind: "drawing", id }), id);
+    }
+    assert.equal(pictureAspect({ kind: "drawing", id: "nope" }), null);
   });
 
   void test("a shape is square, an unknown icon has no aspect", () => {

@@ -1,6 +1,10 @@
 import { PlainInstruction } from "@/components/PlainInstruction";
+import { PictureInField } from "@/components/ShadowPicture";
 import { CharacterInstruction } from "@/components/SpeechBand";
 import { iconById, type IconFigure } from "@/lib/odd-one-out/icons";
+import { PICTURE_BOX } from "@/lib/shadows/picture-format";
+import { shadowPictureById } from "@/lib/shadows/families";
+import { drawingBounds } from "@/lib/size-order/drawings";
 import type { SizeOrderCard } from "@/lib/size-order/card";
 import { iconBounds, layoutSizeOrderSheet } from "@/lib/size-order/layout";
 import { SIZE_ORDER_SHEET } from "@/lib/size-order/sheet";
@@ -105,8 +109,39 @@ function IconPicture({
 }
 
 /**
+ * A drawing of the "Cienie" catalog as tall as `height` (its shadow's box), centred on `cx`, standing on `baseline`. With
+ * colors on it keeps its own colors, so the row's crayon does not touch it; with colors off it is its black shadow.
+ */
+function DrawingPicture({
+  drawingId,
+  cx,
+  baseline,
+  height,
+  colors,
+}: {
+  drawingId: string;
+  cx: number;
+  baseline: number;
+  height: number;
+  colors: boolean;
+}) {
+  const picture = shadowPictureById(drawingId);
+  const bounds = drawingBounds(drawingId);
+  if (picture === undefined || bounds === null) {
+    return null;
+  }
+  const factor = height / (bounds.y1 - bounds.y0);
+  const field = {
+    x: cx - ((bounds.x0 + bounds.x1) / 2) * factor,
+    y: baseline - bounds.y1 * factor,
+    size: PICTURE_BOX * factor,
+  };
+  return <PictureInField picture={picture} field={field} shadow={!colors} marked={false} />;
+}
+
+/**
  * The printed "Od najmniejszego" card: the instruction (the chosen character says it, or the plain line), then the
- * rows. A row is one picture in several sizes on a common baseline, each with an empty answer box under it. With
+ * rows. A row is one picture (icon, shape or drawing) in several sizes on a common baseline, each with an empty answer box under it. With
  * colors on a row has one crayon, so the color never says which picture is bigger. There is no answer on the sheet.
  * Every position comes from `layoutSizeOrderSheet`, the function the tests check.
  */
@@ -176,6 +211,14 @@ export function SizeOrderSheet({
                     baseline={rowLayout.baseline}
                     height={slot.height}
                     ink={ink}
+                  />
+                ) : row.picture.kind === "drawing" ? (
+                  <DrawingPicture
+                    drawingId={row.picture.id}
+                    cx={slot.cx}
+                    baseline={rowLayout.baseline}
+                    height={slot.height}
+                    colors={colors}
                   />
                 ) : (
                   <path

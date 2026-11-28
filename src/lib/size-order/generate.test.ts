@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, test } from "node:test";
 import { isOrdered, pictureKey, sizeOrderCardKey, sizeOrderCardProblems } from "./card.ts";
+import { drawingFamilyId } from "./drawings.ts";
 import { generateSizeOrderCard } from "./generate.ts";
 import { SIZE_ORDER_LEVELS } from "./levels.ts";
 
@@ -34,17 +35,32 @@ void describe("generateSizeOrderCard", () => {
       }
     });
 
-    void test(`${level.id}: icons and shapes are mixed, no picture twice, neighbouring rows in other crayons`, () => {
+    void test(`${level.id}: icons, shapes and drawings are mixed, no picture twice, no family twice, neighbouring rows in other crayons`, () => {
       for (const seed of SEEDS) {
         const card = generateSizeOrderCard(mulberry32(seed), level);
         assert.ok(card);
         const kinds = new Set(card.rows.map((row) => row.picture.kind));
-        assert.equal(kinds.size, 2, `seed ${seed}`);
+        assert.equal(kinds.size, 3, `seed ${seed}`);
+        const families = card.rows.flatMap((row) =>
+          row.picture.kind === "drawing" ? [drawingFamilyId(row.picture.id)] : [],
+        );
+        assert.equal(new Set(families).size, families.length, `seed ${seed}: a family twice`);
         assert.equal(new Set(card.rows.map((row) => pictureKey(row.picture))).size, level.rowCount);
         for (let i = 1; i < card.rows.length; i++) assert.notEqual(card.rows[i].crayon, card.rows[i - 1].crayon);
       }
     });
   }
+
+  void test("every source and many drawings turn up across cards", () => {
+    const level = SIZE_ORDER_LEVELS[1];
+    const seen = new Set<string>();
+    for (const seed of SEEDS) {
+      const card = generateSizeOrderCard(mulberry32(seed), level);
+      assert.ok(card);
+      for (const row of card.rows) if (row.picture.kind === "drawing") seen.add(row.picture.id);
+    }
+    assert.ok(seen.size >= 100, `${seen.size} different drawings in ${SEEDS.length} cards`);
+  });
 
   void test("the next card has another key", () => {
     const level = SIZE_ORDER_LEVELS[0];
