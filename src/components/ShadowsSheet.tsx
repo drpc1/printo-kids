@@ -76,6 +76,18 @@ function shapeElement(shape: ShadowShape, color: string, pad: number, key: strin
  * onion skin) is a plain line in its own color. The shadow is the body shapes in black, without details.
  */
 function PictureInField({ picture, field, shadow }: { picture: ShadowPicture; field: PictureField; shadow: boolean }) {
+  if (picture.raster !== undefined) {
+    // A picture that is an image: the colored image, or its black copy for the shadow (see RasterPicture).
+    return (
+      <g
+        transform={`translate(${field.x} ${field.y}) scale(${field.size / PICTURE_BOX})`}
+        data-picture={picture.id}
+        data-shadow={shadow ? "" : undefined}
+      >
+        <image href={shadow ? picture.raster.shadow : picture.raster.image} width={PICTURE_BOX} height={PICTURE_BOX} />
+      </g>
+    );
+  }
   const body = picture.shapes.filter((shape) => shape.detail !== true);
   const details = picture.shapes.filter((shape) => shape.detail === true);
   const parts = shadow

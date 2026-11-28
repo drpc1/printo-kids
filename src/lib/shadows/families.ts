@@ -1,6 +1,7 @@
 import type { ShadowFamily, ShadowPicture } from "./picture-format.ts";
 import { OWOCE, PTAKI, UBRANIA, WARZYWA, ZABAWKI, ZWIERZETA } from "./pictures/rozne.ts";
 import { POSE_FAMILIES } from "./pictures/pozy.ts";
+import { SHEET_POSE_FAMILIES } from "./pictures/pozy-z-arkuszy.ts";
 import { AUTA, DOMKI, DRZEWA, KLUCZE, KUBKI, KWIATY, RYBY } from "./pictures/warianty.ts";
 
 /**
@@ -25,13 +26,18 @@ export const SHADOW_FAMILIES: readonly ShadowFamily[] = [
 ];
 
 /** The families of poses (level 4); kept apart so levels 1–3 never draw them. */
-export const SHADOW_POSE_FAMILIES: readonly ShadowFamily[] = POSE_FAMILIES;
+export const SHADOW_POSE_FAMILIES: readonly ShadowFamily[] = [...POSE_FAMILIES, ...SHEET_POSE_FAMILIES];
 
 /** Every picture of levels 1–3, in family order. */
 export const SHADOW_PICTURES: readonly ShadowPicture[] = SHADOW_FAMILIES.flatMap((family) => family.pictures);
 
 /** Every pose of level 4. */
 export const SHADOW_POSE_PICTURES: readonly ShadowPicture[] = SHADOW_POSE_FAMILIES.flatMap((family) => family.pictures);
+
+/** The image and shadow files of the raster poses (level 4), so the page can load them before a card is drawn. */
+export const SHADOW_RASTER_PATHS: readonly string[] = SHADOW_POSE_PICTURES.flatMap((picture) =>
+  picture.raster === undefined ? [] : [picture.raster.image, picture.raster.shadow],
+);
 
 /** The picture or pose with this id, or undefined. */
 export function shadowPictureById(id: string): ShadowPicture | undefined {

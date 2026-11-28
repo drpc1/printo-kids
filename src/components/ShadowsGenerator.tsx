@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { CardPage } from "@/components/CardPage";
 import { CharacterChoiceControl } from "@/components/CharacterChoiceControl";
 import { LevelChoice } from "@/components/LevelChoice";
@@ -8,6 +8,7 @@ import { useCardSettings } from "@/hooks/useCardSettings";
 import type { ShadowsSettings } from "@/lib/card-settings";
 import type { ShadowsCard } from "@/lib/shadows/card";
 import { shadowsEngine, shadowsSpec } from "@/lib/shadows/engine";
+import { SHADOW_RASTER_PATHS } from "@/lib/shadows/families";
 import { SHADOWS_LEVELS, shadowsLevelById, type ShadowsLevelId } from "@/lib/shadows/levels";
 import {
   applySettings,
@@ -34,6 +35,15 @@ export default function ShadowsGenerator() {
   const memory = useCardSettings("cienie", visit, handleProfileSwitch);
   const levelId = memory.settings.level;
   const view = sheetView(sheet, shadowsSpec.contentKey(memory.settings));
+
+  // Load the poses' images as soon as level 4 is on (also on a visit that starts there), so Generuj and Drukuj never wait.
+  useEffect(() => {
+    if (levelId === "pozy") {
+      for (const path of SHADOW_RASTER_PATHS) {
+        new Image().src = path;
+      }
+    }
+  }, [levelId]);
 
   function handleGenerate(): void {
     setSheet(generateSheet(sheet, shadowsEngine, memory.settings, Math.random));

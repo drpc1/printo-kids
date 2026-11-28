@@ -1,4 +1,6 @@
 import assert from "node:assert/strict";
+import { existsSync } from "node:fs";
+import { resolve } from "node:path";
 import { describe, test } from "node:test";
 import {
   SHADOW_FAMILIES,
@@ -10,7 +12,7 @@ import {
 } from "./families.ts";
 import { shadowsLevelById } from "./levels.ts";
 import { PICTURE_BOX, PICTURE_COLORS } from "./picture-format.ts";
-import { MIN_SHADOW_DIFFERENCE, pathPolylines, shadowDifference, shadowMask, shapesMask } from "./raster.ts";
+import { MASK_SIZE, MIN_SHADOW_DIFFERENCE, pathPolylines, shadowDifference, shadowMask, shapesMask } from "./raster.ts";
 
 void describe("shadows catalog", () => {
   void test("seven families of variants and six of different things, 6–8 pictures each, at least 72 pictures", () => {
@@ -74,18 +76,40 @@ void describe("shadows catalog", () => {
     }
   });
 
-  void test("poses: five families of eight distinct poses, unique ids, a shadow each", () => {
-    assert.equal(SHADOW_POSE_FAMILIES.length, 5);
+  void test("poses: nine families of 6–8 distinct poses, unique ids, a shadow each", () => {
+    assert.equal(SHADOW_POSE_FAMILIES.length, 9);
     const ids = [...SHADOW_PICTURES, ...SHADOW_POSE_PICTURES].map((picture) => picture.id);
     assert.equal(new Set(ids).size, ids.length);
     for (const family of SHADOW_POSE_FAMILIES) {
       assert.equal(family.kind, "pozy");
-      assert.equal(family.pictures.length, 8, family.id);
+      assert.ok(family.pictures.length >= 6 && family.pictures.length <= 9, family.id);
       for (const picture of family.pictures) {
         assert.equal(shadowPictureById(picture.id), picture);
         assert.equal(familyOfPicture(picture.id), family);
-        assert.ok(picture.shapes.some((shape) => shape.detail !== true));
+        assert.ok(
+          picture.raster !== undefined || picture.shapes.some((shape) => shape.detail !== true),
+          `${picture.id} has a shadow`,
+        );
       }
+    }
+  });
+
+  void test("raster poses: the vector families keep eight poses, image files exist, masks are full-size and not empty", () => {
+    const vector = SHADOW_POSE_FAMILIES.filter((family) => family.pictures.every((p) => p.raster === undefined));
+    assert.equal(vector.length, 5);
+    for (const family of vector) assert.equal(family.pictures.length, 8, family.id);
+    const raster = SHADOW_POSE_PICTURES.filter((picture) => picture.raster !== undefined);
+    assert.ok(raster.length >= 24);
+    for (const picture of raster) {
+      assert.equal(picture.shapes.length, 0, picture.id);
+      const files = [picture.raster?.image ?? "", picture.raster?.shadow ?? ""];
+      for (const file of files) {
+        assert.ok(existsSync(resolve("public", file.slice(1))), `${picture.id}: ${file}`);
+      }
+      const mask = shadowMask(picture);
+      assert.equal(mask.length, MASK_SIZE * MASK_SIZE, picture.id);
+      const share = mask.filter(Boolean).length / mask.length;
+      assert.ok(share > 0.1 && share < 0.9, `${picture.id}: ${share.toFixed(2)}`);
     }
   });
 
