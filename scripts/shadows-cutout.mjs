@@ -101,6 +101,12 @@ const FAMILY_SHEETS = [
   },
   { family: "czapki", label: "czapki", file: "n12.jpg", drop: [], cuts: [], floor: 0.025 },
   { family: "buty", label: "buty", file: "n11.jpg", drop: [], cuts: [], floor: 0.025 },
+  { family: "astronauci", label: "astronauci", file: "n16.jpg", drop: [], cuts: [], floor: 0.025 },
+  { family: "pilkarze", label: "piłkarze", file: "n17.jpg", drop: [], cuts: [], floor: 0.025 },
+  { family: "baletnice", label: "baletnice", file: "n18.jpg", drop: [], cuts: [], floor: 0.025 },
+  { family: "rycerze", label: "rycerze", file: "n19.jpg", drop: [10], cuts: [], floor: 0.025 },
+  { family: "dziewczynki", label: "dziewczynki", file: "n20.jpg", drop: [], cuts: [], floor: 0.025 },
+  { family: "chlopcy", label: "chłopcy", file: "n21.jpg", drop: [], cuts: [], floor: 0.025 },
 ];
 const SHEETS = GROUP === "pozy" ? POSE_SHEETS : FAMILY_SHEETS;
 const DATA_FILE = GROUP === "pozy" ? "pozy-z-arkuszy.data.ts" : "rodziny-z-arkuszy.data.ts";
