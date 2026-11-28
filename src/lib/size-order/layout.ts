@@ -1,4 +1,5 @@
 import { iconById, type Icon } from "../odd-one-out/icons.ts";
+import { drawingBounds } from "./drawings.ts";
 import type { SizeOrderCard, SizeOrderPicture } from "./types.ts";
 import { sizeOrderLevelById, type SizeOrderLevel } from "./levels.ts";
 import { SIZE_ORDER_SHEET } from "./sheet.ts";
@@ -76,9 +77,13 @@ export function iconBounds(icon: Icon): Bounds {
   return b;
 }
 
-/** Width over height of a picture: a shape is square, an icon is as wide as its ink figures. Null for an unknown icon. */
+/** Width over height of a picture: a shape is square, an icon or drawing is as wide as its ink. Null if unknown. */
 export function pictureAspect(picture: SizeOrderPicture): number | null {
   if (picture.kind === "shape") return 1;
+  if (picture.kind === "drawing") {
+    const b = drawingBounds(picture.id);
+    return b === null ? null : (b.x1 - b.x0) / (b.y1 - b.y0);
+  }
   const icon = iconById(picture.id);
   if (icon === undefined) return null;
   const b = iconBounds(icon);

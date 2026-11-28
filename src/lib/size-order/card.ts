@@ -1,5 +1,6 @@
 import { ICONS } from "../odd-one-out/icons.ts";
 import { ODD_CRAYONS } from "../odd-one-out/rules.ts";
+import { drawingById, drawingFamilyId } from "./drawings.ts";
 import { SPEECH_BAND } from "../sheet/speech.ts";
 import { SUDOKU_SHAPES } from "../sudoku/shapes.ts";
 import { rowTallestMm, sizeOrderGeometry, smallestGapShare } from "./layout.ts";
@@ -62,11 +63,17 @@ export function sizeOrderCardProblems(card: SizeOrderCard, level: SizeOrderLevel
   if (new Set(keys).size !== keys.length) problems.push("duplicate-picture");
   if (!card.rows.some((row) => row.picture.kind === "icon")) problems.push("missing-icon");
   if (!card.rows.some((row) => row.picture.kind === "shape")) problems.push("missing-shape");
-  const known = card.rows.every((row) =>
-    row.picture.kind === "icon"
-      ? ICONS.some((icon) => icon.id === row.picture.id)
-      : (SUDOKU_SHAPES as readonly string[]).includes(row.picture.id),
+  if (!card.rows.some((row) => row.picture.kind === "drawing")) problems.push("missing-drawing");
+  const families = card.rows.flatMap((row) =>
+    row.picture.kind === "drawing" ? [drawingFamilyId(row.picture.id) ?? row.picture.id] : [],
   );
+  if (new Set(families).size !== families.length) problems.push("duplicate-family");
+  const known = card.rows.every((row) => {
+    const { kind, id } = row.picture;
+    if (kind === "icon") return ICONS.some((icon) => icon.id === id);
+    if (kind === "drawing") return drawingById(id) !== undefined;
+    return (SUDOKU_SHAPES as readonly string[]).includes(id);
+  });
   if (!known) problems.push("unknown-picture");
   if (card.rows.some((row, index) => index > 0 && row.crayon === card.rows[index - 1].crayon)) {
     problems.push("crayon-repeated");

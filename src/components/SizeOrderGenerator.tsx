@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { CardPage } from "@/components/CardPage";
 import { CharacterChoiceControl } from "@/components/CharacterChoiceControl";
 import { LevelChoice } from "@/components/LevelChoice";
@@ -15,6 +15,7 @@ import {
   sheetView,
   type SheetState,
 } from "@/lib/sheet-state";
+import { shadowPictureById } from "@/lib/shadows/families";
 import type { SizeOrderCard } from "@/lib/size-order/card";
 import { sizeOrderEngine, sizeOrderSpec } from "@/lib/size-order/engine";
 import { SIZE_ORDER_LEVELS, sizeOrderLevelById, type SizeOrderLevelId } from "@/lib/size-order/levels";
@@ -34,6 +35,19 @@ export default function SizeOrderGenerator() {
   const memory = useCardSettings("odnajmniejszego", visit, handleProfileSwitch);
   const { level: levelId, colors } = memory.settings;
   const view = sheetView(sheet, sizeOrderSpec.contentKey(memory.settings));
+
+  // A drawing may be an image (the colored one and its black shadow, which the Kolory switch swaps), so both are loaded
+  // ahead of Drukuj for the drawings of the card on the sheet.
+  const shownCard = view.verified?.card;
+  useEffect(() => {
+    for (const row of shownCard?.rows ?? []) {
+      const raster = row.picture.kind === "drawing" ? shadowPictureById(row.picture.id)?.raster : undefined;
+      if (raster !== undefined) {
+        new Image().src = raster.image;
+        new Image().src = raster.shadow;
+      }
+    }
+  }, [shownCard]);
 
   function handleGenerate(): void {
     setSheet(generateSheet(sheet, sizeOrderEngine, memory.settings, Math.random));
