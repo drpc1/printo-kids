@@ -4,11 +4,11 @@
 import type { ShadowFamily, ShadowFamilyLevel, ShadowPicture } from "../picture-format.ts";
 import { SHEET_POSE_DATA } from "./pozy-z-arkuszy.data.ts";
 
-/** Their level follows from the measure of their shadows (levels.ts), like every family. */
+/** Their level follows from the measures of shadow and look (levels.ts `familyLevelOf`), like every family. */
 const LEVEL_OF: Readonly<Record<string, ShadowFamilyLevel>> = {
   rakiety: "trudny",
   balwanki: "trudny",
-  stracharze: "sredni",
+  stracharze: "trudny",
   koty: "sredni",
 };
 
