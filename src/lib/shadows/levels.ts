@@ -34,7 +34,7 @@ const HARD_MIN_SHADOW_DIFFERENCE = 0.025;
  * pictures): below `pozy` it is Poziom 4, below `trudny` Poziom 3, otherwise Poziom 2. The cuts sit in the gaps of the
  * measured catalog (PRD "Karta „Cienie””, decision 2026-11-28).
  */
-export const FAMILY_LEVEL_CUTS = { pozy: 0.14, trudny: 0.26 } as const;
+export const FAMILY_LEVEL_CUTS = { pozy: 0.15, trudny: 0.26 } as const;
 
 /** The level a family with this `familyDifficulty` belongs to. */
 export function levelOfDifficulty(difficulty: number): "sredni" | "trudny" | "pozy" {

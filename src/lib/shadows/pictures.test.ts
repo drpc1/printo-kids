@@ -18,8 +18,8 @@ void describe("shadows catalog", () => {
   void test("families of every level, 6–13 pictures each, at least 300 pictures", () => {
     const byLevel = (level: string) => SHADOW_FAMILIES.filter((family) => family.level === level).length;
     assert.equal(byLevel("sredni"), 11);
-    assert.equal(byLevel("trudny"), 19);
-    assert.equal(byLevel("pozy"), 11);
+    assert.equal(byLevel("trudny"), 22);
+    assert.equal(byLevel("pozy"), 13);
     for (const family of SHADOW_FAMILIES) {
       assert.ok(family.pictures.length >= 6 && family.pictures.length <= 13, family.id);
     }
@@ -94,7 +94,7 @@ void describe("shadows catalog", () => {
   });
 
   void test("every family is at the level its measure gives (the cuts of levels.ts)", () => {
-    assert.deepEqual(FAMILY_LEVEL_CUTS, { pozy: 0.14, trudny: 0.26 });
+    assert.deepEqual(FAMILY_LEVEL_CUTS, { pozy: 0.15, trudny: 0.26 });
     for (const family of SHADOW_FAMILIES) {
       const difficulty = familyDifficulty(family);
       assert.equal(family.level, levelOfDifficulty(difficulty), `${family.id}: ${difficulty.toFixed(3)}`);
