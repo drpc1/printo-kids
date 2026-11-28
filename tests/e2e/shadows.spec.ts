@@ -109,12 +109,12 @@ test("without a character the instruction stands alone; with one it is in the sp
   await page.getByRole("button", { name: /^Postać:/ }).click();
   await page.getByRole("button", { name: "Brak" }).click();
   await expect(page.getByRole("button", { name: "Postać: Brak" })).toBeVisible();
-  await expect(sheet.locator("image")).toHaveCount(0);
+  await expect(sheet.locator("image:not([data-picture] image)")).toHaveCount(0);
   await expect(sheet.locator("text", { hasText: "Połącz każdy obrazek" }).first()).toBeVisible();
 
   await page.getByRole("button", { name: /^Postać:/ }).click();
   await page.getByRole("button", { name: "Dinozaur" }).click();
-  await expect(sheet.locator("image")).toHaveCount(1);
+  await expect(sheet.locator("image:not([data-picture] image)")).toHaveCount(1);
   await expect(sheet.locator("[data-row]")).toHaveCount(4);
 });
 

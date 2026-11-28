@@ -8,7 +8,7 @@ import { useCardSettings } from "@/hooks/useCardSettings";
 import type { ShadowsSettings } from "@/lib/card-settings";
 import type { ShadowsCard } from "@/lib/shadows/card";
 import { shadowsEngine, shadowsSpec } from "@/lib/shadows/engine";
-import { SHADOW_RASTER_PATHS } from "@/lib/shadows/families";
+import { SHADOW_RASTER_PATHS, shadowPictureById } from "@/lib/shadows/families";
 import { SHADOWS_LEVELS, shadowsLevelById, type ShadowsLevelId } from "@/lib/shadows/levels";
 import {
   applySettings,
@@ -44,6 +44,18 @@ export default function ShadowsGenerator() {
       }
     }
   }, [levelId]);
+
+  // Levels 1–3 draw from many image families, so only the images of the card on the sheet are loaded ahead of Drukuj.
+  const shownCard = view.verified?.card;
+  useEffect(() => {
+    for (const id of shownCard?.pictures ?? []) {
+      const raster = shadowPictureById(id)?.raster;
+      if (raster !== undefined) {
+        new Image().src = raster.image;
+        new Image().src = raster.shadow;
+      }
+    }
+  }, [shownCard]);
 
   function handleGenerate(): void {
     setSheet(generateSheet(sheet, shadowsEngine, memory.settings, Math.random));

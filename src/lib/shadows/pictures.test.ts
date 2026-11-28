@@ -15,13 +15,32 @@ import { PICTURE_BOX, PICTURE_COLORS } from "./picture-format.ts";
 import { MASK_SIZE, MIN_SHADOW_DIFFERENCE, pathPolylines, shadowDifference, shadowMask, shapesMask } from "./raster.ts";
 
 void describe("shadows catalog", () => {
-  void test("seven families of variants and six of different things, 6–8 pictures each, at least 72 pictures", () => {
-    assert.equal(SHADOW_FAMILIES.filter((family) => family.kind === "warianty").length, 7);
-    assert.equal(SHADOW_FAMILIES.filter((family) => family.kind === "rozne").length, 6);
+  void test("seventeen families of variants and seven of different things, 6–13 pictures each, at least 150 pictures", () => {
+    assert.equal(SHADOW_FAMILIES.filter((family) => family.kind === "warianty").length, 17);
+    assert.equal(SHADOW_FAMILIES.filter((family) => family.kind === "rozne").length, 7);
     for (const family of SHADOW_FAMILIES) {
-      assert.ok(family.pictures.length >= 6 && family.pictures.length <= 8, family.id);
+      assert.ok(family.pictures.length >= 6 && family.pictures.length <= 13, family.id);
     }
-    assert.ok(SHADOW_PICTURES.length >= 72);
+    assert.ok(SHADOW_PICTURES.length >= 150);
+  });
+
+  void test("sheet families of levels 1–3: images, files exist, masks full-size, vector families keep their drawings", () => {
+    const sheet = SHADOW_FAMILIES.filter((family) => family.pictures.every((picture) => picture.raster !== undefined));
+    assert.equal(sheet.length, 15);
+    assert.deepEqual(
+      SHADOW_FAMILIES.filter((family) => !sheet.includes(family)).map((family) => family.id),
+      ["kubki", "domki", "ryby", "kwiaty", "owoce", "warzywa", "zwierzeta", "ubrania", "zabawki"],
+    );
+    for (const picture of sheet.flatMap((family) => family.pictures)) {
+      assert.equal(picture.shapes.length, 0, picture.id);
+      for (const file of [picture.raster?.image ?? "", picture.raster?.shadow ?? ""]) {
+        assert.ok(existsSync(resolve("public", file.slice(1))), `${picture.id}: ${file}`);
+      }
+      const mask = shadowMask(picture);
+      assert.equal(mask.length, MASK_SIZE * MASK_SIZE, picture.id);
+      const share = mask.filter(Boolean).length / mask.length;
+      assert.ok(share > 0.1 && share < 0.9, `${picture.id}: ${share.toFixed(2)}`);
+    }
   });
 
   void test("ids are unique and every picture belongs to one family", () => {
@@ -34,7 +53,7 @@ void describe("shadows catalog", () => {
   });
 
   void test("shapes use the palette, absolute path commands and stay in the box", () => {
-    for (const picture of SHADOW_PICTURES) {
+    for (const picture of SHADOW_PICTURES.filter((candidate) => candidate.raster === undefined)) {
       assert.ok(
         picture.shapes.some((shape) => shape.detail !== true),
         `${picture.id} has a shadow`,
