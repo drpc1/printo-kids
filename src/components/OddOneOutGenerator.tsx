@@ -205,6 +205,7 @@ function OddOneOutSheet({
                   cy={rowLayout.slots[itemIndex].cy}
                   slot={sheet.slot}
                   scale={item.size === "small" ? smallScale : 1}
+                  colors={card.colors}
                 />
               </g>
             ))}

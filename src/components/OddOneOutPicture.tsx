@@ -1,3 +1,5 @@
+import { PictureInField } from "@/components/ShadowPicture";
+import { shadowPictureById } from "@/lib/shadows/families";
 import { groupLayout, iconSize } from "@/lib/odd-one-out/layout";
 import { iconById, ICON_BOX, type IconFigure, type IconTone } from "@/lib/odd-one-out/icons";
 import type { OddItem } from "@/lib/odd-one-out/rules";
@@ -16,13 +18,31 @@ export function OddOneOutPicture({
   cy,
   slot,
   scale,
+  colors,
 }: {
   item: OddItem;
   cx: number;
   cy: number;
   slot: number;
   scale: number;
+  /** Colors on: a picture of the shadows catalog shows in color; off, as its black shadow. */
+  colors: boolean;
 }) {
+  if (item.picture != null) {
+    const picture = shadowPictureById(item.picture);
+    if (picture === undefined) {
+      return null;
+    }
+    const size = iconSize(slot, scale);
+    return (
+      <PictureInField
+        picture={picture}
+        field={{ x: cx - size / 2, y: cy - size / 2, size }}
+        shadow={!colors}
+        marked={false}
+      />
+    );
+  }
   if (item.icon !== null) {
     return <IconPicture iconId={item.icon} cx={cx} cy={cy} size={iconSize(slot, scale)} />;
   }

@@ -1,6 +1,12 @@
 import { pick, shuffle } from "../sequence/random.ts";
 import { SUDOKU_SHAPES_4 } from "../sudoku/shapes.ts";
 import { ICON_CATEGORIES, iconsOfCategory, type Icon } from "./icons.ts";
+import {
+  MIN_PICTURE_SHADOW_DIFFERENCE,
+  PICTURE_CATEGORIES,
+  picturesOfCategory,
+  pictureShadowDifference,
+} from "./pictures.ts";
 import { rulesFor, type OddOneOutLevel, type OddRule } from "./levels.ts";
 import {
   loners,
@@ -39,7 +45,56 @@ function plainItem(): OddItem {
   return { shape: "circle", icon: null, size: "big", count: 1, crayon: null };
 }
 
-function categoryRow(random: () => number, level: OddOneOutLevel, odd: number): OddItem[] {
+/**
+ * `count` pictures of a category in random order whose shadows all differ from each other and from `chosen` by the bar
+ * of the rule, or null when the category cannot give that many.
+ */
+function distinctPictures(
+  random: () => number,
+  category: (typeof PICTURE_CATEGORIES)[number],
+  count: number,
+  chosen: readonly string[],
+): string[] | null {
+  const taken: string[] = [];
+  for (const picture of shuffle(random, [...picturesOfCategory(category.id)])) {
+    const apart = [...chosen, ...taken].every(
+      (other) => pictureShadowDifference(picture.id, other) >= MIN_PICTURE_SHADOW_DIFFERENCE,
+    );
+    if (apart) {
+      taken.push(picture.id);
+      if (taken.length === count) {
+        return taken;
+      }
+    }
+  }
+  return null;
+}
+
+/** A category row of pictures of the shadows catalog: n - 1 from one category, one from another. */
+function pictureCategoryRow(random: () => number, level: OddOneOutLevel, odd: number): OddItem[] | null {
+  const [major, minor] = shuffle(random, [...PICTURE_CATEGORIES]);
+  const many = distinctPictures(random, major, level.itemCount - 1, []);
+  const one = many === null ? null : distinctPictures(random, minor, 1, many);
+  if (many === null || one === null) {
+    return null;
+  }
+  let next = 0;
+  const sizes = level.distractors > 0 ? inPairs(random, SIZES, level.itemCount) : null;
+  return Array.from({ length: level.itemCount }, (_, index) => ({
+    shape: null,
+    icon: null,
+    picture: index === odd ? one[0] : many[next++],
+    size: sizes === null ? "big" : sizes[index],
+    count: 1,
+    crayon: null,
+  }));
+}
+
+function categoryRow(random: () => number, level: OddOneOutLevel, odd: number): OddItem[] | null {
+  // The row is all icons or all pictures, never both: a different look would point at one picture by itself.
+  if (random() < 0.5) {
+    return pictureCategoryRow(random, level, odd);
+  }
   const [major, minor] = shuffle(random, [...ICON_CATEGORIES]);
   const many = shuffle(random, [...iconsOfCategory(major)]).slice(0, level.itemCount - 1);
   const one: Icon = iconsOfCategory(minor)[pick(random, iconsOfCategory(minor).length)];
@@ -103,6 +158,9 @@ function drawRow(random: () => number, level: OddOneOutLevel, rule: OddRule, col
   for (let attempt = 0; attempt < MAX_ROW_ATTEMPTS; attempt += 1) {
     const odd = pick(random, level.itemCount);
     const items = rule === "category" ? categoryRow(random, level, odd) : shapeRow(random, level, rule, colors, odd);
+    if (items === null) {
+      continue;
+    }
     const row: OddRow = { rule, items, answer: odd };
     if (loners(items, rule)[0] === odd && oddOneOutRowProblems(row, colors).length === 0) {
       return row;
