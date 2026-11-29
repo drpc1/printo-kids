@@ -1,7 +1,7 @@
 /* eslint-disable -- one-off asset script, not part of the app */
 // Źródłowe PNG wydarzeń (context/ideas/postacie/) mają czarne, nieprzezroczyste tło (kanał alfa zniknął przy zapisie).
 // Skrypt: tło = czarne piksele połączone z krawędzią (flood fill), reszta zostaje; potem kadr do obrysu,
-// skala na wysokość 320 px (węższa niż 400 px), wyśrodkowanie w poziomie, obrys y 96–415 na kwadracie 512.
+// skala na wysokość 320 px (węższa niż 372 px, żeby dymek polecenia mieścił się obok), wyśrodkowanie w poziomie, obrys y 96–415 na kwadracie 512.
 // Użycie: node context/changes/events-characters/normalize.mjs <id> [<id> ...]  (id jak nazwa pliku PNG)
 import { fileURLToPath, URL } from "node:url";
 import sharp from "sharp";
@@ -65,7 +65,7 @@ for (const id of process.argv.slice(2)) {
     .toBuffer();
   const cw = maxX - minX + 1,
     ch = maxY - minY + 1;
-  const scale = Math.min(320 / ch, 400 / cw);
+  const scale = Math.min(320 / ch, 372 / cw);
   const tw = Math.round(cw * scale),
     th = Math.round(ch * scale);
   const resized = await sharp(crop).resize(tw, th, { kernel: "lanczos3" }).toBuffer();

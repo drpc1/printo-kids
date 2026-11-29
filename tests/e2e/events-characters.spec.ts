@@ -82,4 +82,40 @@ test.describe("Event characters", () => {
       page.getByRole("img", { name: "Symetria" }).locator('image[href="/characters/zajaczek.webp"]'),
     ).toHaveCount(1);
   });
+
+  test("on 20 May the list has Mama and Miś z balonem after the spring characters", async ({ page }) => {
+    await page.clock.setFixedTime(new Date(2027, 4, 20, 12, 0, 0));
+    await openWith(page, "none");
+    const labels = await listLabels(page);
+    expect(labels.slice(0, 6)).toEqual(["Brak", "Bocian", "Motyl", "Pszczółka", "Mama", "Miś z balonem"]);
+    await expect(page.getByRole("dialog").locator('[data-slot="separator"]')).toHaveCount(1);
+  });
+
+  test("on 25 October the list has Duszek, Nietoperz and Pająk na nitce, and a pick speaks the instruction", async ({
+    page,
+  }) => {
+    await page.clock.setFixedTime(new Date(2026, 9, 25, 12, 0, 0));
+    await openWith(page, "none");
+    const labels = await listLabels(page);
+    expect(labels.slice(0, 7)).toEqual(["Brak", "Jeż", "Lis", "Wiewiórka", "Duszek", "Nietoperz", "Pająk na nitce"]);
+    await page.getByRole("dialog").getByRole("button", { name: "Duszek" }).click();
+    await page.getByRole("button", { name: "Generuj" }).click();
+    await expect(
+      page.getByRole("img", { name: "Symetria" }).locator('image[href="/characters/duszek.webp"]'),
+    ).toHaveCount(1);
+  });
+
+  test("on 1 September the list has Sowa and both characters with a backpack, on 1 July none of the events", async ({
+    page,
+  }) => {
+    await page.clock.setFixedTime(new Date(2026, 8, 1, 12, 0, 0));
+    await openWith(page, "none");
+    let labels = await listLabels(page);
+    expect(labels).toEqual(expect.arrayContaining(["Sowa", "Dziecko z plecakiem", "Dziewczynka z plecakiem"]));
+    await page.keyboard.press("Escape");
+    await page.clock.setFixedTime(new Date(2027, 6, 1, 12, 0, 0));
+    await openWith(page, "none");
+    labels = await listLabels(page);
+    expect(labels).toEqual(expect.not.arrayContaining(["Sowa", "Mama", "Tata", "Duszek"]));
+  });
 });

@@ -223,11 +223,11 @@ Brak: katalog zostaje pełny niezależnie od daty, więc zapisane id czytają si
 
 #### Automated
 
-- [ ] 2.1 Testy jednostkowe: `npm test`
-- [ ] 2.2 Lint: `npm run lint`
-- [ ] 2.3 Typy: `npx astro check`
-- [ ] 2.4 Build: `npm run build`
-- [ ] 2.5 Playwright (postacie, „Jak to działa”) z `E2E_PORT` na wolnym porcie
+- [x] 2.1 Testy jednostkowe: `npm test` — 22f62ab3
+- [x] 2.2 Lint: `npm run lint` — 22f62ab3
+- [x] 2.3 Typy: `npx astro check` — 22f62ab3
+- [x] 2.4 Build: `npm run build` — 22f62ab3
+- [x] 2.5 Playwright (postacie, „Jak to działa”) z `E2E_PORT` na wolnym porcie
 
 #### Manual
 
