@@ -1,6 +1,6 @@
 import { PictureInField } from "@/components/ShadowPicture";
 import { shadowPictureById } from "@/lib/shadows/families";
-import { groupLayout, iconSize } from "@/lib/odd-one-out/layout";
+import { groupLayout, iconSize, shapeDrawSize } from "@/lib/odd-one-out/layout";
 import { iconById, ICON_BOX, type IconFigure, type IconTone } from "@/lib/odd-one-out/icons";
 import type { OddItem } from "@/lib/odd-one-out/rules";
 import { ODD_ONE_OUT_SHEET } from "@/lib/odd-one-out/sheet";
@@ -59,7 +59,12 @@ export function OddOneOutPicture({
       {group.points.map((point, index) => (
         <path
           key={index}
-          d={sudokuShapePath(item.shape ?? "circle", cx + point.x, cy + point.y, group.unit)}
+          d={sudokuShapePath(
+            item.shape ?? "circle",
+            cx + point.x,
+            cy + point.y,
+            shapeDrawSize(item.shape ?? "circle", group.unit),
+          )}
           fill={item.crayon === null ? "var(--card)" : `var(--symmetry-${item.crayon})`}
           stroke="var(--foreground)"
           strokeWidth={strokeWidth}
