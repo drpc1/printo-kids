@@ -11,8 +11,12 @@ import { CardExhausted, type CardEngine, type CardKindId } from "./card-contract
 import type { CardSettingsOf, SudokuCardSettings } from "./card-settings.ts";
 import { CARD_KINDS } from "./cards.ts";
 import { CLOCK_LEVELS, CLOCK_MODE_IDS } from "./clock/levels.ts";
+import { CODING_LEVELS, CODING_MODE_IDS } from "./coding/levels.ts";
 import { COPY_DRAWING_LEVELS } from "./copy-drawing/levels.ts";
 import { DICTATION_LEVELS } from "./dictation/levels.ts";
+import { SIZE_ORDER_LEVELS } from "./size-order/levels.ts";
+import { NUMBER_MAZE_LEVELS } from "./number-maze/levels.ts";
+import { SHADOWS_LEVELS } from "./shadows/levels.ts";
 import { MATH_CROSSWORD_LEVELS } from "./math-crossword/levels.ts";
 import { LEVELS } from "./maze/levels.ts";
 import { MONEY_CURRENCY_IDS } from "./money/currencies.ts";
@@ -313,6 +317,55 @@ const INVENTORY: Inventory = {
       { level: "poziom1", mode: "polacz", h24: false },
       { level: "poziom1", mode: "odczytaj", h24: true },
     ],
+    decoration: [],
+  },
+  // The level and the mode both lay out the card; nothing is decoration.
+  kodowanie: {
+    settingsList: CODING_LEVELS.flatMap((level) => CODING_MODE_IDS.map((mode) => ({ level: level.id, mode }))),
+    label: (settings) => `${settings.level}/${settings.mode}`,
+    mayExhaust: () => false,
+    usesPreviousKey: true,
+    base: { level: "poziom1", mode: "zapisz" },
+    content: [
+      { level: "poziom2", mode: "zapisz" },
+      { level: "poziom1", mode: "wykonaj" },
+    ],
+    decoration: [],
+  },
+  // Only the level lays out the card; the colors are one crayon per row and stay decoration.
+  odnajmniejszego: {
+    settingsList: SIZE_ORDER_LEVELS.flatMap((level) => [
+      { level: level.id, colors: false },
+      { level: level.id, colors: true },
+    ]),
+    label: (settings) => `${settings.level}/${String(settings.colors)}`,
+    mayExhaust: () => false,
+    usesPreviousKey: true,
+    base: { level: "latwy", colors: false },
+    content: [
+      { level: "sredni", colors: false },
+      { level: "trudny", colors: false },
+    ],
+    decoration: [{ level: "latwy", colors: true }],
+  },
+  // The level is the only setting and lays out the card; the card has no colors and no "Pokaż rozwiązanie".
+  liczby: {
+    settingsList: NUMBER_MAZE_LEVELS.map((level) => ({ level: level.id })),
+    label: (settings) => settings.level,
+    mayExhaust: () => false,
+    usesPreviousKey: true,
+    base: { level: "poziom1" },
+    content: [{ level: "poziom2" }, { level: "poziom6" }],
+    decoration: [],
+  },
+  // The level is the only setting and lays out the card; the pictures are always in color and there is no category.
+  cienie: {
+    settingsList: SHADOWS_LEVELS.map((level) => ({ level: level.id })),
+    label: (settings) => settings.level,
+    mayExhaust: () => false,
+    usesPreviousKey: true,
+    base: { level: "latwy" },
+    content: [{ level: "sredni" }, { level: "trudny" }],
     decoration: [],
   },
 };

@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { CharacterChoiceControl } from "@/components/CharacterChoiceControl";
 import { LevelChoice } from "@/components/LevelChoice";
+import { PlainInstruction } from "@/components/PlainInstruction";
 import { CharacterInstruction } from "@/components/SpeechBand";
 import { CardPage } from "@/components/CardPage";
 import { SettingToggle } from "@/components/SettingToggle";
@@ -22,6 +23,8 @@ import { layoutSequenceSheet } from "@/lib/sequence/layout";
 import { SEQUENCE_LEVELS, sequenceLevelById, type SequenceLevelId } from "@/lib/sequence/levels";
 import { SEQUENCE_SHEET } from "@/lib/sequence/sheet";
 import { sequenceShapeOutline } from "@/lib/sequence/shapes";
+import { sequencePlainInstruction } from "@/lib/sheet/card-instructions";
+import { layoutPlainInstruction } from "@/lib/sheet/plain-instruction";
 import { instructionBoxHeight } from "@/lib/sheet/speech";
 import { cn } from "@/lib/utils";
 
@@ -147,7 +150,8 @@ function SequenceSheet({
   characterId: string;
   characterSrc: string | null;
 }) {
-  const instructionHeight = instructionBoxHeight(characterSrc !== null, SEQUENCE_SHEET.instructionSize);
+  const plain = layoutPlainInstruction(sequencePlainInstruction());
+  const instructionHeight = instructionBoxHeight(characterSrc !== null, plain.height);
   const sheet = layoutSequenceSheet({
     pageWidth: SEQUENCE_SHEET.pageWidth,
     pageHeight: SEQUENCE_SHEET.pageHeight,
@@ -183,17 +187,7 @@ function SequenceSheet({
           text={SEQUENCE_SHEET.instructionText}
         />
       ) : (
-        <text
-          x={sheet.instruction.x}
-          y={sheet.instruction.y}
-          fill="var(--foreground)"
-          fontFamily="ui-sans-serif, system-ui, sans-serif"
-          fontSize={SEQUENCE_SHEET.instructionSize}
-          textAnchor="middle"
-          dominantBaseline="middle"
-        >
-          {SEQUENCE_SHEET.instructionText}
-        </text>
+        <PlainInstruction layout={plain} centerX={sheet.instruction.x} top={sheet.instruction.y - plain.height / 2} />
       )}
       {card.rows.map((row, rowIndex) =>
         sheet.rows[rowIndex].fields.map((field, fieldIndex) => {

@@ -117,6 +117,30 @@ const CARDS: CardCase[] = [
     ],
     toggle: { name: "24 h", startsOn: false },
   },
+  {
+    id: "kodowanie",
+    path: "/coding",
+    changes: [
+      { bar: "Poziom", option: "Poziom 4", shown: "4" },
+      { bar: "Tryb", option: "Wykonaj", shown: "Wykonaj" },
+    ],
+  },
+  {
+    id: "odnajmniejszego",
+    path: "/size-order",
+    changes: [{ bar: "Poziom", option: "trudny", shown: "trudny" }],
+    toggle: COLORS,
+  },
+  {
+    id: "liczby",
+    path: "/number-maze",
+    changes: [{ bar: "Poziom", option: "Poziom 4", shown: "4" }],
+  },
+  {
+    id: "cienie",
+    path: "/shadows",
+    changes: [{ bar: "Poziom", option: "Poziom 3", shown: "3" }],
+  },
 ];
 
 function barButton(page: Page, bar: string): Locator {

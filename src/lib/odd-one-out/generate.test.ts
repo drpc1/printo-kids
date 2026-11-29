@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { describe, test } from "node:test";
 import { generateOddOneOutCard, type OddItem, type OddOneOutCard } from "./generate.ts";
 import { iconById } from "./icons.ts";
+import { pictureCategoryOf } from "./pictures.ts";
 import { ODD_ONE_OUT_LEVELS, rulesFor, type OddOneOutLevel } from "./levels.ts";
 import { oddOneOutCardProblems } from "./rules.ts";
 
@@ -78,7 +79,7 @@ for (const level of ODD_ONE_OUT_LEVELS) {
             assert.ok(varyingFeatures(row.items, row.rule) <= level.distractors, card.key);
             for (const item of row.items) {
               assert.ok(item.count >= 1 && item.count <= 6);
-              assert.equal(item.crayon !== null, colors && item.icon === null, card.key);
+              assert.equal(item.crayon !== null, colors && item.icon === null && item.picture == null, card.key);
             }
           }
         }
@@ -146,13 +147,15 @@ void describe("generateOddOneOutCard: what each level shows", () => {
     assert.ok(ODD_ONE_OUT_LEVELS[1].smallRatio > ODD_ONE_OUT_LEVELS[0].smallRatio);
   });
 
-  void test("trudny: a category row has one icon of another category among icons of one", () => {
+  void test("trudny: a category row has one item of another category among items of one", () => {
     const level = ODD_ONE_OUT_LEVELS[2];
     let seen = 0;
     for (const card of cards(level, false)) {
       for (const row of card.rows.filter((candidate) => candidate.rule === "category")) {
         seen += 1;
-        const categories = row.items.map((item) => iconById(item.icon ?? "")?.category);
+        const categories = row.items.map((item) =>
+          item.picture != null ? pictureCategoryOf(item.picture) : iconById(item.icon ?? "")?.category,
+        );
         const odd = categories[row.answer];
         const rest = categories.filter((_, index) => index !== row.answer);
         assert.ok(
@@ -160,7 +163,8 @@ void describe("generateOddOneOutCard: what each level shows", () => {
           card.key,
         );
         assert.notEqual(odd, rest[0]);
-        assert.equal(new Set(row.items.map((item) => item.icon)).size, level.itemCount);
+        assert.ok(odd !== undefined && rest[0] !== undefined, card.key);
+        assert.equal(new Set(row.items.map((item) => item.icon ?? item.picture)).size, level.itemCount);
       }
     }
     assert.ok(seen >= SEEDS.length, `${seen} category rows`);

@@ -1,7 +1,7 @@
-// Builds the catalog thumbnails of the maze, symmetry, sudoku, sequence, nonogram, dictation, money, odd-one-out, copy-drawing, pattern-lines, math-crossword and clock cards from the real generators and the real
+// Builds the catalog thumbnails of the maze, symmetry, sudoku, sequence, nonogram, dictation, money, odd-one-out, copy-drawing, pattern-lines, math-crossword, clock, coding, size-order, number-maze and shadows cards from the real generators and the real
 // sheet layouts. Each card has its own fixed seed, so re-running yields byte-identical files. Run: npm run thumbnails
 // Literal colors are allowed here: the output is a static public asset, not a page or component.
-import { mkdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { mazeEngine } from "../src/lib/maze/engine.ts";
@@ -36,7 +36,7 @@ import { DEFAULT_MONEY_LEVEL_ID, moneyLevelById } from "../src/lib/money/levels.
 import { MONEY_SHEET } from "../src/lib/money/sheet.ts";
 import { generateOddOneOutCard } from "../src/lib/odd-one-out/generate.ts";
 import { ICON_BOX, iconById } from "../src/lib/odd-one-out/icons.ts";
-import { groupLayout, iconSize, layoutOddOneOutSheet } from "../src/lib/odd-one-out/layout.ts";
+import { groupLayout, iconSize, layoutOddOneOutSheet, shapeDrawSize } from "../src/lib/odd-one-out/layout.ts";
 import { DEFAULT_ODD_ONE_OUT_LEVEL_ID, oddOneOutLevelById } from "../src/lib/odd-one-out/levels.ts";
 import { ODD_ONE_OUT_SHEET } from "../src/lib/odd-one-out/sheet.ts";
 import { generateCopyDrawingCard } from "../src/lib/copy-drawing/generate.ts";
@@ -57,6 +57,25 @@ import { generateClockCard } from "../src/lib/clock/generate.ts";
 import { drawDial, layoutClockSheet } from "../src/lib/clock/layout.ts";
 import { clockLevelById, clockModeById } from "../src/lib/clock/levels.ts";
 import { CLOCK_SHEET } from "../src/lib/clock/sheet.ts";
+import { generateCodingCard } from "../src/lib/coding/generate.ts";
+import { layoutCodingSheet } from "../src/lib/coding/layout.ts";
+import { layoutPlainInstruction } from "../src/lib/sheet/plain-instruction.ts";
+import { codingInstruction, codingLevelById, codingModeById } from "../src/lib/coding/levels.ts";
+import { CODING_SHEET } from "../src/lib/coding/sheet.ts";
+import { generateSizeOrderCard } from "../src/lib/size-order/generate.ts";
+import { iconBounds, layoutSizeOrderSheet } from "../src/lib/size-order/layout.ts";
+import { DEFAULT_SIZE_ORDER_LEVEL_ID, sizeOrderLevelById } from "../src/lib/size-order/levels.ts";
+import { SIZE_ORDER_SHEET } from "../src/lib/size-order/sheet.ts";
+import { generateNumberMazeCard } from "../src/lib/number-maze/generate.ts";
+import { layoutNumberMazeSheet } from "../src/lib/number-maze/layout.ts";
+import { DEFAULT_NUMBER_MAZE_LEVEL_ID, numberMazeLevelById } from "../src/lib/number-maze/levels.ts";
+import { NUMBER_MAZE_SHEET } from "../src/lib/number-maze/sheet.ts";
+import { shadowPictureById } from "../src/lib/shadows/families.ts";
+import { generateShadowsCard } from "../src/lib/shadows/generate.ts";
+import { layoutShadowsSheet } from "../src/lib/shadows/layout.ts";
+import { DEFAULT_SHADOWS_LEVEL_ID, shadowsLevelById } from "../src/lib/shadows/levels.ts";
+import { PICTURE_BOX, PICTURE_LINE_WIDTH } from "../src/lib/shadows/picture-format.ts";
+import { SHADOWS_SHEET } from "../src/lib/shadows/sheet.ts";
 
 const SEED = 20261023;
 const LEVEL_ID = "lat5";
@@ -100,6 +119,17 @@ const sheet = layoutSheet({
 });
 const cellSize = sheet.maze.width / maze.width;
 const walls = collectWalls(maze, sheet.maze.x, sheet.maze.y, cellSize);
+
+// The instruction of a card without a character, drawn from the same `layoutPlainInstruction` as PlainInstruction.tsx:
+// the same lines, height and baselines (no dominant-baseline). `top` is where the instruction starts on the page.
+function plainInstructionSvg(layout, pageWidth, top) {
+  return layout.lines
+    .map(
+      (line, index) =>
+        `<text x="${num(pageWidth / 2)}" y="${num(top + layout.baselines[index])}" fill="#000" font-family="ui-sans-serif, system-ui, sans-serif" font-size="${layout.size}" text-anchor="middle">${line.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;")}</text>`,
+    )
+    .join("\n");
+}
 
 function label(anchor) {
   return `<text x="${num(anchor.x)}" y="${num(anchor.y)}" fill="#000" font-family="ui-sans-serif, system-ui, sans-serif" font-size="${SHEET_LABEL_SIZE}" text-anchor="middle" dominant-baseline="middle">${anchor.text}</text>`;
@@ -148,6 +178,12 @@ if (card === null) {
   throw new Error(`Seed ${SYMMETRY_SEED} did not produce a valid symmetry card`);
 }
 
+const symmetryPlain = layoutPlainInstruction({
+  text: INSTRUCTION_TEXT,
+  size: INSTRUCTION_SIZE,
+  pageWidth: SYMMETRY_PAGE_WIDTH,
+  inset: SYMMETRY_INSET,
+});
 const symmetrySheet = layoutSymmetrySheet({
   pageWidth: SYMMETRY_PAGE_WIDTH,
   pageHeight: SYMMETRY_PAGE_HEIGHT,
@@ -155,7 +191,7 @@ const symmetrySheet = layoutSymmetrySheet({
   columns: card.columns,
   rows: card.rows,
   cellSize: card.cellSize,
-  instructionHeight: INSTRUCTION_SIZE,
+  instructionHeight: symmetryPlain.height,
   instructionGap: INSTRUCTION_GAP,
 });
 const grid = symmetrySheet.grid;
@@ -165,7 +201,7 @@ const symmetryLines = [
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${SYMMETRY_PAGE_WIDTH} ${SYMMETRY_PAGE_HEIGHT}" width="${SYMMETRY_PAGE_WIDTH}" height="${SYMMETRY_PAGE_HEIGHT}">`,
   `<rect width="${SYMMETRY_PAGE_WIDTH}" height="${SYMMETRY_PAGE_HEIGHT}" fill="#fff"/>`,
   `<rect x="0.25" y="0.25" width="${SYMMETRY_PAGE_WIDTH - 0.5}" height="${SYMMETRY_PAGE_HEIGHT - 0.5}" fill="none" stroke="#d4d4d8" stroke-width="0.5"/>`,
-  `<text x="${num(symmetrySheet.instruction.x)}" y="${num(symmetrySheet.instruction.y)}" fill="#000" font-family="ui-sans-serif, system-ui, sans-serif" font-size="${INSTRUCTION_SIZE}" text-anchor="middle" dominant-baseline="middle">${INSTRUCTION_TEXT}</text>`,
+  plainInstructionSvg(symmetryPlain, SYMMETRY_PAGE_WIDTH, symmetrySheet.instruction.y - symmetryPlain.height / 2),
   `<g fill="#000">`,
 ];
 for (const cell of card.cells) {
@@ -202,6 +238,13 @@ if (sudokuCard === null) {
   throw new Error(`Seed ${SUDOKU_SEED} did not produce a valid sudoku card`);
 }
 
+const sudokuPlain = layoutPlainInstruction({
+  lines: SUDOKU_SHEET.instructionLines,
+  lineGap: SUDOKU_SHEET.instructionLineGap,
+  size: SUDOKU_SHEET.instructionSize,
+  pageWidth: SUDOKU_SHEET.pageWidth,
+  inset: SUDOKU_SHEET.inset,
+});
 const sudokuSheet = layoutSudokuSheet({
   pageWidth: SUDOKU_SHEET.pageWidth,
   pageHeight: SUDOKU_SHEET.pageHeight,
@@ -225,11 +268,7 @@ const sudokuLines = [
   `<rect width="${SUDOKU_SHEET.pageWidth}" height="${SUDOKU_SHEET.pageHeight}" fill="#fff"/>`,
   `<rect x="0.25" y="0.25" width="${SUDOKU_SHEET.pageWidth - 0.5}" height="${SUDOKU_SHEET.pageHeight - 0.5}" fill="none" stroke="#d4d4d8" stroke-width="0.5"/>`,
 ];
-SUDOKU_SHEET.instructionLines.forEach((text, index) => {
-  sudokuLines.push(
-    `<text x="${num(sudokuSheet.instruction.x)}" y="${num(sudokuSheet.instruction.ys[index])}" fill="#000" font-family="ui-sans-serif, system-ui, sans-serif" font-size="${SUDOKU_SHEET.instructionSize}" text-anchor="middle" dominant-baseline="middle">${text}</text>`,
-  );
-});
+sudokuLines.push(plainInstructionSvg(sudokuPlain, SUDOKU_SHEET.pageWidth, sudokuSheet.instruction.top));
 sudokuLines.push(`<g fill="none" stroke="#000" stroke-width="${SUDOKU_SHEET.shapeStroke}" stroke-linejoin="round">`);
 sudokuCard.givens.forEach((row, r) => {
   row.forEach((symbol, c) => {
@@ -262,6 +301,12 @@ if (sequenceCard === null) {
   throw new Error(`Seed ${SEQUENCE_SEED} did not produce a valid sequence card`);
 }
 
+const sequencePlain = layoutPlainInstruction({
+  text: SEQUENCE.instructionText,
+  size: SEQUENCE.instructionSize,
+  pageWidth: SEQUENCE.pageWidth,
+  inset: SEQUENCE.inset,
+});
 const sequenceSheet = layoutSequenceSheet({
   pageWidth: SEQUENCE.pageWidth,
   pageHeight: SEQUENCE.pageHeight,
@@ -269,7 +314,7 @@ const sequenceSheet = layoutSequenceSheet({
   fieldsPerRow: sequenceCard.fieldsPerRow,
   rowCount: sequenceCard.rows.length,
   fieldGapRatio: SEQUENCE.fieldGapRatio,
-  instructionHeight: SEQUENCE.instructionSize,
+  instructionHeight: sequencePlain.height,
   instructionGap: SEQUENCE.instructionGap,
 });
 const fieldSize = sequenceSheet.fieldSize;
@@ -279,7 +324,7 @@ const sequenceLines = [
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${SEQUENCE.pageWidth} ${SEQUENCE.pageHeight}" width="${SEQUENCE.pageWidth}" height="${SEQUENCE.pageHeight}">`,
   `<rect width="${SEQUENCE.pageWidth}" height="${SEQUENCE.pageHeight}" fill="#fff"/>`,
   `<rect x="0.25" y="0.25" width="${SEQUENCE.pageWidth - 0.5}" height="${SEQUENCE.pageHeight - 0.5}" fill="none" stroke="#d4d4d8" stroke-width="0.5"/>`,
-  `<text x="${num(sequenceSheet.instruction.x)}" y="${num(sequenceSheet.instruction.y)}" fill="#000" font-family="ui-sans-serif, system-ui, sans-serif" font-size="${SEQUENCE.instructionSize}" text-anchor="middle" dominant-baseline="middle">${SEQUENCE.instructionText}</text>`,
+  plainInstructionSvg(sequencePlain, SEQUENCE.pageWidth, sequenceSheet.instruction.y - sequencePlain.height / 2),
 ];
 sequenceCard.rows.forEach((row, rowIndex) => {
   sequenceSheet.rows[rowIndex].fields.forEach((field, fieldIndex) => {
@@ -327,6 +372,12 @@ if (nonogramCard === null) {
   throw new Error(`Seed ${NONOGRAM_SEED} did not produce a valid nonogram card`);
 }
 
+const nonogramPlain = layoutPlainInstruction({
+  text: NONOGRAM.instructionText,
+  size: NONOGRAM.instructionSize,
+  pageWidth: NONOGRAM.pageWidth,
+  inset: NONOGRAM.inset,
+});
 const nonogramSheet = layoutNonogramSheet({
   pageWidth: NONOGRAM.pageWidth,
   pageHeight: NONOGRAM.pageHeight,
@@ -336,7 +387,7 @@ const nonogramSheet = layoutNonogramSheet({
   cellSize: nonogramCard.cellSize,
   digitSize: NONOGRAM_SIZE.digitSize,
   ...longestClues(nonogramCard.clues),
-  instructionSize: NONOGRAM.instructionSize,
+  instructionSize: nonogramPlain.height,
   instructionGap: NONOGRAM.instructionGap,
   clueGap: NONOGRAM.clueGap,
   clueSlot: NONOGRAM.clueSlot,
@@ -350,7 +401,7 @@ const nonogramLines = [
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${NONOGRAM.pageWidth} ${NONOGRAM.pageHeight}" width="${NONOGRAM.pageWidth}" height="${NONOGRAM.pageHeight}">`,
   `<rect width="${NONOGRAM.pageWidth}" height="${NONOGRAM.pageHeight}" fill="#fff"/>`,
   `<rect x="0.25" y="0.25" width="${NONOGRAM.pageWidth - 0.5}" height="${NONOGRAM.pageHeight - 0.5}" fill="none" stroke="#d4d4d8" stroke-width="0.5"/>`,
-  `<text x="${num(nonogramSheet.instruction.x)}" y="${num(nonogramSheet.instruction.y)}" fill="#000" font-family="ui-sans-serif, system-ui, sans-serif" font-size="${NONOGRAM.instructionSize}" text-anchor="middle" dominant-baseline="middle">${NONOGRAM.instructionText}</text>`,
+  plainInstructionSvg(nonogramPlain, NONOGRAM.pageWidth, nonogramSheet.instruction.y - nonogramPlain.height / 2),
   `<g fill="none" stroke="#000">`,
 ];
 for (let index = 0; index <= nonogramCard.columns; index += 1) {
@@ -401,6 +452,12 @@ if (dictationCard === null) {
   throw new Error(`Seed ${DICTATION_SEED} did not produce a valid dictation card`);
 }
 
+const dictationPlain = layoutPlainInstruction({
+  text: DICTATION.instructionText,
+  size: DICTATION.instructionSize,
+  pageWidth: DICTATION.pageWidth,
+  inset: DICTATION.inset,
+});
 const dictationSheet = layoutDictationSheet({
   pageWidth: DICTATION.pageWidth,
   pageHeight: DICTATION.pageHeight,
@@ -411,7 +468,7 @@ const dictationSheet = layoutDictationSheet({
   commandCount: dictationCard.commands.length,
   commandsPerRow: DICTATION_LEVEL_LAT6.commandsPerRow,
   commandRowHeight: DICTATION_LEVEL_LAT6.commandRowHeight,
-  instructionSize: DICTATION.instructionSize,
+  instructionSize: dictationPlain.height,
   instructionGap: DICTATION.instructionGap,
   listGap: DICTATION.listGap,
 });
@@ -423,7 +480,7 @@ const dictationLines = [
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${DICTATION.pageWidth} ${DICTATION.pageHeight}" width="${DICTATION.pageWidth}" height="${DICTATION.pageHeight}">`,
   `<rect width="${DICTATION.pageWidth}" height="${DICTATION.pageHeight}" fill="#fff"/>`,
   `<rect x="0.25" y="0.25" width="${DICTATION.pageWidth - 0.5}" height="${DICTATION.pageHeight - 0.5}" fill="none" stroke="#d4d4d8" stroke-width="0.5"/>`,
-  `<text x="${num(dictationSheet.instruction.x)}" y="${num(dictationSheet.instruction.y)}" fill="#000" ${dictationFont} font-size="${DICTATION.instructionSize}" text-anchor="middle" dominant-baseline="middle">${DICTATION.instructionText}</text>`,
+  plainInstructionSvg(dictationPlain, DICTATION.pageWidth, dictationSheet.instruction.y - dictationPlain.height / 2),
 ];
 dictationCard.commands.forEach((command, index) => {
   const box = dictationSheet.commands[index];
@@ -469,6 +526,12 @@ if (moneyCard === null) {
   throw new Error(`Seed ${MONEY_SEED} did not produce a valid money card`);
 }
 
+const moneyPlain = layoutPlainInstruction({
+  text: MONEY.instructionLines.join(" "),
+  size: MONEY.plainInstructionSize,
+  pageWidth: MONEY.pageWidth,
+  inset: MONEY.inset,
+});
 const moneySheet = layoutMoneySheet({
   pageWidth: MONEY.pageWidth,
   pageHeight: MONEY.pageHeight,
@@ -486,7 +549,11 @@ const moneyLines = [
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${MONEY.pageWidth} ${MONEY.pageHeight}" width="${MONEY.pageWidth}" height="${MONEY.pageHeight}">`,
   `<rect width="${MONEY.pageWidth}" height="${MONEY.pageHeight}" fill="#fff"/>`,
   `<rect x="0.25" y="0.25" width="${MONEY.pageWidth - 0.5}" height="${MONEY.pageHeight - 0.5}" fill="none" stroke="#d4d4d8" stroke-width="0.5"/>`,
-  `<text x="${num(MONEY.pageWidth / 2)}" y="${num(moneySheet.band.y + moneySheet.band.height / 2)}" fill="#000" font-family="ui-sans-serif, system-ui, sans-serif" font-size="${MONEY.plainInstructionSize}" text-anchor="middle" dominant-baseline="middle">${MONEY.instructionLines.join(" ").replaceAll("<", "&lt;").replaceAll(">", "&gt;")}</text>`,
+  plainInstructionSvg(
+    moneyPlain,
+    MONEY.pageWidth,
+    moneySheet.band.y + (moneySheet.band.height - moneyPlain.height) / 2,
+  ),
 ];
 const moneyFont = `font-family="ui-sans-serif, system-ui, sans-serif" font-weight="${MONEY.fontWeight}" text-anchor="middle" dominant-baseline="central" fill="#000"`;
 moneyCard.rows.forEach((row, rowIndex) => {
@@ -541,6 +608,12 @@ if (oddCard === null) {
   throw new Error(`Seed ${ODD_SEED} did not produce a valid odd-one-out card`);
 }
 
+const oddPlain = layoutPlainInstruction({
+  text: ODD.instructionLines.join(" "),
+  size: ODD.plainInstructionSize,
+  pageWidth: ODD.pageWidth,
+  inset: ODD.inset,
+});
 const oddSheet = layoutOddOneOutSheet({
   pageWidth: ODD.pageWidth,
   pageHeight: ODD.pageHeight,
@@ -589,7 +662,7 @@ const oddLines = [
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${ODD.pageWidth} ${ODD.pageHeight}" width="${ODD.pageWidth}" height="${ODD.pageHeight}">`,
   `<rect width="${ODD.pageWidth}" height="${ODD.pageHeight}" fill="#fff"/>`,
   `<rect x="0.25" y="0.25" width="${ODD.pageWidth - 0.5}" height="${ODD.pageHeight - 0.5}" fill="none" stroke="#d4d4d8" stroke-width="0.5"/>`,
-  `<text x="${num(ODD.pageWidth / 2)}" y="${num(oddSheet.band.y + oddSheet.band.height / 2)}" fill="#000" font-family="ui-sans-serif, system-ui, sans-serif" font-size="${ODD.plainInstructionSize}" text-anchor="middle" dominant-baseline="middle">${ODD.instructionLines.join(" ")}</text>`,
+  plainInstructionSvg(oddPlain, ODD.pageWidth, oddSheet.band.y + (oddSheet.band.height - oddPlain.height) / 2),
 ];
 oddCard.rows.forEach((row, rowIndex) => {
   const rowLayout = oddSheet.rows[rowIndex];
@@ -613,7 +686,7 @@ oddCard.rows.forEach((row, rowIndex) => {
     const strokeWidth = Math.max(ODD.shapeStrokeMin, group.unit * ODD.shapeStrokeRatio);
     for (const point of group.points) {
       oddLines.push(
-        `<path d="${sudokuShapePath(item.shape, cx + point.x, cy + point.y, group.unit)}" fill="#fff" stroke="#000" stroke-width="${num(strokeWidth)}" stroke-linejoin="round"/>`,
+        `<path d="${sudokuShapePath(item.shape, cx + point.x, cy + point.y, shapeDrawSize(item.shape, group.unit))}" fill="#fff" stroke="#000" stroke-width="${num(strokeWidth)}" stroke-linejoin="round"/>`,
       );
     }
   });
@@ -636,12 +709,18 @@ if (copyCard === null) {
   throw new Error(`Seed ${COPY_SEED} did not produce a valid copy-drawing card`);
 }
 
-const copySheet = layoutCopyDrawingSheet(copyLevel, COPY.plainInstructionSize);
+const copyPlain = layoutPlainInstruction({
+  text: COPY.instructionText,
+  size: COPY.plainInstructionSize,
+  pageWidth: COPY.pageWidth,
+  inset: COPY.inset,
+});
+const copySheet = layoutCopyDrawingSheet(copyLevel, copyPlain.height);
 const copyLines = [
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${COPY.pageWidth} ${COPY.pageHeight}" width="${COPY.pageWidth}" height="${COPY.pageHeight}">`,
   `<rect width="${COPY.pageWidth}" height="${COPY.pageHeight}" fill="#fff"/>`,
   `<rect x="0.25" y="0.25" width="${COPY.pageWidth - 0.5}" height="${COPY.pageHeight - 0.5}" fill="none" stroke="#d4d4d8" stroke-width="0.5"/>`,
-  `<text x="${num(COPY.pageWidth / 2)}" y="${num(copySheet.band.y + copySheet.band.height / 2)}" fill="#000" font-family="ui-sans-serif, system-ui, sans-serif" font-size="${COPY.plainInstructionSize}" text-anchor="middle" dominant-baseline="middle">${COPY.instructionText}</text>`,
+  plainInstructionSvg(copyPlain, COPY.pageWidth, copySheet.band.y),
 ];
 for (const [rect, pattern] of [
   [copySheet.source, copyCard.pattern],
@@ -700,14 +779,20 @@ if (patternCard === null) {
   throw new Error(`Seed ${PATTERN_SEED} did not produce a valid pattern-lines card`);
 }
 
-const patternLayout = layoutPatternLinesSheet(patternLevel, PATTERN.plainInstructionSize);
+const patternPlain = layoutPlainInstruction({
+  text: patternLevel.instruction,
+  size: PATTERN.plainInstructionSize,
+  pageWidth: PATTERN.pageWidth,
+  inset: PATTERN.inset,
+});
+const patternLayout = layoutPatternLinesSheet(patternLevel, patternPlain.height);
 const patternPathD = (points) =>
   points.map((point, index) => `${index === 0 ? "M" : "L"}${num(point.x)} ${num(point.y)}`).join(" ");
 const patternLines = [
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${PATTERN.pageWidth} ${PATTERN.pageHeight}" width="${PATTERN.pageWidth}" height="${PATTERN.pageHeight}">`,
   `<rect width="${PATTERN.pageWidth}" height="${PATTERN.pageHeight}" fill="#fff"/>`,
   `<rect x="0.25" y="0.25" width="${PATTERN.pageWidth - 0.5}" height="${PATTERN.pageHeight - 0.5}" fill="none" stroke="#d4d4d8" stroke-width="0.5"/>`,
-  `<text x="${num(PATTERN.pageWidth / 2)}" y="${num(patternLayout.band.y + patternLayout.band.height / 2)}" fill="#000" font-family="ui-sans-serif, system-ui, sans-serif" font-size="${PATTERN.plainInstructionSize}" text-anchor="middle" dominant-baseline="middle">${patternLevel.instruction}</text>`,
+  plainInstructionSvg(patternPlain, PATTERN.pageWidth, patternLayout.band.y),
 ];
 patternCard.rows.forEach((row, index) => {
   const geometry = rowGeometry(row, patternLevel, true);
@@ -756,13 +841,19 @@ if (crosswordCard === null) {
   throw new Error(`Seed ${CROSSWORD_SEED} did not produce a valid math-crossword card`);
 }
 
-const crosswordLayout = layoutMathCrosswordSheet(crosswordCard, CROSSWORD.plainInstructionSize);
+const crosswordPlain = layoutPlainInstruction({
+  text: CROSSWORD.instruction,
+  size: CROSSWORD.plainInstructionSize,
+  pageWidth: CROSSWORD.pageWidth,
+  inset: CROSSWORD.inset,
+});
+const crosswordLayout = layoutMathCrosswordSheet(crosswordCard, crosswordPlain.height);
 const crosswordBlanks = new Set(crosswordCard.blanks);
 const crosswordLines = [
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${CROSSWORD.pageWidth} ${CROSSWORD.pageHeight}" width="${CROSSWORD.pageWidth}" height="${CROSSWORD.pageHeight}">`,
   `<rect width="${CROSSWORD.pageWidth}" height="${CROSSWORD.pageHeight}" fill="#fff"/>`,
   `<rect x="0.25" y="0.25" width="${CROSSWORD.pageWidth - 0.5}" height="${CROSSWORD.pageHeight - 0.5}" fill="none" stroke="#d4d4d8" stroke-width="0.5"/>`,
-  `<text x="${num(CROSSWORD.pageWidth / 2)}" y="${num(crosswordLayout.band.y + crosswordLayout.band.height / 2)}" fill="#000" font-family="ui-sans-serif, system-ui, sans-serif" font-size="${CROSSWORD.plainInstructionSize}" text-anchor="middle" dominant-baseline="middle">${CROSSWORD.instruction}</text>`,
+  plainInstructionSvg(crosswordPlain, CROSSWORD.pageWidth, crosswordLayout.band.y),
   `<defs><pattern id="gap" width="2" height="2" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="2" stroke="#a1a1aa" stroke-width="0.35"/></pattern></defs>`,
 ];
 for (const { x, y } of crosswordLayout.gaps) {
@@ -805,7 +896,13 @@ if (clockCard === null) {
   throw new Error(`Seed ${CLOCK_SEED} did not produce a valid clock card`);
 }
 
-const clockLayout = layoutClockSheet(clockCard, CLOCK.plainInstructionSize);
+const clockPlain = layoutPlainInstruction({
+  text: clockMode.instruction,
+  size: CLOCK.plainInstructionSize,
+  pageWidth: CLOCK.pageWidth,
+  inset: CLOCK.inset,
+});
+const clockLayout = layoutClockSheet(clockCard, clockPlain.height);
 const clockText = (x, y, size, body, extra = "") =>
   `<text x="${num(x)}" y="${num(y + size * CLOCK.baselineShift)}" fill="#000" font-family="ui-sans-serif, system-ui, sans-serif" font-size="${num(size)}" text-anchor="middle"${extra}>${body}</text>`;
 const clockLine = (line, cap = "") =>
@@ -817,12 +914,7 @@ const clockLines = [
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${CLOCK.pageWidth} ${CLOCK.pageHeight}" width="${CLOCK.pageWidth}" height="${CLOCK.pageHeight}">`,
   `<rect width="${CLOCK.pageWidth}" height="${CLOCK.pageHeight}" fill="#fff"/>`,
   `<rect x="0.25" y="0.25" width="${CLOCK.pageWidth - 0.5}" height="${CLOCK.pageHeight - 0.5}" fill="none" stroke="#d4d4d8" stroke-width="0.5"/>`,
-  clockText(
-    CLOCK.pageWidth / 2,
-    clockLayout.band.y + clockLayout.band.height / 2,
-    CLOCK.plainInstructionSize,
-    clockMode.instruction,
-  ),
+  plainInstructionSvg(clockPlain, CLOCK.pageWidth, clockLayout.band.y),
 ];
 for (const place of clockLayout.dials) {
   const drawing = drawDial(place.cx, place.cy, clockLayout.radius, clockLevel.minuteTicks, clockCard.times[place.time]);
@@ -861,3 +953,282 @@ clockLines.push("</svg>", "");
 const clockOutFile = resolve(dirname(fileURLToPath(import.meta.url)), "../public/thumbnails/zegar.svg");
 writeFileSync(clockOutFile, clockLines.join("\n"));
 console.log(`Wrote ${clockOutFile} (${clockCard.times.map(formatClockTime).join(", ")})`);
+
+// Coding card: the elements CodingSheet draws (src/components/CodingSheet.tsx), in literal black and grey, in the Zapisz
+// mode on Poziom 2 without a character (the plain instruction and the "Start" circle). Positions come from
+// `layoutCodingSheet` (src/lib/coding/layout.ts), constants from src/lib/coding/sheet.ts.
+const CODING_SEED = 20261117;
+const CODING = CODING_SHEET;
+const codingLevel = codingLevelById("poziom2");
+const codingMode = codingModeById("zapisz");
+const codingCard = generateCodingCard(mulberry32(CODING_SEED), null, codingLevel, codingMode);
+if (codingCard === null) {
+  throw new Error(`Seed ${CODING_SEED} did not produce a valid coding card`);
+}
+const codingPlain = layoutPlainInstruction({
+  text: codingInstruction(codingLevel, codingMode),
+  size: CODING.plainInstructionSize,
+  pageWidth: CODING.pageWidth,
+  inset: CODING.inset,
+});
+const codingLayout = layoutCodingSheet(codingCard, codingPlain.height);
+const codingText = (x, y, size, body, extra = "") =>
+  `<text x="${num(x)}" y="${num(y + size * CODING.baselineShift)}" fill="#000" font-family="ui-sans-serif, system-ui, sans-serif" font-size="${num(size)}" text-anchor="middle"${extra}>${body}</text>`;
+const codingArrow = (cx, cy, length, dir, color) => {
+  const half = length / 2;
+  const head = length * 0.32;
+  const rotation = { R: 0, D: 90, L: 180, U: 270 }[dir];
+  return `<g transform="translate(${num(cx)} ${num(cy)}) rotate(${rotation})" stroke="${color}" stroke-width="${CODING.arrowStroke}" fill="none" stroke-linecap="round" stroke-linejoin="round"><line x1="${num(-half)}" y1="0" x2="${num(half)}" y2="0"/><polyline points="${num(half - head)},${num(-head)} ${num(half)},0 ${num(half - head)},${num(head)}"/></g>`;
+};
+const codingGrid = codingLayout.grid;
+const codingLines = [
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${CODING.pageWidth} ${CODING.pageHeight}" width="${CODING.pageWidth}" height="${CODING.pageHeight}">`,
+  `<rect width="${CODING.pageWidth}" height="${CODING.pageHeight}" fill="#fff"/>`,
+  `<rect x="0.25" y="0.25" width="${CODING.pageWidth - 0.5}" height="${CODING.pageHeight - 0.5}" fill="none" stroke="#d4d4d8" stroke-width="0.5"/>`,
+  plainInstructionSvg(codingPlain, CODING.pageWidth, codingLayout.band.y),
+];
+for (let row = 0; row < codingGrid.rows; row += 1) {
+  for (let col = 0; col < codingGrid.cols; col += 1) {
+    codingLines.push(
+      `<rect x="${num(codingGrid.x + col * codingGrid.cell)}" y="${num(codingGrid.y + row * codingGrid.cell)}" width="${codingGrid.cell}" height="${codingGrid.cell}" fill="${codingCard.blocked[row][col] ? "#9a9a9a" : "#fff"}" stroke="#000" stroke-width="${CODING.gridStroke}"/>`,
+    );
+  }
+}
+codingLines.push(
+  `<rect x="${num(codingGrid.x)}" y="${num(codingGrid.y)}" width="${num(codingGrid.width)}" height="${num(codingGrid.height)}" fill="none" stroke="#000" stroke-width="${CODING.frameStroke}"/>`,
+  `<circle cx="${num(codingLayout.start.x)}" cy="${num(codingLayout.start.y)}" r="${num(codingLayout.start.circleRadius)}" fill="#fff" stroke="#000" stroke-width="1"/>`,
+  codingText(codingLayout.start.x, codingLayout.start.y, codingLayout.start.textSize, "Start", ' font-weight="bold"'),
+);
+{
+  // The finish flag: a pole and a cloth of 4 × 2 squares.
+  const size = codingLayout.goal.flagSize;
+  const pole = codingLayout.goal.x - size * 0.3;
+  const top = codingLayout.goal.y - size / 2;
+  const width = size * 0.75;
+  const height = size * 0.5;
+  codingLines.push(
+    `<line x1="${num(pole)}" y1="${num(top)}" x2="${num(pole)}" y2="${num(codingLayout.goal.y + size / 2)}" stroke="#000" stroke-width="${num(Math.max(0.8, size * 0.06))}" stroke-linecap="round"/>`,
+  );
+  for (let i = 0; i < 4; i += 1) {
+    for (let j = 0; j < 2; j += 1) {
+      if ((i + j) % 2 === 0) {
+        codingLines.push(
+          `<rect x="${num(pole + (i * width) / 4)}" y="${num(top + (j * height) / 2)}" width="${num(width / 4)}" height="${num(height / 2)}" fill="#000"/>`,
+        );
+      }
+    }
+  }
+  codingLines.push(
+    `<rect x="${num(pole)}" y="${num(top)}" width="${num(width)}" height="${num(height)}" fill="none" stroke="#000" stroke-width="0.4"/>`,
+  );
+}
+for (const answer of codingLayout.answers) {
+  const r = answer.rect;
+  codingLines.push(
+    `<rect x="${num(r.x)}" y="${num(r.y)}" width="${r.width}" height="${r.height}" rx="${CODING.boxRadius}" fill="#fff" stroke="#000" stroke-width="${CODING.boxStroke}"/>`,
+  );
+  if (answer.filled) {
+    codingLines.push(codingArrow(r.x + r.width / 2, r.y + r.height / 2, r.width * 0.6, answer.dir, "#9a9a9a"));
+  }
+}
+codingLines.push("</svg>", "");
+
+const codingOutFile = resolve(dirname(fileURLToPath(import.meta.url)), "../public/thumbnails/kodowanie.svg");
+writeFileSync(codingOutFile, codingLines.join("\n"));
+console.log(`Wrote ${codingOutFile} (${codingCard.path.join("")})`);
+
+// Size-order card: the same elements SizeOrderSheet draws (src/components/SizeOrderSheet.tsx), in literal black and white
+// at the default level (łatwy) without colors, with positions from `layoutSizeOrderSheet` and the shared constants from
+// src/lib/size-order/sheet.ts. The band holds the plain instruction (no character).
+const SIZE_SEED = 20261118;
+const SIZE = SIZE_ORDER_SHEET;
+const sizeLevel = sizeOrderLevelById(DEFAULT_SIZE_ORDER_LEVEL_ID);
+const sizeCard = generateSizeOrderCard(mulberry32(SIZE_SEED), sizeLevel);
+if (sizeCard === null) {
+  throw new Error(`Seed ${SIZE_SEED} did not produce a valid size-order card`);
+}
+const sizePlain = layoutPlainInstruction({
+  text: SIZE.instruction,
+  size: SIZE.plainInstructionSize,
+  pageWidth: SIZE.pageWidth,
+  inset: SIZE.inset,
+});
+const sizeLayout = layoutSizeOrderSheet(sizeCard, sizePlain.height);
+
+const sizeLines = [
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${SIZE.pageWidth} ${SIZE.pageHeight}" width="${SIZE.pageWidth}" height="${SIZE.pageHeight}">`,
+  `<rect width="${SIZE.pageWidth}" height="${SIZE.pageHeight}" fill="#fff"/>`,
+  `<rect x="0.25" y="0.25" width="${SIZE.pageWidth - 0.5}" height="${SIZE.pageHeight - 0.5}" fill="none" stroke="#d4d4d8" stroke-width="0.5"/>`,
+  plainInstructionSvg(sizePlain, SIZE.pageWidth, sizeLayout.band.y),
+];
+sizeCard.rows.forEach((row, rowIndex) => {
+  const rowLayout = sizeLayout.rows[rowIndex];
+  if (rowIndex > 0) {
+    sizeLines.push(
+      `<line x1="${SIZE.inset}" y1="${num(rowLayout.top)}" x2="${SIZE.pageWidth - SIZE.inset}" y2="${num(rowLayout.top)}" stroke="#ccc" stroke-width="${SIZE.rowDividerStroke}" stroke-dasharray="1.5 1.5"/>`,
+    );
+  }
+  rowLayout.slots.forEach((slot) => {
+    if (row.picture.kind === "icon") {
+      const icon = iconById(row.picture.id);
+      const bounds = iconBounds(icon);
+      const factor = slot.height / (bounds.y1 - bounds.y0);
+      sizeLines.push(
+        `<g transform="translate(${num(slot.cx - ((bounds.x0 + bounds.x1) / 2) * factor)} ${num(rowLayout.baseline - bounds.y1 * factor)}) scale(${num(factor)})">`,
+        ...icon.figures.map(oddFigure),
+        "</g>",
+      );
+    } else {
+      sizeLines.push(
+        `<path d="${sudokuShapePath(row.picture.id, slot.cx, rowLayout.baseline - slot.height / 2, slot.height - SIZE.shapeStroke)}" fill="#fff" stroke="#000" stroke-width="${SIZE.shapeStroke}" stroke-linejoin="round"/>`,
+      );
+    }
+    sizeLines.push(
+      `<rect x="${num(slot.box.x)}" y="${num(slot.box.y)}" width="${num(slot.box.width)}" height="${slot.box.height}" rx="${SIZE.boxRadius}" fill="#fff" stroke="#000" stroke-width="${SIZE.boxStroke}"/>`,
+    );
+  });
+});
+sizeLines.push("</svg>", "");
+
+const sizeOutFile = resolve(dirname(fileURLToPath(import.meta.url)), "../public/thumbnails/odnajmniejszego.svg");
+writeFileSync(sizeOutFile, sizeLines.join("\n"));
+console.log(`Wrote ${sizeOutFile} (${sizeCard.rows.length} rows)`);
+
+// Number-maze card: the same elements NumberMazeSheet draws (src/components/NumberMazeSheet.tsx), in literal black at
+// the default level (Poziom 1), with positions from `layoutNumberMazeSheet` and the shared constants from
+// src/lib/number-maze/sheet.ts. The band holds the plain instruction of the level (no character); there is no path.
+const NUMBER_MAZE_SEED = 20261120;
+const NUMBER = NUMBER_MAZE_SHEET;
+const numberLevel = numberMazeLevelById(DEFAULT_NUMBER_MAZE_LEVEL_ID);
+const numberCard = generateNumberMazeCard(mulberry32(NUMBER_MAZE_SEED), numberLevel);
+if (numberCard === null) {
+  throw new Error(`Seed ${NUMBER_MAZE_SEED} did not produce a valid number-maze card`);
+}
+const numberPlain = layoutPlainInstruction({
+  text: numberLevel.instruction,
+  size: NUMBER.plainInstructionSize,
+  pageWidth: NUMBER.pageWidth,
+  inset: NUMBER.inset,
+});
+const numberLayout = layoutNumberMazeSheet(numberCard, numberPlain.height);
+
+const numberLines = [
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${NUMBER.pageWidth} ${NUMBER.pageHeight}" width="${NUMBER.pageWidth}" height="${NUMBER.pageHeight}">`,
+  `<rect width="${NUMBER.pageWidth}" height="${NUMBER.pageHeight}" fill="#fff"/>`,
+  `<rect x="0.25" y="0.25" width="${NUMBER.pageWidth - 0.5}" height="${NUMBER.pageHeight - 0.5}" fill="none" stroke="#d4d4d8" stroke-width="0.5"/>`,
+  plainInstructionSvg(numberPlain, NUMBER.pageWidth, numberLayout.band.y),
+];
+for (const cell of numberLayout.cells) {
+  numberLines.push(
+    `<rect x="${num(cell.x)}" y="${num(cell.y)}" width="${num(numberLayout.cell)}" height="${num(numberLayout.cell)}" fill="none" stroke="#000" stroke-width="${NUMBER.cellStroke}"/>`,
+  );
+}
+const { grid: numberGrid } = numberLayout;
+numberLines.push(
+  `<rect x="${num(numberGrid.x)}" y="${num(numberGrid.y)}" width="${num(numberGrid.width)}" height="${num(numberGrid.height)}" fill="none" stroke="#000" stroke-width="${NUMBER.frameStroke}"/>`,
+);
+for (const end of numberLayout.endpoints) {
+  numberLines.push(
+    `<rect x="${num(end.x)}" y="${num(end.y)}" width="${num(end.size)}" height="${num(end.size)}" rx="${NUMBER.endpointRadius}" fill="none" stroke="#000" stroke-width="${NUMBER.endpointStroke}"/>`,
+  );
+}
+for (const cell of numberLayout.cells) {
+  numberLines.push(
+    `<text x="${num(cell.x + numberLayout.cell / 2)}" y="${num(cell.baseline)}" fill="#000" font-family="ui-sans-serif, system-ui, sans-serif" font-size="${num(cell.fontSize)}" font-weight="bold" text-anchor="middle">${cell.text}</text>`,
+  );
+}
+for (const label of numberLayout.labels) {
+  numberLines.push(
+    `<text x="${num(label.x)}" y="${num(label.baseline)}" fill="#000" font-family="ui-sans-serif, system-ui, sans-serif" font-size="${NUMBER.labelSize}" font-weight="bold" text-anchor="middle">${label.text}</text>`,
+  );
+}
+numberLines.push("</svg>", "");
+
+const numberOutFile = resolve(dirname(fileURLToPath(import.meta.url)), "../public/thumbnails/liczby.svg");
+writeFileSync(numberOutFile, numberLines.join("\n"));
+console.log(`Wrote ${numberOutFile} (${numberCard.path.length} path cells)`);
+
+// Shadows card: the same elements ShadowsSheet draws (src/components/ShadowsSheet.tsx) at the default level (łatwy),
+// with positions from `layoutShadowsSheet` and the picture colors read from src/styles/global.css (--picture-*). The
+// band holds the plain instruction (no character). Pictures draw in two passes (outlines, then fills, then details);
+// shadows are the body shapes in black.
+const SHADOWS_SEED = 20261121;
+const SHADOWS = SHADOWS_SHEET;
+const shadowsCss = readFileSync(resolve(dirname(fileURLToPath(import.meta.url)), "../src/styles/global.css"), "utf8");
+const PICTURE_HEX = Object.fromEntries(
+  [...shadowsCss.matchAll(/--picture-(\w+): (#[0-9a-f]{6});/g)].map((match) => [match[1], match[2]]),
+);
+const shadowsCard = generateShadowsCard(mulberry32(SHADOWS_SEED), shadowsLevelById(DEFAULT_SHADOWS_LEVEL_ID));
+if (shadowsCard === null) {
+  throw new Error(`Seed ${SHADOWS_SEED} did not produce a valid shadows card`);
+}
+const shadowsPlain = layoutPlainInstruction({
+  text: SHADOWS.instruction,
+  size: SHADOWS.plainInstructionSize,
+  pageWidth: SHADOWS.pageWidth,
+  inset: SHADOWS.inset,
+});
+const shadowsLayout = layoutShadowsSheet(shadowsCard, shadowsPlain.height);
+const SHADOW_OUTLINE = 2 * PICTURE_LINE_WIDTH;
+
+function shadowShapeSvg(shape, color, pad) {
+  const edge = pad > 0 ? ` stroke="${color}" stroke-width="${pad}" stroke-linejoin="round"` : "";
+  switch (shape.kind) {
+    case "path":
+      return `<path d="${shape.d}" fill="${color}"${edge}/>`;
+    case "rect":
+      return `<rect x="${shape.x}" y="${shape.y}" width="${shape.width}" height="${shape.height}" rx="${shape.rx ?? 0}" fill="${color}"${edge}/>`;
+    case "circle":
+      return `<circle cx="${shape.cx}" cy="${shape.cy}" r="${shape.r}" fill="${color}"${edge}/>`;
+    case "ellipse":
+      return `<ellipse cx="${shape.cx}" cy="${shape.cy}" rx="${shape.rx}" ry="${shape.ry}" transform="rotate(${shape.rotate ?? 0} ${shape.cx} ${shape.cy})" fill="${color}"${edge}/>`;
+    default:
+      return `<path d="${shape.d}" fill="none" stroke="${color}" stroke-width="${num(shape.width - SHADOW_OUTLINE + pad)}" stroke-linecap="round" stroke-linejoin="round"/>`;
+  }
+}
+
+function shadowsPictureSvg(id, field, shadow) {
+  const picture = shadowPictureById(id);
+  if (picture === undefined) {
+    throw new Error(`Unknown shadows picture ${id}`);
+  }
+  const body = picture.shapes.filter((shape) => shape.detail !== true);
+  const details = picture.shapes.filter((shape) => shape.detail === true);
+  const parts = shadow
+    ? body.map((shape) => shadowShapeSvg(shape, "#000", SHADOW_OUTLINE))
+    : [
+        ...body.map((shape) => shadowShapeSvg(shape, PICTURE_HEX.line, SHADOW_OUTLINE)),
+        ...body.map((shape) => shadowShapeSvg(shape, PICTURE_HEX[shape.paint], 0)),
+        ...details.flatMap((shape) =>
+          shape.kind === "stroke"
+            ? [
+                `<path d="${shape.d}" fill="none" stroke="${PICTURE_HEX[shape.paint]}" stroke-width="${shape.width}" stroke-linecap="round" stroke-linejoin="round"/>`,
+              ]
+            : [
+                shadowShapeSvg(shape, PICTURE_HEX.line, SHADOW_OUTLINE),
+                shadowShapeSvg(shape, PICTURE_HEX[shape.paint], 0),
+              ],
+        ),
+      ];
+  return `<g transform="translate(${num(field.x)} ${num(field.y)}) scale(${num(field.size / PICTURE_BOX)})">${parts.join("")}</g>`;
+}
+
+const shadowsLines = [
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${SHADOWS.pageWidth} ${SHADOWS.pageHeight}" width="${SHADOWS.pageWidth}" height="${SHADOWS.pageHeight}">`,
+  `<rect width="${SHADOWS.pageWidth}" height="${SHADOWS.pageHeight}" fill="#fff"/>`,
+  `<rect x="0.25" y="0.25" width="${SHADOWS.pageWidth - 0.5}" height="${SHADOWS.pageHeight - 0.5}" fill="none" stroke="#d4d4d8" stroke-width="0.5"/>`,
+  plainInstructionSvg(shadowsPlain, SHADOWS.pageWidth, shadowsLayout.band.y),
+];
+shadowsLayout.rows.forEach((row, index) => {
+  shadowsLines.push(
+    shadowsPictureSvg(shadowsCard.pictures[index], row.picture, false),
+    shadowsPictureSvg(shadowsCard.pictures[shadowsCard.shadowOrder[index]], row.shadow, true),
+    `<circle cx="${num(row.dotLeft.cx)}" cy="${num(row.dotLeft.cy)}" r="${shadowsLayout.dotRadius}" fill="#000"/>`,
+    `<circle cx="${num(row.dotRight.cx)}" cy="${num(row.dotRight.cy)}" r="${shadowsLayout.dotRadius}" fill="#000"/>`,
+  );
+});
+shadowsLines.push("</svg>", "");
+
+const shadowsOutFile = resolve(dirname(fileURLToPath(import.meta.url)), "../public/thumbnails/cienie.svg");
+writeFileSync(shadowsOutFile, shadowsLines.join("\n"));
+console.log(`Wrote ${shadowsOutFile} (${shadowsCard.pictures.length} pairs)`);

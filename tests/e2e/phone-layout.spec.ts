@@ -580,7 +580,7 @@ test("the money page keeps Kolory, Generuj, Drukuj and Profil apart with colors 
   await page.goto("/money");
   await page.getByRole("switch", { name: "Kolory" }).click();
   await page.getByRole("button", { name: "Generuj" }).click();
-  await expect(page.getByRole("img", { name: "Kto ma więcej?" })).toBeVisible();
+  await expect(page.getByRole("img", { name: "Kto ma więcej" })).toBeVisible();
   await settle(page);
   await expectNoSidewaysScroll(page);
 
@@ -612,6 +612,79 @@ test("the odd-one-out page keeps Kolory, Generuj, Drukuj and Profil apart with c
   const width = viewportWidth(page);
   const boxes = {
     kolory: await viewportBox(page.getByRole("switch", { name: "Kolory" })),
+    generuj: await viewportBox(page.getByRole("button", { name: "Generuj" })),
+    drukuj: await viewportBox(page.getByRole("button", { name: "Drukuj" })),
+    profil: await viewportBox(page.getByRole("button", { name: "Profil", exact: true })),
+  };
+  const names = Object.keys(boxes) as (keyof typeof boxes)[];
+  for (const [index, first] of names.entries()) {
+    for (const second of names.slice(index + 1)) {
+      expect(overlaps(boxes[first], boxes[second]), `${first} / ${second}`).toBe(false);
+    }
+    expect(boxes[first].x).toBeGreaterThanOrEqual(0);
+    expect(boxes[first].x + boxes[first].width).toBeLessThanOrEqual(width);
+  }
+});
+
+test("the size-order page keeps Kolory, Generuj, Drukuj and Profil apart with colors on", async ({ page }) => {
+  await page.goto("/size-order");
+  await page.getByRole("switch", { name: "Kolory" }).click();
+  await page.getByRole("button", { name: "Generuj" }).click();
+  await expect(page.getByRole("img", { name: "Od najmniejszego" })).toBeVisible();
+  await settle(page);
+  await expectNoSidewaysScroll(page);
+
+  const width = viewportWidth(page);
+  const boxes = {
+    kolory: await viewportBox(page.getByRole("switch", { name: "Kolory" })),
+    generuj: await viewportBox(page.getByRole("button", { name: "Generuj" })),
+    drukuj: await viewportBox(page.getByRole("button", { name: "Drukuj" })),
+    profil: await viewportBox(page.getByRole("button", { name: "Profil", exact: true })),
+  };
+  const names = Object.keys(boxes) as (keyof typeof boxes)[];
+  for (const [index, first] of names.entries()) {
+    for (const second of names.slice(index + 1)) {
+      expect(overlaps(boxes[first], boxes[second]), `${first} / ${second}`).toBe(false);
+    }
+    expect(boxes[first].x).toBeGreaterThanOrEqual(0);
+    expect(boxes[first].x + boxes[first].width).toBeLessThanOrEqual(width);
+  }
+});
+
+test("the number-maze page keeps the Poziom button, Generuj, Drukuj and Profil apart", async ({ page }) => {
+  await page.goto("/number-maze");
+  await page.getByRole("button", { name: "Generuj" }).click();
+  await expect(page.getByRole("img", { name: "Labirynt liczbowy" })).toBeVisible();
+  await settle(page);
+  await expectNoSidewaysScroll(page);
+
+  const width = viewportWidth(page);
+  const boxes = {
+    poziom: await viewportBox(page.getByRole("button", { name: /^Poziom:/ })),
+    generuj: await viewportBox(page.getByRole("button", { name: "Generuj" })),
+    drukuj: await viewportBox(page.getByRole("button", { name: "Drukuj" })),
+    profil: await viewportBox(page.getByRole("button", { name: "Profil", exact: true })),
+  };
+  const names = Object.keys(boxes) as (keyof typeof boxes)[];
+  for (const [index, first] of names.entries()) {
+    for (const second of names.slice(index + 1)) {
+      expect(overlaps(boxes[first], boxes[second]), `${first} / ${second}`).toBe(false);
+    }
+    expect(boxes[first].x).toBeGreaterThanOrEqual(0);
+    expect(boxes[first].x + boxes[first].width).toBeLessThanOrEqual(width);
+  }
+});
+
+test("the shadows page keeps the Poziom button, Generuj, Drukuj and Profil apart", async ({ page }) => {
+  await page.goto("/shadows");
+  await page.getByRole("button", { name: "Generuj" }).click();
+  await expect(page.getByRole("img", { name: "Cienie" })).toBeVisible();
+  await settle(page);
+  await expectNoSidewaysScroll(page);
+
+  const width = viewportWidth(page);
+  const boxes = {
+    poziom: await viewportBox(page.getByRole("button", { name: /^Poziom:/ })),
     generuj: await viewportBox(page.getByRole("button", { name: "Generuj" })),
     drukuj: await viewportBox(page.getByRole("button", { name: "Drukuj" })),
     profil: await viewportBox(page.getByRole("button", { name: "Profil", exact: true })),
@@ -685,6 +758,30 @@ test("the math-crossword page keeps Pokaż rozwiązanie, Generuj, Drukuj and Pro
   const width = viewportWidth(page);
   const boxes = {
     rozwiazanie: await viewportBox(page.getByRole("switch", { name: "Pokaż rozwiązanie" })),
+    generuj: await viewportBox(page.getByRole("button", { name: "Generuj" })),
+    drukuj: await viewportBox(page.getByRole("button", { name: "Drukuj" })),
+    profil: await viewportBox(page.getByRole("button", { name: "Profil", exact: true })),
+  };
+  const names = Object.keys(boxes) as (keyof typeof boxes)[];
+  for (const [index, first] of names.entries()) {
+    for (const second of names.slice(index + 1)) {
+      expect(overlaps(boxes[first], boxes[second]), `${first} / ${second}`).toBe(false);
+    }
+    expect(boxes[first].x).toBeGreaterThanOrEqual(0);
+    expect(boxes[first].x + boxes[first].width).toBeLessThanOrEqual(width);
+  }
+});
+
+test("the coding page keeps the Tryb button, Generuj, Drukuj and Profil apart", async ({ page }) => {
+  await page.goto("/coding");
+  await page.getByRole("button", { name: "Generuj" }).click();
+  await expect(page.getByRole("img", { name: "Kodowanie" })).toBeVisible();
+  await settle(page);
+  await expectNoSidewaysScroll(page);
+
+  const width = viewportWidth(page);
+  const boxes = {
+    tryb: await viewportBox(page.getByRole("button", { name: /^Tryb:/ })),
     generuj: await viewportBox(page.getByRole("button", { name: "Generuj" })),
     drukuj: await viewportBox(page.getByRole("button", { name: "Drukuj" })),
     profil: await viewportBox(page.getByRole("button", { name: "Profil", exact: true })),

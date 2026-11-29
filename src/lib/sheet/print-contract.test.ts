@@ -38,6 +38,18 @@ const MATH_CROSSWORD_SHEET = "src/components/MathCrosswordSheet.tsx";
 const CLOCK_PAGE = "src/pages/clock.astro";
 const CLOCK_GENERATOR = "src/components/ClockGenerator.tsx";
 const CLOCK_SHEET = "src/components/ClockSheet.tsx";
+const CODING_PAGE = "src/pages/coding.astro";
+const CODING_GENERATOR = "src/components/CodingGenerator.tsx";
+const CODING_SHEET = "src/components/CodingSheet.tsx";
+const SIZE_ORDER_PAGE = "src/pages/size-order.astro";
+const SIZE_ORDER_GENERATOR = "src/components/SizeOrderGenerator.tsx";
+const SIZE_ORDER_SHEET_COMPONENT = "src/components/SizeOrderSheet.tsx";
+const NUMBER_MAZE_PAGE = "src/pages/number-maze.astro";
+const NUMBER_MAZE_GENERATOR = "src/components/NumberMazeGenerator.tsx";
+const NUMBER_MAZE_SHEET_COMPONENT = "src/components/NumberMazeSheet.tsx";
+const SHADOWS_PAGE = "src/pages/shadows.astro";
+const SHADOWS_GENERATOR = "src/components/ShadowsGenerator.tsx";
+const SHADOWS_SHEET_COMPONENT = "src/components/ShadowsSheet.tsx";
 const CARD_PAGE = "src/components/CardPage.tsx";
 const CARD_PAGE_HOOK = "src/hooks/useCardPage.ts";
 const SPEECH_BAND_COMPONENT = "src/components/SpeechBand.tsx";
@@ -475,6 +487,118 @@ void describe("print contract", () => {
     assert.equal(page.includes("@page"), false);
   });
 
+  void test("the printed coding SVG is 210mm wide and 297mm tall with overflow hidden", () => {
+    const svgClass = svgClassName(readRepoFile(CODING_SHEET));
+
+    for (const token of [
+      "print:w-[210mm]",
+      "print:h-[297mm]",
+      "print:overflow-hidden",
+      "print:block",
+      "print:max-h-[297mm]",
+      "print:ring-0",
+    ]) {
+      assert.ok(svgClass.includes(token), token);
+    }
+  });
+
+  void test("the coding card has no answer on screen, so neither its sheet nor its generator hides anything in print", () => {
+    assert.deepEqual(classNamesContaining(readRepoFile(CODING_SHEET), "print:hidden"), []);
+    assert.deepEqual(classNamesContaining(readRepoFile(CODING_GENERATOR), "print:hidden"), []);
+    assertCardPageShell(readRepoFile(CODING_GENERATOR));
+  });
+
+  void test("the coding page lives under /coding, uses the shared shell, and has no @page of its own", () => {
+    const page = readRepoFile(CODING_PAGE);
+    assert.match(page, /<GeneratorShell\b/);
+    assert.match(page, /<CodingGenerator\s+client:only="react"\s*\/>/);
+    assert.equal(page.includes("@page"), false);
+  });
+
+  void test("the printed size-order SVG is 210mm wide and 297mm tall with overflow hidden", () => {
+    const svgClass = svgClassName(readRepoFile(SIZE_ORDER_SHEET_COMPONENT));
+
+    for (const token of [
+      "print:w-[210mm]",
+      "print:h-[297mm]",
+      "print:overflow-hidden",
+      "print:block",
+      "print:max-h-[297mm]",
+      "print:ring-0",
+    ]) {
+      assert.ok(svgClass.includes(token), token);
+    }
+  });
+
+  void test("the size-order card has no answer on screen, so neither its sheet nor its generator hides anything in print", () => {
+    assert.deepEqual(classNamesContaining(readRepoFile(SIZE_ORDER_SHEET_COMPONENT), "print:hidden"), []);
+    assert.deepEqual(classNamesContaining(readRepoFile(SIZE_ORDER_GENERATOR), "print:hidden"), []);
+    assertCardPageShell(readRepoFile(SIZE_ORDER_GENERATOR));
+  });
+
+  void test("the size-order page lives under /size-order, uses the shared shell, and has no @page of its own", () => {
+    const page = readRepoFile(SIZE_ORDER_PAGE);
+    assert.match(page, /<GeneratorShell\b/);
+    assert.match(page, /<SizeOrderGenerator\s+client:only="react"\s*\/>/);
+    assert.equal(page.includes("@page"), false);
+  });
+
+  void test("the printed number-maze SVG is 210mm wide and 297mm tall with overflow hidden", () => {
+    const svgClass = svgClassName(readRepoFile(NUMBER_MAZE_SHEET_COMPONENT));
+
+    for (const token of [
+      "print:w-[210mm]",
+      "print:h-[297mm]",
+      "print:overflow-hidden",
+      "print:block",
+      "print:max-h-[297mm]",
+      "print:ring-0",
+    ]) {
+      assert.ok(svgClass.includes(token), token);
+    }
+  });
+
+  void test("the number-maze card has no answer on screen, so neither its sheet nor its generator hides anything in print", () => {
+    assert.deepEqual(classNamesContaining(readRepoFile(NUMBER_MAZE_SHEET_COMPONENT), "print:hidden"), []);
+    assert.deepEqual(classNamesContaining(readRepoFile(NUMBER_MAZE_GENERATOR), "print:hidden"), []);
+    assertCardPageShell(readRepoFile(NUMBER_MAZE_GENERATOR));
+  });
+
+  void test("the number-maze page lives under /number-maze, uses the shared shell, and has no @page of its own", () => {
+    const page = readRepoFile(NUMBER_MAZE_PAGE);
+    assert.match(page, /<GeneratorShell\b/);
+    assert.match(page, /<NumberMazeGenerator\s+client:only="react"\s*\/>/);
+    assert.equal(page.includes("@page"), false);
+  });
+
+  void test("the printed shadows SVG is 210mm wide and 297mm tall with overflow hidden", () => {
+    const svgClass = svgClassName(readRepoFile(SHADOWS_SHEET_COMPONENT));
+
+    for (const token of [
+      "print:w-[210mm]",
+      "print:h-[297mm]",
+      "print:overflow-hidden",
+      "print:block",
+      "print:max-h-[297mm]",
+      "print:ring-0",
+    ]) {
+      assert.ok(svgClass.includes(token), token);
+    }
+  });
+
+  void test("the shadows card has no answer on screen, so neither its sheet nor its generator hides anything in print", () => {
+    assert.deepEqual(classNamesContaining(readRepoFile(SHADOWS_SHEET_COMPONENT), "print:hidden"), []);
+    assert.deepEqual(classNamesContaining(readRepoFile(SHADOWS_GENERATOR), "print:hidden"), []);
+    assertCardPageShell(readRepoFile(SHADOWS_GENERATOR));
+  });
+
+  void test("the shadows page lives under /shadows, uses the shared shell, and has no @page of its own", () => {
+    const page = readRepoFile(SHADOWS_PAGE);
+    assert.match(page, /<GeneratorShell\b/);
+    assert.match(page, /<ShadowsGenerator\s+client:only="react"\s*\/>/);
+    assert.equal(page.includes("@page"), false);
+  });
+
   void test("every card page except the maze has the Postać bar and draws the character beside the instruction", () => {
     for (const path of [
       SYMMETRY_GENERATOR,
@@ -489,6 +613,10 @@ void describe("print contract", () => {
       PATTERN_LINES_SHEET,
       MATH_CROSSWORD_SHEET,
       CLOCK_SHEET,
+      CODING_SHEET,
+      SIZE_ORDER_SHEET_COMPONENT,
+      NUMBER_MAZE_SHEET_COMPONENT,
+      SHADOWS_SHEET_COMPONENT,
     ]) {
       const source = readRepoFile(path);
       assert.match(source, /<CharacterInstruction\b/, `${path} draws the speech band`);
@@ -510,6 +638,10 @@ void describe("print contract", () => {
       PATTERN_LINES_GENERATOR,
       MATH_CROSSWORD_GENERATOR,
       CLOCK_GENERATOR,
+      CODING_GENERATOR,
+      SIZE_ORDER_GENERATOR,
+      NUMBER_MAZE_GENERATOR,
+      SHADOWS_GENERATOR,
     ]) {
       const source = readRepoFile(path);
       assert.match(source, /<CharacterChoiceControl\b/, `${path} has the Postać button`);
@@ -532,6 +664,10 @@ void describe("print contract", () => {
       PATTERN_LINES_SHEET,
       MATH_CROSSWORD_SHEET,
       CLOCK_SHEET,
+      CODING_SHEET,
+      SIZE_ORDER_SHEET_COMPONENT,
+      NUMBER_MAZE_SHEET_COMPONENT,
+      SHADOWS_SHEET_COMPONENT,
     ]) {
       assert.match(readRepoFile(path), /printColorAdjust:\s*"exact"/, path);
     }

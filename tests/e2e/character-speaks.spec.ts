@@ -9,6 +9,8 @@ interface CardCase {
   path: string;
   sheet: string | RegExp;
   sentence: string;
+  /** Images of the character on the sheet: the speech band, and on the coding card also the start cell. */
+  characterImages?: number;
 }
 
 const CARDS: CardCase[] = [
@@ -17,7 +19,7 @@ const CARDS: CardCase[] = [
   { path: "/sudoku", sheet: "Sudoku", sentence: "Uzupełnij puste pola." },
   { path: "/nonogram", sheet: /^Nonogram/, sentence: "Zamaluj kratki według liczb." },
   { path: "/dictation", sheet: "Dyktando graficzne", sentence: "Rysuj po liniach kratki" },
-  { path: "/money", sheet: "Kto ma więcej?", sentence: "Gdzie jest więcej pieniędzy?" },
+  { path: "/money", sheet: "Kto ma więcej", sentence: "Gdzie jest więcej pieniędzy?" },
   { path: "/odd-one-out", sheet: "Który nie pasuje", sentence: "Który nie pasuje?" },
   { path: "/copy-drawing", sheet: "Skopiuj obrazek", sentence: "Przerysuj obrazek na pustą kratkę." },
   // The sentence of the default level (Poziom 2); the other levels have their own.
@@ -25,6 +27,12 @@ const CARDS: CardCase[] = [
   { path: "/math-crossword", sheet: "Krzyżówka matematyczna", sentence: "Uzupełnij krzyżówkę." },
   // The sentence of the default mode (Odczytaj); the other modes have their own.
   { path: "/clock", sheet: "Zegar", sentence: "Która godzina?" },
+  // The sentence of the default mode (Zapisz) on the default level (Poziom 1); Wykonaj has its own.
+  { path: "/coding", sheet: "Kodowanie", sentence: "Zapisz strzałkami najkrótszą drogę", characterImages: 2 },
+  { path: "/size-order", sheet: "Od najmniejszego", sentence: "Ponumeruj od najmniejszego" },
+  // The sentence of the default level (Poziom 1); Poziomy 5 and 6 count in twos and fives.
+  { path: "/number-maze", sheet: "Labirynt liczbowy", sentence: "Idź po liczbach" },
+  { path: "/shadows", sheet: "Cienie", sentence: "Połącz każdy obrazek z jego cieniem." },
 ];
 
 async function pickCharacter(page: Page, name: string): Promise<void> {
@@ -40,16 +48,16 @@ for (const card of CARDS) {
     await page.getByRole("button", { name: "Generuj" }).click();
     const sheet = page.getByRole("img", { name: card.sheet });
     await expect(sheet).toBeVisible();
-    await expect(sheet.locator("image")).toHaveCount(0);
+    await expect(sheet.locator("image:not([data-picture] image)")).toHaveCount(0);
     await expect(sheet.locator("text", { hasText: card.sentence }).first()).toBeVisible();
 
     await pickCharacter(page, "Dinozaur");
     await expect(page.getByRole("button", { name: "Postać: Dinozaur" })).toBeVisible();
-    await expect(sheet.locator('image[href="/characters/dinozaur.webp"]')).toHaveCount(1);
+    await expect(sheet.locator('image[href="/characters/dinozaur.webp"]')).toHaveCount(card.characterImages ?? 1);
     await expect(sheet.locator("text", { hasText: card.sentence }).first()).toBeVisible();
 
     await pickCharacter(page, "Brak");
-    await expect(sheet.locator("image")).toHaveCount(0);
+    await expect(sheet.locator("image:not([data-picture] image)")).toHaveCount(0);
   });
 
   test(`${card.path}: with a character the sheet fits the width and Generuj and Drukuj do not overlap`, async ({
@@ -59,7 +67,7 @@ for (const card of CARDS) {
     await pickCharacter(page, "Samochodzik");
     await page.getByRole("button", { name: "Generuj" }).click();
     const sheet = page.getByRole("img", { name: card.sheet });
-    await expect(sheet.locator("image")).toHaveCount(1);
+    await expect(sheet.locator("image:not([data-picture] image)")).toHaveCount(card.characterImages ?? 1);
 
     const size = page.viewportSize();
     const box = await sheet.boundingBox();

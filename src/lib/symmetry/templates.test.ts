@@ -58,9 +58,23 @@ void describe("template catalog", () => {
     for (const { levelId } of SIZES) {
       const ids = symmetryTemplatesFor(levelId, "boze-narodzenie").map((template) => template.id);
 
-      for (const id of ["choinka", "gwiazda", "bombka", "dzwonek", "prezent", "piernik", "balwanek", "aniolek"]) {
+      for (const id of ["choinka", "gwiazda", "bombka", "dzwonek", "prezent", "piernik", "aniolek"]) {
         assert.ok(ids.includes(id), `${levelId} ${id}`);
       }
+      assert.ok(!ids.includes("balwanek"), `${levelId} balwanek moved to Zima`);
+    }
+  });
+
+  void test("Zima has the approved winter objects in every size; the penguin and the polar bear also in Zwierzęta", () => {
+    for (const { levelId } of SIZES) {
+      const zima = symmetryTemplatesFor(levelId, "zima").map((template) => template.id);
+      const zwierzeta = symmetryTemplatesFor(levelId, "zwierzeta").map((template) => template.id);
+
+      for (const id of ["platek", "czapka", "iglo", "szalik", "niedzwiedz", "balwanek", "pingwin"]) {
+        assert.ok(zima.includes(id), `${levelId} ${id}`);
+      }
+      assert.ok(zwierzeta.includes("pingwin"), `${levelId} pingwin in Zwierzęta`);
+      assert.ok(zwierzeta.includes("niedzwiedz"), `${levelId} niedzwiedz in Zwierzęta`);
     }
   });
 

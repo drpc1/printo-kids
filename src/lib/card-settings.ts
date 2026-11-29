@@ -1,4 +1,12 @@
 import {
+  CODING_LEVELS,
+  CODING_MODE_IDS,
+  DEFAULT_CODING_LEVEL_ID,
+  DEFAULT_CODING_MODE_ID,
+  type CodingLevelId,
+  type CodingModeId,
+} from "./coding/levels.ts";
+import {
   CLOCK_LEVELS,
   CLOCK_MODE_IDS,
   DEFAULT_CLOCK_LEVEL_ID,
@@ -18,6 +26,9 @@ import { DEFAULT_MONEY_CURRENCY_ID, MONEY_CURRENCY_IDS, type MoneyCurrencyId } f
 import { DEFAULT_MONEY_LEVEL_ID, MONEY_LEVEL_IDS, type MoneyLevelId } from "./money/levels.ts";
 import { DEFAULT_NONOGRAM_SIZE_ID, NONOGRAM_SIZES, type NonogramSizeId } from "./nonogram/sizes.ts";
 import { DEFAULT_ODD_ONE_OUT_LEVEL_ID, ODD_ONE_OUT_LEVELS, type OddOneOutLevelId } from "./odd-one-out/levels.ts";
+import { DEFAULT_SHADOWS_LEVEL_ID, SHADOWS_LEVELS, type ShadowsLevelId } from "./shadows/levels.ts";
+import { DEFAULT_NUMBER_MAZE_LEVEL_ID, NUMBER_MAZE_LEVEL_IDS, type NumberMazeLevelId } from "./number-maze/levels.ts";
+import { DEFAULT_SIZE_ORDER_LEVEL_ID, SIZE_ORDER_LEVELS, type SizeOrderLevelId } from "./size-order/levels.ts";
 import {
   DEFAULT_PATTERN_LINES_LEVEL_ID,
   PATTERN_LINES_LEVELS,
@@ -68,6 +79,22 @@ export interface OddOneOutSettings {
   colors: boolean;
 }
 
+/** "Od najmniejszego" (S-48): the level lays out a new card, the colors do not. */
+export interface SizeOrderSettings {
+  level: SizeOrderLevelId;
+  colors: boolean;
+}
+
+/** "Cienie" (S-47): the level is the only setting; it lays out a new card. */
+export interface ShadowsSettings {
+  level: ShadowsLevelId;
+}
+
+/** "Labirynt liczbowy" (S-49): the level is the only setting; it lays out a new card. */
+export interface NumberMazeSettings {
+  level: NumberMazeLevelId;
+}
+
 export interface SudokuCardSettings extends SudokuSettings {
   colors: boolean;
 }
@@ -104,6 +131,12 @@ export interface ClockSettings {
   h24: boolean;
 }
 
+/** "Kodowanie" (S-42): both choices lay out a new card. */
+export interface CodingSettings {
+  level: CodingLevelId;
+  mode: CodingModeId;
+}
+
 export interface CardSettingsMap {
   labirynt?: LabiryntSettings;
   symetria?: SymmetrySettings;
@@ -117,6 +150,10 @@ export interface CardSettingsMap {
   szlaczki?: PatternLinesSettings;
   krzyzowka?: MathCrosswordSettings;
   zegar?: ClockSettings;
+  kodowanie?: CodingSettings;
+  odnajmniejszego?: SizeOrderSettings;
+  liczby?: NumberMazeSettings;
+  cienie?: ShadowsSettings;
 }
 
 export type CardSettingsId = keyof CardSettingsMap;
@@ -134,6 +171,10 @@ export const CARD_SETTINGS_IDS: readonly CardSettingsId[] = [
   "szlaczki",
   "krzyzowka",
   "zegar",
+  "kodowanie",
+  "odnajmniejszego",
+  "liczby",
+  "cienie",
 ];
 
 /** The settings of one card. */
@@ -154,6 +195,10 @@ const DEFAULTS: Defaults = {
   szlaczki: { level: DEFAULT_PATTERN_LINES_LEVEL_ID, lines: true },
   krzyzowka: { level: DEFAULT_MATH_CROSSWORD_LEVEL_ID },
   zegar: { level: DEFAULT_CLOCK_LEVEL_ID, mode: DEFAULT_CLOCK_MODE_ID, h24: false },
+  kodowanie: { level: DEFAULT_CODING_LEVEL_ID, mode: DEFAULT_CODING_MODE_ID },
+  odnajmniejszego: { level: DEFAULT_SIZE_ORDER_LEVEL_ID, colors: false },
+  liczby: { level: DEFAULT_NUMBER_MAZE_LEVEL_ID },
+  cienie: { level: DEFAULT_SHADOWS_LEVEL_ID },
 };
 
 export function defaultCardSettings<K extends CardSettingsId>(cardId: K): CardSettingsOf<K> {
@@ -252,7 +297,9 @@ function fieldValue(cardId: CardSettingsId, field: string, value: unknown, fallb
     return value === "shapes" || value === "digits" ? value : fallback;
   }
   if (field === "mode") {
-    return CLOCK_MODE_IDS.includes(value as ClockModeId) ? value : fallback;
+    // Each card has its own modes: a stored mode of another card is not one of these.
+    const modeIds: readonly unknown[] = cardId === "kodowanie" ? CODING_MODE_IDS : CLOCK_MODE_IDS;
+    return modeIds.includes(value) ? value : fallback;
   }
 
   return levelIds(cardId).includes(value as string) ? value : fallback;
@@ -285,6 +332,14 @@ function levelIds(cardId: CardSettingsId): readonly string[] {
       return MATH_CROSSWORD_LEVELS.map((level) => level.id);
     case "zegar":
       return CLOCK_LEVELS.map((level) => level.id);
+    case "kodowanie":
+      return CODING_LEVELS.map((level) => level.id);
+    case "odnajmniejszego":
+      return SIZE_ORDER_LEVELS.map((level) => level.id);
+    case "liczby":
+      return NUMBER_MAZE_LEVEL_IDS;
+    case "cienie":
+      return SHADOWS_LEVELS.map((level) => level.id);
   }
 }
 

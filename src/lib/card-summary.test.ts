@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { describe, test } from "node:test";
 import { defaultCardSettings, type CardSettingsMap } from "./card-settings.ts";
-import { cardSummaries } from "./card-summary.ts";
-import { CARD_KINDS } from "./cards.ts";
+import { cardSummaries, profileCardGroups, splitCardSummaries } from "./card-summary.ts";
+import { CARD_KINDS, cardsInCatalogOrder } from "./cards.ts";
 import type { ChildProfile } from "./child-profiles.ts";
 import type { LevelId } from "./maze/levels.ts";
 
@@ -27,11 +27,11 @@ void describe("cardSummaries", () => {
     assert.doesNotMatch(detail(new Date(2027, 1, 10)), /Boże Narodzenie/);
   });
 
-  void test("lists every card in the order of CARD_KINDS with their pages", () => {
+  void test("lists every card in catalog order with their pages", () => {
     const summaries = cardSummaries(profile("lat5"));
     assert.deepEqual(
       summaries.map((summary) => [summary.id, summary.href]),
-      CARD_KINDS.map((kind) => [kind.id, kind.href]),
+      cardsInCatalogOrder().map((kind) => [kind.id, kind.href]),
     );
   });
 
@@ -106,7 +106,7 @@ void describe("cardSummaries", () => {
     const fresh = cardSummaries(profile("lat5"));
     assert.equal(byId(fresh, "pieniadze").used, false);
     assert.equal(byId(fresh, "pieniadze").badge, null);
-    assert.equal(byId(fresh, "pieniadze").title, "Kto ma więcej?");
+    assert.equal(byId(fresh, "pieniadze").title, "Kto ma więcej");
     assert.equal(byId(fresh, "pieniadze").href, "/money");
 
     const chosen = byId(
@@ -224,6 +224,72 @@ void describe("cardSummaries", () => {
     assert.equal(day.detail, "Poziom 4 · Połącz · 24 h");
   });
 
+  void test("the coding card shows its numbered level and always the mode", () => {
+    const fresh = byId(cardSummaries(profile("lat5")), "kodowanie");
+    assert.equal(fresh.used, false);
+    assert.equal(fresh.badge, null);
+    assert.equal(fresh.title, "Kodowanie");
+    assert.equal(fresh.href, "/coding");
+
+    const plain = byId(
+      cardSummaries(profile("lat5", { kodowanie: { level: "poziom1", mode: "zapisz" } })),
+      "kodowanie",
+    );
+    assert.equal(plain.badge, "poz. 1");
+    assert.equal(plain.detail, "Poziom 1 · Zapisz");
+
+    const follow = byId(
+      cardSummaries(profile("lat5", { kodowanie: { level: "poziom4", mode: "wykonaj" } })),
+      "kodowanie",
+    );
+    assert.equal(follow.badge, "poz. 4");
+    assert.equal(follow.detail, "Poziom 4 · Wykonaj");
+  });
+
+  void test("the size-order card shows its named level and colors, and is unused until the profile chose one", () => {
+    const fresh = byId(cardSummaries(profile("lat5")), "odnajmniejszego");
+    assert.equal(fresh.used, false);
+    assert.equal(fresh.badge, null);
+    assert.equal(fresh.title, "Od najmniejszego");
+    assert.equal(fresh.href, "/size-order");
+
+    const plain = byId(
+      cardSummaries(profile("lat5", { odnajmniejszego: { level: "sredni", colors: false } })),
+      "odnajmniejszego",
+    );
+    assert.equal(plain.badge, "średni");
+    assert.equal(plain.detail, "średni");
+    const colored = byId(
+      cardSummaries(profile("lat5", { odnajmniejszego: { level: "trudny", colors: true } })),
+      "odnajmniejszego",
+    );
+    assert.equal(colored.detail, "trudny · kolory");
+  });
+
+  void test("the number-maze card shows its numbered level and nothing else, and is unused until the profile chose one", () => {
+    const fresh = byId(cardSummaries(profile("lat5")), "liczby");
+    assert.equal(fresh.used, false);
+    assert.equal(fresh.badge, null);
+    assert.equal(fresh.title, "Labirynt liczbowy");
+    assert.equal(fresh.href, "/number-maze");
+
+    const used = byId(cardSummaries(profile("lat5", { liczby: { level: "poziom4" } })), "liczby");
+    assert.equal(used.badge, "poz. 4");
+    assert.equal(used.detail, "Poziom 4");
+  });
+
+  void test("the shadows card shows its level and nothing else, and is unused until the profile chose one", () => {
+    const fresh = byId(cardSummaries(profile("lat5")), "cienie");
+    assert.equal(fresh.used, false);
+    assert.equal(fresh.badge, null);
+    assert.equal(fresh.title, "Cienie");
+    assert.equal(fresh.href, "/shadows");
+
+    const used = byId(cardSummaries(profile("lat5", { cienie: { level: "trudny" } })), "cienie");
+    assert.equal(used.badge, "poz. 3");
+    assert.equal(used.detail, "Poziom 3");
+  });
+
   void test("sudoku 4×4 has no level and no symbol choice", () => {
     const four = byId(
       cardSummaries(profile("lat5", { sudoku: { size: 4, level: "trudny", symbols: "digits", colors: true } })),
@@ -262,6 +328,10 @@ const SAVED_SETTINGS: Readonly<Record<string, CardSettingsMap>> = {
   szlaczki: { szlaczki: defaultCardSettings("szlaczki") },
   krzyzowka: { krzyzowka: defaultCardSettings("krzyzowka") },
   zegar: { zegar: defaultCardSettings("zegar") },
+  kodowanie: { kodowanie: defaultCardSettings("kodowanie") },
+  odnajmniejszego: { odnajmniejszego: defaultCardSettings("odnajmniejszego") },
+  liczby: { liczby: defaultCardSettings("liczby") },
+  cienie: { cienie: defaultCardSettings("cienie") },
 };
 
 void describe("the card registry and summaryParts", () => {
@@ -272,5 +342,50 @@ void describe("the card registry and summaryParts", () => {
       const summary = byId(cardSummaries(profile(null, saved)), kind.id);
       assert.equal(summary.used, true, `summaryParts has no branch for "${kind.id}"`);
     }
+  });
+});
+
+void describe("splitCardSummaries", () => {
+  void test("a profile with nothing saved uses only the maze and keeps the rest as defaults in catalog order", () => {
+    const all = cardSummaries(profile(null));
+    const { used, defaults } = splitCardSummaries(all);
+    assert.deepEqual(
+      used.map((summary) => summary.id),
+      ["labirynt"],
+    );
+    assert.deepEqual(
+      defaults.map((summary) => summary.id),
+      all.filter((summary) => summary.id !== "labirynt").map((summary) => summary.id),
+    );
+  });
+
+  void test("a card the profile saved moves to used and every card lands in exactly one group", () => {
+    const all = cardSummaries(profile("lat5", { nonogram: { level: "trudny", category: "ksztalty" } }));
+    const { used, defaults } = splitCardSummaries(all);
+    assert.ok(used.some((summary) => summary.id === "nonogram"));
+    assert.ok(!defaults.some((summary) => summary.id === "nonogram"));
+    assert.equal(used.length + defaults.length, all.length);
+  });
+
+  void test("a profile that used every card has no defaults", () => {
+    const every = Object.assign({}, ...Object.values(SAVED_SETTINGS)) as Parameters<typeof profile>[1];
+    assert.deepEqual(splitCardSummaries(cardSummaries(profile(null, every))).defaults, []);
+  });
+});
+
+void describe("profileCardGroups", () => {
+  void test("a new profile has no used card, the maze included, until it stores a level", () => {
+    const fresh = profileCardGroups(profile(null));
+    assert.deepEqual(fresh.used, []);
+    assert.equal(fresh.defaults.length, cardSummaries(profile(null)).length);
+    assert.ok(fresh.defaults.some((summary) => summary.id === "labirynt"));
+  });
+
+  void test("the maze moves to used once its level is stored", () => {
+    const chosen = profileCardGroups(profile(null, { labirynt: { level: "lat6" } }));
+    assert.deepEqual(
+      chosen.used.map((summary) => summary.id),
+      ["labirynt"],
+    );
   });
 });

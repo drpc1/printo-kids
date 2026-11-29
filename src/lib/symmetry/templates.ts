@@ -4,6 +4,7 @@ import { JEDZENIE } from "./objects/jedzenie.ts";
 import { KOSMOS } from "./objects/kosmos.ts";
 import { KSZTALTY } from "./objects/ksztalty.ts";
 import { PRZYRODA } from "./objects/przyroda.ts";
+import { ZIMA } from "./objects/zima.ts";
 import { ZWIERZETA } from "./objects/zwierzeta.ts";
 import { inWindow } from "../date-window.ts";
 import type { SymmetryLevelId } from "./levels.ts";
@@ -45,6 +46,7 @@ const CATALOG: readonly SymmetryObjectSizes[] = [
   BUDOWLE,
   KSZTALTY,
   BOZE_NARODZENIE,
+  ZIMA,
 ];
 
 /** Drawn as the left half of a 12-column grid: 6 columns, and column 5 touches the axis. Used by 5 and 6 lat. */
@@ -84,6 +86,17 @@ function categoryOpenOn(id: ObjectCategoryId, today: Date): boolean {
 /** The choices of the bar on `today`: every category except those whose window does not include the day. */
 export function objectCategoryChoicesOn(today: Date): readonly { id: ObjectCategoryChoiceId; label: string }[] {
   return OBJECT_CATEGORY_CHOICES.filter((choice) => choice.id === "wszystkie" || categoryOpenOn(choice.id, today));
+}
+
+/**
+ * The id of the last seasonal category (one with a date window) on the bar of `today`, where the list draws a line
+ * under it, or null when no seasonal category is shown. Like `separatorAfter` of the character list.
+ */
+export function objectCategorySeparatorAfterOn(today: Date): ObjectCategoryChoiceId | null {
+  const seasonal = objectCategoryChoicesOn(today).filter((choice) =>
+    OBJECT_CATEGORIES.some((category) => category.id === choice.id && windowOf(category) !== undefined),
+  );
+  return seasonal.length === 0 ? null : seasonal[seasonal.length - 1].id;
 }
 
 /** The category the bar shows for a remembered one: "wszystkie" when its window does not include `today`. */

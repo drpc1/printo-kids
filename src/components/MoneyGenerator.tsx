@@ -3,6 +3,7 @@ import { CharacterChoiceControl } from "@/components/CharacterChoiceControl";
 import { LevelChoice } from "@/components/LevelChoice";
 import { SudokuChoice } from "@/components/SudokuChoice";
 import { SettingToggle } from "@/components/SettingToggle";
+import { PlainInstruction } from "@/components/PlainInstruction";
 import { CharacterInstruction } from "@/components/SpeechBand";
 import { CardPage } from "@/components/CardPage";
 import { useCardPage } from "@/hooks/useCardPage";
@@ -15,6 +16,8 @@ import type { MoneyCard } from "@/lib/money/generate";
 import { layoutMoneySheet, layoutPile, type MoneyPileArea } from "@/lib/money/layout";
 import { moneyLevelById, moneyLevels, type MoneyLevelId } from "@/lib/money/levels";
 import { MONEY_SHEET } from "@/lib/money/sheet";
+import { moneyPlainInstruction } from "@/lib/sheet/card-instructions";
+import { layoutPlainInstruction } from "@/lib/sheet/plain-instruction";
 import {
   applySettings,
   failureReason,
@@ -28,7 +31,7 @@ import { cn } from "@/lib/utils";
 const INSTRUCTION_TEXT = MONEY_SHEET.instructionLines.join(" ");
 
 /**
- * The "Kto ma więcej?" card page: Generuj, the character and level buttons, the card, Drukuj, and the shared profile
+ * The "Kto ma więcej" card page: Generuj, the character and level buttons, the card, Drukuj, and the shared profile
  * corner. The chosen character stands by the instruction on the card and says it. The level comes from
  * `useCardSettings` (the active profile's, or the device's) and every change is remembered at once; the page never
  * touches the maze's last-used parameters, it only keeps the bar values the profile corner shows. The card is black
@@ -196,6 +199,8 @@ function MoneySheet({
     signGap: MONEY_SHEET.signGap,
     pilePadding: MONEY_SHEET.pilePadding,
   });
+  // The band keeps its height without a character; the plain lines stand centred in it.
+  const plain = layoutPlainInstruction(moneyPlainInstruction());
 
   return (
     <svg
@@ -205,7 +210,7 @@ function MoneySheet({
       )}
       style={{ printColorAdjust: "exact", WebkitPrintColorAdjust: "exact" }}
       role="img"
-      aria-label="Kto ma więcej?"
+      aria-label="Kto ma więcej"
     >
       <rect width={sheet.page.width} height={sheet.page.height} fill="var(--card)" />
       {characterSrc !== null ? (
@@ -218,17 +223,11 @@ function MoneySheet({
           text={INSTRUCTION_TEXT}
         />
       ) : (
-        <text
-          x={sheet.page.width / 2}
-          y={sheet.band.y + sheet.band.height / 2}
-          fill="var(--foreground)"
-          fontFamily="ui-sans-serif, system-ui, sans-serif"
-          fontSize={MONEY_SHEET.plainInstructionSize}
-          textAnchor="middle"
-          dominantBaseline="middle"
-        >
-          {INSTRUCTION_TEXT}
-        </text>
+        <PlainInstruction
+          layout={plain}
+          centerX={sheet.page.width / 2}
+          top={sheet.band.y + (sheet.band.height - plain.height) / 2}
+        />
       )}
       {card.rows.map((row, index) => {
         const rowLayout = sheet.rows[index];

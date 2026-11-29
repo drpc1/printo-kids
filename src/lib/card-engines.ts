@@ -5,6 +5,8 @@ import type { CardEngine, CardKindId } from "./card-contract.ts";
 import type { CardSettingsId, CardSettingsOf } from "./card-settings.ts";
 import type { ClockCard } from "./clock/card.ts";
 import { clockEngine } from "./clock/engine.ts";
+import type { CodingCard } from "./coding/card.ts";
+import { codingEngine } from "./coding/engine.ts";
 import type { CopyDrawingCard } from "./copy-drawing/card.ts";
 import { copyDrawingEngine } from "./copy-drawing/engine.ts";
 import { dictationEngine } from "./dictation/engine.ts";
@@ -16,6 +18,12 @@ import type { Maze } from "./maze/generate.ts";
 import { moneyEngine } from "./money/engine.ts";
 import type { MoneyCard } from "./money/rules.ts";
 import { nonogramEngine, type AnyNonogramCard } from "./nonogram/engine.ts";
+import type { NumberMazeCard } from "./number-maze/card.ts";
+import { numberMazeEngine } from "./number-maze/engine.ts";
+import type { ShadowsCard } from "./shadows/card.ts";
+import { shadowsEngine } from "./shadows/engine.ts";
+import { sizeOrderEngine } from "./size-order/engine.ts";
+import type { SizeOrderCard } from "./size-order/card.ts";
 import { oddOneOutEngine } from "./odd-one-out/engine.ts";
 import type { OddOneOutCard } from "./odd-one-out/rules.ts";
 import type { PatternLinesCard } from "./pattern-lines/card.ts";
@@ -40,6 +48,10 @@ interface CardTypeMap {
   szlaczki: PatternLinesCard;
   krzyzowka: MathCrosswordCard;
   zegar: ClockCard;
+  kodowanie: CodingCard;
+  odnajmniejszego: SizeOrderCard;
+  liczby: NumberMazeCard;
+  cienie: ShadowsCard;
 }
 
 // The card kinds and the settings ids are one union: a kind with settings but no engine (or the reverse) fails here.
@@ -59,4 +71,8 @@ export const CARD_ENGINES = {
   szlaczki: patternLinesEngine,
   krzyzowka: mathCrosswordEngine,
   zegar: clockEngine,
+  kodowanie: codingEngine,
+  odnajmniejszego: sizeOrderEngine,
+  liczby: numberMazeEngine,
+  cienie: shadowsEngine,
 } satisfies { [K in CardKindId]: CardEngine<CardSettingsOf<K>, CardTypeMap[K]> };

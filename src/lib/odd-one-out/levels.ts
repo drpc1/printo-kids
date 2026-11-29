@@ -64,7 +64,7 @@ export const ODD_ONE_OUT_LEVELS: readonly OddOneOutLevel[] = [
     rowCount: 6,
     rules: ["shape", "size", "count", "color", "category"],
     distractors: 2,
-    smallRatio: 0.72,
+    smallRatio: 0.6,
     counts: [4, 5],
   },
 ];

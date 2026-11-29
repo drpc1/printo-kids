@@ -25,6 +25,52 @@ void describe("defaultCardSettings", () => {
     assert.deepEqual(defaultCardSettings("szlaczki"), { level: "poziom2", lines: true });
     assert.deepEqual(defaultCardSettings("krzyzowka"), { level: "poziom2" });
     assert.deepEqual(defaultCardSettings("zegar"), { level: "poziom1", mode: "odczytaj", h24: false });
+    assert.deepEqual(defaultCardSettings("kodowanie"), { level: "poziom1", mode: "zapisz" });
+    assert.deepEqual(defaultCardSettings("odnajmniejszego"), { level: "latwy", colors: false });
+    assert.deepEqual(defaultCardSettings("liczby"), { level: "poziom1" });
+    assert.deepEqual(defaultCardSettings("cienie"), { level: "latwy" });
+  });
+
+  void test("the number-maze card reads a stored level, drops an unknown one, and stays absent when never stored", () => {
+    assert.deepEqual(parseCardSettings({ liczby: { level: "poziom6" } }), { liczby: { level: "poziom6" } });
+    assert.deepEqual(parseCardSettings({ liczby: { level: "poziom7" } }), { liczby: { level: "poziom1" } });
+    assert.deepEqual(parseCardSettings({ liczby: { level: "latwy" } }), { liczby: { level: "poziom1" } });
+    assert.deepEqual(parseCardSettings({ liczby: 3 }), {});
+    assert.deepEqual(withCardSettings({}, "liczby", { level: "poziom4" }), { liczby: { level: "poziom4" } });
+  });
+
+  void test("the shadows card reads a stored level, drops an unknown one, and stays absent when never stored", () => {
+    assert.deepEqual(parseCardSettings({ cienie: { level: "trudny" } }), { cienie: { level: "trudny" } });
+    assert.deepEqual(parseCardSettings({ cienie: { level: "poziom1" } }), { cienie: { level: "latwy" } });
+    assert.deepEqual(parseCardSettings({ cienie: 3 }), {});
+    assert.deepEqual(withCardSettings({}, "cienie", { level: "sredni" }), { cienie: { level: "sredni" } });
+  });
+
+  void test("the size-order card reads a stored level and colors, drops unknown values, and stays absent when never stored", () => {
+    assert.deepEqual(parseCardSettings({ odnajmniejszego: { level: "trudny", colors: true } }), {
+      odnajmniejszego: { level: "trudny", colors: true },
+    });
+    assert.deepEqual(parseCardSettings({ odnajmniejszego: { level: "poziom2", colors: "tak" } }), {
+      odnajmniejszego: { level: "latwy", colors: false },
+    });
+    assert.deepEqual(parseCardSettings({ odnajmniejszego: 3 }), {});
+    assert.deepEqual(parseCardSettings({}), {});
+  });
+
+  void test("the coding card reads a stored level and mode, and drops an unknown mode (also a clock one)", () => {
+    assert.deepEqual(parseCardSettings({ kodowanie: { level: "poziom4", mode: "wykonaj" } }), {
+      kodowanie: { level: "poziom4", mode: "wykonaj" },
+    });
+    assert.deepEqual(parseCardSettings({ kodowanie: { level: "poziom9", mode: "odczytaj" } }), {
+      kodowanie: { level: "poziom1", mode: "zapisz" },
+    });
+    assert.deepEqual(parseCardSettings({ kodowanie: { level: "poziom2", mode: 1 } }), {
+      kodowanie: { level: "poziom2", mode: "zapisz" },
+    });
+    assert.deepEqual(parseCardSettings({ kodowanie: 3 }), {});
+    assert.deepEqual(withCardSettings({}, "kodowanie", { mode: "wykonaj" }), {
+      kodowanie: { level: "poziom1", mode: "wykonaj" },
+    });
   });
 
   void test("the clock card reads a stored level, mode and 24 h, drops unknown and non-boolean values, and stays absent when never stored", () => {
