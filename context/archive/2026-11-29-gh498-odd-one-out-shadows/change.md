@@ -1,10 +1,10 @@
 ---
 change_id: gh498-odd-one-out-shadows
 title: Który nie pasuje - obrazki z katalogu Cienie w regule kategorii
-status: impl_reviewed
+status: archived
 created: 2026-11-28
-updated: 2026-11-28
-archived_at: null
+updated: 2026-11-29
+archived_at: 2026-11-29T09:07:55Z
 ---
 
 ## Notes
