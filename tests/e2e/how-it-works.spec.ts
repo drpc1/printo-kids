@@ -80,9 +80,9 @@ test("a generator page has the footer link and the page states the rules of leve
   await expect(profile).toContainText("do końca wizyty");
   // GitHub 375: the seasonal characters and the "Boże Narodzenie" category are described with their date window.
   const seasons = await expandRow(page, "Święta i zima");
-  await expect(seasons).toContainText("Od 15 listopada do 6 stycznia");
+  await expect(seasons).toContainText("Od 1 grudnia do 6 stycznia");
   await expect(seasons).toContainText("dodatkowo Mikołaja i Renifera");
-  await expect(seasons).toContainText("Od 1 grudnia do końca lutego lista ma Bałwanka i Pingwina");
+  await expect(seasons).toContainText("Od 1 grudnia do końca lutego lista ma też Bałwanka i Pingwina");
   await expect(page.locator("main")).not.toContainText("filtr");
 });
 

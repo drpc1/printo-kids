@@ -151,15 +151,6 @@ void describe("character drawing margins", () => {
 void describe("the pick list and the windows of the seasonal characters", () => {
   const ids = (today: Date, selected = "none") => characterPickRowsOn(today, selected).rows.map((row) => row.id);
 
-  void test("15-30 November: Mikołaj and Renifer only (Bałwanek waits for winter), 14 rows, a line after Renifer", () => {
-    for (const day of [new Date(2026, 10, 15), new Date(2026, 10, 30, 23, 59)]) {
-      const pick = characterPickRowsOn(day, "none");
-      assert.equal(pick.rows.length, 14, day.toDateString());
-      assert.deepEqual(ids(day).slice(0, 3), ["none", "mikolaj", "renifer"], day.toDateString());
-      assert.equal(pick.separatorAfter, "renifer", day.toDateString());
-    }
-  });
-
   void test("1 December - 6 January: Christmas and winter characters, 16 rows, a line after Pingwin", () => {
     for (const day of [new Date(2026, 11, 1), new Date(2026, 11, 31), new Date(2027, 0, 6)]) {
       const pick = characterPickRowsOn(day, "none");
@@ -179,7 +170,12 @@ void describe("the pick list and the windows of the seasonal characters", () => 
   });
 
   void test("outside every window the list has 12 rows and no line", () => {
-    for (const day of [new Date(2026, 10, 14), new Date(2027, 2, 1), new Date(2026, 6, 1)]) {
+    for (const day of [
+      new Date(2026, 10, 15),
+      new Date(2026, 10, 30, 23, 59),
+      new Date(2027, 2, 1),
+      new Date(2026, 6, 1),
+    ]) {
       const pick = characterPickRowsOn(day, "none");
       assert.equal(pick.rows.length, 12, day.toDateString());
       assert.equal(pick.separatorAfter, null, day.toDateString());

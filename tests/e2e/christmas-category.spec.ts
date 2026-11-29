@@ -1,6 +1,6 @@
 // Provenance: christmas-objects (S-38, US-19, US-20, FR-029)
 // Protects the window of the category "Boże Narodzenie": on the symmetry page it is on the bar right after "Wszystkie"
-// inside 15.11-6.01 and a pick draws a card, and outside the window it is not on the bar, a remembered one reads as
+// inside 1.12-6.01 and a pick draws a card, and outside the window it is not on the bar, a remembered one reads as
 // "Wszystkie" and the remembered value stays untouched until the bar changes. The date is the device clock, fixed here.
 import { expect, test, type Page } from "@playwright/test";
 

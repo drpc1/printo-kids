@@ -1,5 +1,5 @@
 // Provenance: christmas-characters (S-39, US-03, FR-012, FR-030)
-// Protects the window of the Christmas characters: inside 15.11-6.01 the pick list has them after Brak, with a line
+// Protects the window of the Christmas characters: inside 1.12-6.01 the pick list has them after Brak, with a line
 // under them, and a pick speaks the instruction on a card; outside the window they are not on the list, but a
 // remembered one stays selected and on the card. March is outside the winter window too (S-54). The date is the device
 // clock, fixed here.

@@ -27,7 +27,7 @@ export const OBJECT_CATEGORIES = [
   {
     id: "boze-narodzenie",
     label: "Boże Narodzenie",
-    window: { from: { month: 11, day: 15 }, to: { month: 1, day: 6 } },
+    window: { from: { month: 12, day: 1 }, to: { month: 1, day: 6 } },
   },
   {
     id: "zima",
