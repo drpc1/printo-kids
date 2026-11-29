@@ -5,8 +5,8 @@ import type { ShadowFamily, ShadowFamilyLevel, ShadowPicture } from "../picture-
 import { SHEET_FAMILY_DATA } from "./rodziny-z-arkuszy.data.ts";
 
 /**
- * The level of each family: Poziom 4 for the families whose shadows are closest, Poziom 2 for the most different,
- * Poziom 3 between (bands in levels.ts; pictures.test.ts checks every family against its measure).
+ * The level of each family: the harder of the levels its shadows and its look give (levels.ts `familyLevelOf`),
+ * Poziom 4 the hardest, Poziom 2 the easiest; pictures.test.ts checks every family against both measures.
  */
 const LEVEL_OF: Readonly<Record<string, ShadowFamilyLevel>> = {
   zwierzatka: "pozy",
@@ -26,23 +26,23 @@ const LEVEL_OF: Readonly<Record<string, ShadowFamilyLevel>> = {
   chrzaszcze: "trudny",
   samoloty: "pozy",
   astronauci: "pozy",
-  pilkarze: "sredni",
-  baletnice: "sredni",
-  rycerze: "trudny",
-  dziewczynki: "sredni",
-  chlopcy: "trudny",
+  pilkarze: "pozy",
+  baletnice: "pozy",
+  rycerze: "pozy",
+  dziewczynki: "pozy",
+  chlopcy: "pozy",
   lampki: "trudny",
   czapki: "trudny",
   buty: "trudny",
   kaktusy: "trudny",
   drzewa: "trudny",
-  psy: "trudny",
+  psy: "pozy",
   "morskie-wydluzone": "trudny",
   wieze: "trudny",
-  korony: "sredni",
+  korony: "trudny",
   dinozaury: "sredni",
-  lodki: "sredni",
-  roboty: "sredni",
+  lodki: "trudny",
+  roboty: "trudny",
   ptaki: "sredni",
 };
 

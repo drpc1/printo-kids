@@ -42,6 +42,28 @@ export function levelOfDifficulty(difficulty: number): "sredni" | "trudny" | "po
   return difficulty < FAMILY_LEVEL_CUTS.trudny ? "trudny" : "sredni";
 }
 
+/**
+ * Where a family goes by its look (look.ts: shape measure × color measure): below `pozy` it is Poziom 4, below
+ * `trudny` Poziom 3, otherwise Poziom 2. The cuts sit in the gaps of the measured catalog: the nearest families are
+ * pilkarze 0.0504 / balwanki 0.0547 at `pozy` and czapki 0.2467 / lampki 0.2578 at `trudny` (GitHub 503).
+ */
+export const FAMILY_LOOK_CUTS = { pozy: 0.052, trudny: 0.25 } as const;
+
+/** The level a family with this `familyLook` belongs to. */
+export function levelOfLook(look: number): "sredni" | "trudny" | "pozy" {
+  if (look < FAMILY_LOOK_CUTS.pozy) return "pozy";
+  return look < FAMILY_LOOK_CUTS.trudny ? "trudny" : "sredni";
+}
+
+const FAMILY_LEVEL_ORDER = ["sredni", "trudny", "pozy"] as const;
+
+/** The harder of the levels given by the shadow measure (`familyDifficulty`) and by the look (`familyLook`); no hand-made exceptions. */
+export function familyLevelOf(difficulty: number, look: number): "sredni" | "trudny" | "pozy" {
+  const byShadow = levelOfDifficulty(difficulty);
+  const byLook = levelOfLook(look);
+  return FAMILY_LEVEL_ORDER.indexOf(byShadow) >= FAMILY_LEVEL_ORDER.indexOf(byLook) ? byShadow : byLook;
+}
+
 export const DEFAULT_SHADOWS_LEVEL_ID: ShadowsLevelId = "latwy";
 
 export const SHADOWS_LEVELS: readonly ShadowsLevel[] = [
