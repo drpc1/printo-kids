@@ -1,7 +1,7 @@
 /* global Image, document, Buffer, Path2D */
 // Wycina pozy z arkuszy użytkowniczki dla Poziomu 4 karty „Cienie” (zmiana shadows-poses-families), usuwa tło,
 // zapisuje obrazek i czarny cień jako PNG w public/shadows/ i maskę cienia 64×64 jako dane w kodzie.
-// Nie jest kodem produktu; uruchamia się ręcznie, gdy dochodzą nowe rysunki:
+// Nie jest kodem produktu; uruchamia się ręcznie, gdy dochodzą nowe rysunki (panele Poziomu 2 najpierw przycina scripts/shadows-panels.mjs):
 //   node scripts/shadows-cutout.mjs <katalog z arkuszami koty.jpg, balwanki.jpg, rakiety.jpg, stracharze.jpg>
 // Pozy numeruje w kolejności czytania (wiersz po wierszu). `drop` pomija pozę z arkusza (np. psa z arkusza kotów),
 // `rotate` obraca pozę (stopnie, zgodnie z ruchem wskazówek), `noses` dorysowuje czubek rakiecie ze ściętym szczytem, `flip` odbija pozę w poziomie, `joins` łączy odcięte części rysunku, `cuts` rozcina stykające się rysunki pionową linią [x, y0, y1] albo odcinkiem [x0, y0, x1, y1] (piksele arkusza).
