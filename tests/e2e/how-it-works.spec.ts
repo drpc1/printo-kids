@@ -87,6 +87,16 @@ test("a generator page has the footer link and the page states the rules of leve
   await expect(seasons).toContainText(
     "Od 1 grudnia do końca lutego lista ma też Bałwanka, Pingwina i Niedźwiedzia polarnego",
   );
+  // GitHub 513: the characters of the special events and their windows.
+  await expect(seasons).toContainText("Babcię i Dziadka (Dzień Babci i Dziadka, od 7 do 23 stycznia)");
+  await expect(seasons).toContainText("Misia i Amorka (Walentynki, od 31 stycznia do 15 lutego)");
+  await expect(seasons).toContainText("Zajączka i Kurczaczka (Wielkanoc, od 8 marca do 30 kwietnia)");
+  await expect(seasons).toContainText("Mamę (od 12 do 27 maja)");
+  await expect(seasons).toContainText("Misia z balonem (Dzień Dziecka, od 18 maja do 2 czerwca)");
+  await expect(seasons).toContainText("Tatę (od 9 do 24 czerwca)");
+  await expect(seasons).toContainText("Pierwszy dzwonek, od 15 sierpnia do 7 września");
+  await expect(seasons).toContainText("Dynioween, od 17 października do 1 listopada");
+  await expect(seasons).toContainText("Miś jest też na liście od 11 do 26 listopada");
   await expect(page.locator("main")).not.toContainText("filtr");
 });
 
