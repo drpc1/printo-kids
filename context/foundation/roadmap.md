@@ -4,313 +4,194 @@ version: 1
 status: draft
 created: 2026-09-27
 updated: 2026-11-29
-prd_version: 6
-main_goal: speed
+prd_version: 7
+main_goal: quality
 top_blocker: decisions
-milestone_id: more-cards-and-catalog-filter
-milestone_seq: 7
+milestone_id: first-card-on-screen
+milestone_seq: 8
 milestone_status: open
 ---
 
 # Roadmap: PrintoKids
 
-> Derived from the user's description of M-7 (anchors `MS-01`…`MS-07` below) + `context/foundation/prd.md` (v6) as the contract for inherited behavior + codebase baseline.
-> Edit-in-place; archive when superseded.
+> Derived from `context/foundation/prd.md` (v7: US-43, FR-053, Business Logic „Karty na ekranie”, Open Questions 23–26) + framing i makieta `context/changes/interactive-cards-sudoku/` + codebase baseline.
+> Edit-in-place; the next milestone continues this file. Archive only when an independent roadmap replaces it.
 > Slices below are listed in dependency order. The "At a glance" table is the index.
-> S-47 do S-49 to trzy karty wybrane przez użytkowniczkę 2026-11-18: „Cienie”, „Od najmniejszego” i „Labirynt liczbowy”; każda zaczyna od makiety. Wszystkie slice'y ze statusem `blocked` czekają na decyzję z ich pierwszej niewiadomej.
 
 ## Milestone
 
-**M-7: Karty kodowania, trzy kolejne karty, pory roku, filtr katalogu i porządek w profilu i pomocy** — Status: open
+**M-8: Pierwsza karta rozwiązywana na ekranie (sudoku)** — Status: open
 
-- **Intent:** Katalog ma 12 rodzajów kart (`CARD_KINDS` w `src/lib/cards.ts`) i trudniej w nim znaleźć właściwą. M-7 dokłada karty kodowania i trzy kolejne rodzaje kart, kolejny sezon (pory roku), skraca okno profilu i „Jak to działa”, które przy tylu kartach robią się za długie, na końcu daje tagi i filtr obejmujące wszystkie karty naraz, a potem Stryker i aktualizację test-plan.md.
-- **Source materials:** opis użytkownika z 2026-11-16 i 2026-11-17 (w tym: „nie wiem czy nie będzie trzeba przebudować profilu, bo lista konfiguracji kart staje się zbyt długa”, „jak to działa też staje się za długa”, „pory roku muszą gdzieś wejść”) (anchors niżej); odziedziczone zasady z `context/foundation/prd.md` (v6).
-- **Done when:** every F-NN and S-NN in „At a glance” is `done`. Sekcje „Po tym kamieniu” i „Parked” nie wliczają się.
-- **User description (verbatim):** „w roadmapie powinny być jeszcze 3 inne niezidentyfikowane karty i S-43 (filtr katalogu) po nich”; S-42 (karty kodowania) przeszło z M-6 (zawężenie 2026-11-16).
-- **Scope anchors:**
-  - MS-01: Karty kodowania (S-42, przeniesione z M-6).
-  - MS-02: Trzy kolejne rodzaje kart, jeszcze niewybrane.
-  - MS-03: Tagowanie i filtrowanie rodzajów kart w katalogu na stronie głównej, po wszystkich czterech kartach (S-43, w M-6 jako MS-04).
-  - MS-04: Okno profilu nie rośnie w nieskończoność wraz z liczbą kart (S-52; przebudowa podsumowania ustawień kart, US-08).
-  - MS-05: „Jak to działa” zostaje czytelne przy 16 rodzajach kart (S-53; US-22).
-  - MS-06: Pory roku jako kolejne sezonowe postacie i obiekty (S-54; mechanizm sezonu z M-6).
-  - MS-07: „Skopiuj obrazek” przyjmuje też kształty niesymetryczne z katalogu kształtów dyktanda (S-55; GitHub #379).
-  - Dziedziczone bez zmian: FR-014, FR-017, FR-030, US-05, US-08, US-22.
+- **Intent:** Przedszkolak, który nie czyta, rozwiązuje sam sudoku na telefonie, tablecie albo komputerze rodzica: wstawia kształty stuknięciem zamiast rysowania, sprawdza planszę przyciskiem ✓, a karta bez słów przejmuje sprawdzanie, które dziś robi rodzic. Druk zostaje bez zmian. Kamień sprawdza zasady wspólne dla kolejnych kart na ekranie, zanim wejdzie druga karta.
+- **Source materials:** `context/foundation/prd.md` (v7); framing `context/changes/interactive-cards-sudoku/frame.md` i makieta `/mockup-sudoku.html` (strona tymczasowa, do usunięcia przed wydaniem na `prod`).
+- **Done when:** every S-NN below is `done`. Sekcje „Po tym kamieniu” i „Parked” nie wliczają się.
+- **Scope anchors:** US-43, FR-053; Business Logic „Karty na ekranie”; PRD Open Questions 23–25 (rozstrzyga test makiety z dzieckiem). Dziedziczone bez zmian: US-12, US-13, US-14, US-21, US-22, FR-021–FR-023.
 
 ## Vision recap
 
-Rodzic przedszkolaka wyczerpał darmowe karty o właściwej skali trudności, a dziecko wciąż chce kolejną. Brakuje sposobu, żeby wygenerować nową kartę na właściwym poziomie, gdy skończy się dopasowana gotowa biblioteka. Po sześciu kamieniach jest dwanaście rodzajów kart i sezonowe postacie z obiektami; M-7 dokłada kolejne karty i filtr, żeby przy tylu kartach nadal szybko trafić na właściwą.
+Rodzic przedszkolaka wyczerpał darmowe karty o właściwej skali trudności, a dziecko wciąż chce kolejną. Brakuje sposobu, żeby wygenerować nową kartę na właściwym poziomie, gdy skończy się dopasowana gotowa biblioteka. Po siedmiu kamieniach jest szesnaście rodzajów kart do druku; M-8 dokłada drugi sposób rozwiązania tej samej karty, na ekranie, zaczynając od sudoku, w którym rysowanie kształtów jest kosztem, a nie ćwiczeniem.
 
 ## North star
 
-**S-42: Rodzic generuje i drukuje kartę kodowania** — jedyna karta M-7 już wybrana i najmniejszy kompletny kawałek kamienia; cel to szybkość.
+**S-56: Dziecko rozwiązuje sudoku na ekranie** — najmniejszy kompletny kawałek, który pokazuje, czy przedszkolak sam rozwiąże kartę na ekranie; cel to jakość, więc ten kawałek od razu sprawdza dotyk i układ na telefonach i tabletach.
 
 > Gwiazda przewodnia (north star) — tu: najmniejszy kompletny kawałek, którego dowiezienie pokazuje, że kamień ma sens; stoi możliwie wcześnie, bo reszta ma sens tylko wtedy, gdy ten działa.
 
 ## At a glance
 
-| ID   | Change ID                      | Outcome (user can …)                                                                                                                                        | Prerequisites                                              | PRD refs                                                                  | Status |
-| ---- | ------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------- | ------------------------------------------------------------------------- | ------ |
-| S-42 | coding-card                    | Rodzic otwiera z katalogu karty kodowania, generuje kartę A4 z kratką, postacią, metą i strzałkami, podgląda ją i drukuje                                   | —                                                          | MS-01, US-35, US-36, FR-045, FR-046, FR-014, FR-017, FR-030, US-05, US-08 | done   |
-| S-47 | shadows-card                   | Rodzic otwiera z katalogu „Cienie”, generuje kartę A4, na której dziecko łączy obiekty z ich cieniami, podgląda ją i drukuje                                | —                                                          | MS-02, FR-014, FR-017, FR-030, FR-051, FR-052, US-05, US-08, US-41, US-42 | done   |
-| S-48 | size-order-card                | Rodzic otwiera z katalogu „Od najmniejszego”, generuje kartę A4, na której dziecko numeruje obrazki od najmniejszego do największego, podgląda ją i drukuje | —                                                          | MS-02, FR-014, FR-017, FR-030, US-05, US-08                               | done   |
-| S-49 | number-maze-card               | Rodzic otwiera z katalogu „Labirynt liczbowy”, generuje kartę A4, na której dziecko idzie od startu do mety po kolejnych liczbach, podgląda ją i drukuje    | —                                                          | MS-02, FR-014, FR-017, FR-030, US-05, US-08, US-39, US-40, FR-049, FR-050 | done   |
-| S-55 | copy-drawing-asymmetric-shapes | Rodzic dostaje na „Skopiuj obrazek” także niesymetryczne kształty (np. skarpeta, ryba, dinozaur), z kategorią i kolorami jak dotąd                          | —                                                          | MS-07, FR-037, FR-038, US-27, US-28                                       | done   |
-| S-52 | profile-card-summary           | Rodzic otwiera okno profilu i widzi ustawienia kart w postaci, która nie rośnie z każdą nową kartą                                                          | S-42, S-47, S-48, S-49                                     | MS-04, FR-017, US-08                                                      | done   |
-| S-54 | seasons-objects-characters     | Rodzic wybiera obiekty i postacie kolejnej pory roku w jej oknie dat, tak jak świąteczne                                                                    | —                                                          | MS-06, FR-028, FR-029, FR-012, US-19, US-20                               | done   |
-| S-43 | card-tags-filter               | Rodzic zawęża katalog na stronie głównej do kart z wybranym tagiem i szybciej znajduje właściwy rodzaj karty                                                | S-42, S-47, S-48, S-49                                     | MS-03, FR-014, US-05                                                      | done   |
-| S-53 | how-it-works-m7                | Rodzic otwiera „Jak to działa” i szybko znajduje opis właściwej karty, choć kart jest 16                                                                    | S-42, S-47, S-48, S-49, S-43                               | MS-05, US-22, FR-031                                                      | done   |
-| S-50 | stryker-m7-cards               | Zespół ma karty i logikę M-7 sprawdzone mutacjami Strykera na zakresach z ryzykiem                                                                          | S-42, S-47, S-48, S-49, S-55                               | MS-01, MS-02, MS-03                                                       | done   |
-| S-51 | test-plan-m7                   | Zespół ma test-plan.md zgodny ze stanem po M-7                                                                                                              | S-42, S-47, S-48, S-49, S-43, S-50, S-52, S-53, S-54, S-55 | MS-01, MS-02, MS-03                                                       | done   |
+| ID   | Change ID                    | Outcome (user can …)                                                                                                                 | Prerequisites          | PRD refs      | Status   |
+| ---- | ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ | ---------------------- | ------------- | -------- |
+| S-56 | sudoku-on-screen             | Rodzic otwiera „Rozwiąż na ekranie” na stronie sudoku, a dziecko wstawia kształty stuknięciem, sprawdza ✓ i dostaje pochwałę postaci | —                      | US-43, FR-053 | ready    |
+| S-57 | sudoku-on-screen-wrong-check | Dziecko po złym sprawdzeniu widzi to, co wybrano po teście z dzieckiem (wskazane złe pola albo sam znak, że coś nie gra)             | S-56                   | US-43, FR-053 | blocked  |
+| S-58 | sudoku-on-screen-parent-view | Rodzic po grze widzi, jak poszło (błędy, gdzie dziecko się myliło), w kształcie wybranym po teście z dzieckiem                       | S-56                   | US-43         | blocked  |
+| S-59 | stryker-m8-on-screen         | Zespół ma logikę gry na ekranie sprawdzoną mutacjami Strykera na zakresie z ryzykiem                                                 | S-56, S-57             | FR-053        | proposed |
+| S-60 | test-plan-m8                 | Zespół ma test-plan.md zgodny ze stanem po M-8                                                                                       | S-56, S-57, S-58, S-59 | US-43, FR-053 | proposed |
 
 ## Streams
 
 Navigation aid — groups items that share a Prerequisites chain. Canonical ordering still lives in the dependency graph below.
 
-| Stream | Theme                    | Chain                                      | Note                                                                                      |
-| ------ | ------------------------ | ------------------------------------------ | ----------------------------------------------------------------------------------------- |
-| A      | Kodowanie, filtr, jakość | `S-42` → `S-43` → `S-53` → `S-50` → `S-51` | Filtr po wszystkich czterech kartach (dołączają S-47 do S-49); potem Stryker i test-plan. |
-| E      | Profil                   | `S-52`                                     | Po kartach, żeby przebudowa objęła wszystkie; wchodzi do S-51.                            |
-| G      | Skopiuj obrazek          | `S-55`                                     | Istniejąca karta; wchodzi do S-50 i S-51.                                                 |
-| F      | Pory roku                | `S-54`                                     | Niezależne od kart; wchodzi do S-50 i S-51.                                               |
-| B      | Cienie                   | `S-47`                                     | Najpierw makieta; obiekty z katalogu szablonów.                                           |
-| C      | Od najmniejszego         | `S-48`                                     | Najpierw makieta.                                                                         |
-| D      | Labirynt liczbowy        | `S-49`                                     | Najpierw makieta i wpis w glosariuszu (nazwa obok `labirynt`).                            |
+| Stream | Theme             | Chain                             | Note                                                                        |
+| ------ | ----------------- | --------------------------------- | --------------------------------------------------------------------------- |
+| A      | Gra i jakość      | `S-56` → `S-57` → `S-59` → `S-60` | Najpierw gra w rękach dziecka, potem błąd po teście, Stryker i test-plan.   |
+| B      | Wynik dla rodzica | `S-58`                            | Po teście z dzieckiem, niezależnie od S-57; dołącza do strumienia A w S-60. |
 
 ## Baseline
 
-What's already in place in the codebase as of `2026-11-17` (po M-6; z kodu na main i `tech-stack.md`).
+What's already in place in the codebase as of `2026-11-29` (po M-7; z kodu na `main`, wydanie `v2026.11.29`).
 Foundations below assume these are present and do NOT re-scaffold them.
 
-- **Frontend:** present — katalog dwunastu kart na `/` (`CARD_KINDS` w `src/lib/cards.ts`), wspólna powłoka `GeneratorShell.astro` i `CardPage.tsx` z `useCardPage`, wybory poziomu i kategorii, róg profilu, `how-it-works.astro`. Katalog nie ma tagów ani filtra.
+- **Frontend:** present — katalog 16 kart z chipami umiejętności (`CARD_KINDS` w `src/lib/cards.ts`), wspólna strona generatora `CardPage.tsx` z `useCardPage`, karta sudoku rysowana w SVG pod A4 (`src/components/SudokuGenerator.tsx`, `src/lib/sudoku/`), postacie z oknami pór roku i wydarzeń. Widoku gry na ekranie nie ma; jest tylko makieta `public/mockup-sudoku.html`.
 - **Backend / API:** absent by design — generowanie działa w przeglądarce.
-- **Data:** present — tylko na urządzeniu (`card-settings.ts`, `child-profiles.ts`, `last-used.ts`, `catalog-badges.ts`, `card-summary.ts`); kategorie obiektów z `OBJECT_CATEGORIES` (w tym sezonowa „Boże Narodzenie” 15.11–6.01); katalog postaci ma sezonowych Mikołaja, renifera i bałwanka.
-- **Auth:** absent by design — PRD: jeden lokalny rodzic.
-- **Deploy / infra:** present — CI (lint, test, check, build, smoke), Playwright e2e na Chromium; dwa środowiska (`main` = staging, `prod`).
+- **Data:** present — tylko na urządzeniu (`card-settings.ts`, `child-profiles.ts`, `last-used.ts`); `SudokuCard` ma `givens` i jedyne `solution`, więc sprawdzenie to porównanie.
+- **Auth:** absent by design — PRD: jeden lokalny rodzic; dziecko korzysta tylko z widoku gry (US-43).
+- **Deploy / infra:** present — CI (`ci`, `smoke`, `e2e` na projektach Chromium, w tym telefony i tablet), staging z `main`, produkcja z `prod`.
 - **Observability:** partial — dzienniki platformy, bez śledzenia błędów aplikacji.
 
 ## Foundations
 
-Brak. Katalog kart, pamięć paska i postać przy poleceniu już istnieją (Baseline); tagi dochodzą jako S-43 po kartach, żeby od razu objęły wszystkie.
+Brak. Strona sudoku, generator z jedynym rozwiązaniem, kształty i postacie już istnieją (Baseline); widok gry powstaje w S-56, pierwszym kawałku, który go potrzebuje.
 
 ## Slices
 
-### S-42: Karty kodowania
+### S-56: Sudoku na ekranie
 
-- **Outcome:** Rodzic otwiera z katalogu karty kodowania, wybiera poziom, generuje kartę A4 z kratką, przeszkodami, postacią i metą, na której dziecko zapisuje strzałkami najkrótszą drogę albo wykonuje podane strzałki, podgląda ją i drukuje także z telefonu; profil pamięta pasek, a postać stoi przy poleceniu. Karta ma miniaturę i opis w „Jak to działa”; tagi dochodzą w S-43 (M-7).
-- **Change ID:** coding-card
-- **PRD refs:** MS-01, US-35, US-36, FR-045, FR-046, FR-014, FR-017, FR-030, US-05, US-08
+- **Outcome:** Rodzic generuje kartę sudoku i stuka „Rozwiąż na ekranie” obok Drukuj; dziecko widzi tę samą planszę na całym ekranie bez tekstu, wstawia symbole na dwa sposoby naraz (symbol, potem pola, albo pole, potem symbol), gumka czyści, wykorzystane symbole szarzeją, ✓ jest aktywny przy pełnej planszy, po złym sprawdzeniu widać startowy wariant (ramka na złych polach, bez dobrej odpowiedzi), po dobrym postać wskakuje na planszę, a potem jest nowa plansza. Rodzic wychodzi przytrzymaniem przycisku w rogu albo Wstecz; gra niczego nie zapisuje, a druk się nie zmienia. „Jak to działa” wspomina o tym w wierszu sudoku.
+- **Change ID:** sudoku-on-screen
+- **PRD refs:** US-43, FR-053
 - **Prerequisites:** —
-- **Parallel with:** S-47, S-48, S-49
-- **Blockers:** —
-- **Unknowns:**
-  - ~~Poziomy, wielkość kratki i oba warianty: przełącznik czy wynik poziomu?~~ — Zamknięte 2026-11-17 po makiecie (`context/changes/coding-card/`): przełącznik „Tryb” (Zapisz, Wykonaj) niezależny od poziomu, Poziomy 1–4 (kratka 5×5, 6×6, 8×8, 10×10; droga 6–8, 9–12, 13–17, 18–24 kroków), zapis „3 →” na Poziomie 4, szare pola przykładu w Zapisz, trzy obrazki do zakreślenia w Wykonaj, szare przeszkody (PRD US-35, US-36, FR-045, FR-046, Business Logic „Karta kodowania”).
-  - Wartości startowe, domyślny tryb Zapisz i brak „Pokaż rozwiązanie” potwierdza wydruk (PRD Open Questions 18). — Owner: user. Block: no.
-- **Risk:** Jedna odpowiedź w Zapisz wymaga jednej najkrótszej drogi; generator liczy drogi własnym BFS (wyszukiwanie labiryntu liczy drogi między ścianami, nie po polach z przeszkodami). Ślepe losowanie w makiecie: Poziom 4 średnio ok. 2400 kratek, ok. 0,2 s na kartę; plan powinien celować metą w daleki punkt. Trzy kolejne karty M-7 to osobne slice'y (S-47 do S-49).
-- **Status:** done
-
-### S-47: Cienie
-
-- **Outcome:** Rodzic otwiera z katalogu „Cienie”, wybiera poziom, uruchamia generowanie i dostaje kartę A4: w jednej kolumnie kolorowe obrazki z własnego katalogu karty, w drugiej ich czarne cienie w innej kolejności; dziecko łączy kreską każdy obrazek z jego cieniem. Podgląda kartę i drukuje ją jako jedną stronę A4 także z telefonu; profil pamięta pasek, a postać stoi przy poleceniu. Karta ma miniaturę i opis w „Jak to działa”; tag dochodzi w S-43. Generator sprawdza, że cienie na karcie różnią się wyraźnie.
-- **Change ID:** shadows-card
-- **PRD refs:** MS-02, FR-014, FR-017, FR-030, FR-051, FR-052, US-05, US-08, US-41, US-42
-- **Prerequisites:** —
-- **Parallel with:** S-42, S-48, S-49
-- **Blockers:** —
-- **Unknowns:**
-  - ~~Jaki to rodzaj karty?~~ — Zamknięte 2026-11-18 (decyzja użytkowniczki po szkicu w rozmowie): „Cienie”.
-  - ~~Poziomy (liczba obiektów, cienie-pułapki z innych wariantów tego samego obiektu na wyższych poziomach), kolory obiektów (przełącznik jak w symetrii czy zawsze w kolorze) i układ na A4.~~ — Zamknięte 2026-11-20 (makieta v2 w `context/changes/shadows-card/`, decyzje użytkowniczki): własny katalog ok. 80 gładkich rysunków w prawdziwych, uproszczonych kolorach w 12 rodzinach zamiast sylwetek z kratek; trudność z podobieństwa obrazków: łatwy 4 pary różnych rzeczy, średni 5 par z jednej rodziny, trudny 6 par wariantów jednej rzeczy; obrazki zawsze w kolorze; bez kategorii; obrazki w lewej kolumnie, cienie w prawej. PRD: US-41–US-42, FR-051–FR-052, Business Logic „Karta „Cienie””.
-  - ~~Czy warianty jednej rzeczy na trudnym są rozróżnialne na wydruku i jaki próg różnicy cieni to zapewnia.~~ — Zamknięte 2026-11-22 po wydruku użytkowniczki: karty wszystkich poziomów są jedną stroną A4, warianty na trudnym są rozróżnialne, a dziecko łączy pary; startowe wartości zostają (PRD Open Questions 21).
-- **Risk:** Karta potrzebuje własnego katalogu ok. 80 rysunków (pierwsza makieta z sylwetkami z kratek odpadła, bo źle wyglądały), więc plan jest większy niż przy kartach z gotowymi obrazkami. Cień nie ma detali, więc dwa podobne rysunki mogą dać prawie ten sam cień; generator porównuje cienie i nie stawia na karcie dwóch zbyt podobnych.
-- **Status:** done
-
-### S-48: Od najmniejszego
-
-- **Outcome:** Rodzic otwiera z katalogu „Od najmniejszego”, wybiera poziom, uruchamia generowanie i dostaje kartę A4 z rzędami obrazków tego samego obiektu w różnych wielkościach; dziecko wpisuje pod nimi kolejność od najmniejszego do największego (1, 2, 3…). Podgląda kartę i drukuje ją jako jedną stronę A4 także z telefonu; profil pamięta pasek, a postać stoi przy poleceniu. Karta ma miniaturę i opis w „Jak to działa”; tag dochodzi w S-43. Generator sprawdza, że każda para obrazków w rzędzie różni się wyraźnie wielkością.
-- **Change ID:** size-order-card
-- **PRD refs:** MS-02, FR-014, FR-017, FR-030, FR-047, FR-048, US-05, US-08, US-37, US-38
-- **Prerequisites:** —
-- **Parallel with:** S-42, S-47, S-49
-- **Blockers:** —
-- **Unknowns:**
-  - ~~Jaki to rodzaj karty?~~ — Zamknięte 2026-11-18 (decyzja użytkowniczki po szkicu w rozmowie): „Od najmniejszego”.
-  - ~~Poziomy (3–5 obrazków w rzędzie, najmniejsza różnica wielkości, czy wyższy poziom odwraca kierunek „od największego”), źródło obrazków (obiekty z szablonów, kształty z sudoku czy ikony z „Który nie pasuje”) i czy jest kategoria.~~ — Zamknięte 2026-11-18 (makieta w `context/changes/size-order-card/`, decyzje użytkowniczki): łatwy / średni / trudny z 3 / 4 / 5 obrazkami i najmniejszym krokiem ×1,35 / ×1,25 / ×1,14; kierunek zawsze „od najmniejszego”; ikony z „Który nie pasuje” i kształty sudoku razem na karcie; bez kategorii; przełącznik „Kolory” (jedna kredka na rząd); dziecko wpisuje cyfrę albo rysuje kropki, bez klucza i przełącznika. PRD: US-37–US-38, FR-047–FR-048, Business Logic „Karta „Od najmniejszego””.
-  - Czy najmniejszy krok wielkości widać bez linijki na wydruku, zwłaszcza na trudnym (najwyższy obrazek ok. 24 mm). Rozstrzyga wydruk w planie (PRD Open Questions 19). — Owner: user. Block: no.
-- **Risk:** Jedna odpowiedź wymaga różnicy wielkości, którą dziecko widzi bez linijki; w rzędzie stoi ta sama sylwetka, a wielkość to jedna miara (wysokość), żeby kształt nie mylił się z wielkością. Najmniejszą różnicę potwierdza wydruk.
-- **Status:** done
-
-### S-49: Labirynt liczbowy
-
-- **Outcome:** Rodzic otwiera z katalogu „Labirynt liczbowy”, wybiera poziom, uruchamia generowanie i dostaje kartę A4 z kratką wypełnioną liczbami, zaznaczonym startem i metą; dziecko rysuje drogę od startu do mety po sąsiednich kratkach (bez skosów) z kolejnymi liczbami od 1 do największej liczby poziomu, omijając liczby-pułapki. Podgląda kartę i drukuje ją jako jedną stronę A4 także z telefonu; profil pamięta pasek, a postać stoi przy poleceniu. Karta ma miniaturę i opis w „Jak to działa”; tag dochodzi w S-43. Generator sprawdza, że droga jest jedna.
-- **Change ID:** number-maze-card
-- **PRD refs:** MS-02, FR-014, FR-017, FR-030, FR-049, FR-050, US-05, US-08, US-39, US-40
-- **Prerequisites:** —
-- **Parallel with:** S-42, S-47, S-48
-- **Blockers:** —
-- **Unknowns:**
-  - ~~Jaki to rodzaj karty?~~ — Zamknięte 2026-11-18 (decyzja i opis użytkowniczki: droga od startu do mety po liczbach rosnących od 1 do 15, 20, 30 itd.).
-  - ~~Poziomy, jak bardzo kuszące są pułapki, czy jest „Pokaż rozwiązanie”.~~ — Zamknięte 2026-11-20 po makiecie (`context/changes/number-maze-card/`): sześć poziomów (1–15 na 5×5, 1–20 na 5×6, 1–30 na 6×7, 1–50 na 8×9, bo 7×8 zostawiało 6 pułapek; co 2 do 60 na 6×7; co 5 do 200 na 7×8), pułapki kuszące na każdym poziomie, bez „Pokaż rozwiązanie” (decyzje użytkowniczki). Generator z makiety przeszedł 200 z 200 kart na każdym poziomie. Wartości potwierdza wydruk (PRD Open Questions 20).
-  - ~~Nazwa w kodzie i w glosariuszu.~~ — Zamknięte 2026-11-20: id `liczby`, strona `/number-maze`, w aplikacji zawsze „Labirynt liczbowy”; wpis w `context/domain/glossary.md`.
-- **Risk:** Jedna droga: z każdej kratki drogi tylko jedna sąsiednia kratka ma następną liczbę, a start i meta są zaznaczone. Droga to losowa ścieżka bez samoprzecięć przez dużą część kratki; pułapki mają być bliskie liczbom drogi, żeby kusiły, ale żadna nie może stać przy drodze z następną liczbą.
-- **Status:** done
-
-### S-43: Tagi i filtr kart w katalogu
-
-- **Outcome:** Rodzic na stronie głównej widzi wszystkie rodzaje kart z tagami (np. logika, liczby, rysowanie, pisanie) i jednym wyborem zawęża katalog do kart z wybranym tagiem; „Wszystkie” jest domyślne i wybór nie zmienia stron generatorów ani profilu. Filtr jest używalny na telefonie (miniatury w dwóch kolumnach), a katalog nadal mieści wszystkie karty bez filtra.
-- **Change ID:** card-tags-filter
-- **PRD refs:** MS-03, FR-014, US-05
-- **Prerequisites:** S-42, S-47, S-48, S-49
 - **Parallel with:** —
 - **Blockers:** —
 - **Unknowns:**
-  - ~~Jakie tagi i która karta ma które?~~ Zamknięte 2026-11-22 (decyzja użytkowniczki): pięć tagów „co ćwiczy”, każda karta ma jeden albo dwa. Liczby: Krzyżówka matematyczna, Kto ma więcej, Labirynt liczbowy. Logika: Kodowanie, Który nie pasuje, Labirynt, Nonogram, Sekwencje, Sudoku. Rysowanie: Dyktando graficzne, Labirynt, Skopiuj obrazek, Symetria, Szlaczki. Spostrzegawczość: Cienie, Który nie pasuje, Od najmniejszego, Skopiuj obrazek, Symetria. Czas i pieniądze: Zegar, Kto ma więcej. Zasada: tag pasuje, gdy rodzic się nie zdziwi; dlatego Zegar i Od najmniejszego nie są w Liczbach (cyfra jest tam zapisem odpowiedzi albo odczytem czasu, nie liczeniem), a „Pisanie” i „Na co dzień” odpadły (pierwszy miałby tylko szlaczki, drugi to mglista nazwa).
-  - ~~Filtr jedno- czy wielokrotny?~~ Zamknięte 2026-11-22 po makiecie (decyzja użytkowniczki): rząd chipów „Wszystkie” + pięć tagów nad katalogiem, jeden wybór, „Wszystkie” domyślne; chip ukrywa karty bez tego tagu, a karta z dwoma tagami pokazuje się pod obydwoma; tagi stoją pod nazwą na miniaturze. Odrzucony wariant: sekcje z nagłówkami i chipami przewijającymi (zmusza do jednego tagu na kartę). Wybór nie jest zapamiętywany ani w profilu, ani na urządzeniu (decyzja użytkowniczki 2026-11-22): każde wejście na stronę główną zaczyna od „Wszystkie”. Pojęcie nazywa się „umiejętność” (decyzja użytkowniczki 2026-11-22), w kodzie `CardKind.skills`, a nad chipami w UI stoi „Co ćwiczy?”; nie „kategoria” (to kategoria obiektów z paska), nie „tag” (glosariusz rezerwuje go jako zakazaną nazwę kategorii obiektów i plakietki) i nie „filtr” (to mechanizm, nie wartość). Glosariusz i PRD dostają je w planie S-43.
-  - ~~Czy sezonowy tag „Święta” wchodzi do filtra?~~ Zamknięte 2026-11-17 kodem: sezon to kategoria obiektów „Boże Narodzenie” z oknem 15.11–6.01 (`src/lib/symmetry/template-format.ts:30`), nie tag, więc filtr kart nie potrzebuje tagu „Święta”.
-- **Risk:** Katalog ma dziś stały kształt, a testy e2e i plakietki zakładają stałą liczbę miniatur; filtr zmienia ich widoczność. Tagi kart i kategorie obiektów to dwa różne pojęcia i trzeba je odróżnić w nazwach, żeby rodzic i kod ich nie mylił.
-- **Status:** done
+  - Czy na 4×4 przycisk ma być w ogóle (PRD Open Questions 24)? Startowo jest na każdym rozmiarze; test z dzieckiem może to zmienić. — Owner: user. Block: no.
+  - Nazwy nowych pojęć (widok gry, paleta, stempel, szarzenie) w `context/domain/glossary.md` przed kodem (AGENTS.md). — Owner: team. Block: no.
+- **Risk:** Pierwszy kawałek, bo wszystko inne zależy od tego, czy dziecko samo gra na ekranie; jakość wymaga sprawdzenia dotyku na iPhonie (Safari, Chrome, Brave) i tablecie z Androidem, nie tylko w emulacji.
+- **Status:** ready
 
-### S-55: „Skopiuj obrazek” z kształtami niesymetrycznymi
+### S-57: Co dziecko widzi po złym sprawdzeniu
 
-- **Outcome:** Rodzic dostaje na karcie „Skopiuj obrazek” także obrazki niesymetryczne lewo–prawo (np. skarpeta, laska cukrowa, ryba, dinozaur) z katalogu kształtów dyktanda, w wybranej kategorii i z kolorami po włączeniu kolorów; karta nadal ma jedną sprawdzalną odpowiedź i mieści się na A4.
-- **Change ID:** copy-drawing-asymmetric-shapes
-- **PRD refs:** MS-07, FR-037, FR-038, US-27, US-28
-- **Prerequisites:** —
-- **Parallel with:** S-42, S-47, S-48, S-49, S-52, S-54
+- **Outcome:** Dziecko po złym sprawdzeniu widzi wariant wybrany po teście z dzieckiem: wskazane złe pola albo sam znak, że coś nie gra; karta nadal nie zdradza dobrej odpowiedzi.
+- **Change ID:** sudoku-on-screen-wrong-check
+- **PRD refs:** US-43, FR-053
+- **Prerequisites:** S-56
+- **Parallel with:** S-58
+- **Blockers:** Test makiety z dzieckiem (`context/changes/interactive-cards-sudoku/mockup-notes.md`).
+- **Unknowns:**
+  - Który wariant po złym sprawdzeniu i czy na 4×4 wskazanie złego pola nie zamienia zadania w zgadywanie (PRD Open Questions 23)? — Owner: user. Block: yes.
+- **Risk:** Osobny kawałek, bo S-56 może wejść z wariantem startowym, a wynik testu zmienia tylko to jedno zachowanie; jeśli test potwierdzi wariant startowy, kawałek zamyka się bez kodu.
+- **Status:** blocked
+
+### S-58: „Jak poszło” dla rodzica
+
+- **Outcome:** Rodzic po grze widzi, jak poszło (błędy, gdzie dziecko się myliło), w kształcie wybranym po teście z dzieckiem: na ekranie po grze albo zapisane w profilu.
+- **Change ID:** sudoku-on-screen-parent-view
+- **PRD refs:** US-43
+- **Prerequisites:** S-56
+- **Parallel with:** S-57
+- **Blockers:** Test makiety z dzieckiem.
+- **Unknowns:**
+  - Co rodzic ma wiedzieć i czy wynik albo trwająca gra przetrwają zamknięcie widoku i przeładowanie (PRD Open Questions 25)? Zapis wymaga zmiany NFR o nieprzechowywaniu kart i nowego wpisu w PRD. — Owner: user. Block: yes.
+- **Risk:** Po S-56, bo „jak poszło” ma sens dopiero przy prawdziwej grze; zapis dotyka profilu (US-08) i zasady „karty nie są przechowywane”, więc wymaga decyzji w PRD przed planem.
+- **Status:** blocked
+
+### S-59: Stryker dla gry na ekranie
+
+- **Outcome:** Zespół uruchamia Strykera na zakresie z ryzykiem gry na ekranie (sprawdzenie planszy, szarzenie symboli, wstawianie na dwa sposoby) i przegląda ocalałe mutanty pojedynczo (AGENTS.md, „Mutation testing”).
+- **Change ID:** stryker-m8-on-screen
+- **PRD refs:** FR-053
+- **Prerequisites:** S-56, S-57
+- **Parallel with:** S-58
 - **Blockers:** —
 - **Unknowns:**
-  - ~~Wchodzą wszystkie kształty dyktanda (11 istniejących i świąteczne), czy tylko wybrane? Wszystkie zmieniają losowanie „Wszystkie” i każdy potrzebuje koloru. Issue drpc1/printo-kids#379.~~ — Zamknięte 2026-11-21 (decyzja użytkowniczki): wchodzą wszystkie 16 kształtów dyktanda, każdy na poziomach, na których ma rysunek; po włączeniu kolorów kształt jest kolorową bitmapą (kredka na kratkę, jak szablony symetrii), nie jedną kredką na kształt.
-  - ~~Kolory każdego kształtu na każdym poziomie i ich czytelność na karcie. Rozstrzyga makieta przed planem.~~ — Zamknięte 2026-11-21 po makiecie (`context/changes/copy-drawing-asymmetric-shapes/mockup.mts`, `mockup-colors.json`): 15 kształtów (klucz poziomy zostaje tylko w dyktandzie), kolorowe rysunki z niebieskimi szybami pojazdów, skarpeta w paski czerwone i zielone z szarym mankietem; renifer, ciężarówka, helikopter (średni), dinozaur i skarpeta dostały nowe rysunki, wspólne z dyktandem (PRD US-27, US-28, FR-037, Business Logic „Karta „Skopiuj obrazek”” i „Karta dyktanda graficznego”).
-- **Risk:** Klucz karty i sprawdzenie zakładają szablon symetrii (`src/lib/copy-drawing/card.ts`, `generate.ts`); zmiana dotyka też PRD US-27/US-28, Business Logic karty i glosariusza („kształt dyktanda”).
-- **Status:** done
+  - Który zakres dostaje Strykera? Rozstrzyga się po S-56, według ryzyk z test-plan.md; zakres wąski, bez ścigania 100%. — Owner: team. Block: no.
+- **Risk:** Po S-57, żeby objąć ostateczne zachowanie po złym sprawdzeniu; cel „jakość” trzyma go w kamieniu, a nie w „Po tym kamieniu”.
+- **Status:** proposed
 
-### S-52: Okno profilu przy wielu kartach
+### S-60: Test plan po M-8
 
-- **Outcome:** Rodzic otwiera okno profilu i widzi ustawienia kart w postaci, która nie rośnie z każdą nową kartą (np. tylko karty używane przez profil albo zwijana lista), a każda pozycja nadal prowadzi do strony karty; okno zostaje małe i używalne na telefonie.
-- **Change ID:** profile-card-summary
-- **PRD refs:** MS-04, FR-017, US-08
-- **Prerequisites:** S-42, S-47, S-48, S-49
-- **Parallel with:** S-54
-- **Blockers:** —
-- **Unknowns:**
-  - Co to znaczy „przebudować profil”: tylko skrócić podsumowanie (US-08: „tylko do odczytu”), czy zmienić też to, co profil pamięta? — Owner: user. Block: yes (przed `/10x-new`).
-- **Risk:** Podsumowanie jest dziś listą wszystkich rodzajów kart; z 16 kartami okno zajmuje ekran. Zmiana dotyka US-08 i danych zapisanych w profilach, więc stare profile muszą się czytać bez migracji.
-- **Status:** done
-
-### S-54: Pory roku
-
-- **Outcome:** Rodzic wybiera obiekty i postacie kolejnej pory roku (np. wiosny) w jej oknie dat na kartach z szablonów i przy poleceniu, tak jak świąteczne z M-6, i drukuje kartę jako jedną stronę A4.
-- **Change ID:** seasons-objects-characters
-- **PRD refs:** MS-06, FR-028, FR-029, FR-012, US-19, US-20
-- **Prerequisites:** —
-- **Parallel with:** S-42, S-47, S-48, S-49, S-52
-- **Blockers:** —
-- **Unknowns:**
-  - ~~Który sezon?~~ Zamknięte 2026-11-22: zima, 1.12–29.02, jedna pora na próbę.
-  - ~~Kategoria?~~ Zamknięte 2026-11-22: osobna kategoria „Zima” z oknem obok „Boże Narodzenie”.
-- **Risk:** Każdy nowy obiekt musi przejść reguły czterech kart (jedno rozwiązanie nonogramu, obrys dyktanda bez styku) i być czytelny w połowie 4×12; postacie sezonowe potrzebują rysunków i praw.
-- **Status:** done
-
-### S-53: „Jak to działa” przy wielu kartach
-
-- **Outcome:** Rodzic otwiera „Jak to działa” i szybko znajduje opis właściwej karty (np. zwijane sekcje, spis treści albo krótsze opisy), choć kart jest 16; zasada profilu, poziomów i postaci zostaje na górze.
-- **Change ID:** how-it-works-m7
-- **PRD refs:** MS-05, US-22, FR-031
-- **Prerequisites:** S-42, S-47, S-48, S-49, S-43
-- **Parallel with:** S-52, S-54
-- **Blockers:** —
-- **Unknowns:**
-  - ~~Jak skrócić: zwijanie, osobne strony kart, czy krótsze opisy?~~ — Zamknięte 2026-11-23 (decyzja użytkowniczki): zwijane karty (`<details>`), zasady profilu, poziomów i postaci na górze; opisy zostają w `CARD_KINDS`, więc PRD zmienia się tylko w US-22.
-- **Risk:** Strona opisuje każdy rodzaj i poziomy w dwóch–trzech zdaniach; skracanie nie może zgubić poprawności opisów poziomów.
-- **Status:** done
-
-### S-50: Stryker dla kart i filtra M-7
-
-- **Outcome:** Zespół uruchamia Strykera na zakresach z ryzykiem z M-7 (generatory i reguły jednoznaczności kart kodowania i trzech nowych kart, a dla filtra tylko jego logikę, jeśli ją ma) i przegląda ocalałe mutanty pojedynczo (AGENTS.md, „Mutation testing”).
-- **Change ID:** stryker-m7-cards
-- **PRD refs:** MS-01, MS-02, MS-03
-- **Prerequisites:** S-42, S-47, S-48, S-49, S-55 (decyzja 2026-11-23: S-43 i S-54 nie zmieniają generatorów; zakres filtra dojdzie z S-43, jeśli będzie miał logikę)
-- **Parallel with:** —
-- **Blockers:** —
-- **Unknowns:**
-  - Które zakresy dostają Strykera? Rozstrzyga się po zbudowaniu kart, na podstawie ryzyk z test-plan.md; zakres wąski (`--mutate "plik:od-do"`), bez ścigania 100%. — Owner: team. Block: no.
-- **Risk:** Stryker idzie po kartach i filtrze, bo sprawdza gotowy kod; jak w M-6 jest osobnym slice'em, a nie częścią każdej karty.
-- **Status:** done
-
-### S-51: Test plan po M-7
-
-- **Outcome:** Zespół ma `context/foundation/test-plan.md` zgodny ze stanem po M-7: nowe karty i filtr w mapie ryzyk, §5 i §5a (zakresy Strykera z S-50), bez nieaktualnych liczb kart.
-- **Change ID:** test-plan-m7
-- **PRD refs:** MS-01, MS-02, MS-03
-- **Prerequisites:** S-42, S-47, S-48, S-49, S-43, S-50, S-52, S-53, S-54
+- **Outcome:** Zespół ma `context/foundation/test-plan.md` zgodny ze stanem po M-8: gra na ekranie w mapie ryzyk (dotyk na telefonach, sprawdzenie, brak zapisu), §5 i §5a (zakres Strykera z S-59).
+- **Change ID:** test-plan-m8
+- **PRD refs:** US-43, FR-053
+- **Prerequisites:** S-56, S-57, S-58, S-59
 - **Parallel with:** —
 - **Blockers:** —
 - **Unknowns:** —
-- **Risk:** Ostatni slice kamienia: opisuje to, co zbudowały i sprawdziły poprzednie.
-- **Status:** done
+- **Risk:** Ostatni kawałek kamienia: opisuje to, co zbudowały i sprawdziły poprzednie.
+- **Status:** proposed
 
 ## Backlog Handoff
 
-Issues na GitHubie z etykietą `roadmap-slice` idą za „At a glance” i „Done”. Sekcje „Po tym kamieniu” i „Parked” nie dostają issue, dopóki ich kamień nie jest otwarty. Issue S-42 (#373), S-43 (#374) i S-47 do S-49 (#419–#421) już istnieją; dla pozostałych powstaną po decyzjach z ich niewiadomych.
+Issues na GitHubie z etykietą `roadmap-slice` idą za „At a glance” i „Done”. Sekcje „Po tym kamieniu” i „Parked” nie dostają issue, dopóki ich kamień nie jest otwarty.
 
-| Roadmap ID | Change ID                      | Suggested issue title                           | Ready for `/10x-plan` | Notes                                                                                    |
-| ---------- | ------------------------------ | ----------------------------------------------- | --------------------- | ---------------------------------------------------------------------------------------- |
-| S-42       | coding-card                    | Karty kodowania                                 | no                    | Czeka na makietę i US/FR w PRD; potem `/10x-new coding-card` (#373)                      |
-| S-47       | shadows-card                   | Cienie                                          | no                    | Zrobione, zarchiwizowane (#419)                                                          |
-| S-48       | size-order-card                | Od najmniejszego                                | no                    | Run `/10x-new size-order-card`; najpierw makieta, potem US/FR w PRD i `/10x-plan` (#420) |
-| S-49       | number-maze-card               | Labirynt liczbowy                               | no                    | Zrobione, zarchiwizowane                                                                 |
-| S-43       | card-tags-filter               | Tagi i filtr kart w katalogu                    | no                    | Czeka na S-47; tagi i kształt filtra ustalone 2026-11-22 (#374)                          |
-| S-55       | copy-drawing-asymmetric-shapes | „Skopiuj obrazek” z kształtami niesymetrycznymi | no                    | Zrobione, zarchiwizowane                                                                 |
-| S-52       | profile-card-summary           | Okno profilu przy wielu kartach                 | no                    | Czeka na S-42, S-47 do S-49 i decyzję, co przebudować                                    |
-| S-54       | seasons-objects-characters     | Pory roku                                       | no                    | Zrobione, zarchiwizowane                                                                 |
-| S-53       | how-it-works-m7                | „Jak to działa” przy wielu kartach              | yes                   | Decyzja 2026-11-23: zwijane karty; change `how-it-works-m7` założony, dalej `/10x-plan`  |
-| S-50       | stryker-m7-cards               | Stryker dla kart i filtra M-7                   | no                    | Gotowe (PR 478)                                                                          |
-| S-51       | test-plan-m7                   | Test plan po M-7                                | no                    | Zrobione, do archiwizacji                                                                |
+| Roadmap ID | Change ID                    | Suggested issue title                | Ready for `/10x-plan` | Notes                                                                                                                |
+| ---------- | ---------------------------- | ------------------------------------ | --------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| S-56       | sudoku-on-screen             | Sudoku na ekranie                    | yes                   | Run `/10x-new sudoku-on-screen`, potem `/10x-research` i `/10x-plan`; framing i makieta w `interactive-cards-sudoku` |
+| S-57       | sudoku-on-screen-wrong-check | Co dziecko widzi po złym sprawdzeniu | no                    | Czeka na test z dzieckiem (PRD Open Questions 23)                                                                    |
+| S-58       | sudoku-on-screen-parent-view | „Jak poszło” dla rodzica             | no                    | Czeka na test z dzieckiem i decyzję w PRD (Open Questions 25)                                                        |
+| S-59       | stryker-m8-on-screen         | Stryker dla gry na ekranie           | no                    | Po S-56 i S-57                                                                                                       |
+| S-60       | test-plan-m8                 | Test plan po M-8                     | no                    | Ostatni kawałek kamienia                                                                                             |
 
 ## Open Roadmap Questions
 
-1. **Insight — czemu gotowe paczki PDF nie rozwiązują tego poza skończoną biblioteką?** — Owner: user. Block: no.
-2. ~~**Skąd rysunki świątecznych postaci i jakie prawa pozwalają je pokazać?**~~ — Zamknięte 2026-11-17 (decyzja użytkowniczki): rysunki wygenerowała sama innym AI, z zastrzeżeniem, żeby nie przypominały obiektów z reklam; Mikołaj, renifer i bałwanek są w katalogu (`public/characters/mikolaj.webp`, `renifer.webp`, `balwanek.webp`; `src/lib/sheet/character.ts`), S-39 `done`. Dotyczy to też kolejnych postaci sezonowych (S-54). PRD Open Questions 3 (prawa do katalogu postaci) wymaga osobnej aktualizacji w PRD.
-3. ~~**Które dwa (albo trzy) rodzaje kart wchodzą do M-6 obok krzyżówki matematycznej?**~~ — Zamknięte 2026-11-15: zegar (S-41) i karty kodowania (S-42). „Połącz kropki” i „Znajdź różnice” czekają na katalog rysunków wektorowych (PRD „Po MVP”). Wcześniej: Owner: user. Block: S-41, S-42. Kandydaci z „Po tym kamieniu”: karty kodowania, połącz kropki, pieniądze ciąg dalszy; nonogram i dyktando postaci czekają na obrysy postaci.
-4. ~~**Czy sezonowe obiekty i postacie są widoczne cały rok, czy tylko w sezonie, i czy sezon to kategoria, czy tag?**~~ — Zamknięte 2026-11-17 kodem: sezon to kategoria „Boże Narodzenie” z oknem 15.11–6.01 (`src/lib/symmetry/template-format.ts:30`), postacie mają to samo okno (`CHRISTMAS_WINDOW` w `src/lib/sheet/character.ts`), a zapamiętana sezonowa postać nie znika poza oknem. Filtr S-43 nie musi mieć tagu „Święta”.
-5. ~~**Czy czwarta nowa karta wchodzi do M-6 (obok krzyżówki, S-41 i S-42)?**~~ — Zamknięte 2026-11-17: nie. M-6 dowiózł dwie nowe karty (krzyżówka, zegar); katalog ma 12 rodzajów (`CARD_KINDS` w `src/lib/cards.ts`: dziesięć z M-5 + `krzyzowka` + `zegar`). Karty kodowania i kolejne karty przeszły do M-7.
-6. **Czy poziomy „Kto ma więcej” i „Który nie pasuje” pasują dziecku, a wygląd monety i banknotu jest czytelny bez kopiowania wzorów NBP?** — Owner: user. Block: no (PRD Open Questions 14).
-7. **Które pory roku i w jakiej kolejności?** — Owner: user. Block: S-54. Rozszerza pytanie 7.
-8. ~~**Jakie trzy rodzaje kart wchodzą do M-7 obok kart kodowania?**~~ — Zamknięte 2026-11-18 (decyzja użytkowniczki po szkicach w rozmowie): „Cienie” (S-47), „Od najmniejszego” (S-48) i „Labirynt liczbowy” (S-49). Pozostali rozważani kandydaci są w „Po tym kamieniu”. Wcześniej: Owner: user. Block: S-47, S-48, S-49.
-9. **Kolejne sezony** (Wielkanoc, Halloween, pory roku): wchodzą po M-6 jako osobne kawałki. — Owner: user. Block: no.
+1. **Insight — czemu gotowe paczki PDF nie rozwiązują tego poza skończoną biblioteką?** — Owner: user. Block: no (PRD Open Questions 1).
+2. **Co dziecko widzi po złym sprawdzeniu sudoku na ekranie?** — Owner: user. Block: S-57 (PRD Open Questions 23).
+3. **Czy na 4×4 ekran daje coś ponad papier?** — Owner: user. Block: no; może zmienić S-56 albo S-57 (PRD Open Questions 24).
+4. **„Jak poszło” dla rodzica i zapis gry** — Owner: user. Block: S-58 (PRD Open Questions 25).
+5. **Głos postaci czytający polecenie** — Owner: user (kierunek), team (prywatność). Block: no; poza M-8 (PRD Open Questions 26).
+6. **Która karta jako druga na ekranie?** — Owner: user. Block: no; wybór po teście sudoku z dzieckiem, z kandydatów w „Po tym kamieniu” (PRD „Po MVP” → „Kolejne karty na ekranie”).
+7. **Czy poziomy „Kto ma więcej” i „Który nie pasuje” pasują dziecku, a wygląd monety i banknotu jest czytelny bez kopiowania wzorów NBP?** — Owner: user. Block: no (PRD Open Questions 14).
 
 ## Parked
 
+- **Inne karty na ekranie** — Why parked: PRD §Non-Goals (M-8 zaczyna od sudoku); kandydaci w „Po tym kamieniu”.
+- **Tryb gry na stronie głównej, w którym dziecko samo wybiera kartę** — Why parked: PRD §Non-Goals i Business Logic „Karty na ekranie”; widok gry otwiera rodzic.
+- **Głos postaci, podpowiedzi w trakcie gry (np. powtórki w rzędzie), przeciąganie symboli** — Why parked: PRD §Non-Goals (M-8).
+- **Licznik rozwiązanych kart, czas, punkty, rankingi** — Why parked: PRD §Non-Goals (M-8); użytkowniczka chce wiedzieć, jak poszło, a nie ile kart (S-58).
 - **„Zacznij od nowa” w oknie profilu (FR-032)** — Why parked: nice-to-have; to samo da się zrobić paskiem każdej karty.
 - **Pieniądze: grosze, banknoty powyżej 20 zł, ceny, reszta i „Ułóż dokładnie tę kwotę”** — Why parked: PRD §Non-Goals (2026-11-01); ostatnie czeka na regułę z jednym układem.
 - **Ocena rysunku dziecka przez aplikację** — Why parked: PRD §Non-Goals; kopiowanie i szlaczki znają wzór, nie rozpoznają rysunku.
 - **Postać jako treść zadania (obrysy postaci na kratce)** — Why parked: PRD Po MVP; postać jest ozdobą przy poleceniu.
-- **Kolejne sezony poza Bożym Narodzeniem** — Why parked: M-6 sprawdza mechanizm na jednym sezonie; reszta po ocenie.
 - **Samouczek przy pierwszym wejściu i okno pomocy** — Why parked: PRD §Non-Goals; pomoc to podpowiedzi w miejscu wyboru i strona „Jak to działa”.
 - **Generowanie albo ocena kart modelem językowym** — Why parked: PRD §Non-Goals; rezultat ma wynikać z jawnych reguł algorytmicznych.
 - **Konta rodziców i synchronizacja między urządzeniami** — Why parked: PRD §Non-Goals; ustawienia i profile zostają na urządzeniu.
-- **Zapis i archiwum wygenerowanych kart** — Why parked: PRD §Non-Goals; cykl życia karty kończy się po wydruku.
+- **Zapis i archiwum wygenerowanych kart** — Why parked: PRD §Non-Goals; cykl życia karty kończy się po wydruku albo po zamknięciu widoku gry.
 - **Biblioteka gotowych kart (FR-011)** — Why parked: PRD §Non-Goals; nice-to-have poza MVP.
 
 ## Po tym kamieniu
 
-Nie wlicza się do „Done when” M-7. Trzy karty M-7 wybrano 2026-11-18 (S-47 do S-49); karty kodowania to S-42. Kandydaci, których wtedy nie wybrano, zostają tu.
+Nie wlicza się do „Done when” M-8.
 
-Wspólna umowa z labiryntem: algorytm, jedna sprawdzalna odpowiedź (poza wyjątkiem szlaczków), poziomy bez nazw wieku, jedna strona A4, czarny druk z kolorową postacią przy poleceniu, bez modelu językowego.
-
-- **Obrysy postaci na kratce** — warunek dla „Połącz kropki” i „Nonogram i dyktando postaci”. Makieta z 2026-10-26: 11 stałych postaci da się narysować na kratce ok. 15×15.
-- **Rysunki wektorowe do kart obrazkowych** — warunek dla „Połącz kropki” i „Znajdź różnice” (decyzja 2026-11-15): pikselowe sylwetki z szablonów są za kanciaste; potrzebny katalog prostych rysunków wektorowych albo obrysy postaci.
-- **Połącz kropki** — ponumerowane kropki na obrysie rysunku. Czeka na rysunki wektorowe albo obrysy postaci.
-- **Znajdź różnice** — dwa rysunki różniące się w kilku szczegółach. Czeka na rysunki wektorowe.
-- **Nonogram i dyktando postaci** — rozwiązanie odsłania postać zamiast obiektu z szablonów. Czeka na obrysy.
-- **Pieniądze, ciąg dalszy** — jedna kupka i cena („czy wystarczy?”), grosze, reszta.
-- **Policz** (rozważone 2026-11-18) — rzędy rozrzuconych obrazków, dziecko wpisuje, ile ich jest; dla 3–5 lat.
-- **Piramidy liczbowe** (rozważone 2026-11-18) — każda cegła to suma dwóch pod nią, część pusta; bez zgadywania jak krzyżówka matematyczna.
-- **Futoshiki** (rozważone 2026-11-18) — sudoku z nierównościami między polami; korzysta z solvera sudoku.
+- **Kolejne karty na ekranie** (PRD „Po MVP”, Business Logic „Karty na ekranie”) — docelowo więcej kart, ale nie wszystkie. Kandydaci (karty bez umiejętności „Rysowanie”): Sekwencje, Nonogram, „Kto ma więcej”, „Od najmniejszego”, „Który nie pasuje”, Krzyżówka matematyczna, Kodowanie, Labirynt liczbowy, „Cienie”, Zegar (Odczytaj, Połącz). Bez kolejności; każda po teście sudoku, z makietą, gdy wstawia się inaczej niż stuknięciem w pole.
+- **Obrysy postaci na kratce** — warunek dla „Połącz kropki” i „Nonogram i dyktando postaci”.
+- **Rysunki wektorowe do kart obrazkowych** — warunek dla „Połącz kropki” i „Znajdź różnice”.
+- **Połącz kropki**, **Znajdź różnice**, **Nonogram i dyktando postaci**, **Pieniądze, ciąg dalszy** — nowe karty do druku z PRD „Po MVP”.
+- **Policz**, **Piramidy liczbowe**, **Futoshiki** (rozważone 2026-11-18) — kandydaci na karty do druku.
 
 Kolorowanki oraz działania na liczbach z dopiskiem waluty zostają poza tą listą.
 
 ## Milestone History
 
+- **M-7: Karty kodowania, trzy kolejne karty, pory roku, filtr katalogu i porządek w profilu i pomocy** (`more-cards-and-catalog-filter`) — closed 2026-11-29. Rodzic generuje i drukuje karty kodowania, „Cienie”, „Od najmniejszego” i „Labirynt liczbowy”, zawęża katalog 16 kart chipami umiejętności, ma okno profilu, które nie rośnie z liczbą kart, zwijane „Jak to działa”, postacie i obiekty pór roku oraz „Skopiuj obrazek” z kształtami niesymetrycznymi; Stryker i test-plan są zaktualizowane, wydane na produkcji jako v2026.11.29. Slice'y S-42, S-43 i S-47 do S-55.
 - **M-6: Sezonowe postacie i obiekty oraz dwie nowe karty (krzyżówka matematyczna, zegar)** (`seasonal-cards-and-catalog-filter`) — closed 2026-11-17. Rodzic wybiera świąteczne obiekty (kategoria „Boże Narodzenie”, 15.11–6.01) i świąteczne postacie, generuje i drukuje krzyżówkę matematyczną i zegar; „Jak to działa”, Stryker i test-plan są zaktualizowane; katalog ma 12 rodzajów, wydane na produkcji jako v2026.11.17. Slice'y S-38 do S-41 oraz S-44 do S-46; S-42 (karty kodowania) i S-43 (filtr katalogu) przeszły do M-7 (2026-11-16).
 - **M-5: Cztery nowe rodzaje kart: pieniądze, który nie pasuje, kopiowanie rysunku i szlaczki** (`four-new-card-kinds`) — closed 2026-11-13. Rodzic generuje i drukuje cztery nowe rodzaje kart („Kto ma więcej”, „Który nie pasuje”, „Skopiuj rysunek na kratce”, szlaczki) z własnymi poziomami bez wieku, profil pamięta pasek każdej z nich, a postać stoi przy poleceniu; katalog ma dziesięć rodzajów, wydane na produkcji jako v2026.11.13. Slice'y S-33 do S-37.
 - **M-4: Poziomy bez wieku, profil pamiętający karty i postać na każdej karcie** (`profile-levels-and-character`) — closed 2026-11-01. Rodzic wybiera poziom każdej karty bez nazw wieku, profil sam pamięta pasek każdej karty i pokazuje go w katalogu, ulubiona postać stoi przy poleceniu na każdej karcie i zmienia się tylko jawnie, a strona „Jak to działa” tłumaczy zasady. Slice'y S-27 do S-32.
