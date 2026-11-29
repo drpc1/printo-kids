@@ -1,10 +1,10 @@
 ---
 change_id: shadows-level2-families
 title: Dziesięć rodzin różnych przedmiotów na Poziom 2 karty Cienie
-status: impl_reviewed
+status: archived
 created: 2026-11-29
 updated: 2026-11-29
-archived_at: null
+archived_at: 2026-11-29T08:30:48Z
 ---
 
 ## Notes
