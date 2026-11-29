@@ -1,4 +1,4 @@
-import { inWindow, type DateWindow } from "../date-window.ts";
+import { inAnyWindow, type DateWindow } from "../date-window.ts";
 
 /** The Christmas characters are offered on the pick list from 1 December to 6 January, like the category of S-38. */
 const CHRISTMAS_WINDOW: DateWindow = { from: { month: 12, day: 1 }, to: { month: 1, day: 6 } };
@@ -11,6 +11,16 @@ const WINTER_WINDOW: DateWindow = { from: { month: 12, day: 1 }, to: { month: 2,
 const SPRING_WINDOW: DateWindow = { from: { month: 3, day: 1 }, to: { month: 5, day: 31 } };
 const SUMMER_WINDOW: DateWindow = { from: { month: 6, day: 1 }, to: { month: 8, day: 31 } };
 const AUTUMN_WINDOW: DateWindow = { from: { month: 9, day: 1 }, to: { month: 11, day: 30 } };
+
+/**
+ * The characters of the special events (GitHub 513) are offered 14 days before the occasion and 1 day after it; Easter,
+ * which moves between 22 March and 25 April, has one fixed window that covers both ends. Where two occasions share a
+ * character (Miś), the row has a list of windows.
+ */
+const GRANDPARENTS_DAY_WINDOW: DateWindow = { from: { month: 1, day: 7 }, to: { month: 1, day: 23 } }; // 21-22 Jan
+const VALENTINES_WINDOW: DateWindow = { from: { month: 1, day: 31 }, to: { month: 2, day: 15 } }; // 14 Feb
+const EASTER_WINDOW: DateWindow = { from: { month: 3, day: 8 }, to: { month: 4, day: 30 } };
+const TEDDY_BEAR_DAY_WINDOW: DateWindow = { from: { month: 11, day: 11 }, to: { month: 11, day: 26 } }; // 25 Nov
 
 const noneChoice = { id: "none", label: "Brak", src: null } as const;
 
@@ -121,6 +131,54 @@ export const CHARACTER_CHOICES = [
     window: AUTUMN_WINDOW,
   },
   {
+    id: "babcia",
+    label: "Babcia",
+    src: "/characters/babcia.webp",
+    contentLeft: 370 / 1024,
+    contentRight: 368 / 1024,
+    window: GRANDPARENTS_DAY_WINDOW,
+  },
+  {
+    id: "dziadek",
+    label: "Dziadek",
+    src: "/characters/dziadek.webp",
+    contentLeft: 356 / 1024,
+    contentRight: 356 / 1024,
+    window: GRANDPARENTS_DAY_WINDOW,
+  },
+  {
+    id: "mis",
+    label: "Miś",
+    src: "/characters/mis.webp",
+    contentLeft: 272 / 1024,
+    contentRight: 270 / 1024,
+    window: [VALENTINES_WINDOW, TEDDY_BEAR_DAY_WINDOW],
+  },
+  {
+    id: "amorek",
+    label: "Amorek",
+    src: "/characters/amorek.webp",
+    contentLeft: 292 / 1024,
+    contentRight: 290 / 1024,
+    window: VALENTINES_WINDOW,
+  },
+  {
+    id: "zajaczek",
+    label: "Zajączek",
+    src: "/characters/zajaczek.webp",
+    contentLeft: 294 / 1024,
+    contentRight: 294 / 1024,
+    window: EASTER_WINDOW,
+  },
+  {
+    id: "kurczaczek",
+    label: "Kurczaczek",
+    src: "/characters/kurczaczek.webp",
+    contentLeft: 244 / 1024,
+    contentRight: 244 / 1024,
+    window: EASTER_WINDOW,
+  },
+  {
     id: "dinozaur",
     label: "Dinozaur",
     src: "/characters/dinozaur.webp",
@@ -198,7 +256,7 @@ export function characterPickRowsOn(
   selected: string,
 ): { rows: readonly (typeof CHARACTER_CHOICES)[number][]; separatorAfter: string | null } {
   const rows = CHARACTER_CHOICES.filter(
-    (row) => !("window" in row) || row.id === selected || inWindow(row.window, today),
+    (row) => !("window" in row) || row.id === selected || inAnyWindow(row.window, today),
   );
   const seasonal = rows.filter((row) => "window" in row);
   return { rows, separatorAfter: seasonal.length === 0 ? null : seasonal[seasonal.length - 1].id };

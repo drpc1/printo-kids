@@ -17,3 +17,8 @@ export function inWindow(window: DateWindow, today: Date): boolean {
   const to = window.to.month * 100 + window.to.day;
   return from <= to ? from <= day && day <= to : day >= from || day <= to;
 }
+
+/** Whether `today` is inside any of the windows, for something that has more than one (a character of two occasions). */
+export function inAnyWindow(windows: DateWindow | readonly DateWindow[], today: Date): boolean {
+  return "from" in windows ? inWindow(windows, today) : windows.some((window) => inWindow(window, today));
+}
