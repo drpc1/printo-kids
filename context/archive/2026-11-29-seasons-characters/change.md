@@ -1,10 +1,10 @@
 ---
 change_id: seasons-characters
 title: Pory roku — dziewięć postaci z oknami dat
-status: impl_reviewed
+status: archived
 created: 2026-11-29
 updated: 2026-11-29
-archived_at: null
+archived_at: 2026-11-29T12:36:15Z
 ---
 
 ## Notes
