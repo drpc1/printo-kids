@@ -38,7 +38,7 @@ Wielu rodziców / opiekunów — kierunek produktu, nie warunek pierwszej wersji
 ### Secondary
 
 - Rodzic może wybrać ulubioną postać dziecka, która pojawia się na każdej karcie.
-- Rodzic może wybrać dowolną postać z katalogu piętnastu postaci: jedenastu stałych, dwóch świątecznych widocznych na liście 1.12–6.01 i dwóch zimowych widocznych 1.12–29.02 (GitHub 370; S-54).
+- Rodzic może wybrać dowolną postać z katalogu dwudziestu czterech postaci: jedenastu stałych, dwóch świątecznych widocznych na liście 1.12–6.01, trzech zimowych widocznych 1.12–29.02 i ośmiu wiosennych, letnich i jesiennych widocznych w swojej porze (GitHub 370, 512; S-54).
 - Rodzic może na telefonie wygenerować kartę i wydrukować ją jako jedną stronę A4.
 - Rodzic może wybrać rodzaj karty w katalogu z miniaturami na stronie głównej i wejść na stronę generatora tego rodzaju.
 - Rodzic może zawęzić katalog do kart, które ćwiczą wybraną umiejętność (Czas i pieniądze, Liczby, Logika, Rysowanie, Spostrzegawczość); każda miniatura pokazuje umiejętności karty jako małe tagi w rogu (2026-11-22, S-43).
@@ -121,7 +121,7 @@ Wielu rodziców / opiekunów — kierunek produktu, nie warunek pierwszej wersji
 
 #### Acceptance Criteria
 
-- Katalog to piętnaście postaci: jedenaście stałych (Samochodzik, Rakieta, Dinozaur, Jednorożec, Kot, Pies, Robot, Smok, Strażak, Syrenka i Wróżka), dwie świąteczne (Mikołaj, Renifer) i dwie zimowe (Bałwanek, Pingwin). Wiersz „Brak” (bez postaci) zostaje. Świąteczne postacie są na liście wyboru tylko od 1.12 do 6.01, a zimowe od 1.12 do 29.02 (w roku nieprzestępnym do 28.02); stoją zaraz po „Brak” (Bałwanek, Mikołaj, Renifer, Pingwin w kolejności katalogu) i są oddzielone od pozostałych jedną kreską; poza oknami lista ma jedenaście postaci bez kreski. Bałwanek przeszedł z okna świątecznego do zimowego (decyzja 2026-11-23, S-54), a święta zaczynają się 1.12, nie 15.11 (decyzja 2026-11-29), więc 15–30.11 lista nie ma żadnej postaci sezonowej. Zapisana ulubiona albo ostatnio użyta postać sezonowa zostaje poza oknem: jej wiersz jest na liście zaznaczony, a karta ją pokazuje (decyzja 2026-11-15, GitHub 370).
+- Katalog to dwadzieścia cztery postacie: jedenaście stałych (Samochodzik, Rakieta, Dinozaur, Jednorożec, Kot, Pies, Robot, Smok, Strażak, Syrenka i Wróżka), dwie świąteczne (Mikołaj, Renifer), trzy zimowe (Bałwanek, Pingwin, Niedźwiedź polarny) i osiem wiosennych, letnich i jesiennych (wiosna: Bocian, Motyl, Pszczółka; lato: Biedronka, Krab; jesień: Jeż, Lis, Wiewiórka; najwyżej trzy na porę). Wiersz „Brak” (bez postaci) zostaje. Świąteczne postacie są na liście wyboru tylko od 1.12 do 6.01, a zimowe od 1.12 do 29.02 (w roku nieprzestępnym do 28.02), wiosenne od 1.03 do 31.05, letnie od 1.06 do 31.08 i jesienne od 1.09 do 30.11 (okna kalendarzowe, decyzja 2026-11-29, GitHub 512; pszczółka ma okno wiosny, bez osobnego okna na Dzień Pszczół); stoją zaraz po „Brak” (Bałwanek, Mikołaj, Renifer, Pingwin, Niedźwiedź polarny, potem wiosna, lato, jesień w kolejności katalogu) i są oddzielone od pozostałych jedną kreską; z oknami pór roku i zimy każdy dzień roku ma co najmniej trzy postacie sezonowe, więc lista zawsze ma jedną kreskę. Bałwanek przeszedł z okna świątecznego do zimowego (decyzja 2026-11-23, S-54), a święta zaczynają się 1.12, nie 15.11 (decyzja 2026-11-29), więc 15–30.11 lista ma tylko postacie jesieni. Zapisana ulubiona albo ostatnio użyta postać sezonowa zostaje poza oknem: jej wiersz jest na liście zaznaczony, a karta ją pokazuje (decyzja 2026-11-15, GitHub 370).
 - Ta sama lista jest przy pasku „Postać” na stronie każdej karty, przy tworzeniu profilu i przy zapisie ulubionej postaci.
 - Wygląd dodawania profilu i zapisu ulubionej postaci może się zmienić, żeby zmieścić pełną listę.
 - Przy niższej rozdzielczości pełna lista jest widoczna, a nie ucięta.
@@ -166,7 +166,7 @@ Wielu rodziców / opiekunów — kierunek produktu, nie warunek pierwszej wersji
 - Druk nadal nie wymaga profilu dziecka.
 - Pasek „Postać” jest na stronie każdego rodzaju karty. Na labiryncie postać stoi przy starcie, na pozostałych kartach przy poleceniu (US-21; decyzja 2026-10-26, wcześniej pasek był tylko przy labiryncie).
 - Strony generatorów można zmieniać niezależnie od siebie: zmiana jednej nie zmienia drugiej.
-- Strona „Jak to działa” (US-22) opisuje każdy rodzaj karty w dwóch–trzech zdaniach: co dziecko robi i co jest na kartce. Rodzaje są w kolejności katalogu (alfabetycznie), a każdy tytuł prowadzi do strony generatora. Opis rodzaju żyje przy jego definicji w kodzie (`CARD_KINDS`), żeby nowy rodzaj dostawał go tam, gdzie powstaje; strona główna zostaje bez opisów (decyzja 2026-10-31, GitHub 233). Od S-53 (decyzja 2026-11-23) każdy rodzaj jest zwijanym wierszem z tytułem; po rozwinięciu widać opis, poziomy karty i link do generatora, żeby strona nie rosła z każdą kartą. Od 2026-11-24 strona ma trzy grupy z nagłówkami, w stałej kolejności: „Ustawienia i zasady” (postać i własny obrazek, poziomy, profil dziecka i ulubiona postać), „Karty” i „Dobrze wiedzieć” (święta i zima, twoje dane). Wszystkie wiersze, także zasad, są domyślnie zwinięte i wyglądają tak samo, a wewnątrz grupy idą alfabetycznie po polsku.
+- Strona „Jak to działa” (US-22) opisuje każdy rodzaj karty w dwóch–trzech zdaniach: co dziecko robi i co jest na kartce. Rodzaje są w kolejności katalogu (alfabetycznie), a każdy tytuł prowadzi do strony generatora. Opis rodzaju żyje przy jego definicji w kodzie (`CARD_KINDS`), żeby nowy rodzaj dostawał go tam, gdzie powstaje; strona główna zostaje bez opisów (decyzja 2026-10-31, GitHub 233). Od S-53 (decyzja 2026-11-23) każdy rodzaj jest zwijanym wierszem z tytułem; po rozwinięciu widać opis, poziomy karty i link do generatora, żeby strona nie rosła z każdą kartą. Od 2026-11-24 strona ma trzy grupy z nagłówkami, w stałej kolejności: „Ustawienia i zasady” (postać i własny obrazek, poziomy, profil dziecka i ulubiona postać), „Karty” i „Dobrze wiedzieć” (pory roku i wydarzenia specjalne, twoje dane). Wszystkie wiersze, także zasad, są domyślnie zwinięte i wyglądają tak samo, a wewnątrz grupy idą alfabetycznie po polsku.
 
 ### US-06: Rodzic generuje kartę symetrii do druku
 
@@ -789,7 +789,7 @@ Wielu rodziców / opiekunów — kierunek produktu, nie warunek pierwszej wersji
 
 ### Katalog postaci i telefon
 
-- FR-012: Rodzic może wybrać dowolną postać z dostarczonego katalogu piętnastu postaci: jedenastu stałych (Samochodzik, Rakieta, Dinozaur, Jednorożec, Kot, Pies, Robot, Smok, Strażak, Syrenka i Wróżka), dwóch świątecznych (Mikołaj, Renifer), które lista pokazuje tylko 1.12–6.01, i dwóch zimowych (Bałwanek, Pingwin), które pokazuje tylko 1.12–29.02. Priority: must-have
+- FR-012: Rodzic może wybrać dowolną postać z dostarczonego katalogu dwudziestu czterech postaci: jedenastu stałych (Samochodzik, Rakieta, Dinozaur, Jednorożec, Kot, Pies, Robot, Smok, Strażak, Syrenka i Wróżka), dwóch świątecznych (Mikołaj, Renifer), które lista pokazuje tylko 1.12–6.01, trzech zimowych (Bałwanek, Pingwin, Niedźwiedź polarny), które pokazuje tylko 1.12–29.02, i ośmiu postaci pór roku (Bocian, Motyl, Pszczółka 1.03–31.05; Biedronka, Krab 1.06–31.08; Jeż, Lis, Wiewiórka 1.09–30.11). Priority: must-have
 - FR-013: Rodzic może na telefonie wygenerować labirynt, zobaczyć kartę i wydrukować ją jako jedną stronę A4. Priority: must-have
 
 ### Rodzaje kart i symetria
@@ -933,7 +933,7 @@ Wielu rodziców / opiekunów — kierunek produktu, nie warunek pierwszej wersji
 
 Aplikacja zawsze tworzy labirynt z dokładnie jednym rozwiązaniem, a poziom wyznaczają szerokość alejki i sposób losowania labiryntu.
 
-Rodzic wybiera jeden z sześciu numerowanych poziomów (Poziom 1–6) oraz jedną z piętnastu postaci dostarczonego katalogu: Samochodzik, Rakieta, Dinozaur, Jednorożec, Kot, Pies, Robot, Smok, Strażak, Syrenka, Wróżka, od 1.12 do 6.01 Mikołaj i Renifer albo od 1.12 do 29.02 Bałwanek i Pingwin. Może też zostać bez postaci. Obrys zostaje pionowym prostokątem na kartce A4. Osobnej kontrolki długości drogi nie ma. Każdy poziom ma inną szerokość alejki. Każde Generuj daje nowy labirynt.
+Rodzic wybiera jeden z sześciu numerowanych poziomów (Poziom 1–6) oraz jedną z dwudziestu czterech postaci dostarczonego katalogu: Samochodzik, Rakieta, Dinozaur, Jednorożec, Kot, Pies, Robot, Smok, Strażak, Syrenka, Wróżka, od 1.12 do 6.01 Mikołaj i Renifer, od 1.12 do 29.02 Bałwanek, Pingwin i Niedźwiedź polarny oraz w swojej porze roku Bocian, Motyl, Pszczółka (wiosna), Biedronka, Krab (lato), Jeż, Lis, Wiewiórka (jesień). Może też zostać bez postaci. Obrys zostaje pionowym prostokątem na kartce A4. Osobnej kontrolki długości drogi nie ma. Każdy poziom ma inną szerokość alejki. Każde Generuj daje nowy labirynt.
 
 | Poziom   | Dawna nazwa | Alejka       | Siatka | Losowanie                         | Droga do mety (typowo) |
 | -------- | ----------- | ------------ | ------ | --------------------------------- | ---------------------- |

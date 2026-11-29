@@ -149,11 +149,11 @@ Wiersz „Pory roku i wydarzenia specjalne” i dokumenty produktu.
 
 #### Automated
 
-- [x] 1.1 Testy jednostkowe: `npm test`
-- [x] 1.2 Lint: `npm run lint`
-- [x] 1.3 Typy: `npx astro check`
-- [x] 1.4 Build: `npm run build`
-- [x] 1.5 Playwright okien postaci
+- [x] 1.1 Testy jednostkowe: `npm test` — cf7bbb15
+- [x] 1.2 Lint: `npm run lint` — cf7bbb15
+- [x] 1.3 Typy: `npx astro check` — cf7bbb15
+- [x] 1.4 Build: `npm run build` — cf7bbb15
+- [x] 1.5 Playwright okien postaci — cf7bbb15
 
 #### Manual
 
@@ -164,8 +164,8 @@ Wiersz „Pory roku i wydarzenia specjalne” i dokumenty produktu.
 
 #### Automated
 
-- [ ] 2.1 Testy, lint, typy i build
-- [ ] 2.2 Playwright `how-it-works`
+- [x] 2.1 Testy, lint, typy i build
+- [x] 2.2 Playwright `how-it-works`
 
 #### Manual
 
