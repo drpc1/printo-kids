@@ -32,7 +32,7 @@ void describe("ODD_ONE_OUT_LEVELS", () => {
       [
         ["latwy", 4, 5, ["shape", "size"], 0, 0.5, []],
         ["sredni", 5, 5, ["shape", "size", "count", "color"], 1, 0.55, [2, 3]],
-        ["trudny", 6, 6, ["shape", "size", "count", "color", "category"], 2, 0.72, [4, 5]],
+        ["trudny", 6, 6, ["shape", "size", "count", "color", "category"], 2, 0.6, [4, 5]],
       ],
     );
   });
