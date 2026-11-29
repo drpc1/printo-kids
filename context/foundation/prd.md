@@ -1,6 +1,6 @@
 ---
 project: PrintoKids
-version: 6
+version: 7
 status: draft
 created: 2026-09-18
 context_type: greenfield
@@ -28,6 +28,10 @@ Primary persona: rodzic dziecka w wieku przedszkolnym, w tym twórca produktu. S
 ### Secondary persona
 
 Wielu rodziców / opiekunów — kierunek produktu, nie warunek pierwszej wersji.
+
+### Dziecko na urządzeniu rodzica
+
+Dodane 2026-11-29 (M-8; framing `context/changes/interactive-cards-sudoku/frame.md`). Przedszkolak, który zwykle nie czyta, rozwiązuje sam kartę na telefonie, tablecie albo komputerze rodzica. Nie ma konta i nie wybiera niczego poza zadaniem: rodzaj karty, poziom i profil ustawia rodzic, a potem podaje urządzenie. Na papierze kartę sprawdza rodzic; na ekranie robi to karta, bez słów. Rodzic dalej jest tym, kto korzysta z aplikacji poza widokiem gry.
 
 ## Success Criteria
 
@@ -76,6 +80,7 @@ Wielu rodziców / opiekunów — kierunek produktu, nie warunek pierwszej wersji
 - Rodzic może wybrać poziom „Labiryntu liczbowego” (Poziom 1–6: od liczb 1–15 na kratce 5×5 po liczenie co 5 do 200); profil sam pamięta poziom (2026-11-20, S-49).
 - Rodzic może wygenerować kartę „Cienie”, na której dziecko łączy kreską kolorowe obrazki z ich czarnymi cieniami ustawionymi w innej kolejności, zobaczyć jej podgląd i wydrukować ją jako jedną stronę A4, także z telefonu (2026-11-20, S-47).
 - Rodzic może wybrać poziom karty „Cienie” (Poziom 1–4: od zupełnie różnych rzeczy przez warianty jednej rzeczy różniące się szczegółem po jedną rzecz w różnych pozach); profil sam pamięta poziom (2026-11-20, S-47; Poziom 4 z pozami 2026-11-22, GitHub 452).
+- Rodzic może dać dziecku sudoku do rozwiązania na ekranie telefonu, tabletu albo komputera, bez drukowania: dziecko wstawia kształty albo cyfry stuknięciem, bez rysowania, sprawdza planszę przyciskiem ✓, a za dobre rozwiązanie chwali je postać (2026-11-29, M-8).
 
 ### Guardrails
 
@@ -754,6 +759,32 @@ Wielu rodziców / opiekunów — kierunek produktu, nie warunek pierwszej wersji
 - Każdy poziom mieści się na jednej stronie A4 z marginesem 10 mm.
 - Poziom jest na pasku strony. Profil i ostatnie parametry pamiętają go same (US-08).
 
+### US-43: Rodzic daje dziecku sudoku do rozwiązania na ekranie
+
+> Dodane 2026-11-29 (M-8). Framing i klikalna makieta: `context/changes/interactive-cards-sudoku/` (`frame.md`, `mockup-notes.md`, strona tymczasowa `/mockup-sudoku.html`). Użytkowniczka sprawdziła makietę sama na iPhonie i komputerze; test z dzieckiem jest po tym wpisie i rozstrzyga Open Questions 23–25. Wartości (wielkość pola, palety) są startowe.
+
+- **Given** rodzic wygenerował kartę sudoku na stronie „Sudoku”
+- **When** stuknie „Rozwiąż na ekranie” i poda urządzenie dziecku
+- **Then** dziecko widzi tę samą planszę na całym ekranie, wstawia brakujące kształty albo cyfry stuknięciem, sprawdza planszę przyciskiem ✓, a za dobre rozwiązanie chwali je postać
+
+#### Acceptance Criteria
+
+- Przycisk „Rozwiąż na ekranie” stoi obok Drukuj na stronie sudoku i działa przy pokazanej karcie. Gra używa tej karty i ustawień z paska (rozmiar, poziom, „Kształty / Cyfry”, kolory; US-13, US-14), bez osobnych ustawień. Inne karty nie mają tego przycisku.
+- Widok gry zajmuje cały ekran, bez paska ustawień, rogu profilu i stopki, i nie ma tekstu do czytania: plansza, pod nią (na szerokim ekranie obok) paleta z symbolami karty w kolejności ramki „Użyj:” i gumką oraz przycisk ✓.
+- Rodzic wychodzi z widoku, przytrzymując mały przycisk w rogu (ok. 1 s), żeby dziecko nie wyszło przypadkiem; Wstecz przeglądarki też wraca. Po wyjściu strona pokazuje tę samą kartę, a Drukuj działa jak dotąd.
+- Pola podane wyglądają inaczej niż pola dziecka (szare tło) i nie da się ich zmienić.
+- Wstawianie działa na dwa sposoby naraz, bez przełącznika: symbol z palety, a potem stuknięcia w pola („stempel”; ponowne stuknięcie tym samym symbolem czyści pole, ponowne stuknięcie symbolu w palecie wyłącza stempel), albo pole, a potem symbol. Gumka działa tak samo i czyści pole. Nie ma przeciągania (decyzja 2026-11-29 po makiecie).
+- Symbol, którego na planszy jest już tyle, ile ma rząd, szarzeje w palecie; dalej da się go wstawić (decyzja 2026-11-29 po makiecie).
+- Na komputerze działa też klawiatura: strzałki wybierają pole, cyfry 1–N wstawiają symbol w kolejności palety, Backspace czyści pole, Enter sprawdza.
+- W trakcie gry karta nie mówi, czy pole jest dobre. Przycisk ✓ jest aktywny, gdy plansza jest pełna, a po sprawdzeniu dopiero po zmianie planszy. Sprawdzenie porównuje planszę z jedynym rozwiązaniem karty (US-12, US-13); sprawdzania samego, bez przycisku, nie ma (decyzja 2026-11-29 po makiecie).
+- Po złym sprawdzeniu karta pokazuje bez słów, że coś nie gra, i nie zdradza dobrej odpowiedzi. Czy wskazuje złe pola, rozstrzyga test z dzieckiem (Open Questions 23).
+- Po dobrym rozwiązaniu wybrana postać (z profilu, z ostatnich parametrów albo z paska, także własny obrazek rodzica) wskakuje na planszę i cieszy się, a dookoła lecą gwiazdki; przy „Brak” są same gwiazdki. W trakcie gry postaci nie ma (decyzja 2026-11-29 po makiecie: postać stojąca przez całą grę nie miała celu). Po pochwale jest przycisk nowej planszy z tymi samymi ustawieniami.
+- Kolory działają jak na karcie do druku: domyślnie czarne kontury, po włączeniu na pasku kredki kształtów (US-14). Przy cyfrach kolorów nie ma.
+- Gra nie zapisuje niczego: zamknięcie widoku albo przeładowanie strony kończy grę, a profil i ostatnie parametry zostają bez zmian. Wynik dla rodzica i zapis trwającej gry to Open Questions 25.
+- Plansza, paleta i ✓ mieszczą się bez przewijania na telefonie w pionie i w poziomie, na tablecie i na komputerze, a pole i przycisk palety są dość duże dla palca dziecka. Przeglądarki jak w US-04, w tym Brave.
+- Druk nadal nie wymaga profilu i nie zmienia się; widok gry się nie drukuje.
+- Strona „Jak to działa” mówi w wierszu sudoku jednym zdaniem, że kartę można rozwiązać na ekranie.
+
 ## Functional Requirements
 
 ### Generator i druk
@@ -906,6 +937,13 @@ Wielu rodziców / opiekunów — kierunek produktu, nie warunek pierwszej wersji
   > Socrates: Counter-argument considered: pozy jednej rzeczy różnią się małym szczegółem, więc dwa cienie mogą wyglądać prawie tak samo, a odbita poza dałaby dwie odpowiedzi. Resolution: kept (2026-11-22, GitHub 452, makieta póz); każdy szczegół zmienia się tylko po jednej stronie rzeczy, więc żadna poza nie jest odbiciem innej, a Poziom 4 ma własny, niższy próg różnicy cieni, który potwierdza wydruk (Open Questions 22). Nazwy łatwy / średni / trudny przeszły na numery, bo kart z czterema poziomami nie nazywa się słowami (FR-001); identyfikatory poziomów zostają, więc zapisane profile wczytują się bez migracji.
   > Socrates: Counter-argument considered: trudność z liczby par i drobniejszego rysunku jest prostsza do wygenerowania. Resolution: revised (decyzja użytkowniczki 2026-11-20 po makiecie v2); takie poziomy różniły się głównie wielkością obrazków, a dziecko na każdym porównywało zupełnie różne kształty. Trudność to podobieństwo obrazków, więc katalog jest ułożony w rodziny.
 
+### Karty na ekranie
+
+- FR-053: Rodzic może dać dziecku kartę sudoku do rozwiązania na ekranie telefonu, tabletu albo komputera, bez drukowania: dziecko wstawia symbole stuknięciem (symbol, potem pola, albo pole, potem symbol), wykorzystane symbole szarzeją, sprawdza planszę przyciskiem ✓ przy pełnej planszy, a po dobrym rozwiązaniu chwali je postać; gra niczego nie zapisuje. Priority: must-have
+  > Socrates: Counter-argument considered: produkt to karta do druku A4, a ekran to inny produkt i więcej czasu dziecka przed ekranem. Resolution: kept (2026-11-29, framing); problem z wizji (nowa karta na właściwym poziomie) się nie zmienia. Ekran zdejmuje koszt rysowania kształtów na karcie, która ćwiczy logikę, a nie rękę, i przejmuje sprawdzanie, które dziś robi rodzic. Druk zostaje bez zmian, a widok gry otwiera rodzic.
+  > Socrates: Counter-argument considered: sudoku wybrano, bo wydaje się najprostsze technicznie. Resolution: revised (2026-11-29, framing); sudoku zostaje pierwszą kartą, ale z innego powodu: ma tylko umiejętność „Logika”, a rysowanie kształtów jest kosztem, nie ćwiczeniem. Kolejne karty na ekran wybiera się według tego kryterium (Business Logic „Karty na ekranie”).
+  > Socrates: Counter-argument considered: dziecko bez rodzica potrzebuje podpowiedzi od razu, jak w aplikacjach dla przedszkolaków. Resolution: revised (2026-11-29, decyzja użytkowniczki); błąd pokazuje się dopiero po sprawdzeniu, jak dziś przy sprawdzaniu przez rodzica. Jedyną podpowiedzią w trakcie jest szarzenie wykorzystanego symbolu; czy dziecko to wytrzymuje, sprawdza test makiety.
+
 ## Non-Functional Requirements
 
 - Od uruchomienia generowania do pokazania gotowej karty upływa nie więcej niż 5 sekund.
@@ -927,7 +965,8 @@ Wielu rodziców / opiekunów — kierunek produktu, nie warunek pierwszej wersji
 - Postać przy poleceniu (US-21) jest jedynym elementem, który drukuje się w kolorze niezależnie od przełącznika kolorów karty.
 - Lokalne profile dzieci, zapamiętane w nich ustawienia kart i ostatnie parametry pozostają dostępne między wizytami do czasu usunięcia ich przez rodzica albo wyczyszczenia danych przeglądarki.
 - Dane profili dzieci, zapamiętane w nich ustawienia kart i ostatnie parametry nie opuszczają urządzenia; aplikacja nie przekazuje ich nikomu. Licznik odsłon to osobna sprawa: na produkcji (nie na stagingu) strony ładują zewnętrzny skrypt Cloudflare Web Analytics, a przeglądarka wysyła mu dane odsłony, m.in. adres strony i adres IP; skrypt nie dostaje od aplikacji profili ani ustawień (`src/lib/analytics.ts`, GitHub 271). Formularz opinii ze stopki (US-22) jest zewnętrzny i anonimowy; rodzic wypełnia go sam, a aplikacja nic do niego nie przekazuje.
-- Wygenerowane karty nie są przechowywane po zakończeniu przepływu drukowania.
+- Sudoku na ekranie (2026-11-29, M-8) działa w tych samych przeglądarkach na komputerze, telefonie i tablecie, w tym Brave; plansza odpowiada na stuknięcie bez widocznego opóźnienia, a nowa plansza po pochwale pojawia się do 5 sekund, jak Generuj. Widok gry nie wysyła niczego poza urządzenie.
+- Wygenerowane karty nie są przechowywane po zakończeniu przepływu drukowania ani po zamknięciu widoku gry na ekranie.
 
 ## Business Logic
 
@@ -1410,13 +1449,31 @@ Na labiryncie postać stoi przy starcie. Na pozostałych kartach stoi przy zdani
 
 Postać jako treść zadania (np. połowa sylwetki w symetrii, obrazek odkrywany w nonogramie albo dyktandzie) wymaga obrysów postaci na kratce i zostaje poza zakresem (Po MVP).
 
+### Karty na ekranie
+
+Dodane 2026-11-29 (M-8, framing `context/changes/interactive-cards-sudoku/frame.md`). Kartę na ekranie rozwiązuje dziecko, które zwykle nie czyta, samo, na urządzeniu rodzica. Ekran nie zastępuje druku: to drugi sposób rozwiązania tej samej karty z tego samego generatora.
+
+Kryterium wyboru karty na ekran: wstawienie odpowiedzi na papierze jest kosztem, a nie ćwiczoną umiejętnością. Sudoku spełnia je najlepiej (umiejętność „Logika”, dziecko rysuje albo wycina kształty). Karty z umiejętnością „Rysowanie” (Dyktando graficzne, Labirynt, Skopiuj obrazek, Symetria, Szlaczki) ćwiczą rękę, więc ekran zabrałby im sedno.
+
+Kierunek (decyzja użytkowniczki 2026-11-29): docelowo wersję na ekranie dostaje więcej kart, ale nie wszystkie; karty, które jej nie dostają, zostają tylko do druku. Sudoku jest pierwsze, a zasady wspólne niżej obowiązują każdą kolejną kartę. Kolejną kartę na ekran wybiera się dopiero po teście sudoku z dzieckiem; kandydaci są w „Po MVP” („Kolejne karty na ekranie”).
+
+Zasady wspólne dla kart na ekranie:
+
+- Widok gry otwiera rodzic ze strony karty; dziecko nie wybiera karty, poziomu ani profilu. Strona główna nie ma trybu gry.
+- Widok gry nie ma tekstu do czytania; polecenie nie jest potrzebne, bo dziecko zna kartę z papieru albo rodzic pokazuje ją raz.
+- W trakcie gry karta nie ocenia pól; błąd pokazuje się dopiero po sprawdzeniu przyciskiem, bez zdradzania dobrej odpowiedzi.
+- Postać pojawia się przy pochwale, nie przez całą grę.
+- Gra nie zapisuje niczego w profilu ani na urządzeniu (Open Questions 25).
+
+Sudoku na ekranie (US-43): plansza to karta z paska strony sudoku, `givens` i `solution` z `generateSudokuCard`; sprawdzenie porównuje pola dziecka z jedynym rozwiązaniem. Paleta ma symbole karty w kolejności ramki „Użyj:” (kształty w kolejności katalogu, cyfry rosnąco) i gumkę. Symbol szarzeje, gdy na planszy (podane pola razem z polami dziecka) jest go tyle, ile pól ma rząd. Pole na telefonie ma bok co najmniej ok. 38 px na 9×9 i ok. 85 px na 4×4, a przycisk palety co najmniej 56 px (wartości z makiety, startowe).
+
 ## Access Control
 
 Jeden lokalny użytkownik-rodzic; bez logowania i bez podziału na role. Ustawienia pozostają na urządzeniu.
 
-Rodzic może korzystać z generatora bez tworzenia profilu dziecka. Opcjonalne nazwane profile dzieci przechowują ulubioną postać i ustawienia każdego rodzaju karty osobno, aby skrócić kolejne generowanie. Dzieci nie mają kont ani dostępu do aplikacji.
+Rodzic może korzystać z generatora bez tworzenia profilu dziecka. Opcjonalne nazwane profile dzieci przechowują ulubioną postać i ustawienia każdego rodzaju karty osobno, aby skrócić kolejne generowanie. Dzieci nie mają kont. Od M-8 dziecko może rozwiązywać kartę na ekranie urządzenia rodzica, w widoku gry, który otwiera rodzic (US-43); poza tym widokiem z aplikacji korzysta rodzic.
 
-Wygenerowane karty nie są zapisywane; ich cykl życia kończy się po wydruku.
+Wygenerowane karty nie są zapisywane; ich cykl życia kończy się po wydruku albo po zamknięciu widoku gry.
 
 ## Non-Goals
 
@@ -1427,10 +1484,11 @@ Wygenerowane karty nie są zapisywane; ich cykl życia kończy się po wydruku.
 - Druga karta M-7 (2026-11-18) to „Od najmniejszego” (US-37–US-38, FR-047–FR-048; S-48). Nie obejmuje kierunku „od największego”, klucza ani przełącznika „cyfry / kropki”, kategorii obrazków, porównania szerokości, długości albo ciężaru (wielkość to tylko wysokość), sylwetek z katalogu szablonów ani „Pokaż rozwiązanie”.
 - Trzecia karta M-7 (2026-11-20) to „Labirynt liczbowy” (US-39–US-40, FR-049–FR-050; S-49). Nie obejmuje skosów, startu i mety w innych miejscach niż rogi, liczenia wstecz, liczb ujemnych, działań w kratkach (np. „3 + 4”), kolorów, kategorii, obrazków w kratkach ani „Pokaż rozwiązanie”.
 - Czwarta karta M-7 (2026-11-20) to „Cienie” (US-41–US-42, FR-051–FR-052; S-47). Nie obejmuje kategorii obrazków, przełącznika „Kolory” (obrazki są zawsze w kolorze), cieni obróconych, odbitych albo w innej wielkości niż obrazek, sylwetek z katalogu szablonów, ikon z „Który nie pasuje”, cieni postaci z katalogu ani „Pokaż rozwiązanie”.
+- Kamień M-8 (2026-11-29) zaczyna od sudoku na ekranie (US-43, FR-053). Nie obejmuje innych kart na ekranie, trybu na stronie głównej, w którym dziecko samo wybiera kartę, głosu postaci czytającego polecenie, podpowiedzi w trakcie gry poza szarzeniem wykorzystanego symbolu (np. pokazywania powtórek w rzędzie), przeciągania symboli, zapisu trwającej gry i wyników, licznika rozwiązanych kart, czasu, punktów ani rankingów.
 - Kamień M-5 nie obejmuje groszy i centów, banknotu 200 €, monet dolarowych, cen i reszty w „Kto ma więcej”, kwoty „ułóż dokładnie tę kwotę” ani oceny rysunku dziecka na kartach „Skopiuj obrazek” i szlaczki (decyzja 2026-11-01).
 - MVP nie używa LLM do generowania ani oceniania kart — rezultat podlega jawnym regułom algorytmicznym.
 - MVP nie ma kont rodziców ani synchronizacji między urządzeniami — ustawienia i profile pozostają lokalne.
-- MVP nie zapisuje ani nie archiwizuje wygenerowanych kart — ich cykl życia kończy się po wydruku.
+- MVP nie zapisuje ani nie archiwizuje wygenerowanych kart — ich cykl życia kończy się po wydruku albo po zamknięciu widoku gry na ekranie.
 - MVP nie dostarcza biblioteki gotowych kart — FR-011 pozostaje możliwym rozszerzeniem poza MVP.
 - MVP nie ma poziomu dla osoby dorosłej. Najstarszy poziom labiryntu to Poziom 6 (dawny nastolatek).
 - MVP nie ma samouczka przy pierwszym wejściu ani okna pomocy; wyjaśnienia to podpowiedzi w miejscu wyboru i strona „Jak to działa” (US-22).
@@ -1462,6 +1520,7 @@ Pozostałe typy nie mają kolejności. Następny typ dostaje US i FR dopiero prz
 - **Znajdź różnice.** Dwa takie same rysunki obok siebie, różniące się w kilku szczegółach; dziecko zakreśla różnice. Poziom wyznacza liczba i wielkość różnic; różnice się nie stykają, żeby dwie nie wyglądały jak jedna. Czeka na rysunki wektorowe.
 - **Nonogram i dyktando postaci.** Po rozwiązaniu widać postać zamiast obiektu z szablonów. Czeka na obrysy postaci. Nonogram i dyktando z obiektami z szablonów są już w zakresie (FR-024, FR-026). Z makiety: pełna postać w dyktandzie to 32–64 polecenia, więc pasuje do poziomu trudnego; łatwy potrzebuje prostszych obrysów.
 - **Pieniądze, ciąg dalszy.** Jedna kupka i cena („czy wystarczy?”), grosze, reszta. „Ułóż dokładnie tę kwotę” czeka na regułę, która zostawia jeden układ. Wymaga pierwszej wersji „Kto ma więcej” (M-5).
+- **Kolejne karty na ekranie.** Docelowo więcej kart, ale nie wszystkie, ma wersję na ekranie (decyzja użytkowniczki 2026-11-29; Business Logic „Karty na ekranie”). Kandydaci według kryterium (wstawienie odpowiedzi na papierze jest kosztem, nie ćwiczoną umiejętnością) to karty bez umiejętności „Rysowanie”: Sekwencje i Nonogram (rysowanie kształtów, zamalowywanie wielu kratek), „Kto ma więcej” i „Od najmniejszego” (wpisanie znaku, cyfry albo kropek), „Który nie pasuje” (zakreślenie), Krzyżówka matematyczna i Kodowanie (wpisanie liczb, strzałek), Labirynt liczbowy i „Cienie” (prowadzenie linii) oraz Zegar (tryby Odczytaj i Połącz; Dorysuj ćwiczy rysowanie wskazówek). Lista nie jest decyzją ani kolejnością; każda karta wchodzi osobnym kawałkiem po teście sudoku z dzieckiem, z makietą, gdy wstawia się w niej inaczej niż stuknięciem w pole (linia, droga). Karty z „Rysowaniem” (Dyktando graficzne, Labirynt, Skopiuj obrazek, Symetria, Szlaczki) zostają tylko do druku.
 
 Poza tą listą zostają kolorowanki oraz działania na liczbach z dopiskiem waluty.
 
@@ -1489,3 +1548,7 @@ Poza tą listą zostają kolorowanki oraz działania na liczbach z dopiskiem wal
 20. ~~Czy startowe wartości „Labiryntu liczbowego” (kratki 5×5 … 8×9, zakresy do 15, 20, 30, 50, liczenie co 2 do 60 i co 5 do 200, kratka 24–30 mm, pułapki do 3 albo 2 kroków od liczb drogi) pasują dziecku, i czy liczby trzycyfrowe Poziomu 6 mieszczą się czytelnie w kratce ok. 27 mm?~~ — Zamknięte 2026-11-20 po wydruku użytkowniczki: karty wszystkich poziomów wyglądają dobrze i są czytelne, także trzycyfrowe liczby Poziomu 6 w kratce ok. 27 mm; startowe wartości poziomów zostają bez zmian. Wcześniej: Owner: user. Block: no. Tabela w Business Logic jest propozycją z 2026-11-20 (S-49), zaakceptowaną po makiecie; potwierdza ją wydruk po implementacji.
 21. ~~Czy startowe wartości karty „Cienie” (4 / 5 / 6 par, pole obrazka ok. 52 / 43 / 35 mm, rodziny i próg różnicy cieni) pasują dziecku, i czy warianty jednej rzeczy na trudnym (np. kubki różniące się uchem) są rozróżnialne na wydruku, także w odcieniach szarości na czarno-białej drukarce?~~ — Zamknięte 2026-11-22 po wydruku użytkowniczki: karty wszystkich poziomów wychodzą na jednej stronie A4, warianty jednej rzeczy na trudnym są rozróżnialne na wydruku, a dziecko łączy pary na łatwym i średnim; startowe wartości poziomów i próg różnicy cieni zostają bez zmian. Wcześniej: Owner: user. Block: no. Tabela w Business Logic „Karta „Cienie”” jest propozycją z 2026-11-20 (S-47), zaakceptowaną po makiecie v2 (`context/changes/shadows-card/`); potwierdzają ją rysunki i wydruk w planie `shadows-card`.
 22. ~~**Czy pozy Poziomu 4 karty „Cienie” są rozróżnialne na wydruku i jaki próg różnicy cieni je przepuszcza?**~~ — Zamknięte 2026-11-22 po wydruku i sprawdzeniu użytkowniczki: Poziom 4 układa kartę z 6 póz jednej rzeczy, wydruk to jedna strona A4, a cienie póz są rozróżnialne; próg różnicy cieni Poziomu 4 (0,025) zostaje bez zmian. Wcześniej: Owner: user. Block: no. Makieta póz (2026-11-22, GitHub 452, `context/changes/shadows-poses-level/`) zaakceptowana; najmniejsza różnica dwóch póz w rodzinie to ok. 0,03–0,06 (ptak 0,029 przy dzióbie, kot 0,038 przy uchu, pies 0,065, królik i miś 0,062), poniżej progu 0,08 pozostałych poziomów. Do potwierdzenia na wydruku: czy dziecko odróżnia cienie różniące się jednym małym szczegółem (dziób, zgięte ucho), także w polu ok. 35 mm, i czy próg Poziomu 4 ma odrzucać najbliższe pary (np. dziób ptaka). Dopisek 2026-11-28: cztery rodziny z arkuszy (koty, bałwanki, rakiety, stracharze) czekają na ocenę wydruku: czy ich cienie są rozróżnialne w polu ok. 35 mm i czy wydruk obrazków rastrowych jest jedną stroną A4 w Safari, Chrome iOS i Brave iOS.
+23. **Co dziecko widzi po złym sprawdzeniu sudoku na ekranie: zaznaczone złe pola (bez dobrej odpowiedzi) czy tylko znak, że coś nie gra?** — Owner: user. Block: no; pierwszy kawałek bierze jeden wariant, łatwy do podmiany. Na 4×4, gdzie w rzędzie brakuje jednego pola, zaznaczenie złego pola może zamienić zadanie w zgadywanie. Rozstrzyga test makiety z dzieckiem (`context/changes/interactive-cards-sudoku/mockup-notes.md`); użytkowniczka po własnym teście nie ma zdania (2026-11-29).
+24. **Czy na 4×4 ekran daje przedszkolakowi coś ponad papier i od którego rozmiaru gra na ekranie jest wyraźnie szybsza?** — Owner: user. Block: no. Na 4×4 są tylko 4 puste pola, więc koszt rysowania na papierze jest najmniejszy; test makiety porównuje czas na ekranie i na papierze.
+25. **Co rodzic ma wiedzieć po grze („jak poszło”: błędy, gdzie dziecko się myliło) i czy wynik albo trwająca gra mają przetrwać zamknięcie widoku i przeładowanie strony (iOS)?** — Owner: user. Block: no dla pierwszego kawałka, który niczego nie zapisuje; tak dla zapisu, bo wymaga zmiany NFR o nieprzechowywaniu kart. Użytkowniczka chce wiedzieć, jak poszło, a nie ile kart dziecko rozwiązało (2026-11-29); makieta pokazuje to na ekranie dla rodzica bez zapisu w profilu.
+26. **Czy postać ma czytać polecenie na głos?** — Owner: user (kierunek), team (prywatność). Block: no; poza M-8. Użytkowniczka uznała głos za ciekawy kierunek (2026-11-29). Przed planem trzeba sprawdzić, czy synteza mowy w przeglądarce nie wysyła tekstu poza urządzenie.
