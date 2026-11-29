@@ -34,6 +34,18 @@ void describe("iconBounds", () => {
     }
   });
 
+  void test("an arc counts with its whole curve, so a cap drawn as an arc is as tall as it looks (the mushroom)", () => {
+    // The caps of the mushroom, the turtle and the UFO are arcs: the end points alone put the top at the arc's base.
+    const top = (id: string) => {
+      const icon = ICONS.find((candidate) => candidate.id === id);
+      assert.ok(icon, id);
+      return iconBounds(icon).y0;
+    };
+    assert.ok(Math.abs(top("grzyb") - 14) < 0.5, "mushroom cap top");
+    assert.ok(Math.abs(top("zolw") - 30) < 0.5, "turtle shell top");
+    assert.ok(Math.abs(top("ufo") - 28) < 0.5, "UFO dome top");
+  });
+
   void test("every drawing of the catalog has a box and an aspect, an unknown one has none", () => {
     for (const id of DRAWING_IDS) {
       const b = drawingBounds(id);
