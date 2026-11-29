@@ -76,15 +76,20 @@ void describe("category choices", () => {
     );
   });
 
-  void test("Boże Narodzenie is on the bar from 15 November to 6 January, both ends included, in local time", () => {
+  void test("Boże Narodzenie is on the bar from 1 December to 6 January, both ends included, in local time", () => {
     const inside = [
-      new Date(2026, 10, 15),
+      new Date(2026, 11, 1),
       new Date(2026, 11, 10),
       new Date(2026, 11, 31),
       new Date(2027, 0, 1),
       new Date(2027, 0, 6, 23, 59),
     ];
-    const outside = [new Date(2026, 10, 14, 23, 59), new Date(2027, 0, 7), new Date(2027, 6, 10)];
+    const outside = [
+      new Date(2026, 10, 15),
+      new Date(2026, 10, 30, 23, 59),
+      new Date(2027, 0, 7),
+      new Date(2027, 6, 10),
+    ];
     for (const day of inside) {
       assert.equal(objectCategoryChoicesOn(day)[1].id, "boze-narodzenie", day.toDateString());
     }
@@ -115,7 +120,8 @@ void describe("category choices", () => {
   });
 
   void test("the line goes under the last seasonal category on the bar and nowhere outside the windows", () => {
-    assert.equal(objectCategorySeparatorAfterOn(new Date(2026, 10, 20)), "boze-narodzenie");
+    assert.equal(objectCategorySeparatorAfterOn(new Date(2026, 10, 20)), null);
+    assert.equal(objectCategorySeparatorAfterOn(new Date(2027, 0, 3)), "zima");
     assert.equal(objectCategorySeparatorAfterOn(new Date(2026, 11, 10)), "zima");
     assert.equal(objectCategorySeparatorAfterOn(new Date(2027, 1, 10)), "zima");
     assert.equal(objectCategorySeparatorAfterOn(new Date(2026, 6, 10)), null);
@@ -128,7 +134,7 @@ void describe("category choices", () => {
         .filter((id) => id === "boze-narodzenie" || id === "zima");
     const fixed = OBJECT_CATEGORY_CHOICES.length - 3;
 
-    assert.deepEqual(seasonal(new Date(2026, 10, 20)), ["boze-narodzenie"]);
+    assert.deepEqual(seasonal(new Date(2026, 10, 20)), []);
     assert.deepEqual(seasonal(new Date(2026, 11, 10)), ["boze-narodzenie", "zima"]);
     assert.deepEqual(
       objectCategoryChoicesOn(new Date(2026, 11, 10))
