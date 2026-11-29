@@ -288,29 +288,6 @@ export const ZWIERZETA: readonly ShadowPicture[] = [
       circle(57, 34, 2.6, "black", true),
     ],
   },
-  {
-    id: "swinka",
-    label: "świnka",
-    // Przerysowana 2026-11-23 (uwaga użytkowniczki: głowa wyglądała strasznie). Z profilu: owalny tułów,
-    // okrągła głowa z dużym ryjkiem, dwa zwisające uszy, cztery krótkie nóżki i zakręcony ogonek.
-    // Oko i dziurki są detalem, więc nie wchodzą do cienia.
-    shapes: [
-      stroke("M17 50 C8 48 6 38 13 36", 5, "pink"),
-      // Nogi na przemian, od lewej: tylna (za tułowiem, stopa wyżej), przednia, tylna, przednia.
-      rect(22, 68, 11, 19, "pink", 4),
-      rect(52, 68, 11, 19, "pink", 4),
-      ellipse(44, 56, 34, 22, "pink"),
-      rect(37, 70, 11, 20, "pink", 4),
-      rect(67, 70, 11, 20, "pink", 4),
-      path("M76 34 C80 22 90 20 95 28 C90 30 86 34 86 40 Z", "pink"),
-      circle(76, 48, 18, "pink"),
-      ellipse(91, 55, 8, 10, "pink"),
-      path("M64 36 C62 24 70 18 80 24 C76 28 72 32 72 38 Z", "pink"),
-      circle(79, 43, 1.7, "black", true),
-      ellipse(87.5, 55, 1, 1.7, "darkred", 0, true),
-      ellipse(94.5, 55, 1, 1.7, "darkred", 0, true),
-    ],
-  },
 ];
 
 export const UBRANIA: readonly ShadowPicture[] = [
