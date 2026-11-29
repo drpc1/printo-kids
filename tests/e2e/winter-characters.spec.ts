@@ -17,15 +17,15 @@ test.describe("winter characters", () => {
     await page.clock.setFixedTime(new Date(2026, 11, 10, 12, 0, 0));
     await page.goto("/symmetry");
     const labels = await listLabels(page);
-    expect(labels.slice(0, 5)).toEqual(["Brak", "Bałwanek", "Mikołaj", "Renifer", "Pingwin"]);
+    expect(labels.slice(0, 6)).toEqual(["Brak", "Bałwanek", "Mikołaj", "Renifer", "Pingwin", "Niedźwiedź polarny"]);
     await expect(page.getByRole("dialog").locator('[data-slot="separator"]')).toHaveCount(1);
   });
 
-  test("on 10 February only Bałwanek and Pingwin, and a pick of Pingwin speaks the instruction", async ({ page }) => {
+  test("on 10 February only the winter characters, and a pick of Pingwin speaks the instruction", async ({ page }) => {
     await page.clock.setFixedTime(new Date(2027, 1, 10, 12, 0, 0));
     await page.goto("/symmetry");
     const labels = await listLabels(page);
-    expect(labels.slice(0, 3)).toEqual(["Brak", "Bałwanek", "Pingwin"]);
+    expect(labels.slice(0, 4)).toEqual(["Brak", "Bałwanek", "Pingwin", "Niedźwiedź polarny"]);
     expect(labels).not.toContain("Mikołaj");
     await expect(page.getByRole("dialog").locator('[data-slot="separator"]')).toHaveCount(1);
 
@@ -37,12 +37,14 @@ test.describe("winter characters", () => {
     ).toHaveCount(1);
   });
 
-  test("on 1 March neither Bałwanek nor Pingwin is on the list", async ({ page }) => {
+  test("on 1 March neither Bałwanek nor Pingwin is on the list, the spring characters are", async ({ page }) => {
     await page.clock.setFixedTime(new Date(2027, 2, 1, 12, 0, 0));
     await page.goto("/symmetry");
     const labels = await listLabels(page);
     expect(labels).not.toContain("Bałwanek");
     expect(labels).not.toContain("Pingwin");
-    await expect(page.getByRole("dialog").locator('[data-slot="separator"]')).toHaveCount(0);
+    expect(labels).not.toContain("Niedźwiedź polarny");
+    expect(labels.slice(0, 2)).toEqual(["Brak", "Bocian"]);
+    await expect(page.getByRole("dialog").locator('[data-slot="separator"]')).toHaveCount(1);
   });
 });

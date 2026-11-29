@@ -6,6 +6,12 @@ const CHRISTMAS_WINDOW: DateWindow = { from: { month: 12, day: 1 }, to: { month:
 /** The winter characters are offered from 1 December to the end of February, like the category Zima (S-54). */
 const WINTER_WINDOW: DateWindow = { from: { month: 12, day: 1 }, to: { month: 2, day: 29 } };
 
+/** The spring characters are offered from 1 March to 31 May, the summer ones from 1 June to 31 August, the autumn ones
+ * from 1 September to 30 November (GitHub 512); together with winter they cover the whole year. */
+const SPRING_WINDOW: DateWindow = { from: { month: 3, day: 1 }, to: { month: 5, day: 31 } };
+const SUMMER_WINDOW: DateWindow = { from: { month: 6, day: 1 }, to: { month: 8, day: 31 } };
+const AUTUMN_WINDOW: DateWindow = { from: { month: 9, day: 1 }, to: { month: 11, day: 30 } };
+
 const noneChoice = { id: "none", label: "Brak", src: null } as const;
 
 export const CHARACTER_CHOICES = [
@@ -41,6 +47,78 @@ export const CHARACTER_CHOICES = [
     contentLeft: 298 / 1024,
     contentRight: 298 / 1024,
     window: WINTER_WINDOW,
+  },
+  {
+    id: "niedzwiedz-polarny",
+    label: "Niedźwiedź polarny",
+    src: "/characters/niedzwiedz-polarny.webp",
+    contentLeft: 202 / 1024,
+    contentRight: 202 / 1024,
+    window: WINTER_WINDOW,
+  },
+  {
+    id: "bocian",
+    label: "Bocian",
+    src: "/characters/bocian.webp",
+    contentLeft: 274 / 1024,
+    contentRight: 274 / 1024,
+    window: SPRING_WINDOW,
+  },
+  {
+    id: "motyl",
+    label: "Motyl",
+    src: "/characters/motyl.webp",
+    contentLeft: 162 / 1024,
+    contentRight: 160 / 1024,
+    window: SPRING_WINDOW,
+  },
+  {
+    id: "pszczolka",
+    label: "Pszczółka",
+    src: "/characters/pszczolka.webp",
+    contentLeft: 158 / 1024,
+    contentRight: 158 / 1024,
+    window: SPRING_WINDOW,
+  },
+  {
+    id: "biedronka",
+    label: "Biedronka",
+    src: "/characters/biedronka.webp",
+    contentLeft: 170 / 1024,
+    contentRight: 170 / 1024,
+    window: SUMMER_WINDOW,
+  },
+  {
+    id: "krab",
+    label: "Krab",
+    src: "/characters/krab.webp",
+    contentLeft: 136 / 1024,
+    contentRight: 136 / 1024,
+    window: SUMMER_WINDOW,
+  },
+  {
+    id: "jez",
+    label: "Jeż",
+    src: "/characters/jez.webp",
+    contentLeft: 138 / 1024,
+    contentRight: 138 / 1024,
+    window: AUTUMN_WINDOW,
+  },
+  {
+    id: "lis",
+    label: "Lis",
+    src: "/characters/lis.webp",
+    contentLeft: 172 / 1024,
+    contentRight: 172 / 1024,
+    window: AUTUMN_WINDOW,
+  },
+  {
+    id: "wiewiorka",
+    label: "Wiewiórka",
+    src: "/characters/wiewiorka.webp",
+    contentLeft: 192 / 1024,
+    contentRight: 192 / 1024,
+    window: AUTUMN_WINDOW,
   },
   {
     id: "dinozaur",
