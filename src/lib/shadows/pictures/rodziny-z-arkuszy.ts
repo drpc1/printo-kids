@@ -44,6 +44,16 @@ const LEVEL_OF: Readonly<Record<string, ShadowFamilyLevel>> = {
   lodki: "trudny",
   roboty: "trudny",
   ptaki: "sredni",
+  narzedzia: "sredni",
+  "zwierzeta-farma": "sredni",
+  "zwierzeta-farma-2": "sredni",
+  plaza: "sredni",
+  "plac-zabaw": "sredni",
+  safari: "sredni",
+  instrumenty: "sredni",
+  sport: "sredni",
+  szkola: "sredni",
+  meble: "sredni",
 };
 
 export const SHEET_FAMILIES: readonly ShadowFamily[] = SHEET_FAMILY_DATA.map((family) => ({

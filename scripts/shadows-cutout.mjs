@@ -107,11 +107,29 @@ const FAMILY_SHEETS = [
   { family: "rycerze", label: "rycerze", file: "n19.jpg", drop: [10], cuts: [], floor: 0.025 },
   { family: "dziewczynki", label: "dziewczynki", file: "n20.jpg", drop: [], cuts: [], floor: 0.025 },
   { family: "chlopcy", label: "chłopcy", file: "n21.jpg", drop: [], cuts: [], floor: 0.025 },
+  { family: "narzedzia", label: "narzędzia", file: "p2.jpg", drop: [], cuts: [], grow: 4, floor: 0.025 },
+  { family: "zwierzeta-farma", label: "zwierzęta z farmy", file: "p3.jpg", drop: [], cuts: [], grow: 4, floor: 0.025 },
+  {
+    family: "zwierzeta-farma-2",
+    label: "więcej zwierząt z farmy",
+    file: "p4.jpg",
+    drop: [],
+    cuts: [],
+    grow: 4,
+    floor: 0.025,
+  },
+  { family: "plaza", label: "plaża", file: "p5.jpg", drop: [], cuts: [], grow: 8, floor: 0.025 },
+  { family: "plac-zabaw", label: "plac zabaw", file: "p6.jpg", drop: [], cuts: [], grow: 4, floor: 0.025 },
+  { family: "safari", label: "zwierzęta safari", file: "p8.jpg", drop: [], cuts: [], grow: 4, floor: 0.025 },
+  { family: "instrumenty", label: "instrumenty", file: "p9.jpg", drop: [], cuts: [], grow: 4, floor: 0.025 },
+  { family: "sport", label: "sprzęt sportowy", file: "p10.jpg", drop: [], cuts: [], grow: 4, floor: 0.025 },
+  { family: "szkola", label: "przybory szkolne", file: "p11.jpg", drop: [], cuts: [], grow: 4, floor: 0.025 },
+  { family: "meble", label: "meble", file: "p16.jpg", drop: [], cuts: [], grow: 4, floor: 0.025 },
 ];
 const SHEETS = GROUP === "pozy" ? POSE_SHEETS : FAMILY_SHEETS;
 const DATA_FILE = GROUP === "pozy" ? "pozy-z-arkuszy.data.ts" : "rodziny-z-arkuszy.data.ts";
 const DATA_NAME = GROUP === "pozy" ? "SHEET_POSE_DATA" : "SHEET_FAMILY_DATA";
-const CHANGE = GROUP === "pozy" ? "shadows-poses-families" : "shadows-families-level4";
+const CHANGE = GROUP === "pozy" ? "shadows-poses-families" : "shadows-level2-families";
 const sourceDir = process.argv[2];
 if (!sourceDir) {
   console.error("Podaj katalog z arkuszami.");

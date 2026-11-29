@@ -35,7 +35,7 @@ const SHAPE_PICTURES = SHADOW_PICTURES.filter((picture) => picture.raster === un
 void describe("shadows catalog", () => {
   void test("families of every level, 6–13 pictures each, at least 300 pictures", () => {
     const byLevel = (level: string) => SHADOW_FAMILIES.filter((family) => family.level === level).length;
-    assert.equal(byLevel("sredni"), 7);
+    assert.equal(byLevel("sredni"), 17);
     assert.equal(byLevel("trudny"), 25);
     assert.equal(byLevel("pozy"), 20);
     for (const family of SHADOW_FAMILIES) {
