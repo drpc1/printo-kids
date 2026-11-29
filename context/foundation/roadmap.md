@@ -3,7 +3,7 @@ project: PrintoKids
 version: 1
 status: draft
 created: 2026-09-27
-updated: 2026-11-28
+updated: 2026-11-29
 prd_version: 6
 main_goal: speed
 top_blocker: decisions
@@ -379,3 +379,4 @@ Kolorowanki oraz działania na liczbach z dopiskiem waluty zostają poza tą lis
 - **S-47: Rodzic otwiera z katalogu „Cienie”, wybiera poziom, uruchamia generowanie i dostaje kartę A4: w jednej kolumnie kolorowe obrazki z własnego katalogu karty, w drugiej ich czarne cienie w innej kolejności; dziecko łączy kreską każdy obrazek z jego cieniem. Podgląda kartę i drukuje ją jako jedną stronę A4 także z telefonu; profil pamięta pasek, a postać stoi przy poleceniu. Karta ma miniaturę i opis w „Jak to działa”; tag dochodzi w S-43. Generator sprawdza, że cienie na karcie różnią się wyraźnie.** — Archived 2026-11-22 → `context/archive/2026-11-20-shadows-card/`. Lesson: —.
 - **S-55: Rodzic dostaje na karcie „Skopiuj obrazek” także obrazki niesymetryczne lewo–prawo (np. skarpeta, laska cukrowa, ryba, dinozaur) z katalogu kształtów dyktanda, w wybranej kategorii i z kolorami po włączeniu kolorów; karta nadal ma jedną sprawdzalną odpowiedź i mieści się na A4.** — Archived 2026-11-22 → `context/archive/2026-11-21-copy-drawing-asymmetric-shapes/`. Lesson: —.
 - **S-52: Rodzic otwiera okno profilu i widzi ustawienia kart w postaci, która nie rośnie z każdą nową kartą (wiersze kart użytych i zwinięte „Domyślne (N)” z linkami); każda pozycja prowadzi do strony karty.** — Archived 2026-11-27 → `context/archive/2026-11-27-profile-card-summary/`. Lesson: —.
+- **S-51: Zespół ma `context/foundation/test-plan.md` zgodny ze stanem po M-7: nowe karty i filtr w mapie ryzyk, §5 i §5a (zakresy Strykera z S-50), bez nieaktualnych liczb kart.** — Archived 2026-11-29 → `context/archive/2026-11-28-test-plan-m7/`. Lesson: —.
