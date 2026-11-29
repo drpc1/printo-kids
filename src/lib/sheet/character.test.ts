@@ -32,6 +32,12 @@ const catalog = [
   { id: "jez", label: "Jeż", src: "/characters/jez.webp" },
   { id: "lis", label: "Lis", src: "/characters/lis.webp" },
   { id: "wiewiorka", label: "Wiewiórka", src: "/characters/wiewiorka.webp" },
+  { id: "babcia", label: "Babcia", src: "/characters/babcia.webp" },
+  { id: "dziadek", label: "Dziadek", src: "/characters/dziadek.webp" },
+  { id: "mis", label: "Miś", src: "/characters/mis.webp" },
+  { id: "amorek", label: "Amorek", src: "/characters/amorek.webp" },
+  { id: "zajaczek", label: "Zajączek", src: "/characters/zajaczek.webp" },
+  { id: "kurczaczek", label: "Kurczaczek", src: "/characters/kurczaczek.webp" },
   { id: "dinozaur", label: "Dinozaur", src: "/characters/dinozaur.webp" },
   { id: "jednorozec", label: "Jednorożec", src: "/characters/jednorozec.webp" },
   { id: "kot", label: "Kot", src: "/characters/kot.webp" },
@@ -46,7 +52,7 @@ const catalog = [
 ] as const;
 
 void describe("character catalog", () => {
-  void test("lists Brak, the thirteen seasonal characters, then eleven characters in Polish alphabetical order", () => {
+  void test("lists Brak, the thirteen seasonal characters, the event characters, then eleven characters in Polish alphabetical order", () => {
     assert.deepEqual(
       CHARACTER_CHOICES.map((row) => ({ id: row.id, label: row.label, src: row.src })),
       [...catalog],
@@ -162,7 +168,12 @@ void describe("the pick list and the windows of the seasonal characters", () => 
   const AUTUMN = ["jez", "lis", "wiewiorka"];
 
   void test("autumn, 1 September - 30 November: the autumn characters (Christmas starts on 1 December), 15 rows, a line after Wiewiórka", () => {
-    for (const day of [new Date(2026, 8, 1), new Date(2026, 10, 15), new Date(2026, 10, 30, 23, 59)]) {
+    for (const day of [
+      new Date(2026, 8, 1),
+      new Date(2026, 9, 15),
+      new Date(2026, 10, 10),
+      new Date(2026, 10, 30, 23, 59),
+    ]) {
       const pick = characterPickRowsOn(day, "none");
       assert.equal(pick.rows.length, 15, day.toDateString());
       assert.deepEqual(ids(day).slice(0, 4), ["none", ...AUTUMN], day.toDateString());
@@ -183,8 +194,14 @@ void describe("the pick list and the windows of the seasonal characters", () => 
     }
   });
 
-  void test("7 January - end of February: Bałwanek, Pingwin and Niedźwiedź polarny, 15 rows, also on 29 February", () => {
-    for (const day of [new Date(2027, 0, 7), new Date(2027, 1, 28), new Date(2028, 1, 29)]) {
+  void test("24 January - end of February outside the events: Bałwanek, Pingwin and Niedźwiedź polarny, 15 rows, also on 29 February", () => {
+    for (const day of [
+      new Date(2027, 0, 24),
+      new Date(2027, 0, 30, 23, 59),
+      new Date(2027, 1, 16),
+      new Date(2027, 1, 28),
+      new Date(2028, 1, 29),
+    ]) {
       const pick = characterPickRowsOn(day, "none");
       assert.equal(pick.rows.length, 15, day.toDateString());
       assert.deepEqual(ids(day).slice(0, 4), ["none", "balwanek", "pingwin", "niedzwiedz-polarny"], day.toDateString());
@@ -234,5 +251,74 @@ void describe("the pick list and the windows of the seasonal characters", () => 
     assert.equal(characterSheetSrc("renifer"), "/characters/renifer.webp");
     assert.equal(ALLOWED_CHARACTER_IDS.includes("balwanek"), true);
     assert.equal(characterChoice("pingwin"), "pingwin");
+  });
+
+  void test("Dzień Babci i Dziadka, 7-23 January: Babcia and Dziadek after the winter characters", () => {
+    for (const day of [new Date(2027, 0, 7), new Date(2027, 0, 23, 23, 59)]) {
+      const pick = characterPickRowsOn(day, "none");
+      assert.equal(ids(day).includes("babcia") && ids(day).includes("dziadek"), true, day.toDateString());
+      assert.equal(pick.separatorAfter, "dziadek", day.toDateString());
+    }
+    for (const day of [new Date(2027, 0, 6), new Date(2027, 0, 24)]) {
+      assert.equal(ids(day).includes("babcia"), false, day.toDateString());
+    }
+  });
+
+  void test("Walentynki, 31 January - 15 February: Miś and Amorek, a line after Amorek", () => {
+    for (const day of [new Date(2027, 0, 31), new Date(2027, 1, 14), new Date(2027, 1, 15, 23, 59)]) {
+      assert.deepEqual(
+        ids(day).slice(1, 6),
+        ["balwanek", "pingwin", "niedzwiedz-polarny", "mis", "amorek"],
+        day.toDateString(),
+      );
+      assert.equal(characterPickRowsOn(day, "none").separatorAfter, "amorek", day.toDateString());
+    }
+    assert.equal(ids(new Date(2027, 1, 16)).includes("amorek"), false);
+  });
+
+  void test("Miś has two windows: Walentynki and Dzień Pluszowego Misia (11-26 November)", () => {
+    const november = [new Date(2026, 10, 11), new Date(2026, 10, 25), new Date(2026, 10, 26, 23, 59)];
+    for (const day of november) {
+      assert.deepEqual(ids(day).slice(1, 5), ["jez", "lis", "wiewiorka", "mis"], day.toDateString());
+      assert.equal(characterPickRowsOn(day, "none").separatorAfter, "mis", day.toDateString());
+    }
+    for (const day of [new Date(2026, 10, 10), new Date(2026, 10, 27), new Date(2027, 5, 1)]) {
+      assert.equal(ids(day).includes("mis"), false, day.toDateString());
+    }
+  });
+
+  void test("Wielkanoc, 8 March - 30 April, covers every date of Easter (22 March - 25 April) with a margin", () => {
+    for (const day of [new Date(2027, 2, 8), new Date(2027, 3, 4), new Date(2027, 3, 30, 23, 59)]) {
+      assert.deepEqual(
+        ids(day).slice(1, 6),
+        ["bocian", "motyl", "pszczolka", "zajaczek", "kurczaczek"],
+        day.toDateString(),
+      );
+      assert.equal(characterPickRowsOn(day, "none").separatorAfter, "kurczaczek", day.toDateString());
+    }
+    for (const day of [new Date(2027, 2, 7), new Date(2027, 4, 1)]) {
+      assert.equal(ids(day).includes("zajaczek"), false, day.toDateString());
+    }
+  });
+
+  void test("a selected Zajączek stays on the list outside Easter, after the season characters", () => {
+    const summer = new Date(2027, 6, 1);
+    assert.equal(ids(summer, "zajaczek").includes("zajaczek"), true);
+    assert.equal(characterPickRowsOn(summer, "zajaczek").separatorAfter, "zajaczek");
+    assert.equal(ids(summer).includes("zajaczek"), false);
+  });
+
+  void test("at most 3 characters share one window, whatever the occasion", () => {
+    const perWindow = new Map<string, number>();
+    for (const row of CHARACTER_CHOICES) {
+      if (!("window" in row)) continue;
+      const windows = "from" in row.window ? [row.window] : row.window;
+      for (const window of windows) {
+        perWindow.set(JSON.stringify(window), (perWindow.get(JSON.stringify(window)) ?? 0) + 1);
+      }
+    }
+    for (const [window, count] of perWindow) {
+      assert.equal(count <= 3, true, window);
+    }
   });
 });

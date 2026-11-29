@@ -21,8 +21,8 @@ test.describe("winter characters", () => {
     await expect(page.getByRole("dialog").locator('[data-slot="separator"]')).toHaveCount(1);
   });
 
-  test("on 10 February only the winter characters, and a pick of Pingwin speaks the instruction", async ({ page }) => {
-    await page.clock.setFixedTime(new Date(2027, 1, 10, 12, 0, 0));
+  test("on 20 February only the winter characters, and a pick of Pingwin speaks the instruction", async ({ page }) => {
+    await page.clock.setFixedTime(new Date(2027, 1, 20, 12, 0, 0));
     await page.goto("/symmetry");
     const labels = await listLabels(page);
     expect(labels.slice(0, 4)).toEqual(["Brak", "Bałwanek", "Pingwin", "Niedźwiedź polarny"]);
