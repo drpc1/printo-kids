@@ -98,23 +98,19 @@ function radios(name: string, options: readonly { id: string; label: string; hin
 const setup = `
 <section id="setup" hidden>
   <h1>Makieta: sudoku na ekranie</h1>
-  <p class="lead">Ustaw wariant, potem stuknij „Start” i daj urządzenie dziecku. Rodzic wraca tu przytrzymując kółko w lewym górnym rogu gry (ok. 1 s).</p>
+  <p class="lead">Ustaw wariant, potem stuknij „Start” i daj urządzenie dziecku. Rodzic wraca tu przytrzymując kółko w lewym górnym rogu gry (ok. 1 s). Wstawianie działa na dwa sposoby naraz: kształt, potem pola („stempel”, drugie stuknięcie tym samym kształtem czyści pole) albo pole, potem kształt. Sprawdza przycisk ✓, aktywny przy pełnej planszy. Kształt, którego jest już tyle, ile trzeba, szarzeje.</p>
   <fieldset><legend>Plansza</legend>${radios(
     "board",
     BOARDS.map((board) => ({ id: board.id, label: board.label })),
   )}</fieldset>
   <fieldset><legend>Postać</legend>${radios("character", CHARACTERS)}</fieldset>
+  <fieldset><legend>Kiedy widać postać</legend>${radios("hero", [
+    { id: "praise", label: "Tylko przy pochwale", hint: "wskakuje na planszę, gdy dziecko dobrze rozwiąże" },
+    { id: "always", label: "Cały czas", hint: "stoi nad planszą przez całą grę" },
+  ])}</fieldset>
   <fieldset><legend>Kolory kształtów</legend>${radios("colors", [
-    { id: "on", label: "Włączone", hint: "każdy kształt ma swoją kredkę" },
     { id: "off", label: "Wyłączone", hint: "czarne kontury, jak domyślny druk" },
-  ])}</fieldset>
-  <fieldset><legend>Wstawianie</legend>${radios("input", [
-    { id: "stamp", label: "Najpierw kształt", hint: "„stempel”: wybierz kształt na dole, stukaj w pola; drugie stuknięcie tym samym kształtem czyści pole" },
-    { id: "cell", label: "Najpierw pole", hint: "stuknij pole, potem kształt na dole" },
-  ])}</fieldset>
-  <fieldset><legend>Sprawdzanie</legend>${radios("check", [
-    { id: "button", label: "Przycisk ✓", hint: "aktywny, gdy plansza jest pełna" },
-    { id: "auto", label: "Samo", hint: "gdy dziecko wypełni ostatnie pole" },
+    { id: "on", label: "Włączone", hint: "każdy kształt ma swoją kredkę" },
   ])}</fieldset>
   <fieldset><legend>Po złym sprawdzeniu</legend>${radios("marks", [
     { id: "cells", label: "Pokaż złe pola", hint: "przerywana ramka na złym polu, bez dobrej odpowiedzi" },
@@ -128,6 +124,7 @@ const game = `
 <section id="game" hidden>
   <button id="parent" aria-label="Dla rodzica (przytrzymaj)"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="15" /><circle class="ring" cx="20" cy="20" r="15" /></svg></button>
   <div id="top"><img id="hero" alt="" /></div>
+  <img id="cheer" alt="" hidden />
   <div id="boardWrap"><svg id="board" role="grid" aria-label="Plansza sudoku"></svg></div>
   <div id="bottom">
     <div id="palette"></div>
@@ -190,6 +187,11 @@ const style = `
       .tool { width: clamp(56px, calc((100vw - 48px - var(--tools) * 8px) / var(--tools)), 92px); aspect-ratio: 1; padding: 6px; border-radius: 16px; border: 3px solid var(--border); background: var(--card); transition: transform 0.12s; }
       .tool svg { width: 100%; height: 100%; display: block; }
       .tool.on { border-color: var(--primary); box-shadow: 0 0 0 4px var(--primary); transform: scale(1.06); }
+      .tool.used:not(.on) { opacity: 0.3; }
+      .tool.used.on svg { opacity: 0.4; }
+      #game.no-top { grid-template-areas: "board" "bottom"; grid-template-rows: minmax(0, 1fr) auto; }
+      #game.no-top #top { display: none; }
+      #cheer { position: fixed; z-index: 3; pointer-events: none; transform-origin: 50% 90%; animation: cheer 2.2s ease-out forwards; }
       .tool.eraser { margin-left: 10px; }
       .tool.pulse { animation: pulse 0.5s 2; }
       #check, #next { flex: none; width: clamp(64px, 17vw, 100px); aspect-ratio: 1; border-radius: 50%; border: none; background: var(--primary); padding: 0; transition: opacity 0.2s, transform 0.2s; }
@@ -232,6 +234,7 @@ const style = `
 
       @media (orientation: landscape) and (min-aspect-ratio: 5/4) {
         #game { grid-template-areas: "board top" "board bottom"; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto minmax(0, 1fr); padding-left: max(52px, env(safe-area-inset-left)); }
+        #game.no-top { grid-template-areas: "board bottom"; grid-template-rows: minmax(0, 1fr); }
         #top { height: clamp(56px, 22vh, 150px); }
         #bottom { flex-direction: column; justify-content: center; max-width: 40vw; }
         #palette { max-width: 34vw; }
@@ -244,6 +247,14 @@ const style = `
       @keyframes shake { 20%, 60% { transform: translateX(-10px); } 40%, 80% { transform: translateX(10px); } }
       @keyframes hmm { 30% { transform: rotate(-10deg); } 70% { transform: rotate(10deg); } }
       @keyframes yay { 50% { transform: translateY(-22%) scale(1.08); } }
+      @keyframes cheer {
+        0% { transform: scale(0.2); opacity: 0; }
+        15% { transform: scale(1.05); opacity: 1; }
+        28%, 52%, 76% { transform: translateY(0) scale(1); }
+        40%, 64% { transform: translateY(-14%) scale(1.04); }
+        88% { transform: scale(1); opacity: 1; }
+        100% { transform: scale(0.9); opacity: 0; }
+      }
       @keyframes fly { 0% { transform: translate(0, 0) scale(0.3) rotate(0); opacity: 1; } 100% { transform: translate(var(--dx), var(--dy)) scale(1) rotate(200deg); opacity: 0; } }`;
 
 // Kod strony: zwykły JS bez szablonów ani backticków, żeby dało się go osadzić w tym pliku.
@@ -253,19 +264,20 @@ const client = String.raw`
   var KEY = "printo-kids:mockup-sudoku";
   var NS = "http://www.w3.org/2000/svg";
   var CELL = 100;
-  var DEFAULTS = { board: "4", character: "kot", colors: "on", input: "stamp", check: "button", marks: "cells" };
+  var SETTINGS = ["board", "character", "hero", "colors", "marks"];
+  var DEFAULTS = { board: "4", character: "kot", hero: "praise", colors: "off", marks: "cells" };
   var store = load();
-  var selected = null; // pole wybrane w trybie "najpierw pole" albo kursor klawiatury
-  var tool = null; // kształt (indeks symbolu) albo "eraser" w trybie stempla
+  var selected = null; // pole czekające na kształt (pole, potem kształt) albo kursor klawiatury
+  var tool = null; // aktywny "stempel": kształt (indeks symbolu) albo "eraser"
   var cellNodes = [];
-  var autoTimer = null;
 
+  // v2 (2026-11-29): wstawianie na oba sposoby naraz, sprawdzanie tylko przyciskiem; dane v1 przepadają.
   function load() {
     try {
       var saved = JSON.parse(localStorage.getItem(KEY));
-      if (saved && saved.v === 1) return saved;
+      if (saved && saved.v === 2) { saved.settings = Object.assign({}, DEFAULTS, saved.settings); return saved; }
     } catch (error) {}
-    return { v: 1, settings: Object.assign({}, DEFAULTS), next: {}, game: null, history: [] };
+    return { v: 2, settings: Object.assign({}, DEFAULTS), next: {}, game: null, history: [] };
   }
   function save() {
     try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (error) {}
@@ -292,14 +304,14 @@ const client = String.raw`
   function showSetup() {
     $("game").hidden = true; $("panel").hidden = true; $("setup").hidden = false;
     var s = store.settings;
-    ["board", "character", "colors", "input", "check", "marks"].forEach(function (name) {
+    SETTINGS.forEach(function (name) {
       var inputs = document.querySelectorAll("input[name=" + name + "]");
       for (var i = 0; i < inputs.length; i += 1) inputs[i].checked = inputs[i].value === s[name];
     });
     $("resume").hidden = !(store.game && !store.game.solved);
   }
   function readSetup() {
-    ["board", "character", "colors", "input", "check", "marks"].forEach(function (name) {
+    SETTINGS.forEach(function (name) {
       var input = document.querySelector("input[name=" + name + "]:checked");
       if (input) store.settings[name] = input.value;
     });
@@ -312,8 +324,8 @@ const client = String.raw`
     store.next[board.id] = index + 1;
     store.game = {
       board: board.id, index: index, key: board.cards[index].g.join(","), cells: board.cards[index].g.slice(), startedAt: Date.now(), finishedAt: null,
-      events: [], checks: [], marks: [], dirty: true, solved: false,
-      variant: [store.settings.input, store.settings.check, store.settings.marks, store.settings.colors].join("/")
+      events: [], checks: [], marks: [], givenTaps: 0, dirty: true, solved: false,
+      variant: [store.settings.hero, store.settings.marks, store.settings.colors].join("/")
     };
     save();
     showGame();
@@ -323,9 +335,12 @@ const client = String.raw`
     $("setup").hidden = true; $("panel").hidden = true; $("game").hidden = false;
     selected = null; tool = null;
     var hero = $("hero");
-    if (store.settings.character) { hero.src = "/characters/" + store.settings.character + ".webp"; hero.hidden = false; }
-    else { hero.removeAttribute("src"); hero.hidden = true; }
+    var always = store.settings.character && store.settings.hero === "always";
+    $("game").classList.toggle("no-top", !always);
+    if (always) hero.src = "/characters/" + store.settings.character + ".webp";
+    else hero.removeAttribute("src");
     hero.className = "";
+    $("cheer").hidden = true;
     buildBoard();
     buildPalette();
     for (var i = 0; i < cellNodes.length; i += 1) renderCell(i);
@@ -409,16 +424,20 @@ const client = String.raw`
     renderTools();
   }
 
+  // Kształt, którego na planszy jest już tyle, ile ma rząd, szarzeje (dalej da się go użyć).
   function renderTools() {
-    var stamp = store.settings.input === "stamp";
+    var n = currentBoard().size, cells = store.game.cells;
     var buttons = $("palette").querySelectorAll(".tool");
     for (var i = 0; i < buttons.length; i += 1) {
       var value = buttons[i].dataset.tool;
-      buttons[i].classList.toggle("on", stamp && String(tool) === value);
+      buttons[i].classList.toggle("on", String(tool) === value);
+      if (value !== "eraser") {
+        var used = cells.filter(function (cell) { return String(cell) === value; }).length;
+        buttons[i].classList.toggle("used", used >= n);
+      }
     }
     var sel = $("sel");
     if (selected === null) { sel.setAttribute("visibility", "hidden"); return; }
-    var n = currentBoard().size;
     sel.setAttribute("x", (selected % n) * CELL + 4);
     sel.setAttribute("y", Math.floor(selected / n) * CELL + 4);
     sel.setAttribute("visibility", "visible");
@@ -428,9 +447,8 @@ const client = String.raw`
 
   function updateButtons() {
     var game = store.game;
-    var auto = store.settings.check === "auto";
     $("next").hidden = !game.solved;
-    $("check").hidden = game.solved || auto;
+    $("check").hidden = game.solved;
     $("check").disabled = !(isFull() && game.dirty);
   }
 
@@ -451,33 +469,32 @@ const client = String.raw`
     if (markAt >= 0) { game.marks.splice(markAt, 1); cellNodes[i].classList.remove("wrong"); }
     save();
     renderCell(i, value >= 0);
+    renderTools();
     updateButtons();
-    clearTimeout(autoTimer);
-    if (store.settings.check === "auto" && isFull()) autoTimer = setTimeout(function () { if (isFull() && store.game.dirty && !store.game.solved) check(); }, 700);
   }
 
+  // Oba sposoby naraz. Aktywny kształt: stuknięcie w pole wstawia go (drugie stuknięcie tym samym czyści).
+  // Bez aktywnego kształtu: stuknięcie w pole zaznacza je, a kształt z palety trafia do zaznaczonego pola.
   function tapCell(i) {
     var game = store.game, card = currentCard();
     if (game.solved) return;
-    if (card.g[i] >= 0) { nope(i); return; }
-    if (store.settings.input === "cell") { selected = i; renderTools(); return; }
-    if (tool === null) {
-      var buttons = $("palette").querySelectorAll(".tool");
-      for (var k = 0; k < buttons.length; k += 1) { buttons[k].classList.remove("pulse"); void buttons[k].offsetWidth; buttons[k].classList.add("pulse"); }
-      return;
-    }
+    if (card.g[i] >= 0) { game.givenTaps = (game.givenTaps || 0) + 1; save(); nope(i); return; }
+    if (tool === null) { selected = selected === i ? null : i; renderTools(); return; }
     if (tool === "eraser") setCell(i, -1);
     else setCell(i, game.cells[i] === tool ? -1 : tool);
   }
 
   function tapTool(value) {
+    if (store.game.solved) return;
     var picked = value === "eraser" ? "eraser" : Number(value);
-    if (store.settings.input === "cell") {
-      if (selected === null || store.game.solved) return;
-      setCell(selected, picked === "eraser" ? -1 : picked);
+    if (selected !== null && tool === null) {
+      var at = selected;
+      selected = null;
+      setCell(at, picked === "eraser" ? -1 : picked);
       return;
     }
-    tool = picked;
+    selected = null;
+    tool = tool === picked ? null : picked;
     renderTools();
   }
 
@@ -494,8 +511,9 @@ const client = String.raw`
       game.solved = true; game.finishedAt = Date.now(); game.marks = [];
       store.history.unshift(summary(game));
       store.history = store.history.slice(0, 50);
-      selected = null; renderTools();
-      hero.className = "yay";
+      selected = null; tool = null; renderTools();
+      if (store.settings.hero === "always") hero.className = "yay";
+      else if (store.settings.character) cheer();
       $("board").classList.add("solved");
       stars();
     } else {
@@ -510,6 +528,18 @@ const client = String.raw`
     }
     save();
     updateButtons();
+  }
+
+  // Postać wskakuje na środek planszy, podskakuje i znika (wariant "tylko przy pochwale").
+  function cheer() {
+    var box = $("board").getBoundingClientRect(), img = $("cheer");
+    var side = Math.min(box.width, box.height) * 0.55;
+    img.src = "/characters/" + store.settings.character + ".webp";
+    img.style.width = side + "px"; img.style.height = side + "px";
+    img.style.left = box.left + box.width / 2 - side / 2 + "px";
+    img.style.top = box.top + box.height / 2 - side / 2 + "px";
+    img.hidden = true; void img.offsetWidth; img.hidden = false;
+    setTimeout(function () { img.hidden = true; }, 2300);
   }
 
   function stars() {
@@ -569,7 +599,7 @@ const client = String.raw`
     if (game) {
       var c = counts(game), s = summary(game);
       p("Plansza " + s.board + (game.solved ? ", rozwiązana w " + clock(s.ms) : ", w trakcie: " + clock(s.ms)) + ".", report);
-      p("Wstawione kształty: " + c.placed + ". Poprawki (zmiana albo wyczyszczenie pola): " + c.fixes + ".", report);
+      p("Wstawione kształty: " + c.placed + ". Poprawki (zmiana albo wyczyszczenie pola): " + c.fixes + ". Stuknięcia w podane (szare) pola: " + (game.givenTaps || 0) + ".", report);
       if (game.checks.length === 0) p("Jeszcze bez sprawdzenia.", report);
       game.checks.forEach(function (entry, k) {
         p("Sprawdzenie " + (k + 1) + " po " + clock(entry.t) + ": " + (entry.wrong.length === 0 ? "wszystko dobrze." : entry.wrong.length + " " + (entry.wrong.length === 1 ? "złe pole" : entry.wrong.length < 5 ? "złe pola" : "złych pól") + "."), report);
@@ -580,8 +610,7 @@ const client = String.raw`
         report.appendChild(miniBoard(firstBad.cells, firstBad.wrong));
       }
       var names = [
-        { stamp: "najpierw kształt", cell: "najpierw pole" },
-        { button: "sprawdzanie przyciskiem ✓", auto: "sprawdzanie samo" },
+        { praise: "postać przy pochwale", always: "postać cały czas" },
         { cells: "pokazuje złe pola", hint: "tylko że coś nie gra" },
         { on: "kolory", off: "bez kolorów" }
       ];
@@ -645,10 +674,9 @@ const client = String.raw`
     }
     var digit = Number(event.key);
     if (event.key >= "1" && event.key <= String(n)) {
+      // Na klawiaturze cyfra wstawia kształt w pole pod kursorem.
       var entry = paletteOrder(currentCard())[digit - 1];
-      if (store.settings.input === "stamp") tool = entry.symbol;
       if (selected !== null && currentCard().g[selected] < 0) setCell(selected, entry.symbol);
-      renderTools();
     } else if (event.key === "Backspace" || event.key === "Delete" || event.key === "0") {
       if (selected !== null && currentCard().g[selected] < 0) setCell(selected, -1);
     } else if (event.key === " " && selected !== null) {

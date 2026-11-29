@@ -100,20 +100,43 @@ Ujęcie wyjściowe trzyma się w głównym kierunku: sudoku, ekran i sprawdzenie
 
 Klikalna makieta: `mockup.mts` w tym folderze generuje `public/mockup-sudoku.html` (na stagingu `/mockup-sudoku.html`). To samodzielna strona z prawdziwymi planszami generatora (40 × 4×4, 40 × 6×6 łatwy, 30 × 9×9 łatwy), kształtami, kredkami i postaciami. Nie ma frameworka ani skryptów z zewnątrz. Ustawienia, trwająca gra i wyniki są tylko w `localStorage` urządzenia (`printo-kids:mockup-sudoku`). Strona jest tymczasowa, jak `public/print-probe.html`: **usunąć przed wydaniem na `prod`**.
 
-Ekran startowy (dla rodzica) przełącza warianty do porównania z dzieckiem:
+**Wersja 1** (PR drpc1/printo-kids#528) przełączała sposób wstawiania, sprawdzania i to, co widać po błędzie. Użytkowniczka przetestowała ją sama na iPhonie i komputerze, bez dziecka (2026-11-29), i ustaliła:
 
-| Ustawienie              | Warianty                                                                                   | Punkt listy |
-| ----------------------- | ------------------------------------------------------------------------------------------ | ----------- |
-| Wstawianie              | najpierw kształt („stempel”; drugie stuknięcie tym samym kształtem czyści) / najpierw pole | 1           |
-| Sprawdzanie             | przycisk ✓ aktywny przy pełnej planszy / samo po wypełnieniu                               | 2           |
-| Po złym sprawdzeniu     | przerywana ramka na złych polach / tylko trzęsienie planszy                                | 3, 4        |
-| Kolory, postać, plansza | kredki albo czarne kontury; 5 postaci albo Brak; 4×4, 6×6, 9×9                             | 5, 6        |
+- **Postać w trakcie gry** na komputerze wygląda głupio i nie wiadomo, po co jest; na telefonie trochę lepiej. Wersja 2 pokazuje ją domyślnie tylko przy pochwale.
+- **Sprawdzanie** tylko przyciskiem ✓ (wariant „samo” odpadł).
+- **Wstawianie** na oba sposoby naraz, bez wyboru: kształt, potem pola („stempel”) albo pole, potem kształt.
+- **Wykorzystany kształt szarzeje** w palecie, gdy na planszy jest go już tyle, ile ma rząd. Dalej da się go użyć: szarość podpowiada, a nie blokuje.
+- **Kolory** zostają opcją, domyślnie wyłączone, jak na karcie do druku.
+- **Po złym sprawdzeniu:** bez zdania, więc rozstrzyga test z dzieckiem.
 
-W grze nie ma tekstu. Pola podane są szare, a pola dziecka białe. Gumka jest na końcu palety. Po rozwiązaniu postać podskakuje, lecą gwiazdki, a zamiast ✓ pojawia się strzałka „nowa plansza”. Kółko w lewym górnym rogu otwiera po przytrzymaniu (ok. 1 s) ekran „Jak poszło”: czas, wstawienia, poprawki, każde sprawdzenie z liczbą złych pól, plansza z pierwszego złego sprawdzenia i historia plansz na urządzeniu. Przeładowanie strony wznawia grę. Na komputerze działają strzałki, cyfry 1–n, Backspace, spacja i Enter.
+**Wersja 2** — ekran startowy (dla rodzica) przełącza tylko to, co rozstrzyga test z dzieckiem:
 
-Jak testować: najpierw domyślny wariant (4×4, stempel, przycisk ✓, złe pola), potem ten sam rozmiar z jednym zmienionym ustawieniem. Po każdej planszy zajrzeć do „Jak poszło” i zapisać obserwacje do punktów 1–9 w `mockup-notes.md` w tym folderze.
+| Ustawienie          | Warianty                                                                       | Punkt listy |
+| ------------------- | ------------------------------------------------------------------------------ | ----------- |
+| Kiedy widać postać  | tylko przy pochwale (wskakuje na planszę i podskakuje) / cały czas nad planszą | 8           |
+| Po złym sprawdzeniu | przerywana ramka na złych polach / tylko trzęsienie planszy                    | 3, 4        |
+| Kolory, plansza     | czarne kontury albo kredki; 4×4, 6×6 łatwy, 9×9 łatwy; 5 postaci albo Brak     | 5, 6        |
 
-Sprawdzone w przeglądarce w aplikacji (Chromium, widok 375×812 i 1024×768): wstawianie w obu trybach, gumka, złe sprawdzenie z ramką, rozwiązanie, ekran „Jak poszło”, sprawdzanie samo, klawiatura, brak błędów w konsoli. Nie sprawdzone: iPhone (Safari, Chrome, Brave), tablet z Androidem i dotyk prawdziwym palcem. To robi test na stagingu.
+Wstawianie łączy oba sposoby. Kształt wybrany bez zaznaczonego pola staje się „stemplem”: stuknięcie w pole go wstawia, a stuknięcie tym samym kształtem czyści pole. Ponowne stuknięcie w kształt wyłącza stempel. Bez stempla stuknięcie w pole je zaznacza, a kształt z palety trafia do zaznaczonego pola. Gumka działa tak samo.
+
+W grze nie ma tekstu. Pola podane są szare, a pola dziecka białe. Gumka jest na końcu palety, a ✓ pod paletą, aktywny przy pełnej planszy. Po rozwiązaniu lecą gwiazdki, a zamiast ✓ pojawia się strzałka „nowa plansza”. Kółko w lewym górnym rogu otwiera po przytrzymaniu (ok. 1 s) ekran „Jak poszło”, który pokazuje:
+
+- czas, wstawienia i poprawki,
+- stuknięcia w podane pola,
+- każde sprawdzenie z liczbą złych pól,
+- planszę z pierwszego złego sprawdzenia,
+- historię plansz na urządzeniu.
+
+Przeładowanie strony wznawia grę. Na komputerze działają strzałki, cyfry 1–n (wstawiają kształt w pole pod kursorem), Backspace, spacja i Enter. Dane wersji 1 na urządzeniu przepadają przy pierwszym wejściu.
+
+Jak testować: arkusz `mockup-notes.md` w tym folderze.
+
+Sprawdzone w przeglądarce w aplikacji (Chromium, widok 375×812, 1024×768 i 1280×800):
+
+- **Wersja 1:** oba tryby wstawiania, gumka, złe sprawdzenie z ramką, rozwiązanie, „Jak poszło”, sprawdzanie samo, klawiatura.
+- **Wersja 2:** połączone wstawianie, szarzenie, licznik stuknięć w podane pola, pochwała z postacią, wznowienie po przeładowaniu, brak błędów w konsoli.
+
+iPhone (Safari) i komputer sprawdziła użytkowniczka na wersji 1. Tablet z Androidem i dziecko jeszcze nie.
 
 ## Confidence
 
