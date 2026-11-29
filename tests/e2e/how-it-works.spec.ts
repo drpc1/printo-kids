@@ -78,11 +78,15 @@ test("a generator page has the footer link and the page states the rules of leve
   await expect(profile).toContainText("bez przycisku „Zapisz”");
   await expect(profile).toContainText("Ustaw jako ulubioną");
   await expect(profile).toContainText("do końca wizyty");
-  // GitHub 375: the seasonal characters and the "Boże Narodzenie" category are described with their date window.
-  const seasons = await expandRow(page, "Święta i zima");
-  await expect(seasons).toContainText("Od 1 grudnia do 6 stycznia");
-  await expect(seasons).toContainText("dodatkowo Mikołaja i Renifera");
-  await expect(seasons).toContainText("Od 1 grudnia do końca lutego lista ma też Bałwanka i Pingwina");
+  // GitHub 375 and 512: the seasonal characters and categories are described with their date windows.
+  const seasons = await expandRow(page, "Pory roku i wydarzenia specjalne");
+  await expect(seasons).toContainText("Wiosną (od 1 marca do 31 maja) lista postaci ma Bociana, Motyla i Pszczółkę");
+  await expect(seasons).toContainText("latem (od 1 czerwca do 31 sierpnia) Biedronkę i Kraba");
+  await expect(seasons).toContainText("jesienią (od 1 września do 30 listopada) Jeża, Lisa i Wiewiórkę");
+  await expect(seasons).toContainText("Od 1 grudnia do 6 stycznia dochodzą Mikołaj i Renifer");
+  await expect(seasons).toContainText(
+    "Od 1 grudnia do końca lutego lista ma też Bałwanka, Pingwina i Niedźwiedzia polarnego",
+  );
   await expect(page.locator("main")).not.toContainText("filtr");
 });
 

@@ -23,6 +23,15 @@ const catalog = [
   { id: "mikolaj", label: "Mikołaj", src: "/characters/mikolaj.webp" },
   { id: "renifer", label: "Renifer", src: "/characters/renifer.webp" },
   { id: "pingwin", label: "Pingwin", src: "/characters/pingwin.webp" },
+  { id: "niedzwiedz-polarny", label: "Niedźwiedź polarny", src: "/characters/niedzwiedz-polarny.webp" },
+  { id: "bocian", label: "Bocian", src: "/characters/bocian.webp" },
+  { id: "motyl", label: "Motyl", src: "/characters/motyl.webp" },
+  { id: "pszczolka", label: "Pszczółka", src: "/characters/pszczolka.webp" },
+  { id: "biedronka", label: "Biedronka", src: "/characters/biedronka.webp" },
+  { id: "krab", label: "Krab", src: "/characters/krab.webp" },
+  { id: "jez", label: "Jeż", src: "/characters/jez.webp" },
+  { id: "lis", label: "Lis", src: "/characters/lis.webp" },
+  { id: "wiewiorka", label: "Wiewiórka", src: "/characters/wiewiorka.webp" },
   { id: "dinozaur", label: "Dinozaur", src: "/characters/dinozaur.webp" },
   { id: "jednorozec", label: "Jednorożec", src: "/characters/jednorozec.webp" },
   { id: "kot", label: "Kot", src: "/characters/kot.webp" },
@@ -37,7 +46,7 @@ const catalog = [
 ] as const;
 
 void describe("character catalog", () => {
-  void test("lists Brak, the four seasonal characters, then eleven characters in Polish alphabetical order", () => {
+  void test("lists Brak, the thirteen seasonal characters, then eleven characters in Polish alphabetical order", () => {
     assert.deepEqual(
       CHARACTER_CHOICES.map((row) => ({ id: row.id, label: row.label, src: row.src })),
       [...catalog],
@@ -150,42 +159,74 @@ void describe("character drawing margins", () => {
 
 void describe("the pick list and the windows of the seasonal characters", () => {
   const ids = (today: Date, selected = "none") => characterPickRowsOn(today, selected).rows.map((row) => row.id);
+  const AUTUMN = ["jez", "lis", "wiewiorka"];
 
-  void test("1 December - 6 January: Christmas and winter characters, 16 rows, a line after Pingwin", () => {
+  void test("autumn, 1 September - 30 November: the autumn characters (Christmas starts on 1 December), 15 rows, a line after Wiewiórka", () => {
+    for (const day of [new Date(2026, 8, 1), new Date(2026, 10, 15), new Date(2026, 10, 30, 23, 59)]) {
+      const pick = characterPickRowsOn(day, "none");
+      assert.equal(pick.rows.length, 15, day.toDateString());
+      assert.deepEqual(ids(day).slice(0, 4), ["none", ...AUTUMN], day.toDateString());
+      assert.equal(pick.separatorAfter, "wiewiorka", day.toDateString());
+    }
+  });
+
+  void test("1 December - 6 January: Christmas and winter characters, 17 rows, a line after Niedźwiedź polarny", () => {
     for (const day of [new Date(2026, 11, 1), new Date(2026, 11, 31), new Date(2027, 0, 6)]) {
       const pick = characterPickRowsOn(day, "none");
-      assert.equal(pick.rows.length, 16, day.toDateString());
-      assert.deepEqual(ids(day).slice(0, 5), ["none", "balwanek", "mikolaj", "renifer", "pingwin"], day.toDateString());
-      assert.equal(pick.separatorAfter, "pingwin", day.toDateString());
+      assert.equal(pick.rows.length, 17, day.toDateString());
+      assert.deepEqual(
+        ids(day).slice(0, 6),
+        ["none", "balwanek", "mikolaj", "renifer", "pingwin", "niedzwiedz-polarny"],
+        day.toDateString(),
+      );
+      assert.equal(pick.separatorAfter, "niedzwiedz-polarny", day.toDateString());
     }
   });
 
-  void test("7 January - end of February: only Bałwanek and Pingwin, 14 rows, also on 29 February", () => {
+  void test("7 January - end of February: Bałwanek, Pingwin and Niedźwiedź polarny, 15 rows, also on 29 February", () => {
     for (const day of [new Date(2027, 0, 7), new Date(2027, 1, 28), new Date(2028, 1, 29)]) {
       const pick = characterPickRowsOn(day, "none");
-      assert.equal(pick.rows.length, 14, day.toDateString());
-      assert.deepEqual(ids(day).slice(0, 3), ["none", "balwanek", "pingwin"], day.toDateString());
-      assert.equal(pick.separatorAfter, "pingwin", day.toDateString());
+      assert.equal(pick.rows.length, 15, day.toDateString());
+      assert.deepEqual(ids(day).slice(0, 4), ["none", "balwanek", "pingwin", "niedzwiedz-polarny"], day.toDateString());
+      assert.equal(pick.separatorAfter, "niedzwiedz-polarny", day.toDateString());
     }
   });
 
-  void test("outside every window the list has 12 rows and no line", () => {
-    for (const day of [
-      new Date(2026, 10, 15),
-      new Date(2026, 10, 30, 23, 59),
-      new Date(2027, 2, 1),
-      new Date(2026, 6, 1),
-    ]) {
+  void test("spring is 1 March - 31 May: Bocian, Motyl, Pszczółka, 15 rows", () => {
+    for (const day of [new Date(2027, 2, 1), new Date(2027, 4, 20), new Date(2027, 4, 31, 23, 59)]) {
       const pick = characterPickRowsOn(day, "none");
-      assert.equal(pick.rows.length, 12, day.toDateString());
-      assert.equal(pick.separatorAfter, null, day.toDateString());
+      assert.equal(pick.rows.length, 15, day.toDateString());
+      assert.deepEqual(ids(day).slice(0, 4), ["none", "bocian", "motyl", "pszczolka"], day.toDateString());
+      assert.equal(pick.separatorAfter, "pszczolka", day.toDateString());
     }
   });
 
-  void test("a selected Christmas character keeps its row outside the window, with the line under it", () => {
+  void test("summer is 1 June - 31 August: Biedronka and Krab, 14 rows", () => {
+    for (const day of [new Date(2027, 5, 1), new Date(2027, 7, 31, 23, 59)]) {
+      const pick = characterPickRowsOn(day, "none");
+      assert.equal(pick.rows.length, 14, day.toDateString());
+      assert.deepEqual(ids(day).slice(0, 3), ["none", "biedronka", "krab"], day.toDateString());
+      assert.equal(pick.separatorAfter, "krab", day.toDateString());
+    }
+  });
+
+  void test("every day of the year has at least one seasonal row, and the windows leave no gap", () => {
+    for (let day = new Date(2027, 0, 1); day.getFullYear() === 2027; day.setDate(day.getDate() + 1)) {
+      assert.notEqual(characterPickRowsOn(day, "none").separatorAfter, null, day.toDateString());
+    }
+  });
+
+  void test("a selected Christmas character keeps its row outside the window, before the summer characters", () => {
     const summer = new Date(2026, 6, 1);
-    assert.deepEqual(ids(summer, "mikolaj").slice(0, 3), ["none", "mikolaj", "dinozaur"]);
-    assert.equal(characterPickRowsOn(summer, "mikolaj").separatorAfter, "mikolaj");
+    assert.deepEqual(ids(summer, "mikolaj").slice(0, 3), ["none", "mikolaj", "biedronka"]);
+    assert.equal(characterPickRowsOn(summer, "mikolaj").separatorAfter, "krab");
+  });
+
+  void test("a selected Pszczółka stays on the list in autumn, after the autumn characters", () => {
+    const autumn = new Date(2026, 9, 1);
+    assert.equal(ids(autumn, "pszczolka").includes("pszczolka"), true);
+    assert.equal(characterPickRowsOn(autumn, "pszczolka").separatorAfter, "wiewiorka");
+    assert.equal(ids(autumn).includes("pszczolka"), false);
   });
 
   void test("the catalog does not depend on the date: a saved Christmas character is never Brak", () => {
