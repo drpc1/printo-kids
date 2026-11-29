@@ -1,10 +1,10 @@
 ---
 change_id: shadows-families-level4
 title: Kolejne rodziny z arkuszy autorki w karcie Cienie (Poziom 4)
-status: impl_reviewed
+status: archived
 created: 2026-11-28
 updated: 2026-11-28
-archived_at: null
+archived_at: 2026-11-28T22:12:40Z
 ---
 
 ## Notes
