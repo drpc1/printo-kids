@@ -12,7 +12,9 @@ Strona: printo-kids-staging (adres Workera na workers.dev).
 
 - [ ] Druk jednej strony A4 z marginesem 10 mm: Chrome, Edge, Brave, Firefox, Safari
 - [ ] Telefon: Generuj i Drukuj nie nachodzą na siebie, karta mieści się na A4
-- [ ] Każdy rodzaj karty (po jednej wygenerowanej i wydrukowanej): labirynt, symetria, sekwencje, sudoku, nonogram, dyktando graficzne, „Kto ma więcej”, „Który nie pasuje”, „Skopiuj obrazek”, szlaczki, krzyżówka matematyczna, zegar
+- [ ] Każdy rodzaj karty (po jednej wygenerowanej i wydrukowanej): labirynt, symetria, sekwencje, sudoku, nonogram, dyktando graficzne, „Kto ma więcej”, „Który nie pasuje”, „Skopiuj obrazek”, szlaczki, krzyżówka matematyczna, zegar, kodowanie, „Od najmniejszego”, „Labirynt liczbowy”, „Cienie”
+- [ ] „Cienie” Poziom 4 (pozy z arkuszy: koty, bałwanki, rakiety, stracharze): jedna strona A4, cienie rozróżnialne w polu ok. 35 mm, także Safari, Chrome iOS i Brave iOS
+- [ ] Okna sezonowe według daty urządzenia: od 1.12 „Zima”, Bałwanek i Pingwin na liście; od 15.11 do 6.01 „Boże Narodzenie”, Mikołaj i Renifer; zapamiętana postać sezonowa zostaje na liście poza oknem
 - [ ] Profil dziecka i zapamiętane ustawienia działają
 - [ ] Staging zwraca `X-Robots-Tag: noindex`, produkcja go nie ma
 
