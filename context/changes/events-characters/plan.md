@@ -208,11 +208,11 @@ Brak: katalog zostaje pełny niezależnie od daty, więc zapisane id czytają si
 
 #### Automated
 
-- [x] 1.1 Testy jednostkowe: `npm test`
-- [x] 1.2 Lint: `npm run lint`
-- [x] 1.3 Typy: `npx astro check`
-- [x] 1.4 Build: `npm run build`
-- [x] 1.5 Playwright okien postaci z `E2E_PORT` na wolnym porcie: `npx playwright test characters`
+- [x] 1.1 Testy jednostkowe: `npm test` — df0242ac
+- [x] 1.2 Lint: `npm run lint` — df0242ac
+- [x] 1.3 Typy: `npx astro check` — df0242ac
+- [x] 1.4 Build: `npm run build` — df0242ac
+- [x] 1.5 Playwright okien postaci z `E2E_PORT` na wolnym porcie: `npx playwright test characters` — df0242ac
 
 #### Manual
 
