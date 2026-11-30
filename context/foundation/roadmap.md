@@ -3,7 +3,7 @@ project: PrintoKids
 version: 1
 status: draft
 created: 2026-09-27
-updated: 2026-11-29
+updated: 2026-11-30
 prd_version: 7
 main_goal: quality
 top_blocker: decisions
@@ -39,13 +39,13 @@ Rodzic przedszkolaka wyczerpał darmowe karty o właściwej skali trudności, a 
 
 ## At a glance
 
-| ID   | Change ID                    | Outcome (user can …)                                                                                                                 | Prerequisites          | PRD refs      | Status   |
-| ---- | ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ | ---------------------- | ------------- | -------- |
-| S-56 | sudoku-on-screen             | Rodzic otwiera „Rozwiąż na ekranie” na stronie sudoku, a dziecko wstawia kształty stuknięciem, sprawdza ✓ i dostaje pochwałę postaci | —                      | US-43, FR-053 | ready    |
-| S-57 | sudoku-on-screen-wrong-check | Dziecko po złym sprawdzeniu widzi to, co wybrano po teście z dzieckiem (wskazane złe pola albo sam znak, że coś nie gra)             | S-56                   | US-43, FR-053 | blocked  |
-| S-58 | sudoku-on-screen-parent-view | Rodzic po grze widzi, jak poszło (błędy, gdzie dziecko się myliło), w kształcie wybranym po teście z dzieckiem                       | S-56                   | US-43         | blocked  |
-| S-59 | stryker-m8-on-screen         | Zespół ma logikę gry na ekranie sprawdzoną mutacjami Strykera na zakresie z ryzykiem                                                 | S-56, S-57             | FR-053        | proposed |
-| S-60 | test-plan-m8                 | Zespół ma test-plan.md zgodny ze stanem po M-8                                                                                       | S-56, S-57, S-58, S-59 | US-43, FR-053 | proposed |
+| ID   | Change ID                    | Outcome (user can …)                                                                                                                 | Prerequisites          | PRD refs      | Status      |
+| ---- | ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ | ---------------------- | ------------- | ----------- |
+| S-56 | sudoku-on-screen             | Rodzic otwiera „Rozwiąż na ekranie” na stronie sudoku, a dziecko wstawia kształty stuknięciem, sprawdza ✓ i dostaje pochwałę postaci | —                      | US-43, FR-053 | in-progress |
+| S-57 | sudoku-on-screen-wrong-check | Dziecko po złym sprawdzeniu widzi to, co wybrano po teście z dzieckiem (wskazane złe pola albo sam znak, że coś nie gra)             | S-56                   | US-43, FR-053 | blocked     |
+| S-58 | sudoku-on-screen-parent-view | Rodzic po grze widzi, jak poszło (błędy, gdzie dziecko się myliło), w kształcie wybranym po teście z dzieckiem                       | S-56                   | US-43         | blocked     |
+| S-59 | stryker-m8-on-screen         | Zespół ma logikę gry na ekranie sprawdzoną mutacjami Strykera na zakresie z ryzykiem                                                 | S-56, S-57             | FR-053        | proposed    |
+| S-60 | test-plan-m8                 | Zespół ma test-plan.md zgodny ze stanem po M-8                                                                                       | S-56, S-57, S-58, S-59 | US-43, FR-053 | proposed    |
 
 ## Streams
 
@@ -86,7 +86,7 @@ Brak. Strona sudoku, generator z jedynym rozwiązaniem, kształty i postacie ju�
   - Czy na 4×4 przycisk ma być w ogóle (PRD Open Questions 24)? Startowo jest na każdym rozmiarze; test z dzieckiem może to zmienić. — Owner: user. Block: no.
   - Nazwy nowych pojęć (widok gry, paleta, stempel, szarzenie) w `context/domain/glossary.md` przed kodem (AGENTS.md). — Owner: team. Block: no.
 - **Risk:** Pierwszy kawałek, bo wszystko inne zależy od tego, czy dziecko samo gra na ekranie; jakość wymaga sprawdzenia dotyku na iPhonie (Safari, Chrome, Brave) i tablecie z Androidem, nie tylko w emulacji.
-- **Status:** ready
+- **Status:** in-progress
 
 ### S-57: Co dziecko widzi po złym sprawdzeniu
 
