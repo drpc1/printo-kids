@@ -7,6 +7,7 @@ import type { SudokuSettings } from "./levels.ts";
 import {
   canCheck,
   checkPlay,
+  playInProgress,
   pressKey,
   startPlay,
   sudokuPaletteOrder,
@@ -265,5 +266,19 @@ void describe("sudoku game rules", () => {
         assert.equal(pressKey({ ...startPlay(c), selected: end }, c, "ArrowRight").selected, end);
       }
     }
+  });
+  void test("a game is in progress once a child cell holds a symbol and until the board is solved", () => {
+    const start = startPlay(FOUR);
+    assert.equal(playInProgress(start, FOUR), false, "an untouched board is not in progress");
+    const [a] = blanks(FOUR);
+    const placed = tapCell(tapTool(start, FOUR, 0), FOUR, a).state;
+    assert.equal(playInProgress(placed, FOUR), true);
+    const cleared = tapCell(placed, FOUR, a).state;
+    assert.equal(playInProgress(cleared, FOUR), false, "clearing every child cell ends it");
+    assert.equal(
+      playInProgress(pressKey(filled(FOUR), FOUR, "Enter"), FOUR),
+      false,
+      "a solved board is not in progress",
+    );
   });
 });

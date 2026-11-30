@@ -2,6 +2,8 @@
 @import "tw-animate-css";
 
 @custom-variant dark (&:is(.dark *));
+/* The sudoku game view (src/components/SudokuPlay.tsx) puts the board beside the palette on a wide screen. */
+@custom-variant play-wide (@media (orientation: landscape) and (min-aspect-ratio: 5/4));
 
 :root {
   --background: oklch(0.9621 0.0074 80.721);
@@ -216,5 +218,86 @@
   body {
     @apply bg-background text-foreground;
     letter-spacing: var(--tracking-normal);
+  }
+}
+
+/* Motion of the sudoku game view (src/components/SudokuPlay.tsx). Every use pairs with motion-reduce, and the element's
+   own style is the resting state, so reduced motion shows the end of each animation. */
+@keyframes play-pop {
+  from {
+    transform: scale(0.4);
+  }
+  60% {
+    transform: scale(1.15);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes play-wiggle {
+  0%,
+  100% {
+    rotate: 0deg;
+  }
+  25% {
+    rotate: -9deg;
+  }
+  75% {
+    rotate: 9deg;
+  }
+}
+
+@keyframes play-flash {
+  from {
+    opacity: 0.35;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes play-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes play-cheer {
+  0% {
+    opacity: 0;
+    transform: translateY(40%) scale(0.2);
+  }
+  25% {
+    opacity: 1;
+    transform: translateY(0) scale(1.05);
+  }
+  40% {
+    transform: translateY(-14%) scale(1);
+  }
+  52% {
+    transform: translateY(0) scale(1);
+  }
+  64% {
+    transform: translateY(-14%) scale(1);
+  }
+  76%,
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes play-star {
+  from {
+    opacity: 1;
+    transform: translate(0, 0) scale(0.3) rotate(0deg);
+  }
+  to {
+    opacity: 0;
+    transform: translate(var(--dx), var(--dy)) scale(1) rotate(200deg);
   }
 }
