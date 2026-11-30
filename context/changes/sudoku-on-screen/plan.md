@@ -316,24 +316,24 @@ Nie dotyczy: gra nie zapisuje danych, profile i ostatnie parametry bez zmian.
 
 #### Automated
 
-- [x] 2.1 Testy jednostkowe przechodzą: `npm test`
-- [x] 2.2 Lint bez błędów: `npm run lint`
-- [x] 2.3 Zależności bez błędów: `npm run depcruise`
-- [x] 2.4 Typy: `npx astro check`
-- [x] 2.5 Build: `npm run build`
-- [x] 2.6 E2E nowego specu i istniejących specy sudoku: `npx playwright test tests/e2e/sudoku-on-screen.spec.ts tests/e2e/sudoku-*.spec.ts --project=chromium`
+- [x] 2.1 Testy jednostkowe przechodzą: `npm test` — b01f5155
+- [x] 2.2 Lint bez błędów: `npm run lint` — b01f5155
+- [x] 2.3 Zależności bez błędów: `npm run depcruise` — b01f5155
+- [x] 2.4 Typy: `npx astro check` — b01f5155
+- [x] 2.5 Build: `npm run build` — b01f5155
+- [x] 2.6 E2E nowego specu i istniejących specy sudoku: `npx playwright test tests/e2e/sudoku-on-screen.spec.ts tests/e2e/sudoku-*.spec.ts --project=chromium` — b01f5155
 
 #### Manual
 
-- [x] 2.7 W przeglądarce w aplikacji (komputer): przebieg gry od otwarcia do nowej planszy, pochwała z postacią, z własnym obrazkiem i przy „Brak”, kolory włączone i wyłączone, cyfry 6×6
-- [x] 2.8 Drukuj po wyjściu z gry drukuje tę samą kartę A4 co przed grą (podgląd druku)
+- [x] 2.7 W przeglądarce w aplikacji (komputer): przebieg gry od otwarcia do nowej planszy, pochwała z postacią, z własnym obrazkiem i przy „Brak”, kolory włączone i wyłączone, cyfry 6×6 — b01f5155
+- [x] 2.8 Drukuj po wyjściu z gry drukuje tę samą kartę A4 co przed grą (podgląd druku) — b01f5155
 
 ### Phase 3: Układ na telefonach i tabletach
 
 #### Automated
 
-- [ ] 3.1 E2E układu i całości na projektach CI: `npx playwright test --project=chromium --project=phone-360 --project=pixel-7 --project=tablet-768`
-- [ ] 3.2 Testy jednostkowe, lint, zależności, typy: `npm test`, `npm run lint`, `npm run depcruise`, `npx astro check`
+- [x] 3.1 E2E układu i całości na projektach CI: `npx playwright test --project=chromium --project=phone-360 --project=pixel-7 --project=tablet-768`
+- [x] 3.2 Testy jednostkowe, lint, zależności, typy: `npm test`, `npm run lint`, `npm run depcruise`, `npx astro check`
 
 #### Manual
 
