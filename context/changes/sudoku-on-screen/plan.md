@@ -23,7 +23,7 @@ Za `context/changes/sudoku-on-screen/research.md` i `context/changes/interactive
 - Wstawianie: stempel albo „pole, potem symbol”, gumka tak samo, szarzenie wykorzystanych symboli, klawiatura na komputerze. ✓ aktywny przy pełnej planszy, po sprawdzeniu dopiero po zmianie planszy.
 - Złe sprawdzenie: przerywana ramka w kolorze tekstu na złych polach; ramka znika z pola, gdy dziecko je zmieni; dobra odpowiedź nigdy nie jest pokazana. Wariant siedzi w jednym komponencie, który S-57 może podmienić.
 - Dobre rozwiązanie: postać (albo nic przy „Brak”) wskakuje na planszę, podskakuje i zostaje na niej do nowej planszy albo wyjścia; lecą gwiazdki; ✓ zamienia się w przycisk nowej planszy, który układa nową kartę z tymi samymi ustawieniami i zastępuje nią kartę strony.
-- Wyjście: strzałka do tyłu w lewym górnym rogu, przytrzymana ok. 1 s (pierścień postępu), albo Wstecz przeglądarki. Esc nie zamyka. Po wyjściu strona pokazuje kartę, którą dziecko ostatnio miało, a Drukuj działa jak dotąd. Gra nie zapisuje nic w profilu ani w `localStorage`.
+- Wyjście: strzałka do tyłu w lewym górnym rogu (jedno stuknięcie) albo Wstecz przeglądarki. Gdy gra trwa (co najmniej jedno pole dziecka wypełnione, plansza nierozwiązana), oba wyjścia pokazują okienko „Gra trwa. Wyjść?” z dużym „Zostań” i mniejszym „Wyjdź”; przy pustej albo rozwiązanej planszy wychodzą od razu (decyzja użytkowniczki 2026-11-30, zamiast przytrzymania). Esc nie zamyka. Po wyjściu strona pokazuje kartę, którą dziecko ostatnio miało, a Drukuj działa jak dotąd. Gra nie zapisuje nic w profilu ani w `localStorage`.
 - Mieści się bez przewijania na telefonie w pionie i w poziomie, tablecie i komputerze; pole 9×9 ≥ 38 px przy szerokości 360 px, pole 4×4 ≥ 85 px, przycisk palety ≥ 56 px. Przy „ogranicz ruch” bez animacji.
 - „Jak to działa” wspomina w opisie sudoku (trzy zdania), że kartę można rozwiązać na ekranie.
 
@@ -53,14 +53,14 @@ Za `context/changes/sudoku-on-screen/research.md` i `context/changes/interactive
 Trzy warstwy, jak w innych kartach (AGENTS.md: reguły w module, React tylko do interakcji):
 
 1. **Zasady gry** jako czysta funkcja w `src/lib/sudoku/play.ts`: stan gry i przejścia (stuknięcie w pole, w paletę, klawisz, sprawdzenie), szarzenie, kolejność palety. Bez DOM, testowane `node --test`.
-2. **Widok gry** `src/components/SudokuPlay.tsx` (z drobnymi komponentami obok) w portalu radix `Dialog` na pełnym ekranie, z `print:hidden`, poza `#worksheet-home`. Trzyma stan z `play.ts`, rysuje planszę jednym skalowanym SVG (jak makieta), paletę, ✓, ramki błędu, pochwałę i przycisk wyjścia; obsługuje Wstecz (`pushState` / `popstate`) i przytrzymanie.
+2. **Widok gry** `src/components/SudokuPlay.tsx` (z drobnymi komponentami obok) w portalu radix `Dialog` na pełnym ekranie, z `print:hidden`, poza `#worksheet-home`. Trzyma stan z `play.ts`, rysuje planszę jednym skalowanym SVG (jak makieta), paletę, ✓, ramki błędu, pochwałę i przycisk wyjścia; obsługuje Wstecz (`pushState` / `popstate`) i pytanie przy wyjściu z trwającej gry.
 3. **Wejście**: opcjonalny prop w `CardPage` dla trzeciego przycisku i stan „gra otwarta” w `SudokuGenerator`, który przekazuje kartę, kolory, postać i „nowa plansza” (= Generuj strony).
 
 Fazy to osobne PR-y do `main`; przed każdym `/10x-impl-review`.
 
 ## Critical Implementation Details
 
-- **Wstecz i wyjście**: otwarcie gry robi `history.pushState`; `popstate` zamyka widok. Każde zamknięcie gry, które nie przyszło z `popstate` (przytrzymanie, nieudana nowa plansza, karta strony przestała być pokazana z innego powodu, np. zmiana profilu z drugiej karty przeglądarki), idzie przez `history.back()`, żeby wpis historii nie został i pierwszy Wstecz nie był „martwy”. `SudokuGenerator` nie odmontowuje gry po cichu: gdy widok przestaje być `showing`, zamyka ją tą samą drogą. Zamknięcie z `popstate` nie może znowu wołać `back()`.
+- **Wstecz i wyjście**: otwarcie gry robi `history.pushState`; `popstate` zamyka widok. Każde zamknięcie gry, które nie przyszło z `popstate` (strzałka, „Wyjdź” w okienku, nieudana nowa plansza, karta strony przestała być pokazana z innego powodu, np. zmiana profilu z drugiej karty przeglądarki), idzie przez `history.back()`, żeby wpis historii nie został i pierwszy Wstecz nie był „martwy”. `SudokuGenerator` nie odmontowuje gry po cichu: gdy widok przestaje być `showing`, zamyka ją tą samą drogą. Zamknięcie z `popstate` nie może znowu wołać `back()`. Wstecz w trwającej grze: `popstate` już zdjął wpis, więc widok od razu wpisuje go ponownie (`pushState`) i pokazuje okienko; „Wyjdź” woła wtedy `history.back()`, a „Zostań” tylko zamyka okienko.
 - **Druk w trakcie gry**: Ctrl+P przy otwartej grze drukuje kartę strony (widok gry ma `print:hidden`, a `beforeprint` w `CardPage.tsx:103-109` oznacza kartę jako wydrukowaną). Nie dodawać klas `print:hidden` w `CardPage.tsx` ani `SudokuGenerator.tsx` (pinowane listy) i nie stawiać nowego `<svg className={cn(...)}>` w `SudokuGenerator.tsx` przed `SudokuSheet`.
 - **Nowa plansza**: wywołuje generowanie strony; jeśli wynik nie jest `showing` (np. brak kolejnej karty), gra się zamyka (przez `history.back()`), a strona pokazuje przyczynę jak po nieudanym Generuj.
 - **Gra startuje od nowa przy każdej nowej karcie** (`card.key`), więc stan nie przecieka między planszami.
@@ -79,7 +79,7 @@ Nazwy nowych pojęć w słowniku i czysty moduł zasad gry z testami. Ekran się
 
 **Intent**: Dopisać pojęcia gry na ekranie przed kodem (AGENTS.md), żeby kod, testy i opisy używały tych samych nazw.
 
-**Contract**: Nowa sekcja „## Karty na ekranie” w tym samym formacie tabeli (`Termin | Znaczy | W kodzie | Nie nazywaj`), m.in.: Widok gry (`SudokuPlay`; nie „tryb gry”, „modal”), Pole podane (`givens`; nie „podpowiedź”), Pole dziecka (`PlayState.cells`), Paleta (`sudokuPaletteOrder`; nie „legenda”, „ramka »Użyj:«” — to druk), Stempel (`PlayState.tool`; nie „pędzel”), Gumka (`"eraser"`), Wykorzystany symbol / szarzenie (`sudokuUsedSymbols`; nie „zablokowany”), Sprawdzenie ✓ (`checkPlay`, `canCheck`; nie „walidacja”), Złe pole (`PlayState.wrong`), Pochwała, Nowa plansza, Wyjście przytrzymaniem. Wpis w „Czego jeszcze nie ma w kodzie” dla „Jak poszło” (S-58).
+**Contract**: Nowa sekcja „## Karty na ekranie” w tym samym formacie tabeli (`Termin | Znaczy | W kodzie | Nie nazywaj`), m.in.: Widok gry (`SudokuPlay`; nie „tryb gry”, „modal”), Pole podane (`givens`; nie „podpowiedź”), Pole dziecka (`PlayState.cells`), Paleta (`sudokuPaletteOrder`; nie „legenda”, „ramka »Użyj:«” — to druk), Stempel (`PlayState.tool`; nie „pędzel”), Gumka (`"eraser"`), Wykorzystany symbol / szarzenie (`sudokuUsedSymbols`; nie „zablokowany”), Sprawdzenie ✓ (`checkPlay`, `canCheck`; nie „walidacja”), Złe pole (`PlayState.wrong`), Pochwała, Nowa plansza, Wyjście (pierwotnie „Wyjście przytrzymaniem”; zmienione 2026-11-30 w fazie 2). Wpis w „Czego jeszcze nie ma w kodzie” dla „Jak poszło” (S-58).
 
 #### 2. Moduł zasad gry
 
@@ -165,8 +165,8 @@ Przycisk na stronie sudoku i cały widok gry z pochwałą, nową planszą i wyj�
 - Złe sprawdzenie: komponent `WrongCellMark` (jedyne miejsce wariantu, do podmiany w S-57) — przerywana zaokrąglona ramka `var(--foreground)` na każdym polu z `wrong` i lekkie poruszenie kształtu.
 - Stuknięcie w pole podane: krótki błysk tego pola.
 - Pochwała: gdy `characterSrc !== null`, `<img>` postaci wskakuje na środek planszy (ok. 55% boku), podskakuje i zostaje, aż przyjdzie nowa plansza albo wyjście; gwiazdki (16, kształt `star`, kredki `--symmetry-*`) wylatują ze środka i znikają; przy „Brak” same gwiazdki. Wszystko `pointer-events: none`.
-- Wyjście: strzałka do tyłu (ikona `ArrowLeft` / `ChevronLeft`) w lewym górnym rogu z safe-area, mała i przygaszona; `pointerdown` zaczyna pierścień postępu, po ok. 1 s wyjście; `pointerup`/`pointerleave`/`pointercancel` przerywa; `contextmenu` zablokowane w widoku. `aria-label="Wyjdź (przytrzymaj)"`; z klawiatury: przytrzymanie Enter/Spacji na przycisku też ok. 1 s.
-- Historia: przy otwarciu `history.pushState`; `popstate` → `onClose`; wyjście przytrzymaniem → `history.back()`.
+- Wyjście (decyzja 2026-11-30, zamiast przytrzymania): strzałka do tyłu (ikona `ArrowLeft`) w lewym górnym rogu z safe-area, `aria-label="Wyjdź"`. Stuknięcie: przy pustej albo rozwiązanej planszy wyjście od razu; gdy gra trwa (`playInProgress` w `play.ts`: jakiekolwiek pole dziecka wypełnione i nie `solved`), okienko dla rodzica (radix `Dialog` nad widokiem gry) „Gra trwa. Wyjść?” z jednym zdaniem „Plansza nie zostanie zapisana.”, dużym wyróżnionym „Zostań” (fokus domyślny) i mniejszym „Wyjdź”. To jedyny tekst widoku gry. `contextmenu` zablokowane w widoku.
+- Historia: przy otwarciu `history.pushState`; `popstate` bez trwającej gry → `onClose`; `popstate` w trwającej grze → ponowny `pushState` i to samo okienko; wyjście strzałką albo „Wyjdź” → `history.back()`.
 - Klawiatura: `keydown` na treści widoku → `pressKey` to jedyna droga dla strzałek, cyfr, Backspace/Delete i Enter; blokuje domyślne zachowanie (`preventDefault`), więc Enter na polu albo palecie z fokusem nie robi dodatkowo „kliku”. Strzałka wyjścia obsługuje swoje klawisze sama i zatrzymuje je (`stopPropagation`), żeby Enter na niej nie sprawdzał planszy.
 - Gra nie woła `localStorage`, profilu ani `useCardSettings`.
 
@@ -195,7 +195,7 @@ Przycisk na stronie sudoku i cały widok gry z pochwałą, nową planszą i wyj�
 **Contract**:
 
 - `print-contract.test.ts`: korzeń treści `SudokuPlay.tsx` ma `print:hidden`; istniejące asercje sudoku bez zmian.
-- E2E (`// Provenance: sudoku-on-screen (S-56)`, projekt `chromium`): przycisk wyłączony przed kartą i widoczny tylko na `/sudoku` (sprawdzić jedną inną stronę karty); otwarcie pokazuje planszę bez paska, rogu profilu i stopki; pola podane nieedytowalne; rozwiązanie 4×4 stemplem (rozwiązanie liczone w teście z `data-given`), złe sprawdzenie zostawia ramki tylko na złych polach i ✓ wyłączony do zmiany; dobre rozwiązanie pokazuje pochwałę i „Nowa plansza”, która zmienia `data-card-key` karty strony; „pole, potem symbol” i klawiatura (strzałki, cyfra, Backspace, Enter); Esc nie zamyka; po wyjściu przytrzymaniem kolejny Wstecz opuszcza `/sudoku` (bez martwego wpisu); Wstecz zamyka i strona pokazuje kartę z tym samym `data-card-key`; przytrzymanie wychodzi, krótkie stuknięcie nie; `emulateMedia({ media: "print" })` przy otwartej grze — widok gry niewidoczny; `localStorage` bez nowych kluczy po grze.
+- E2E (`// Provenance: sudoku-on-screen (S-56)`, projekt `chromium`): przycisk wyłączony przed kartą i widoczny tylko na `/sudoku` (sprawdzić jedną inną stronę karty); otwarcie pokazuje planszę bez paska, rogu profilu i stopki; pola podane nieedytowalne; rozwiązanie 4×4 stemplem (rozwiązanie liczone w teście z `data-given`), złe sprawdzenie zostawia ramki tylko na złych polach i ✓ wyłączony do zmiany; dobre rozwiązanie pokazuje pochwałę i „Nowa plansza”, która zmienia `data-card-key` karty strony; „pole, potem symbol” i klawiatura (strzałki, cyfra, Backspace, Enter); Esc nie zamyka; strzałka przy pustej planszy wychodzi od razu, a po wyjściu kolejny Wstecz opuszcza `/sudoku` (bez martwego wpisu); w trwającej grze strzałka i Wstecz pokazują okienko, „Zostań” zostawia planszę bez zmian, „Wyjdź” wraca do strony z tym samym `data-card-key`; po rozwiązaniu strzałka wychodzi bez okienka; `emulateMedia({ media: "print" })` przy otwartej grze — widok gry niewidoczny; `localStorage` bez nowych kluczy po grze.
 
 ### Success Criteria:
 
@@ -232,6 +232,8 @@ Dowód, że gra mieści się i daje się obsłużyć palcem na każdym ekranie z
 **Intent**: Przypiąć wymiary z PRD na projektach `phone-360`, `pixel-7`, `tablet-768`, `chromium` oraz telefonie w poziomie (viewport ustawiony w specu, np. 780×360).
 
 **Contract**: Dla 4×4, 6×6 i 9×9 (kształty) i 9×9 cyfry: plansza, paleta i ✓ w całości w oknie, brak przewijania (`scrollHeight ≤ innerHeight`, brak przewijania w bok); pole 9×9 ≥ 38 px przy 360 px; pole 4×4 ≥ 85 px na telefonie w pionie; przycisk palety ≥ 56 px; strzałka wyjścia nie nachodzi na planszę ani paletę; postać i gwiazdki nie zasłaniają przycisku nowej planszy. `phone-layout.spec.ts`: na stronie sudoku Generuj, Drukuj i „Rozwiąż na ekranie” nie nachodzą na siebie.
+
+Uwaga (2026-11-30): wiersz 3.3 w Progress wspomina przytrzymanie strzałki; po zmianie wyjścia sprawdza się zamiast tego wyjście strzałką i okienko „Gra trwa. Wyjść?” (strzałka i Wstecz), a nie przytrzymanie.
 
 #### 2. Poprawki układu
 
@@ -273,7 +275,7 @@ Dowód, że gra mieści się i daje się obsłużyć palcem na każdym ekranie z
 ### Manual Testing Steps:
 
 1. Na stagingu wygenerować sudoku 4×4, stuknąć „Rozwiąż na ekranie”, rozwiązać stemplem, celowo raz źle — zobaczyć ramki, poprawić, ✓, pochwała, nowa plansza.
-2. Przytrzymać strzałkę w rogu — wyjście; krótkie stuknięcie — bez wyjścia; Wstecz w trakcie gry — wyjście do tej samej karty.
+2. Strzałka w rogu przy pustej planszy — wyjście od razu; w trakcie gry strzałka i Wstecz (także gest wstecz) — okienko „Gra trwa. Wyjść?”; „Zostań” wraca do gry bez zmian, „Wyjdź” do tej samej karty.
 3. Drukuj po grze — jedna strona A4 z kartą, bez widoku gry.
 4. Powtórzyć na iPhonie (Safari, Chrome, Brave) i tablecie z Androidem, w pionie i w poziomie.
 
@@ -301,30 +303,30 @@ Nie dotyczy: gra nie zapisuje danych, profile i ostatnie parametry bez zmian.
 
 #### Automated
 
-- [x] 1.1 Testy jednostkowe przechodzą: `npm test`
-- [x] 1.2 Lint bez błędów: `npm run lint`
-- [x] 1.3 Zależności bez błędów: `npm run depcruise`
-- [x] 1.4 Typy: `npx astro check`
+- [x] 1.1 Testy jednostkowe przechodzą: `npm test` — 81467ef6
+- [x] 1.2 Lint bez błędów: `npm run lint` — 81467ef6
+- [x] 1.3 Zależności bez błędów: `npm run depcruise` — 81467ef6
+- [x] 1.4 Typy: `npx astro check` — 81467ef6
 
 #### Manual
 
-- [ ] 1.5 Hasła w słowniku czytelne i zgodne z nazwami w `play.ts`
+- [x] 1.5 Hasła w słowniku czytelne i zgodne z nazwami w `play.ts`
 
 ### Phase 2: Widok gry i wejście do niego
 
 #### Automated
 
-- [ ] 2.1 Testy jednostkowe przechodzą: `npm test`
-- [ ] 2.2 Lint bez błędów: `npm run lint`
-- [ ] 2.3 Zależności bez błędów: `npm run depcruise`
-- [ ] 2.4 Typy: `npx astro check`
-- [ ] 2.5 Build: `npm run build`
-- [ ] 2.6 E2E nowego specu i istniejących specy sudoku: `npx playwright test tests/e2e/sudoku-on-screen.spec.ts tests/e2e/sudoku-*.spec.ts --project=chromium`
+- [x] 2.1 Testy jednostkowe przechodzą: `npm test`
+- [x] 2.2 Lint bez błędów: `npm run lint`
+- [x] 2.3 Zależności bez błędów: `npm run depcruise`
+- [x] 2.4 Typy: `npx astro check`
+- [x] 2.5 Build: `npm run build`
+- [x] 2.6 E2E nowego specu i istniejących specy sudoku: `npx playwright test tests/e2e/sudoku-on-screen.spec.ts tests/e2e/sudoku-*.spec.ts --project=chromium`
 
 #### Manual
 
-- [ ] 2.7 W przeglądarce w aplikacji (komputer): przebieg gry od otwarcia do nowej planszy, pochwała z postacią, z własnym obrazkiem i przy „Brak”, kolory włączone i wyłączone, cyfry 6×6
-- [ ] 2.8 Drukuj po wyjściu z gry drukuje tę samą kartę A4 co przed grą (podgląd druku)
+- [x] 2.7 W przeglądarce w aplikacji (komputer): przebieg gry od otwarcia do nowej planszy, pochwała z postacią, z własnym obrazkiem i przy „Brak”, kolory włączone i wyłączone, cyfry 6×6
+- [x] 2.8 Drukuj po wyjściu z gry drukuje tę samą kartę A4 co przed grą (podgląd druku)
 
 ### Phase 3: Układ na telefonach i tabletach
 

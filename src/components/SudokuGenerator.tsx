@@ -16,6 +16,7 @@ import {
   type SheetState,
 } from "@/lib/sheet-state";
 import { SudokuChoice } from "@/components/SudokuChoice";
+import { SudokuPlay } from "@/components/SudokuPlay";
 import { SudokuSymbolsChoice } from "@/components/SudokuSymbolsChoice";
 import { sudokuShapeInk } from "@/lib/sudoku/colors";
 import { sudokuBlock } from "@/lib/sudoku/block";
@@ -45,12 +46,15 @@ import { cn } from "@/lib/utils";
  * only keeps the bar values the profile corner shows. A profile switch with a card shown draws a new card when the
  * size, level or symbols changed.
  * Changing a setting while a card is shown generates a new card for the new settings; the Kolory switch (shapes only) redraws the same card in crayon colors and never generates a new one.
+ * "Rozwiąż na ekranie" opens the game view on the shown card (PRD US-43); its "Nowa plansza" is Generuj, so the new
+ * card replaces the page's card. When the page has no card to show any more, the game view leaves on its own.
  */
 export default function SudokuGenerator() {
   const { visit, bar, favorite } = useCardPage();
   const { profiles, activeId, ask, waitingForChild } = visit;
   const [sizeOpen, setSizeOpen] = useState(false);
   const [levelOpen, setLevelOpen] = useState(false);
+  const [playing, setPlaying] = useState(false);
   const [sheet, setSheet] = useState<SheetState<SudokuCard>>({ kind: "idle", failure: null });
   const memory = useCardSettings("sudoku", visit, handleProfileSwitch);
   const { colors, ...settings } = memory.settings;
@@ -136,47 +140,64 @@ export default function SudokuGenerator() {
     </>
   );
   return (
-    <CardPage
-      profiles={profiles}
-      activeId={activeId}
-      ask={ask}
-      waitingForChild={waitingForChild}
-      barCharacter={bar.character}
-      corner={memory.corner}
-      newProfileCards={memory.newProfileCards}
-      note={memory.note ?? favorite.note}
-      sheetShown={view.kind !== "idle"}
-      generateFailed={view.failure !== null}
-      failedText={
-        view.failure === null
-          ? undefined
-          : failureReason(view.failure, {
-              levelLabel: sudokuHasLevels(settings.size)
-                ? (SUDOKU_LEVELS.find((option) => option.id === settings.level)?.label ?? settings.level)
-                : `${settings.size}×${settings.size}`,
-            })
-      }
-      onGenerate={handleGenerate}
-      printDisabled={view.kind !== "showing"}
-      printedBefore={view.printed}
-      onRegenerate={handleGenerate}
-      onPrinted={() => {
-        setSheet(markPrinted);
-      }}
-      controls={<>{settingsControls}</>}
-      sheet={
-        <>
-          {view.verified !== null ? (
-            <SudokuSheet
-              card={view.verified.card}
-              colors={colors}
-              characterId={bar.character}
-              characterSrc={bar.characterSrc}
-            />
-          ) : null}
-        </>
-      }
-    />
+    <>
+      <CardPage
+        profiles={profiles}
+        activeId={activeId}
+        ask={ask}
+        waitingForChild={waitingForChild}
+        barCharacter={bar.character}
+        corner={memory.corner}
+        newProfileCards={memory.newProfileCards}
+        note={memory.note ?? favorite.note}
+        sheetShown={view.kind !== "idle"}
+        generateFailed={view.failure !== null}
+        failedText={
+          view.failure === null
+            ? undefined
+            : failureReason(view.failure, {
+                levelLabel: sudokuHasLevels(settings.size)
+                  ? (SUDOKU_LEVELS.find((option) => option.id === settings.level)?.label ?? settings.level)
+                  : `${settings.size}×${settings.size}`,
+              })
+        }
+        onGenerate={handleGenerate}
+        printDisabled={view.kind !== "showing"}
+        printedBefore={view.printed}
+        onRegenerate={handleGenerate}
+        onPrinted={() => {
+          setSheet(markPrinted);
+        }}
+        onPlay={() => {
+          setPlaying(true);
+        }}
+        playDisabled={view.kind !== "showing" || waitingForChild}
+        controls={<>{settingsControls}</>}
+        sheet={
+          <>
+            {view.verified !== null ? (
+              <SudokuSheet
+                card={view.verified.card}
+                colors={colors}
+                characterId={bar.character}
+                characterSrc={bar.characterSrc}
+              />
+            ) : null}
+          </>
+        }
+      />
+      {playing ? (
+        <SudokuPlay
+          card={view.kind === "showing" && view.verified !== null ? view.verified.card : null}
+          colors={colors}
+          characterSrc={bar.characterSrc}
+          onNewBoard={handleGenerate}
+          onClose={() => {
+            setPlaying(false);
+          }}
+        />
+      ) : null}
+    </>
   );
 }
 

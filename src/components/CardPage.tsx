@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { Printer } from "lucide-react";
+import { Printer, TabletSmartphone } from "lucide-react";
 import { ACTION_BUTTON_CLASS, GenerateButton } from "@/components/GenerateButton";
 import { ProfileCorner } from "@/components/ProfileCorner";
 import { ReprintDialog } from "@/components/ReprintDialog";
@@ -40,6 +40,8 @@ export function CardPage({
   printedBefore = false,
   onRegenerate,
   onPrinted,
+  onPlay,
+  playDisabled = false,
 }: {
   profiles: readonly ChildProfile[];
   activeId: string | null;
@@ -64,6 +66,13 @@ export function CardPage({
   onRegenerate?: () => void;
   /** Called right before every print (button, dialog, Ctrl+P) so the page can mark the card printed. Idempotent. */
   onPrinted?: () => void;
+  /**
+   * Opens the card's game view ("Rozwiąż na ekranie", PRD US-43). Only a card that can be solved on screen passes it;
+   * without it the row has Generuj and Drukuj only.
+   */
+  onPlay?: () => void;
+  /** True while the shown bar has no card to play. */
+  playDisabled?: boolean;
 }) {
   const [reprintOpen, setReprintOpen] = useState(false);
   const onPrintedRef = useRef(onPrinted);
@@ -171,13 +180,32 @@ export function CardPage({
         <div className={cn("flex w-full flex-col gap-3 print:hidden")}>
           {settingsRow}
           <RememberedNote note={note} profileActive={activeId !== null} />
-          <div className={cn("flex w-full items-center gap-3 sm:gap-4")}>
+          {/* With a game a phone wraps it onto its own full-width line under Generuj and Drukuj; from sm up it sits
+              between them. */}
+          <div
+            className={cn(
+              "flex w-full items-center gap-3 sm:gap-4",
+              onPlay !== undefined && "flex-wrap sm:flex-nowrap",
+            )}
+          >
             <GenerateButton
               onClick={handleGenerate}
               tone="quiet"
               disabled={waitingForChild}
               className="flex-1 sm:flex-none"
             />
+            {onPlay !== undefined ? (
+              <Button
+                type="button"
+                variant="outline"
+                onClick={onPlay}
+                disabled={playDisabled}
+                className={cn(ACTION_BUTTON_CLASS, "order-last w-full sm:order-none sm:w-auto sm:flex-none")}
+              >
+                <TabletSmartphone aria-hidden />
+                Rozwiąż na ekranie
+              </Button>
+            ) : null}
             <Button
               type="button"
               variant="default"

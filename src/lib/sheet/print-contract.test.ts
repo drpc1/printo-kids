@@ -21,6 +21,7 @@ const ODD_ONE_OUT_PAGE = "src/pages/odd-one-out.astro";
 const ODD_ONE_OUT_GENERATOR = "src/components/OddOneOutGenerator.tsx";
 const SUDOKU_PAGE = "src/pages/sudoku.astro";
 const SUDOKU_GENERATOR = "src/components/SudokuGenerator.tsx";
+const SUDOKU_PLAY = "src/components/SudokuPlay.tsx";
 const DICTATION_PAGE = "src/pages/dictation.astro";
 const DICTATION_GENERATOR = "src/components/DictationGenerator.tsx";
 const NONOGRAM_PAGE = "src/pages/nonogram.astro";
@@ -276,6 +277,14 @@ void describe("print contract", () => {
   void test("print hides the sudoku controls", () => {
     assert.deepEqual(classNamesContaining(readRepoFile(SUDOKU_GENERATOR), "print:hidden"), []);
     assertCardPageShell(readRepoFile(SUDOKU_GENERATOR));
+  });
+
+  void test("the sudoku game view never prints: its full-screen content is hidden in print (sudoku-on-screen)", () => {
+    // The view renders in a portal outside #worksheet-home, so the shell's print rules do not reach it.
+    const source = readRepoFile(SUDOKU_PLAY);
+    const tag = /<DialogPrimitive\.Content\b[\s\S]*?\n\s*>\n/.exec(source);
+    assert.ok(tag, "the game view content tag is missing");
+    assert.match(tag[0], /\bprint:hidden\b/);
   });
 
   void test("the sudoku choice dialog is hidden in print", () => {

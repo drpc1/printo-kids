@@ -166,3 +166,11 @@ export function checkPlay(state: PlayState, card: SudokuCard): PlayState {
   }
   return { ...state, dirty: false, wrong: [], solved: true, selected: null, tool: null };
 }
+
+/**
+ * True while leaving would lose the child's work: a child cell holds a symbol and the board is not solved. Only then
+ * does leaving the game view ask the parent first (PRD US-43, decision 2026-11-30).
+ */
+export function playInProgress(state: PlayState, card: SudokuCard): boolean {
+  return !state.solved && state.cells.some((value, index) => value !== null && !isGiven(card, index));
+}
