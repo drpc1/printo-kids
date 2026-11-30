@@ -39,13 +39,13 @@ Rodzic przedszkolaka wyczerpał darmowe karty o właściwej skali trudności, a 
 
 ## At a glance
 
-| ID   | Change ID                    | Outcome (user can …)                                                                                                                 | Prerequisites          | PRD refs      | Status      |
-| ---- | ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ | ---------------------- | ------------- | ----------- |
-| S-56 | sudoku-on-screen             | Rodzic otwiera „Rozwiąż na ekranie” na stronie sudoku, a dziecko wstawia kształty stuknięciem, sprawdza ✓ i dostaje pochwałę postaci | —                      | US-43, FR-053 | in-progress |
-| S-57 | sudoku-on-screen-wrong-check | Dziecko po złym sprawdzeniu widzi to, co wybrano po teście z dzieckiem (wskazane złe pola albo sam znak, że coś nie gra)             | S-56                   | US-43, FR-053 | blocked     |
-| S-58 | sudoku-on-screen-parent-view | Rodzic po grze widzi, jak poszło (błędy, gdzie dziecko się myliło), w kształcie wybranym po teście z dzieckiem                       | S-56                   | US-43         | blocked     |
-| S-59 | stryker-m8-on-screen         | Zespół ma logikę gry na ekranie sprawdzoną mutacjami Strykera na zakresie z ryzykiem                                                 | S-56, S-57             | FR-053        | proposed    |
-| S-60 | test-plan-m8                 | Zespół ma test-plan.md zgodny ze stanem po M-8                                                                                       | S-56, S-57, S-58, S-59 | US-43, FR-053 | proposed    |
+| ID   | Change ID                    | Outcome (user can …)                                                                                                                 | Prerequisites          | PRD refs      | Status   |
+| ---- | ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ | ---------------------- | ------------- | -------- |
+| S-56 | sudoku-on-screen             | Rodzic otwiera „Rozwiąż na ekranie” na stronie sudoku, a dziecko wstawia kształty stuknięciem, sprawdza ✓ i dostaje pochwałę postaci | —                      | US-43, FR-053 | done     |
+| S-57 | sudoku-on-screen-wrong-check | Dziecko po złym sprawdzeniu widzi to, co wybrano po teście z dzieckiem (wskazane złe pola albo sam znak, że coś nie gra)             | S-56                   | US-43, FR-053 | blocked  |
+| S-58 | sudoku-on-screen-parent-view | Rodzic po grze widzi, jak poszło (błędy, gdzie dziecko się myliło), w kształcie wybranym po teście z dzieckiem                       | S-56                   | US-43         | blocked  |
+| S-59 | stryker-m8-on-screen         | Zespół ma logikę gry na ekranie sprawdzoną mutacjami Strykera na zakresie z ryzykiem                                                 | S-56, S-57             | FR-053        | proposed |
+| S-60 | test-plan-m8                 | Zespół ma test-plan.md zgodny ze stanem po M-8                                                                                       | S-56, S-57, S-58, S-59 | US-43, FR-053 | proposed |
 
 ## Streams
 
@@ -86,7 +86,7 @@ Brak. Strona sudoku, generator z jedynym rozwiązaniem, kształty i postacie ju�
   - Czy na 4×4 przycisk ma być w ogóle (PRD Open Questions 24)? Startowo jest na każdym rozmiarze; test z dzieckiem może to zmienić. — Owner: user. Block: no.
   - Nazwy nowych pojęć (widok gry, paleta, stempel, szarzenie) w `context/domain/glossary.md` przed kodem (AGENTS.md). — Owner: team. Block: no.
 - **Risk:** Pierwszy kawałek, bo wszystko inne zależy od tego, czy dziecko samo gra na ekranie; jakość wymaga sprawdzenia dotyku na iPhonie (Safari, Chrome, Brave) i tablecie z Androidem, nie tylko w emulacji.
-- **Status:** in-progress
+- **Status:** done
 
 ### S-57: Co dziecko widzi po złym sprawdzeniu
 
@@ -201,6 +201,7 @@ Kolorowanki oraz działania na liczbach z dopiskiem waluty zostają poza tą lis
 
 ## Done
 
+- **S-56: Rodzic generuje kartę sudoku i stuka „Rozwiąż na ekranie” obok Drukuj; dziecko widzi tę samą planszę na całym ekranie bez tekstu, wstawia symbole na dwa sposoby naraz (symbol, potem pola, albo pole, potem symbol), gumka czyści, wykorzystane symbole szarzeją, ✓ jest aktywny przy pełnej planszy, po złym sprawdzeniu widać startowy wariant (ramka na złych polach, bez dobrej odpowiedzi), po dobrym postać wskakuje na planszę, a potem jest nowa plansza. Rodzic wychodzi strzałką w rogu albo Wstecz, a gdy gra trwa, okienko pyta, czy wyjść; gra niczego nie zapisuje, a druk się nie zmienia. „Jak to działa” wspomina o tym w wierszu sudoku.** — Archived 2026-11-30 → `context/archive/2026-11-29-sudoku-on-screen/`. Lesson: —.
 - **S-53: Rodzic otwiera „Jak to działa” i szybko znajduje opis właściwej karty, choć kart jest 16; zasada profilu, poziomów i postaci zostaje na górze, a każda karta jest zwijanym wierszem z opisem, poziomami i linkiem do generatora.** — Archived 2026-11-24 → `context/archive/2026-11-23-how-it-works-m7/`. Lesson: —.
 - **S-50: Zespół uruchamia Strykera na zakresach z ryzykiem z M-7 (generatory i reguły jednoznaczności kart kodowania i trzech nowych kart, a dla filtra tylko jego logikę, jeśli ją ma) i przegląda ocalałe mutanty pojedynczo (AGENTS.md, „Mutation testing”).** — Archived 2026-11-23 → `context/archive/2026-11-23-stryker-m7-cards/`. Lesson: —.
 - **S-54: Rodzic wybiera obiekty i postacie kolejnej pory roku (np. wiosny) w jej oknie dat na kartach z szablonów i przy poleceniu, tak jak świąteczne z M-6, i drukuje kartę jako jedną stronę A4.** — Archived 2026-11-23 → `context/archive/2026-11-22-seasons-objects-characters/`. Lesson: —.
