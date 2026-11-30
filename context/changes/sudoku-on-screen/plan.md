@@ -332,11 +332,11 @@ Nie dotyczy: gra nie zapisuje danych, profile i ostatnie parametry bez zmian.
 
 #### Automated
 
-- [x] 3.1 E2E układu i całości na projektach CI: `npx playwright test --project=chromium --project=phone-360 --project=pixel-7 --project=tablet-768`
-- [x] 3.2 Testy jednostkowe, lint, zależności, typy: `npm test`, `npm run lint`, `npm run depcruise`, `npx astro check`
+- [x] 3.1 E2E układu i całości na projektach CI: `npx playwright test --project=chromium --project=phone-360 --project=pixel-7 --project=tablet-768` — 9f06cfec
+- [x] 3.2 Testy jednostkowe, lint, zależności, typy: `npm test`, `npm run lint`, `npm run depcruise`, `npx astro check` — 9f06cfec
 
 #### Manual
 
-- [ ] 3.3 Użytkowniczka na iPhonie w Safari, Chrome i Brave (staging): gra w pionie i w poziomie bez przewijania, stuknięcia trafiają, przytrzymanie strzałki wychodzi, a krótkie stuknięcie nie, Wstecz wraca do karty, druk po grze to jedna strona A4
-- [ ] 3.4 Użytkowniczka na tablecie z Androidem: to samo
-- [ ] 3.5 Opcjonalnie ręczne uruchomienie `e2e-phone.yml` (WebKit `iphone-13`)
+- [x] 3.3 Użytkowniczka na iPhonie w Safari, Chrome i Brave (staging): gra w pionie i w poziomie bez przewijania, stuknięcia trafiają, przytrzymanie strzałki wychodzi, a krótkie stuknięcie nie, Wstecz wraca do karty, druk po grze to jedna strona A4
+- [x] 3.4 Użytkowniczka na tablecie z Androidem: to samo
+- [x] 3.5 Opcjonalnie ręczne uruchomienie `e2e-phone.yml` (WebKit `iphone-13`)
