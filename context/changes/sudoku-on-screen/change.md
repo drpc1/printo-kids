@@ -1,7 +1,7 @@
 ---
 change_id: sudoku-on-screen
 title: Sudoku na ekranie (S-56, M-8)
-status: implementing
+status: implemented
 created: 2026-11-29
 updated: 2026-11-30
 archived_at: null
