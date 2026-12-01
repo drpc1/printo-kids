@@ -424,9 +424,16 @@ const client = String.raw`
     renderTools();
   }
 
-  // Kształt, którego na planszy jest już tyle, ile ma rząd, szarzeje (dalej da się go użyć).
+  // Kształt, którego na planszy jest już tyle, ile ma rząd, szarzeje i nie da się go wybrać (wersja 3).
+  function isUsedUp(value) {
+    if (value === "eraser") return false;
+    var n = currentBoard().size;
+    return store.game.cells.filter(function (cell) { return String(cell) === String(value); }).length >= n;
+  }
+
   function renderTools() {
     var n = currentBoard().size, cells = store.game.cells;
+    if (tool !== null && isUsedUp(tool)) tool = null;
     var buttons = $("palette").querySelectorAll(".tool");
     for (var i = 0; i < buttons.length; i += 1) {
       var value = buttons[i].dataset.tool;
@@ -434,6 +441,7 @@ const client = String.raw`
       if (value !== "eraser") {
         var used = cells.filter(function (cell) { return String(cell) === value; }).length;
         buttons[i].classList.toggle("used", used >= n);
+        buttons[i].disabled = used >= n;
       }
     }
     var sel = $("sel");
@@ -487,6 +495,7 @@ const client = String.raw`
   function tapTool(value) {
     if (store.game.solved) return;
     var picked = value === "eraser" ? "eraser" : Number(value);
+    if (isUsedUp(picked)) return;
     if (selected !== null && tool === null) {
       var at = selected;
       selected = null;
@@ -676,7 +685,7 @@ const client = String.raw`
     if (event.key >= "1" && event.key <= String(n)) {
       // Na klawiaturze cyfra wstawia kształt w pole pod kursorem.
       var entry = paletteOrder(currentCard())[digit - 1];
-      if (selected !== null && currentCard().g[selected] < 0) setCell(selected, entry.symbol);
+      if (selected !== null && currentCard().g[selected] < 0 && !isUsedUp(entry.symbol)) setCell(selected, entry.symbol);
     } else if (event.key === "Backspace" || event.key === "Delete" || event.key === "0") {
       if (selected !== null && currentCard().g[selected] < 0) setCell(selected, -1);
     } else if (event.key === " " && selected !== null) {

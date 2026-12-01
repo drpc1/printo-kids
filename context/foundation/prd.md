@@ -774,7 +774,7 @@ Dodane 2026-11-29 (M-8; framing `context/changes/interactive-cards-sudoku/frame.
 - Rodzic wychodzi z widoku strzałką do tyłu w lewym górnym rogu albo Wstecz przeglądarki (także gestem wstecz). Gdy gra trwa (dziecko wstawiło coś na planszę i jej nie rozwiązało), oba wyjścia pytają rodzica w okienku „Gra trwa. Wyjść?” z dużym „Zostań” i mniejszym „Wyjdź”, żeby dziecko nie wyszło przypadkiem; przy pustej albo rozwiązanej planszy wychodzą od razu. Okienko jest jedynym tekstem widoku gry, bo czyta je rodzic (decyzja 2026-11-30, wcześniej przytrzymanie przycisku ok. 1 s, które rodzicowi wydało się nieintuicyjne). Po wyjściu strona pokazuje tę samą kartę, a Drukuj działa jak dotąd.
 - Pola podane wyglądają inaczej niż pola dziecka (szare tło) i nie da się ich zmienić.
 - Wstawianie działa na dwa sposoby naraz, bez przełącznika: symbol z palety, a potem stuknięcia w pola („stempel”; ponowne stuknięcie tym samym symbolem czyści pole, ponowne stuknięcie symbolu w palecie wyłącza stempel), albo pole, a potem symbol. Gumka działa tak samo i czyści pole. Nie ma przeciągania (decyzja 2026-11-29 po makiecie).
-- Symbol, którego na planszy jest już tyle, ile ma rząd, szarzeje w palecie; dalej da się go wstawić (decyzja 2026-11-29 po makiecie).
+- Symbol, którego na planszy jest już tyle, ile ma rząd, szarzeje w palecie i nie da się go wybrać; aktywny stempel takiego symbolu wyłącza się sam, a gumka i czyszczenie pola zwalniają symbol (decyzja 2026-12-01 po teście z dzieckiem na poziomie łatwym; wcześniej dało się go wstawić).
 - Na komputerze działa też klawiatura: strzałki wybierają pole, cyfry 1–N wstawiają symbol w kolejności palety, Backspace czyści pole, Enter sprawdza.
 - W trakcie gry karta nie mówi, czy pole jest dobre. Przycisk ✓ jest aktywny, gdy plansza jest pełna, a po sprawdzeniu dopiero po zmianie planszy. Sprawdzenie porównuje planszę z jedynym rozwiązaniem karty (US-12, US-13); sprawdzania samego, bez przycisku, nie ma (decyzja 2026-11-29 po makiecie).
 - Po złym sprawdzeniu karta pokazuje bez słów, że coś nie gra, i nie zdradza dobrej odpowiedzi. Czy wskazuje złe pola, rozstrzyga test z dzieckiem (Open Questions 23).
@@ -1465,7 +1465,7 @@ Zasady wspólne dla kart na ekranie:
 - Postać pojawia się przy pochwale, nie przez całą grę.
 - Gra nie zapisuje niczego w profilu ani na urządzeniu (Open Questions 25).
 
-Sudoku na ekranie (US-43): plansza to karta z paska strony sudoku, `givens` i `solution` z `generateSudokuCard`; sprawdzenie porównuje pola dziecka z jedynym rozwiązaniem. Paleta ma symbole karty w kolejności ramki „Użyj:” (kształty w kolejności katalogu, cyfry rosnąco) i gumkę. Symbol szarzeje, gdy na planszy (podane pola razem z polami dziecka) jest go tyle, ile pól ma rząd. Pole na telefonie ma bok co najmniej ok. 38 px na 9×9 i ok. 85 px na 4×4, a przycisk palety co najmniej 56 px (wartości z makiety, startowe).
+Sudoku na ekranie (US-43): plansza to karta z paska strony sudoku, `givens` i `solution` z `generateSudokuCard`; sprawdzenie porównuje pola dziecka z jedynym rozwiązaniem. Paleta ma symbole karty w kolejności ramki „Użyj:” (kształty w kolejności katalogu, cyfry rosnąco) i gumkę. Symbol szarzeje i jest nieaktywny, gdy na planszy (podane pola razem z polami dziecka) jest go tyle, ile pól ma rząd. Pole na telefonie ma bok co najmniej ok. 38 px na 9×9 i ok. 85 px na 4×4, a przycisk palety co najmniej 56 px (wartości z makiety, startowe).
 
 ## Access Control
 

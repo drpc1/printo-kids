@@ -57,8 +57,10 @@ function filled(c: SudokuCard, wrongAt: readonly number[] = []): PlayState {
   let state = startPlay(c);
   for (const index of blanks(c)) {
     const value = wrongAt.includes(index) ? (solution[index] + 1) % c.size : solution[index];
-    state = tapCell(tapTool(state, c, value), c, index).state;
-    state = tapTool(state, c, value);
+    // Written straight into the cells: a wrong symbol may already be used up, and the palette would refuse it.
+    const cells = [...state.cells];
+    cells[index] = value;
+    state = { ...state, cells, dirty: true };
   }
   return state;
 }
@@ -78,19 +80,27 @@ void describe("sudoku game rules", () => {
   });
 
   void test("a stamp fills every tapped cell, the same symbol again clears it, and tapping it in the palette turns it off", () => {
-    const [a, b] = blanks(FOUR);
-    let state = tapTool(startPlay(FOUR), FOUR, 2);
-    assert.equal(state.tool, 2);
-    state = tapCell(state, FOUR, a).state;
-    state = tapCell(state, FOUR, b).state;
-    assert.equal(state.cells[a], 2);
-    assert.equal(state.cells[b], 2);
-    state = tapCell(state, FOUR, a).state;
+    // Symbol 3 has two givens on this 6×6 card, so a stamp of it can fill two cells before it is used up.
+    const [a, b] = blanks(SIX_DIGITS);
+    const six = SIX_DIGITS;
+    const symbol = Array.from({ length: six.size }, (_, i) => i).findIndex(
+      (i) =>
+        !sudokuUsedSymbols(startPlay(six), six).has(i) &&
+        six.givens.flat().filter((v) => v === i).length <= six.size - 3,
+    );
+    assert.ok(symbol >= 0);
+    let state = tapTool(startPlay(six), six, symbol);
+    assert.equal(state.tool, symbol);
+    state = tapCell(state, six, a).state;
+    state = tapCell(state, six, b).state;
+    assert.equal(state.cells[a], symbol);
+    assert.equal(state.cells[b], symbol);
+    state = tapCell(state, six, a).state;
     assert.equal(state.cells[a], null);
-    state = tapTool(state, FOUR, 2);
+    state = tapTool(state, six, symbol);
     assert.equal(state.tool, null);
-    state = tapCell(state, FOUR, b).state;
-    assert.equal(state.cells[b], 2, "with no stamp a tap only selects the cell");
+    state = tapCell(state, six, b).state;
+    assert.equal(state.cells[b], symbol, "with no stamp a tap only selects the cell");
     assert.equal(state.selected, b);
   });
 
@@ -145,16 +155,33 @@ void describe("sudoku game rules", () => {
     for (const symbol of [0, 1, 2, 3]) {
       assert.equal(sudokuUsedSymbols(start, FOUR).has(symbol), (counts.get(symbol) ?? 0) >= 4);
     }
-    // Filling every blank with one symbol makes it used even though most of those cells are wrong; it stays usable.
+    // Filling every blank with one symbol makes it used even though most of those cells are wrong.
     let state = tapTool(start, FOUR, 0);
     for (const index of blanks(FOUR)) {
       state = tapCell(state, FOUR, index).state;
     }
     assert.ok(sudokuUsedSymbols(state, FOUR).has(0));
+    assert.equal(state.tool, null, "the stamp turns itself off once its symbol is used up");
+  });
+
+  void test("a used symbol cannot be picked, typed or stamped until a cell holding it is cleared", () => {
     const [a] = blanks(FOUR);
-    state = tapCell(state, FOUR, a).state; // clears (same symbol)
-    state = tapCell(state, FOUR, a).state; // a used symbol still stamps
-    assert.equal(state.cells[a], 0);
+    const cells = [...startPlay(FOUR).cells];
+    cells[a] = 0; // symbol 0 has three givens, so one more uses it up
+    let state: PlayState = { ...startPlay(FOUR), cells };
+    assert.ok(sudokuUsedSymbols(state, FOUR).has(0));
+    assert.equal(tapTool(state, FOUR, 0), state, "the palette ignores a used symbol");
+    const [, b] = blanks(FOUR);
+    const cursor: PlayState = { ...state, selected: b };
+    assert.equal(
+      pressKey(cursor, FOUR, String(sudokuPaletteOrder(FOUR).indexOf(0) + 1)),
+      cursor,
+      "its digit key does nothing",
+    );
+    // Clearing the cell frees the symbol again.
+    state = tapCell(tapTool(state, FOUR, "eraser"), FOUR, a).state;
+    assert.equal(sudokuUsedSymbols(state, FOUR).has(0), false);
+    assert.equal(tapTool(state, FOUR, 0).tool, 0);
   });
 
   void test("the check is ready only on a full board and again only after the board changes", () => {
@@ -220,9 +247,11 @@ void describe("sudoku game rules", () => {
     const [blank] = blanks(FOUR);
     const palette = sudokuPaletteOrder(FOUR);
     state = { ...startPlay(FOUR), selected: blank };
-    state = pressKey(state, FOUR, "2");
-    assert.equal(state.cells[blank], palette[1]);
-    assert.equal(pressKey(state, FOUR, "5").cells[blank], palette[1], "a digit past the palette does nothing");
+    // Symbol 2 is used up on this card from the start, so the digit that names it does nothing.
+    const free = palette.findIndex((symbol) => !sudokuUsedSymbols(state, FOUR).has(symbol));
+    state = pressKey(state, FOUR, String(free + 1));
+    assert.equal(state.cells[blank], palette[free]);
+    assert.equal(pressKey(state, FOUR, "5").cells[blank], palette[free], "a digit past the palette does nothing");
     assert.equal(pressKey(state, FOUR, "Backspace").cells[blank], null);
   });
   void test("an arrow with a stamp on hands the board to the keyboard: the stamp turns off, so stamp and cursor never mix", () => {
@@ -231,8 +260,8 @@ void describe("sudoku game rules", () => {
     assert.equal(state.tool, null);
     assert.equal(state.selected, 0);
     const [blank] = blanks(FOUR);
-    state = tapTool({ ...state, selected: blank }, FOUR, 2);
-    assert.equal(state.cells[blank], 2, "the palette then fills the cursor cell");
+    state = tapTool({ ...state, selected: blank }, FOUR, 3);
+    assert.equal(state.cells[blank], 3, "the palette then fills the cursor cell");
   });
 
   void test("a palette tap while the cursor stands on a given cell turns the stamp on instead of being lost", () => {
@@ -273,7 +302,7 @@ void describe("sudoku game rules", () => {
     const [a] = blanks(FOUR);
     const placed = tapCell(tapTool(start, FOUR, 0), FOUR, a).state;
     assert.equal(playInProgress(placed, FOUR), true);
-    const cleared = tapCell(placed, FOUR, a).state;
+    const cleared = tapCell(tapTool(placed, FOUR, "eraser"), FOUR, a).state; // placing the last 0 used the stamp up
     assert.equal(playInProgress(cleared, FOUR), false, "clearing every child cell ends it");
     assert.equal(
       playInProgress(pressKey(filled(FOUR), FOUR, "Enter"), FOUR),

@@ -248,7 +248,7 @@ export function SudokuPlay({
                   symbol={symbol}
                   active={playState.tool === symbol}
                   used={used.has(symbol)}
-                  disabled={playState.solved}
+                  disabled={playState.solved || used.has(symbol)}
                   onPress={() => {
                     handleTool(symbol);
                   }}
