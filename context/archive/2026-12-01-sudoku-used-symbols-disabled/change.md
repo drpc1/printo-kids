@@ -1,10 +1,10 @@
 ---
 change_id: sudoku-used-symbols-disabled
 title: Wykorzystany symbol w sudoku na ekranie jest nieaktywny
-status: impl_reviewed
+status: archived
 created: 2026-12-01
-updated: 2026-12-01
-archived_at: null
+updated: 2026-12-02
+archived_at: 2026-12-02T13:33:13Z
 ---
 
 ## Notes
