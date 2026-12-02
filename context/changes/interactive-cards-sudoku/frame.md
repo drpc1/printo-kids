@@ -105,7 +105,7 @@ Klikalna makieta: `mockup.mts` w tym folderze generuje `public/mockup-sudoku.htm
 - **Postać w trakcie gry** na komputerze wygląda głupio i nie wiadomo, po co jest; na telefonie trochę lepiej. Wersja 2 pokazuje ją domyślnie tylko przy pochwale.
 - **Sprawdzanie** tylko przyciskiem ✓ (wariant „samo” odpadł).
 - **Wstawianie** na oba sposoby naraz, bez wyboru: kształt, potem pola („stempel”) albo pole, potem kształt.
-- **Wykorzystany kształt szarzeje** w palecie, gdy na planszy jest go już tyle, ile ma rząd. Dalej da się go użyć: szarość podpowiada, a nie blokuje.
+- **Wykorzystany kształt szarzeje** w palecie, gdy na planszy jest go już tyle, ile ma rząd. Od wersji 3 (test z dzieckiem na poziomie łatwym, 2026-12-01) nie da się go wybrać: przycisk jest nieaktywny, a aktywny stempel wykorzystanego kształtu wyłącza się sam.
 - **Kolory** zostają opcją, domyślnie wyłączone, jak na karcie do druku.
 - **Po złym sprawdzeniu:** bez zdania, więc rozstrzyga test z dzieckiem.
 

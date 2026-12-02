@@ -71,7 +71,7 @@ export function tapCell(state: PlayState, card: SudokuCard, index: number): { st
     return { state: setCell(state, card, index, null), given: false };
   }
   const value = state.cells[index] === state.tool ? null : state.tool;
-  return { state: setCell(state, card, index, value), given: false };
+  return { state: releaseUsedStamp(setCell(state, card, index, value), card), given: false };
 }
 
 /**
@@ -80,7 +80,7 @@ export function tapCell(state: PlayState, card: SudokuCard, index: number): { st
  * cursor on a given cell does not swallow the tap.
  */
 export function tapTool(state: PlayState, card: SudokuCard, value: PlayTool): PlayState {
-  if (state.solved) {
+  if (state.solved || (value !== "eraser" && sudokuUsedSymbols(state, card).has(value))) {
     return state;
   }
   if (state.selected !== null && state.tool === null && !isGiven(card, state.selected)) {
@@ -131,12 +131,17 @@ export function pressKey(state: PlayState, card: SudokuCard, key: string): PlayS
   }
   if (/^[1-9]$/.test(key)) {
     const symbol = sudokuPaletteOrder(card)[Number(key) - 1] as number | undefined;
-    return symbol === undefined ? state : setCell(state, card, state.selected, symbol);
+    return symbol === undefined || sudokuUsedSymbols(state, card).has(symbol)
+      ? state
+      : setCell(state, card, state.selected, symbol);
   }
   return state;
 }
 
-/** Symbols the board holds a row's worth of (givens and child cells, wrong ones too). They stay usable. */
+/**
+ * Symbols the board holds a row's worth of (givens and child cells, wrong ones too). The palette greys them out and
+ * they cannot be picked until the child clears a cell that holds one (decision 2026-12-01, test with a child).
+ */
 export function sudokuUsedSymbols(state: PlayState, card: SudokuCard): ReadonlySet<number> {
   const counts = new Map<number, number>();
   for (const value of state.cells) {
@@ -145,6 +150,14 @@ export function sudokuUsedSymbols(state: PlayState, card: SudokuCard): ReadonlyS
     }
   }
   return new Set([...counts].filter(([, count]) => count >= card.size).map(([symbol]) => symbol));
+}
+
+/** A stamp whose symbol the last write used up turns itself off. */
+function releaseUsedStamp(state: PlayState, card: SudokuCard): PlayState {
+  if (typeof state.tool === "number" && sudokuUsedSymbols(state, card).has(state.tool)) {
+    return { ...state, tool: null };
+  }
+  return state;
 }
 
 /** The check button is on for a full board that changed since the last check. */

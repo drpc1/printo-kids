@@ -83,24 +83,30 @@ function solve4(givens: readonly (number | null)[]): number[] {
   return cells;
 }
 
-/** Fills every blank with the solution by stamp, putting `wrongAt` one symbol off. */
+/**
+ * Fills every blank with the solution by stamp. `swap` puts the symbols of two blanks the wrong way round: a used-up
+ * symbol cannot be picked, so a full board always holds each symbol a row's worth of times and a wrong one is a swap.
+ */
 async function fillByStamp(
   page: Page,
-  wrongAt: readonly number[] = [],
+  swap: readonly [number, number] | null = null,
 ): Promise<{ solution: number[]; blanks: number[] }> {
   const givens = await readGivens(page);
   const solution = solve4(givens);
   const blanks = givens.flatMap((value, index) => (value === null ? [index] : []));
   for (let symbol = 0; symbol < 4; symbol += 1) {
     const targets = blanks.filter(
-      (index) => (wrongAt.includes(index) ? (solution[index] + 1) % 4 : solution[index]) === symbol,
+      (index) => (!swap?.includes(index) ? solution[index] : solution[swap[swap[0] === index ? 1 : 0]]) === symbol,
     );
     if (targets.length === 0) continue;
     await palette(page, symbol).click();
     for (const index of targets) {
       await cell(page, index).click();
     }
-    await palette(page, symbol).click();
+    // A symbol used up by the last cell switches its own stamp off and its button off with it.
+    if ((await palette(page, symbol).getAttribute("aria-pressed")) === "true") {
+      await palette(page, symbol).click();
+    }
   }
   return { solution, blanks };
 }
@@ -130,25 +136,36 @@ test("the game view covers the page, keeps given cells, marks a wrong check and 
   const givens = await readGivens(page);
   const given = givens.findIndex((value) => value !== null);
   const givenSymbol = givens[given] ?? 0;
-  await palette(page, (givenSymbol + 1) % 4).click();
+  // A symbol the card already shows a row's worth of cannot be picked; stamp one that can.
+  const other = game(page).locator("button[data-symbol]:not([disabled])").first();
+  await other.click();
   await cell(page, given).click();
   await expect(cell(page, given)).toHaveAttribute("data-symbol", String(givenSymbol));
-  await palette(page, (givenSymbol + 1) % 4).click();
+  await other.click();
 
   const check = game(page).getByRole("button", { name: "Sprawdź" });
   await expect(check).toBeDisabled();
   const blanks = givens.flatMap((value, index) => (value === null ? [index] : []));
+  const solution0 = solve4(givens);
   const wrongCell = blanks[0];
-  const { solution } = await fillByStamp(page, [wrongCell]);
+  const partner = blanks.find((index) => solution0[index] !== solution0[wrongCell]);
+  expect(partner).toBeDefined();
+  const swapWith = partner ?? wrongCell;
+  const { solution } = await fillByStamp(page, [wrongCell, swapWith]);
   await expect(check).toBeEnabled();
   await check.click();
-  await expect(game(page).locator("[data-wrong]")).toHaveCount(1);
+  await expect(game(page).locator("[data-wrong]")).toHaveCount(2);
   await expect(cell(page, wrongCell)).toHaveAttribute("data-wrong", "true");
   await expect(cell(page, wrongCell).locator("[data-wrong-mark]")).toHaveCount(1);
   await expect(check).toBeDisabled();
 
+  // The symbol this cell needs sits in the partner cell, so the partner is cleared first.
+  await cell(page, swapWith).click();
+  await game(page).getByRole("button", { name: /gumka/i }).click();
   await cell(page, wrongCell).click();
   await palette(page, solution[wrongCell]).click();
+  await cell(page, swapWith).click();
+  await palette(page, solution[swapWith]).click();
   await expect(game(page).locator("[data-wrong]")).toHaveCount(0);
   await expect(check).toBeEnabled();
   await check.click();
@@ -228,13 +245,15 @@ test("leaving: the arrow leaves an empty board at once; during a game the arrow 
   await openGame(page);
   const blank = (await readGivens(page)).findIndex((value) => value === null);
   await cell(page, blank).click();
-  await palette(page, 0).click();
+  const pick = game(page).locator("button[data-symbol]:not([disabled])").first();
+  const picked = await pick.getAttribute("data-symbol");
+  await pick.click();
   await game(page).getByRole("button", { name: "Wyjdź" }).click();
   const ask = page.getByRole("dialog", { name: "Gra trwa. Wyjść?" });
   await expect(ask).toBeVisible();
   await ask.getByRole("button", { name: "Zostań" }).click();
   await expect(ask).toHaveCount(0);
-  await expect(cell(page, blank)).toHaveAttribute("data-symbol", "0");
+  await expect(cell(page, blank)).toHaveAttribute("data-symbol", picked ?? "");
 
   await page.goBack();
   await expect(ask).toBeVisible();
