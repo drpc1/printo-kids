@@ -341,7 +341,7 @@ function PaletteButton({
         "play-wide:size-[clamp(56px,13vh,80px)] size-[clamp(56px,calc((100vw_-_12px_-_(var(--tools)_-_1)_*_8px)_/_var(--tools)),88px)]",
         "focus-visible:ring-ring/50 focus-visible:ring-[3px] disabled:opacity-40",
         active && "border-primary ring-primary/40 scale-105 ring-4",
-        used && "scale-90 border-dashed bg-transparent disabled:opacity-100 [&>*]:opacity-25",
+        used && "border-dashed bg-transparent disabled:opacity-100 [&>*]:opacity-25",
       )}
     >
       {children}
