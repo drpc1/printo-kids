@@ -178,12 +178,12 @@ Układ na urządzeniach i opis dla rodzica.
 
 #### Automated
 
-- [x] 1.1 Testy, lint, astro check i depcruise zielone
-- [x] 1.2 E2E sudoku na ekranie bez zmian zielone
+- [x] 1.1 Testy, lint, astro check i depcruise zielone — 3f35446d
+- [x] 1.2 E2E sudoku na ekranie bez zmian zielone — 3f35446d
 
 #### Manual
 
-- [x] 1.3 Sudoku na ekranie działa jak przed zmianą
+- [x] 1.3 Sudoku na ekranie działa jak przed zmianą — 3f35446d
 
 ### Phase 2: Reguły i widok gry „Kto ma więcej”
 

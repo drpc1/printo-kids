@@ -13,7 +13,7 @@ export const GAME_KEYS = new Set(["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDo
  * Marks the history entry the game view adds, so Back closes the view instead of leaving the page. The value is a token
  * of this opening: an entry left marked by an earlier visit (a reload during a game) is not mistaken for this one.
  */
-const HISTORY_MARK = "sudokuPlay";
+const HISTORY_MARK = "playView";
 
 /**
  * The shell of a game view (PRD US-43..48, Business Logic "Karty na ekranie"): the full-screen dialog with the exit
@@ -25,6 +25,9 @@ const HISTORY_MARK = "sudokuPlay";
  * - while a game is in progress the arrow and Back ask the parent first ("Gra trwa. Wyjść?"); an empty or solved
  *   board leaves at once;
  * - `closed` (the page has no card to show any more) leaves at once.
+ *
+ * One mount per opening: the history entry is added once on mount and `leavingRef` is never reset, so the parent must
+ * unmount the shell after `onClose` (and mount a fresh one to open again), as `SudokuPlay` does.
  */
 export function PlayShell({
   title,
