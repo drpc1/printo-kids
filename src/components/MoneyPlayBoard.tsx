@@ -9,8 +9,8 @@ import { cn } from "@/lib/utils";
 
 /** Width of the board in sheet units (mm of the printed card): the piles and the sign field between them. */
 const BOARD_WIDTH = MONEY_SHEET.pageWidth - 2 * MONEY_SHEET.inset;
-/** The sign field is larger than the printed square, so a finger hits it on a phone (about 70 px at 360 px). */
-const SIGN_FIELD = 40;
+/** The sign field is larger than the printed square, so a finger hits it on a phone (about 75 px at 360 px). */
+const SIGN_FIELD = 43;
 const ROW_HEIGHT = 45;
 const ROW_GAP = 5;
 const SIGN_STROKE = 5;
