@@ -1,10 +1,10 @@
 ---
 change_id: compare-on-screen
 title: Karta „Kto ma więcej” rozwiązywana na ekranie (S-61)
-status: impl_reviewed
+status: archived
 created: 2026-12-02
 updated: 2026-12-03
-archived_at: null
+archived_at: 2026-12-03T14:40:18Z
 ---
 
 ## Notes
