@@ -189,13 +189,13 @@ Układ na urządzeniach i opis dla rodzica.
 
 #### Automated
 
-- [ ] 2.1 Testy reguł money/play zielone
-- [ ] 2.2 Lint, astro check, depcruise i build zielone
-- [ ] 2.3 E2E money-on-screen zielone
+- [x] 2.1 Testy reguł money/play zielone
+- [x] 2.2 Lint, astro check, depcruise i build zielone
+- [x] 2.3 E2E money-on-screen zielone
 
 #### Manual
 
-- [ ] 2.4 Przepływ dziecka na telefonie działa
+- [x] 2.4 Przepływ dziecka na telefonie działa
 
 ### Phase 3: Układ, „Jak to działa”, domknięcie
 

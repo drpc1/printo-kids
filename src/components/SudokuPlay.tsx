@@ -67,6 +67,7 @@ export function SudokuPlay({
         onClose={onClose}
         onNext={onNewBoard}
         onGameKey={() => undefined}
+        boardAspect={1}
         board={null}
         controls={null}
         action={null}
@@ -126,6 +127,7 @@ export function SudokuPlay({
       onClose={onClose}
       onNext={onNewBoard}
       onGameKey={handleKeyDown}
+      boardAspect={1}
       board={
         <SudokuPlayBoard card={playCard} state={playState} colors={shapeColors} flash={flash} onCell={handleCell} />
       }

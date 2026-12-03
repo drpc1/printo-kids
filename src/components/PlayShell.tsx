@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from "react";
 import { ArrowRight } from "lucide-react";
 import { Dialog as DialogPrimitive } from "radix-ui";
 import { RoundButton } from "@/components/PlayControls";
@@ -41,6 +41,7 @@ export function PlayShell({
   onNext,
   onGameKey,
   board,
+  boardAspect,
   controls,
   action,
 }: {
@@ -66,6 +67,11 @@ export function PlayShell({
   onGameKey: (event: KeyboardEvent<HTMLDivElement>) => void;
   /** The board; the praise is laid over it. */
   board: ReactNode;
+  /**
+   * Width over height of the board. Landscape sizes the board's cell to it, keeps the board in the middle of the screen
+   * and centers the controls in the free space to the right of the board.
+   */
+  boardAspect: number;
   /** The controls panel (palette, buttons) shown above `action`. */
   controls: ReactNode;
   /** The card's check button, shown until the card is solved. */
@@ -173,20 +179,31 @@ export function PlayShell({
             "bg-background fixed inset-0 z-50 grid touch-manipulation gap-2 overscroll-none outline-none select-none [-webkit-touch-callout:none] print:hidden",
             "pt-[max(6px,env(safe-area-inset-top))] pr-[max(6px,env(safe-area-inset-right))] pb-[max(6px,env(safe-area-inset-bottom))] pl-[max(6px,env(safe-area-inset-left))]",
             "grid-cols-[minmax(0,1fr)] grid-rows-[auto_minmax(0,1fr)_auto]",
-            "play-wide:grid-cols-[auto_minmax(0,1fr)_auto] play-wide:grid-rows-[minmax(0,1fr)]",
+            "play-wide:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] play-wide:grid-rows-[minmax(0,1fr)]",
           )}
         >
           <DialogPrimitive.Title className={cn("sr-only")}>{title}</DialogPrimitive.Title>
-          <div className={cn("self-start justify-self-start")}>
+          <div
+            className={cn(
+              "self-start justify-self-start",
+              "play-wide:absolute play-wide:top-[max(6px,env(safe-area-inset-top))] play-wide:left-[max(6px,env(safe-area-inset-left))]",
+            )}
+          >
             <PlayExitButton onExit={handleExit} />
           </div>
-          <div className={cn("[container-type:size] relative min-h-0 min-w-0")}>
+          <div
+            style={{ "--board-aspect": boardAspect } as CSSProperties}
+            className={cn(
+              "[container-type:size] relative min-h-0 min-w-0",
+              "play-wide:aspect-(--board-aspect) play-wide:col-start-2 play-wide:h-full",
+            )}
+          >
             {board}
             {praise ? <Praise characterSrc={characterSrc} /> : null}
           </div>
           <div
             className={cn(
-              "play-wide:max-w-[min(40vw,30rem)] play-wide:self-center flex flex-col items-center justify-center gap-3",
+              "play-wide:col-start-3 play-wide:max-w-full play-wide:self-center play-wide:justify-self-center flex flex-col items-center justify-center gap-3",
             )}
           >
             {controls}

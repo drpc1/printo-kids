@@ -6,14 +6,16 @@ import { SettingToggle } from "@/components/SettingToggle";
 import { PlainInstruction } from "@/components/PlainInstruction";
 import { CharacterInstruction } from "@/components/SpeechBand";
 import { CardPage } from "@/components/CardPage";
+import { MoneyPile } from "@/components/MoneyPile";
+import { MoneyPlay } from "@/components/MoneyPlay";
 import { useCardPage } from "@/hooks/useCardPage";
 import { useCardSettings } from "@/hooks/useCardSettings";
 import type { MoneySettings } from "@/lib/card-settings";
-import { moneyImage, moneyImagePaths } from "@/lib/money/colors";
-import { MONEY_CURRENCIES, moneyCurrencyById, type MoneyCurrencyId } from "@/lib/money/currencies";
+import { moneyImagePaths } from "@/lib/money/colors";
+import { MONEY_CURRENCIES, type MoneyCurrencyId } from "@/lib/money/currencies";
 import { moneyEngine, moneySpec } from "@/lib/money/engine";
 import type { MoneyCard } from "@/lib/money/generate";
-import { layoutMoneySheet, layoutPile, type MoneyPileArea } from "@/lib/money/layout";
+import { layoutMoneySheet } from "@/lib/money/layout";
 import { moneyLevelById, moneyLevels, type MoneyLevelId } from "@/lib/money/levels";
 import { MONEY_SHEET } from "@/lib/money/sheet";
 import { moneyPlainInstruction } from "@/lib/sheet/card-instructions";
@@ -45,6 +47,7 @@ export default function MoneyGenerator() {
   const { profiles, activeId, ask, waitingForChild } = visit;
   const [levelOpen, setLevelOpen] = useState(false);
   const [currencyOpen, setCurrencyOpen] = useState(false);
+  const [playing, setPlaying] = useState(false);
   const [sheet, setSheet] = useState<SheetState<MoneyCard>>({ kind: "idle", failure: null });
   const memory = useCardSettings("pieniadze", visit, handleProfileSwitch);
   const { level: levelId, currency, colors } = memory.settings;
@@ -129,50 +132,67 @@ export default function MoneyGenerator() {
   );
 
   return (
-    <CardPage
-      profiles={profiles}
-      activeId={activeId}
-      ask={ask}
-      waitingForChild={waitingForChild}
-      barCharacter={bar.character}
-      corner={memory.corner}
-      newProfileCards={memory.newProfileCards}
-      note={memory.note ?? favorite.note}
-      sheetShown={view.kind !== "idle"}
-      generateFailed={view.failure !== null}
-      failedText={
-        view.failure === null
-          ? undefined
-          : failureReason(view.failure, { levelLabel: moneyLevelById(levelId, currency).label })
-      }
-      onGenerate={handleGenerate}
-      printDisabled={view.kind !== "showing"}
-      printedBefore={view.printed}
-      onRegenerate={handleGenerate}
-      onPrinted={() => {
-        setSheet(markPrinted);
-      }}
-      controls={
-        <>
-          {characterControl}
-          {currencyControl}
-          {levelControl}
-          {colorsControl}
-        </>
-      }
-      sheet={
-        <>
-          {view.verified !== null ? (
-            <MoneySheet
-              card={view.verified.card}
-              characterId={bar.character}
-              characterSrc={bar.characterSrc}
-              colors={colors}
-            />
-          ) : null}
-        </>
-      }
-    />
+    <>
+      <CardPage
+        profiles={profiles}
+        activeId={activeId}
+        ask={ask}
+        waitingForChild={waitingForChild}
+        barCharacter={bar.character}
+        corner={memory.corner}
+        newProfileCards={memory.newProfileCards}
+        note={memory.note ?? favorite.note}
+        sheetShown={view.kind !== "idle"}
+        generateFailed={view.failure !== null}
+        failedText={
+          view.failure === null
+            ? undefined
+            : failureReason(view.failure, { levelLabel: moneyLevelById(levelId, currency).label })
+        }
+        onGenerate={handleGenerate}
+        printDisabled={view.kind !== "showing"}
+        printedBefore={view.printed}
+        onRegenerate={handleGenerate}
+        onPrinted={() => {
+          setSheet(markPrinted);
+        }}
+        onPlay={() => {
+          setPlaying(true);
+        }}
+        playDisabled={view.kind !== "showing" || waitingForChild}
+        controls={
+          <>
+            {characterControl}
+            {currencyControl}
+            {levelControl}
+            {colorsControl}
+          </>
+        }
+        sheet={
+          <>
+            {view.verified !== null ? (
+              <MoneySheet
+                card={view.verified.card}
+                characterId={bar.character}
+                characterSrc={bar.characterSrc}
+                colors={colors}
+              />
+            ) : null}
+          </>
+        }
+      />
+      {playing ? (
+        <MoneyPlay
+          card={view.kind === "showing" && view.verified !== null ? view.verified.card : null}
+          colors={colors}
+          characterSrc={bar.characterSrc}
+          onNewCard={handleGenerate}
+          onClose={() => {
+            setPlaying(false);
+          }}
+        />
+      ) : null}
+    </>
   );
 }
 
@@ -211,6 +231,7 @@ function MoneySheet({
       style={{ printColorAdjust: "exact", WebkitPrintColorAdjust: "exact" }}
       role="img"
       aria-label="Kto ma więcej"
+      data-card-key={card.key}
     >
       <rect width={sheet.page.width} height={sheet.page.height} fill="var(--card)" />
       {characterSrc !== null ? (
@@ -233,8 +254,8 @@ function MoneySheet({
         const rowLayout = sheet.rows[index];
         return (
           <g key={index}>
-            <Pile values={row.left} area={rowLayout.left} colors={colors} currency={card.currency} />
-            <Pile values={row.right} area={rowLayout.right} colors={colors} currency={card.currency} />
+            <MoneyPile values={row.left} area={rowLayout.left} colors={colors} currency={card.currency} />
+            <MoneyPile values={row.right} area={rowLayout.right} colors={colors} currency={card.currency} />
             <rect
               data-sign
               x={rowLayout.sign.x}
@@ -250,176 +271,5 @@ function MoneySheet({
         );
       })}
     </svg>
-  );
-}
-
-function Pile({
-  values,
-  area,
-  colors,
-  currency,
-}: {
-  values: readonly number[];
-  area: MoneyPileArea;
-  colors: boolean;
-  currency: MoneyCurrencyId;
-}) {
-  const laid = layoutPile(values, area.innerWidth, currency);
-  // The black drawing shows the sign of the euro and the dollar (złoty pieces carry none, as before).
-  const symbol = currency === "pln" ? null : moneyCurrencyById(currency).symbol;
-  const lift = symbol === null ? 0 : MONEY_SHEET.coinValueLift;
-  const left = area.x + MONEY_SHEET.pilePadding;
-  const top = area.y + MONEY_SHEET.pilePadding + (area.innerHeight - laid.height) / 2;
-
-  return (
-    <g data-pile>
-      <rect
-        x={area.x}
-        y={area.y}
-        width={area.width}
-        height={area.height}
-        rx={MONEY_SHEET.pileFrameRadius}
-        fill="none"
-        stroke="var(--foreground)"
-        strokeWidth={MONEY_SHEET.pileFrameStroke}
-      />
-      {laid.pieces.map((piece, index) => {
-        const x = left + piece.x;
-        const y = top + piece.y;
-        const image = moneyImage(piece.value, currency, colors);
-        if (image !== null) {
-          // The picture carries the value; it is scaled to the piece box, so every coin has one diameter.
-          return (
-            <g key={index}>
-              <image
-                data-money-image
-                href={image}
-                x={x}
-                y={y}
-                width={piece.width}
-                height={piece.height}
-                preserveAspectRatio="xMidYMid meet"
-              />
-              {currency === "usd" ? (
-                // The dollar pictures carry the value in small corner digits that vanish in print, so a badge repeats it.
-                <g data-value-badge>
-                  <rect
-                    x={x + piece.width / 2 - 5.5}
-                    y={y + piece.height / 2 - 3.4}
-                    width={11}
-                    height={6.8}
-                    rx={1.6}
-                    fill="var(--card)"
-                    stroke="var(--foreground)"
-                    strokeWidth={MONEY_SHEET.noteStroke}
-                  />
-                  <text
-                    x={x + piece.width / 2}
-                    y={y + piece.height / 2}
-                    fill="var(--foreground)"
-                    fontFamily="ui-sans-serif, system-ui, sans-serif"
-                    fontSize={5.2}
-                    fontWeight={MONEY_SHEET.fontWeight}
-                    textAnchor="middle"
-                    dominantBaseline="central"
-                  >
-                    {piece.value}
-                  </text>
-                </g>
-              ) : null}
-            </g>
-          );
-        }
-        return piece.kind === "coin" ? (
-          <g key={index}>
-            <circle
-              cx={x + piece.width / 2}
-              cy={y + piece.height / 2}
-              r={piece.width / 2 - MONEY_SHEET.coinStroke / 2}
-              fill="var(--card)"
-              stroke="var(--foreground)"
-              strokeWidth={MONEY_SHEET.coinStroke}
-            />
-            <text
-              x={x + piece.width / 2}
-              y={y + piece.height / 2 - lift}
-              fill="var(--foreground)"
-              fontFamily="ui-sans-serif, system-ui, sans-serif"
-              fontSize={MONEY_SHEET.coinFontSize}
-              fontWeight={MONEY_SHEET.fontWeight}
-              textAnchor="middle"
-              dominantBaseline="central"
-            >
-              {piece.value}
-            </text>
-            {symbol !== null ? (
-              <text
-                data-currency-symbol
-                x={x + piece.width / 2}
-                y={y + piece.height - MONEY_SHEET.coinStroke - 1.8}
-                fill="var(--foreground)"
-                fontFamily="ui-sans-serif, system-ui, sans-serif"
-                fontSize={MONEY_SHEET.currencySymbolFontSize}
-                fontWeight={MONEY_SHEET.fontWeight}
-                textAnchor="middle"
-                dominantBaseline="central"
-              >
-                {symbol}
-              </text>
-            ) : null}
-          </g>
-        ) : (
-          <g key={index}>
-            <rect
-              x={x}
-              y={y}
-              width={piece.width}
-              height={piece.height}
-              rx={1}
-              fill="var(--card)"
-              stroke="var(--foreground)"
-              strokeWidth={MONEY_SHEET.noteStroke}
-            />
-            <rect
-              x={x + MONEY_SHEET.noteInnerInset}
-              y={y + MONEY_SHEET.noteInnerInset}
-              width={piece.width - 2 * MONEY_SHEET.noteInnerInset}
-              height={piece.height - 2 * MONEY_SHEET.noteInnerInset}
-              rx={0.6}
-              fill="none"
-              stroke="var(--foreground)"
-              strokeWidth={MONEY_SHEET.noteInnerStroke}
-            />
-            <text
-              x={x + piece.width / 2}
-              y={y + piece.height / 2}
-              fill="var(--foreground)"
-              fontFamily="ui-sans-serif, system-ui, sans-serif"
-              fontSize={MONEY_SHEET.noteFontSize}
-              fontWeight={MONEY_SHEET.fontWeight}
-              textAnchor="middle"
-              dominantBaseline="central"
-            >
-              {piece.value}
-            </text>
-            {symbol !== null ? (
-              <text
-                data-currency-symbol
-                x={x + piece.width - MONEY_SHEET.noteInnerInset - 1}
-                y={y + MONEY_SHEET.noteInnerInset + 1.4}
-                fill="var(--foreground)"
-                fontFamily="ui-sans-serif, system-ui, sans-serif"
-                fontSize={MONEY_SHEET.currencySymbolFontSize}
-                fontWeight={MONEY_SHEET.fontWeight}
-                textAnchor="end"
-                dominantBaseline="central"
-              >
-                {symbol}
-              </text>
-            ) : null}
-          </g>
-        );
-      })}
-    </g>
   );
 }
