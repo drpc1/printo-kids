@@ -1,0 +1,77 @@
+import { cn } from "@/lib/utils";
+
+/**
+ * A palette button of a game view (symbol or eraser). `used` marks a symbol whose count is spent: the button shows
+ * a dimmed state and the parent disables it. The size follows the number of tools (`--tools`) set by the parent.
+ */
+export function PaletteButton({
+  label,
+  symbol,
+  active,
+  used,
+  disabled,
+  onPress,
+  children,
+}: {
+  label: string;
+  symbol?: number;
+  active: boolean;
+  /** A row's worth of this symbol is on the board: the button grays, but still works. */
+  used: boolean;
+  disabled: boolean;
+  onPress: () => void;
+  children: React.ReactNode;
+}) {
+  return (
+    <button
+      type="button"
+      aria-label={label}
+      aria-pressed={active}
+      data-symbol={symbol}
+      data-used={used || undefined}
+      disabled={disabled}
+      onClick={onPress}
+      className={cn(
+        "bg-card border-border flex aspect-square items-center justify-center rounded-2xl border-[3px] p-1.5 transition-transform outline-none [-webkit-tap-highlight-color:transparent]",
+        "play-wide:size-[clamp(56px,13vh,80px)] size-[clamp(56px,calc((100vw_-_12px_-_(var(--tools)_-_1)_*_8px)_/_var(--tools)),88px)]",
+        "focus-visible:ring-ring/50 focus-visible:ring-[3px] disabled:opacity-40",
+        active && "border-primary ring-primary/40 scale-105 ring-4",
+        used && !active && "opacity-30",
+        used && active && "[&>*]:opacity-40",
+      )}
+    >
+      {children}
+    </button>
+  );
+}
+
+/** The big round button of a game view: ✓ ("Sprawdź") and the next card ("Nowa …"). */
+export function RoundButton({
+  label,
+  onPress,
+  disabled = false,
+  className,
+  children,
+}: {
+  label: string;
+  onPress: () => void;
+  disabled?: boolean;
+  className?: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <button
+      type="button"
+      aria-label={label}
+      onClick={onPress}
+      disabled={disabled}
+      className={cn(
+        "bg-primary text-primary-foreground play-wide:size-20 flex size-16 items-center justify-center rounded-full shadow-md outline-none [-webkit-tap-highlight-color:transparent]",
+        "focus-visible:ring-ring/50 focus-visible:ring-[3px] disabled:opacity-25 motion-reduce:animate-none",
+        className,
+      )}
+    >
+      {children}
+    </button>
+  );
+}
