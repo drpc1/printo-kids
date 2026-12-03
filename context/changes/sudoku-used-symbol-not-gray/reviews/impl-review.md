@@ -1,4 +1,5 @@
 <!-- IMPL-REVIEW-REPORT -->
+
 # Implementation Review: Wykorzystany symbol w sudoku na ekranie nie jest szary
 
 - **Plan**: brak (`plan.md` nie istnieje; zmiana opisana w `change.md`)
@@ -10,14 +11,14 @@
 
 ## Verdicts
 
-| Dimension | Verdict |
-|-----------|---------|
-| Plan Adherence | PASS (brak planu; zgodne z `change.md`) |
-| Scope Discipline | PASS |
-| Safety & Quality | PASS |
-| Architecture | PASS |
-| Pattern Consistency | PASS |
-| Success Criteria | PASS (eslint czysty, e2e `sudoku-on-screen` 6/6 na chromium, zrzut 6×6 z kolorami 390 px) |
+| Dimension           | Verdict                                                                                   |
+| ------------------- | ----------------------------------------------------------------------------------------- |
+| Plan Adherence      | PASS (brak planu; zgodne z `change.md`)                                                   |
+| Scope Discipline    | PASS                                                                                      |
+| Safety & Quality    | PASS                                                                                      |
+| Architecture        | PASS                                                                                      |
+| Pattern Consistency | PASS                                                                                      |
+| Success Criteria    | PASS (eslint czysty, e2e `sudoku-on-screen` 6/6 na chromium, zrzut 6×6 z kolorami 390 px) |
 
 ## Findings
 

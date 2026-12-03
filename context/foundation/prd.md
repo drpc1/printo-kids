@@ -1553,13 +1553,13 @@ Sudoku na ekranie (US-43): plansza to karta z paska strony sudoku, `givens` i `s
 
 Pozostałe karty na ekranie (2026-12-02, US-44–US-48) dziedziczą zasady wspólne i sposób sprawdzenia z sudoku: karta z paska, jej odpowiedź z generatora, ✓ aktywny, gdy karta jest w pełni wypełniona, porównanie z jedyną odpowiedzią, pochwała postaci, brak zapisu. Wartości (pole stuknięcia co najmniej 56 px, układ bez przewijania) są startowe, z makiety. Różnią się tylko sposobem odpowiedzi:
 
-| Karta            | Odpowiedź dziecka                                                   | ✓ aktywny, gdy                    | Wykorzystany symbol w palecie |
-| ---------------- | ------------------------------------------------------------------- | --------------------------------- | ----------------------------- |
-| Kto ma więcej    | znak `<`, `>` albo `=` w polu między kupkami                        | każdy rząd ma znak                | nie (znak powtarza się)       |
-| Który nie pasuje | jeden obrazek w rzędzie z obwódką                                   | każdy rząd ma wybrany obrazek     | nie dotyczy (bez palety)      |
-| Od najmniejszego | obrazki stukane po kolei, miejsce jako kropki pod obrazkiem         | każdy obrazek ma miejsce          | nie dotyczy (bez palety)      |
-| Sekwencje        | element z palety (kształt, liczba) w pustym polu ciągu              | każde puste pole ma element       | nie (element powtarza się)    |
-| Cienie           | kreska z kropki obrazka do kropki cienia (dwa stuknięcia)           | każdy obrazek ma kreskę           | nie dotyczy (bez palety)      |
+| Karta            | Odpowiedź dziecka                                           | ✓ aktywny, gdy                | Wykorzystany symbol w palecie |
+| ---------------- | ----------------------------------------------------------- | ----------------------------- | ----------------------------- |
+| Kto ma więcej    | znak `<`, `>` albo `=` w polu między kupkami                | każdy rząd ma znak            | nie (znak powtarza się)       |
+| Który nie pasuje | jeden obrazek w rzędzie z obwódką                           | każdy rząd ma wybrany obrazek | nie dotyczy (bez palety)      |
+| Od najmniejszego | obrazki stukane po kolei, miejsce jako kropki pod obrazkiem | każdy obrazek ma miejsce      | nie dotyczy (bez palety)      |
+| Sekwencje        | element z palety (kształt, liczba) w pustym polu ciągu      | każde puste pole ma element   | nie (element powtarza się)    |
+| Cienie           | kreska z kropki obrazka do kropki cienia (dwa stuknięcia)   | każdy obrazek ma kreskę       | nie dotyczy (bez palety)      |
 
 Po złym sprawdzeniu każda z tych kart pokazuje bez słów, że coś nie gra, wariantem startowym z sudoku (obwódka na złych polach, rzędach albo parach, bez dobrej odpowiedzi); wynik testu z dzieckiem (Open Questions 23) rozstrzyga o wszystkich. Na karcie, która ma jedną odpowiedź z dwóch możliwości (np. „Który nie pasuje” z czterema obrazkami), oznaczenie złego rzędu zdradza zawężenie; to ryzyko sprawdza test. Poziom, ustawienia z paska i karta są tymi, które widać na stronie, a widok gry niczego nie zmienia w profilu.
 
