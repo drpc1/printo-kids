@@ -189,21 +189,21 @@ Układ na urządzeniach i opis dla rodzica.
 
 #### Automated
 
-- [x] 2.1 Testy reguł money/play zielone
-- [x] 2.2 Lint, astro check, depcruise i build zielone
-- [x] 2.3 E2E money-on-screen zielone
+- [x] 2.1 Testy reguł money/play zielone — 03a3793f
+- [x] 2.2 Lint, astro check, depcruise i build zielone — 03a3793f
+- [x] 2.3 E2E money-on-screen zielone — 03a3793f
 
 #### Manual
 
-- [x] 2.4 Przepływ dziecka na telefonie działa
+- [x] 2.4 Przepływ dziecka na telefonie działa — 03a3793f
 
 ### Phase 3: Układ, „Jak to działa”, domknięcie
 
 #### Automated
 
-- [ ] 3.1 E2E układu bez przewijania, pole co najmniej 56 px na projektach Chromium
-- [ ] 3.2 Pełne bramki CI lokalnie zielone
+- [x] 3.1 E2E układu bez przewijania, pole co najmniej 56 px na projektach Chromium
+- [x] 3.2 Pełne bramki CI lokalnie zielone
 
 #### Manual
 
-- [ ] 3.3 Brak przewijania na telefonie w pionie i poziomie; zdanie w „Jak to działa”
+- [x] 3.3 Brak przewijania na telefonie w pionie i poziomie; zdanie w „Jak to działa”
