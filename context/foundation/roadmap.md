@@ -3,7 +3,7 @@ project: PrintoKids
 version: 1
 status: draft
 created: 2026-09-27
-updated: 2026-12-03
+updated: 2026-11-30
 prd_version: 8
 main_goal: quality
 top_blocker: decisions

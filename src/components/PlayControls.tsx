@@ -2,7 +2,7 @@ import { cn } from "@/lib/utils";
 
 /**
  * A palette button of a game view (symbol or eraser). `used` marks a symbol whose count is spent: the button shows
- * a dimmed state and the parent disables it. The size follows the number of tools (`--tools`) set by the parent.
+ * a hollow dashed slot and the parent disables it. The size follows the number of tools (`--tools`) set by the parent.
  */
 export function PaletteButton({
   label,
@@ -16,7 +16,11 @@ export function PaletteButton({
   label: string;
   symbol?: number;
   active: boolean;
-  /** A row's worth of this symbol is on the board: the button grays, but still works. */
+  /**
+   * A row's worth of this symbol is on the board and it cannot be picked. The button turns into a hollow dashed slot
+   * with a faint symbol instead of graying out: some symbols (the moon) are gray themselves, and a gray symbol on a
+   * solid button looked blocked to a child (test 2026-12-02).
+   */
   used: boolean;
   disabled: boolean;
   onPress: () => void;
@@ -36,8 +40,7 @@ export function PaletteButton({
         "play-wide:size-[clamp(56px,13vh,80px)] size-[clamp(56px,calc((100vw_-_12px_-_(var(--tools)_-_1)_*_8px)_/_var(--tools)),88px)]",
         "focus-visible:ring-ring/50 focus-visible:ring-[3px] disabled:opacity-40",
         active && "border-primary ring-primary/40 scale-105 ring-4",
-        used && !active && "opacity-30",
-        used && active && "[&>*]:opacity-40",
+        used && "border-dashed bg-transparent disabled:opacity-100 [&>*]:opacity-25",
       )}
     >
       {children}

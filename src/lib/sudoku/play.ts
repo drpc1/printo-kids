@@ -139,7 +139,7 @@ export function pressKey(state: PlayState, card: SudokuCard, key: string): PlayS
 }
 
 /**
- * Symbols the board holds a row's worth of (givens and child cells, wrong ones too). The palette greys them out and
+ * Symbols the board holds a row's worth of (givens and child cells, wrong ones too). The palette turns them into hollow dashed slots and
  * they cannot be picked until the child clears a cell that holds one (decision 2026-12-01, test with a child).
  */
 export function sudokuUsedSymbols(state: PlayState, card: SudokuCard): ReadonlySet<number> {
