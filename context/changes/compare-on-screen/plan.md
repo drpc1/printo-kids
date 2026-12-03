@@ -201,9 +201,9 @@ Układ na urządzeniach i opis dla rodzica.
 
 #### Automated
 
-- [x] 3.1 E2E układu bez przewijania, pole co najmniej 56 px na projektach Chromium
-- [x] 3.2 Pełne bramki CI lokalnie zielone
+- [x] 3.1 E2E układu bez przewijania, pole co najmniej 56 px na projektach Chromium — 8d3090df
+- [x] 3.2 Pełne bramki CI lokalnie zielone — 8d3090df
 
 #### Manual
 
-- [x] 3.3 Brak przewijania na telefonie w pionie i poziomie; zdanie w „Jak to działa”
+- [x] 3.3 Brak przewijania na telefonie w pionie i poziomie; zdanie w „Jak to działa” — 8d3090df
