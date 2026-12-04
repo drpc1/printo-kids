@@ -199,12 +199,12 @@ Układ na urządzeniach i opis dla rodzica.
 
 #### Automated
 
-- [x] 2.1 Testy, lint, astro check, depcruise i build zielone
-- [x] 2.2 E2E odd-one-out-on-screen oraz regresja sudoku i money zielone
+- [x] 2.1 Testy, lint, astro check, depcruise i build zielone — 8abab1e2
+- [x] 2.2 E2E odd-one-out-on-screen oraz regresja sudoku i money zielone — 8abab1e2
 
 #### Manual
 
-- [x] 2.3 Przepływ dziecka na telefonie działa
+- [x] 2.3 Przepływ dziecka na telefonie działa — 8abab1e2
 
 ### Phase 3: Układ, „Jak to działa”, domknięcie
 
