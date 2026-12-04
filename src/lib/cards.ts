@@ -20,6 +20,12 @@ export interface CardKind {
   thumbnail: string;
   /** One or two skills, in the order of `CARD_SKILLS`. */
   skills: readonly CardSkillId[];
+  /**
+   * The child can also solve this card on the screen ("Rozwiąż na ekranie"). Shown as the "Interaktywna" tag and the
+   * "Interaktywne" chip. Not a skill: it does not count toward the one or two skills of a card.
+   * A card gets it in the same change that deploys its game view.
+   */
+  onScreen?: true;
   /** Two or three sentences for the "Jak to działa" page: what the child does and what is on the sheet. */
   description: string;
 }
@@ -68,6 +74,7 @@ export const CARD_KINDS = [
     href: "/money",
     thumbnail: "/thumbnails/pieniadze.svg",
     skills: ["czas-pieniadze", "liczby"],
+    onScreen: true,
     description:
       "Dziecko porównuje, w której z dwóch kupek monet i banknotów jest więcej pieniędzy, i wpisuje między nimi „<”, „>” albo „=”. Na kartce jest pięć rzędów po dwie kupki z pustym polem pośrodku, a nominał to liczba na każdej monecie i banknocie. Waluta to złote, euro albo dolary, a poziom zmienia nominały, wielkość sum i to, czy liczba sztuk myli. Kartę możesz wydrukować albo stuknąć „Rozwiąż na ekranie” i podać dziecku telefon, tablet lub komputer. Dziecko stuka wtedy w każdym rzędzie „<”, „>” albo „=”, sprawdza kartę przyciskiem ✓, a za dobre rozwiązanie chwali je postać.",
   },
@@ -77,6 +84,7 @@ export const CARD_KINDS = [
     href: "/odd-one-out",
     thumbnail: "/thumbnails/niepasuje.svg",
     skills: ["logika", "spostrzegawczosc"],
+    onScreen: true,
     description:
       "Dziecko zakreśla w każdym rzędzie obrazek, który łamie regułę rzędu: ma inny kształt, rozmiar, liczbę, kolor albo rodzaj obiektu niż reszta. Na kartce jest pięć albo sześć rzędów obrazków w ramkach i w każdym jest jedna odpowiedź. Poziom zmienia liczbę obrazków, rodzaje reguł i to, ile cech mąci; kolory włączasz osobno. Kartę możesz wydrukować albo stuknąć „Rozwiąż na ekranie” i podać dziecku telefon, tablet lub komputer. Dziecko stuka wtedy w każdym rzędzie obrazek, który nie pasuje, sprawdza kartę przyciskiem ✓, a za dobre rozwiązanie chwali je postać.",
   },
@@ -122,6 +130,7 @@ export const CARD_KINDS = [
     href: "/sequences",
     thumbnail: "/thumbnails/sekwencje.svg",
     skills: ["logika"],
+    onScreen: true,
     description:
       "Dziecko dopisuje albo dorysowuje brakujące elementy w kilku ciągach kształtów i liczb. Na kartce jest kilka rzędów pól, w których część jest pusta, a każdy ciąg ma jedną prawidłową odpowiedź. Poziom zmienia długość ciągów i rodzaj reguł. Kartę możesz wydrukować albo stuknąć „Rozwiąż na ekranie” i podać dziecku telefon, tablet lub komputer. Dziecko wstawia wtedy stuknięciem kształty i liczby w puste pola, sprawdza kartę przyciskiem ✓, a za dobre rozwiązanie chwali je postać.",
   },
@@ -140,6 +149,7 @@ export const CARD_KINDS = [
     href: "/sudoku",
     thumbnail: "/thumbnails/sudoku.svg",
     skills: ["logika"],
+    onScreen: true,
     description:
       "Dziecko uzupełnia puste pola planszy 4×4, 6×6 albo 9×9 tak, by żaden kształt albo cyfra nie powtórzyły się w wierszu, kolumnie i bloku; przy kształtach pod planszą jest lista figur do użycia, a rozmiar i poziom wybierasz osobno. Kartę możesz wydrukować albo stuknąć „Rozwiąż na ekranie” i podać dziecku telefon, tablet lub komputer. Dziecko wstawia wtedy kształty albo cyfry stuknięciem, sprawdza planszę przyciskiem ✓, a za dobre rozwiązanie chwali je postać.",
   },
@@ -194,4 +204,15 @@ export function cardPageTitle(id: CardKind["id"]): string {
 /** Labels of the skills of a card, in the order of `CARD_SKILLS`. */
 export function cardSkillLabels(kind: Pick<CardKind, "skills">): string[] {
   return CARD_SKILLS.filter((skill) => kind.skills.includes(skill.id)).map((skill) => skill.label);
+}
+
+/** Labels of the on-screen mark: the tag on a thumbnail and the chip above the catalog. */
+export const ON_SCREEN_TAG = "Interaktywna";
+export const ON_SCREEN_CHIP = "Interaktywne";
+/** Value of the chip's `data-skill`; never a skill id. */
+export const ON_SCREEN_FILTER_ID = "interaktywne";
+
+/** The cards the child can solve on the screen, in catalog order. */
+export function cardsOnScreen(): (typeof CARD_KINDS)[number][] {
+  return cardsInCatalogOrder().filter((kind) => "onScreen" in kind);
 }

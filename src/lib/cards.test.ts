@@ -1,6 +1,17 @@
 import assert from "node:assert/strict";
 import { describe, test } from "node:test";
-import { CARD_KINDS, CARD_SKILLS, cardPageTitle, cardSkillLabels, cardTitle, cardsInCatalogOrder } from "./cards.ts";
+import {
+  CARD_KINDS,
+  CARD_SKILLS,
+  ON_SCREEN_CHIP,
+  ON_SCREEN_FILTER_ID,
+  ON_SCREEN_TAG,
+  cardPageTitle,
+  cardSkillLabels,
+  cardTitle,
+  cardsInCatalogOrder,
+  cardsOnScreen,
+} from "./cards.ts";
 
 void describe("cardsInCatalogOrder", () => {
   void test("keeps CARD_KINDS in Polish alphabetical order and returns a sorted copy", () => {
@@ -110,5 +121,30 @@ void describe("cardPageTitle", () => {
   void test("prefixes the card title with the product name", () => {
     assert.equal(cardPageTitle("labirynt"), "PrintoKids - Labirynt");
     assert.equal(cardPageTitle("dyktando"), "PrintoKids - Dyktando graficzne");
+  });
+});
+
+void describe("cards on screen", () => {
+  void test("exactly the cards with a game view carry the on-screen mark, in catalog order", () => {
+    assert.deepEqual(
+      cardsOnScreen().map((kind) => kind.title),
+      ["Kto ma więcej", "Który nie pasuje", "Sekwencje", "Sudoku"],
+    );
+  });
+
+  void test("every on-screen card says in its description that it can be solved on the screen", () => {
+    for (const kind of cardsOnScreen()) {
+      assert.match(kind.description, /Rozwiąż na ekranie/, `${kind.id} does not mention the screen`);
+    }
+  });
+
+  void test("the on-screen mark is not a skill", () => {
+    const ids: string[] = CARD_SKILLS.map((skill) => skill.id);
+    assert.ok(!ids.includes(ON_SCREEN_FILTER_ID));
+    for (const kind of CARD_KINDS) {
+      assert.ok(!(kind.skills as readonly string[]).includes(ON_SCREEN_FILTER_ID));
+    }
+    assert.equal(ON_SCREEN_TAG, "Interaktywna");
+    assert.equal(ON_SCREEN_CHIP, "Interaktywne");
   });
 });

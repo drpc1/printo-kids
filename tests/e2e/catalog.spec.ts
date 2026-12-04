@@ -518,6 +518,55 @@ test("the skill chips narrow the catalog, keep a card under both its skills and 
   await expect(page.locator("a[data-card-title]:visible")).toHaveCount(total);
 });
 
+// The on-screen tag is not a skill: it marks the cards with a game view, and its own chip keeps only those.
+const ON_SCREEN_CARDS = ["Kto ma więcej", "Który nie pasuje", "Sekwencje", "Sudoku"];
+
+test("the Interaktywna tag marks the cards with a game view and the Interaktywne chip keeps only them", async ({
+  page,
+}, testInfo) => {
+  test.skip(testInfo.project.name !== "chromium", "layout-independent flow");
+  await page.goto("/");
+
+  const group = page.getByRole("group", { name: "Co dziś ćwiczymy?" });
+  const chip = group.getByRole("button", { name: "Interaktywne", exact: true });
+  const links = page.locator("a[data-card-title]");
+  const total = await links.count();
+  const shown = () =>
+    page
+      .locator("a[data-card-title]:visible")
+      .evaluateAll((anchors) => anchors.map((anchor) => anchor.getAttribute("data-card-title") ?? ""));
+
+  // The tag sits on the thumbnail of exactly these cards, next to their skill tags.
+  const tagged = await page
+    .locator("li[data-on-screen]")
+    .evaluateAll((items) => items.map((item) => item.querySelector("a")?.getAttribute("data-card-title") ?? ""));
+  expect([...tagged].sort((a, b) => a.localeCompare(b, "pl"))).toEqual(ON_SCREEN_CARDS);
+  await expect(page.locator("[data-on-screen-tag]")).toHaveCount(ON_SCREEN_CARDS.length);
+  await expect(page.locator("[data-on-screen-tag]").first()).toHaveText("Interaktywna");
+
+  // The chip comes after the skill chips and works like them: one choice.
+  const labels = await group.getByRole("button").allTextContents();
+  expect(labels.at(-1)).toBe("Interaktywne");
+  await chip.click();
+  await expect(chip).toHaveAttribute("aria-pressed", "true");
+  expect((await shown()).sort((a, b) => a.localeCompare(b, "pl"))).toEqual(ON_SCREEN_CARDS);
+
+  // A tagged card stays under its own skills.
+  await group.getByRole("button", { name: "Logika" }).click();
+  expect(await shown()).toContain("Sudoku");
+  await expect(chip).toHaveAttribute("aria-pressed", "false");
+
+  await group.getByRole("button", { name: "Wszystkie", exact: true }).click();
+  await expect(page.locator("a[data-card-title]:visible")).toHaveCount(total);
+
+  // Not kept: coming back starts at Wszystkie.
+  await chip.click();
+  await page.goto("/how-it-works");
+  await page.goBack();
+  await expect(group.getByRole("button", { name: "Wszystkie", exact: true })).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator("a[data-card-title]:visible")).toHaveCount(total);
+});
+
 test("the skill choice is not kept: coming back to the catalog starts at Wszystkie", async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== "chromium", "layout-independent flow");
   await page.goto("/");
