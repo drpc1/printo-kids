@@ -49,7 +49,7 @@ Rodzic przedszkolaka wyczerpał darmowe karty o właściwej skali trudności, a 
 | S-63 | size-order-on-screen         | Dziecko stuka obrazki w rzędzie od najmniejszego i sprawdza ✓, bez pisania cyfr                                                      | S-62                     | US-46, FR-056                  | proposed |
 | S-64 | sequences-on-screen          | Dziecko wstawia kształty i liczby z palety w puste pola ciągów i sprawdza ✓                                                          | S-56, S-63               | US-47, FR-057                  | proposed |
 | S-65 | shadows-on-screen            | Dziecko łączy stuknięciem obrazek z jego cieniem i sprawdza ✓                                                                        | S-64                     | US-48, FR-058                  | proposed |
-| S-66 | interactive-tag              | Rodzic widzi w katalogu tag „Interaktywna” i chip „Interaktywne” oraz czyta o grze na ekranie w „Jak to działa”                      | S-56                     | FR-059                         | proposed |
+| S-66 | interactive-tag              | Rodzic widzi w katalogu tag „Interaktywna” i chip „Interaktywne” oraz czyta o grze na ekranie w „Jak to działa”                      | S-56                     | FR-059                         | planning |
 | S-59 | stryker-m8-on-screen         | Zespół ma logikę gry na ekranie (sudoku i pięć kart) sprawdzoną mutacjami Strykera na zakresie z ryzykiem                            | S-56, S-57, S-61 … S-65  | FR-053 … FR-058                | proposed |
 | S-60 | test-plan-m8                 | Zespół ma test-plan.md zgodny ze stanem po M-8                                                                                       | S-56 … S-59, S-61 … S-66 | US-43 … US-48, FR-053 … FR-059 | proposed |
 
@@ -133,7 +133,7 @@ Brak. Strona sudoku, generator z jedynym rozwiązaniem, kształty i postacie ju�
 - **Unknowns:**
   - Nazwy („tag interaktywna”, chip „Interaktywne”, cecha `onScreen`) w `context/domain/glossary.md` przed kodem (AGENTS.md). — Owner: team. Block: no.
 - **Risk:** Wchodzi wcześnie, bo dotyczy tylko katalogu i dokumentacji; chip nie może zasłonić nagłówka ani rogu profilu na telefonie (US-05).
-- **Status:** proposed
+- **Status:** planning
 
 ### S-59: Stryker dla gry na ekranie
 
