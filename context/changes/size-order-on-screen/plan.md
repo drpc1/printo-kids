@@ -224,8 +224,8 @@ Plansza to jedno SVG do 25 komórek; stuknięcie zmienia stan bez ponownego ukł
 
 #### Automated
 
-- [ ] 2.1 Testy, lint, astro check, depcruise i build zielone
-- [ ] 2.2 E2E size-order-on-screen oraz regresja karty, sudoku, money i odd-one-out zielone
+- [x] 2.1 Testy, lint, astro check, depcruise i build zielone — 02d3705d
+- [x] 2.2 E2E size-order-on-screen oraz regresja karty, sudoku, money i odd-one-out zielone — 02d3705d
 
 #### Manual
 

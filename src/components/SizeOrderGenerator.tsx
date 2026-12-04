@@ -3,6 +3,7 @@ import { CardPage } from "@/components/CardPage";
 import { CharacterChoiceControl } from "@/components/CharacterChoiceControl";
 import { LevelChoice } from "@/components/LevelChoice";
 import { SettingToggle } from "@/components/SettingToggle";
+import { SizeOrderPlay } from "@/components/SizeOrderPlay";
 import { SizeOrderSheet } from "@/components/SizeOrderSheet";
 import { useCardPage } from "@/hooks/useCardPage";
 import { useCardSettings } from "@/hooks/useCardSettings";
@@ -31,6 +32,7 @@ export default function SizeOrderGenerator() {
   const { visit, bar, favorite } = useCardPage();
   const { profiles, activeId, ask, waitingForChild } = visit;
   const [levelOpen, setLevelOpen] = useState(false);
+  const [playing, setPlaying] = useState(false);
   const [sheet, setSheet] = useState<SheetState<SizeOrderCard>>({ kind: "idle", failure: null });
   const memory = useCardSettings("odnajmniejszego", visit, handleProfileSwitch);
   const { level: levelId, colors } = memory.settings;
@@ -94,49 +96,67 @@ export default function SizeOrderGenerator() {
   const colorsControl = <SettingToggle label="Kolory" checked={colors} onCheckedChange={handleColorsChange} />;
 
   return (
-    <CardPage
-      profiles={profiles}
-      activeId={activeId}
-      ask={ask}
-      waitingForChild={waitingForChild}
-      barCharacter={bar.character}
-      corner={memory.corner}
-      newProfileCards={memory.newProfileCards}
-      note={memory.note ?? favorite.note}
-      sheetShown={view.kind !== "idle"}
-      generateFailed={view.failure !== null}
-      failedText={
-        view.failure === null
-          ? undefined
-          : failureReason(view.failure, { levelLabel: sizeOrderLevelById(levelId).label })
-      }
-      onGenerate={handleGenerate}
-      printDisabled={view.kind !== "showing"}
-      printedBefore={view.printed}
-      onRegenerate={handleGenerate}
-      onPrinted={() => {
-        setSheet(markPrinted);
-      }}
-      controls={
-        <>
-          {characterControl}
-          {levelControl}
-          {colorsControl}
-        </>
-      }
-      sheet={
-        <>
-          {view.verified !== null ? (
-            <SizeOrderSheet
-              card={view.verified.card}
-              cardKey={view.verified.key}
-              colors={colors}
-              characterId={bar.character}
-              characterSrc={bar.characterSrc}
-            />
-          ) : null}
-        </>
-      }
-    />
+    <>
+      <CardPage
+        profiles={profiles}
+        activeId={activeId}
+        ask={ask}
+        waitingForChild={waitingForChild}
+        barCharacter={bar.character}
+        corner={memory.corner}
+        newProfileCards={memory.newProfileCards}
+        note={memory.note ?? favorite.note}
+        sheetShown={view.kind !== "idle"}
+        generateFailed={view.failure !== null}
+        failedText={
+          view.failure === null
+            ? undefined
+            : failureReason(view.failure, { levelLabel: sizeOrderLevelById(levelId).label })
+        }
+        onGenerate={handleGenerate}
+        printDisabled={view.kind !== "showing"}
+        printedBefore={view.printed}
+        onRegenerate={handleGenerate}
+        onPrinted={() => {
+          setSheet(markPrinted);
+        }}
+        onPlay={() => {
+          setPlaying(true);
+        }}
+        playDisabled={view.kind !== "showing" || waitingForChild}
+        controls={
+          <>
+            {characterControl}
+            {levelControl}
+            {colorsControl}
+          </>
+        }
+        sheet={
+          <>
+            {view.verified !== null ? (
+              <SizeOrderSheet
+                card={view.verified.card}
+                cardKey={view.verified.key}
+                colors={colors}
+                characterId={bar.character}
+                characterSrc={bar.characterSrc}
+              />
+            ) : null}
+          </>
+        }
+      />
+      {playing ? (
+        <SizeOrderPlay
+          card={view.kind === "showing" && view.verified !== null ? view.verified.card : null}
+          cardKey={view.kind === "showing" && view.verified !== null ? view.verified.key : null}
+          colors={colors}
+          characterSrc={bar.characterSrc}
+          onNewCard={handleGenerate}
+          onClose={() => {
+            setPlaying(false);
+          }}
+        />
+      ) : null}
+    </>
   );
 }
