@@ -254,8 +254,8 @@ Brak: karta ma najwyżej 7 × 8 pól; generator już mieści się w 5 s.
 
 #### Automated
 
-- [ ] 3.1 E2E układu na projektach Chromium zielone
-- [ ] 3.2 Pełne bramki CI lokalnie zielone
+- [x] 3.1 E2E układu na projektach Chromium zielone
+- [x] 3.2 Pełne bramki CI lokalnie zielone
 
 #### Manual
 
