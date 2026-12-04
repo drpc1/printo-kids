@@ -17,12 +17,12 @@ Miniatury kart z grą mają tag „Interaktywna”, chip „Interaktywne” je f
 
 ## Key Decisions Made
 
-| Decision             | Choice                                        | Why                                                                                                   | Source   |
-| -------------------- | --------------------------------------------- | ----------------------------------------------------------------------------------------------------- | -------- |
-| Model                | `CardKind.onScreen`, nie wpis w `CARD_SKILLS` | PRD: tag nie jest umiejętnością i nie liczy się do limitu 1–2                                         | Research |
-| Karty startowe       | sudoku, „Kto ma więcej”, „Który nie pasuje”   | decyzja użytkowniczki 2026-12-04; „Który nie pasuje” (S-62, PR #542) musi być scalone przed PR fazy 1 | User     |
-| Lista w pomocy       | liczona z danych                              | kolejne slice'y nie edytują wiersza                                                                   | Plan     |
-| Zapamiętywanie chipa | brak                                          | PRD: jak chipy umiejętności                                                                           | PRD      |
+| Decision             | Choice                                                 | Why                                                                                                       | Source   |
+| -------------------- | ------------------------------------------------------ | --------------------------------------------------------------------------------------------------------- | -------- |
+| Model                | `CardKind.onScreen`, nie wpis w `CARD_SKILLS`          | PRD: tag nie jest umiejętnością i nie liczy się do limitu 1–2                                             | Research |
+| Karty startowe       | sudoku, „Kto ma więcej”, „Który nie pasuje”, Sekwencje | wszystkie z „Rozwiąż na ekranie” w `main`; „Od najmniejszego” i „Cienie” dodadzą flagę w swoich slice’ach | User     |
+| Lista w pomocy       | liczona z danych                                       | kolejne slice'y nie edytują wiersza                                                                       | Plan     |
+| Zapamiętywanie chipa | brak                                                   | PRD: jak chipy umiejętności                                                                               | PRD      |
 
 ## Scope
 

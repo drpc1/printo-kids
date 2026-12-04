@@ -44,9 +44,9 @@ Dodać cechę karty, pokazać tag i chip, opisać pojęcie w glosariuszu.
 
 **File**: `src/lib/cards.ts`, `src/lib/cards.test.ts`
 
-**Intent**: Dodać opcjonalne `onScreen` do `CardKind`, ustawić je dla kart z wdrożoną grą (sudoku, „Kto ma więcej”, „Który nie pasuje”; decyzja użytkowniczki 2026-12-04), dodać helper listy takich kart i stałe etykiet tagu i chipa.
+**Intent**: Dodać opcjonalne `onScreen` do `CardKind`, ustawić je dla kart z wdrożoną grą (stan na 2026-12-04: sudoku, „Kto ma więcej”, „Który nie pasuje”, Sekwencje; „Od najmniejszego” i „Cienie” mają dopiero fazy 1 i nie dostają tagu; ich slice dodaje flagę), dodać helper listy takich kart i stałe etykiet tagu i chipa.
 
-**Contract**: `CardKind.onScreen?: true`; stałe etykiet `Interaktywna` (tag) i `Interaktywne` (chip); `cardsOnScreen()` w kolejności katalogu. Test: zbiór kart `onScreen` to dokładnie sudoku, „Kto ma więcej” i „Który nie pasuje”; opis takiej karty zawiera „Rozwiąż na ekranie”; `onScreen` nie jest w `CARD_SKILLS`.
+**Contract**: `CardKind.onScreen?: true`; stałe etykiet `Interaktywna` (tag) i `Interaktywne` (chip); `cardsOnScreen()` w kolejności katalogu. Test: zbiór kart `onScreen` to dokładnie karty z `onPlay` w generatorze: sudoku, „Kto ma więcej”, „Który nie pasuje” i Sekwencje; opis takiej karty zawiera „Rozwiąż na ekranie”; `onScreen` nie jest w `CARD_SKILLS`.
 
 #### 2. Katalog
 
@@ -70,7 +70,7 @@ Dodać cechę karty, pokazać tag i chip, opisać pojęcie w glosariuszu.
 - Lint: `npm run lint`
 - Typy: `npx astro check`
 - Zależności: `npm run depcruise`
-- e2e katalogu (chromium, wolny `E2E_PORT`): tag na miniaturach sudoku, „Kto ma więcej” i „Który nie pasuje”, brak na innych; chip „Interaktywne” zostawia dokładnie te karty; karta z tagiem jest też pod „Logika”; wybór nie jest zapamiętany po powrocie
+- e2e katalogu (chromium, wolny `E2E_PORT`): tag na miniaturach tych czterech kart, brak na innych; chip „Interaktywne” zostawia dokładnie te karty; karta z tagiem jest też pod „Logika”; wybór nie jest zapamiętany po powrocie
 
 #### Manual Verification:
 
@@ -136,16 +136,16 @@ Brak danych użytkownika (nic nie jest zapamiętywane). Kolejne karty (S-62…S-
 
 #### Automated
 
-- [ ] 1.1 Testy jednostkowe: `npm test`
-- [ ] 1.2 Lint: `npm run lint`
-- [ ] 1.3 Typy: `npx astro check`
-- [ ] 1.4 Zależności: `npm run depcruise`
-- [ ] 1.5 e2e katalogu: tag, chip, karta pod chipem umiejętności, brak zapamiętania
+- [x] 1.1 Testy jednostkowe: `npm test`
+- [x] 1.2 Lint: `npm run lint`
+- [x] 1.3 Typy: `npx astro check`
+- [x] 1.4 Zależności: `npm run depcruise`
+- [x] 1.5 e2e katalogu: tag, chip, karta pod chipem umiejętności, brak zapamiętania
 
 #### Manual
 
-- [ ] 1.6 Tag w rogu wygląda jak tagi umiejętności i nie zasłania znaczka poziomu
-- [ ] 1.7 Chipy zawijają się na telefonie bez zasłaniania nagłówka i rogu profilu
+- [x] 1.6 Tag w rogu wygląda jak tagi umiejętności i nie zasłania znaczka poziomu
+- [x] 1.7 Chipy zawijają się na telefonie bez zasłaniania nagłówka i rogu profilu
 
 ### Phase 2: Wiersz „Karty na ekranie” w „Jak to działa”
 
@@ -159,7 +159,3 @@ Brak danych użytkownika (nic nie jest zapamiętywane). Kolejne karty (S-62…S-
 #### Manual
 
 - [ ] 2.5 Wiersz czyta się naturalnie po polsku i zgadza się z PRD (US-05)
-
-## Warunek kolejności
-
-`onScreen` dla „Który nie pasuje” wolno ustawić dopiero, gdy S-62 (PR #542) jest scalone do `main` (tag bez gry byłby fałszem). Przed fazą 1: `git fetch`, merge `origin/main`; jeśli #542 nadal otwarte, zatrzymać się i zapytać.
