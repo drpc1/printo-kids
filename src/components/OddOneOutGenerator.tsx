@@ -2,6 +2,7 @@ import { useState } from "react";
 import { CharacterChoiceControl } from "@/components/CharacterChoiceControl";
 import { LevelChoice } from "@/components/LevelChoice";
 import { OddOneOutPicture } from "@/components/OddOneOutPicture";
+import { OddOneOutPlay } from "@/components/OddOneOutPlay";
 import { SettingToggle } from "@/components/SettingToggle";
 import { PlainInstruction } from "@/components/PlainInstruction";
 import { CharacterInstruction } from "@/components/SpeechBand";
@@ -39,6 +40,7 @@ export default function OddOneOutGenerator() {
   const { visit, bar, favorite } = useCardPage();
   const { profiles, activeId, ask, waitingForChild } = visit;
   const [levelOpen, setLevelOpen] = useState(false);
+  const [playing, setPlaying] = useState(false);
   const [sheet, setSheet] = useState<SheetState<OddOneOutCard>>({ kind: "idle", failure: null });
   const memory = useCardSettings("niepasuje", visit, handleProfileSwitch);
   const { level: levelId, colors } = memory.settings;
@@ -91,44 +93,60 @@ export default function OddOneOutGenerator() {
   const colorsControl = <SettingToggle label="Kolory" checked={colors} onCheckedChange={handleColorsChange} />;
 
   return (
-    <CardPage
-      profiles={profiles}
-      activeId={activeId}
-      ask={ask}
-      waitingForChild={waitingForChild}
-      barCharacter={bar.character}
-      corner={memory.corner}
-      newProfileCards={memory.newProfileCards}
-      note={memory.note ?? favorite.note}
-      sheetShown={view.kind !== "idle"}
-      generateFailed={view.failure !== null}
-      failedText={
-        view.failure === null
-          ? undefined
-          : failureReason(view.failure, { levelLabel: oddOneOutLevelById(levelId).label })
-      }
-      onGenerate={handleGenerate}
-      printDisabled={view.kind !== "showing"}
-      printedBefore={view.printed}
-      onRegenerate={handleGenerate}
-      onPrinted={() => {
-        setSheet(markPrinted);
-      }}
-      controls={
-        <>
-          {characterControl}
-          {levelControl}
-          {colorsControl}
-        </>
-      }
-      sheet={
-        <>
-          {view.verified !== null ? (
-            <OddOneOutSheet card={view.verified.card} characterId={bar.character} characterSrc={bar.characterSrc} />
-          ) : null}
-        </>
-      }
-    />
+    <>
+      <CardPage
+        profiles={profiles}
+        activeId={activeId}
+        ask={ask}
+        waitingForChild={waitingForChild}
+        barCharacter={bar.character}
+        corner={memory.corner}
+        newProfileCards={memory.newProfileCards}
+        note={memory.note ?? favorite.note}
+        sheetShown={view.kind !== "idle"}
+        generateFailed={view.failure !== null}
+        failedText={
+          view.failure === null
+            ? undefined
+            : failureReason(view.failure, { levelLabel: oddOneOutLevelById(levelId).label })
+        }
+        onGenerate={handleGenerate}
+        printDisabled={view.kind !== "showing"}
+        printedBefore={view.printed}
+        onRegenerate={handleGenerate}
+        onPrinted={() => {
+          setSheet(markPrinted);
+        }}
+        onPlay={() => {
+          setPlaying(true);
+        }}
+        playDisabled={view.kind !== "showing" || waitingForChild}
+        controls={
+          <>
+            {characterControl}
+            {levelControl}
+            {colorsControl}
+          </>
+        }
+        sheet={
+          <>
+            {view.verified !== null ? (
+              <OddOneOutSheet card={view.verified.card} characterId={bar.character} characterSrc={bar.characterSrc} />
+            ) : null}
+          </>
+        }
+      />
+      {playing ? (
+        <OddOneOutPlay
+          card={view.kind === "showing" && view.verified !== null ? view.verified.card : null}
+          characterSrc={bar.characterSrc}
+          onNewCard={handleGenerate}
+          onClose={() => {
+            setPlaying(false);
+          }}
+        />
+      ) : null}
+    </>
   );
 }
 
@@ -165,6 +183,7 @@ function OddOneOutSheet({
       style={{ printColorAdjust: "exact", WebkitPrintColorAdjust: "exact" }}
       role="img"
       aria-label="Który nie pasuje"
+      data-card-key={card.key}
     >
       <rect width={sheet.page.width} height={sheet.page.height} fill="var(--card)" />
       {characterSrc !== null ? (

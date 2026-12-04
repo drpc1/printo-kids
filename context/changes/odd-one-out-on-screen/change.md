@@ -1,7 +1,7 @@
 ---
 change_id: odd-one-out-on-screen
 title: Karta „Który nie pasuje” do rozwiązania na ekranie (S-62)
-status: impl_reviewed
+status: implementing
 created: 2026-12-04
 updated: 2026-12-04
 archived_at: null
