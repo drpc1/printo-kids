@@ -3,7 +3,7 @@ project: PrintoKids
 version: 1
 status: draft
 created: 2026-09-27
-updated: 2026-12-03
+updated: 2026-12-04
 prd_version: 8
 main_goal: quality
 top_blocker: decisions
@@ -39,19 +39,19 @@ Rodzic przedszkolaka wyczerpał darmowe karty o właściwej skali trudności, a 
 
 ## At a glance
 
-| ID   | Change ID                    | Outcome (user can …)                                                                                                                 | Prerequisites            | PRD refs                       | Status   |
-| ---- | ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ | ------------------------ | ------------------------------ | -------- |
-| S-56 | sudoku-on-screen             | Rodzic otwiera „Rozwiąż na ekranie” na stronie sudoku, a dziecko wstawia kształty stuknięciem, sprawdza ✓ i dostaje pochwałę postaci | —                        | US-43, FR-053                  | done     |
-| S-57 | sudoku-on-screen-wrong-check | Dziecko po złym sprawdzeniu widzi to, co wybrano po teście z dzieckiem (wskazane złe pola albo sam znak, że coś nie gra)             | S-56                     | US-43, FR-053                  | blocked  |
-| S-58 | sudoku-on-screen-parent-view | Rodzic po grze widzi, jak poszło (błędy, gdzie dziecko się myliło), w kształcie wybranym po teście z dzieckiem                       | S-56                     | US-43                          | blocked  |
-| S-61 | compare-on-screen            | Dziecko stuka `<`, `>` albo `=` w rzędach karty „Kto ma więcej” na ekranie i sprawdza ✓                                              | S-56                     | US-44, FR-054                  | done     |
-| S-62 | odd-one-out-on-screen        | Dziecko stuka w każdym rzędzie obrazek, który nie pasuje, na ekranie i sprawdza ✓                                                    | S-61                     | US-45, FR-055                  | proposed |
-| S-63 | size-order-on-screen         | Dziecko stuka obrazki w rzędzie od najmniejszego i sprawdza ✓, bez pisania cyfr                                                      | S-62                     | US-46, FR-056                  | proposed |
-| S-64 | sequences-on-screen          | Dziecko wstawia kształty i liczby z palety w puste pola ciągów i sprawdza ✓                                                          | S-56, S-63               | US-47, FR-057                  | proposed |
-| S-65 | shadows-on-screen            | Dziecko łączy stuknięciem obrazek z jego cieniem i sprawdza ✓                                                                        | S-64                     | US-48, FR-058                  | proposed |
-| S-66 | interactive-tag              | Rodzic widzi w katalogu tag „Interaktywna” i chip „Interaktywne” oraz czyta o grze na ekranie w „Jak to działa”                      | S-56                     | FR-059                         | planning |
-| S-59 | stryker-m8-on-screen         | Zespół ma logikę gry na ekranie (sudoku i pięć kart) sprawdzoną mutacjami Strykera na zakresie z ryzykiem                            | S-56, S-57, S-61 … S-65  | FR-053 … FR-058                | proposed |
-| S-60 | test-plan-m8                 | Zespół ma test-plan.md zgodny ze stanem po M-8                                                                                       | S-56 … S-59, S-61 … S-66 | US-43 … US-48, FR-053 … FR-059 | proposed |
+| ID   | Change ID                    | Outcome (user can …)                                                                                                                 | Prerequisites            | PRD refs                       | Status      |
+| ---- | ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ | ------------------------ | ------------------------------ | ----------- |
+| S-56 | sudoku-on-screen             | Rodzic otwiera „Rozwiąż na ekranie” na stronie sudoku, a dziecko wstawia kształty stuknięciem, sprawdza ✓ i dostaje pochwałę postaci | —                        | US-43, FR-053                  | done        |
+| S-57 | sudoku-on-screen-wrong-check | Dziecko po złym sprawdzeniu widzi to, co wybrano po teście z dzieckiem (wskazane złe pola albo sam znak, że coś nie gra)             | S-56                     | US-43, FR-053                  | blocked     |
+| S-58 | sudoku-on-screen-parent-view | Rodzic po grze widzi, jak poszło (błędy, gdzie dziecko się myliło), w kształcie wybranym po teście z dzieckiem                       | S-56                     | US-43                          | blocked     |
+| S-61 | compare-on-screen            | Dziecko stuka `<`, `>` albo `=` w rzędach karty „Kto ma więcej” na ekranie i sprawdza ✓                                              | S-56                     | US-44, FR-054                  | done        |
+| S-63 | size-order-on-screen         | Dziecko stuka obrazki w rzędzie od najmniejszego i sprawdza ✓, bez pisania cyfr                                                      | S-62                     | US-46, FR-056                  | in-progress |
+| S-62 | odd-one-out-on-screen        | Dziecko stuka w każdym rzędzie obrazek, który nie pasuje, na ekranie i sprawdza ✓                                                    | S-61                     | US-45, FR-055                  | done        |
+| S-64 | sequences-on-screen          | Dziecko wstawia kształty z palety i liczby z paska liczb w puste pola ciągów i sprawdza ✓                                            | S-61                     | US-47, FR-057                  | done        |
+| S-65 | shadows-on-screen            | Dziecko łączy stuknięciem obrazek z jego cieniem i sprawdza ✓                                                                        | S-64                     | US-48, FR-058                  | proposed    |
+| S-66 | interactive-tag              | Rodzic widzi w katalogu tag „Interaktywna” i chip „Interaktywne” oraz czyta o grze na ekranie w „Jak to działa”                      | S-56                     | FR-059                         | planning    |
+| S-59 | stryker-m8-on-screen         | Zespół ma logikę gry na ekranie (sudoku i pięć kart) sprawdzoną mutacjami Strykera na zakresie z ryzykiem                            | S-56, S-57, S-61 … S-65  | FR-053 … FR-058                | proposed    |
+| S-60 | test-plan-m8                 | Zespół ma test-plan.md zgodny ze stanem po M-8                                                                                       | S-56 … S-59, S-61 … S-66 | US-43 … US-48, FR-053 … FR-059 | proposed    |
 
 ## Streams
 
@@ -183,7 +183,7 @@ Brak. Strona sudoku, generator z jedynym rozwiązaniem, kształty i postacie ju�
 - **Blockers:** —
 - **Unknowns:** Czy zakreślenie na papierze ma na ekranie postać obwódki wokół obrazka. — Owner: team. Block: no.
 - **Risk:** Zmiana koloru układa tu nową kartę (US-26), więc widok gry musi to uwzględnić.
-- **Status:** proposed
+- **Status:** done
 
 ### S-63: „Od najmniejszego” na ekranie
 
@@ -195,19 +195,19 @@ Brak. Strona sudoku, generator z jedynym rozwiązaniem, kształty i postacie ju�
 - **Blockers:** —
 - **Unknowns:** Jak pokazać już ponumerowane obrazki bez tekstu (kropki pod obrazkiem). — Owner: team. Block: no.
 - **Risk:** Odpowiedź to kolejność, nie wybór pól; wymaga cofania stuknięcia.
-- **Status:** proposed
+- **Status:** in-progress
 
 ### S-64: Sekwencje na ekranie
 
-- **Outcome:** Dziecko wstawia kształt albo liczbę z palety w puste pola ciągów (symbol, potem pola, albo pole, potem symbol, jak w sudoku) i sprawdza ✓.
+- **Outcome:** Dziecko wstawia kształt z palety albo liczbę z paska liczb w puste pola ciągów (kształt: symbol, potem pola, albo pole, potem symbol, jak w sudoku; liczba: pole, potem liczba) i sprawdza ✓.
 - **Change ID:** sequences-on-screen
 - **PRD refs:** US-47, FR-057
-- **Prerequisites:** S-56, S-63
+- **Prerequisites:** S-61 (powłoka widoku gry; z S-63 nic nie bierze, decyzja 2026-12-04)
 - **Parallel with:** —
 - **Blockers:** —
-- **Unknowns:** Czy paleta z liczbami wymaga osobnej klawiatury (do 20) i mieści się na telefonie (PRD Open Questions 28). — Owner: team. Block: no.
+- **Unknowns:** Rozstrzygnięte 2026-12-04 (PRD Open Questions 28): paleta to kształty karty i gumka, liczby wstawia się z paska 5 kolejnych liczb po zaznaczeniu pola z liczbą.
 - **Risk:** Najbliższa sudoku, więc wspólny kod palety i stempla z S-56 do wydzielenia.
-- **Status:** proposed
+- **Status:** done
 
 ### S-65: „Cienie” na ekranie
 
@@ -234,7 +234,7 @@ Issues na GitHubie z etykietą `roadmap-slice` idą za „At a glance” i „Do
 | S-61       | compare-on-screen            | „Kto ma więcej” na ekranie           | yes                   | Run `/10x-new compare-on-screen`; PRD US-44, FR-054 gotowe                                                           |
 | S-62       | odd-one-out-on-screen        | „Który nie pasuje” na ekranie        | no                    | Po S-61                                                                                                              |
 | S-63       | size-order-on-screen         | „Od najmniejszego” na ekranie        | no                    | Po S-62                                                                                                              |
-| S-64       | sequences-on-screen          | Sekwencje na ekranie                 | no                    | Po S-63                                                                                                              |
+| S-64       | sequences-on-screen          | Sekwencje na ekranie                 | no                    | Po S-61                                                                                                              |
 | S-65       | shadows-on-screen            | „Cienie” na ekranie                  | no                    | Po S-64; makieta linii (PRD Open Questions 27)                                                                       |
 | S-66       | interactive-tag              | Tag „Interaktywna” i „Jak to działa” | yes                   | Run `/10x-new interactive-tag`; PRD FR-059 gotowe                                                                    |
 | S-60       | test-plan-m8                 | Test plan po M-8                     | no                    | Ostatni kawałek kamienia                                                                                             |
@@ -253,7 +253,7 @@ Issues na GitHubie z etykietą `roadmap-slice` idą za „At a glance” i „Do
 
 - **Inne karty na ekranie** — Why parked: PRD §Non-Goals (M-8 zaczyna od sudoku); kandydaci w „Po tym kamieniu”.
 - **Tryb gry na stronie głównej, w którym dziecko samo wybiera kartę** — Why parked: PRD §Non-Goals i Business Logic „Karty na ekranie”; widok gry otwiera rodzic.
-- **Głos postaci, podpowiedzi w trakcie gry (np. powtórki w rzędzie), przeciąganie symboli** — Why parked: PRD §Non-Goals (M-8).
+- **Głos postaci, podpowiedzi w trakcie gry (np. powtórki w rzędzie)** — Why parked: PRD §Non-Goals (M-8).
 - **Licznik rozwiązanych kart, czas, punkty, rankingi** — Why parked: PRD §Non-Goals (M-8); użytkowniczka chce wiedzieć, jak poszło, a nie ile kart (S-58).
 - **„Zacznij od nowa” w oknie profilu (FR-032)** — Why parked: nice-to-have; to samo da się zrobić paskiem każdej karty.
 - **Pieniądze: grosze, banknoty powyżej 20 zł, ceny, reszta i „Ułóż dokładnie tę kwotę”** — Why parked: PRD §Non-Goals (2026-11-01); ostatnie czeka na regułę z jednym układem.
@@ -270,6 +270,7 @@ Issues na GitHubie z etykietą `roadmap-slice` idą za „At a glance” i „Do
 Nie wlicza się do „Done when” M-8.
 
 - **Kolejne karty na ekranie** (PRD „Po MVP”, Business Logic „Karty na ekranie”) — docelowo więcej kart, ale nie wszystkie. Już w M-8 (S-61–S-65): „Kto ma więcej”, „Który nie pasuje”, „Od najmniejszego”, Sekwencje, „Cienie”. Pozostali kandydaci (karty bez umiejętności „Rysowanie”): Kodowanie, Labirynt liczbowy, Zegar (Połącz, potem Odczytaj), Krzyżówka matematyczna, Nonogram, w tej proponowanej kolejności; każda po teście sudoku, z makietą, gdy wstawia się inaczej niż stuknięciem w pole.
+- **Przeciąganie symboli we wszystkich kartach na ekranie** — drugi sposób wstawiania obok stuknięć, po teście z dzieckiem (decyzja 2026-12-04); w M-8 zostaje poza zakresem (PRD §Non-Goals).
 - **Obrysy postaci na kratce** — warunek dla „Połącz kropki” i „Nonogram i dyktando postaci”.
 - **Rysunki wektorowe do kart obrazkowych** — warunek dla „Połącz kropki” i „Znajdź różnice”.
 - **Połącz kropki**, **Znajdź różnice**, **Nonogram i dyktando postaci**, **Pieniądze, ciąg dalszy** — nowe karty do druku z PRD „Po MVP”.
@@ -289,6 +290,8 @@ Kolorowanki oraz działania na liczbach z dopiskiem waluty zostają poza tą lis
 
 ## Done
 
+- **S-64: Dziecko wstawia kształt z palety albo liczbę z paska liczb w puste pola ciągów (kształt: symbol, potem pola, albo pole, potem symbol, jak w sudoku; liczba: pole, potem liczba) i sprawdza ✓.** — Archived 2026-12-04 → `context/archive/2026-12-04-sequences-on-screen/`. Lesson: —.
+- **S-62: Dziecko stuka w każdym rzędzie obrazek, który nie pasuje, i sprawdza ✓; kolory i poziom z paska.** — Archived 2026-12-04 → `context/archive/2026-12-04-odd-one-out-on-screen/`. Lesson: —.
 - **S-61: Rodzic otwiera „Rozwiąż na ekranie” na stronie „Kto ma więcej”; dziecko stuka `<`, `>` albo `=` między kupkami w każdym rzędzie i sprawdza ✓, a po dobrym rozwiązaniu chwali je postać. Zasady wspólne z S-56 (bez tekstu, brak oceny w trakcie, brak zapisu); karta i ustawienia (poziom, waluta, kolory) z paska.** — Archived 2026-12-03 → `context/archive/2026-12-02-compare-on-screen/`. Lesson: —.
 - **S-56: Rodzic generuje kartę sudoku i stuka „Rozwiąż na ekranie” obok Drukuj; dziecko widzi tę samą planszę na całym ekranie bez tekstu, wstawia symbole na dwa sposoby naraz (symbol, potem pola, albo pole, potem symbol), gumka czyści, wykorzystane symbole szarzeją, ✓ jest aktywny przy pełnej planszy, po złym sprawdzeniu widać startowy wariant (ramka na złych polach, bez dobrej odpowiedzi), po dobrym postać wskakuje na planszę, a potem jest nowa plansza. Rodzic wychodzi strzałką w rogu albo Wstecz, a gdy gra trwa, okienko pyta, czy wyjść; gra niczego nie zapisuje, a druk się nie zmienia. „Jak to działa” wspomina o tym w wierszu sudoku.** — Archived 2026-11-30 → `context/archive/2026-11-29-sudoku-on-screen/`. Lesson: —.
 - **S-53: Rodzic otwiera „Jak to działa” i szybko znajduje opis właściwej karty, choć kart jest 16; zasada profilu, poziomów i postaci zostaje na górze, a każda karta jest zwijanym wierszem z opisem, poziomami i linkiem do generatora.** — Archived 2026-11-24 → `context/archive/2026-11-23-how-it-works-m7/`. Lesson: —.
