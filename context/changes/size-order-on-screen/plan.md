@@ -236,8 +236,8 @@ Plansza to jedno SVG do 25 komórek; stuknięcie zmienia stan bez ponownego ukł
 
 #### Automated
 
-- [ ] 3.1 E2E układu bez przewijania, pole co najmniej 56 px na projektach Chromium
-- [ ] 3.2 Pełne bramki CI lokalnie zielone
+- [x] 3.1 E2E układu bez przewijania, pole co najmniej 56 px na projektach Chromium
+- [x] 3.2 Pełne bramki CI lokalnie zielone
 
 #### Manual
 
