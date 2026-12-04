@@ -214,11 +214,11 @@ Plansza to jedno SVG do 25 komórek; stuknięcie zmienia stan bez ponownego ukł
 
 #### Automated
 
-- [x] 1.1 Testy reguł, lint, astro check i depcruise zielone
+- [x] 1.1 Testy reguł, lint, astro check i depcruise zielone — 7d7d16e1
 
 #### Manual
 
-- [x] 1.2 Słownik spójny z wpisami S-61 i S-62
+- [x] 1.2 Słownik spójny z wpisami S-61 i S-62 — 7d7d16e1
 
 ### Phase 2: Widok gry i integracja
 
