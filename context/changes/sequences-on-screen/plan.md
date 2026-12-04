@@ -231,12 +231,12 @@ Brak: karta ma najwyżej 7 × 8 pól; generator już mieści się w 5 s.
 
 #### Automated
 
-- [x] 1.1 Testy reguł i reszty zielone
-- [x] 1.2 Lint, astro check i depcruise zielone
+- [x] 1.1 Testy reguł i reszty zielone — f7807cb6
+- [x] 1.2 Lint, astro check i depcruise zielone — f7807cb6
 
 #### Manual
 
-- [x] 1.3 PRD, słownik i roadmapa spójne z decyzjami 2026-12-04
+- [x] 1.3 PRD, słownik i roadmapa spójne z decyzjami 2026-12-04 — f7807cb6
 
 ### Phase 2: Widok gry
 
