@@ -242,9 +242,9 @@ Brak: karta ma najwyżej 7 × 8 pól; generator już mieści się w 5 s.
 
 #### Automated
 
-- [ ] 2.1 Testy, lint, astro check, depcruise i build zielone
-- [ ] 2.2 E2E sequences-on-screen zielone
-- [ ] 2.3 E2E sudoku i „Kto ma więcej” na ekranie bez zmian zielone
+- [x] 2.1 Testy, lint, astro check, depcruise i build zielone
+- [x] 2.2 E2E sequences-on-screen zielone
+- [x] 2.3 E2E sudoku i „Kto ma więcej” na ekranie bez zmian zielone
 
 #### Manual
 
