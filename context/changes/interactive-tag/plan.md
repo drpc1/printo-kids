@@ -151,11 +151,11 @@ Brak danych użytkownika (nic nie jest zapamiętywane). Kolejne karty (S-62…S-
 
 #### Automated
 
-- [x] 2.1 Testy: `npm test`
-- [x] 2.2 Lint i typy: `npm run lint`, `npx astro check`
-- [x] 2.3 Budowa: `npm run build`
-- [x] 2.4 e2e „Jak to działa” (chromium)
+- [x] 2.1 Testy: `npm test` — bceca230
+- [x] 2.2 Lint i typy: `npm run lint`, `npx astro check` — bceca230
+- [x] 2.3 Budowa: `npm run build` — bceca230
+- [x] 2.4 e2e „Jak to działa” (chromium) — bceca230
 
 #### Manual
 
-- [x] 2.5 Wiersz czyta się naturalnie po polsku i zgadza się z PRD (US-05)
+- [x] 2.5 Wiersz czyta się naturalnie po polsku i zgadza się z PRD (US-05) — bceca230
