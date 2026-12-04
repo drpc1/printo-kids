@@ -128,7 +128,7 @@ void describe("cards on screen", () => {
   void test("exactly the cards with a game view carry the on-screen mark, in catalog order", () => {
     assert.deepEqual(
       cardsOnScreen().map((kind) => kind.title),
-      ["Kto ma więcej", "Który nie pasuje", "Sekwencje", "Sudoku"],
+      ["Kto ma więcej", "Który nie pasuje", "Od najmniejszego", "Sekwencje", "Sudoku"],
     );
   });
 
