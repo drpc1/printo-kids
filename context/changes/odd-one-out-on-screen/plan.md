@@ -189,11 +189,11 @@ Układ na urządzeniach i opis dla rodzica.
 
 #### Automated
 
-- [x] 1.1 Testy reguł, lint, astro check i depcruise zielone
+- [x] 1.1 Testy reguł, lint, astro check i depcruise zielone — 90253bfd
 
 #### Manual
 
-- [x] 1.2 Słownik spójny z wpisami S-61
+- [x] 1.2 Słownik spójny z wpisami S-61 — 90253bfd
 
 ### Phase 2: Widok gry i integracja
 
