@@ -136,26 +136,26 @@ Brak danych użytkownika (nic nie jest zapamiętywane). Kolejne karty (S-62…S-
 
 #### Automated
 
-- [x] 1.1 Testy jednostkowe: `npm test`
-- [x] 1.2 Lint: `npm run lint`
-- [x] 1.3 Typy: `npx astro check`
-- [x] 1.4 Zależności: `npm run depcruise`
-- [x] 1.5 e2e katalogu: tag, chip, karta pod chipem umiejętności, brak zapamiętania
+- [x] 1.1 Testy jednostkowe: `npm test` — 1095328c
+- [x] 1.2 Lint: `npm run lint` — 1095328c
+- [x] 1.3 Typy: `npx astro check` — 1095328c
+- [x] 1.4 Zależności: `npm run depcruise` — 1095328c
+- [x] 1.5 e2e katalogu: tag, chip, karta pod chipem umiejętności, brak zapamiętania — 1095328c
 
 #### Manual
 
-- [x] 1.6 Tag w rogu wygląda jak tagi umiejętności i nie zasłania znaczka poziomu
-- [x] 1.7 Chipy zawijają się na telefonie bez zasłaniania nagłówka i rogu profilu
+- [x] 1.6 Tag w rogu wygląda jak tagi umiejętności i nie zasłania znaczka poziomu — 1095328c
+- [x] 1.7 Chipy zawijają się na telefonie bez zasłaniania nagłówka i rogu profilu — 1095328c
 
 ### Phase 2: Wiersz „Karty na ekranie” w „Jak to działa”
 
 #### Automated
 
-- [ ] 2.1 Testy: `npm test`
-- [ ] 2.2 Lint i typy: `npm run lint`, `npx astro check`
-- [ ] 2.3 Budowa: `npm run build`
-- [ ] 2.4 e2e „Jak to działa” (chromium)
+- [x] 2.1 Testy: `npm test`
+- [x] 2.2 Lint i typy: `npm run lint`, `npx astro check`
+- [x] 2.3 Budowa: `npm run build`
+- [x] 2.4 e2e „Jak to działa” (chromium)
 
 #### Manual
 
-- [ ] 2.5 Wiersz czyta się naturalnie po polsku i zgadza się z PRD (US-05)
+- [x] 2.5 Wiersz czyta się naturalnie po polsku i zgadza się z PRD (US-05)

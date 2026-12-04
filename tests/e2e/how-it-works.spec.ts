@@ -126,7 +126,7 @@ test("the page has three groups, every row closed, rows in Polish alphabetical o
     expect(titles.length).toBeGreaterThan(0);
     expect(titles).toEqual([...titles].sort((a, b) => a.localeCompare(b, "pl")));
   }
-  await expect(groupFor(page, "Ustawienia i zasady").locator("details")).toHaveCount(3);
+  await expect(groupFor(page, "Ustawienia i zasady").locator("details")).toHaveCount(4);
   await expect(groupFor(page, "Dobrze wiedzieć").locator("details")).toHaveCount(2);
 
   // A rule row opens from the keyboard.
@@ -208,4 +208,18 @@ test("the footer link is not printed", async ({ page }, testInfo) => {
   await page.emulateMedia({ media: "print" });
   await expect(link).toBeHidden();
   await expect(feedback).toBeHidden();
+});
+
+test("the screen row names the cards with a game view and says the game saves nothing", async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== "chromium", "layout-independent flow");
+  await page.goto("/how-it-works");
+
+  const row = rowFor(page, "Karty na ekranie");
+  await row.locator("summary").click();
+  await expect(row).toContainText("Rozwiąż na ekranie");
+  await expect(row).toContainText("Gra niczego nie zapisuje");
+  await expect(row).toContainText("Interaktywna");
+  await expect(row).toContainText("Interaktywne");
+  // The list comes from the data: the same cards the catalog tags.
+  await expect(row).toContainText("Kto ma więcej, Który nie pasuje, Sekwencje, Sudoku");
 });
