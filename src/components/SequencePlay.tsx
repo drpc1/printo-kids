@@ -95,6 +95,21 @@ export function SequencePlay({
   const shownStrip = strip ?? Array.from({ length: SEQUENCE_STRIP_LENGTH }, (_, index) => index + 1);
   const tools = Math.max(palette.length + 1, hasNumbers ? SEQUENCE_STRIP_LENGTH : 0);
 
+  function checkButton(className: string): React.ReactNode {
+    return (
+      <RoundButton
+        label="Sprawdź"
+        onPress={() => {
+          setState(checkPlay(playState, playCard));
+        }}
+        disabled={!canCheck(playState)}
+        className={className}
+      >
+        <Check aria-hidden className={cn("size-1/2")} />
+      </RoundButton>
+    );
+  }
+
   function handleTool(tool: SequencePlayTool): void {
     setState(tapTool(playState, tool));
   }
@@ -180,54 +195,49 @@ export function SequencePlay({
             </PaletteButton>
           </div>
           {hasNumbers ? (
-            <div
-              data-number-strip=""
-              aria-hidden={strip === null || undefined}
-              className={cn("flex flex-wrap justify-center gap-2", strip === null && "invisible")}
-            >
-              {shownStrip.map((value) => (
-                <PaletteButton
-                  key={value}
-                  label={String(value)}
-                  symbol={value}
-                  active={false}
-                  used={false}
-                  disabled={strip === null || playState.solved}
-                  onPress={() => {
-                    setState(tapNumber(playState, value));
-                  }}
-                >
-                  {/* Drawn like the numbers on the board, so the strip matches the fields it fills. */}
-                  <svg viewBox="0 0 100 100" aria-hidden className={cn("size-full")}>
-                    <text
-                      x={50}
-                      y={50 + STRIP_NUMBER_SIZE * NUMBER_BASELINE_SHIFT}
-                      fill="var(--foreground)"
-                      fontFamily="ui-sans-serif, system-ui, sans-serif"
-                      fontSize={STRIP_NUMBER_SIZE}
-                      fontWeight={SEQUENCE_SHEET.numberFontWeight}
-                      textAnchor="middle"
-                    >
-                      {value}
-                    </text>
-                  </svg>
-                </PaletteButton>
-              ))}
+            <div className={cn("flex flex-wrap justify-center gap-2")}>
+              <div
+                data-number-strip=""
+                aria-hidden={strip === null || undefined}
+                className={cn("contents", strip === null && "invisible")}
+              >
+                {shownStrip.map((value) => (
+                  <PaletteButton
+                    key={value}
+                    label={String(value)}
+                    symbol={value}
+                    active={false}
+                    used={false}
+                    disabled={strip === null || playState.solved}
+                    onPress={() => {
+                      setState(tapNumber(playState, value));
+                    }}
+                  >
+                    {/* Drawn like the numbers on the board, so the strip matches the fields it fills. */}
+                    <svg viewBox="0 0 100 100" aria-hidden className={cn("size-full")}>
+                      <text
+                        x={50}
+                        y={50 + STRIP_NUMBER_SIZE * NUMBER_BASELINE_SHIFT}
+                        fill="var(--foreground)"
+                        fontFamily="ui-sans-serif, system-ui, sans-serif"
+                        fontSize={STRIP_NUMBER_SIZE}
+                        fontWeight={SEQUENCE_SHEET.numberFontWeight}
+                        textAnchor="middle"
+                      >
+                        {value}
+                      </text>
+                    </svg>
+                  </PaletteButton>
+                ))}
+              </div>
+              {/* A phone on its side has no room for ✓ under three palette rows and two strip rows, so on a wide screen
+                  ✓ takes the free place in the strip's second row; the one under the controls is hidden there. */}
+              {checkButton(cn("hidden play-wide:flex play-wide:size-14"))}
             </div>
           ) : null}
         </div>
       }
-      action={
-        <RoundButton
-          label="Sprawdź"
-          onPress={() => {
-            setState(checkPlay(playState, playCard));
-          }}
-          disabled={!canCheck(playState)}
-        >
-          <Check aria-hidden className={cn("size-1/2")} />
-        </RoundButton>
-      }
+      action={checkButton(cn(hasNumbers && "play-wide:hidden"))}
     />
   );
 }
