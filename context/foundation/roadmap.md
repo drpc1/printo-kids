@@ -3,7 +3,7 @@ project: PrintoKids
 version: 1
 status: draft
 created: 2026-09-27
-updated: 2026-12-04
+updated: 2026-12-05
 prd_version: 8
 main_goal: quality
 top_blocker: decisions
@@ -46,7 +46,7 @@ Rodzic przedszkolaka wyczerpał darmowe karty o właściwej skali trudności, a 
 | S-58 | sudoku-on-screen-parent-view | Rodzic po grze widzi, jak poszło (błędy, gdzie dziecko się myliło), w kształcie wybranym po teście z dzieckiem                       | S-56                     | US-43                          | blocked     |
 | S-61 | compare-on-screen            | Dziecko stuka `<`, `>` albo `=` w rzędach karty „Kto ma więcej” na ekranie i sprawdza ✓                                              | S-56                     | US-44, FR-054                  | done        |
 | S-62 | odd-one-out-on-screen        | Dziecko stuka w każdym rzędzie obrazek, który nie pasuje, na ekranie i sprawdza ✓                                                    | S-61                     | US-45, FR-055                  | done        |
-| S-63 | size-order-on-screen         | Dziecko przeciąga obrazki w rzędzie i wstawia je między inne, aż stoją od najmniejszego, i sprawdza ✓, bez pisania cyfr              | S-62                     | US-46, FR-056                  | in-progress |
+| S-63 | size-order-on-screen         | Dziecko przeciąga obrazki w rzędzie i wstawia je między inne, aż stoją od najmniejszego, i sprawdza ✓, bez pisania cyfr              | S-62                     | US-46, FR-056                  | done        |
 | S-64 | sequences-on-screen          | Dziecko wstawia kształty z palety i liczby z paska liczb w puste pola ciągów i sprawdza ✓                                            | S-61                     | US-47, FR-057                  | done        |
 | S-65 | shadows-on-screen            | Dziecko łączy stuknięciem obrazek z jego cieniem i sprawdza ✓                                                                        | S-64                     | US-48, FR-058                  | proposed    |
 | S-66 | interactive-tag              | Rodzic widzi w katalogu tag „Interaktywna” i chip „Interaktywne” oraz czyta o grze na ekranie w „Jak to działa”                      | S-56                     | FR-059                         | in-progress |
@@ -195,7 +195,7 @@ Brak. Strona sudoku, generator z jedynym rozwiązaniem, kształty i postacie ju�
 - **Blockers:** —
 - **Unknowns:** Czy przeciąganie palcem jest płynne i nie wywołuje gestów systemu na telefonie (5.3, 6.3 w planie). — Owner: user. Block: no.
 - **Risk:** Odpowiedź to kolejność, nie wybór pól; przeciąganie wymaga zdarzeń wskaźnika i `touch-action: none`, a pozostałe obrazki muszą przesuwać się na żywo.
-- **Status:** in-progress
+- **Status:** done
 
 ### S-64: Sekwencje na ekranie
 
@@ -290,6 +290,7 @@ Kolorowanki oraz działania na liczbach z dopiskiem waluty zostają poza tą lis
 
 ## Done
 
+- **S-63: Dziecko przeciąga obrazki w rzędzie i wstawia je między inne (pozostałe się przesuwają), aż stoją od najmniejszego, i sprawdza ✓, bez pisania cyfr.** — Archived 2026-12-05 → `context/archive/2026-12-04-size-order-on-screen/`. Lesson: —.
 - **S-64: Dziecko wstawia kształt z palety albo liczbę z paska liczb w puste pola ciągów (kształt: symbol, potem pola, albo pole, potem symbol, jak w sudoku; liczba: pole, potem liczba) i sprawdza ✓.** — Archived 2026-12-04 → `context/archive/2026-12-04-sequences-on-screen/`. Lesson: —.
 - **S-62: Dziecko stuka w każdym rzędzie obrazek, który nie pasuje, i sprawdza ✓; kolory i poziom z paska.** — Archived 2026-12-04 → `context/archive/2026-12-04-odd-one-out-on-screen/`. Lesson: —.
 - **S-61: Rodzic otwiera „Rozwiąż na ekranie” na stronie „Kto ma więcej”; dziecko stuka `<`, `>` albo `=` między kupkami w każdym rzędzie i sprawdza ✓, a po dobrym rozwiązaniu chwali je postać. Zasady wspólne z S-56 (bez tekstu, brak oceny w trakcie, brak zapisu); karta i ustawienia (poziom, waluta, kolory) z paska.** — Archived 2026-12-03 → `context/archive/2026-12-02-compare-on-screen/`. Lesson: —.
