@@ -1,7 +1,7 @@
 ---
 import Layout from "@/layouts/Layout.astro";
 import HowItWorksRow from "@/components/HowItWorksRow.astro";
-import { ON_SCREEN_CHIP, ON_SCREEN_TAG, cardsInCatalogOrder, cardsOnScreen } from "@/lib/cards";
+import { ON_SCREEN_SWITCH, ON_SCREEN_TAG, cardsInCatalogOrder, cardsOnScreen } from "@/lib/cards";
 import { cardLevelGroups } from "@/lib/card-levels";
 
 const cards = cardsInCatalogOrder();
@@ -13,7 +13,7 @@ const settingsRows = [
     paragraphs: [
       "Niektóre karty dziecko może rozwiązać na ekranie telefonu, tabletu albo komputera, bez drukowania. Ty wybierasz kartę, poziom i ustawienia, generujesz kartę i stukasz „Rozwiąż na ekranie”, a potem podajesz urządzenie dziecku. Widok gry zajmuje cały ekran i nie ma tekstu do czytania. Wyjdziesz z niego strzałką w lewym górnym rogu albo przyciskiem Wstecz; gdy gra trwa, najpierw zapyta, czy na pewno.",
       "Dziecko stuka odpowiedzi, sprawdza kartę przyciskiem ✓, a za dobre rozwiązanie chwali je wybrana postać. Gra niczego nie zapisuje: ani w profilu, ani na urządzeniu, a wydruk karty działa jak zawsze.",
-      `Takie karty mają w katalogu tag „${ON_SCREEN_TAG}” na miniaturze, a chip „${ON_SCREEN_CHIP}” nad katalogiem zostawia tylko je. Dziś to: ${onScreenTitles.join(", ")}.`,
+      `Takie karty mają w katalogu tag „${ON_SCREEN_TAG}” na miniaturze, a przełącznik „${ON_SCREEN_SWITCH}” pod chipami nad katalogiem zostawia tylko je; działa razem z wybraną umiejętnością. Dziś to: ${onScreenTitles.join(", ")}.`,
     ],
   },
   {
