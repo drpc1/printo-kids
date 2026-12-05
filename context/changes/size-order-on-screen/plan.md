@@ -179,6 +179,136 @@ Układ na urządzeniach i opis dla rodzica; status w roadmapie.
 
 ---
 
+## Zmiana kierunku (2026-12-05)
+
+Po fazach 1–3 (scalone w #548, #551, #553) użytkowniczka oceniła mechanizm stukania: stuknięcie obrazka z miejscem zdejmuje jego miejsce i wszystkie wyższe, więc nie da się poprawić obrazka w środku rzędu bez utraty następnych. Decyzja użytkowniczki: dziecko **przeciąga obrazki w rzędzie** i **wstawia je między inne** (pozostałe się przesuwają); kropek i pól odpowiedzi na ekranie nie ma. To zmienia US-46 i FR-056 oraz wyjątek „bez przeciągania” z Non-Goals M-8 (dla tej karty); wiersz „Od najmniejszego” w „Karty na ekranie” i słownik też. Fazy 4–6 zastępują mechanizm z faz 1–2; pozycje Postępu 2.3 i 3.3 dotyczą starego mechanizmu i zastępują je 5.3 i 6.3, a 2.4 (karta do druku bez zmian) zostaje.
+
+## Phase 4: Reguły przestawiania i dokumenty
+
+### Overview
+
+Dokumenty (PRD, słownik) i czyste reguły przestawiania obrazków w rzędzie, bez UI. Zastępuje stan „miejsc” z fazy 1.
+
+### Changes Required:
+
+#### 1. PRD i słownik
+
+**File**: `context/foundation/prd.md`, `context/domain/glossary.md`
+
+**Intent**: Zapisać nowy mechanizm przed kodem.
+
+**Contract**: US-46: dziecko przeciąga obrazki w rzędzie i wstawia je między inne, pozostałe przesuwają się; kolejność od lewej do prawej jest odpowiedzią; bez kropek i bez pola odpowiedzi; ✓ aktywny, gdy w każdym rzędzie coś przesunięto i coś zmieniło się od ostatniego sprawdzenia; sprawdzenie porównuje kolejność z odpowiedzią karty; klawiatura (spacja podnosi i upuszcza, strzałki przesuwają). FR-056 i Business Logic „Karty na ekranie” (wiersz „Od najmniejszego”: odpowiedź = kolejność w rzędzie, ✓ aktywny po przesunięciu w każdym rzędzie). Non-Goals M-8: „przeciągania symboli” zostaje dla pozostałych kart, z wyjątkiem „Od najmniejszego”. Słownik: „Miejsce” i „Kropki miejsca” zastąpione terminem „Kolejność w rzędzie” (jak obrazki stoją od lewej do prawej) i „Przestawienie” (przeciągnięcie obrazka na nowe miejsce w rzędzie, z przesunięciem pozostałych); „Zły rząd” zostaje.
+
+#### 2. Reguły
+
+**File**: `src/lib/size-order/play.ts`, `src/lib/size-order/play.test.ts`
+
+**Intent**: Stan gry z kolejnością obrazków w rzędzie zamiast listy stuknięć.
+
+**Contract**: `SizeOrderPlayState { itemCount; order: readonly (readonly number[])[]` (indeksy obrazków z karty od lewej do prawej, na starcie kolejność karty); `moved: readonly boolean[]` (rząd przesunięty co najmniej raz); `cursor` i `lifted` (klawiatura); `dirty`; `solved`; `wrong` }`. `startPlay(card)`; `moveInRow(state, row, from, to)`: wstawia obrazek z pozycji `from`na pozycję`to`, pozostałe się przesuwają; `from === to`, indeks poza zakresem i rozwiązana karta bez zmian; zmiana ustawia `moved[row]`, `dirty`i zdejmuje rząd z`wrong`. `canCheck`: nierozwiązana, `dirty`, a `moved`w każdym rzędzie.`checkPlay(state, card)`: rząd jest dobry, gdy `answerOf(row)[order[i]] === i + 1`dla każdej pozycji.`playInProgress`: któryś rząd przesunięty i nierozwiązana. `pressKey`: strzałki ruszają kursor (pierwsza ustawia 0,0), spacja podnosi i upuszcza obrazek pod kursorem, przy podniesionym Lewo/Prawo przesuwają go w rzędzie (`moveInRow` o jedno miejsce), Góra/Dół upuszczają i ruszają kursor, Enter sprawdza, inne klawisze bez zmian.
+
+### Success Criteria:
+
+#### Automated Verification:
+
+- `npm test` (wstawianie w rzędzie: przód, tył, środek, to samo miejsce; kolejność odpowiedzi rozwiązuje kartę na kartach wszystkich poziomów, jedno przestawienie jej nie rozwiązuje; `dirty`, `moved`, klawiatura), `npm run lint`, `npx astro check`, `npm run depcruise`
+
+#### Manual Verification:
+
+- PRD i słownik czytają się spójnie z wpisami S-61 i S-62 i nie zostawiają kropek ani „miejsc” w US-46, FR-056 i „Kartach na ekranie”.
+
+---
+
+## Phase 5: Plansza z przeciąganiem
+
+### Overview
+
+Plansza bez kropek i pól odpowiedzi, z przeciąganiem obrazków w rzędzie (wstawianie z przesunięciem), e2e przepływu.
+
+### Changes Required:
+
+#### 1. Plansza
+
+**File**: `src/components/SizeOrderPlayBoard.tsx`
+
+**Intent**: Rząd obrazków na wspólnej linii dolnej, bez pól odpowiedzi; obrazek da się przeciągnąć na inne miejsce w rzędzie.
+
+**Contract**: komórka kwadratowa (jednostki planszy), obrazek do `CELL − 2 × PAD`, bez odstępu na pole odpowiedzi (obrazki są większe niż w fazie 2). Zdarzenia wskaźnika w SVG: `pointerdown` na obrazku przechwytuje wskaźnik (`setPointerCapture`), obrazek podąża za wskaźnikiem w poziomie i jest podniesiony (cień/skala); docelowa pozycja liczona z położenia wskaźnika względem środków komórek rzędu; pozostałe obrazki na żywo przesuwają się na miejsca po wstawieniu (podgląd bez zmiany stanu gry); `pointerup` zatwierdza `moveInRow`, `pointercancel` i upuszczenie poza rzędem cofają; pionowy ruch nie zmienia rzędu. `touch-action: none` na planszy. Z ruchem zredukowanym (`prefers-reduced-motion`) przesunięcie bez animacji. Atrybuty do e2e: `data-picture-field="{rząd}-{pozycja}"` (pozycja w bieżącej kolejności), `data-picture-id` (indeks z karty), `data-lifted`, rząd `data-row`/`data-wrong`; `data-answer` (kolejność z `answerOf`, tylko e2e). `WrongRowMark` na złych rzędach. Bez kropek, bez tekstu.
+
+#### 2. Widok
+
+**File**: `src/components/SizeOrderPlay.tsx`, `src/components/SizeOrderGenerator.tsx` (bez zmian zachowania)
+
+**Intent**: Widok używa nowego stanu; przycisk i integracja zostają.
+
+**Contract**: `onMove(row, from, to)` → `moveInRow`; klawisze przez `pressKey` (spacja i strzałki w widoku, Enter z `GAME_KEYS`); ✓ jak dotąd (`canCheck`, `checkPlay`).
+
+#### 3. E2E przepływu
+
+**File**: `tests/e2e/size-order-on-screen.spec.ts`
+
+**Intent**: Przepływ z przeciąganiem zamiast stukania.
+
+**Contract**: przeciągnięcie myszą (kroki `mouse.move`) obrazka na inne miejsce wstawia go tam, a pozostałe się przesuwają (kolejność po upuszczeniu); przeciągnięcie na to samo miejsce i upuszczenie poza rzędem nic nie zmienia; poprawa obrazka w środku rzędu nie rusza innych; ✓ nieaktywny, dopóki któryś rząd nie jest przesunięty; zły wynik (obrys złych rzędów, bez dobrej odpowiedzi, poprawka zdejmuje obrys) i dobry (pochwała, „Nowa karta”); klawiatura (spacja, strzałki); wyjście z potwierdzeniem w trakcie gry; brak tekstu; „Kolory”; brak kropek w widoku (`[data-dots]` nie istnieje). Odpowiedzi z `data-answer`.
+
+### Success Criteria:
+
+#### Automated Verification:
+
+- `npm test`, `npm run lint`, `npx astro check`, `npm run depcruise`, `npm run build`
+- E2E `size-order-on-screen.spec.ts` (z `E2E_PORT`) oraz regresja `size-order.spec.ts`, `size-order-reprint.spec.ts`, `odd-one-out-on-screen.spec.ts`
+
+#### Manual Verification:
+
+- Na telefonie: przeciąganie palcem obrazka między innymi jest płynne, wstawia go między sąsiadów, nie przewija strony i nie wywołuje gestów systemu; na trudnym (5 obrazków) i na obrazkach różnej szerokości też działa.
+
+---
+
+## Phase 6: Układ i domknięcie
+
+### Overview
+
+Układ na urządzeniach po zmianie planszy, opis karty, roadmapa i archiwizacja.
+
+### Changes Required:
+
+#### 1. Układ
+
+**File**: `tests/e2e/size-order-on-screen-layout.spec.ts`, stałe planszy
+
+**Intent**: Dalej bez przewijania i pole chwytu ≥ 56 px na wszystkich projektach, na każdym poziomie.
+
+**Contract**: jak w fazie 3, ale `[data-picture-field]` to cała komórka obrazka (bez pól odpowiedzi); liczba komórek na poziom bez zmian (12, 16, 25); `phone-360` także w poziomie.
+
+#### 2. Opis karty
+
+**File**: `src/lib/cards.ts` (wpis `odnajmniejszego`)
+
+**Intent**: Zdanie o ekranie opisuje przeciąganie zamiast kropek.
+
+**Contract**: dziecko przeciąga obrazki w rzędzie od najmniejszego, sprawdza ✓, a za dobre rozwiązanie chwali je postać; testy opisów (`cards.test.ts`) nadal przechodzą.
+
+#### 3. Roadmapa i archiwizacja
+
+**File**: `context/foundation/roadmap.md`
+
+**Intent**: Opis S-63 odzwierciedla przeciąganie (`Outcome`), po scaleniu status `done` przez `/10x-archive`.
+
+**Contract**: tylko wiersz i blok S-63.
+
+### Success Criteria:
+
+#### Automated Verification:
+
+- E2E układu na projektach Chromium (`chromium`, `phone-360`, `pixel-7`, `tablet-768`)
+- Pełne bramki CI lokalnie: `npm run lint`, `npm run depcruise`, `npm test`, `npx astro check`, `npm run build`
+
+#### Manual Verification:
+
+- Telefon w pionie i w poziomie, poziom trudny: bez przewijania, obrazki czytelne, chwyt wygodny; karta do druku bez zmian.
+
+---
+
 ## Testing Strategy
 
 ### Unit Tests:
@@ -242,3 +372,35 @@ Plansza to jedno SVG do 25 komórek; stuknięcie zmienia stan bez ponownego ukł
 #### Manual
 
 - [ ] 3.3 Brak przewijania na telefonie w pionie i poziomie; czytelność trudnego poziomu; zdanie w „Jak to działa”
+
+### Phase 4: Reguły przestawiania i dokumenty
+
+#### Automated
+
+- [x] 4.1 Testy reguł przestawiania, lint, astro check i depcruise zielone — 7dfc4b51
+
+#### Manual
+
+- [x] 4.2 PRD i słownik spójne, bez kropek i „miejsc” w US-46, FR-056 i „Kartach na ekranie” — 7dfc4b51
+
+### Phase 5: Plansza z przeciąganiem
+
+#### Automated
+
+- [x] 5.1 Testy, lint, astro check, depcruise i build zielone — e5011b22
+- [x] 5.2 E2E size-order-on-screen oraz regresja karty i odd-one-out zielone — e5011b22
+
+#### Manual
+
+- [ ] 5.3 Przeciąganie palcem na telefonie jest płynne i wstawia obrazek między sąsiadów
+
+### Phase 6: Układ i domknięcie
+
+#### Automated
+
+- [x] 6.1 E2E układu bez przewijania, pole chwytu co najmniej 56 px na projektach Chromium — c7e26ecf
+- [x] 6.2 Pełne bramki CI lokalnie zielone — c7e26ecf
+
+#### Manual
+
+- [ ] 6.3 Telefon w pionie i w poziomie na trudnym; karta do druku bez zmian

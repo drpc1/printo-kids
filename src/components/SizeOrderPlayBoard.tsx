@@ -1,98 +1,185 @@
+import { useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
 import { SizeOrderRowPicture } from "@/components/SizeOrderRowPicture";
 import { WrongRowMark } from "@/components/WrongRowMark";
 import { answerOf, type SizeOrderCard } from "@/lib/size-order/card";
 import { rowTallestMm, type SizeOrderGeometry } from "@/lib/size-order/layout";
-import { placeOf, type SizeOrderPlayState } from "@/lib/size-order/play";
+import type { SizeOrderPlayState } from "@/lib/size-order/play";
 import { cn } from "@/lib/utils";
 
 /**
- * One cell of the board in board units. The cell is a square, so the tap field (picture and answer field) is as wide as
- * it is tall: on the hardest level (5 × 5) a phone turned sideways gives about 67 px a row, and the field must keep
- * 56 px both ways. Inside, from the top: padding, the picture standing on a baseline, a gap, the answer field, padding;
- * the proportions are those of the printed card (a picture of about 24 over an answer box of 13).
+ * One cell of the board in board units. The cell is a square, so the grip field (the whole cell) is as wide as it is
+ * tall: on the hardest level (5 × 5) a phone turned sideways gives about 67 px a row, and the field must keep 56 px both
+ * ways. The picture stands on a baseline `PAD` above the bottom of the cell and is at most `CELL − 2 × PAD` tall; there
+ * is no answer field, because the child orders the pictures by dragging them.
  */
 const CELL = 46;
 const PAD = 3;
-const ANSWER_HEIGHT = 13;
-const ANSWER_MAX_WIDTH = 30;
-const GAP = 3;
-const TALLEST = CELL - 2 * PAD - ANSWER_HEIGHT - GAP;
+const TALLEST = CELL - 2 * PAD;
 /** Geometry of one cell in board units, for the same height rule the printed card uses (`rowTallestMm`). */
 const GEOMETRY: SizeOrderGeometry = { areaTop: 0, rowHeight: CELL, slotWidth: CELL, tallest: TALLEST };
 const FRAME_STROKE = 0.4;
-const ANSWER_STROKE = 0.5;
-const ANSWER_FILLED_STROKE = 1.2;
 /** Room around the board for the wrong-row marks, which reach past the frames. */
 const MARGIN = 2;
+/** How far above or below its row (as a share of a cell) a picture may be let go and still count as dropped there. */
+const ROW_REACH = 0.75;
+/** The size of a picture while it is held. */
+const LIFT_SCALE = 1.12;
 
 /** Width over height of the board, so the view can size the board's cell to it (see `PlayShell` `boardAspect`). */
 export function sizeOrderBoardAspect(rowCount: number, itemCount: number): number {
   return (itemCount * CELL + 2 * MARGIN) / (rowCount * CELL + 2 * MARGIN);
 }
 
-/** The dots of a place: in one row, centred in the answer field, as large as the widest place (itemCount) allows. */
-function PlaceDots({ place, itemCount, cx, cy }: { place: number; itemCount: number; cx: number; cy: number }) {
-  const radius = Math.min(3.4, (ANSWER_MAX_WIDTH - 4) / (itemCount * 2.6));
-  const step = radius * 2.6;
-  return (
-    <g data-dots={place} pointerEvents="none">
-      {Array.from({ length: place }, (_, index) => (
-        <circle
-          key={index}
-          cx={cx + (index - (place - 1) / 2) * step}
-          cy={cy}
-          r={radius}
-          fill="var(--primary)"
-          className={cn("animate-[play-fade-in_0.15s_ease-out] motion-reduce:animate-none")}
-        />
-      ))}
-    </g>
-  );
+interface Drag {
+  readonly row: number;
+  /** Where the held picture stood when it was picked up. */
+  readonly from: number;
+  readonly pointerId: number;
+  /** Board x of the pointer when the picture was picked up. */
+  readonly startX: number;
+  /** Where the held picture's centre is now (board x), kept inside the row. */
+  readonly centerX: number;
+  /** The place the picture would be inserted at if it were let go now. */
+  readonly target: number;
+  /** Let go here, the drag is cancelled: the pointer left the row. */
+  readonly outside: boolean;
+}
+
+/** The pictures of a row (card indices) as they would stand with the one at `from` inserted at `to`. */
+function previewOrder(order: readonly number[], from: number, to: number): readonly number[] {
+  const list = [...order];
+  const [picture] = list.splice(from, 1);
+  list.splice(to, 0, picture);
+  return list;
+}
+
+function clamp(value: number, low: number, high: number): number {
+  return Math.min(high, Math.max(low, value));
+}
+
+/** A client point in board units, or `null` while the SVG has no layout. */
+function toBoard(svg: SVGSVGElement, clientX: number, clientY: number): { x: number; y: number } | null {
+  const matrix = svg.getScreenCTM();
+  if (matrix === null) {
+    return null;
+  }
+  const point = new DOMPoint(clientX, clientY).matrixTransform(matrix.inverse());
+  return { x: point.x, y: point.y };
 }
 
 /**
- * The board of the game view (PRD US-46): the card's rows, each picture with an answer field under it. A tap on a cell
- * gives the picture its place and the field shows it as dots (the child does not write). Pictures stand on a common
- * baseline in one scale per row, as on paper. The board has no text to read; each cell is a button for assistive
- * technology and carries data attributes for the end-to-end tests (`data-answer` is the picture's right place, which
- * the view never shows). The board is one SVG that scales to the space the game view gives it; rows stand without gaps,
- * so the fields are as tall as the space allows.
+ * The board of the game view (PRD US-46): the card's rows, each picture a grip the child drags along its row. The other
+ * pictures shift to make room while it is held and settle when it is let go (`onMove` then inserts it there); a picture
+ * let go outside its row, or a drag the system cancels, changes nothing. The board has no text to read; each picture
+ * is a button for assistive technology and carries data attributes for the end-to-end tests (`data-answer` is the
+ * picture's right place, which the view never shows). Pictures stand on a common baseline in one scale per row, as on
+ * paper. The board is one SVG that scales to the space the game view gives it and takes every touch itself
+ * (`touch-none`), so a drag neither scrolls the page nor starts a system gesture.
  */
 export function SizeOrderPlayBoard({
   card,
   cardKey,
   colors,
   state,
-  onPick,
+  onMove,
 }: {
   card: SizeOrderCard;
   cardKey: string;
   colors: boolean;
   state: SizeOrderPlayState;
-  onPick: (row: number, col: number) => void;
+  /** The picture at position `from` of the row was let go at position `to`. */
+  onMove: (row: number, from: number, to: number) => void;
 }) {
+  const svgRef = useRef<SVGSVGElement>(null);
+  const dragRef = useRef<Drag | null>(null);
+  const [drag, setDragState] = useState<Drag | null>(null);
   const rowCount = card.rows.length;
   const itemCount = state.itemCount;
   const width = itemCount * CELL;
   const height = rowCount * CELL;
-  const boxWidth = Math.min(ANSWER_MAX_WIDTH, CELL - 2 * PAD);
   const wrong = new Set(state.wrong);
+
+  function setDrag(next: Drag | null): void {
+    dragRef.current = next;
+    setDragState(next);
+  }
+
+  function handleDown(event: ReactPointerEvent<SVGGElement>, row: number, from: number): void {
+    const svg = svgRef.current;
+    if (svg === null || state.solved || dragRef.current !== null || !event.isPrimary || event.button !== 0) {
+      return;
+    }
+    const point = toBoard(svg, event.clientX, event.clientY);
+    if (point === null) {
+      return;
+    }
+    svg.setPointerCapture(event.pointerId);
+    setDrag({
+      row,
+      from,
+      pointerId: event.pointerId,
+      startX: point.x,
+      centerX: (from + 0.5) * CELL,
+      target: from,
+      outside: false,
+    });
+  }
+
+  function handleMove(event: ReactPointerEvent<SVGSVGElement>): void {
+    const current = dragRef.current;
+    const svg = svgRef.current;
+    if (current === null || svg === null || event.pointerId !== current.pointerId) {
+      return;
+    }
+    const point = toBoard(svg, event.clientX, event.clientY);
+    if (point === null) {
+      return;
+    }
+    const centerX = clamp((current.from + 0.5) * CELL + point.x - current.startX, CELL / 2, width - CELL / 2);
+    const rowCenter = (current.row + 0.5) * CELL;
+    const outside = Math.abs(point.y - rowCenter) > (0.5 + ROW_REACH) * CELL;
+    const target = outside ? current.from : clamp(Math.round(centerX / CELL - 0.5), 0, itemCount - 1);
+    setDrag({ ...current, centerX, target, outside });
+  }
+
+  function handleUp(event: ReactPointerEvent<SVGSVGElement>): void {
+    const current = dragRef.current;
+    if (current?.pointerId !== event.pointerId) {
+      return;
+    }
+    setDrag(null);
+    if (svgRef.current?.hasPointerCapture(event.pointerId) === true) {
+      svgRef.current.releasePointerCapture(event.pointerId);
+    }
+    if (event.type === "pointerup" && !current.outside && current.target !== current.from) {
+      onMove(current.row, current.from, current.target);
+    }
+  }
 
   return (
     <svg
+      ref={svgRef}
       viewBox={`${-MARGIN} ${-MARGIN} ${width + 2 * MARGIN} ${height + 2 * MARGIN}`}
       role="group"
       aria-label="Karta"
       data-card-key={cardKey}
-      className={cn("absolute inset-0 size-full overflow-visible")}
+      onPointerMove={handleMove}
+      onPointerUp={handleUp}
+      onPointerCancel={handleUp}
+      className={cn("absolute inset-0 size-full touch-none overflow-visible")}
     >
       {card.rows.map((row, rowIndex) => {
         const top = rowIndex * CELL;
-        const answerTop = top + CELL - PAD - ANSWER_HEIGHT;
-        const baseline = answerTop - GAP;
+        const baseline = top + CELL - PAD;
         const ink = colors ? `var(--symmetry-${row.crayon})` : "var(--foreground)";
         const rowTallest = rowTallestMm(row.picture, GEOMETRY) ?? TALLEST;
         const answer = answerOf(row);
+        const order = state.order[rowIndex];
+        const held = drag?.row === rowIndex ? drag : null;
+        const shown = held === null ? order : previewOrder(order, held.from, held.target);
+        const heldPicture = held === null ? -1 : order[held.from];
+        // The held picture is drawn last, so it passes over the others.
+        const pictures = [...order].sort((a, b) => Number(a === heldPicture) - Number(b === heldPicture) || a - b);
         return (
           <g key={rowIndex} data-row={rowIndex} data-wrong={wrong.has(rowIndex) || undefined}>
             <rect
@@ -105,47 +192,69 @@ export function SizeOrderPlayBoard({
               stroke="var(--border)"
               strokeWidth={FRAME_STROKE}
             />
-            {row.heights.map((share, col) => {
-              const left = col * CELL;
-              const cx = left + CELL / 2;
-              const place = placeOf(state, rowIndex, col);
+            {state.cursor?.row === rowIndex ? (
+              <rect
+                data-cursor=""
+                x={state.cursor.col * CELL + 1.5}
+                y={top + 1.5}
+                width={CELL - 3}
+                height={CELL - 3}
+                rx={3}
+                fill="none"
+                stroke="var(--ring)"
+                strokeWidth={1}
+                strokeDasharray="3 2"
+                pointerEvents="none"
+              />
+            ) : null}
+            {pictures.map((picture) => {
+              const position = order.indexOf(picture);
+              const isHeld = picture === heldPicture;
+              const lifted =
+                isHeld || (state.cursor?.row === rowIndex && state.cursor.col === position && state.lifted);
+              const slot = shown.indexOf(picture);
+              const shift = isHeld && held !== null ? held.centerX - (picture + 0.5) * CELL : (slot - picture) * CELL;
               return (
                 <g
-                  key={col}
+                  key={picture}
                   role="button"
-                  aria-label={`Obrazek ${rowIndex + 1}.${col + 1}${place > 0 ? `, miejsce ${place}` : ""}`}
-                  aria-pressed={place > 0}
-                  data-picture-field={`${rowIndex}-${col}`}
-                  data-place={place > 0 ? place : undefined}
-                  data-answer={answer[col]}
-                  onClick={() => {
-                    onPick(rowIndex, col);
+                  aria-label={`Obrazek ${rowIndex + 1}.${position + 1}`}
+                  aria-pressed={lifted}
+                  data-picture-field={`${rowIndex}-${position}`}
+                  data-picture-id={picture}
+                  data-answer={answer[picture]}
+                  data-lifted={lifted || undefined}
+                  onPointerDown={(event) => {
+                    handleDown(event, rowIndex, position);
                   }}
-                  className={cn("cursor-pointer")}
+                  style={{
+                    transform: `translate(${shift}px, 0px) scale(${lifted ? LIFT_SCALE : 1})`,
+                    transformBox: "fill-box",
+                    transformOrigin: "center",
+                  }}
+                  className={cn(
+                    "cursor-grab transition-transform duration-150 ease-out motion-reduce:transition-none",
+                    isHeld && "cursor-grabbing transition-none",
+                  )}
                 >
-                  <rect x={left} y={top} width={CELL} height={CELL} fill="transparent" />
-                  <SizeOrderRowPicture
-                    picture={row.picture}
-                    cx={cx}
-                    baseline={baseline}
-                    height={share * rowTallest}
-                    ink={ink}
-                    colors={colors}
-                  />
-                  <rect
-                    data-answer-field=""
-                    x={cx - boxWidth / 2}
-                    y={answerTop}
-                    width={boxWidth}
-                    height={ANSWER_HEIGHT}
-                    rx={1}
-                    fill="var(--card)"
-                    stroke={place > 0 ? "var(--primary)" : "var(--foreground)"}
-                    strokeWidth={place > 0 ? ANSWER_FILLED_STROKE : ANSWER_STROKE}
-                  />
-                  {place > 0 ? (
-                    <PlaceDots place={place} itemCount={itemCount} cx={cx} cy={answerTop + ANSWER_HEIGHT / 2} />
-                  ) : null}
+                  {/* A nested SVG keeps a drawing's empty margin inside its cell: the grip is exactly the cell. */}
+                  <svg
+                    x={picture * CELL}
+                    y={top}
+                    width={CELL}
+                    height={CELL}
+                    viewBox={`${picture * CELL} ${top} ${CELL} ${CELL}`}
+                  >
+                    <rect x={picture * CELL} y={top} width={CELL} height={CELL} fill="transparent" />
+                    <SizeOrderRowPicture
+                      picture={row.picture}
+                      cx={(picture + 0.5) * CELL}
+                      baseline={baseline}
+                      height={row.heights[picture] * rowTallest}
+                      ink={ink}
+                      colors={colors}
+                    />
+                  </svg>
                 </g>
               );
             })}

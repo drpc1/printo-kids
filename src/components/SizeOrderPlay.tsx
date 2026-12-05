@@ -7,17 +7,17 @@ import type { SizeOrderCard } from "@/lib/size-order/card";
 import {
   canCheck,
   checkPlay,
+  moveInRow,
   playInProgress,
   pressKey,
   startPlay,
-  tapPicture,
   type SizeOrderPlayState,
 } from "@/lib/size-order/play";
 import { cn } from "@/lib/utils";
 
 /**
  * The game view of an "Od najmniejszego" card (PRD US-46, Business Logic "Karty na ekranie"): the rows of pictures on
- * the whole screen, the child taps them from the smallest (each tap gives the next place, shown as dots), ✓ checks.
+ * the whole screen, the child drags the pictures of each row until they stand from the smallest (the others shift to make room), ✓ checks.
  * No bar, profile corner, footer or text to read; it never prints and saves nothing. The rules live in
  * `src/lib/size-order/play.ts`; this view keeps the state. The way out (history entry, "Gra trwa. Wyjść?", praise) is
  * the shared `PlayShell`. The colors come from the page's switch: the card has none of its own, and the bar is not in the
@@ -109,8 +109,8 @@ export function SizeOrderPlay({
           cardKey={cardKey}
           colors={colors}
           state={playState}
-          onPick={(row, col) => {
-            setState(tapPicture(playState, row, col));
+          onMove={(row, from, to) => {
+            setState(moveInRow(playState, row, from, to));
           }}
         />
       }

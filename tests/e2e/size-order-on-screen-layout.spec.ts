@@ -1,6 +1,7 @@
-// Provenance: size-order-on-screen (S-63, phase 3; PRD US-46, Business Logic "Karty na ekranie")
+// Provenance: size-order-on-screen (S-63, phase 3, kept for the dragging board in phase 6; PRD US-46, Business Logic "Karty na ekranie")
 // The game view of "Od najmniejszego" fits every screen without scrolling at every level (3×4, 4×4 and 5×5 pictures):
-// the rows, ✓ and the back arrow stay inside the window and apart, and a picture field is at least 56 px. Runs on every
+// the rows, ✓ and the back arrow stay inside the window and apart, and the grip of a picture (its whole cell, there are
+// no answer fields) is at least 56 px both ways. Runs on every
 // CI project (desktop, phone-360, pixel-7, tablet-768) and, on phone-360, also with the phone turned sideways. The
 // game rules themselves are in size-order-on-screen.spec.ts.
 import { expect, test, type Locator, type Page } from "@playwright/test";
@@ -12,7 +13,7 @@ interface Box {
   height: number;
 }
 
-/** PRD US-46: a tap target of at least 56 px for a picture. */
+/** PRD US-46: a grip of at least 56 px for a picture. */
 const MIN_TAP = 56;
 const LEVELS = ["łatwy", "średni", "trudny"] as const;
 /** Pictures on the board per level: 3×4, 4×4 and 5×5. */
@@ -77,8 +78,8 @@ async function expectFits(page: Page, level: (typeof LEVELS)[number]): Promise<v
     expect(inside(part, width, height), `${label}: ${name} inside the window`).toBe(true);
   }
   for (const [i, field] of fieldBoxes.entries()) {
-    expect(field.width, `${label}: picture field ${i} width`).toBeGreaterThanOrEqual(MIN_TAP - 0.5);
-    expect(field.height, `${label}: picture field ${i} height`).toBeGreaterThanOrEqual(MIN_TAP - 0.5);
+    expect(field.width, `${label}: picture grip ${i} width`).toBeGreaterThanOrEqual(MIN_TAP - 0.5);
+    expect(field.height, `${label}: picture grip ${i} height`).toBeGreaterThanOrEqual(MIN_TAP - 0.5);
   }
   for (const [r, row] of rowBoxes.entries()) {
     expect(overlaps(check, row), `${label}: ✓ over row ${r}`).toBe(false);
