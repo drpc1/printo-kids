@@ -1,10 +1,10 @@
 ---
 change_id: on-screen-filter-switch
 title: Przełącznik „Interaktywne karty” zamiast chipa w katalogu
-status: impl_reviewed
+status: archived
 created: 2026-12-05
 updated: 2026-12-05
-archived_at: null
+archived_at: 2026-12-05T21:13:18Z
 ---
 
 ## Notes
