@@ -3,7 +3,7 @@ change_id: size-order-on-screen
 title: Karta „Od najmniejszego” do rozwiązania na ekranie (S-63)
 status: impl_reviewed
 created: 2026-12-04
-updated: 2026-12-04
+updated: 2026-12-05
 archived_at: null
 ---
 

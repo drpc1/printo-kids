@@ -377,18 +377,18 @@ Plansza to jedno SVG do 25 komórek; stuknięcie zmienia stan bez ponownego ukł
 
 #### Automated
 
-- [ ] 4.1 Testy reguł przestawiania, lint, astro check i depcruise zielone
+- [x] 4.1 Testy reguł przestawiania, lint, astro check i depcruise zielone — 7dfc4b51
 
 #### Manual
 
-- [ ] 4.2 PRD i słownik spójne, bez kropek i „miejsc” w US-46, FR-056 i „Kartach na ekranie”
+- [x] 4.2 PRD i słownik spójne, bez kropek i „miejsc” w US-46, FR-056 i „Kartach na ekranie” — 7dfc4b51
 
 ### Phase 5: Plansza z przeciąganiem
 
 #### Automated
 
-- [ ] 5.1 Testy, lint, astro check, depcruise i build zielone
-- [ ] 5.2 E2E size-order-on-screen oraz regresja karty i odd-one-out zielone
+- [x] 5.1 Testy, lint, astro check, depcruise i build zielone — e5011b22
+- [x] 5.2 E2E size-order-on-screen oraz regresja karty i odd-one-out zielone — e5011b22
 
 #### Manual
 
@@ -398,8 +398,8 @@ Plansza to jedno SVG do 25 komórek; stuknięcie zmienia stan bez ponownego ukł
 
 #### Automated
 
-- [ ] 6.1 E2E układu bez przewijania, pole chwytu co najmniej 56 px na projektach Chromium
-- [ ] 6.2 Pełne bramki CI lokalnie zielone
+- [x] 6.1 E2E układu bez przewijania, pole chwytu co najmniej 56 px na projektach Chromium — c7e26ecf
+- [x] 6.2 Pełne bramki CI lokalnie zielone — c7e26ecf
 
 #### Manual
 
