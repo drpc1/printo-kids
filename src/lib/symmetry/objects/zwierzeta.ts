@@ -137,7 +137,7 @@ const LADYBUG_4: SymmetryTemplate = {
   width: 4,
   height: 11,
   holeColor: "black",
-  categories: ["zwierzeta"],
+  categories: ["zwierzeta", "wiosna"],
   base: drawing([
     "....", // 0 antennae (part)
     "..kk", // 1
@@ -171,7 +171,7 @@ const LADYBUG_6: SymmetryTemplate = {
   width: 6,
   height: 15,
   holeColor: "black",
-  categories: ["zwierzeta"],
+  categories: ["zwierzeta", "wiosna"],
   base: drawing([
     "......", // 0 antennae (part)
     "......", // 1
@@ -209,7 +209,7 @@ const LADYBUG_9: SymmetryTemplate = {
   width: 9,
   height: 23,
   holeColor: "black",
-  categories: ["zwierzeta"],
+  categories: ["zwierzeta", "wiosna"],
   base: drawing([
     ".........", // 0 antennae (part)
     ".........", // 1

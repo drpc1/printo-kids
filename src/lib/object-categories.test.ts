@@ -65,6 +65,7 @@ void describe("category choices", () => {
       [
         "Wszystkie",
         "Boże Narodzenie",
+        "Wiosna",
         "Zima",
         "Domy i budowle",
         "Jedzenie",
@@ -119,6 +120,26 @@ void describe("category choices", () => {
     }
   });
 
+  void test("Wiosna is on the bar from 1 March to 31 May, both ends included", () => {
+    const inside = [new Date(2027, 2, 1), new Date(2027, 3, 20), new Date(2027, 4, 31, 23, 59)];
+    const outside = [
+      new Date(2027, 1, 28, 23, 59),
+      new Date(2027, 5, 1),
+      new Date(2027, 6, 10),
+      new Date(2026, 11, 10),
+    ];
+    for (const day of inside) {
+      assert.ok(
+        objectCategoryChoicesOn(day).some((choice) => choice.id === "wiosna"),
+        day.toDateString(),
+      );
+    }
+    for (const day of outside) {
+      assert.ok(!objectCategoryChoicesOn(day).some((choice) => choice.id === "wiosna"), day.toDateString());
+    }
+    assert.equal(objectCategorySeparatorAfterOn(new Date(2027, 3, 10)), "wiosna");
+  });
+
   void test("the line goes under the last seasonal category on the bar and nowhere outside the windows", () => {
     assert.equal(objectCategorySeparatorAfterOn(new Date(2026, 10, 20)), null);
     assert.equal(objectCategorySeparatorAfterOn(new Date(2027, 0, 3)), "zima");
@@ -132,7 +153,7 @@ void describe("category choices", () => {
       objectCategoryChoicesOn(day)
         .map((choice) => choice.id)
         .filter((id) => id === "boze-narodzenie" || id === "zima");
-    const fixed = OBJECT_CATEGORY_CHOICES.length - 3;
+    const fixed = OBJECT_CATEGORY_CHOICES.length - 4;
 
     assert.deepEqual(seasonal(new Date(2026, 10, 20)), []);
     assert.deepEqual(seasonal(new Date(2026, 11, 10)), ["boze-narodzenie", "zima"]);
