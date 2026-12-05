@@ -44,7 +44,7 @@ export function OddOneOutPicture({
     );
   }
   if (item.icon !== null) {
-    return <IconPicture iconId={item.icon} cx={cx} cy={cy} size={iconSize(slot, scale)} />;
+    return <IconPicture iconId={item.icon} cx={cx} cy={cy} size={iconSize(slot, scale)} colors={colors} />;
   }
   if (item.shape === null) {
     return null;
@@ -75,7 +75,19 @@ export function OddOneOutPicture({
   );
 }
 
-function IconPicture({ iconId, cx, cy, size }: { iconId: string; cx: number; cy: number; size: number }) {
+function IconPicture({
+  iconId,
+  cx,
+  cy,
+  size,
+  colors,
+}: {
+  iconId: string;
+  cx: number;
+  cy: number;
+  size: number;
+  colors: boolean;
+}) {
   const icon = iconById(iconId);
   if (icon === undefined) {
     return null;
@@ -85,14 +97,18 @@ function IconPicture({ iconId, cx, cy, size }: { iconId: string; cx: number; cy:
   return (
     <g transform={`translate(${cx - size / 2} ${cy - size / 2}) scale(${factor})`}>
       {icon.figures.map((figure, index) => (
-        <Figure key={index} figure={figure} />
+        <Figure key={index} figure={figure} colors={colors} />
       ))}
     </g>
   );
 }
 
-function Figure({ figure }: { figure: IconFigure }) {
-  const color = TONE[figure.tone];
+function Figure({ figure, colors }: { figure: IconFigure; colors: boolean }) {
+  // With colors on an ink figure takes its natural crayon; paper details stay the card color.
+  const color =
+    colors && figure.tone === "ink" && figure.crayon !== undefined
+      ? `var(--symmetry-${figure.crayon})`
+      : TONE[figure.tone];
   switch (figure.kind) {
     case "circle":
       return <circle cx={figure.cx} cy={figure.cy} r={figure.r} fill={color} />;
