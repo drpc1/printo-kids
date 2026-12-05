@@ -135,7 +135,7 @@ const TULIP_4: SymmetryTemplate = {
   width: 4,
   height: 12,
   holeColor: "yellow",
-  categories: ["przyroda"],
+  categories: ["przyroda", "wiosna"],
   base: drawing([
     "....", // 0 petals (part)
     ".rrr", // 1
@@ -167,7 +167,7 @@ const TULIP_6: SymmetryTemplate = {
   width: 6,
   height: 15,
   holeColor: "yellow",
-  categories: ["przyroda"],
+  categories: ["przyroda", "wiosna"],
   base: drawing([
     "......", // 0 petals (part)
     "..rrrr", // 1
@@ -202,7 +202,7 @@ const TULIP_9: SymmetryTemplate = {
   width: 9,
   height: 24,
   holeColor: "yellow",
-  categories: ["przyroda"],
+  categories: ["przyroda", "wiosna"],
   base: drawing([
     ".........", // 0 petals (part)
     ".........", // 1

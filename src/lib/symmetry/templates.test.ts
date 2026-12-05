@@ -78,6 +78,20 @@ void describe("template catalog", () => {
     }
   });
 
+  void test("Wiosna has the approved spring objects in every size; the tulip and the ladybird also in their old categories", () => {
+    for (const { levelId } of SIZES) {
+      const wiosna = symmetryTemplatesFor(levelId, "wiosna").map((template) => template.id);
+      const przyroda = symmetryTemplatesFor(levelId, "przyroda").map((template) => template.id);
+      const zwierzeta = symmetryTemplatesFor(levelId, "zwierzeta").map((template) => template.id);
+
+      for (const id of ["pisanka", "krokus", "stokrotka", "ul", "tulipan", "biedronka"]) {
+        assert.ok(wiosna.includes(id), `${levelId} ${id}`);
+      }
+      assert.ok(przyroda.includes("tulipan"), `${levelId} tulipan in Przyroda`);
+      assert.ok(zwierzeta.includes("biedronka"), `${levelId} biedronka in Zwierzęta`);
+    }
+  });
+
   void test("the car and the bus are in Kosmos i maszyny in every size", () => {
     for (const { levelId } of SIZES) {
       const kosmos = symmetryTemplatesFor(levelId, "kosmos").map((template) => template.id);
