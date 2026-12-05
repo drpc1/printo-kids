@@ -359,8 +359,8 @@ Plansza to jedno SVG do 25 komórek; stuknięcie zmienia stan bez ponownego ukł
 
 #### Manual
 
-- [ ] 2.3 Przepływ dziecka na telefonie działa
-- [ ] 2.4 Karta do druku wygląda jak przed wydzieleniem rysowania
+- [x] 2.3 Przepływ dziecka na telefonie działa (zastąpione przez 5.3 i 6.3) — sprawdzone na telefonie 2026-12-05
+- [x] 2.4 Karta do druku wygląda jak przed wydzieleniem rysowania — sprawdzone na telefonie 2026-12-05
 
 ### Phase 3: Układ i domknięcie
 
@@ -371,7 +371,7 @@ Plansza to jedno SVG do 25 komórek; stuknięcie zmienia stan bez ponownego ukł
 
 #### Manual
 
-- [ ] 3.3 Brak przewijania na telefonie w pionie i poziomie; czytelność trudnego poziomu; zdanie w „Jak to działa”
+- [x] 3.3 Brak przewijania na telefonie w pionie i poziomie; czytelność trudnego poziomu; zdanie w „Jak to działa” (zastąpione przez 5.3 i 6.3) — sprawdzone na telefonie 2026-12-05
 
 ### Phase 4: Reguły przestawiania i dokumenty
 
@@ -392,7 +392,7 @@ Plansza to jedno SVG do 25 komórek; stuknięcie zmienia stan bez ponownego ukł
 
 #### Manual
 
-- [ ] 5.3 Przeciąganie palcem na telefonie jest płynne i wstawia obrazek między sąsiadów
+- [x] 5.3 Przeciąganie palcem na telefonie jest płynne i wstawia obrazek między sąsiadów — sprawdzone na telefonie 2026-12-05
 
 ### Phase 6: Układ i domknięcie
 
@@ -403,4 +403,4 @@ Plansza to jedno SVG do 25 komórek; stuknięcie zmienia stan bez ponownego ukł
 
 #### Manual
 
-- [ ] 6.3 Telefon w pionie i w poziomie na trudnym; karta do druku bez zmian
+- [x] 6.3 Telefon w pionie i w poziomie na trudnym; karta do druku bez zmian — sprawdzone na telefonie 2026-12-05
