@@ -101,9 +101,9 @@ export const ICONS: readonly Icon[] = [
     name: "kot",
     category: "zwierzeta",
     figures: [
-      tinted("orange", polygon("ink", 20, 44, 28, 6, 48, 30)),
-      tinted("orange", polygon("ink", 80, 44, 72, 6, 52, 30)),
-      tinted("orange", circle("ink", 50, 56, 34)),
+      tinted("brown", polygon("ink", 20, 44, 28, 6, 48, 30)),
+      tinted("brown", polygon("ink", 80, 44, 72, 6, 52, 30)),
+      tinted("brown", circle("ink", 50, 56, 34)),
       ellipse("paper", 37, 50, 5, 7),
       ellipse("paper", 63, 50, 5, 7),
       polygon("paper", 45, 63, 55, 63, 50, 69),
@@ -114,8 +114,8 @@ export const ICONS: readonly Icon[] = [
     name: "ryba",
     category: "zwierzeta",
     figures: [
-      tinted("orange", ellipse("ink", 42, 50, 34, 22)),
-      tinted("orange", polygon("ink", 66, 50, 96, 26, 96, 74)),
+      tinted("yellow", ellipse("ink", 42, 50, 34, 22)),
+      tinted("yellow", polygon("ink", 66, 50, 96, 26, 96, 74)),
       circle("paper", 27, 44, 5),
     ],
   },

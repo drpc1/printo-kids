@@ -176,23 +176,23 @@ Test na poziomie karty i dokumentacja w zgodzie z nowym zachowaniem.
 
 #### Automated
 
-- [x] 1.1 Testy przechodzą: `npm test`
-- [x] 1.2 Lint przechodzi: `npm run lint`
-- [x] 1.3 Typy przechodzą: `npx astro check`
+- [x] 1.1 Testy przechodzą: `npm test` — 8213bd01
+- [x] 1.2 Lint przechodzi: `npm run lint` — 8213bd01
+- [x] 1.3 Typy przechodzą: `npx astro check` — 8213bd01
 
 #### Manual
 
-- [x] 1.4 „Od najmniejszego” z ikonami wygląda jak przed zmianą
+- [x] 1.4 „Od najmniejszego” z ikonami wygląda jak przed zmianą — 8213bd01
 
 ### Phase 2: Akceptacja barw na prawdziwej karcie
 
 #### Automated
 
-- [ ] 2.1 Testy przechodzą po poprawkach barw: `npm test`
+- [x] 2.1 Testy przechodzą po poprawkach barw: `npm test`
 
 #### Manual
 
-- [ ] 2.2 Wszystkie 25 ikon jest czytelne w kolorze, a użytkowniczka zatwierdziła barwy
+- [x] 2.2 Wszystkie 25 ikon jest czytelne w kolorze, a użytkowniczka zatwierdziła barwy
 - [ ] 2.3 Wydruk z kolorami ma w rzędzie z ikon wyłącznie kolorowe obiekty
 - [ ] 2.4 Bez kolorów rząd ikon jest czarny jak dziś
 
