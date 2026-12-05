@@ -17,3 +17,7 @@ GitHub 562. Kategoria „Wiosna” z oknem 1.03–31.05, jak „Zima” (S-54) i
 - Kształty dyktanda i „Skopiuj obrazek”: bocian (zatwierdzony), konewka (lejek symetrycznie nad dziobem, poprawiony, czeka na ostatnie potwierdzenie). Odpadły: baranek, kalosze.
 - Krokus oceniony jako najsłabszy (w czerni grzyb na łodydze), użytkowniczka go nie skomentowała.
 - Rysunki do „Cieni”: arkusze W1–W4 są w Pobranych (nazwy w frame.md), cięcie po zatwierdzeniu makiety.
+
+### Cienie (2026-12-06)
+
+Dodane rodziny `wiosenne-kwiaty` (8) i `wiosna-polska` (6, bez wianka i koszyka) na Poziom 2. Odrzucone po pomiarze: wianki i bociany w pozach (cienie to plamy). Arkusze źródłowe: Pobrane, `Gemini_Generated_Image_11bdam…`, `…pv75t7…`, `…z2cwcc…`, `…e8efdn…`.
