@@ -21,8 +21,8 @@ export interface CardKind {
   /** One or two skills, in the order of `CARD_SKILLS`. */
   skills: readonly CardSkillId[];
   /**
-   * The child can also solve this card on the screen ("Rozwiąż na ekranie"). Shown as the "Interaktywna" tag and the
-   * "Interaktywne" chip. Not a skill: it does not count toward the one or two skills of a card.
+   * The child can also solve this card on the screen ("Rozwiąż na ekranie"). Shown as the "Interaktywna" tag and kept by
+   * the "Interaktywne karty" switch. Not a skill: it does not count toward the one or two skills of a card.
    * A card gets it in the same change that deploys its game view.
    */
   onScreen?: true;
@@ -207,11 +207,9 @@ export function cardSkillLabels(kind: Pick<CardKind, "skills">): string[] {
   return CARD_SKILLS.filter((skill) => kind.skills.includes(skill.id)).map((skill) => skill.label);
 }
 
-/** Labels of the on-screen mark: the tag on a thumbnail and the chip above the catalog. */
+/** Labels of the on-screen mark: the tag on a thumbnail and the switch above the catalog. Neither is a skill. */
 export const ON_SCREEN_TAG = "Interaktywna";
-export const ON_SCREEN_CHIP = "Interaktywne";
-/** Value of the chip's `data-skill`; never a skill id. */
-export const ON_SCREEN_FILTER_ID = "interaktywne";
+export const ON_SCREEN_SWITCH = "Interaktywne karty";
 
 /** The cards the child can solve on the screen, in catalog order. */
 export function cardsOnScreen(): (typeof CARD_KINDS)[number][] {

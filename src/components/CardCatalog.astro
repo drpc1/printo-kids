@@ -1,13 +1,6 @@
 ---
 import { buttonVariants } from "@/components/ui/button";
-import {
-  CARD_SKILLS,
-  ON_SCREEN_CHIP,
-  ON_SCREEN_FILTER_ID,
-  ON_SCREEN_TAG,
-  cardSkillLabels,
-  cardsInCatalogOrder,
-} from "@/lib/cards";
+import { CARD_SKILLS, ON_SCREEN_SWITCH, ON_SCREEN_TAG, cardSkillLabels, cardsInCatalogOrder } from "@/lib/cards";
 ---
 
 <div class="flex w-full flex-col gap-4">
@@ -22,21 +15,35 @@ import {
     <span id="skill-filter-label" class="w-full text-center text-sm font-medium text-muted-foreground">
       Co dziś ćwiczymy?
     </span>
-    {[{ id: "wszystkie", label: "Wszystkie" }, ...CARD_SKILLS, { id: ON_SCREEN_FILTER_ID, label: ON_SCREEN_CHIP }].map(
-      (skill) => (
-        <button
-          type="button"
-          data-skill={skill.id}
-          aria-pressed={skill.id === "wszystkie" ? "true" : "false"}
-          class:list={[
-            buttonVariants({ variant: "outline" }),
-            "min-h-11 px-4 aria-pressed:border-primary aria-pressed:bg-primary aria-pressed:text-primary-foreground aria-pressed:hover:bg-primary/90",
-          ]}
-        >
-          {skill.label}
-        </button>
-      ),
-    )}
+    {[{ id: "wszystkie", label: "Wszystkie" }, ...CARD_SKILLS].map((skill) => (
+      <button
+        type="button"
+        data-skill={skill.id}
+        aria-pressed={skill.id === "wszystkie" ? "true" : "false"}
+        class:list={[
+          buttonVariants({ variant: "outline" }),
+          "min-h-11 px-4 aria-pressed:border-primary aria-pressed:bg-primary aria-pressed:text-primary-foreground aria-pressed:hover:bg-primary/90",
+        ]}
+      >
+        {skill.label}
+      </button>
+    ))}
+    <!-- Not a skill: a second condition that combines with the chosen skill. -->
+    <button
+      type="button"
+      role="switch"
+      aria-checked="false"
+      data-on-screen-switch
+      class="group focus-visible:border-ring focus-visible:ring-ring/50 mt-1 flex min-h-11 items-center gap-3 rounded-md px-2 text-sm font-medium text-foreground outline-none focus-visible:ring-[3px]"
+    >
+      <span
+        aria-hidden="true"
+        class="relative h-6 w-11 shrink-0 rounded-full border border-border bg-muted transition-colors group-aria-checked:border-primary group-aria-checked:bg-primary"
+      >
+        <span class="absolute top-0.5 left-0.5 size-4.5 rounded-full bg-background shadow transition-transform group-aria-checked:translate-x-5"></span>
+      </span>
+      {ON_SCREEN_SWITCH}
+    </button>
   </div>
   <ul class="grid w-full grid-cols-2 gap-4 sm:grid-cols-3 sm:gap-6 lg:grid-cols-4">
     {cardsInCatalogOrder().map((kind) => (
@@ -57,22 +64,40 @@ import {
             <!-- Skills sit on the thumbnail as small tags: no extra row under the title, same names as the chips. -->
             <span
               aria-hidden="true"
-              class="absolute top-1.5 left-1.5 flex max-w-[calc(100%-0.75rem)] flex-col items-start gap-1"
+              class:list={[
+                "absolute left-1.5 flex max-w-[calc(100%-0.75rem)] flex-col items-start gap-1",
+                // On a narrow thumbnail the on-screen tag takes the first row, so the skill tags start below it.
+                "onScreen" in kind ? "top-1.5 max-sm:top-9" : "top-1.5",
+              ]}
             >
               {cardSkillLabels(kind).map((label) => (
                 <span class="rounded-full border border-border bg-background/90 px-2 py-0.5 text-xs leading-tight font-medium text-muted-foreground">
                   {label}
                 </span>
               ))}
-              {"onScreen" in kind && (
-                <span
-                  data-on-screen-tag
-                  class="rounded-full border border-border bg-background/90 px-2 py-0.5 text-xs leading-tight font-medium text-muted-foreground"
-                >
-                  {ON_SCREEN_TAG}
-                </span>
-              )}
             </span>
+            <!-- Not a skill: top right, in the accent colour, with a screen icon, so it does not read as a skill tag. -->
+            {"onScreen" in kind && (
+              <span
+                data-on-screen-tag
+                aria-hidden="true"
+                class="absolute top-1.5 right-1.5 flex items-center gap-1 rounded-full bg-primary px-2 py-0.5 text-xs leading-tight font-medium text-primary-foreground"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  class="size-3.5"
+                >
+                  <rect x="3" y="4" width="18" height="12" rx="2"></rect>
+                  <path d="M8 20h8M12 16v4"></path>
+                </svg>
+                {ON_SCREEN_TAG}
+              </span>
+            )}
             <span
               data-badge-for={kind.id}
               aria-hidden="true"
@@ -116,35 +141,51 @@ import {
     }
   }
 
-  // One choice, never remembered: not in storage, not in the address. Every visit and every return starts at "wszystkie".
-  function applySkill(skill: string): void {
+  // Two conditions, never remembered: not in storage, not in the address. Every visit and every return starts at
+  // "wszystkie" with the switch off. A card shows when it matches the skill and, with the switch on, carries the tag.
+  let skill = "wszystkie";
+  let onScreen = false;
+
+  function applyFilter(): void {
     for (const item of document.querySelectorAll<HTMLElement>("li[data-skills]")) {
       const skills = (item.dataset.skills ?? "").split(" ");
-      // "interaktywne" is not a skill: it keeps the cards that carry the on-screen tag.
-      const matches = skill === "interaktywne" ? item.dataset.onScreen !== undefined : skills.includes(skill);
-      item.hidden = skill !== "wszystkie" && !matches;
+      const matchesSkill = skill === "wszystkie" || skills.includes(skill);
+      const matchesScreen = !onScreen || item.dataset.onScreen !== undefined;
+      item.hidden = !(matchesSkill && matchesScreen);
     }
     for (const chip of document.querySelectorAll<HTMLElement>("[data-skill]")) {
       chip.setAttribute("aria-pressed", String(chip.dataset.skill === skill));
     }
+    document.querySelector("[data-on-screen-switch]")?.setAttribute("aria-checked", String(onScreen));
     const group = document.querySelector<HTMLElement>("[data-skill-filter]");
     if (group !== null) {
       group.hidden = false;
     }
   }
 
-  for (const chip of document.querySelectorAll<HTMLElement>("[data-skill]")) {
-    chip.addEventListener("click", () => {
-      applySkill(chip.dataset.skill ?? "wszystkie");
-    });
+  function resetFilter(): void {
+    skill = "wszystkie";
+    onScreen = false;
+    applyFilter();
   }
 
-  applySkill("wszystkie");
+  for (const chip of document.querySelectorAll<HTMLElement>("[data-skill]")) {
+    chip.addEventListener("click", () => {
+      skill = chip.dataset.skill ?? "wszystkie";
+      applyFilter();
+    });
+  }
+  document.querySelector("[data-on-screen-switch]")?.addEventListener("click", () => {
+    onScreen = !onScreen;
+    applyFilter();
+  });
+
+  resetFilter();
   showBadges();
   // Badges: a page restored from the browser cache and a profile changed in another tab both need a fresh read.
-  // A restored page may come back with a chip chosen; the choice is not kept, so reset it first.
+  // A restored page may come back with a chip or the switch chosen; the choice is not kept, so reset it first.
   window.addEventListener("pageshow", () => {
-    applySkill("wszystkie");
+    resetFilter();
     showBadges();
   });
   window.addEventListener("storage", showBadges);
