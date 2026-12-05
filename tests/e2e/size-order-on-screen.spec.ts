@@ -1,14 +1,16 @@
-// Provenance: size-order-on-screen (S-63, phase 2; PRD US-46, FR-056)
-// The "Od najmniejszego" game view: "Rozwiąż na ekranie" opens the shown card on the whole screen, the child taps the
-// pictures of a row from the smallest (each tap gives the next place, shown as dots; a tap on a placed picture takes it
-// off with every higher place), ✓ checks the card against the answers, a wrong check outlines the wrong rows, a right
-// one shows the praise and "Nowa karta". The arrow leaves at once on an empty or solved card and asks "Gra trwa.
-// Wyjść?" during a game; Back does the same. The view has no text but the leave dialog. Layout on phones and tablets
-// is phase 3 (size-order-on-screen-layout.spec.ts).
+// Provenance: size-order-on-screen (S-63, phase 5; PRD US-46, FR-056)
+// The "Od najmniejszego" game view: "Rozwiąż na ekranie" opens the shown card on the whole screen, the child drags the
+// pictures of a row and inserts them between the others (the rest shift), ✓ checks the card against the answers, a wrong
+// check outlines the wrong rows, a right one shows the praise and "Nowa karta". The keyboard picks a picture up with
+// Space and moves it with the arrows. The arrow leaves at once on an unmoved or solved card and asks "Gra trwa. Wyjść?"
+// during a game; Back does the same. The view has no text but the leave dialog and no dots or answer fields. Layout on
+// phones and tablets is size-order-on-screen-layout.spec.ts.
 import { expect, test, type Locator, type Page } from "@playwright/test";
 
-test.beforeEach(({ page: _page }, testInfo) => {
+test.beforeEach(async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== "chromium", "layout-independent flow");
+  // No settling animation, so a picture is where its box says it is the moment after a drop.
+  await page.emulateMedia({ reducedMotion: "reduce" });
 });
 
 const SHEET = "Od najmniejszego";
@@ -32,53 +34,96 @@ async function openGame(page: Page): Promise<void> {
   await expect(game(page)).toBeVisible();
 }
 
-function field(page: Page, row: number, col: number): Locator {
-  return game(page).locator(`[data-picture-field="${row}-${col}"]`);
+function field(page: Page, row: number, position: number): Locator {
+  return game(page).locator(`[data-picture-field="${row}-${position}"]`);
 }
 
 function rowOf(page: Page, row: number): Locator {
   return game(page).locator(`[data-row="${row}"]`);
 }
 
-/** The right place of every picture, per row, read from the board. The view never shows it. */
+/** The right place of every picture, per row, indexed by the picture's number on the card. The view never shows it. */
 async function readAnswers(page: Page): Promise<number[][]> {
   return game(page)
     .locator("[data-row]")
     .evaluateAll((rows) =>
-      rows.map((row) =>
-        Array.from(row.querySelectorAll("[data-picture-field]")).map((cell) =>
-          Number(cell.getAttribute("data-answer")),
-        ),
-      ),
+      rows.map((row) => {
+        const answers: number[] = [];
+        for (const cell of Array.from(row.querySelectorAll("[data-picture-field]"))) {
+          answers[Number(cell.getAttribute("data-picture-id"))] = Number(cell.getAttribute("data-answer"));
+        }
+        return answers;
+      }),
     );
 }
 
-/** The columns of a row in the order of its right places: the smallest first. */
+/** The pictures of a row (numbers on the card) as they stand on screen, left to right. */
+async function readOrder(page: Page, row: number): Promise<number[]> {
+  return rowOf(page, row)
+    .locator("[data-picture-field]")
+    .evaluateAll((cells) =>
+      cells
+        .map((cell) => ({
+          position: Number((cell.getAttribute("data-picture-field") ?? "").split("-")[1]),
+          picture: Number(cell.getAttribute("data-picture-id")),
+        }))
+        .sort((a, b) => a.position - b.position)
+        .map(({ picture }) => picture),
+    );
+}
+
+/** The order the pictures stand in once `from` is inserted at `to`, as the child expects it. */
+function inserted(order: readonly number[], from: number, to: number): number[] {
+  const list = [...order];
+  const [picture] = list.splice(from, 1);
+  list.splice(to, 0, picture);
+  return list;
+}
+
+/** The pictures of a row in the order of their right places: the smallest first. */
 function rightOrder(answer: readonly number[]): number[] {
   return answer
-    .map((place, col) => ({ place, col }))
+    .map((place, picture) => ({ place, picture }))
     .sort((a, b) => a.place - b.place)
-    .map(({ col }) => col);
+    .map(({ picture }) => picture);
 }
 
-async function tapRow(page: Page, row: number, order: readonly number[]): Promise<void> {
-  for (const col of order) {
-    await field(page, row, col).click();
+/** Drags the picture at position `from` of a row to the place of position `to`, `down` pixels lower than the row. */
+async function drag(page: Page, row: number, from: number, to: number, down = 0): Promise<void> {
+  const start = await field(page, row, from).boundingBox();
+  const end = await field(page, row, to).boundingBox();
+  if (start === null || end === null) {
+    throw new Error("picture has no box");
   }
+  const y = start.y + start.height / 2;
+  await page.mouse.move(start.x + start.width / 2, y);
+  await page.mouse.down();
+  await page.mouse.move(end.x + end.width / 2, y + down, { steps: 8 });
+  await page.mouse.up();
 }
 
-/** Gives every row its right places; rows in `swap` get their first two taps swapped (a wrong row). */
-async function fillAll(
+/** Drags the pictures of a row, one insertion at a time, until they stand in `target`. */
+async function arrange(page: Page, row: number, target: readonly number[]): Promise<void> {
+  for (const [position, picture] of target.entries()) {
+    const from = (await readOrder(page, row)).indexOf(picture);
+    if (from !== position) {
+      await drag(page, row, from, position);
+    }
+  }
+  expect(await readOrder(page, row)).toEqual([...target]);
+}
+
+/** Puts every row in its right order; rows in `swap` end with their first two pictures swapped (a wrong row). */
+async function solveAll(
   page: Page,
   answers: readonly (readonly number[])[],
   swap: readonly number[] = [],
 ): Promise<void> {
   for (const [row, answer] of answers.entries()) {
-    const order = rightOrder(answer);
+    await arrange(page, row, rightOrder(answer));
     if (swap.includes(row)) {
-      [order[0], order[1]] = [order[1], order[0]];
+      await drag(page, row, 0, 1);
     }
-    await tapRow(page, row, order);
   }
 }
 
@@ -94,7 +139,9 @@ test("only the size-order page has Rozwiąż na ekranie, and only once a card is
   await expect(page.getByRole("button", { name: "Rozwiąż na ekranie" })).toHaveCount(0);
 });
 
-test("the view covers the page, has no text, and shows the same rows as the card", async ({ page }) => {
+test("the view covers the page, has no text, no dots and no answer fields, and shows the card's rows", async ({
+  page,
+}) => {
   await generate(page);
   const key = await cardKey(page);
   const rows = await page.locator(`svg[aria-label='${SHEET}'] [data-row]`).count();
@@ -104,6 +151,10 @@ test("the view covers the page, has no text, and shows the same rows as the card
   await expect(game(page).locator("[data-row]")).toHaveCount(rows);
   await expect(game(page).locator("[data-card-key]")).toHaveAttribute("data-card-key", key);
   await expect(game(page).getByRole("button", { name: "Sprawdź" })).toBeDisabled();
+  await expect(game(page).locator("[data-dots], [data-answer-field], [data-place]")).toHaveCount(0);
+  // The pictures start in the order of the card.
+  const count = (await readOrder(page, 0)).length;
+  expect(await readOrder(page, 0)).toEqual(Array.from({ length: count }, (_, index) => index));
   expect(
     await game(page).evaluate((view) =>
       Array.from(view.querySelectorAll("*"))
@@ -117,53 +168,84 @@ test("the view covers the page, has no text, and shows the same rows as the card
   ).toBe("");
 });
 
-test("taps give places as dots, a tap on a placed picture takes it off with the higher ones", async ({ page }) => {
+test("a dragged picture is inserted between the others and the rest shift", async ({ page }) => {
   await generate(page);
   await openGame(page);
-  const answers = await readAnswers(page);
-  const order = rightOrder(answers[0]);
+  const start = await readOrder(page, 0);
+  const last = start.length - 1;
 
-  await field(page, 0, order[0]).click();
-  await expect(field(page, 0, order[0])).toHaveAttribute("data-place", "1");
-  await expect(field(page, 0, order[0]).locator("[data-dots] circle")).toHaveCount(1);
-  await field(page, 0, order[1]).click();
-  await field(page, 0, order[2]).click();
-  await expect(field(page, 0, order[2])).toHaveAttribute("data-place", "3");
-  await expect(field(page, 0, order[2]).locator("[data-dots] circle")).toHaveCount(3);
-
-  // Taking off place 2 takes place 3 with it; place 1 stays.
-  await field(page, 0, order[1]).click();
-  await expect(field(page, 0, order[0])).toHaveAttribute("data-place", "1");
-  await expect(field(page, 0, order[1])).not.toHaveAttribute("data-place");
-  await expect(field(page, 0, order[2])).not.toHaveAttribute("data-place");
-  await expect(rowOf(page, 0).locator("[data-dots]")).toHaveCount(1);
-  // The next tap gives place 2 again.
-  await field(page, 0, order[2]).click();
-  await expect(field(page, 0, order[2])).toHaveAttribute("data-place", "2");
-  // Other rows are untouched.
-  await expect(rowOf(page, 1).locator("[data-dots]")).toHaveCount(0);
+  await drag(page, 0, 0, 2);
+  const forward = inserted(start, 0, 2);
+  expect(await readOrder(page, 0)).toEqual(forward);
+  await drag(page, 0, last, 1);
+  const back = inserted(forward, last, 1);
+  expect(await readOrder(page, 0)).toEqual(back);
+  // A picture in the middle goes to the front without disturbing the order of the others.
+  await drag(page, 0, 2, 0);
+  expect(await readOrder(page, 0)).toEqual(inserted(back, 2, 0));
+  // The other rows stay as the card has them.
+  expect(await readOrder(page, 1)).toEqual(start);
+  await expect(game(page).locator("[data-dots], [data-answer-field]")).toHaveCount(0);
 });
 
-test("a wrong check outlines the wrong rows only, a right check praises", async ({ page }) => {
+test("letting go in the same place, outside the row, or after a cancel changes nothing", async ({ page }) => {
+  await generate(page);
+  await openGame(page);
+  const start = await readOrder(page, 0);
+  const check = game(page).getByRole("button", { name: "Sprawdź" });
+
+  await drag(page, 0, 1, 1);
+  expect(await readOrder(page, 0)).toEqual(start);
+  // Two rows down is outside the row, however far along it the picture went.
+  const row = await rowOf(page, 0).boundingBox();
+  if (row === null) {
+    throw new Error("row has no box");
+  }
+  await drag(page, 0, 0, 2, row.height * 2);
+  expect(await readOrder(page, 0)).toEqual(start);
+
+  // The system cancels a drag (a gesture takes the touch): the picture stays where it was.
+  const from = await field(page, 0, 0).boundingBox();
+  const to = await field(page, 0, 2).boundingBox();
+  if (from === null || to === null) {
+    throw new Error("picture has no box");
+  }
+  await page.mouse.move(from.x + from.width / 2, from.y + from.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(to.x + to.width / 2, from.y + from.height / 2, { steps: 6 });
+  await game(page)
+    .locator("[data-card-key]")
+    .dispatchEvent("pointercancel", { pointerId: 1, pointerType: "mouse", isPrimary: true });
+  await page.mouse.up();
+  expect(await readOrder(page, 0)).toEqual(start);
+  await expect(check).toBeDisabled();
+});
+
+test("✓ waits until every row was moved; a wrong check outlines the wrong rows only, a right check praises", async ({
+  page,
+}) => {
   await generate(page);
   const before = await cardKey(page);
   await openGame(page);
   const answers = await readAnswers(page);
   const check = game(page).getByRole("button", { name: "Sprawdź" });
   const wrongRows = [1, 3].filter((row) => row < answers.length);
-  const swapped = (row: number): number[] => {
-    const order = rightOrder(answers[row]);
-    [order[0], order[1]] = [order[1], order[0]];
-    return order;
-  };
 
-  // ✓ waits for every picture of every row: row 0 is left one picture short.
+  // Every row but the last moved: ✓ still waits.
   for (const [row, answer] of answers.entries()) {
-    const order = wrongRows.includes(row) ? swapped(row) : rightOrder(answer);
-    await tapRow(page, row, row === 0 ? order.slice(0, -1) : order);
+    if (row < answers.length - 1) {
+      await arrange(page, row, rightOrder(answer));
+      if (wrongRows.includes(row)) {
+        await drag(page, row, 0, 1);
+      }
+    }
   }
   await expect(check).toBeDisabled();
-  await tapRow(page, 0, rightOrder(answers[0]).slice(-1));
+  const lastRow = answers.length - 1;
+  await arrange(page, lastRow, rightOrder(answers[lastRow]));
+  if (wrongRows.includes(lastRow)) {
+    await drag(page, lastRow, 0, 1);
+  }
   await expect(check).toBeEnabled();
   await check.click();
   await expect(game(page).locator("[data-wrong]")).toHaveCount(wrongRows.length);
@@ -175,11 +257,11 @@ test("a wrong check outlines the wrong rows only, a right check praises", async 
   await expect(check).toBeDisabled();
   await expect(game(page).locator("[data-praise]")).toHaveCount(0);
 
-  // Fixing a row (the first tap takes the whole row off, then it is filled in the right order) removes its mark only.
+  // Fixing a wrong row (swapping its first two pictures back) removes its mark only.
   for (const [index, row] of wrongRows.entries()) {
-    await field(page, row, swapped(row)[0]).click();
+    await drag(page, row, 1, 0);
+    expect(await readOrder(page, row)).toEqual(rightOrder(answers[row]));
     await expect(game(page).locator("[data-wrong]")).toHaveCount(wrongRows.length - index - 1);
-    await tapRow(page, row, rightOrder(answers[row]));
   }
   await expect(check).toBeEnabled();
   await check.click();
@@ -187,18 +269,19 @@ test("a wrong check outlines the wrong rows only, a right check praises", async 
   const next = game(page).getByRole("button", { name: "Nowa karta" });
   await expect(next).toBeVisible();
 
-  // A solved card takes no more taps.
-  const smallest = field(page, 0, rightOrder(answers[0])[0]);
-  await smallest.click({ force: true });
-  await expect(smallest).toHaveAttribute("data-place", "1");
+  // A solved card takes no more drags.
+  const solved = await readOrder(page, 0);
+  await drag(page, 0, 0, 1).catch(() => undefined);
+  expect(await readOrder(page, 0)).toEqual(solved);
 
   await next.click();
   await expect(game(page).locator("[data-praise]")).toHaveCount(0);
   await expect.poll(() => cardKey(page)).not.toBe(before);
-  await expect(game(page).locator("[data-picture-field][data-place]")).toHaveCount(0);
+  const fresh = await readOrder(page, 0);
+  expect(fresh).toEqual(Array.from({ length: fresh.length }, (_, index) => index));
 });
 
-test("the keyboard: arrows move, Space taps, Backspace takes off, Enter checks and then lays out a new card", async ({
+test("the keyboard: arrows move the cursor, Space picks up and drops, arrows move the picture, Enter checks", async ({
   page,
 }) => {
   await generate(page);
@@ -206,33 +289,42 @@ test("the keyboard: arrows move, Space taps, Backspace takes off, Enter checks a
   await openGame(page);
   const answers = await readAnswers(page);
 
-  // The first arrow puts the cursor on the first picture; walk every row and tap its pictures in the right order.
+  // Enter before every row was moved checks nothing.
+  await game(page).press("Enter");
+  await expect(game(page).locator("[data-wrong], [data-praise]")).toHaveCount(0);
+
+  // The first arrow puts the cursor on the first picture; per row, each picture is picked up and carried to its place.
   await game(page).press("ArrowDown");
+  await expect(game(page).locator("[data-cursor]")).toHaveCount(1);
   let at = 0;
   for (const [row, answer] of answers.entries()) {
     if (row > 0) {
       await game(page).press("ArrowDown");
     }
-    for (const col of rightOrder(answer)) {
-      while (at < col) {
+    for (const [position, picture] of rightOrder(answer).entries()) {
+      const from = (await readOrder(page, row)).indexOf(picture);
+      if (from === position) {
+        continue;
+      }
+      while (at < from) {
         await game(page).press("ArrowRight");
         at += 1;
       }
-      while (at > col) {
+      while (at > from) {
         await game(page).press("ArrowLeft");
         at -= 1;
       }
       await game(page).press(" ");
+      await expect(field(page, row, from)).toHaveAttribute("data-lifted", "true");
+      while (at > position) {
+        await game(page).press("ArrowLeft");
+        at -= 1;
+      }
+      await game(page).press(" ");
+      await expect(game(page).locator("[data-lifted]")).toHaveCount(0);
     }
+    expect(await readOrder(page, row)).toEqual(rightOrder(answer));
   }
-  const last = answers.length - 1;
-  const lastCol = rightOrder(answers[last]).at(-1) ?? 0;
-  await expect(field(page, last, lastCol)).toHaveAttribute("data-place", String(answers[last].length));
-  await game(page).press("Backspace");
-  await expect(field(page, last, lastCol)).not.toHaveAttribute("data-place");
-  await game(page).press("Enter");
-  await expect(game(page).locator("[data-praise]")).toHaveCount(0);
-  await game(page).press(" ");
   await game(page).press("Enter");
   await expect(game(page).getByRole("button", { name: "Nowa karta" })).toBeVisible();
   // Enter on a solved card lays out the next one.
@@ -241,7 +333,7 @@ test("the keyboard: arrows move, Space taps, Backspace takes off, Enter checks a
   await expect(game(page).getByRole("button", { name: "Sprawdź" })).toBeVisible();
 });
 
-test("leaving: the arrow leaves an empty card at once; during a game the arrow and Back ask first; Esc never leaves", async ({
+test("leaving: the arrow leaves an unmoved card at once; during a game the arrow and Back ask first; Esc never leaves", async ({
   page,
 }) => {
   await generate(page);
@@ -255,20 +347,21 @@ test("leaving: the arrow leaves an empty card at once; during a game the arrow a
   await expect(game(page)).toHaveCount(0);
   expect(await cardKey(page)).toBe(before);
 
-  // Back on an empty card leaves at once.
+  // Back on an unmoved card leaves at once.
   await openGame(page);
   await page.goBack();
   await expect(game(page)).toHaveCount(0);
   await expect(page).toHaveURL(/\/size-order$/);
 
   await openGame(page);
-  await field(page, 2, 1).click();
+  await drag(page, 2, 0, 1);
+  const moved = await readOrder(page, 2);
   await game(page).getByRole("button", { name: "Wyjdź" }).click();
   const ask = page.getByRole("dialog", { name: "Gra trwa. Wyjść?" });
   await expect(ask).toBeVisible();
   await ask.getByRole("button", { name: "Zostań" }).click();
   await expect(ask).toHaveCount(0);
-  await expect(field(page, 2, 1)).toHaveAttribute("data-place", "1");
+  expect(await readOrder(page, 2)).toEqual(moved);
 
   await page.goBack();
   await expect(ask).toBeVisible();
@@ -285,7 +378,7 @@ test("leaving: the arrow leaves an empty card at once; during a game the arrow a
 test("a solved card leaves without asking", async ({ page }) => {
   await generate(page);
   await openGame(page);
-  await fillAll(page, await readAnswers(page));
+  await solveAll(page, await readAnswers(page));
   await game(page).getByRole("button", { name: "Sprawdź" }).click();
   await expect(game(page).getByRole("button", { name: "Nowa karta" })).toBeVisible();
   await game(page).getByRole("button", { name: "Wyjdź" }).click();
