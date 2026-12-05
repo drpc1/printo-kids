@@ -154,11 +154,11 @@ Brak danych użytkownika (nic nie jest zapamiętywane). Kolejne karty (S-65 „C
 
 #### Automated
 
-- [ ] 1.1 Testy jednostkowe: `npm test`
+- [x] 1.1 Testy jednostkowe: `npm test` — 824061bc
 - [ ] 1.2 Lint: `npm run lint`
-- [ ] 1.3 Typy: `npx astro check`
-- [ ] 1.4 Zależności: `npm run depcruise`
-- [ ] 1.5 e2e katalogu (chromium, wolny `E2E_PORT`)
+- [x] 1.3 Typy: `npx astro check` — 824061bc
+- [x] 1.4 Zależności: `npm run depcruise` — 824061bc
+- [x] 1.5 e2e katalogu (chromium, wolny `E2E_PORT`) — 824061bc
 
 #### Manual
 
@@ -169,10 +169,10 @@ Brak danych użytkownika (nic nie jest zapamiętywane). Kolejne karty (S-65 „C
 
 #### Automated
 
-- [ ] 2.1 Testy: `npm test`
+- [x] 2.1 Testy: `npm test` — 824061bc
 - [ ] 2.2 Lint i typy: `npm run lint`, `npx astro check`
-- [ ] 2.3 Budowa: `npm run build`
-- [ ] 2.4 e2e „Jak to działa” (chromium)
+- [x] 2.3 Budowa: `npm run build` — 824061bc
+- [x] 2.4 e2e „Jak to działa” (chromium) — 824061bc
 
 #### Manual
 
