@@ -224,8 +224,8 @@ Plansza to jedno SVG do 25 komórek; stuknięcie zmienia stan bez ponownego ukł
 
 #### Automated
 
-- [ ] 2.1 Testy, lint, astro check, depcruise i build zielone
-- [ ] 2.2 E2E size-order-on-screen oraz regresja karty, sudoku, money i odd-one-out zielone
+- [x] 2.1 Testy, lint, astro check, depcruise i build zielone — 02d3705d
+- [x] 2.2 E2E size-order-on-screen oraz regresja karty, sudoku, money i odd-one-out zielone — 02d3705d
 
 #### Manual
 
@@ -236,8 +236,8 @@ Plansza to jedno SVG do 25 komórek; stuknięcie zmienia stan bez ponownego ukł
 
 #### Automated
 
-- [ ] 3.1 E2E układu bez przewijania, pole co najmniej 56 px na projektach Chromium
-- [ ] 3.2 Pełne bramki CI lokalnie zielone
+- [x] 3.1 E2E układu bez przewijania, pole co najmniej 56 px na projektach Chromium — c83e75b2
+- [x] 3.2 Pełne bramki CI lokalnie zielone — c83e75b2
 
 #### Manual
 

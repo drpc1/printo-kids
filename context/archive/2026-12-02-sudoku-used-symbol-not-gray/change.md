@@ -1,10 +1,10 @@
 ---
 change_id: sudoku-used-symbol-not-gray
 title: Wykorzystany symbol w sudoku na ekranie nie jest szary
-status: impl_reviewed
+status: archived
 created: 2026-12-02
-updated: 2026-12-02
-archived_at: null
+updated: 2026-12-05
+archived_at: 2026-12-04T23:00:15Z
 ---
 
 ## Notes

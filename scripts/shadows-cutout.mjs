@@ -125,6 +125,11 @@ const FAMILY_SHEETS = [
   { family: "sport", label: "sprzęt sportowy", file: "p10.jpg", drop: [], cuts: [], grow: 4, floor: 0.025 },
   { family: "szkola", label: "przybory szkolne", file: "p11.jpg", drop: [], cuts: [], grow: 4, floor: 0.025 },
   { family: "meble", label: "meble", file: "p16.jpg", drop: [], cuts: [], grow: 4, floor: 0.025 },
+  { family: "ogrod", label: "ogród", file: "ogrod.jpg", drop: [], cuts: [], grow: 4, whiten: true, floor: 0.025 },
+  { family: "bajka", label: "bajka", file: "bajka.jpg", drop: [], cuts: [], whiten: true, floor: 0.025 },
+  { family: "podroz", label: "podróż", file: "podroz.jpg", drop: [], cuts: [], whiten: true, floor: 0.025 },
+  { family: "lisy", label: "lisy", file: "lisy.jpg", drop: [7], cuts: [], whiten: true, floor: 0.025 },
+  { family: "zaby", label: "żaby", file: "zaby.jpg", drop: [], cuts: [], whiten: true, floor: 0.025 },
 ];
 const SHEETS = GROUP === "pozy" ? POSE_SHEETS : FAMILY_SHEETS;
 const DATA_FILE = GROUP === "pozy" ? "pozy-z-arkuszy.data.ts" : "rodziny-z-arkuszy.data.ts";
@@ -156,6 +161,35 @@ async function cutSheet(page, bytes, config) {
       cv.height = H;
       const cx = cv.getContext("2d", { willReadFrequently: true });
       cx.drawImage(img, 0, 0);
+      // `whiten`: arkusze z ramkami siatki (Gemini) — długie ciemne linie (ponad 40% wysokości albo szerokości) są bielone
+      if (config.whiten) {
+        const idt = cx.getImageData(0, 0, W, H);
+        const d = idt.data;
+        const dark = (x, y) => {
+          const p = (y * W + x) * 4;
+          return d[p] < 110 && d[p + 1] < 110 && d[p + 2] < 110;
+        };
+        const colsL = [];
+        const rowsL = [];
+        for (let x = 0; x < W; x++) {
+          let n = 0;
+          for (let y = 0; y < H; y++) if (dark(x, y)) n++;
+          if (n > 0.4 * H) colsL.push(x);
+        }
+        for (let y = 0; y < H; y++) {
+          let n = 0;
+          for (let x = 0; x < W; x++) if (dark(x, y)) n++;
+          if (n > 0.4 * W) rowsL.push(y);
+        }
+        const paint = (x, y) => {
+          if (x < 0 || y < 0 || x >= W || y >= H) return;
+          const p = (y * W + x) * 4;
+          d[p] = d[p + 1] = d[p + 2] = 255;
+        };
+        for (const x of colsL) for (let y = 0; y < H; y++) for (let k = -5; k <= 5; k++) paint(x + k, y);
+        for (const y of rowsL) for (let x = 0; x < W; x++) for (let k = -5; k <= 5; k++) paint(x, y + k);
+        cx.putImageData(idt, 0, 0);
+      }
       // poprawki rysunku arkusza: dorysowany czubek (nos) tam, gdzie oryginał ma płaski szczyt
       for (const n of config.noses ?? []) {
         const [lx, ly] = n.left;
