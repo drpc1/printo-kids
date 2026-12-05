@@ -1,6 +1,6 @@
 # Repository Guidelines
 
-PrintoKids is an Astro 7 SSR app (React 19 islands, TypeScript, Tailwind 4, Cloudflare adapter) that generates a solvable A4 maze, previews it, and prints it. Product and stack lock: @context/foundation/prd.md and @context/foundation/tech-stack.md.
+PrintoKids is an Astro 7 SSR app (React 19 islands, TypeScript, Tailwind 4, Cloudflare adapter) that generates a solvable A4 maze, previews it, and prints it. Product and stack lock: @context/foundation/prd-index.md (summary, hard rules, map of where each card lives in the PRD) and @context/foundation/tech-stack.md. The full PRD `context/foundation/prd.md` is about 285 KB and is deliberately not imported: find a section by heading with Grep (`^### US-`, `^### Karta `), then Read only that range. Do not Read it whole.
 
 ## Hard rules
 
