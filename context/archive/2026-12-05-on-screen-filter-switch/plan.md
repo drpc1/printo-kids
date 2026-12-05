@@ -155,25 +155,25 @@ Brak danych użytkownika (nic nie jest zapamiętywane). Kolejne karty (S-65 „C
 #### Automated
 
 - [x] 1.1 Testy jednostkowe: `npm test` — 824061bc
-- [ ] 1.2 Lint: `npm run lint`
+- [x] 1.2 Lint: `npm run lint` — c6f8c7b8
 - [x] 1.3 Typy: `npx astro check` — 824061bc
 - [x] 1.4 Zależności: `npm run depcruise` — 824061bc
 - [x] 1.5 e2e katalogu (chromium, wolny `E2E_PORT`) — 824061bc
 
 #### Manual
 
-- [ ] 1.6 Przełącznik wygląda jak kontrolka i nie zasłania nagłówka ani rogu profilu na telefonie
-- [ ] 1.7 Tag w prawym górnym rogu jest czytelny i nie zasłania znaczka poziomu ani tagów umiejętności
+- [x] 1.6 Przełącznik wygląda jak kontrolka i nie zasłania nagłówka ani rogu profilu na telefonie — c6f8c7b8
+- [x] 1.7 Tag w prawym górnym rogu jest czytelny i nie zasłania znaczka poziomu ani tagów umiejętności — c6f8c7b8
 
 ### Phase 2: „Jak to działa”
 
 #### Automated
 
 - [x] 2.1 Testy: `npm test` — 824061bc
-- [ ] 2.2 Lint i typy: `npm run lint`, `npx astro check`
+- [x] 2.2 Lint i typy: `npm run lint`, `npx astro check` — c6f8c7b8
 - [x] 2.3 Budowa: `npm run build` — 824061bc
 - [x] 2.4 e2e „Jak to działa” (chromium) — 824061bc
 
 #### Manual
 
-- [ ] 2.5 Wiersz czyta się naturalnie po polsku i zgadza się z PRD (US-05)
+- [x] 2.5 Wiersz czyta się naturalnie po polsku i zgadza się z PRD (US-05) — c6f8c7b8
