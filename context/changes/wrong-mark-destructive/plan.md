@@ -158,15 +158,15 @@ Brak danych do migracji.
 
 #### Automated
 
-- [x] 1.1 Lint przechodzi: `npm run lint`
-- [x] 1.2 Typy i build przechodzą: `npx astro check` oraz `npm run build`
-- [x] 1.3 Testy jednostkowe przechodzą: `npm test`
-- [x] 1.4 E2E sudoku i „Od najmniejszego” przechodzą: `E2E_PORT=4399 npx playwright test sudoku-on-screen size-order-on-screen --project=chromium`
+- [x] 1.1 Lint przechodzi: `npm run lint` — 016467a6
+- [x] 1.2 Typy i build przechodzą: `npx astro check` oraz `npm run build` — 016467a6
+- [x] 1.3 Testy jednostkowe przechodzą: `npm test` — 016467a6
+- [x] 1.4 E2E sudoku i „Od najmniejszego” przechodzą: `E2E_PORT=4399 npx playwright test sudoku-on-screen size-order-on-screen --project=chromium` — 016467a6
 
 #### Manual
 
-- [x] 1.5 Sudoku i sekwencje: błędne pole ma ciągłą bordową ramkę
-- [x] 1.6 „Kto ma więcej”, „Który nie pasuje”, „Od najmniejszego”: błędny rząd ma ciągłą bordową obwódkę, bez dobrej odpowiedzi
+- [x] 1.5 Sudoku i sekwencje: błędne pole ma ciągłą bordową ramkę — 016467a6
+- [x] 1.6 „Kto ma więcej”, „Który nie pasuje”, „Od najmniejszego”: błędny rząd ma ciągłą bordową obwódkę, bez dobrej odpowiedzi — 016467a6
 - [x] 1.7 Puste pole sekwencji i zużyty symbol w palecie nadal kreskowane
 - [x] 1.8 Ramka czytelna w jasnym i ciemnym motywie
 
@@ -174,9 +174,9 @@ Brak danych do migracji.
 
 #### Automated
 
-- [ ] 2.1 Prettier przechodzi: `npx prettier --check context/domain/glossary.md context/foundation/prd.md`
-- [ ] 2.2 W glossary nie ma frazy „przerywana ramka”: `grep -c "przerywana ramka" context/domain/glossary.md` zwraca 0
+- [x] 2.1 Prettier przechodzi: `npx prettier --check context/domain/glossary.md context/foundation/prd.md`
+- [x] 2.2 W glossary nie ma frazy „przerywana ramka”: `grep -c "przerywana ramka" context/domain/glossary.md` zwraca 0
 
 #### Manual
 
-- [ ] 2.3 Opis w glossary i PRD zgadza się z tym, co widać w aplikacji
+- [x] 2.3 Opis w glossary i PRD zgadza się z tym, co widać w aplikacji

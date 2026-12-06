@@ -1,7 +1,7 @@
 ---
 change_id: wrong-mark-destructive
 title: Błąd po sprawdzeniu na kartach na ekranie: bordowa ciągła ramka
-status: implementing
+status: implemented
 created: 2026-12-06
 updated: 2026-12-06
 archived_at: null
