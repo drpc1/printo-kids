@@ -1,10 +1,10 @@
 ---
 change_id: odd-one-out-kolorowe-ikony
 title: Który nie pasuje - ikony kategorii kolorowe przy włączonych kolorach
-status: implementing
+status: archived
 created: 2026-12-05
 updated: 2026-12-06
-archived_at: null
+archived_at: 2026-12-06T16:49:11Z
 ---
 
 ## Notes
