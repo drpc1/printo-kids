@@ -5,76 +5,88 @@ import { answerOf, type SizeOrderCard } from "./card.ts";
  * functions over an immutable state; the game view (`SizeOrderPlay`) keeps the state and draws it. Nothing here is
  * saved anywhere.
  *
- * Rows are indexed top to bottom, pictures left to right (the order they stand on the card). The child taps the
- * pictures of a row from the smallest: each tap gives the picture the next place (1, 2, 3…), shown as dots under it.
- * A tap on a picture that has a place takes that place off together with every higher place in the row. There is no
- * palette and no digit: the child does not write.
+ * Rows are indexed top to bottom. A row's pictures start in the order they stand on the card; the child drags a
+ * picture to another place in its row and the others shift to make room (an insertion, not a swap). The order the
+ * pictures end up in, left to right, is the child's answer: there is no palette, no digit and no answer field, because
+ * the child does not write.
  */
 
 export interface SizeOrderCursor {
   readonly row: number;
+  /** A position in the row's current order, not a picture index. */
   readonly col: number;
 }
 
 export interface SizeOrderPlayState {
   /** Pictures per row. */
   readonly itemCount: number;
-  /** Per row, the indices of its pictures in the order they were tapped; a picture's place is its position + 1. */
-  readonly taken: readonly (readonly number[])[];
-  /** The keyboard cursor, `null` until a key is used. */
+  /** Per row, the indices of the card's pictures (their order on the card) in the order they stand on screen. */
+  readonly order: readonly (readonly number[])[];
+  /** Per row, whether the child moved a picture of it at least once. */
+  readonly moved: readonly boolean[];
+  /** The keyboard cursor, `null` until a key is used (or after a drag moved a picture). */
   readonly cursor: SizeOrderCursor | null;
+  /** True while the picture under the cursor is picked up with Space and arrows move it. */
+  readonly lifted: boolean;
   /** True until a check and again after any change of a row: the check button waits for a change. */
   readonly dirty: boolean;
   readonly solved: boolean;
-  /** Rows whose places differed from the answer at the last check, minus those changed since. */
+  /** Rows whose order differed from the answer at the last check, minus those changed since. */
   readonly wrong: readonly number[];
 }
 
 export function startPlay(card: SizeOrderCard): SizeOrderPlayState {
+  const itemCount = card.rows[0]?.heights.length ?? 0;
   return {
-    itemCount: card.rows[0]?.heights.length ?? 0,
-    taken: card.rows.map(() => []),
+    itemCount,
+    order: card.rows.map(() => Array.from({ length: itemCount }, (_, index) => index)),
+    moved: card.rows.map(() => false),
     cursor: null,
+    lifted: false,
     dirty: true,
     solved: false,
     wrong: [],
   };
 }
 
-/** The place the child gave a picture (1 = the smallest), or 0 while it has none. */
-export function placeOf(state: SizeOrderPlayState, row: number, col: number): number {
-  return (state.taken[row]?.indexOf(col) ?? -1) + 1;
+function inRange(state: SizeOrderPlayState, row: number, ...positions: number[]): boolean {
+  return (
+    !state.solved &&
+    row >= 0 &&
+    row < state.order.length &&
+    positions.every((at) => Number.isInteger(at) && at >= 0 && at < state.itemCount)
+  );
 }
 
-/** Writes one row's taps. A solved card or an unchanged row leaves the state as it is. */
-function setTaken(state: SizeOrderPlayState, row: number, list: readonly number[]): SizeOrderPlayState {
-  const current = state.taken[row];
-  if (state.solved || (list.length === current.length && list.every((value, index) => value === current[index]))) {
-    return state;
-  }
-  const taken = [...state.taken];
-  taken[row] = list;
-  return { ...state, taken, dirty: true, wrong: state.wrong.filter((index) => index !== row) };
+/** Inserts the picture at position `from` at position `to`; the pictures in between shift by one. */
+function insertAt(state: SizeOrderPlayState, row: number, from: number, to: number): SizeOrderPlayState {
+  const list = [...state.order[row]];
+  const [picture] = list.splice(from, 1);
+  list.splice(to, 0, picture);
+  const order = [...state.order];
+  order[row] = list;
+  const moved = [...state.moved];
+  moved[row] = true;
+  return { ...state, order, moved, dirty: true, wrong: state.wrong.filter((index) => index !== row) };
 }
 
 /**
- * A tap on a picture: a picture without a place gets the next one; a picture with a place gives it back together with
- * every higher place of the row. A row or picture out of range, and a solved card, change nothing.
+ * A drag: the picture at position `from` of a row is inserted at position `to` and the pictures in between shift by
+ * one. The same place, a position or row out of range and a solved card change nothing. A drag takes over from the
+ * keyboard, so the cursor and the lifted picture are dropped.
  */
-export function tapPicture(state: SizeOrderPlayState, row: number, col: number): SizeOrderPlayState {
-  if (state.solved || row < 0 || row >= state.taken.length || col < 0 || col >= state.itemCount) {
+export function moveInRow(state: SizeOrderPlayState, row: number, from: number, to: number): SizeOrderPlayState {
+  if (!inRange(state, row, from, to) || from === to) {
     return state;
   }
-  const list = state.taken[row];
-  const at = list.indexOf(col);
-  const next = at >= 0 ? list.slice(0, at) : [...list, col];
-  return { ...setTaken(state, row, next), cursor: { row, col } };
+  return { ...insertAt(state, row, from, to), cursor: null, lifted: false };
 }
 
 /**
- * A key on a computer: arrows move the cursor (the first arrow puts it on the first picture; no wrapping), Space taps
- * the picture under the cursor, Backspace and Delete take off the last place of the cursor's row, Enter checks when
- * the check is ready. Any other key leaves the state as it is.
+ * A key on a computer: arrows move the cursor (the first arrow puts it on the first picture; no wrapping); Space picks
+ * up the picture under the cursor and drops it again; while one is picked up, Left and Right move it one place in its
+ * row and Up and Down drop it and move the cursor to the next row; Enter checks when the check is ready. Any other key
+ * leaves the state as it is.
  */
 export function pressKey(state: SizeOrderPlayState, card: SizeOrderCard, key: string): SizeOrderPlayState {
   if (key === "Enter") {
@@ -84,44 +96,42 @@ export function pressKey(state: SizeOrderPlayState, card: SizeOrderCard, key: st
     return state;
   }
   if (key.startsWith("Arrow")) {
-    const at = state.cursor ?? { row: 0, col: 0 };
     if (state.cursor === null) {
-      return { ...state, cursor: at };
+      return { ...state, cursor: { row: 0, col: 0 }, lifted: false };
     }
-    const row =
-      key === "ArrowUp"
-        ? Math.max(0, at.row - 1)
-        : key === "ArrowDown"
-          ? Math.min(state.taken.length - 1, at.row + 1)
-          : at.row;
-    const col =
-      key === "ArrowLeft"
-        ? Math.max(0, at.col - 1)
-        : key === "ArrowRight"
-          ? Math.min(state.itemCount - 1, at.col + 1)
-          : at.col;
-    return { ...state, cursor: { row, col } };
-  }
-  if (state.cursor === null) {
+    const { row, col } = state.cursor;
+    const step = key === "ArrowLeft" ? -1 : key === "ArrowRight" ? 1 : 0;
+    if (state.lifted && step !== 0) {
+      const to = col + step;
+      if (to < 0 || to >= state.itemCount) {
+        return state;
+      }
+      return { ...insertAt(state, row, col, to), cursor: { row, col: to } };
+    }
+    if (step !== 0) {
+      return { ...state, cursor: { row, col: Math.min(state.itemCount - 1, Math.max(0, col + step)) } };
+    }
+    if (key === "ArrowUp" || key === "ArrowDown") {
+      const next = key === "ArrowUp" ? Math.max(0, row - 1) : Math.min(state.order.length - 1, row + 1);
+      return { ...state, cursor: { row: next, col }, lifted: false };
+    }
     return state;
   }
-  if (key === " ") {
-    return tapPicture(state, state.cursor.row, state.cursor.col);
-  }
-  if (key === "Backspace" || key === "Delete") {
-    return setTaken(state, state.cursor.row, state.taken[state.cursor.row].slice(0, -1));
+  if (key === " " && state.cursor !== null) {
+    return { ...state, lifted: !state.lifted };
   }
   return state;
 }
 
-/** The check button is on for a card with every picture of every row placed that changed since the last check. */
+/** The check button is on once every row was moved and something changed since the last check. */
 export function canCheck(state: SizeOrderPlayState): boolean {
-  return !state.solved && state.dirty && state.taken.every((list) => list.length === state.itemCount);
+  return !state.solved && state.dirty && state.moved.every(Boolean);
 }
 
 /**
- * Compares the places with the card's answers (`answerOf`). A row is wrong when any picture has another place than
- * the card says; no wrong row solves the card. Not ready (see `canCheck`) → no change.
+ * Compares the order of every row with the card's answers (`answerOf`): a row is right when its pictures, read left to
+ * right, have the places 1, 2, 3…. A row with any other order is wrong; no wrong row solves the card. Not ready (see
+ * `canCheck`) → no change.
  */
 export function checkPlay(state: SizeOrderPlayState, card: SizeOrderCard): SizeOrderPlayState {
   if (!canCheck(state)) {
@@ -129,18 +139,18 @@ export function checkPlay(state: SizeOrderPlayState, card: SizeOrderCard): SizeO
   }
   const wrong = card.rows.flatMap((row, index) => {
     const answer = answerOf(row);
-    return answer.every((place, col) => placeOf(state, index, col) === place) ? [] : [index];
+    return state.order[index].every((picture, position) => answer[picture] === position + 1) ? [] : [index];
   });
   if (wrong.length > 0) {
     return { ...state, dirty: false, wrong };
   }
-  return { ...state, dirty: false, wrong: [], solved: true, cursor: null };
+  return { ...state, dirty: false, wrong: [], solved: true, cursor: null, lifted: false };
 }
 
 /**
- * True while leaving would lose the child's work: a row holds a place and the card is not solved. Only then does
- * leaving the game view ask the parent first.
+ * True while leaving would lose the child's work: a row was moved and the card is not solved. Only then does leaving
+ * the game view ask the parent first.
  */
 export function playInProgress(state: SizeOrderPlayState): boolean {
-  return !state.solved && state.taken.some((list) => list.length > 0);
+  return !state.solved && state.moved.some(Boolean);
 }

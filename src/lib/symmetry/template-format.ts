@@ -35,6 +35,11 @@ export const OBJECT_CATEGORIES = [
     // 29.02 also closes the window in a common year: 28.02 is inside, 1.03 outside.
     window: { from: { month: 12, day: 1 }, to: { month: 2, day: 29 } },
   },
+  {
+    id: "wiosna",
+    label: "Wiosna",
+    window: { from: { month: 3, day: 1 }, to: { month: 5, day: 31 } },
+  },
 ] as const satisfies readonly ObjectCategory[];
 
 export type ObjectCategoryId = (typeof OBJECT_CATEGORIES)[number]["id"];

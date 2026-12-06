@@ -157,6 +157,8 @@ test("the game view covers the page, keeps given cells, marks a wrong check and 
   await expect(game(page).locator("[data-wrong]")).toHaveCount(2);
   await expect(cell(page, wrongCell)).toHaveAttribute("data-wrong", "true");
   await expect(cell(page, wrongCell).locator("[data-wrong-mark]")).toHaveCount(1);
+  await expect(cell(page, wrongCell).locator("[data-wrong-mark]")).toHaveAttribute("stroke", "var(--destructive)");
+  await expect(cell(page, wrongCell).locator("[data-wrong-mark]")).not.toHaveAttribute("stroke-dasharray", /.*/);
   await expect(check).toBeDisabled();
 
   // The symbol this cell needs sits in the partner cell, so the partner is cleared first.

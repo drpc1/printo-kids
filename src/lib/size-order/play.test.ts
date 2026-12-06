@@ -1,6 +1,6 @@
-// Provenance: size-order-on-screen (S-63, phase 1). The rules of the on-screen "Od najmniejszego" game (US-46): places
-// given by tapping from the smallest, taking a place off with every higher one, the check button, wrong rows and the
-// keyboard.
+// Provenance: size-order-on-screen (S-63, phase 4). The rules of the on-screen "Od najmniejszego" game (US-46): the
+// child drags a picture to another place of its row and the others shift (an insertion), the check button, wrong rows
+// and the keyboard (Space picks up and drops, arrows move).
 import assert from "node:assert/strict";
 import { describe, test } from "node:test";
 import { answerOf, type SizeOrderCard } from "./card.ts";
@@ -9,11 +9,10 @@ import { SIZE_ORDER_LEVELS } from "./levels.ts";
 import {
   canCheck,
   checkPlay,
-  placeOf,
+  moveInRow,
   playInProgress,
   pressKey,
   startPlay,
-  tapPicture,
   type SizeOrderPlayState,
 } from "./play.ts";
 
@@ -34,102 +33,105 @@ const CARD: SizeOrderCard = {
   })),
 };
 
-/** The places of each row from the card: [2, 4, 1, 3] for the first row, and so on. */
-const ANSWERS = CARD.rows.map((row) => answerOf(row));
-
-/** The order in which a row's pictures are tapped to give them the right places: the index of place 1, then 2… */
-function rightOrder(row: number): number[] {
-  return ANSWERS[row]
-    .map((place, col) => ({ place, col }))
+/** The pictures of a row from the smallest: the order that solves it (row 0 is [2, 0, 3, 1]). */
+function rightOrder(card: SizeOrderCard, row: number): number[] {
+  return answerOf(card.rows[row])
+    .map((place, picture) => ({ place, picture }))
     .sort((a, b) => a.place - b.place)
-    .map(({ col }) => col);
+    .map(({ picture }) => picture);
 }
 
-function tapAll(state: SizeOrderPlayState, row: number, order: readonly number[]): SizeOrderPlayState {
-  return order.reduce((next, col) => tapPicture(next, row, col), state);
+/** Drags the pictures of a row, one insertion at a time, until the row stands in the given order. */
+function arrange(state: SizeOrderPlayState, row: number, target: readonly number[]): SizeOrderPlayState {
+  return target.reduce((next, picture, position) => {
+    const from = next.order[row].indexOf(picture);
+    return moveInRow(next, row, from, position);
+  }, state);
 }
 
-/** Every row given its places in the right order, not yet checked. */
-function solvedRows(): SizeOrderPlayState {
-  return CARD.rows.reduce((state, _row, index) => tapAll(state, index, rightOrder(index)), startPlay(CARD));
+/** Every row of the card dragged into the right order, not yet checked. */
+function solvedRows(card: SizeOrderCard = CARD): SizeOrderPlayState {
+  return card.rows.reduce((state, _row, index) => arrange(state, index, rightOrder(card, index)), startPlay(card));
 }
 
-void describe("giving places", () => {
-  void test("starts empty and not in progress", () => {
+void describe("moving a picture in its row", () => {
+  void test("starts in the order of the card, nothing moved and not in progress", () => {
     const state = startPlay(CARD);
     assert.equal(state.itemCount, 4);
-    assert.deepEqual(state.taken, [[], [], [], []]);
-    assert.equal(placeOf(state, 0, 1), 0);
+    assert.deepEqual(state.order, [
+      [0, 1, 2, 3],
+      [0, 1, 2, 3],
+      [0, 1, 2, 3],
+      [0, 1, 2, 3],
+    ]);
+    assert.deepEqual(state.moved, [false, false, false, false]);
     assert.equal(playInProgress(state), false);
     assert.equal(canCheck(state), false);
   });
 
-  void test("each tap gives the picture the next place, counted from 1", () => {
-    let state = tapPicture(startPlay(CARD), 0, 2);
-    assert.equal(placeOf(state, 0, 2), 1);
-    state = tapPicture(state, 0, 0);
-    state = tapPicture(state, 0, 3);
-    assert.equal(placeOf(state, 0, 0), 2);
-    assert.equal(placeOf(state, 0, 3), 3);
-    assert.equal(placeOf(state, 0, 1), 0);
+  void test("a picture dragged forward is inserted there and the ones in between shift back", () => {
+    assert.deepEqual(moveInRow(startPlay(CARD), 0, 0, 2).order[0], [1, 2, 0, 3]);
+    assert.deepEqual(moveInRow(startPlay(CARD), 0, 0, 3).order[0], [1, 2, 3, 0]);
+  });
+
+  void test("a picture dragged back is inserted there and the ones in between shift forward", () => {
+    assert.deepEqual(moveInRow(startPlay(CARD), 0, 3, 1).order[0], [0, 3, 1, 2]);
+    assert.deepEqual(moveInRow(startPlay(CARD), 0, 3, 0).order[0], [3, 0, 1, 2]);
+  });
+
+  void test("a picture in the middle moves without disturbing the order of the others", () => {
+    const state = moveInRow(moveInRow(startPlay(CARD), 1, 1, 3), 1, 2, 0);
+    assert.deepEqual(state.order[1], [3, 0, 2, 1]);
+    // After the first drag the row is [0, 2, 3, 1]; the second takes 3 to the front and 0 and 2 keep their order.
+    assert.deepEqual(moveInRow(startPlay(CARD), 1, 1, 3).order[1], [0, 2, 3, 1]);
+  });
+
+  void test("a move marks the row as moved, puts the check on hold and keeps the other rows", () => {
+    const state = moveInRow(startPlay(CARD), 2, 0, 1);
+    assert.deepEqual(state.moved, [false, false, true, false]);
+    assert.equal(state.dirty, true);
+    assert.deepEqual(state.order[0], [0, 1, 2, 3]);
+    assert.deepEqual(state.order[3], [0, 1, 2, 3]);
     assert.equal(playInProgress(state), true);
   });
 
-  void test("a tap on a picture with a place takes it off with every higher place of the row", () => {
-    let state = tapAll(startPlay(CARD), 1, [3, 0, 2, 1]);
-    state = tapPicture(state, 1, 0);
-    assert.deepEqual(state.taken[1], [3]);
-    assert.equal(placeOf(state, 1, 3), 1);
-    assert.equal(placeOf(state, 1, 0), 0);
-    assert.equal(placeOf(state, 1, 2), 0);
-  });
-
-  void test("the last place can be taken off by tapping it, and the row can be filled again", () => {
-    let state = tapAll(startPlay(CARD), 2, [1, 0]);
-    state = tapPicture(state, 2, 0);
-    assert.deepEqual(state.taken[2], [1]);
-    state = tapPicture(state, 2, 0);
-    assert.deepEqual(state.taken[2], [1, 0]);
-  });
-
-  void test("rows are independent", () => {
-    const state = tapPicture(tapPicture(startPlay(CARD), 0, 1), 2, 3);
-    assert.deepEqual(state.taken, [[1], [], [3], []]);
-  });
-
-  void test("a row or picture out of range changes nothing", () => {
+  void test("the same place, a position or a row out of range change nothing", () => {
     const start = startPlay(CARD);
-    assert.equal(tapPicture(start, -1, 0), start);
-    assert.equal(tapPicture(start, 4, 0), start);
-    assert.equal(tapPicture(start, 0, -1), start);
-    assert.equal(tapPicture(start, 0, 4), start);
+    assert.equal(moveInRow(start, 0, 2, 2), start);
+    assert.equal(moveInRow(start, -1, 0, 1), start);
+    assert.equal(moveInRow(start, 4, 0, 1), start);
+    assert.equal(moveInRow(start, 0, -1, 1), start);
+    assert.equal(moveInRow(start, 0, 0, 4), start);
+    assert.equal(moveInRow(start, 0, 0.5, 1), start);
+  });
+
+  void test("a row stays moved after its pictures are put back where they were", () => {
+    const state = moveInRow(moveInRow(startPlay(CARD), 0, 0, 3), 0, 3, 0);
+    assert.deepEqual(state.order[0], [0, 1, 2, 3]);
+    assert.equal(state.moved[0], true);
   });
 });
 
 void describe("checking", () => {
-  void test("is off until every picture of every row has a place", () => {
-    assert.equal(canCheck(tapPicture(startPlay(CARD), 0, 1)), false);
-    const full = solvedRows();
-    assert.equal(canCheck(full), true);
-    assert.equal(canCheck(tapPicture(full, 3, rightOrder(3)[3])), false);
+  void test("is off until every row was moved", () => {
+    assert.equal(canCheck(moveInRow(startPlay(CARD), 0, 0, 1)), false);
+    assert.equal(canCheck(solvedRows()), true);
+    const threeRows = CARD.rows
+      .slice(0, 3)
+      .reduce((state, _row, index) => arrange(state, index, rightOrder(CARD, index)), startPlay(CARD));
+    assert.equal(canCheck(threeRows), false);
   });
 
-  void test("the right places solve the card", () => {
+  void test("the right order in every row solves the card", () => {
     const state = checkPlay(solvedRows(), CARD);
     assert.equal(state.solved, true);
     assert.deepEqual(state.wrong, []);
     assert.equal(playInProgress(state), false);
   });
 
-  void test("a row with two pictures swapped is wrong, and only that row", () => {
-    let state = startPlay(CARD);
-    for (let row = 0; row < CARD.rows.length; row += 1) {
-      const order = [...rightOrder(row)];
-      if (row === 2) {
-        [order[0], order[1]] = [order[1], order[0]];
-      }
-      state = tapAll(state, row, order);
-    }
+  void test("one picture in the wrong place makes that row wrong and only that row", () => {
+    let state = solvedRows();
+    state = moveInRow(state, 2, 0, 1);
     const checked = checkPlay(state, CARD);
     assert.equal(checked.solved, false);
     assert.deepEqual(checked.wrong, [2]);
@@ -137,40 +139,50 @@ void describe("checking", () => {
 
   void test("the reverse order is wrong in every row", () => {
     const state = CARD.rows.reduce(
-      (next, _row, index) => tapAll(next, index, [...rightOrder(index)].reverse()),
+      (next, _row, index) => arrange(next, index, [...rightOrder(CARD, index)].reverse()),
       startPlay(CARD),
     );
     assert.deepEqual(checkPlay(state, CARD).wrong, [0, 1, 2, 3]);
   });
 
+  void test("the order of the card is wrong in every row, even for a row moved and put back", () => {
+    const state = CARD.rows.reduce(
+      (next, _row, index) => moveInRow(moveInRow(next, index, 0, 1), index, 1, 0),
+      startPlay(CARD),
+    );
+    assert.equal(canCheck(state), true);
+    assert.deepEqual(checkPlay(state, CARD).wrong, [0, 1, 2, 3]);
+  });
+
   void test("after a wrong check the button waits for a change, and a change clears that row's mark", () => {
     let state = CARD.rows.reduce(
-      (next, _row, index) => tapAll(next, index, index < 2 ? [...rightOrder(index)].reverse() : rightOrder(index)),
+      (next, _row, index) =>
+        arrange(next, index, index < 2 ? [...rightOrder(CARD, index)].reverse() : rightOrder(CARD, index)),
       startPlay(CARD),
     );
     state = checkPlay(state, CARD);
     assert.deepEqual(state.wrong, [0, 1]);
     assert.equal(canCheck(state), false);
-    state = tapPicture(state, 1, rightOrder(1).at(-1) ?? 0);
+    state = moveInRow(state, 1, 0, 3);
     assert.deepEqual(state.wrong, [0]);
-    assert.equal(canCheck(state), false);
-    state = tapAll(state, 1, rightOrder(1));
     assert.equal(canCheck(state), true);
+    state = arrange(arrange(state, 0, rightOrder(CARD, 0)), 1, rightOrder(CARD, 1));
+    assert.equal(checkPlay(state, CARD).solved, true);
   });
 
   void test("checking while not ready changes nothing", () => {
-    const state = tapPicture(startPlay(CARD), 0, 1);
+    const state = moveInRow(startPlay(CARD), 0, 0, 1);
     assert.equal(checkPlay(state, CARD), state);
   });
 
   void test("a solved card takes no more changes", () => {
     const solved = checkPlay(solvedRows(), CARD);
-    assert.equal(tapPicture(solved, 0, 1), solved);
-    assert.equal(pressKey(solved, CARD, "Backspace"), solved);
+    assert.equal(moveInRow(solved, 0, 0, 1), solved);
     assert.equal(pressKey(solved, CARD, "ArrowDown"), solved);
+    assert.equal(pressKey(solved, CARD, " "), solved);
   });
 
-  void test("on every generated card the answer order solves it and any single swap does not", () => {
+  void test("on every generated card the answer order solves it and one adjacent swap does not", () => {
     for (const level of SIZE_ORDER_LEVELS) {
       let seed = level.id.length;
       const random = (): number => {
@@ -180,20 +192,9 @@ void describe("checking", () => {
       for (let draw = 0; draw < 3; draw += 1) {
         const card = generateSizeOrderCard(random, level);
         assert.ok(card);
-        const order = card.rows.map((row) =>
-          answerOf(row)
-            .map((place, col) => ({ place, col }))
-            .sort((a, b) => a.place - b.place)
-            .map(({ col }) => col),
-        );
-        const fill = (orders: readonly (readonly number[])[]): SizeOrderPlayState =>
-          orders.reduce(
-            (state, list, row) => list.reduce((next, col) => tapPicture(next, row, col), state),
-            startPlay(card),
-          );
-        assert.equal(checkPlay(fill(order), card).solved, true);
-        const swapped = order.map((list, row) => (row === 0 ? [list[1], list[0], ...list.slice(2)] : list));
-        assert.deepEqual(checkPlay(fill(swapped), card).wrong, [0]);
+        assert.equal(checkPlay(solvedRows(card), card).solved, true);
+        const swapped = moveInRow(solvedRows(card), 0, 0, 1);
+        assert.deepEqual(checkPlay(swapped, card).wrong, [0]);
       }
     }
   });
@@ -211,28 +212,56 @@ void describe("keyboard", () => {
       state = pressKey(pressKey(state, CARD, "ArrowDown"), CARD, "ArrowRight");
     }
     assert.deepEqual(state.cursor, { row: 3, col: 3 });
+    assert.equal(state.moved.some(Boolean), false);
   });
 
-  void test("Space taps the picture under the cursor: gives a place, then takes it off", () => {
-    let state = pressKey(pressKey(startPlay(CARD), CARD, "ArrowDown"), CARD, "ArrowRight");
+  void test("Space picks up the picture under the cursor and drops it again", () => {
+    let state = pressKey(startPlay(CARD), CARD, "ArrowDown");
+    assert.equal(state.lifted, false);
     state = pressKey(state, CARD, " ");
-    assert.deepEqual(state.taken[0], [1]);
+    assert.equal(state.lifted, true);
     state = pressKey(state, CARD, " ");
-    assert.deepEqual(state.taken[0], []);
+    assert.equal(state.lifted, false);
+    assert.deepEqual(state.order[0], [0, 1, 2, 3]);
   });
 
-  void test("Backspace and Delete take off the last place of the cursor row", () => {
-    let state = pressKey(tapAll(startPlay(CARD), 2, [3, 0, 1]), CARD, "ArrowDown");
-    state = tapPicture(state, 2, 1);
-    state = tapPicture(state, 2, 1);
-    assert.deepEqual(state.taken[2], [3, 0, 1]);
-    state = pressKey(state, CARD, "Backspace");
-    assert.deepEqual(state.taken[2], [3, 0]);
-    state = pressKey(state, CARD, "Delete");
-    assert.deepEqual(state.taken[2], [3]);
+  void test("Left and Right move a picked-up picture one place and the cursor follows it", () => {
+    let state = pressKey(pressKey(startPlay(CARD), CARD, "ArrowDown"), CARD, " ");
+    state = pressKey(state, CARD, "ArrowRight");
+    state = pressKey(state, CARD, "ArrowRight");
+    assert.deepEqual(state.order[0], [1, 2, 0, 3]);
+    assert.deepEqual(state.cursor, { row: 0, col: 2 });
+    assert.equal(state.moved[0], true);
+    assert.equal(state.lifted, true);
+    state = pressKey(state, CARD, "ArrowLeft");
+    assert.deepEqual(state.order[0], [1, 0, 2, 3]);
+    assert.deepEqual(state.cursor, { row: 0, col: 1 });
   });
 
-  void test("keys with no cursor, other keys and an empty row change nothing", () => {
+  void test("a picked-up picture stops at the ends of its row", () => {
+    let state = pressKey(pressKey(startPlay(CARD), CARD, "ArrowDown"), CARD, " ");
+    const atStart = pressKey(state, CARD, "ArrowLeft");
+    assert.equal(atStart, state);
+    state = pressKey(pressKey(pressKey(state, CARD, "ArrowRight"), CARD, "ArrowRight"), CARD, "ArrowRight");
+    assert.deepEqual(state.order[0], [1, 2, 3, 0]);
+    assert.equal(pressKey(state, CARD, "ArrowRight"), state);
+  });
+
+  void test("Up and Down drop the picture and move the cursor to the next row", () => {
+    let state = pressKey(pressKey(startPlay(CARD), CARD, "ArrowDown"), CARD, " ");
+    state = pressKey(state, CARD, "ArrowDown");
+    assert.equal(state.lifted, false);
+    assert.deepEqual(state.cursor, { row: 1, col: 0 });
+    assert.deepEqual(state.order[0], [0, 1, 2, 3]);
+  });
+
+  void test("a drag takes over from the keyboard", () => {
+    const state = moveInRow(pressKey(pressKey(startPlay(CARD), CARD, "ArrowDown"), CARD, " "), 1, 0, 2);
+    assert.equal(state.cursor, null);
+    assert.equal(state.lifted, false);
+  });
+
+  void test("Space without a cursor and other keys change nothing", () => {
     const start = startPlay(CARD);
     assert.equal(pressKey(start, CARD, " "), start);
     assert.equal(pressKey(start, CARD, "Backspace"), start);

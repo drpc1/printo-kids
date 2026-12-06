@@ -3,8 +3,7 @@ import { describe, test } from "node:test";
 import {
   CARD_KINDS,
   CARD_SKILLS,
-  ON_SCREEN_CHIP,
-  ON_SCREEN_FILTER_ID,
+  ON_SCREEN_SWITCH,
   ON_SCREEN_TAG,
   cardPageTitle,
   cardSkillLabels,
@@ -140,11 +139,16 @@ void describe("cards on screen", () => {
 
   void test("the on-screen mark is not a skill", () => {
     const ids: string[] = CARD_SKILLS.map((skill) => skill.id);
-    assert.ok(!ids.includes(ON_SCREEN_FILTER_ID));
+    const labels = [ON_SCREEN_TAG, ON_SCREEN_SWITCH];
+    for (const label of labels) {
+      assert.ok(!ids.includes(label.toLowerCase()));
+    }
     for (const kind of CARD_KINDS) {
-      assert.ok(!(kind.skills as readonly string[]).includes(ON_SCREEN_FILTER_ID));
+      for (const label of labels) {
+        assert.ok(!(kind.skills as readonly string[]).includes(label.toLowerCase()));
+      }
     }
     assert.equal(ON_SCREEN_TAG, "Interaktywna");
-    assert.equal(ON_SCREEN_CHIP, "Interaktywne");
+    assert.equal(ON_SCREEN_SWITCH, "Interaktywne karty");
   });
 });

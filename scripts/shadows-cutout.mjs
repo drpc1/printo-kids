@@ -130,11 +130,42 @@ const FAMILY_SHEETS = [
   { family: "podroz", label: "podróż", file: "podroz.jpg", drop: [], cuts: [], whiten: true, floor: 0.025 },
   { family: "lisy", label: "lisy", file: "lisy.jpg", drop: [7], cuts: [], whiten: true, floor: 0.025 },
   { family: "zaby", label: "żaby", file: "zaby.jpg", drop: [], cuts: [], whiten: true, floor: 0.025 },
+  {
+    family: "wiosenne-kwiaty",
+    label: "wiosenne kwiaty",
+    file: "wiosna-kwiaty.jpg",
+    drop: [],
+    cuts: [],
+    whiten: true,
+    floor: 0.025,
+  },
+  {
+    family: "wianki",
+    label: "wianki",
+    file: "wiosna-wianki.jpg",
+    drop: [],
+    cuts: [],
+    whiten: true,
+    holes: true,
+    floor: 0.025,
+  },
+  {
+    family: "wiosna-polska",
+    label: "wiosna",
+    file: "wiosna-polska.jpg",
+    drop: [2, 3],
+    cuts: [],
+    whiten: true,
+    floor: 0.025,
+  },
 ];
-const SHEETS = GROUP === "pozy" ? POSE_SHEETS : FAMILY_SHEETS;
+const ONLY = process.env.ONLY?.split(","); // tylko te rodziny; dane idą wtedy do pliku OUT (do wklejenia do pliku danych)
+const SHEETS = (GROUP === "pozy" ? POSE_SHEETS : FAMILY_SHEETS).filter(
+  (sheet) => ONLY === undefined || ONLY.includes(sheet.family),
+);
 const DATA_FILE = GROUP === "pozy" ? "pozy-z-arkuszy.data.ts" : "rodziny-z-arkuszy.data.ts";
 const DATA_NAME = GROUP === "pozy" ? "SHEET_POSE_DATA" : "SHEET_FAMILY_DATA";
-const CHANGE = GROUP === "pozy" ? "shadows-poses-families" : "shadows-level2-families";
+const CHANGE = process.env.CHANGE ?? (GROUP === "pozy" ? "shadows-poses-families" : "shadows-level2-families");
 const sourceDir = process.argv[2];
 if (!sourceDir) {
   console.error("Podaj katalog z arkuszami.");
@@ -359,6 +390,25 @@ async function cutSheet(page, bytes, config) {
           if (x < w - 1) push(x + 1, y);
           if (y > 0) push(x, y - 1);
           if (y < h - 1) push(x, y + 1);
+        }
+        // `holes`: białe wnętrza otoczone rysunkiem, większe niż 3% wycinka (dziura wianka), też są tłem, więc cień ma dziurę
+        if (config.holes) {
+          const seen = new Uint8Array(w * h);
+          const white = (k) => crop[k * 4] >= 238 && crop[k * 4 + 1] >= 238 && crop[k * 4 + 2] >= 238;
+          for (let s0 = 0; s0 < w * h; s0++) {
+            if (bg[s0] || seen[s0] || !white(s0)) continue;
+            const comp = [s0];
+            seen[s0] = 1;
+            for (const k of comp) {
+              const x = k % w;
+              for (const n of [x > 0 ? k - 1 : -1, x < w - 1 ? k + 1 : -1, k - w, k + w]) {
+                if (n < 0 || n >= w * h || bg[n] || seen[n] || !white(n)) continue;
+                seen[n] = 1;
+                comp.push(n);
+              }
+            }
+            if (comp.length > 0.03 * w * h) for (const k of comp) bg[k] = 1;
+          }
         }
         // alfa z wygładzonym brzegiem (średnia 3×3)
         const alpha = new Float32Array(w * h);
@@ -600,7 +650,7 @@ for (const family of families) {
   lines.push(`    ],`, `  },`);
 }
 lines.push("] as const;", "");
-writeFileSync(resolve(ROOT, "src/lib/shadows/pictures", DATA_FILE), lines.join("\n"));
+writeFileSync(process.env.OUT ?? resolve(ROOT, "src/lib/shadows/pictures", DATA_FILE), lines.join("\n"));
 
 // arkusz kontrolny: obrazek nad cieniem
 const cell = 150;
