@@ -254,6 +254,17 @@ test("✓ waits until every row was moved; a wrong check outlines the wrong rows
     await expect(rowOf(page, row).locator("[data-wrong-mark]")).toHaveCount(1);
     await expect(rowOf(page, row).locator("[data-wrong-mark]")).toHaveAttribute("stroke", "var(--destructive)");
     await expect(rowOf(page, row).locator("[data-wrong-mark]")).not.toHaveAttribute("stroke-dasharray", /.*/);
+    // The next row is drawn later and has an opaque background: the outline must not reach into it (GitHub 579).
+    if (row < answers.length - 1) {
+      const markBottom = await rowOf(page, row)
+        .locator("[data-wrong-mark]")
+        .evaluate((mark) => mark.getBoundingClientRect().bottom);
+      const nextTop = await rowOf(page, row + 1)
+        .locator("rect")
+        .first()
+        .evaluate((rect) => rect.getBoundingClientRect().top);
+      expect(markBottom).toBeLessThanOrEqual(nextTop + 0.01);
+    }
   }
   await expect(rowOf(page, 0).locator("[data-wrong-mark]")).toHaveCount(0);
   await expect(check).toBeDisabled();
