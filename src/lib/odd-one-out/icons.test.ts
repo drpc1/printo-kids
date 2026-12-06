@@ -4,6 +4,7 @@ import {
   ICON_BOX,
   ICON_CATEGORIES,
   ICON_CATEGORY_NAMES,
+  ICON_CRAYONS,
   ICONS,
   iconById,
   iconsOfCategory,
@@ -108,6 +109,19 @@ void describe("ICONS", () => {
             `${icon.id} ${figure.kind} reaches ${x},${y}`,
           );
         }
+      }
+    }
+  });
+
+  void test("every icon has a crayon on its ink figures, taken from the allowed list", () => {
+    for (const icon of ICONS) {
+      const ink = icon.figures.filter((figure) => figure.tone === "ink");
+      assert.ok(
+        ink.some((figure) => figure.crayon !== undefined),
+        icon.id,
+      );
+      for (const figure of ink) {
+        assert.ok(figure.crayon !== undefined && ICON_CRAYONS.includes(figure.crayon), icon.id + " " + figure.kind);
       }
     }
   });
