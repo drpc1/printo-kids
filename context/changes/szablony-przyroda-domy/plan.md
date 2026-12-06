@@ -217,13 +217,13 @@ Brak: obiekty nie są zapisywane w profilach, a kategorie bez zmian.
 
 #### Automated
 
-- [x] 2.1 Testy katalogu i kart szablonów przechodzą (`npm test`)
-- [x] 2.2 Lint przechodzi (`npm run lint`)
-- [x] 2.3 Sprawdzenie typów przechodzi (`npx astro check`)
+- [x] 2.1 Testy katalogu i kart szablonów przechodzą (`npm test`) — 8ee01635
+- [x] 2.2 Lint przechodzi (`npm run lint`) — 8ee01635
+- [x] 2.3 Sprawdzenie typów przechodzi (`npx astro check`) — 8ee01635
 
 #### Manual
 
-- [x] 2.4 Nowe obiekty Przyrody pojawiają się na czterech kartach i wyglądają poprawnie
+- [x] 2.4 Nowe obiekty Przyrody pojawiają się na czterech kartach i wyglądają poprawnie — 8ee01635
 
 ### Phase 3: Domy i budowle
 
