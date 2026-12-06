@@ -241,8 +241,8 @@ Brak: obiekty nie są zapisywane w profilach, a kategorie bez zmian.
 
 #### Automated
 
-- [ ] 4.1 Pełny pakiet przechodzi (lint, depcruise, test, astro check, build)
-- [ ] 4.2 E2E na projektach Chromium przechodzi
+- [x] 4.1 Pełny pakiet przechodzi (lint, depcruise, test, astro check, build)
+- [x] 4.2 E2E na projektach Chromium przechodzi
 
 #### Manual
 
