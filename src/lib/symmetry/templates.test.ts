@@ -84,7 +84,7 @@ void describe("template catalog", () => {
       const przyroda = symmetryTemplatesFor(levelId, "przyroda").map((template) => template.id);
       const zwierzeta = symmetryTemplatesFor(levelId, "zwierzeta").map((template) => template.id);
 
-      for (const id of ["pisanka", "krokus", "stokrotka", "ul", "tulipan", "biedronka"]) {
+      for (const id of ["pisanka", "krokus", "stokrotka", "ul", "zonkil", "tulipan", "biedronka"]) {
         assert.ok(wiosna.includes(id), `${levelId} ${id}`);
       }
       assert.ok(przyroda.includes("tulipan"), `${levelId} tulipan in Przyroda`);
