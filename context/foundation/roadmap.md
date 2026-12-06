@@ -3,7 +3,7 @@ project: PrintoKids
 version: 1
 status: draft
 created: 2026-09-27
-updated: 2026-12-05
+updated: 2026-12-06
 prd_version: 8
 main_goal: quality
 top_blocker: decisions
@@ -48,7 +48,7 @@ Rodzic przedszkolaka wyczerpał darmowe karty o właściwej skali trudności, a 
 | S-62 | odd-one-out-on-screen        | Dziecko stuka w każdym rzędzie obrazek, który nie pasuje, na ekranie i sprawdza ✓                                                    | S-61                     | US-45, FR-055                  | done        |
 | S-63 | size-order-on-screen         | Dziecko przeciąga obrazki w rzędzie i wstawia je między inne, aż stoją od najmniejszego, i sprawdza ✓, bez pisania cyfr              | S-62                     | US-46, FR-056                  | done        |
 | S-64 | sequences-on-screen          | Dziecko wstawia kształty z palety i liczby z paska liczb w puste pola ciągów i sprawdza ✓                                            | S-61                     | US-47, FR-057                  | done        |
-| S-65 | shadows-on-screen            | Dziecko łączy stuknięciem obrazek z jego cieniem i sprawdza ✓                                                                        | S-64                     | US-48, FR-058                  | proposed    |
+| S-65 | shadows-on-screen            | Dziecko łączy stuknięciem obrazek z jego cieniem i sprawdza ✓                                                                        | S-64                     | US-48, FR-058                  | planning    |
 | S-66 | interactive-tag              | Rodzic widzi w katalogu tag „Interaktywna” i chip „Interaktywne” oraz czyta o grze na ekranie w „Jak to działa”                      | S-56                     | FR-059                         | in-progress |
 | S-59 | stryker-m8-on-screen         | Zespół ma logikę gry na ekranie (sudoku i pięć kart) sprawdzoną mutacjami Strykera na zakresie z ryzykiem                            | S-56, S-57, S-61 … S-65  | FR-053 … FR-058                | proposed    |
 | S-60 | test-plan-m8                 | Zespół ma test-plan.md zgodny ze stanem po M-8                                                                                       | S-56 … S-59, S-61 … S-66 | US-43 … US-48, FR-053 … FR-059 | proposed    |
@@ -219,7 +219,7 @@ Brak. Strona sudoku, generator z jedynym rozwiązaniem, kształty i postacie ju�
 - **Blockers:** Makieta mechaniki linii (stuknij–stuknij).
 - **Unknowns:** Wygląd kreski i zachowanie przy ponownym stuknięciu (PRD Open Questions 27). — Owner: user. Block: yes (makieta).
 - **Risk:** Pierwsza nowa mechanika (linia zamiast wstawienia symbolu); stoi ostatnia, żeby wcześniejsze karty ustaliły wspólne zasady.
-- **Status:** proposed
+- **Status:** planning
 
 ## Backlog Handoff
 
