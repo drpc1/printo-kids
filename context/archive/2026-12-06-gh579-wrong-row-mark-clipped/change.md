@@ -1,10 +1,10 @@
 ---
 change_id: gh579-wrong-row-mark-clipped
 title: Zaznaczenie błędnego rzędu chowa się pod następnym rzędem
-status: new
+status: archived
 created: 2026-12-06
 updated: 2026-12-06
-archived_at: null
+archived_at: 2026-12-06T21:27:27Z
 ---
 
 ## Notes
