@@ -200,10 +200,10 @@ Test na poziomie karty i dokumentacja w zgodzie z nowym zachowaniem.
 
 #### Automated
 
-- [x] 3.1 Wszystkie testy przechodzą: `npm test`
-- [x] 3.2 E2E karty: `npx playwright test tests/e2e/odd-one-out.spec.ts`
-- [x] 3.3 Lint i zależności: `npm run lint` i `npm run depcruise`
-- [x] 3.4 Typy i build: `npx astro check` i `npm run build`
+- [x] 3.1 Wszystkie testy przechodzą: `npm test` — 76367765
+- [x] 3.2 E2E karty: `npx playwright test tests/e2e/odd-one-out.spec.ts` — 76367765
+- [x] 3.3 Lint i zależności: `npm run lint` i `npm run depcruise` — 76367765
+- [x] 3.4 Typy i build: `npx astro check` i `npm run build` — 76367765
 
 #### Manual
 
