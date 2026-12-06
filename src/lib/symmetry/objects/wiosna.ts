@@ -2273,8 +2273,142 @@ const UL_9: SymmetryTemplate = {
     },
   ],
 };
+const ZONKIL_4: SymmetryTemplate = {
+  id: "zonkil",
+  width: 4,
+  height: 12,
+  holeColor: null,
+  categories: ["wiosna"],
+  base: drawing(["...y", ".yyy", "....", "....", ".yyy", "..yy", "...g", "...g", "...g", "...g", "....", "gggg"]),
+  parts: [
+    {
+      id: "cup",
+      variants: [drawing(["yyoo", "yyo."], 2), drawing(["yyyy", "yyy."], 2), drawing(["yyoo", "yyoo"], 2)],
+    },
+    {
+      id: "leaves",
+      variants: [
+        drawing(["g...", "gg..", "gg.g"], 8),
+        drawing([".g..", "gg.g"], 9),
+        drawing(["gg..", "gg..", "gg.g"], 8),
+      ],
+    },
+  ],
+};
+
+const ZONKIL_6: SymmetryTemplate = {
+  id: "zonkil",
+  width: 6,
+  height: 15,
+  holeColor: null,
+  categories: ["wiosna"],
+  base: drawing([
+    ".....y",
+    "..yyyy",
+    "......",
+    "......",
+    "......",
+    "......",
+    "..yyyy",
+    ".....y",
+    ".....g",
+    ".....g",
+    ".....g",
+    ".....g",
+    ".....g",
+    ".....g",
+    "gggggg",
+  ]),
+  parts: [
+    {
+      id: "cup",
+      variants: [
+        drawing([".yyyoo", "yyyyo.", "yyyyo.", ".yyyoo"], 2),
+        drawing([".yyyyy", "yyyyy.", "yyyyy.", ".yyyyy"], 2),
+        drawing([".yyyoo", "yyyyoo", "yyyyoo", ".yyyoo"], 2),
+      ],
+    },
+    {
+      id: "leaves",
+      variants: [
+        drawing(["g.....", "gg....", "ggg...", "gggg..", "ggggg."], 9),
+        drawing([".g....", "gg....", "ggg...", "gggg.."], 10),
+        drawing(["g.....", "g.....", "gg....", "ggg...", "ggg...", "gggg.."], 8),
+      ],
+    },
+  ],
+};
+
+const ZONKIL_9: SymmetryTemplate = {
+  id: "zonkil",
+  width: 9,
+  height: 24,
+  holeColor: null,
+  categories: ["wiosna"],
+  base: drawing([
+    ".......yy",
+    "....yyyyy",
+    "..yyyyyyy",
+    ".........",
+    ".........",
+    ".........",
+    ".........",
+    ".........",
+    ".........",
+    ".........",
+    ".........",
+    "..yyyyyyy",
+    "....yyyyy",
+    ".......yy",
+    "........g",
+    "........g",
+    "........g",
+    "........g",
+    "........g",
+    "........g",
+    "........g",
+    "........g",
+    "........g",
+    "ggggggggg",
+  ]),
+  parts: [
+    {
+      id: "cup",
+      variants: [
+        drawing(
+          [".yyyyoooo", ".yyyyoooo", "yyyyyoo..", "yyyyyoo..", "yyyyyoo..", "yyyyyoo..", ".yyyyoooo", ".yyyyoooo"],
+          3,
+        ),
+        drawing(
+          [".yyyyoooo", ".yyyyoooo", "yyyyyoooo", "yyyyyoo..", "yyyyyoo..", "yyyyyoooo", ".yyyyoooo", ".yyyyoooo"],
+          3,
+        ),
+        drawing(
+          [".yyyyyyyy", ".yyyyyyyy", "yyyyyyy..", "yyyyyyy..", "yyyyyyy..", "yyyyyyy..", ".yyyyyyyy", ".yyyyyyyy"],
+          3,
+        ),
+        drawing(
+          [".yyyyoooo", ".yyyyoooo", "yyyyyoooo", "yyyyyoooo", "yyyyyoooo", "yyyyyoooo", ".yyyyoooo", ".yyyyoooo"],
+          3,
+        ),
+      ],
+    },
+    {
+      id: "leaves",
+      variants: [
+        drawing(["g........", "g........", "gg.......", "ggg......", "gggg.....", "ggggg....", "gggggg..."], 16),
+        drawing([".g.......", ".g.......", "gg.......", "ggg......", "gggg.....", "ggggg...."], 17),
+        drawing(
+          ["g........", "g........", "gg.......", "gg.......", "ggg......", "ggg......", "gggg.....", "ggggg...."],
+          15,
+        ),
+      ],
+    },
+  ],
+};
+
 export const WIOSNA: SymmetryObjectSizes = {
-  half4: [PISANKA_4, KROKUS_4, STOKROTKA_4, UL_4],
-  half6: [PISANKA_6, KROKUS_6, STOKROTKA_6, UL_6],
-  half9: [PISANKA_9, KROKUS_9, STOKROTKA_9, UL_9],
+  half4: [PISANKA_4, KROKUS_4, STOKROTKA_4, UL_4, ZONKIL_4],
+  half6: [PISANKA_6, KROKUS_6, STOKROTKA_6, UL_6, ZONKIL_6],
+  half9: [PISANKA_9, KROKUS_9, STOKROTKA_9, UL_9, ZONKIL_9],
 };

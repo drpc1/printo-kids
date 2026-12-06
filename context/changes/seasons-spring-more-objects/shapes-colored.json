@@ -1,0 +1,195 @@
+{
+  "jaskolka": {
+    "name": "jaskółka",
+    "categories": ["wiosna", "zwierzeta"],
+    "levels": {
+      "lat5": {
+        "rows": [
+          "..bbb...",
+          "bbbbbb..",
+          ".rrbbbb.",
+          ".rrrbbbb",
+          "..ssbbbb",
+          "..sssbbb",
+          "...ssbbb",
+          "....bbbb",
+          "....bb.b",
+          "....bb.b",
+          "....b..b"
+        ]
+      },
+      "lat6": {
+        "rows": [
+          "...bbbb.....",
+          "..bbbbbbb...",
+          "..bbb.bbb...",
+          "kkbbbbbbb...",
+          "..rrrbbbbb..",
+          "..rrrrbbbbb.",
+          "...sssbbbbbb",
+          "...ssssbbbbb",
+          "....sssbbbbb",
+          ".....ssbbbbb",
+          "......bbbbbb",
+          "......bb..bb",
+          "......bb..bb",
+          "......bb...b",
+          "......b....b"
+        ]
+      },
+      "lat7": {
+        "rows": [
+          "....bbbbb.........",
+          "...bbbbbbbb.......",
+          "..bbbbbbbbbb......",
+          "..bbbb.bbbbb......",
+          "kkbbbbbbbbbbb.....",
+          ".kkbbbbbbbbbb.....",
+          "...rrrrrrbbbbbb...",
+          "...rrrrrrrbbbbbb..",
+          "...ssssssbbbbbbbb.",
+          "...sssssssbbbbbbbb",
+          "....ssssssbbbbbbbb",
+          "....ssssssbbbbbbbb",
+          ".....sssssbbbbbbbb",
+          "......ssssbbbbbbb.",
+          "........bbbbbbbbb.",
+          "........bbb...bbb.",
+          "........bbb...bbb.",
+          "........bbb...bbb.",
+          "........bbb....bbb",
+          "........bb......bb",
+          "........bb......bb",
+          "........b........b"
+        ]
+      }
+    }
+  },
+  "zaba": {
+    "name": "żaba na liściu",
+    "categories": ["wiosna", "zwierzeta"],
+    "levels": {
+      "lat5": {
+        "rows": [
+          ".gg..gg.",
+          ".gggggg.",
+          "gggggggg",
+          "grrrrrrg",
+          ".gggggg.",
+          ".gggggg.",
+          "gggggggg",
+          "gg...ggg",
+          "yyyyyyyy",
+          "yyyyyy.."
+        ]
+      },
+      "lat6": {
+        "rows": [
+          "..gg....gg..",
+          ".gggg..gggg.",
+          ".gggg..gggg.",
+          ".gggggggggg.",
+          "gggggggggggg",
+          "grrrrrrrrrrg",
+          ".gggggggggg.",
+          "..gggggggg..",
+          ".gggggggggg.",
+          "gggggggggggg",
+          "ggg.....gggg",
+          "yyyyyyyyyyyy",
+          "yyyyyyyyyyyy",
+          ".yyyyyyyyyy.",
+          ".yyyyyyyy..."
+        ]
+      },
+      "lat7": {
+        "rows": [
+          "..gggg......gggg..",
+          ".gggggg....gggggg.",
+          ".gggkkg....gkkggg.",
+          ".gggggg....gggggg.",
+          ".gggggggggggggggg.",
+          "gggggggggggggggggg",
+          "gggggggggggggggggg",
+          "grrrrrrrrrrrrrrrrg",
+          ".gggggggggggggggg.",
+          ".gggggggggggggggg.",
+          "..gggggggggggggg..",
+          "..gggggggggggggg..",
+          ".gggggggggggggggg.",
+          "gggggggggggggggggg",
+          "gggg.........ggggg",
+          "gggg.........ggggg",
+          "yyyyyyyyyyyyyyyyyy",
+          "yyyyyyyyyyyyyyyyyy",
+          ".yyyyyyyyyyyyyyyy.",
+          "..yyyyyyyyyyyyyy..",
+          "..yyyyyyyyyyy....."
+        ]
+      }
+    }
+  },
+  "kurczak": {
+    "name": "kurczak",
+    "categories": ["wiosna", "zwierzeta"],
+    "levels": {
+      "lat5": {
+        "rows": [
+          "..yyy...",
+          ".yyyyy..",
+          "oyyyyy..",
+          "..yyyyyy",
+          ".yyyyyyy",
+          "yyyyyyyy",
+          "yyyyyyyy",
+          ".yyyyyy.",
+          "..o..o..",
+          ".oo.oo.."
+        ]
+      },
+      "lat6": {
+        "rows": [
+          "...yyyy.....",
+          "..yyyyyy....",
+          "..yy.yyy....",
+          "ooyyyyyy....",
+          "..yyyyyyy...",
+          "..yyyyyyyyyy",
+          ".yyyyyyyyyyy",
+          ".yyyyyyyyyyy",
+          ".yyyyyyyyyy.",
+          "..yyyyyyyy..",
+          "...yyyyyy...",
+          "....o..o....",
+          "....o..o....",
+          "...oo..oo..."
+        ]
+      },
+      "lat7": {
+        "rows": [
+          "....yyyyyy........",
+          "...yyyyyyyy.......",
+          "..yyyyyyyyyy......",
+          "..yyy.yyyyyy......",
+          "oooyyyyyyyyy......",
+          ".ooyyyyyyyyy......",
+          "..yyyyyyyyyyy.....",
+          "..yyyyyyyyyyyyyyyy",
+          ".yyyyyyyyyyyyyyyyy",
+          ".yyyyyyyyyyyyyyyyy",
+          "yyyyyyyyyyyyyyyyyy",
+          "yyyyyyyyyyyyyyyyy.",
+          ".yyyyyyyyyyyyyyyy.",
+          ".yyyyyyyyyyyyyyy..",
+          "..yyyyyyyyyyyyy...",
+          "...yyyyyyyyyyy....",
+          ".....o.....o......",
+          ".....o.....o......",
+          ".....o.....o......",
+          "....oo.....oo.....",
+          "...ooo.....ooo...."
+        ]
+      }
+    }
+  }
+}
