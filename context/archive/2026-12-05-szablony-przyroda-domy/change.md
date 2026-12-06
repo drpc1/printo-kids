@@ -1,10 +1,10 @@
 ---
 change_id: szablony-przyroda-domy
 title: Nowe obiekty szablonów w Przyrodzie i Domach i budowlach
-status: impl_reviewed
+status: archived
 created: 2026-12-05
 updated: 2026-12-06
-archived_at: null
+archived_at: 2026-12-06T21:27:55Z
 ---
 
 ## Notes
