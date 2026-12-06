@@ -229,13 +229,13 @@ Brak: obiekty nie są zapisywane w profilach, a kategorie bez zmian.
 
 #### Automated
 
-- [x] 3.1 Testy przechodzą (`npm test`)
-- [x] 3.2 Lint przechodzi (`npm run lint`)
-- [x] 3.3 Sprawdzenie typów przechodzi (`npx astro check`)
+- [x] 3.1 Testy przechodzą (`npm test`) — 0a043c27
+- [x] 3.2 Lint przechodzi (`npm run lint`) — 0a043c27
+- [x] 3.3 Sprawdzenie typów przechodzi (`npx astro check`) — 0a043c27
 
 #### Manual
 
-- [x] 3.4 Nowe obiekty Domów i budowli pojawiają się na czterech kartach i wyglądają poprawnie
+- [x] 3.4 Nowe obiekty Domów i budowli pojawiają się na czterech kartach i wyglądają poprawnie — 0a043c27
 
 ### Phase 4: Dokumenty i weryfikacja
 
