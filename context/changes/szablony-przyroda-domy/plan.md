@@ -251,4 +251,4 @@ Brak: obiekty nie są zapisywane w profilach, a kategorie bez zmian.
 
 #### Manual
 
-- [ ] 4.3 Wydruk próbny na stagingu: jedna strona A4, czytelne także w odcieniach szarości
+- [x] 4.3 Wydruk próbny na stagingu: jedna strona A4, czytelne także w odcieniach szarości
