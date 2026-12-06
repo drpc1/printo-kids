@@ -33,4 +33,4 @@
 
 ## Notes
 
-Whole change vs `main`: 3 source/test files plus docs. Ignoring whitespace, glossary changes are only the two rows (the other lines are Prettier table re-alignment), PRD changes are US-43 and Open Questions 23. Code is unchanged since phase 1 review; lint, astro check, `npm test`, build and e2e were green at 016467a6, and phase 2 touched only Markdown (`prettier --check` green).
+Whole change vs `main`: 3 source/test files plus docs. Ignoring whitespace, glossary changes are only the two rows (the other lines are Prettier table re-alignment), PRD changes are US-43 and Open Questions 23. Code is unchanged since phase 1 review; lint, astro check, `npm test`, build and e2e were green at 35deaa5b, and phase 2 touched only Markdown (`prettier --check` green).

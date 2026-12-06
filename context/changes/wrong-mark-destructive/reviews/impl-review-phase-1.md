@@ -21,4 +21,4 @@
 
 ## Findings
 
-None. Commit 016467a6 changes only `WrongCellMark.tsx`, `WrongRowMark.tsx` and two e2e assertions, as planned. Stroke is `var(--destructive)`, `strokeDasharray` and `strokeLinecap` are removed, geometry, animation and `data-wrong-mark` are untouched. The dashed empty field and used palette symbol (`SequencePlayBoard.tsx`, `PlayControls.tsx`) are not touched. Lint, `astro check`, `npm test`, build and e2e (22 passed) were green; the break-check turned the row test red. Manual rows 1.5-1.8 were confirmed by the user.
+None. Commit 35deaa5b changes only `WrongCellMark.tsx`, `WrongRowMark.tsx` and two e2e assertions, as planned. Stroke is `var(--destructive)`, `strokeDasharray` and `strokeLinecap` are removed, geometry, animation and `data-wrong-mark` are untouched. The dashed empty field and used palette symbol (`SequencePlayBoard.tsx`, `PlayControls.tsx`) are not touched. Lint, `astro check`, `npm test`, build and e2e (22 passed) were green; the break-check turned the row test red. Manual rows 1.5-1.8 were confirmed by the user.
