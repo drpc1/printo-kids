@@ -1,7 +1,7 @@
 import { drawing, type SymmetryObjectSizes, type SymmetryTemplate } from "../template-format.ts";
 
 // Przyroda. Drawn from the approved mockups (context/changes/template-object-catalog/mockup-drawings.json and, for the
-// sunflower, pine cone and acorn, context/changes/szablony-przyroda-domy/mockup-drawings.json): the first variant of
+// sunflower, pine cone and acorn, context/archive/2026-12-05-szablony-przyroda-domy/mockup-drawings.json): the first variant of
 // every part gives the mockup picture. Half sizes: 4 by 12 (4 lat, column 3 touches the axis and keeps at
 // least three cells for the hints), 6 by 15 (5 and 6 lat, column 5), 9 by 24 (7 lat, column 8).
 
