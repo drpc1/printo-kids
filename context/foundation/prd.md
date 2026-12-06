@@ -849,12 +849,13 @@ Dodane 2026-11-29 (M-8; framing `context/changes/interactive-cards-sudoku/frame.
 
 - **Given** rodzic wygenerował kartę „Cienie”
 - **When** stuknie „Rozwiąż na ekranie” i poda urządzenie dziecku
-- **Then** dziecko łączy stuknięciem kropkę obrazka z kropką jego cienia, sprawdza ✓, a za dobre rozwiązanie chwali je postać
+- **Then** dziecko łączy dwoma stuknięciami obrazek z jego cieniem, sprawdza ✓, a za dobre rozwiązanie chwali je postać
 
 #### Acceptance Criteria
 
-- Dziecko stuka kropkę przy obrazku, potem kropkę przy cieniu (albo odwrotnie); między nimi pojawia się kreska. Kropka ma jedną kreskę: stuknięcie połączonej kropki zdejmuje jej kreskę, a nowe stuknięcie po tej samej stronie przenosi kreskę. Nie ma przeciągania.
-- Szczegóły kreski (kolor, grubość, zachowanie przy ponownym stuknięciu) ustala makieta przed planem (Open Questions 27).
+- Dziecko stuka obrazek albo jego kropkę, potem cień albo jego kropkę (albo odwrotnie); między kropkami pojawia się gruba kreska w kolorze akcentu. Pierwsze stuknięcie zaznacza kropkę; stuknięcie tej samej kropki zdejmuje zaznaczenie, a innej kropki po tej samej stronie przenosi je. Nie ma przeciągania.
+- Kropka ma najwyżej jedną kreskę. Stuknięcie połączonej kropki, gdy nic nie jest zaznaczone, zdejmuje jej kreskę; kreska do kropki, która już ma kreskę, przejmuje ją (stara kreska znika). Pole stuknięcia to cała połowa rzędu (obrazek albo cień z kropką), co najmniej 56 px (decyzja 2026-12-06, Open Questions 27).
+- Po złym sprawdzeniu złe kreski są bordowe (kolor błędu innych kart), bez pokazania dobrej pary.
 - ✓ jest aktywny, gdy każdy obrazek ma kreskę. Sprawdzenie porównuje pary z odpowiedzią karty (US-41).
 - Obrazki są w kolorze, cienie czarne, jak na papierze; karta nie ma „Pokaż rozwiązanie”.
 - Wiersz karty na stronie „Jak to działa” wspomina o ekranie.
@@ -1023,8 +1024,8 @@ Dodane 2026-11-29 (M-8; framing `context/changes/interactive-cards-sudoku/frame.
 - FR-056: Rodzic może dać dziecku kartę „Od najmniejszego” do rozwiązania na ekranie: dziecko przeciąga obrazki w rzędzie i wstawia je między inne (pozostałe się przesuwają), aż stoją od najmniejszego, sprawdza ✓, a po dobrym rozwiązaniu chwali je postać. Priority: must-have
   > Socrates: Counter-argument considered: na papierze dziecko ćwiczy też zapis cyfry albo kropek. Resolution: kept (2026-12-02); karta ćwiczy porównanie wielkości, a zapis cyfry był kosztem. Revised (2026-12-05, decyzja użytkowniczki po próbie): zamiast stukania z kropkami dziecko ustawia obrazki przeciąganiem, bo stuknięcie nie pozwalało poprawić obrazka w środku rzędu; ustawianie rzędu jest tu samą umiejętnością porównania, a nie rysowaniem.
 - FR-057: Rodzic może dać dziecku kartę Sekwencji do rozwiązania na ekranie: dziecko wstawia stuknięciem kształt z palety albo liczbę z paska liczb w puste pola ciągów, sprawdza ✓, a po dobrym rozwiązaniu chwali je postać. Priority: must-have
-- FR-058: Rodzic może dać dziecku kartę „Cienie” do rozwiązania na ekranie: dziecko łączy stuknięciem kropkę obrazka z kropką jego cienia, sprawdza ✓, a po dobrym rozwiązaniu chwali je postać. Priority: must-have
-  > Socrates: Counter-argument considered: łączenie kreską to rysowanie, które z kryterium wyboru kart na ekran wypada. Resolution: kept (2026-12-02); na papierze karta ćwiczy spostrzegawczość, a poprowadzenie kreski jest kosztem. Na ekranie dziecko stuka dwie kropki, więc nie rysuje; mechanikę potwierdza makieta przed planem (Open Questions 27).
+- FR-058: Rodzic może dać dziecku kartę „Cienie” do rozwiązania na ekranie: dziecko łączy dwoma stuknięciami obrazek z jego cieniem, sprawdza ✓, a po dobrym rozwiązaniu chwali je postać. Priority: must-have
+  > Socrates: Counter-argument considered: łączenie kreską to rysowanie, które z kryterium wyboru kart na ekran wypada. Resolution: kept (2026-12-02); na papierze karta ćwiczy spostrzegawczość, a poprowadzenie kreski jest kosztem. Na ekranie dziecko stuka obrazek i cień, więc nie rysuje (mechanika z makiety, Open Questions 27).
 - FR-059: Rodzic widzi w katalogu, które karty mają wersję na ekranie (tag „Interaktywna” na miniaturze), może zawęzić katalog przełącznikiem „Interaktywne karty” (łączy się z chipem umiejętności) i czyta o grze na ekranie na stronie „Jak to działa” (wiersz „Karty na ekranie” i zdanie w wierszu każdej takiej karty). Priority: must-have
   > Socrates: Counter-argument considered: tag miesza się z umiejętnościami, więc rodzic szuka „interaktywnej” umiejętności. Resolution: kept (2026-12-02, decyzja użytkowniczki); tag stoi osobno, wygląda jak tagi, ale nie jest umiejętnością i ma osobny chip, a karta zyskuje go dopiero z wdrożoną wersją na ekranie.
 
@@ -1447,12 +1448,12 @@ Są dwa rodzaje rysunków: wektorowe rysowane w kodzie (naczynia, domy, kwiaty, 
 
 **Poziomy.** Numery bez wieku pod opisem. Identyfikatory w danych zostają: Poziomy 1–3 to dawne łatwy, średni i trudny, więc zapisane profile wczytują się bez migracji. Domyślny jest Poziom 1.
 
-| Poziom   | Par | Obrazki                                                                    | Pole obrazka (około) | Próg różnicy cieni |
-| -------- | --- | -------------------------------------------------------------------------- | -------------------- | ------------------ |
-| Poziom 1 | 4   | zupełnie różne rzeczy, każda z innej rodziny (rodziny dowolnego poziomu)   | 52 mm                | 0,08               |
-| Poziom 2 | 5   | różne rzeczy z jednej rodziny, której poziom to 2                           | 43 mm                | 0,08               |
-| Poziom 3 | 6   | z jednej rodziny, której poziom to 3 (np. warianty jednej rzeczy)           | 35 mm                | 0,08               |
-| Poziom 4 | 6   | z jednej rodziny, której poziom to 4 (bardzo podobne cienie, np. pozy)      | 35 mm                | 0,025              |
+| Poziom   | Par | Obrazki                                                                  | Pole obrazka (około) | Próg różnicy cieni |
+| -------- | --- | ------------------------------------------------------------------------ | -------------------- | ------------------ |
+| Poziom 1 | 4   | zupełnie różne rzeczy, każda z innej rodziny (rodziny dowolnego poziomu) | 52 mm                | 0,08               |
+| Poziom 2 | 5   | różne rzeczy z jednej rodziny, której poziom to 2                        | 43 mm                | 0,08               |
+| Poziom 3 | 6   | z jednej rodziny, której poziom to 3 (np. warianty jednej rzeczy)        | 35 mm                | 0,08               |
+| Poziom 4 | 6   | z jednej rodziny, której poziom to 4 (bardzo podobne cienie, np. pozy)   | 35 mm                | 0,025              |
 
 Opisy w UI: Poziom 1 „4 pary, różne rzeczy”, Poziom 2 „5 par, wyraźnie różne cienie”, Poziom 3 „6 par, podobne cienie”, Poziom 4 „6 par, bardzo podobne cienie”.
 
@@ -1569,7 +1570,7 @@ Pozostałe karty na ekranie (2026-12-02, US-44–US-48) dziedziczą zasady wspó
 | Sekwencje        | kształt z palety albo liczba z paska w pustym polu ciągu    | każde puste pole ma element      | nie (element powtarza się)    |
 | Cienie           | kreska z kropki obrazka do kropki cienia (dwa stuknięcia)   | każdy obrazek ma kreskę          | nie dotyczy (bez palety)      |
 
-Po złym sprawdzeniu każda z tych kart pokazuje bez słów, że coś nie gra, ciągłą bordową ramką z sudoku (na złych polach, rzędach albo parach, bez dobrej odpowiedzi); wynik testu z dzieckiem (Open Questions 23) rozstrzyga o wszystkich. Na karcie, która ma jedną odpowiedź z dwóch możliwości (np. „Który nie pasuje” z czterema obrazkami), oznaczenie złego rzędu zdradza zawężenie; to ryzyko sprawdza test. Poziom, ustawienia z paska i karta są tymi, które widać na stronie, a widok gry niczego nie zmienia w profilu.
+Po złym sprawdzeniu każda z tych kart pokazuje bez słów, że coś nie gra, ciągłą bordową ramką z sudoku na złych polach albo rzędach, a w „Cieniach” bordową złą kreską, zawsze bez dobrej odpowiedzi; wynik testu z dzieckiem (Open Questions 23) rozstrzyga o wszystkich. Na karcie, która ma jedną odpowiedź z dwóch możliwości (np. „Który nie pasuje” z czterema obrazkami), oznaczenie złego rzędu zdradza zawężenie; to ryzyko sprawdza test. Poziom, ustawienia z paska i karta są tymi, które widać na stronie, a widok gry niczego nie zmienia w profilu.
 
 ## Access Control
 
@@ -1656,5 +1657,5 @@ Poza tą listą zostają kolorowanki oraz działania na liczbach z dopiskiem wal
 24. **Czy na 4×4 ekran daje przedszkolakowi coś ponad papier i od którego rozmiaru gra na ekranie jest wyraźnie szybsza?** — Owner: user. Block: no. Na 4×4 są tylko 4 puste pola, więc koszt rysowania na papierze jest najmniejszy; test makiety porównuje czas na ekranie i na papierze.
 25. **Co rodzic ma wiedzieć po grze („jak poszło”: błędy, gdzie dziecko się myliło) i czy wynik albo trwająca gra mają przetrwać zamknięcie widoku i przeładowanie strony (iOS)?** — Owner: user. Block: no dla pierwszego kawałka, który niczego nie zapisuje; tak dla zapisu, bo wymaga zmiany NFR o nieprzechowywaniu kart. Użytkowniczka chce wiedzieć, jak poszło, a nie ile kart dziecko rozwiązało (2026-11-29); makieta pokazuje to na ekranie dla rodzica bez zapisu w profilu.
 26. **Czy postać ma czytać polecenie na głos?** — Owner: user (kierunek), team (prywatność). Block: no; poza M-8. Użytkowniczka uznała głos za ciekawy kierunek (2026-11-29). Przed planem trzeba sprawdzić, czy synteza mowy w przeglądarce nie wysyła tekstu poza urządzenie.
-27. **Jak działa kreska w „Cieniach” na ekranie (dwa stuknięcia), jak wygląda jej kolor i grubość, co się dzieje przy ponownym stuknięciu połączonej kropki i czy dziecko 5–6 lat to rozumie?** — Owner: user. Block: tak dla S-65 (makieta przed planem); nie dla pozostałych kart.
+27. ~~Jak działa kreska w „Cieniach” na ekranie (dwa stuknięcia), jak wygląda jej kolor i grubość, co się dzieje przy ponownym stuknięciu połączonej kropki i czy dziecko 5–6 lat to rozumie?~~ — Zamknięte 2026-12-06; pełna treść i uzasadnienie: `context/archive/prd-closed-open-questions.md` (pytanie 27).
 28. ~~Czy Sekwencje na ekranie potrzebują osobnej klawiatury liczb (do 20) i czy paleta z kształtami i liczbami mieści się na telefonie bez przewijania?~~ — Zamknięte 2026-12-04; pełna treść i uzasadnienie: `context/archive/prd-closed-open-questions.md` (pytanie 28).

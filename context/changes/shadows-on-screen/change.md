@@ -1,9 +1,9 @@
 ---
 change_id: shadows-on-screen
 title: Karta „Cienie” do rozwiązania na ekranie (S-65)
-status: preparing
+status: impl_reviewed
 created: 2026-12-04
-updated: 2026-12-04
+updated: 2026-12-06
 archived_at: null
 ---
 
