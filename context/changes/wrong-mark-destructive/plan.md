@@ -167,8 +167,8 @@ Brak danych do migracji.
 
 - [x] 1.5 Sudoku i sekwencje: błędne pole ma ciągłą bordową ramkę — 35deaa5b
 - [x] 1.6 „Kto ma więcej”, „Który nie pasuje”, „Od najmniejszego”: błędny rząd ma ciągłą bordową obwódkę, bez dobrej odpowiedzi — 35deaa5b
-- [x] 1.7 Puste pole sekwencji i zużyty symbol w palecie nadal kreskowane
-- [x] 1.8 Ramka czytelna w jasnym i ciemnym motywie
+- [x] 1.7 Puste pole sekwencji i zużyty symbol w palecie nadal kreskowane — 35deaa5b
+- [x] 1.8 Ramka czytelna w jasnym i ciemnym motywie — 35deaa5b
 
 ### Phase 2: Dokumentacja
 
