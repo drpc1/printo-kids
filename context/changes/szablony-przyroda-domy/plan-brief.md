@@ -4,7 +4,7 @@
 
 ## What & Why
 
-Dokładamy po 3 obiekty szablonów w Przyrodzie (słonecznik, szyszka, żołądź) i w Domach i budowlach (wiatrak, kościół, wieża zegarowa). To dwie kategorie z najmniejszym wyborem; ten sam katalog zasila Symetrię, Nonogram, Dyktando i „Skopiuj obrazek”, więc kolejne karty mają się wyraźnie rzadziej powtarzać (GitHub 555, punkt 1).
+Dokładamy po 3 obiekty szablonów w Przyrodzie (słonecznik, szyszka, żołądź) i w Domach i budowlach (brama zamku, kościół, wieża zegarowa; wiatrak odpadł po makiecie, bo w czerni był nieczytelny). To dwie kategorie z najmniejszym wyborem; ten sam katalog zasila Symetrię, Nonogram, Dyktando i „Skopiuj obrazek”, więc kolejne karty mają się wyraźnie rzadziej powtarzać (GitHub 555, punkt 1).
 
 ## Starting Point
 
@@ -47,7 +47,7 @@ Makieta przed kodem: rysunki w `mockup-drawings.json`, skrypt z S-54 liczy regu�
 
 ## Open Risks & Assumptions
 
-- Wiatrak i kościół mają drobne detale (skrzydła, okna, wieżyczka), które mogą nie przejść nonogramu trudnego; wtedy zamiennik.
+- Kościół i wieża zegarowa mają drobne detale (okna, wieżyczka, tarcza), które mogą nie przejść nonogramu trudnego; wtedy zamiennik. (Wiatrak odpadł po makiecie; zastąpiła go brama zamku.)
 - Pagoda byłaby tylko w dużych siatkach, więc jako zamiennik ma ograniczone zastosowanie.
 - Pomiar plonu liczy skrypt, a ocenę czytelności i wydruk zostawiamy użytkowniczce.
 

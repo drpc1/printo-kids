@@ -2,7 +2,7 @@
 
 ## Overview
 
-Dokładamy po 3 obiekty do katalogu szablonów w kategoriach z najmniejszym wyborem: Przyroda (słonecznik, szyszka, żołądź) i Domy i budowle (wiatrak, kościół, wieża zegarowa). Każdy obiekt jest rysowany ręcznie w trzech rozmiarach (połowa 4×12, 6×15, 9×24). Katalog zasila naraz Symetrię, Nonogram, Dyktando graficzne i „Skopiuj obrazek”, więc jeden obiekt poprawia cztery karty (GitHub 555, punkt 1).
+Dokładamy po 3 obiekty do katalogu szablonów w kategoriach z najmniejszym wyborem: Przyroda (słonecznik, szyszka, żołądź) i Domy i budowle (brama zamku, kościół, wieża zegarowa; wiatrak odpadł, zob. „Decyzje w trakcie”). Każdy obiekt jest rysowany ręcznie w trzech rozmiarach (połowa 4×12, 6×15, 9×24). Katalog zasila naraz Symetrię, Nonogram, Dyktando graficzne i „Skopiuj obrazek”, więc jeden obiekt poprawia cztery karty (GitHub 555, punkt 1).
 
 ## Current State Analysis
 
@@ -26,13 +26,18 @@ Przyroda i Domy i budowle mają po 7 obiektów w każdym rozmiarze, a katalog 51
 ## What We're NOT Doing
 
 - Kształtów dyktanda (Jedzenie, Kształty), ikon „Który nie pasuje”, pul Szlaczków i Sekwencji na Poziomie 1 — to dalsze punkty issue #555.
-- Palmy, stokrotki, bramy zamku i pagody, chyba że służą jako zamiennik odpadniętego obiektu.
+- Palmy, stokrotki, bramy zamku i pagody, chyba że służą jako zamiennik odpadniętego obiektu (brama zamku weszła jako zamiennik wiatraka).
 - Zmian generatorów, poziomów, paska kategorii ani okien dat (kategorie bez okna).
 - Nowych kategorii ani przenoszenia istniejących obiektów.
 
 ## Implementation Approach
 
 Tak jak w S-54: najpierw makieta, potem kod. Rysunki powstają w `mockup-drawings.json` poza produktem, skrypt reguł liczy symetrię, nonogram (łatwy, średni, trudny) i obrys dyktanda na prawdziwych modułach z `src/lib`, a użytkowniczka akceptuje podglądy PNG w trzech rozmiarach. Dopiero zaakceptowane rysunki są emitowane do `przyroda.ts` i `budowle.ts`. Obiekt, który odpadnie, zastępuje zamiennik z listy w issue (Przyroda: stokrotka, palma; Domy: brama zamku, pagoda — pagoda tylko w dużych siatkach), co wymaga osobnego rysunku i akceptacji.
+
+## Decyzje w trakcie
+
+- Wiatrak odpadł po makiecie: w czerni (wydruk domyślnie czarny) nawet z łopatami w X wyglądał jak postać albo pająk. Użytkowniczka wybrała zamiennik z listy, bramę zamku (2026-12-05).
+- Żołądź jest tylko w wariantach bez zwężenia i rozszerzenia pod czapką i bez białych kropek (decyzja użytkowniczki); pilnuje tego reguła „bez talii” w `check-mockup.mts`, a `holeColor` żołędzia to `null`.
 
 ## Faza 1: Makieta
 
@@ -46,9 +51,9 @@ Zaakceptowane rysunki 6 obiektów × 3 rozmiary i skrypt, który liczy dla nich 
 
 **File**: `context/changes/szablony-przyroda-domy/mockup-drawings.json`
 
-**Intent**: Narysować lewe połówki słonecznika, szyszki, żołędzia, wiatraka, kościoła i wieży zegarowej w rozmiarach 4×12, 6×15, 9×24, z częściami i wariantami części.
+**Intent**: Narysować lewe połówki słonecznika, szyszki, żołędzia, bramy zamku, kościoła i wieży zegarowej w rozmiarach 4×12, 6×15, 9×24, z częściami i wariantami części.
 
-**Contract**: Format jak w `context/archive/2026-11-22-seasons-objects-characters/mockup-drawings.json` (`objects[]` z `sizes.half4/half6/half9`, `base`, `parts`, `holeColor`, `categories`). Kategorie: słonecznik, szyszka, żołądź → `przyroda`; wiatrak, kościół, wieża zegarowa → `budowle`. Sylwetka pionowa, dotyka osi, bez części stykających się rogiem.
+**Contract**: Format jak w `context/archive/2026-11-22-seasons-objects-characters/mockup-drawings.json` (`objects[]` z `sizes.half4/half6/half9`, `base`, `parts`, `holeColor`, `categories`). Kategorie: słonecznik, szyszka, żołądź → `przyroda`; brama zamku, kościół, wieża zegarowa → `budowle`. Sylwetka pionowa, dotyka osi, bez części stykających się rogiem.
 
 #### 2. Skrypt reguł i podglądy
 
