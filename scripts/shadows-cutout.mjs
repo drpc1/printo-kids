@@ -460,6 +460,36 @@ async function cutSheet(page, bytes, config) {
             if (comp.length > 0.03 * w * h) for (const k of comp) bg[k] = 1;
           }
         }
+        // `sticker`: resztki naklejkowej linii (drobne kropki obok rysunku) są tłem, a biała szczelina między nogami też, żeby cień miał przerwę między nogami
+        if (config.sticker) {
+          const seen = new Uint8Array(w * h);
+          const comps = [];
+          for (let s0 = 0; s0 < w * h; s0++) {
+            if (bg[s0] || seen[s0]) continue;
+            const comp = [s0];
+            seen[s0] = 1;
+            for (const k of comp) {
+              const x = k % w;
+              for (const n of [x > 0 ? k - 1 : -1, x < w - 1 ? k + 1 : -1, k - w, k + w]) {
+                if (n < 0 || n >= w * h || bg[n] || seen[n]) continue;
+                seen[n] = 1;
+                comp.push(n);
+              }
+            }
+            comps.push(comp);
+          }
+          const biggest = Math.max(...comps.map((c) => c.length));
+          const whiteAt = (k) => crop[k * 4] >= 238 && crop[k * 4 + 1] >= 238 && crop[k * 4 + 2] >= 238;
+          for (const comp of comps) {
+            if (comp.length === biggest) continue;
+            const meanY = comp.reduce((sum, k) => sum + Math.floor(k / w), 0) / comp.length;
+            const allWhite = comp.every(whiteAt);
+            if (comp.length < 0.01 * w * h && (!allWhite || meanY > 0.6 * h)) for (const k of comp) bg[k] = 1;
+          }
+          // biel poniżej 68% wysokości (szczelina między nogami) jest tłem; nogi są czerwone, więc nic z rysunku nie ginie
+          for (let y = Math.floor(0.68 * h); y < h; y++)
+            for (let x = 0; x < w; x++) if (whiteAt(y * w + x)) bg[y * w + x] = 1;
+        }
         // alfa z wygładzonym brzegiem (średnia 3×3)
         const alpha = new Float32Array(w * h);
         for (let k = 0; k < w * h; k++) alpha[k] = bg[k] ? 0 : 255;
