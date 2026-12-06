@@ -260,8 +260,8 @@ Obrazki rastrowe są już w pamięci przeglądarki (dociągnięte przez `Shadows
 
 #### Automated
 
-- [ ] 2.1 Testy, lint, astro check, depcruise i build zielone
-- [ ] 2.2 E2E shadows-on-screen oraz regresja odd-one-out i sudoku zielone
+- [x] 2.1 Testy, lint, astro check, depcruise i build zielone
+- [x] 2.2 E2E shadows-on-screen oraz regresja odd-one-out i sudoku zielone
 
 #### Manual
 
