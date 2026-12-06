@@ -62,7 +62,7 @@ Nagłówki w `prd.md`. „BL” oznacza sekcję w `## Business Logic`, „FR” 
 - `## Access Control`: jeden lokalny rodzic, bez kont.
 - `## Non-Goals`: zakres wykluczony po kamieniach M-5…M-8.
 - `## Po MVP`: odłożone pomysły (obrysy postaci, „Połącz kropki”, „Znajdź różnice”, kolejne karty na ekranie).
-- `## Open Questions`: otwarte pytania. Zamknięte są przekreślone (`~~`). Otwarte to m.in. 1, 5, 6, 7, 9, 11, 14, 16, 23–27.
+- `## Open Questions`: otwarte pytania. Zamknięte są przekreślone (`~~`). Otwarte to m.in. 1, 5, 6, 7, 9, 11, 14, 16, 24–27.
 
 ## Jak utrzymywać indeks
 
