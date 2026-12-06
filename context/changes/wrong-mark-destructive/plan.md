@@ -174,9 +174,9 @@ Brak danych do migracji.
 
 #### Automated
 
-- [x] 2.1 Prettier przechodzi: `npx prettier --check context/domain/glossary.md context/foundation/prd.md`
-- [x] 2.2 W glossary nie ma frazy „przerywana ramka”: `grep -c "przerywana ramka" context/domain/glossary.md` zwraca 0
+- [x] 2.1 Prettier przechodzi: `npx prettier --check context/domain/glossary.md context/foundation/prd.md` — cffbb536
+- [x] 2.2 W glossary nie ma frazy „przerywana ramka”: `grep -c "przerywana ramka" context/domain/glossary.md` zwraca 0 — cffbb536
 
 #### Manual
 
-- [x] 2.3 Opis w glossary i PRD zgadza się z tym, co widać w aplikacji
+- [x] 2.3 Opis w glossary i PRD zgadza się z tym, co widać w aplikacji — cffbb536
