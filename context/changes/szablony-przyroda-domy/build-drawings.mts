@@ -858,7 +858,7 @@ const here = import.meta.dirname;
 fs.writeFileSync(
   nodePath.join(here, "mockup-drawings.json"),
   JSON.stringify(
-    { approved: false, note: "szablony-przyroda-domy mockup, hand-drawn in build-drawings.mts (pending approval)", objects },
+    { approved: true, note: "szablony-przyroda-domy mockup, hand-drawn in build-drawings.mts (accepted by the user in Phase 1)", objects },
     null,
     1,
   ),

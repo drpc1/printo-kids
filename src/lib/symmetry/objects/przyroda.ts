@@ -1,7 +1,8 @@
 import { drawing, type SymmetryObjectSizes, type SymmetryTemplate } from "../template-format.ts";
 
-// Przyroda. Drawn from the approved mockup (context/changes/template-object-catalog/mockup-drawings.json): the first
-// variant of every part gives the mockup picture. Half sizes: 4 by 12 (4 lat, column 3 touches the axis and keeps at
+// Przyroda. Drawn from the approved mockups (context/changes/template-object-catalog/mockup-drawings.json and, for the
+// sunflower, pine cone and acorn, context/changes/szablony-przyroda-domy/mockup-drawings.json): the first variant of
+// every part gives the mockup picture. Half sizes: 4 by 12 (4 lat, column 3 touches the axis and keeps at
 // least three cells for the hints), 6 by 15 (5 and 6 lat, column 5), 9 by 24 (7 lat, column 8).
 
 const TREE_4: SymmetryTemplate = {
@@ -489,8 +490,510 @@ const CACTUS_9: SymmetryTemplate = {
   ],
 };
 
+const SUNFLOWER_4: SymmetryTemplate = {
+  id: "slonecznik",
+  width: 4,
+  height: 12,
+  holeColor: "brown",
+  categories: ["przyroda"],
+  base: drawing([
+    "....", // 0 tips (part)
+    ".yyy", // 1
+    "....", // 2 center (part)
+    "....", // 3 center (part)
+    "....", // 4 center (part)
+    ".yyy", // 5
+    "....", // 6 tips (part)
+    "...g", // 7
+    "....", // 8 leaves (part)
+    "....", // 9 leaves (part)
+    "...g", // 10
+    "...g", // 11
+  ]),
+  parts: [
+    {
+      id: "tips",
+      variants: [
+        drawing(["yy", "..", "..", "..", "..", "..", "yy"], 0, 2),
+        drawing(["yyy", "...", "...", "...", "...", "...", "yyy"], 0, 1),
+      ],
+    },
+    {
+      id: "center",
+      variants: [drawing(["yyy", "yyy", "yyy"], 2), drawing(["yyy.", "yyy.", "yyyy"], 2)],
+    },
+    {
+      id: "leaves",
+      variants: [drawing(["ggg", ".gg"], 8, 1), drawing([".gg", "ggg"], 8, 1)],
+    },
+  ],
+};
+
+const SUNFLOWER_6: SymmetryTemplate = {
+  id: "slonecznik",
+  width: 6,
+  height: 15,
+  holeColor: "brown",
+  categories: ["przyroda"],
+  base: drawing([
+    "......", // 0 tips (part)
+    ".yyyyy", // 1
+    "yyyyyy", // 2
+    "......", // 3 center (part)
+    "......", // 4 center (part)
+    "......", // 5 center (part)
+    "yyyyyy", // 6
+    ".yyyyy", // 7
+    "......", // 8 tips (part)
+    ".....g", // 9
+    ".....g", // 10
+    "......", // 11 leaves (part)
+    "......", // 12 leaves (part)
+    ".....g", // 13
+    ".....g", // 14
+  ]),
+  parts: [
+    {
+      id: "tips",
+      variants: [
+        drawing(["yyy", "...", "...", "...", "...", "...", "...", "...", "yyy"], 0, 3),
+        drawing(["yyyy", "....", "....", "....", "....", "....", "....", "....", "yyyy"], 0, 2),
+      ],
+    },
+    {
+      id: "center",
+      variants: [drawing(["yyy", "yyy", "yyy"], 3), drawing(["yyyy", "yyyy", "yyyy"], 3)],
+    },
+    {
+      id: "leaves",
+      variants: [drawing(["gggg", ".ggg"], 11, 2), drawing(["ggggg", ".gggg"], 11, 1)],
+    },
+  ],
+};
+
+const SUNFLOWER_9: SymmetryTemplate = {
+  id: "slonecznik",
+  width: 9,
+  height: 24,
+  holeColor: "brown",
+  categories: ["przyroda"],
+  base: drawing([
+    ".........", // 0 tips (part)
+    "..yyyyyyy", // 1
+    ".yyyyyyyy", // 2
+    ".yyyyyyyy", // 3
+    "yyyyyyyyy", // 4
+    ".........", // 5 center (part)
+    ".........", // 6 center (part)
+    ".........", // 7 center (part)
+    ".........", // 8 center (part)
+    ".........", // 9 center (part)
+    "yyyyyyyyy", // 10
+    ".yyyyyyyy", // 11
+    ".yyyyyyyy", // 12
+    "..yyyyyyy", // 13
+    ".........", // 14 tips (part)
+    ".......gg", // 15
+    ".......gg", // 16
+    ".........", // 17 leaves (part)
+    ".........", // 18 leaves (part)
+    ".........", // 19 leaves (part)
+    ".........", // 20 leaves (part)
+    ".......gg", // 21
+    ".......gg", // 22
+    ".......gg", // 23
+  ]),
+  parts: [
+    {
+      id: "tips",
+      variants: [
+        drawing(
+          [
+            "yyyyy",
+            ".....",
+            ".....",
+            ".....",
+            ".....",
+            ".....",
+            ".....",
+            ".....",
+            ".....",
+            ".....",
+            ".....",
+            ".....",
+            ".....",
+            ".....",
+            "yyyyy",
+          ],
+          0,
+          4,
+        ),
+        drawing(
+          [
+            "yy.yyyy",
+            ".......",
+            ".......",
+            ".......",
+            ".......",
+            ".......",
+            ".......",
+            ".......",
+            ".......",
+            ".......",
+            ".......",
+            ".......",
+            ".......",
+            ".......",
+            "yy.yyyy",
+          ],
+          0,
+          2,
+        ),
+      ],
+    },
+    {
+      id: "center",
+      variants: [
+        drawing(["yyyy", "yyyy", "yyyy", "yyyy", "yyyy"], 5),
+        drawing(["yyyyy", "yyyyy", "yyyyy", "yyyyy", "yyyyy"], 5),
+      ],
+    },
+    {
+      id: "leaves",
+      variants: [
+        drawing(["....ggg", "..ggggg", "ggggggg", "..ggggg"], 17, 2),
+        drawing(["...gggg", ".gggggg", "ggggggg", "...gggg"], 17, 2),
+      ],
+    },
+  ],
+};
+
+const PINECONE_4: SymmetryTemplate = {
+  id: "szyszka",
+  width: 4,
+  height: 12,
+  holeColor: "orange",
+  categories: ["przyroda"],
+  base: drawing([
+    "....", // 0 tuft (part)
+    "....", // 1 tuft (part)
+    ".nnn", // 2
+    "nnnn", // 3
+    "....", // 4 scales (part)
+    "....", // 5 scales (part)
+    "....", // 6 scales (part)
+    ".nnn", // 7
+    "....", // 8 tip (part)
+    "....", // 9 tip (part)
+    "....", // 10 tip (part)
+    "...n", // 11
+  ]),
+  parts: [
+    {
+      id: "tuft",
+      variants: [drawing([".n", "nn"], 0, 2), drawing(["ggg", ".nn"], 0, 1), drawing(["gg", "nn"], 0, 2)],
+    },
+    {
+      id: "scales",
+      variants: [
+        drawing(["n.nn", "nnnn", "nn.n"], 4),
+        drawing(["nnnn", "n.nn", "nnnn"], 4),
+        drawing(["nn.n", "nnnn", "n.nn"], 4),
+      ],
+    },
+    {
+      id: "tip",
+      variants: [
+        drawing(["nnn", ".nn", ".nn"], 8, 1),
+        drawing(["n.n", ".nn", ".nn"], 8, 1),
+        drawing(["nnn", ".n.", ".nn"], 8, 1),
+      ],
+    },
+  ],
+};
+
+const PINECONE_6: SymmetryTemplate = {
+  id: "szyszka",
+  width: 6,
+  height: 15,
+  holeColor: "orange",
+  categories: ["przyroda"],
+  base: drawing([
+    "......", // 0 tuft (part)
+    "......", // 1 tuft (part)
+    "...nnn", // 2
+    "..nnnn", // 3
+    ".nnnnn", // 4
+    "......", // 5 scales (part)
+    "......", // 6 scales (part)
+    "......", // 7 scales (part)
+    "......", // 8 scales (part)
+    "......", // 9 scales (part)
+    "..nnnn", // 10
+    "......", // 11 tip (part)
+    "......", // 12 tip (part)
+    "......", // 13 tip (part)
+    "......", // 14 tip (part)
+  ]),
+  parts: [
+    {
+      id: "tuft",
+      variants: [drawing(["n", "n"], 0, 5), drawing(["ggg", "ggn"], 0, 3), drawing(["gg", "nn"], 0, 4)],
+    },
+    {
+      id: "scales",
+      variants: [
+        drawing(["n.n.n", "nnnnn", "nn.nn", "nnnnn", ".n.nn"], 5, 1),
+        drawing(["nn.nn", "nnnnn", "n.n.n", "nnnnn", ".nnnn"], 5, 1),
+        drawing(["nnnnn", "n.n.n", "nnnnn", "n.n.n", ".nnnn"], 5, 1),
+      ],
+    },
+    {
+      id: "tip",
+      variants: [
+        drawing(["nnn", "nnn", ".nn", "..n"], 11, 3),
+        drawing(["nnn", ".nn", ".nn", "..n"], 11, 3),
+        drawing(["nnnn", ".nnn", "..nn", "...n"], 11, 2),
+      ],
+    },
+  ],
+};
+
+const PINECONE_9: SymmetryTemplate = {
+  id: "szyszka",
+  width: 9,
+  height: 24,
+  holeColor: "orange",
+  categories: ["przyroda"],
+  base: drawing([
+    ".........", // 0 tuft (part)
+    ".........", // 1 tuft (part)
+    ".........", // 2 tuft (part)
+    "......nnn", // 3
+    ".....nnnn", // 4
+    "....nnnnn", // 5
+    "...nnnnnn", // 6
+    "..nnnnnnn", // 7
+    ".........", // 8 scales (part)
+    ".........", // 9 scales (part)
+    ".........", // 10 scales (part)
+    ".........", // 11 scales (part)
+    ".........", // 12 scales (part)
+    ".........", // 13 scales (part)
+    ".........", // 14 scales (part)
+    ".........", // 15 scales (part)
+    "...nnnnnn", // 16
+    "...nnnnnn", // 17
+    "....nnnnn", // 18
+    "....nnnnn", // 19
+    ".........", // 20 tip (part)
+    ".........", // 21 tip (part)
+    ".........", // 22 tip (part)
+    ".........", // 23 tip (part)
+  ]),
+  parts: [
+    {
+      id: "tuft",
+      variants: [
+        drawing([".n", ".n", "nn"], 0, 7),
+        drawing([".ggg", "gggn", "..nn"], 0, 5),
+        drawing([".gg", "ggn", ".nn"], 0, 6),
+      ],
+    },
+    {
+      id: "scales",
+      variants: [
+        drawing(["n.n.n.n", "nnnnnnn", "nn.n.n.", "nnnnnnn", "n.n.n.n", "nnnnnnn", "nn.n.n.", "nnnnnnn"], 8, 2),
+        drawing(["nnnnnnn", "n.n.n.n", "nnnnnnn", "nn.n.n.", "nnnnnnn", "n.n.n.n", "nnnnnnn", "nn.n.n."], 8, 2),
+        drawing(["nnnnnnn", "nnnnnnn", "nn.n.n.", "nnnnnnn", "nnnnnnn", "n.n.n.n", "nnnnnnn", "nnnnnnn"], 8, 2),
+      ],
+    },
+    {
+      id: "tip",
+      variants: [
+        drawing(["nnnn", "nnnn", ".nnn", "..nn"], 20, 5),
+        drawing(["nnnn", ".nnn", ".nnn", "..nn"], 20, 5),
+        drawing(["nnnnn", ".nnnn", "..nnn", "....n"], 20, 4),
+      ],
+    },
+  ],
+};
+
+const ACORN_4: SymmetryTemplate = {
+  id: "zolad",
+  width: 4,
+  height: 12,
+  holeColor: null,
+  categories: ["przyroda"],
+  base: drawing([
+    "....", // 0 cap (part)
+    "....", // 1 cap (part)
+    "....", // 2 cap (part)
+    "....", // 3 cap (part)
+    "nnnn", // 4
+    "....", // 5 nut (part)
+    "....", // 6 nut (part)
+    "....", // 7 nut (part)
+    "....", // 8 nut (part)
+    "....", // 9 tip (part)
+    "....", // 10 tip (part)
+    "....", // 11 tip (part)
+  ]),
+  parts: [
+    {
+      id: "cap",
+      variants: [
+        drawing(["...n", ".nnn", "nnnn", "nnnn"]),
+        drawing(["..nn", ".nnn", "nnnn", "nnnn"]),
+        drawing(["...n", "..nn", ".nnn", "nnnn"]),
+      ],
+    },
+    {
+      id: "nut",
+      variants: [
+        drawing(["ooo", "ooo", "ooo", "ooo"], 5, 1),
+        drawing(["ooo", "ooo", "ooo", ".oo"], 5, 1),
+        drawing(["ooo", "ooo", ".oo", ".oo"], 5, 1),
+      ],
+    },
+    {
+      id: "tip",
+      variants: [drawing(["oo", ".o", ".o"], 9, 2), drawing(["oo", "oo", ".o"], 9, 2), drawing(["oo", ".o"], 9, 2)],
+    },
+  ],
+};
+
+const ACORN_6: SymmetryTemplate = {
+  id: "zolad",
+  width: 6,
+  height: 15,
+  holeColor: null,
+  categories: ["przyroda"],
+  base: drawing([
+    "......", // 0 cap (part)
+    "......", // 1 cap (part)
+    "......", // 2 cap (part)
+    "......", // 3 cap (part)
+    "......", // 4 cap (part)
+    "nnnnnn", // 5
+    "......", // 6 nut (part)
+    "......", // 7 nut (part)
+    "......", // 8 nut (part)
+    "......", // 9 nut (part)
+    "......", // 10 nut (part)
+    "......", // 11 tip (part)
+    "......", // 12 tip (part)
+    "......", // 13 tip (part)
+    "......", // 14 tip (part)
+  ]),
+  parts: [
+    {
+      id: "cap",
+      variants: [
+        drawing([".....n", "..nnnn", ".nnnnn", "nnnnnn", "nnnnnn"]),
+        drawing(["....nn", "..nnnn", ".nnnnn", "nnnnnn", "nnnnnn"]),
+        drawing([".....n", "...nnn", "..nnnn", ".nnnnn", "nnnnnn"]),
+        drawing(["....nn", "...nnn", "..nnnn", ".nnnnn", "nnnnnn"]),
+      ],
+    },
+    {
+      id: "nut",
+      variants: [
+        drawing(["ooooo", "ooooo", "ooooo", "ooooo", "ooooo"], 6, 1),
+        drawing(["ooooo", "ooooo", ".oooo", ".oooo", ".oooo"], 6, 1),
+        drawing(["ooooo", "ooooo", "ooooo", ".oooo", "..ooo"], 6, 1),
+      ],
+    },
+    {
+      id: "tip",
+      variants: [
+        drawing(["ooo", "ooo", ".oo", "..o"], 11, 3),
+        drawing(["ooo", ".oo", ".oo", "..o"], 11, 3),
+        drawing(["ooo", ".oo", "..o", "..o"], 11, 3),
+      ],
+    },
+  ],
+};
+
+const ACORN_9: SymmetryTemplate = {
+  id: "zolad",
+  width: 9,
+  height: 24,
+  holeColor: null,
+  categories: ["przyroda"],
+  base: drawing([
+    "........n", // 0
+    "........n", // 1
+    ".........", // 2 cap (part)
+    ".........", // 3 cap (part)
+    ".........", // 4 cap (part)
+    ".........", // 5 cap (part)
+    ".........", // 6 cap (part)
+    ".........", // 7 cap (part)
+    ".........", // 8 cap (part)
+    ".........", // 9 cap (part)
+    "nnnnnnnnn", // 10
+    ".........", // 11 nut (part)
+    ".........", // 12 nut (part)
+    ".........", // 13 nut (part)
+    ".........", // 14 nut (part)
+    ".........", // 15 nut (part)
+    ".........", // 16 nut (part)
+    ".........", // 17 nut (part)
+    ".........", // 18 nut (part)
+    ".........", // 19 nut (part)
+    ".........", // 20 tip (part)
+    ".........", // 21 tip (part)
+    ".........", // 22 tip (part)
+    ".........", // 23 tip (part)
+  ]),
+  parts: [
+    {
+      id: "cap",
+      variants: [
+        drawing(
+          ["......nnn", "....nnnnn", "..nnnnnnn", ".nnnnnnnn", ".nnnnnnnn", "nnnnnnnnn", "nnnnnnnnn", "nnnnnnnnn"],
+          2,
+        ),
+        drawing(
+          ["....nnnnn", "..nnnnnnn", ".nnnnnnnn", ".nnnnnnnn", "nnnnnnnnn", "nnnnnnnnn", "nnnnnnnnn", "nnnnnnnnn"],
+          2,
+        ),
+        drawing(
+          [".......nn", "......nnn", "....nnnnn", "..nnnnnnn", ".nnnnnnnn", ".nnnnnnnn", "nnnnnnnnn", "nnnnnnnnn"],
+          2,
+        ),
+      ],
+    },
+    {
+      id: "nut",
+      variants: [
+        drawing(
+          ["ooooooo", "ooooooo", "ooooooo", "ooooooo", "ooooooo", "ooooooo", "ooooooo", ".oooooo", ".oooooo"],
+          11,
+          2,
+        ),
+        drawing(
+          ["oooooooo", "oooooooo", "oooooooo", "oooooooo", "oooooooo", ".ooooooo", ".ooooooo", "..oooooo", "..oooooo"],
+          11,
+          1,
+        ),
+        drawing(["oooooo", "oooooo", "oooooo", "oooooo", "oooooo", "oooooo", "oooooo", ".ooooo", ".ooooo"], 11, 3),
+      ],
+    },
+    {
+      id: "tip",
+      variants: [
+        drawing(["ooooo", ".oooo", "..ooo", "....o"], 20, 4),
+        drawing(["ooooo", "ooooo", ".oooo", "..ooo"], 20, 4),
+        drawing(["ooooo", ".oooo", ".oooo", "...oo"], 20, 4),
+      ],
+    },
+  ],
+};
+
 export const PRZYRODA: SymmetryObjectSizes = {
-  half4: [TREE_4, TULIP_4, TOADSTOOL_4, CACTUS_4],
-  half6: [TREE_6, TULIP_6, TOADSTOOL_6, CACTUS_6],
-  half9: [TREE_9, TULIP_9, TOADSTOOL_9, CACTUS_9],
+  half4: [TREE_4, TULIP_4, TOADSTOOL_4, CACTUS_4, SUNFLOWER_4, PINECONE_4, ACORN_4],
+  half6: [TREE_6, TULIP_6, TOADSTOOL_6, CACTUS_6, SUNFLOWER_6, PINECONE_6, ACORN_6],
+  half9: [TREE_9, TULIP_9, TOADSTOOL_9, CACTUS_9, SUNFLOWER_9, PINECONE_9, ACORN_9],
 };

@@ -205,25 +205,25 @@ Brak: obiekty nie są zapisywane w profilach, a kategorie bez zmian.
 
 #### Automated
 
-- [x] 1.1 Skrypt reguł przechodzi dla wszystkich przyjętych obiektów i rozmiarów
-- [x] 1.2 Podglądy PNG powstają w trzech rozmiarach
+- [x] 1.1 Skrypt reguł przechodzi dla wszystkich przyjętych obiektów i rozmiarów — b17c9036
+- [x] 1.2 Podglądy PNG powstają w trzech rozmiarach — b17c9036
 
 #### Manual
 
-- [x] 1.3 Użytkowniczka akceptuje podglądy (rozpoznawalna sylwetka także w 4×12)
-- [x] 1.4 Obiekty, które nie przeszły reguł, mają zamiennika albo świadomą decyzję użytkowniczki
+- [x] 1.3 Użytkowniczka akceptuje podglądy (rozpoznawalna sylwetka także w 4×12) — b17c9036
+- [x] 1.4 Obiekty, które nie przeszły reguł, mają zamiennika albo świadomą decyzję użytkowniczki — b17c9036
 
 ### Phase 2: Przyroda
 
 #### Automated
 
-- [ ] 2.1 Testy katalogu i kart szablonów przechodzą (`npm test`)
-- [ ] 2.2 Lint przechodzi (`npm run lint`)
-- [ ] 2.3 Sprawdzenie typów przechodzi (`npx astro check`)
+- [x] 2.1 Testy katalogu i kart szablonów przechodzą (`npm test`)
+- [x] 2.2 Lint przechodzi (`npm run lint`)
+- [x] 2.3 Sprawdzenie typów przechodzi (`npx astro check`)
 
 #### Manual
 
-- [ ] 2.4 Nowe obiekty Przyrody pojawiają się na czterech kartach i wyglądają poprawnie
+- [x] 2.4 Nowe obiekty Przyrody pojawiają się na czterech kartach i wyglądają poprawnie
 
 ### Phase 3: Domy i budowle
 
