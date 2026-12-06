@@ -188,11 +188,11 @@ Test na poziomie karty i dokumentacja w zgodzie z nowym zachowaniem.
 
 #### Automated
 
-- [x] 2.1 Testy przechodzą po poprawkach barw: `npm test`
+- [x] 2.1 Testy przechodzą po poprawkach barw: `npm test` — 8530df26
 
 #### Manual
 
-- [x] 2.2 Wszystkie 25 ikon jest czytelne w kolorze, a użytkowniczka zatwierdziła barwy
+- [x] 2.2 Wszystkie 25 ikon jest czytelne w kolorze, a użytkowniczka zatwierdziła barwy — 8530df26
 - [ ] 2.3 Wydruk z kolorami ma w rzędzie z ikon wyłącznie kolorowe obiekty
 - [ ] 2.4 Bez kolorów rząd ikon jest czarny jak dziś
 
@@ -200,10 +200,10 @@ Test na poziomie karty i dokumentacja w zgodzie z nowym zachowaniem.
 
 #### Automated
 
-- [ ] 3.1 Wszystkie testy przechodzą: `npm test`
-- [ ] 3.2 E2E karty: `npx playwright test tests/e2e/odd-one-out.spec.ts`
-- [ ] 3.3 Lint i zależności: `npm run lint` i `npm run depcruise`
-- [ ] 3.4 Typy i build: `npx astro check` i `npm run build`
+- [x] 3.1 Wszystkie testy przechodzą: `npm test`
+- [x] 3.2 E2E karty: `npx playwright test tests/e2e/odd-one-out.spec.ts`
+- [x] 3.3 Lint i zależności: `npm run lint` i `npm run depcruise`
+- [x] 3.4 Typy i build: `npx astro check` i `npm run build`
 
 #### Manual
 

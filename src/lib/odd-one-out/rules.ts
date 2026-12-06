@@ -27,7 +27,7 @@ export interface OddItem {
   size: "big" | "small";
   /** Shapes in the group, 1 to 6. An icon is always 1. */
   count: number;
-  /** Null without colors, and always null for an icon or a picture (they take their own look). */
+  /** Null without colors, and always null for an icon or a picture (they take their own look: an icon its fixed crayons, a picture its own colors). */
   crayon: OddCrayon | null;
 }
 

@@ -99,7 +99,7 @@ function categoryRow(random: () => number, level: OddOneOutLevel, odd: number): 
   const many = shuffle(random, [...iconsOfCategory(major)]).slice(0, level.itemCount - 1);
   const one: Icon = iconsOfCategory(minor)[pick(random, iconsOfCategory(minor).length)];
   let next = 0;
-  // Icons stay black, so size is the only feature that can vary in pairs.
+  // An icon has its own fixed crayons (black without colors), so size is the only feature that can vary in pairs.
   const sizes = level.distractors > 0 ? inPairs(random, SIZES, level.itemCount) : null;
   return Array.from({ length: level.itemCount }, (_, index) => ({
     shape: null,

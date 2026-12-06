@@ -95,7 +95,7 @@ function IconPicture({
   const factor = size / ICON_BOX;
 
   return (
-    <g transform={`translate(${cx - size / 2} ${cy - size / 2}) scale(${factor})`}>
+    <g data-icon={icon.id} transform={`translate(${cx - size / 2} ${cy - size / 2}) scale(${factor})`}>
       {icon.figures.map((figure, index) => (
         <Figure key={index} figure={figure} colors={colors} />
       ))}
