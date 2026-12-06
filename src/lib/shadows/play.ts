@@ -42,8 +42,11 @@ function onBoard(state: ShadowsPlayState, dot: ShadowsDot): boolean {
   return Number.isInteger(dot.row) && dot.row >= 0 && dot.row < state.links.length;
 }
 
-/** The picture whose line ends at `dot`, or `null` when the dot has no line. */
+/** The picture whose line ends at `dot`, or `null` when the dot has no line or is off the board. */
 export function linkedPicture(state: ShadowsPlayState, dot: ShadowsDot): number | null {
+  if (!onBoard(state, dot)) {
+    return null;
+  }
   if (dot.side === "picture") {
     return state.links[dot.row] === null ? null : dot.row;
   }

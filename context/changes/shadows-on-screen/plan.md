@@ -249,12 +249,12 @@ Obrazki rastrowe są już w pamięci przeglądarki (dociągnięte przez `Shadows
 
 #### Automated
 
-- [x] 1.1 Testy reguł zielone (npm test)
-- [x] 1.2 Lint, astro check i depcruise zielone
+- [x] 1.1 Testy reguł zielone (npm test) — 74b288c2
+- [x] 1.2 Lint, astro check i depcruise zielone — 74b288c2
 
 #### Manual
 
-- [x] 1.3 Słownik, US-48 i Business Logic spójne z S-61–S-64; PRD bez historii makiety
+- [x] 1.3 Słownik, US-48 i Business Logic spójne z S-61–S-64; PRD bez historii makiety — 74b288c2
 
 ### Phase 2: Widok gry i integracja
 

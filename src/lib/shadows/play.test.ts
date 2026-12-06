@@ -110,6 +110,14 @@ void describe("a line from two taps", () => {
     assert.equal(tapDot(state, picture(4)), state);
     assert.equal(tapDot(state, shadow(-1)), state);
   });
+
+  void test("a dot off the board has no line", () => {
+    const state = linked();
+    assert.equal(linkedPicture(state, picture(4)), null);
+    assert.equal(linkedPicture(state, picture(-1)), null);
+    assert.equal(linkedPicture(state, shadow(4)), null);
+    assert.equal(linkedPicture(state, picture(3)), 3);
+  });
 });
 
 void describe("checking", () => {
