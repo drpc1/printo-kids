@@ -150,6 +150,16 @@ const FAMILY_SHEETS = [
     floor: 0.025,
   },
   {
+    family: "bociany",
+    label: "bociany",
+    file: "wiosna-bociany.jpg",
+    drop: [],
+    cuts: [],
+    whiten: true,
+    sticker: true,
+    floor: 0.025,
+  },
+  {
     family: "wiosna-polska",
     label: "wiosna",
     file: "wiosna-polska.jpg",
@@ -219,6 +229,46 @@ async function cutSheet(page, bytes, config) {
         };
         for (const x of colsL) for (let y = 0; y < H; y++) for (let k = -5; k <= 5; k++) paint(x + k, y);
         for (const y of rowsL) for (let x = 0; x < W; x++) for (let k = -5; k <= 5; k++) paint(x, y + k);
+        cx.putImageData(idt, 0, 0);
+      }
+      // `sticker`: rysunki z naklejkową obwódką (biały pas i cienka ciemna linia dookoła). Zewnętrzna linia jest wybielana
+      // (ciemne piksele do 8 px od tła połączonego z brzegiem), więc biały pas staje się tłem, a cień ma kształt rysunku
+      if (config.sticker) {
+        const idt = cx.getImageData(0, 0, W, H);
+        const d = idt.data;
+        const white = (k) => d[k * 4] >= 238 && d[k * 4 + 1] >= 238 && d[k * 4 + 2] >= 238;
+        const out = new Uint8Array(W * H);
+        let frontier = [];
+        for (let x = 0; x < W; x++) frontier.push(x, (H - 1) * W + x);
+        for (let y = 0; y < H; y++) frontier.push(y * W, y * W + W - 1);
+        frontier = frontier.filter((k) => white(k));
+        for (const k of frontier) out[k] = 1;
+        for (const k of frontier) {
+          const x = k % W;
+          for (const n of [x > 0 ? k - 1 : -1, x < W - 1 ? k + 1 : -1, k - W, k + W]) {
+            if (n < 0 || n >= W * H || out[n] || !white(n)) continue;
+            out[n] = 1;
+            frontier.push(n);
+          }
+        }
+        for (let round = 0; round < 8; round++) {
+          const add = [];
+          for (let k = 0; k < W * H; k++) {
+            if (out[k] || white(k)) continue;
+            const x = k % W;
+            if (
+              (x > 0 && out[k - 1]) ||
+              (x < W - 1 && out[k + 1]) ||
+              (k >= W && out[k - W]) ||
+              (k + W < W * H && out[k + W])
+            )
+              add.push(k);
+          }
+          for (const k of add) {
+            out[k] = 1;
+            d[k * 4] = d[k * 4 + 1] = d[k * 4 + 2] = 255;
+          }
+        }
         cx.putImageData(idt, 0, 0);
       }
       // poprawki rysunku arkusza: dorysowany czubek (nos) tam, gdzie oryginał ma płaski szczyt
@@ -409,6 +459,36 @@ async function cutSheet(page, bytes, config) {
             }
             if (comp.length > 0.03 * w * h) for (const k of comp) bg[k] = 1;
           }
+        }
+        // `sticker`: resztki naklejkowej linii (drobne kropki obok rysunku) są tłem, a biała szczelina między nogami też, żeby cień miał przerwę między nogami
+        if (config.sticker) {
+          const seen = new Uint8Array(w * h);
+          const comps = [];
+          for (let s0 = 0; s0 < w * h; s0++) {
+            if (bg[s0] || seen[s0]) continue;
+            const comp = [s0];
+            seen[s0] = 1;
+            for (const k of comp) {
+              const x = k % w;
+              for (const n of [x > 0 ? k - 1 : -1, x < w - 1 ? k + 1 : -1, k - w, k + w]) {
+                if (n < 0 || n >= w * h || bg[n] || seen[n]) continue;
+                seen[n] = 1;
+                comp.push(n);
+              }
+            }
+            comps.push(comp);
+          }
+          const biggest = Math.max(...comps.map((c) => c.length));
+          const whiteAt = (k) => crop[k * 4] >= 238 && crop[k * 4 + 1] >= 238 && crop[k * 4 + 2] >= 238;
+          for (const comp of comps) {
+            if (comp.length === biggest) continue;
+            const meanY = comp.reduce((sum, k) => sum + Math.floor(k / w), 0) / comp.length;
+            const allWhite = comp.every(whiteAt);
+            if (comp.length < 0.01 * w * h && (!allWhite || meanY > 0.6 * h)) for (const k of comp) bg[k] = 1;
+          }
+          // biel poniżej 68% wysokości (szczelina między nogami) jest tłem; nogi są czerwone, więc nic z rysunku nie ginie
+          for (let y = Math.floor(0.68 * h); y < h; y++)
+            for (let x = 0; x < w; x++) if (whiteAt(y * w + x)) bg[y * w + x] = 1;
         }
         // alfa z wygładzonym brzegiem (średnia 3×3)
         const alpha = new Float32Array(w * h);
