@@ -1443,7 +1443,7 @@ Aplikacja zawsze tworzy kartę z jedną odpowiedzią: każdy obrazek pasuje do d
 
 Są dwa rodzaje rysunków: wektorowe rysowane w kodzie (naczynia, domy, kwiaty, owoce, warzywa, zwierzęta, ubrania, zabawki, pozy zwierząt) i rastrowe, oryginalne rysunki użytkowniczki wycięte z arkuszy (PNG w `public/shadows/`, większość rodzin). Cień rastrowego rysunku to ten sam rysunek w czerni, a jego maska 64×64 jest zapisana w kodzie jako dane. Nowe rysunki wchodzą skryptami `scripts/shadows-cutout.mjs` (wycina i liczy maski; odrzuca rysunek, którego cień jest za podobny do innego w rodzinie) i `scripts/shadows-colors.mjs` (histogramy kolorów).
 
-**Rodziny.** Obrazki są ułożone w rodziny, a trudność karty to podobieństwo obrazków, nie drobniejszy rysunek (decyzja użytkowniczki 2026-11-20). Rodzina to 6–13 rysunków: różne rzeczy jednej tematyki albo jedna rzecz w różnych wariantach lub pozach. Katalog ma 67 rodzin.
+**Rodziny.** Obrazki są ułożone w rodziny, a trudność karty to podobieństwo obrazków, nie drobniejszy rysunek (decyzja użytkowniczki 2026-11-20). Rodzina to 6–13 rysunków: różne rzeczy jednej tematyki albo jedna rzecz w różnych wariantach lub pozach. Katalog ma 69 rodzin.
 
 **Poziomy.** Numery bez wieku pod opisem. Identyfikatory w danych zostają: Poziomy 1–3 to dawne łatwy, średni i trudny, więc zapisane profile wczytują się bez migracji. Domyślny jest Poziom 1.
 
