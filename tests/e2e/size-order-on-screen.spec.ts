@@ -252,6 +252,8 @@ test("✓ waits until every row was moved; a wrong check outlines the wrong rows
   for (const row of wrongRows) {
     await expect(rowOf(page, row)).toHaveAttribute("data-wrong", "true");
     await expect(rowOf(page, row).locator("[data-wrong-mark]")).toHaveCount(1);
+    await expect(rowOf(page, row).locator("[data-wrong-mark]")).toHaveAttribute("stroke", "var(--destructive)");
+    await expect(rowOf(page, row).locator("[data-wrong-mark]")).not.toHaveAttribute("stroke-dasharray", /.*/);
   }
   await expect(rowOf(page, 0).locator("[data-wrong-mark]")).toHaveCount(0);
   await expect(check).toBeDisabled();
