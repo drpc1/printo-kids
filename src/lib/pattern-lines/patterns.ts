@@ -90,6 +90,14 @@ const U = {
       { ...down[16], corner: true },
     ];
   },
+  // A fin: a straight slant up, then a smooth arc down (the peak is a corner, the foot returns level).
+  fin: (): Pt[] => {
+    const peak = 0.4;
+    const down = sample((t) => ({ x: peak + t * (1 - peak), y: (1 + Math.cos(t * Math.PI)) / 2 }), 28);
+    return withCornerEnds([c(0, 0), ...down.map((p, i) => (i === 0 ? { ...p, corner: true } : p))]);
+  },
+  // A bell: a smooth, narrow top on a wide, gentle base (sin squared: flat feet, no sharp corners).
+  bell: (): Pt[] => withCornerEnds(sample((t) => ({ x: t, y: Math.pow(Math.sin(Math.PI * t), 2) }), 40)),
   // Sticks with a hook, like a written "i": a slanted stroke up, an almost vertical stroke down and a wide hook.
   sticks: (): Pt[] => [
     c(0, 0.15),
@@ -155,7 +163,9 @@ export type PatternId =
   | "tallShort"
   | "arcZig"
   | "stairsArc"
-  | "doubleArc";
+  | "doubleArc"
+  | "fin"
+  | "bell";
 
 export interface PatternDef {
   id: PatternId;
@@ -320,6 +330,8 @@ export const PATTERNS: readonly PatternDef[] = [
       ]),
     span: 1.5,
   },
+  { id: "fin", name: "płetwy", unit: U.fin, sharp: 0.9 },
+  { id: "bell", name: "dzwonki", unit: U.bell },
 ];
 
 export function patternById(id: string): PatternDef {

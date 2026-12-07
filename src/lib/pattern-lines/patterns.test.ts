@@ -41,6 +41,44 @@ void describe("PATTERNS", () => {
     assert.ok(Math.min(...unit.map((p) => p.y)) >= 0);
   });
 
+  void test("fin: a straight slant up, then a smooth arc down, from y 0 to y 0 inside 0..1", () => {
+    const unit = patternById("fin").unit();
+    assert.equal(unit[0].x, 0);
+    assert.equal(unit[0].y, 0);
+    assert.ok(Math.abs(unit[unit.length - 1].y) < 1e-9);
+    assert.ok(unit.every((p) => p.y >= -1e-9 && p.y <= 1 + 1e-9));
+    const top = unit.reduce((best, p) => (p.y > best.y ? p : best));
+    assert.ok(Math.abs(top.y - 1) < 1e-9);
+    const topIndex = unit.indexOf(top);
+    // The way up is one straight segment: the unit goes from the start straight to the peak.
+    assert.equal(topIndex, 1);
+    // The way down is monotone and has many points (an arc, not a slant).
+    assert.ok(unit.length - topIndex > 10);
+    for (let i = topIndex + 1; i < unit.length; i += 1) {
+      assert.ok(unit[i].y <= unit[i - 1].y + 1e-9, `falls at ${i}`);
+    }
+  });
+
+  void test("bell: a single smooth peak, rising then falling, from y 0 to y 0 inside 0..1", () => {
+    const unit = patternById("bell").unit();
+    assert.equal(unit[0].y, 0);
+    assert.ok(Math.abs(unit[unit.length - 1].y) < 1e-9);
+    assert.ok(unit.every((p) => p.y >= -1e-9 && p.y <= 1 + 1e-9));
+    const maxY = Math.max(...unit.map((p) => p.y));
+    assert.ok(Math.abs(maxY - 1) < 1e-9);
+    const topIndex = unit.findIndex((p) => p.y === maxY);
+    assert.ok(Math.abs(unit[topIndex].x - 0.5) < 1e-9);
+    for (let i = 1; i <= topIndex; i += 1) {
+      assert.ok(unit[i].y >= unit[i - 1].y - 1e-9, `rises at ${i}`);
+    }
+    for (let i = topIndex + 1; i < unit.length; i += 1) {
+      assert.ok(unit[i].y <= unit[i - 1].y + 1e-9, `falls at ${i}`);
+    }
+    // Narrower than a half sine (which would be 0.71 a quarter of the way in): flat feet, a narrow top.
+    const quarter = unit.reduce((best, p) => (Math.abs(p.x - 0.25) < Math.abs(best.x - 0.25) ? p : best));
+    assert.ok(quarter.y < 0.6, `y at a quarter ${quarter.y}`);
+  });
+
   void test("an unknown pattern throws", () => {
     assert.throws(() => patternById("bolt"));
   });
