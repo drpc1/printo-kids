@@ -19,6 +19,9 @@ const SHAPE_NAMES: Record<string, string> = {
   serce: "Serce",
   krzyzyk: "Krzyżyk",
   strzalka: "Strzałka",
+  romb: "Romb",
+  ksiezyc: "Księżyc",
+  kropla: "Kropla",
 };
 
 interface Field {

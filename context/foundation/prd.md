@@ -250,7 +250,7 @@ Dodane 2026-11-29 (M-8; framing `context/changes/interactive-cards-sudoku/frame.
 #### Acceptance Criteria
 
 - Karta ma kilka ciągów, jeden pod drugim. Każdy ciąg to rząd pól, w którym część pól jest wypełniona, a część pusta. Nad ciągami jest jedno zdanie polecenia.
-- Elementy to proste kształty (koło, kwadrat, trójkąt, gwiazdka, serce, krzyżyk, ukośna strzałka; trzy ostatnie doszły w GitHub 112) i liczby. Ciąg może mieszać jedno i drugie, zgodnie z poziomem (US-11).
+- Elementy to proste kształty (koło, kwadrat, trójkąt, gwiazdka, serce, krzyżyk, ukośna strzałka, romb, księżyc, kropla; decyzja 2026-12-07, GitHub 555) i liczby. Ciąg może mieszać jedno i drugie, zgodnie z poziomem (US-11).
 - Każdy ciąg ma dokładnie jedną odpowiedź: do pustego pola pasuje wyłącznie jedna reguła z jawnej listy reguł, a pole ma wtedy jedną wartość. Aplikacja potrafi ją wyliczyć i sprawdzić. Karta, w której do pustego pola pasują dwie reguły dające różne odpowiedzi, nie jest pokazana.
 - Każde Generuj daje nową kartę: inne reguły albo inne elementy niż poprzednia karta.
 - Karta zajmuje większą część strony A4, nie przekracza marginesu 10 mm i drukuje się jako jedna strona. Druk jest czarny i bez odpowiedzi na kartce; postać przy poleceniu drukuje się w kolorze (US-21).
@@ -1105,7 +1105,7 @@ Wynikiem jest karta A4. Kratka zajmuje większą część strony, zachowuje marg
 
 Aplikacja zawsze tworzy kartę, w której każdy ciąg ma dokładnie jedną odpowiedź. Poziom wyznaczają długość ciągu, rodzaj reguł i liczba pustych pól. Rodzic wybiera jeden z czterech numerowanych poziomów (Poziom 1–4). Kartka to pionowy prostokąt A4 z jednym zdaniem polecenia na górze i ciągami jeden pod drugim; każdy ciąg to rząd pól, część pól jest wypełniona, część pusta.
 
-Elementy to siedem kształtów (koło, kwadrat, trójkąt, gwiazdka, serce, krzyżyk, ukośna strzałka; trzy ostatnie doszły w GitHub 112) i liczby. Reguły pochodzą z jawnej listy: powtarzanie wzoru (AB, ABC, AAB, ABB), liczby rosnące o 1 lub o 2, liczby malejące o 1 i mieszanie: kształt na przemian z liczbą rosnącą. Ciąg dla pustego pola jest poprawny, gdy z całej listy reguł pasuje do niego dokładnie jedna odpowiedź. Karta, której którykolwiek ciąg nie spełnia tego, nie jest pokazana.
+Elementy to dziesięć kształtów (koło, kwadrat, trójkąt, gwiazdka, serce, krzyżyk, ukośna strzałka, romb, księżyc, kropla; romb, księżyc i kropla to kształty Sudoku, decyzja 2026-12-07, GitHub 555) i liczby. Reguły pochodzą z jawnej listy: powtarzanie wzoru (AB, ABC, AAB, ABB), liczby rosnące o 1 lub o 2, liczby malejące o 1 i mieszanie: kształt na przemian z liczbą rosnącą. Ciąg dla pustego pola jest poprawny, gdy z całej listy reguł pasuje do niego dokładnie jedna odpowiedź. Karta, której którykolwiek ciąg nie spełnia tego, nie jest pokazana.
 
 | Poziom   | Dawna nazwa | Długość ciągu | Reguły                                         | Puste pola w ciągu | Liczba ciągów |
 | -------- | ----------- | ------------- | ---------------------------------------------- | ------------------ | ------------- |
@@ -1127,7 +1127,7 @@ Doprecyzowanie z planu poziomów (2026-10-24):
 - Dwuznaczność liczy się względem całej listy reguł, także na Poziomach 1 i 2; wiersz, do którego pasuje inna reguła z inną odpowiedzią (np. AAB z dwiema lukami pasujące też do rosnących grup), nie jest pokazany. Dwuznaczność liczy się też względem odczytań, które dziecko widzi na kartce poza listą: rosnące grupy w wariantach (patrz wyżej) oraz powtarzającą się jednostkę o okresie 5–6 pól, gdy każde jej pole jest widoczne, a któreś widać co najmniej dwa razy (decyzja 2026-10-30, GitHub 117). Przez to na Poziomie 2 wiersz AAB z dwiema lukami nie jest pokazany; wiersze AAB mają tam jedną lukę.
 - Mieszane pokazują co najmniej dwie liczby, żeby krok liczenia był widoczny w wierszu (decyzja 2026-10-30, GitHub 117).
 
-Kolory są osobnym ustawieniem rodzica, niezależnym od poziomu. Domyślnie kształty są czarnymi konturami. Po włączeniu każdy kształt tej karty ma jedną kredkę, tę samą w każdym wierszu, wylosowaną przy Generuj z dziewięciu kredek. Liczby, „?” i puste pola zostają jak przy wyłączonych kolorach. Przełącznik nie układa nowej karty.
+Kolory są osobnym ustawieniem rodzica, niezależnym od poziomu. Domyślnie kształty są czarnymi konturami. Po włączeniu każdy kształt tej karty ma jedną kredkę, tę samą w każdym wierszu, wylosowaną przy Generuj z dziewięciu kredek. Gdy karta pokazuje więcej niż dziewięć różnych kształtów, kredki rozdaje się cyklicznie w kolejności katalogu kształtów, więc dziesiąty kształt ma kredkę pierwszego (kształty różnią się formą, więc wzór zostaje czytelny). Liczby, „?” i puste pola zostają jak przy wyłączonych kolorach. Przełącznik nie układa nowej karty.
 
 Wartości są startowe i zostają potwierdzone na wydruku. Wynikiem jest karta A4; ciągi zajmują większą część strony i zachowują margines co najmniej 10 mm.
 

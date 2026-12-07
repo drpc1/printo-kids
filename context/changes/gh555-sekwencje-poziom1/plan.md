@@ -215,21 +215,21 @@ Brak: wiersze `AB` losują z 10 zamiast 7 kształtów, a sprawdzanie dwuznaczno�
 
 #### Automated
 
-- [x] 2.1 Testy sekwencji przechodzą: `npm test`
-- [x] 2.2 Lint przechodzi: `npm run lint`
-- [x] 2.3 Typy przechodzą: `npx astro check`
+- [x] 2.1 Testy sekwencji przechodzą: `npm test` — 61efe2ec
+- [x] 2.2 Lint przechodzi: `npm run lint` — 61efe2ec
+- [x] 2.3 Typy przechodzą: `npx astro check` — 61efe2ec
 
 #### Manual
 
-- [x] 2.4 Wygenerowane karty Poziomu 1–4 pokazują nowe kształty czytelnie, a karta mieści się na jednej stronie A4
-- [x] 2.5 Widok gry pokazuje paletę z nowymi kształtami bez zasłaniania Generuj
+- [x] 2.4 Wygenerowane karty Poziomu 1–4 pokazują nowe kształty czytelnie, a karta mieści się na jednej stronie A4 — 61efe2ec
+- [x] 2.5 Widok gry pokazuje paletę z nowymi kształtami bez zasłaniania Generuj — 61efe2ec
 
 ### Phase 3: Dokumenty i weryfikacja
 
 #### Automated
 
-- [ ] 3.1 Pakiet przechodzi: lint, depcruise, test, astro check, build
-- [ ] 3.2 E2E Chromium przechodzi dla sekwencji
+- [x] 3.1 Pakiet przechodzi: lint, depcruise, test, astro check, build
+- [x] 3.2 E2E Chromium przechodzi dla sekwencji
 
 #### Manual
 
