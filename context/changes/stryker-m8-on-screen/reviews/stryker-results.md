@@ -31,3 +31,19 @@ Powtórzenie: `npm run mutate:on-screen-money` (config `stryker/on-screen-money.
 | 2 (po 3 nowych testach) | 100%   | 178   | 0       |
 
 Dopisane testy: stuknięcie poza ostatnim wierszem, rozwiązana karta ignoruje strzałki i klawisze znaków i ma `dirty: false`, tylko pojedyncze 1, 2, 3 wpisuje znak (`"11"`, `"a1"` wpisałyby `undefined` do wiersza).
+
+## Sekwencje (`src/lib/sequence/play.ts`)
+
+Powtórzenie: `npm run mutate:on-screen-sequence` (config `stryker/on-screen-sequence.config.json`, testy `src/lib/sequence/play.test.ts`).
+
+| Przebieg                | Wynik  | Ubite | Ocalałe |
+| ----------------------- | ------ | ----- | ------- |
+| 1 (2026-12-07)          | 95,82% | 252   | 11      |
+| 2 (po 3 nowych testach) | 98,48% | 259   | 4       |
+
+Dopisane testy: rozwiązana karta ma `dirty: false` i ignoruje strzałki oraz cyfry, karta bez pustych pól ignoruje strzałki, stuknięcie liczby nic nie zmienia bez zaznaczonego pola, na polu z kształtem (bez paska liczb) i na rozwiązanej karcie.
+
+Ocalałe 4, bez asercji:
+
+- `play.ts:154` (`state.selected === null`): bez zaznaczonego pola `selectedNumberStrip` zwraca `null`, więc dalszy warunek zatrzymuje stuknięcie tak samo (równoważny).
+- `play.ts:215` (trzy mutanty regexu cyfry): `"11"`, `"a1"` i `"0"` dają pozycję poza paletą albo paskiem, więc `value === undefined` zwraca stan bez zmian (równoważne).
