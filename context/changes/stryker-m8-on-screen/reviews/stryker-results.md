@@ -60,3 +60,19 @@ Powtórzenie: `npm run mutate:on-screen-size-order` (config `stryker/on-screen-s
 Dopisane testy: świeża gra (`dirty`, `lifted`, `wrong`), podniesiony obrazek przesuwa się z drugiego miejsca na pierwsze i staje na końcach, strzałki w górę i w dół zmieniają wiersz a nieznany klawisz `Arrow…` nic nie robi, rozwiązana karta nie ma kursora ani podniesionego obrazka i ma `dirty: false`.
 
 Ocalały 1, bez asercji: `play.ts:39` (`card.rows[0]?.heights`): karta zawsze ma wiersze, więc `?.` nie ma obserwowalnego skutku (równoważny).
+
+## Sekwencje (`src/lib/sequence/play.ts`)
+
+Powtórzenie: `npm run mutate:on-screen-sequence` (config `stryker/on-screen-sequence.config.json`, testy `src/lib/sequence/play.test.ts`).
+
+| Przebieg                | Wynik  | Ubite | Ocalałe |
+| ----------------------- | ------ | ----- | ------- |
+| 1 (2026-12-07)          | 95,82% | 252   | 11      |
+| 2 (po 3 nowych testach) | 98,48% | 259   | 4       |
+
+Dopisane testy: rozwiązana karta ma `dirty: false` i ignoruje strzałki oraz cyfry, karta bez pustych pól ignoruje strzałki, stuknięcie liczby nic nie zmienia bez zaznaczonego pola, na polu z kształtem (bez paska liczb) i na rozwiązanej karcie.
+
+Ocalałe 4, bez asercji:
+
+- `play.ts:154` (`state.selected === null`): bez zaznaczonego pola `selectedNumberStrip` zwraca `null`, więc dalszy warunek zatrzymuje stuknięcie tak samo (równoważny).
+- `play.ts:215` (trzy mutanty regexu cyfry): `"11"`, `"a1"` i `"0"` dają pozycję poza paletą albo paskiem, więc `value === undefined` zwraca stan bez zmian (równoważne).
