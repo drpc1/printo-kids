@@ -1,7 +1,7 @@
 ---
 change_id: gh555-sekwencje-poziom1
 title: Sekwencje Poziom 1 — więcej różnych wierszy
-status: implementing
+status: impl_reviewed
 created: 2026-12-07
 updated: 2026-12-07
 archived_at: null

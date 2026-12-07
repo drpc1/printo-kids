@@ -233,5 +233,5 @@ Brak: wiersze `AB` losują z 10 zamiast 7 kształtów, a sprawdzanie dwuznaczno�
 
 #### Manual
 
-- [ ] 3.3 impl-review ma werdykt APPROVED
+- [x] 3.3 impl-review ma werdykt APPROVED
 - [ ] 3.4 Użytkowniczka potwierdza wydruk próbny Poziomu 1 na stagingu po merge
