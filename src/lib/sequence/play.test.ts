@@ -486,7 +486,7 @@ void describe("edges the mutation run pointed at", () => {
 
   void test("a card without empty fields ignores arrows", () => {
     const full = card(SHAPE_ROWS.map((row) => ({ ...row, gaps: [] })));
-    const state = startPlay(full);
+    const state = startPlay(full, fixed(0));
     assert.equal(state.fields.length, 0);
     assert.equal(pressKey(state, full, "ArrowRight"), state);
     assert.equal(pressKey(state, full, "ArrowDown"), state);
