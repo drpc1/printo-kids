@@ -22,6 +22,7 @@
     "mutate:local-data": "stryker run stryker/local-data.config.json",
     "mutate:odd-one-out": "stryker run stryker/odd-one-out.config.json",
     "mutate:money": "stryker run stryker/money.config.json",
+    "mutate:on-screen-money": "stryker run stryker/on-screen-money.config.json",
     "mutate:pattern-lines": "stryker run stryker/pattern-lines.config.json",
     "mutate:math-crossword": "stryker run stryker/math-crossword.config.json",
     "mutate:math-crossword-generate": "stryker run stryker/math-crossword-generate.config.json",
