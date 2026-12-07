@@ -213,10 +213,10 @@ Brak: generator losuje z puli i sprawdza reguły jak dotąd; limit 5 s nie jest 
 
 #### Automated
 
-- [x] 3.1 Pakiet przechodzi: lint, depcruise, test, astro check, build
-- [x] 3.2 E2E Chromium przechodzi dla szlaczków
+- [x] 3.1 Pakiet przechodzi: lint, depcruise, test, astro check, build — a33b38e3
+- [x] 3.2 E2E Chromium przechodzi dla szlaczków — a33b38e3
 
 #### Manual
 
-- [x] 3.3 impl-review ma werdykt APPROVED
+- [x] 3.3 impl-review ma werdykt APPROVED — a33b38e3
 - [ ] 3.4 Użytkowniczka potwierdza wydruk próbny Poziomu 1 na stagingu po merge

@@ -53,4 +53,4 @@ Kryteria automatyczne (uruchomione): testy szlaczków 162/162, `npm test` 2310 z
 - **Location**: N/A (git)
 - **Detail**: Od utworzenia worktree `origin/main` dostał PR #587 (`shadows-on-screen`). Pliki obu zmian się nie przecinają, więc `git diff origin/main` pokazuje cudze usunięcia, ale `git diff <merge-base>..HEAD` jest czysty.
 - **Fix**: Przed PR-em zmergować aktualny `origin/main` do gałęzi (albo pozwolić GitHubowi policzyć PR względem bazy).
-- **Decision**: PENDING
+- **Decision**: FIXED — merge origin/main przed PR
