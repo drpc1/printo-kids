@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { CardPage } from "@/components/CardPage";
 import { CharacterChoiceControl } from "@/components/CharacterChoiceControl";
 import { LevelChoice } from "@/components/LevelChoice";
+import { ShadowsPlay } from "@/components/ShadowsPlay";
 import { ShadowsSheet } from "@/components/ShadowsSheet";
 import { useCardPage } from "@/hooks/useCardPage";
 import { useCardSettings } from "@/hooks/useCardSettings";
@@ -25,12 +26,13 @@ import {
  * from `useCardSettings`, every change is remembered at once, and a level change with a card shown lays out a new card
  * (so does a profile switch that changed it). A failed draw switches the card off with its reason, and Drukuj on a card
  * that was already printed asks first. The card has no colors switch (the pictures are always in color), no category
- * and no "Pokaż rozwiązanie".
+ * and no "Pokaż rozwiązanie". "Rozwiąż na ekranie" opens the game view on the card shown (PRD US-48).
  */
 export default function ShadowsGenerator() {
   const { visit, bar, favorite } = useCardPage();
   const { profiles, activeId, ask, waitingForChild } = visit;
   const [levelOpen, setLevelOpen] = useState(false);
+  const [playing, setPlaying] = useState(false);
   const [sheet, setSheet] = useState<SheetState<ShadowsCard>>({ kind: "idle", failure: null });
   const memory = useCardSettings("cienie", visit, handleProfileSwitch);
   const levelId = memory.settings.level;
@@ -88,43 +90,61 @@ export default function ShadowsGenerator() {
   );
 
   return (
-    <CardPage
-      profiles={profiles}
-      activeId={activeId}
-      ask={ask}
-      waitingForChild={waitingForChild}
-      barCharacter={bar.character}
-      corner={memory.corner}
-      newProfileCards={memory.newProfileCards}
-      note={memory.note ?? favorite.note}
-      sheetShown={view.kind !== "idle"}
-      generateFailed={view.failure !== null}
-      failedText={
-        view.failure === null ? undefined : failureReason(view.failure, { levelLabel: shadowsLevelById(levelId).label })
-      }
-      onGenerate={handleGenerate}
-      printDisabled={view.kind !== "showing"}
-      printedBefore={view.printed}
-      onRegenerate={handleGenerate}
-      onPrinted={() => {
-        setSheet(markPrinted);
-      }}
-      controls={
-        <>
-          {characterControl}
-          {levelControl}
-        </>
-      }
-      sheet={
-        view.verified !== null ? (
-          <ShadowsSheet
-            card={view.verified.card}
-            cardKey={view.verified.key}
-            characterId={bar.character}
-            characterSrc={bar.characterSrc}
-          />
-        ) : null
-      }
-    />
+    <>
+      <CardPage
+        profiles={profiles}
+        activeId={activeId}
+        ask={ask}
+        waitingForChild={waitingForChild}
+        barCharacter={bar.character}
+        corner={memory.corner}
+        newProfileCards={memory.newProfileCards}
+        note={memory.note ?? favorite.note}
+        sheetShown={view.kind !== "idle"}
+        generateFailed={view.failure !== null}
+        failedText={
+          view.failure === null
+            ? undefined
+            : failureReason(view.failure, { levelLabel: shadowsLevelById(levelId).label })
+        }
+        onGenerate={handleGenerate}
+        printDisabled={view.kind !== "showing"}
+        printedBefore={view.printed}
+        onRegenerate={handleGenerate}
+        onPrinted={() => {
+          setSheet(markPrinted);
+        }}
+        onPlay={() => {
+          setPlaying(true);
+        }}
+        playDisabled={view.kind !== "showing" || waitingForChild}
+        controls={
+          <>
+            {characterControl}
+            {levelControl}
+          </>
+        }
+        sheet={
+          view.verified !== null ? (
+            <ShadowsSheet
+              card={view.verified.card}
+              cardKey={view.verified.key}
+              characterId={bar.character}
+              characterSrc={bar.characterSrc}
+            />
+          ) : null
+        }
+      />
+      {playing ? (
+        <ShadowsPlay
+          card={view.kind === "showing" && view.verified !== null ? view.verified.card : null}
+          characterSrc={bar.characterSrc}
+          onNewCard={handleGenerate}
+          onClose={() => {
+            setPlaying(false);
+          }}
+        />
+      ) : null}
+    </>
   );
 }

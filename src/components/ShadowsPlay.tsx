@@ -1,0 +1,127 @@
+import { useState, type KeyboardEvent } from "react";
+import { Check } from "lucide-react";
+import { RoundButton } from "@/components/PlayControls";
+import { GAME_KEYS, PlayShell } from "@/components/PlayShell";
+import { ShadowsPlayBoard, shadowsBoardAspect } from "@/components/ShadowsPlayBoard";
+import { shadowsCardKey, type ShadowsCard } from "@/lib/shadows/card";
+import {
+  canCheck,
+  checkPlay,
+  playInProgress,
+  pressKey,
+  startPlay,
+  tapDot,
+  type ShadowsPlayState,
+} from "@/lib/shadows/play";
+import { cn } from "@/lib/utils";
+
+/**
+ * The game view of a "Cienie" card (PRD US-48, Business Logic "Karty na ekranie"): the pictures and their shadows on
+ * the whole screen, the child taps a picture and then its shadow (or the other way round) and a line joins their dots,
+ * ✓ checks. No bar, profile corner, footer or text to read; it never prints and saves nothing. The rules live in
+ * `src/lib/shadows/play.ts`; this view keeps the state. The way out (history entry, "Gra trwa. Wyjść?", praise) is
+ * the shared `PlayShell`.
+ */
+export function ShadowsPlay({
+  card,
+  characterSrc,
+  onNewCard,
+  onClose,
+}: {
+  card: ShadowsCard | null;
+  /** The character that cheers on a solved card; `null` for "Brak" (stars only). */
+  characterSrc: string | null;
+  /** Lays out a new card with the same settings; it replaces the page's card. */
+  onNewCard: () => void;
+  /** Called once the view has left its history entry. */
+  onClose: () => void;
+}) {
+  const cardKey = card === null ? null : shadowsCardKey(card);
+  const [state, setState] = useState<ShadowsPlayState | null>(() => (card === null ? null : startPlay(card)));
+  const [shownKey, setShownKey] = useState(cardKey);
+
+  // A new card (Nowa karta, or the page's card changed) starts a new game.
+  if (cardKey !== shownKey) {
+    setShownKey(cardKey);
+    setState(card === null ? null : startPlay(card));
+  }
+
+  if (card === null || state === null) {
+    // The shell stays mounted so it leaves its history entry; it renders nothing.
+    return (
+      <PlayShell
+        title="Cienie na ekranie"
+        closed
+        inProgress={false}
+        praise={false}
+        characterSrc={characterSrc}
+        nextLabel="Nowa karta"
+        onClose={onClose}
+        onNext={onNewCard}
+        onGameKey={() => undefined}
+        boardAspect={1}
+        board={null}
+        controls={null}
+        action={null}
+      />
+    );
+  }
+  const playCard = card;
+  const playState = state;
+
+  // Updates read the latest state (not `playState`), so two taps quicker than a render both count.
+  function handleKeyDown(event: KeyboardEvent<HTMLDivElement>): void {
+    const space = event.key === " ";
+    if (!space && !GAME_KEYS.has(event.key)) {
+      return;
+    }
+    if ((space || event.key === "Enter") && event.target !== event.currentTarget) {
+      // Space and Enter on a focused button press that button.
+      return;
+    }
+    event.preventDefault();
+    if (event.key === "Enter" && playState.solved) {
+      onNewCard();
+      return;
+    }
+    const key = event.key;
+    setState((current) => (current === null ? current : pressKey(current, playCard, key)));
+  }
+
+  return (
+    <PlayShell
+      title="Cienie na ekranie"
+      contentProps={{ "data-shadows-play": "" }}
+      closed={false}
+      inProgress={playInProgress(playState)}
+      praise={playState.solved}
+      characterSrc={characterSrc}
+      nextLabel="Nowa karta"
+      onClose={onClose}
+      onNext={onNewCard}
+      onGameKey={handleKeyDown}
+      boardAspect={shadowsBoardAspect(playCard.pictures.length)}
+      board={
+        <ShadowsPlayBoard
+          card={playCard}
+          state={playState}
+          onTap={(dot) => {
+            setState((current) => (current === null ? current : tapDot(current, dot)));
+          }}
+        />
+      }
+      controls={null}
+      action={
+        <RoundButton
+          label="Sprawdź"
+          onPress={() => {
+            setState((current) => (current === null ? current : checkPlay(current, playCard)));
+          }}
+          disabled={!canCheck(playState)}
+        >
+          <Check aria-hidden className={cn("size-1/2")} />
+        </RoundButton>
+      }
+    />
+  );
+}
