@@ -1,10 +1,10 @@
 ---
 change_id: interactive-tag
 title: Tag „Interaktywna” i chip „Interaktywne” w katalogu (S-66)
-status: impl_reviewed
+status: archived
 created: 2026-12-04
-updated: 2026-12-04
-archived_at: null
+updated: 2026-12-07
+archived_at: 2026-12-07T09:00:33Z
 ---
 
 ## Notes
