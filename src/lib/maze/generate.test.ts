@@ -2,8 +2,9 @@ import assert from "node:assert/strict";
 import { describe, mock, test } from "node:test";
 import { countPaths, generateCandidate, generateMaze, scoreMaze, type Maze } from "./generate.ts";
 import { DEFAULT_LEVEL_ID, LEVELS, levelById, type LevelId, type MazePoint } from "./levels.ts";
+import { cpuClock } from "../cpu-clock.ts";
 
-// Mutation runs (stryker/*.config.json) set MUTATION_RUN=1: instrumented code is several times slower, so a wall-clock
+// Mutation runs (stryker/*.config.json) set MUTATION_RUN=1: instrumented code is several times slower, so a time
 // budget would kill mutants for the wrong reason. npm test keeps every time budget.
 const MUTATION_RUN = process.env.MUTATION_RUN === "1";
 
@@ -193,11 +194,11 @@ void describe("generateMaze", () => {
   });
 
   void test("a Poziom 6 sheet is drawn in well under a second", () => {
-    const started = performance.now();
+    const started = cpuClock();
     for (let seed = 0; seed < 20; seed += 1) {
       generateMaze("nastolatek", mulberry32(seed));
     }
-    assert.ok(MUTATION_RUN || (performance.now() - started) / 20 < 500);
+    assert.ok(MUTATION_RUN || (cpuClock() - started) / 20 < 500);
   });
 
   void test("no level repeats one fixed route", () => {

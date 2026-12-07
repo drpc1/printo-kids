@@ -5,8 +5,9 @@ import { iconById } from "./icons.ts";
 import { pictureCategoryOf } from "./pictures.ts";
 import { ODD_ONE_OUT_LEVELS, rulesFor, type OddOneOutLevel } from "./levels.ts";
 import { oddOneOutCardProblems } from "./rules.ts";
+import { cpuClock } from "../cpu-clock.ts";
 
-// Mutation runs (stryker) instrument the code and run several times slower, so the wall-clock budget is skipped there.
+// Mutation runs (stryker) instrument the code and run several times slower, so the time budget is skipped there.
 const MUTATION_RUN = process.env.MUTATION_RUN === "1";
 
 function mulberry32(seed: number): () => number {
@@ -120,9 +121,9 @@ for (const level of ODD_ONE_OUT_LEVELS) {
       });
 
       void test("200 cards take well under 2 seconds", () => {
-        const start = performance.now();
+        const start = cpuClock();
         cards(level, colors);
-        assert.ok(MUTATION_RUN || performance.now() - start < 2000);
+        assert.ok(MUTATION_RUN || cpuClock() - start < 2000);
       });
     });
   }
@@ -196,11 +197,11 @@ void describe("generateOddOneOutCard: what each level shows", () => {
   void test("returns null when no card can meet the rules", () => {
     // A count rule needs group sizes to draw from.
     const impossible: OddOneOutLevel = { ...ODD_ONE_OUT_LEVELS[1], counts: [] };
-    const start = performance.now();
+    const start = cpuClock();
     assert.equal(generateOddOneOutCard(mulberry32(1), null, impossible, false), null);
     // Giving up stays well inside the 5 s the PRD allows for Generuj (mutation runs are slower and skip the budget).
     if (process.env.MUTATION_RUN !== "1") {
-      assert.ok(performance.now() - start < 2000, `gave up after ${Math.round(performance.now() - start)} ms`);
+      assert.ok(cpuClock() - start < 2000, `gave up after ${Math.round(cpuClock() - start)} ms`);
     }
   });
 });

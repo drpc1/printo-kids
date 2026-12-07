@@ -5,6 +5,7 @@ import { CardInvariantError, VerifiedCard, type CardEngine } from "../card-contr
 import { mazeEngine, mazeSpec } from "./engine.ts";
 import { countPaths, generateCandidate, generateMaze, type Maze } from "./generate.ts";
 import { LEVELS, levelById, type LevelId } from "./levels.ts";
+import { cpuClock } from "../cpu-clock.ts";
 
 const MUTATION_RUN = process.env.MUTATION_RUN === "1";
 
@@ -97,11 +98,11 @@ void describe("mazeSpec: legal cards", () => {
   });
 
   void test("L5 a Poziom 6 card comes out in well under a second", () => {
-    const started = performance.now();
+    const started = cpuClock();
     for (let seed = 0; seed < 10; seed += 1) {
       mazeEngine.generate({ level: "nastolatek" }, mulberry32(seed), null);
     }
-    assert.ok(MUTATION_RUN || (performance.now() - started) / 10 < 500);
+    assert.ok(MUTATION_RUN || (cpuClock() - started) / 10 < 500);
   });
 
   void test("L6 every cell of a generated card is reachable from the entrance", () => {

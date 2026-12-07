@@ -12,8 +12,9 @@ import {
 import { composeSimpleNonogramCard, simpleNonogramProblems } from "./simple.ts";
 import { CLASSIC_NONOGRAM_SIZES, NONOGRAM_SIZES, nonogramSizeById } from "./sizes.ts";
 import { solveNonogram } from "./solve.ts";
+import { cpuClock } from "../cpu-clock.ts";
 
-// Mutation runs (stryker/*.config.json) set MUTATION_RUN=1: instrumented code is several times slower, so a wall-clock
+// Mutation runs (stryker/*.config.json) set MUTATION_RUN=1: instrumented code is several times slower, so a time
 // budget would kill mutants for the wrong reason. npm test keeps every time budget.
 const MUTATION_RUN = process.env.MUTATION_RUN === "1";
 
@@ -92,7 +93,7 @@ void describe("nonogramCardProblems", () => {
 void describe("every variant of every classic level", () => {
   for (const size of CLASSIC_NONOGRAM_SIZES) {
     void test(`${size.id} ${size.columns}x${size.rows}: a variant passes, or fails only because propagation gets stuck`, (t) => {
-      const started = performance.now();
+      const started = cpuClock();
       let passing = 0;
       const variants = nonogramVariants(size);
 
@@ -112,7 +113,7 @@ void describe("every variant of every classic level", () => {
         }
       }
 
-      const elapsed = performance.now() - started;
+      const elapsed = cpuClock() - started;
       t.diagnostic(`${size.id}: ${passing} of ${variants.length} variants have one solution, ${elapsed.toFixed(0)} ms`);
       assert.ok(passing >= 1, `no ${size.id} variant passes`);
       assert.ok(MUTATION_RUN || elapsed < 15000, `${size.id} took ${elapsed} ms`);
@@ -149,7 +150,7 @@ void describe("every variant of every classic level", () => {
 
 void describe("every variant of the easy level", () => {
   void test("a variant passes the chip rules, or fails only because a row needs more chips than fit", (t) => {
-    const started = performance.now();
+    const started = cpuClock();
     let passing = 0;
     const variants = nonogramVariants(SMALL);
 
@@ -173,7 +174,7 @@ void describe("every variant of the easy level", () => {
       }
     }
 
-    const elapsed = performance.now() - started;
+    const elapsed = cpuClock() - started;
     t.diagnostic(`latwy: ${passing} of ${variants.length} variants pass, ${elapsed.toFixed(0)} ms`);
     assert.ok(passing >= 1);
     assert.ok(MUTATION_RUN || elapsed < 5000);

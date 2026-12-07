@@ -4,7 +4,8 @@ import { patternLinesProblems } from "./card.ts";
 import { composeRow, generatePatternLinesCard, shuffled } from "./generate.ts";
 import { PATTERN_LINES_LEVELS, patternLinesLevelById } from "./levels.ts";
 import { dotProblems, dotSpecFor, rowGeometry, rowLength, selfCrossings } from "./paths.ts";
-// Mutation runs (stryker/*.config.json) set MUTATION_RUN=1: instrumented code is several times slower, so the wall-clock
+import { cpuClock } from "../cpu-clock.ts";
+// Mutation runs (stryker/*.config.json) set MUTATION_RUN=1: instrumented code is several times slower, so the time
 // budget is skipped there; `npm test` keeps it.
 const MUTATION_RUN = process.env.MUTATION_RUN === "1";
 
@@ -47,7 +48,7 @@ void describe("generatePatternLinesCard", () => {
   for (const level of PATTERN_LINES_LEVELS) {
     void test(`${level.id}: 200 cards in under 2 s, all valid, no pattern twice, and the next card differs`, () => {
       const random = mulberry32(11);
-      const started = performance.now();
+      const started = cpuClock();
       let previous: string | null = null;
       for (let n = 0; n < 200; n += 1) {
         const card = generatePatternLinesCard(random, previous, level);
@@ -59,7 +60,7 @@ void describe("generatePatternLinesCard", () => {
         assert.notEqual(card.key, previous);
         previous = card.key;
       }
-      assert.ok(MUTATION_RUN || performance.now() - started < 2000, `${performance.now() - started} ms`);
+      assert.ok(MUTATION_RUN || cpuClock() - started < 2000, `${cpuClock() - started} ms`);
     });
   }
 
