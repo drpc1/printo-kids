@@ -265,16 +265,16 @@ Obrazki rastrowe są już w pamięci przeglądarki (dociągnięte przez `Shadows
 
 #### Manual
 
-- [ ] 2.3 Przepływ dziecka na telefonie działa
+- [x] 2.3 Przepływ dziecka na telefonie działa
 
 ### Phase 3: Układ, tag i domknięcie
 
 #### Automated
 
-- [ ] 3.1 E2E układu bez przewijania, pole co najmniej 56 px na projektach Chromium
-- [ ] 3.2 Testy katalogu i „Jak to działa” z „Cieniami” zielone
-- [ ] 3.3 Pełne bramki CI lokalnie zielone
+- [x] 3.1 E2E układu bez przewijania, pole co najmniej 56 px na projektach Chromium
+- [x] 3.2 Testy katalogu i „Jak to działa” z „Cieniami” zielone
+- [x] 3.3 Pełne bramki CI lokalnie zielone
 
 #### Manual
 
-- [ ] 3.4 Brak przewijania na telefonie przy 6 parach; tag, zdanie w „Jak to działa”; makieta usunięta
+- [x] 3.4 Brak przewijania na telefonie przy 6 parach; tag, zdanie w „Jak to działa”; makieta usunięta

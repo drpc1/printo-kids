@@ -519,7 +519,7 @@ test("the skill chips narrow the catalog, keep a card under both its skills and 
 });
 
 // The on-screen tag is not a skill: it marks the cards with a game view, and its own switch keeps only those.
-const ON_SCREEN_CARDS = ["Kto ma więcej", "Który nie pasuje", "Od najmniejszego", "Sekwencje", "Sudoku"];
+const ON_SCREEN_CARDS = ["Cienie", "Kto ma więcej", "Który nie pasuje", "Od najmniejszego", "Sekwencje", "Sudoku"];
 
 test("the Interaktywna tag marks the cards with a game view and the Interaktywne karty switch keeps only them", async ({
   page,
