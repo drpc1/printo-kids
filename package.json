@@ -15,6 +15,7 @@
     "mutate:maze": "stryker run stryker/maze.config.json",
     "mutate:dictation": "stryker run stryker/dictation.config.json",
     "mutate:sudoku": "stryker run stryker/sudoku.config.json",
+    "mutate:on-screen-sudoku": "stryker run stryker/on-screen-sudoku.config.json",
     "mutate:nonogram": "stryker run stryker/nonogram.config.json",
     "mutate:sequence": "stryker run stryker/sequence.config.json",
     "mutate:symmetry": "stryker run stryker/symmetry.config.json",
