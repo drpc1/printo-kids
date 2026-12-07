@@ -90,6 +90,8 @@ Warstwa dotyku w planszy aktywna tylko przy gumce, test e2e i przepisana reguła
 
 **Contract**: Nowa stała promienia trafienia obok pozostałych stałych geometrii (wartość startowa 8 jednostek planszy, do potwierdzenia na telefonie). Przeliczenie przez `getScreenCTM().inverse()` SVG planszy (`DOMPoint`). Prostokąt ma `fill="transparent"`, `data-line-hit=""` (dla e2e) i nie ma roli `button` (nie jest nowym celem dla czytnika ekranu; gumka i kropki zostają dostępne jak dotąd). Kolejność w DOM: linie → … → warstwa dotyku linii → pola dotyku połówek rzędów.
 
+**Addendum (po /10x-impl-review, F1)**: dotknięcie pola kropki bez linii przy włączonej gumce też idzie przez wybór najbliższej linii (kropka z linią zdejmuje własną linię jak dotąd). Bez tego linia przechodząca przez pole takiej kropki nie dawałaby się tam zdjąć. Pokrywa to osobny test e2e.
+
 #### 2. Test e2e
 
 **File**: `tests/e2e/shadows-on-screen.spec.ts`
