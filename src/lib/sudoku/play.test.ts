@@ -310,4 +310,75 @@ void describe("sudoku game rules", () => {
       "a solved board is not in progress",
     );
   });
+
+  void test("a used-up symbol cannot be written again onto a checked board, and a solved board stops answering taps", () => {
+    const wrongCell = blanks(FOUR)[0];
+    const checked = checkPlay(filled(FOUR, [wrongCell]), FOUR);
+    assert.deepEqual(checked.wrong, [wrongCell]);
+    const selected = tapCell(checked, FOUR, wrongCell).state;
+    const symbol = checked.cells[wrongCell];
+    assert.ok(symbol !== null);
+    const again = tapTool(selected, FOUR, symbol);
+    assert.deepEqual(again.wrong, [wrongCell], "writing the same symbol is not a change");
+    assert.equal(again.dirty, false);
+
+    const solved = checkPlay(filled(FOUR), FOUR);
+    assert.equal(solved.solved, true);
+    assert.equal(solved.dirty, false);
+    const tapped = tapCell(solved, FOUR, blanks(FOUR)[0]);
+    assert.equal(tapped.state, solved, "a solved board does not select cells");
+    assert.equal(tapped.given, false);
+  });
+
+  void test("a tap reports a given cell only for a given cell, and a second tap unselects the cell", () => {
+    const blank = blanks(FOUR)[0];
+    const start = startPlay(FOUR);
+    const selected = tapCell(start, FOUR, blank);
+    assert.equal(selected.given, false);
+    assert.equal(selected.state.selected, blank);
+    const unselected = tapCell(selected.state, FOUR, blank);
+    assert.equal(unselected.state.selected, null);
+    assert.equal(unselected.given, false);
+    assert.equal(tapCell(start, FOUR, firstGiven(FOUR)).given, true);
+    assert.equal(tapCell({ ...start, tool: "eraser" }, FOUR, blank).given, false);
+    assert.equal(tapCell({ ...start, tool: 0 }, FOUR, blank).given, false);
+  });
+
+  void test("arrow keys move the cursor one cell and stop at every edge", () => {
+    const size = FOUR.size;
+    const selectedAfter = (selected: number, key: string) =>
+      pressKey({ ...startPlay(FOUR), selected }, FOUR, key).selected;
+    assert.equal(selectedAfter(5, "ArrowLeft"), 4);
+    assert.equal(selectedAfter(5, "ArrowRight"), 6);
+    assert.equal(selectedAfter(5, "ArrowUp"), 5 - size);
+    assert.equal(selectedAfter(5, "ArrowDown"), 5 + size);
+    assert.equal(selectedAfter(4, "ArrowLeft"), 4, "no wrap to the row above");
+    assert.equal(selectedAfter(7, "ArrowRight"), 7, "no wrap to the row below");
+    assert.equal(selectedAfter(size - 1, "ArrowUp"), size - 1, "the top row stops");
+    assert.equal(selectedAfter(size, "ArrowUp"), 0, "the second row moves up");
+    assert.equal(selectedAfter(size * (size - 1), "ArrowDown"), size * (size - 1), "the bottom row stops");
+    assert.equal(selectedAfter(size * (size - 2), "ArrowDown"), size * (size - 1), "the row above the last moves down");
+  });
+
+  void test("keys with no selected cell, on a solved board or outside 1-9, Backspace and Delete change nothing", () => {
+    const start = startPlay(FOUR);
+    assert.equal(pressKey(start, FOUR, "1"), start, "no selected cell");
+    assert.equal(pressKey(start, FOUR, "Delete"), start, "no selected cell");
+
+    const solved = checkPlay(filled(FOUR), FOUR);
+    assert.equal(pressKey(solved, FOUR, "ArrowRight"), solved);
+
+    const selected = { ...start, selected: blanks(FOUR)[0] };
+    for (const key of ["x", "a1", "10", "0", ""]) {
+      assert.equal(pressKey(selected, FOUR, key), selected, `key "${key}"`);
+    }
+  });
+
+  void test("Delete clears the selected child cell like Backspace", () => {
+    const blank = blanks(FOUR)[0];
+    const written = pressKey({ ...startPlay(FOUR), selected: blank }, FOUR, "1");
+    assert.equal(written.cells[blank], sudokuPaletteOrder(FOUR)[0]);
+    assert.equal(pressKey(written, FOUR, "Delete").cells[blank], null);
+    assert.equal(pressKey(written, FOUR, "Backspace").cells[blank], null);
+  });
 });

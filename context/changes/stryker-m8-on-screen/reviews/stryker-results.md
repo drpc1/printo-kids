@@ -1,0 +1,22 @@
+# Stryker: gra na ekranie (S-59)
+
+Powtórzenie: `npm run mutate:on-screen-sudoku` (config `stryker/on-screen-sudoku.config.json`, zakres `src/lib/sudoku/play.ts`, testy `src/lib/sudoku/play.test.ts`; ok. 1,5 min).
+
+## sudoku (`play.ts`)
+
+| Przebieg                | Wynik  | Ubite | Ocalałe |
+| ----------------------- | ------ | ----- | ------- |
+| 1 (2026-12-07)          | 85,77% | 217   | 36      |
+| 2 (po 5 nowych testach) | 94,47% | 239   | 14      |
+
+Dopisane testy: klawisze strzałek (każdy kierunek i każda krawędź, bez zawijania), klawisze bez zaznaczonego pola, na rozwiązanej planszy i spoza 1–9 / Backspace / Delete, Delete jak Backspace, zgłaszanie pola z cyfrą (`given`) i odznaczanie drugim stuknięciem, rozwiązana plansza nie reaguje na stuknięcia i ma `dirty: false`.
+
+Ocalałe 14, przejrzane pojedynczo, bez asercji (nie dają błędu widocznego dla dziecka):
+
+- `play.ts:30` (`dirty`, `wrong` w `startPlay`): plansza startowa ma puste pola, więc ✓ jest wyłączone niezależnie od `dirty`; zmieniony `wrong` nie trafia w żaden indeks pola.
+- `play.ts:36` (karta z cyframi): `card.shapes` jest wtedy puste, więc sortowanie po kształtach i tak zostawia kolejność rosnącą (mutant równoważny).
+- `play.ts:48` (ta sama wartość): nieosiągalne przez UI, bo użyty symbol jest zablokowany, a gumka na pustym polu nie zmienia stanu w sposób widoczny.
+- `play.ts:83` (gumka a symbole użyte): `has("eraser")` jest zawsze fałszem (równoważny).
+- `play.ts:86` (`tool === null`): kursor i pieczątka nie są włączone naraz (strzałka wyłącza pieczątkę, `tapTool` odznacza pole).
+- `play.ts:132` (regex cyfry, trzy mutanty): `Number("a1")` i `Number("10")` dają indeks spoza palety, więc `symbol === undefined` zwraca stan bez zmian.
+- `play.ts:148`, `157`: `null` i `"eraser"` nie są liczbami symboli, więc nie trafiają do zbioru użytych symboli.
