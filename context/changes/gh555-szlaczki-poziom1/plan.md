@@ -201,22 +201,22 @@ Brak: generator losuje z puli i sprawdza reguły jak dotąd; limit 5 s nie jest 
 
 #### Automated
 
-- [x] 2.1 Testy szlaczków przechodzą: `npm test`
-- [x] 2.2 Lint przechodzi: `npm run lint`
-- [x] 2.3 Typy przechodzą: `npx astro check`
+- [x] 2.1 Testy szlaczków przechodzą: `npm test` — 5d7b9454
+- [x] 2.2 Lint przechodzi: `npm run lint` — 5d7b9454
+- [x] 2.3 Typy przechodzą: `npx astro check` — 5d7b9454
 
 #### Manual
 
-- [x] 2.4 Wygenerowane karty Poziomu 1 pokazują nowe wzory czytelnie, w 4 rzędach, na jednej stronie A4
+- [x] 2.4 Wygenerowane karty Poziomu 1 pokazują nowe wzory czytelnie, w 4 rzędach, na jednej stronie A4 — 5d7b9454
 
 ### Phase 3: Dokumenty i weryfikacja
 
 #### Automated
 
-- [ ] 3.1 Pakiet przechodzi: lint, depcruise, test, astro check, build
-- [ ] 3.2 E2E Chromium przechodzi dla szlaczków
+- [x] 3.1 Pakiet przechodzi: lint, depcruise, test, astro check, build
+- [x] 3.2 E2E Chromium przechodzi dla szlaczków
 
 #### Manual
 
-- [ ] 3.3 impl-review ma werdykt APPROVED
+- [x] 3.3 impl-review ma werdykt APPROVED
 - [ ] 3.4 Użytkowniczka potwierdza wydruk próbny Poziomu 1 na stagingu po merge

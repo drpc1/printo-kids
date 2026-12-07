@@ -1,9 +1,9 @@
 ---
 change_id: gh555-szlaczki-poziom1
 title: Szlaczki Poziom 1 — większa pula wzorów
-status: implementing
+status: impl_reviewed
 created: 2026-12-06
-updated: 2026-12-06
+updated: 2026-12-07
 archived_at: null
 ---
 
