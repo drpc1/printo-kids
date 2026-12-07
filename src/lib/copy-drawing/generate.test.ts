@@ -5,6 +5,7 @@ import { OBJECT_CATEGORY_CHOICES, symmetryTemplatesFor } from "../symmetry/templ
 import { copyDrawingProblems } from "./card.ts";
 import { composeCopyDrawingCard, generateCopyDrawingCard } from "./generate.ts";
 import { COPY_DRAWING_LEVELS } from "./levels.ts";
+import { cpuClock } from "../cpu-clock.ts";
 
 function mulberry32(seed: number): () => number {
   let state = seed >>> 0;
@@ -147,13 +148,13 @@ void describe("generateCopyDrawingCard", () => {
   void test("200 cards come out in under 2 seconds", () => {
     const random = mulberry32(11);
     let previous: string | null = null;
-    const start = performance.now();
+    const start = cpuClock();
     for (let count = 0; count < 200; count += 1) {
       const level = COPY_DRAWING_LEVELS[count % COPY_DRAWING_LEVELS.length];
       const card = generateCopyDrawingCard(random, previous, level, "wszystkie");
       assert.ok(card !== null);
       previous = card.key;
     }
-    assert.ok(performance.now() - start < 2000);
+    assert.ok(cpuClock() - start < 2000);
   });
 });

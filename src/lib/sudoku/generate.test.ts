@@ -20,8 +20,9 @@ import {
   type SudokuSettings,
 } from "./levels.ts";
 import { SUDOKU_SHAPES, SUDOKU_SHAPES_4, type SudokuShapeId } from "./shapes.ts";
+import { cpuClock } from "../cpu-clock.ts";
 
-// Mutation runs (stryker/*.config.json) set MUTATION_RUN=1: instrumented code is several times slower, so a wall-clock
+// Mutation runs (stryker/*.config.json) set MUTATION_RUN=1: instrumented code is several times slower, so a time
 // budget would kill mutants for the wrong reason. npm test keeps every time budget.
 const MUTATION_RUN = process.env.MUTATION_RUN === "1";
 
@@ -404,11 +405,11 @@ void describe("generateSudokuCard for every size, level and symbols", () => {
     const hardest: SudokuSettings = { size: 9, level: "trudny", symbols: "shapes" };
 
     for (let round = 0; round < 20; round += 1) {
-      const started = performance.now();
+      const started = cpuClock();
       const card = generateSudokuCard(random, null, hardest);
 
       assert.ok(card);
-      assert.ok(MUTATION_RUN || performance.now() - started < 1000, "one card took over a second");
+      assert.ok(MUTATION_RUN || cpuClock() - started < 1000, "one card took over a second");
     }
   });
 });

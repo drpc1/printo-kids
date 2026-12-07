@@ -3,9 +3,10 @@ import { describe, test } from "node:test";
 import { chainDepth, compute, equationPositions, mathCrosswordKey, mathCrosswordProblems } from "./card.ts";
 import { generateMathCrosswordCard, shuffled } from "./generate.ts";
 import { EQUATION_TOLERANCE, MATH_CROSSWORD_LEVELS } from "./levels.ts";
-// Mutation runs (stryker/*.config.json) set MUTATION_RUN=1: instrumented code is several times slower, so the wall-clock
+import { cpuClock } from "../cpu-clock.ts";
+// Mutation runs (stryker/*.config.json) set MUTATION_RUN=1: instrumented code is several times slower, so the time
 // budget is skipped there; `npm test` keeps it.
-// CI machines are shared and slower, so the wall-clock check is skipped there too; the 5 s promise is kept locally.
+// CI machines are shared and slower, so the time check is skipped there too; the 5 s promise is kept locally.
 const MUTATION_RUN = process.env.MUTATION_RUN === "1" || process.env.CI === "true";
 const SEEDS = 12;
 
@@ -45,9 +46,9 @@ void describe("generateMathCrosswordCard", () => {
     void test(`${level.id}: every card follows the rules of the level and is made in under 5 s`, (t) => {
       let slowest = 0;
       for (let seed = 1; seed <= SEEDS; seed += 1) {
-        const started = performance.now();
+        const started = cpuClock();
         const card = generateMathCrosswordCard(mulberry32(seed), null, level);
-        slowest = Math.max(slowest, performance.now() - started);
+        slowest = Math.max(slowest, cpuClock() - started);
         assert.ok(card, `${level.id} seed ${seed}`);
         assert.deepEqual(mathCrosswordProblems(card, level), []);
         assert.equal(card.level, level.id);

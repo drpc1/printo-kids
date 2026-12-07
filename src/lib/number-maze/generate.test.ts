@@ -3,6 +3,7 @@ import { describe, test } from "node:test";
 import { neighbours, numberMazeCardKey, numberMazeCardProblems } from "./card.ts";
 import { generateNumberMazeCard, randomPath } from "./generate.ts";
 import { lastNumber, NUMBER_MAZE_LEVELS } from "./levels.ts";
+import { cpuClock } from "../cpu-clock.ts";
 
 function seeded(seed: number): () => number {
   let state = seed >>> 0;
@@ -62,11 +63,11 @@ void describe("generateNumberMazeCard", () => {
   void test("ends quickly even with a hostile random source", () => {
     for (const level of NUMBER_MAZE_LEVELS) {
       for (const random of [() => 0, () => 0.999_999]) {
-        const started = performance.now();
+        const started = cpuClock();
         const card = generateNumberMazeCard(random, level);
         const again = card === null ? null : generateNumberMazeCard(random, level, numberMazeCardKey(card));
         assert.equal(again, null, `${level.id}: a constant source repeats its card, so the second draw gives up`);
-        assert.ok(performance.now() - started < 2000, level.id);
+        assert.ok(cpuClock() - started < 2000, level.id);
       }
     }
   });
@@ -76,9 +77,9 @@ void describe("generateNumberMazeCard", () => {
     for (const level of NUMBER_MAZE_LEVELS) {
       let slowest = 0;
       for (let seed = 1; seed <= 200; seed += 1) {
-        const started = performance.now();
+        const started = cpuClock();
         generateNumberMazeCard(seeded(seed * 7919), level);
-        slowest = Math.max(slowest, performance.now() - started);
+        slowest = Math.max(slowest, cpuClock() - started);
       }
       assert.ok(slowest < 2000, `${level.id}: ${slowest.toFixed(0)} ms`);
     }

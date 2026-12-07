@@ -12,12 +12,13 @@ import {
 import { sequenceLevelById, SEQUENCE_LEVELS, type SequenceLevel } from "./levels.ts";
 import type { SequenceItem } from "./rules.ts";
 import { SEQUENCE_SHAPES, type SequenceShape } from "./shapes.ts";
+import { cpuClock } from "../cpu-clock.ts";
 
 const LAT4 = sequenceLevelById("lat4");
 const LAT5 = sequenceLevelById("lat5");
 const LAT6 = sequenceLevelById("lat6");
 const LAT7 = sequenceLevelById("lat7");
-// Mutation runs (stryker/*.config.json) set MUTATION_RUN=1: instrumented code is several times slower, so a wall-clock
+// Mutation runs (stryker/*.config.json) set MUTATION_RUN=1: instrumented code is several times slower, so a time
 // budget would kill mutants for the wrong reason. npm test keeps every time budget.
 const MUTATION_RUN = process.env.MUTATION_RUN === "1";
 // The brute-force oracle (about 45 s) and the 300-seed generation loops dominate the run time, and instrumented code
@@ -327,11 +328,11 @@ void describe("generateSequenceCard", () => {
 
   void test("a hundred cards of the hardest level take far less than the 5 seconds a Generuj may take", () => {
     const random = mulberry32(11);
-    const started = performance.now();
+    const started = cpuClock();
     for (let step = 0; step < 100; step += 1) {
       assert.ok(generateSequenceCard(random, null, LAT7));
     }
-    assert.ok(MUTATION_RUN || performance.now() - started < 5000);
+    assert.ok(MUTATION_RUN || cpuClock() - started < 5000);
   });
 
   void test("serce, krzyzyk and strzalka appear on lat4, lat5 and lat6 and in ABB or mixed on lat7", () => {

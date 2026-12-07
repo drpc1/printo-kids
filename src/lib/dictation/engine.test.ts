@@ -5,6 +5,7 @@ import { CardInvariantError, VerifiedCard } from "../card-contract.ts";
 import type { DictationSettings } from "../card-settings.ts";
 import { dictationSpec, dictationEngine } from "./engine.ts";
 import { DICTATION_LEVELS } from "./levels.ts";
+import { cpuClock } from "../cpu-clock.ts";
 
 function mulberry32(seed: number): () => number {
   let state = seed >>> 0;
@@ -19,7 +20,7 @@ function mulberry32(seed: number): () => number {
 
 void describe("dictationEngine", () => {
   void test("a card for every level is verified, frozen and keyed", () => {
-    const start = performance.now();
+    const start = cpuClock();
     for (const level of DICTATION_LEVELS) {
       const settings: DictationSettings = { level: level.id, category: "wszystkie" };
       const verified = dictationEngine.generate(settings, mulberry32(3), null);
@@ -29,7 +30,7 @@ void describe("dictationEngine", () => {
       assert.ok(Object.isFrozen(verified.card), level.id);
     }
     // The cold call builds the catalog of each level.
-    assert.ok(performance.now() - start < 15000);
+    assert.ok(cpuClock() - start < 15000);
   });
 
   void test("the next card differs from the previous one", () => {

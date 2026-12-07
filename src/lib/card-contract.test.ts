@@ -18,11 +18,12 @@ import { generateMaze } from "./maze/generate.ts";
 import { generateNonogramCard } from "./nonogram/generate.ts";
 import { nonogramSizeById } from "./nonogram/sizes.ts";
 import { generateSudokuCard } from "./sudoku/generate.ts";
+import { cpuClock } from "./cpu-clock.ts";
 
 /** A kind that is not in the catalog: the contract works for any id the registry will ever have. */
 const TOY = "toy" as CardKindId;
 
-// Mutation runs (stryker/*.config.json) set MUTATION_RUN=1: instrumented code is several times slower, so a wall-clock
+// Mutation runs (stryker/*.config.json) set MUTATION_RUN=1: instrumented code is several times slower, so a time
 // budget would kill mutants for the wrong reason. npm test keeps every time budget.
 const MUTATION_RUN = process.env.MUTATION_RUN === "1";
 
@@ -213,15 +214,12 @@ function mulberry32(seed: number): () => number {
 // Cost gate (D02 section 9, point 4): `require` copies and freezes the card, so measure that on the biggest cards today.
 void describe("VerifiedCard.require cost on the biggest cards", () => {
   const BUDGET_MS = 20;
-  const RUNS = 9;
-
-  function median(values: number[]): number {
-    const sorted = [...values].sort((a, b) => a - b);
-    return sorted[Math.floor(sorted.length / 2)];
-  }
+  // CPU time, not wall-clock time, so a build or other test files running alongside do not count. Windows counts CPU
+  // time in ~16 ms steps, so the gate times all the runs together and checks the mean.
+  const RUNS = 20;
 
   function gate(name: string, card: unknown): void {
-    void test(`${name}: median under ${BUDGET_MS} ms`, () => {
+    void test(`${name}: mean CPU time under ${BUDGET_MS} ms`, () => {
       const spec: CardSpec<null, unknown> = {
         kind: name as CardKindId,
         problems: () => [],
@@ -229,14 +227,12 @@ void describe("VerifiedCard.require cost on the biggest cards", () => {
         contentKey: () => name,
         knownBad: [],
       };
-      const times: number[] = [];
+      const started = cpuClock();
       for (let run = 0; run < RUNS; run += 1) {
-        const started = performance.now();
         VerifiedCard.require(spec, card, null);
-        times.push(performance.now() - started);
       }
-      const typical = median(times);
-      assert.ok(MUTATION_RUN || typical < BUDGET_MS, `${name}: median ${typical.toFixed(2)} ms`);
+      const mean = (cpuClock() - started) / RUNS;
+      assert.ok(MUTATION_RUN || mean < BUDGET_MS, `${name}: mean ${mean.toFixed(2)} ms`);
     });
   }
 
