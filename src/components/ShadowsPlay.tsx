@@ -1,6 +1,6 @@
-import { useState, type KeyboardEvent } from "react";
-import { Check } from "lucide-react";
-import { RoundButton } from "@/components/PlayControls";
+import { useState, type CSSProperties, type KeyboardEvent } from "react";
+import { Check, Eraser } from "lucide-react";
+import { PaletteButton, RoundButton } from "@/components/PlayControls";
 import { GAME_KEYS, PlayShell } from "@/components/PlayShell";
 import { ShadowsPlayBoard, shadowsBoardAspect } from "@/components/ShadowsPlayBoard";
 import { shadowsCardKey, type ShadowsCard } from "@/lib/shadows/card";
@@ -11,13 +11,14 @@ import {
   pressKey,
   startPlay,
   tapDot,
+  tapEraser,
   type ShadowsPlayState,
 } from "@/lib/shadows/play";
 import { cn } from "@/lib/utils";
 
 /**
  * The game view of a "Cienie" card (PRD US-48, Business Logic "Karty na ekranie"): the pictures and their shadows on
- * the whole screen, the child taps a picture and then its shadow (or the other way round) and a line joins their dots,
+ * the whole screen, the child taps a picture and then its shadow (or the other way round) and a line joins their dots, the eraser takes a line off,
  * ✓ checks. No bar, profile corner, footer or text to read; it never prints and saves nothing. The rules live in
  * `src/lib/shadows/play.ts`; this view keeps the state. The way out (history entry, "Gra trwa. Wyjść?", praise) is
  * the shared `PlayShell`.
@@ -110,7 +111,21 @@ export function ShadowsPlay({
           }}
         />
       }
-      controls={null}
+      controls={
+        <div style={{ "--tools": 1 } as CSSProperties} className={cn("flex justify-center")}>
+          <PaletteButton
+            label="Gumka"
+            active={playState.eraser}
+            used={false}
+            disabled={playState.solved}
+            onPress={() => {
+              setState((current) => (current === null ? current : tapEraser(current)));
+            }}
+          >
+            <Eraser aria-hidden className={cn("text-foreground size-3/5")} />
+          </PaletteButton>
+        </div>
+      }
       action={
         <RoundButton
           label="Sprawdź"

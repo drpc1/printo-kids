@@ -1,7 +1,7 @@
-import { useState, type KeyboardEvent } from "react";
-import { Check } from "lucide-react";
+import { useState, type CSSProperties, type KeyboardEvent } from "react";
+import { Check, Eraser } from "lucide-react";
 import { OddOneOutPlayBoard, oddOneOutBoardAspect } from "@/components/OddOneOutPlayBoard";
-import { RoundButton } from "@/components/PlayControls";
+import { PaletteButton, RoundButton } from "@/components/PlayControls";
 import { GAME_KEYS, PlayShell } from "@/components/PlayShell";
 import {
   canCheck,
@@ -9,6 +9,7 @@ import {
   playInProgress,
   pressKey,
   startPlay,
+  tapEraser,
   tapPicture,
   type OddOneOutPlayState,
 } from "@/lib/odd-one-out/play";
@@ -17,7 +18,8 @@ import { cn } from "@/lib/utils";
 
 /**
  * The game view of a "Który nie pasuje" card (PRD US-45, Business Logic "Karty na ekranie"): the rows of pictures on
- * the whole screen, the child taps the one that does not fit, ✓ checks. No bar, profile corner, footer or text to read;
+ * the whole screen, the child taps the one that does not fit, the eraser takes the pick off, ✓ checks. No bar, profile corner,
+ * footer or text to read;
  * it never prints and saves nothing. The rules live in `src/lib/odd-one-out/play.ts`; this view keeps the state. The
  * way out (history entry, "Gra trwa. Wyjść?", praise) is the shared `PlayShell`. The card carries its own colors, so
  * the view looks exactly like the card on the page.
@@ -108,7 +110,21 @@ export function OddOneOutPlay({
           }}
         />
       }
-      controls={null}
+      controls={
+        <div style={{ "--tools": 1 } as CSSProperties} className={cn("flex justify-center")}>
+          <PaletteButton
+            label="Gumka"
+            active={playState.eraser}
+            used={false}
+            disabled={playState.solved}
+            onPress={() => {
+              setState(tapEraser(playState));
+            }}
+          >
+            <Eraser aria-hidden className={cn("text-foreground size-3/5")} />
+          </PaletteButton>
+        </div>
+      }
       action={
         <RoundButton
           label="Sprawdź"

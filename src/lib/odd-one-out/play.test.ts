@@ -8,6 +8,7 @@ import {
   playInProgress,
   pressKey,
   startPlay,
+  tapEraser,
   tapPicture,
   type OddOneOutPlayState,
 } from "./play.ts";
@@ -60,6 +61,43 @@ void describe("tapping a picture", () => {
     assert.equal(tapPicture(start, -1, 0), start);
     assert.equal(tapPicture(start, 4, 0), start);
     assert.equal(tapPicture(start, 0, -1), start);
+  });
+});
+
+void describe("the eraser", () => {
+  void test("starts put down; a tap picks it and another puts it down", () => {
+    assert.equal(startPlay(CARD).eraser, false);
+    assert.equal(tapEraser(startPlay(CARD)).eraser, true);
+    assert.equal(tapEraser(tapEraser(startPlay(CARD))).eraser, false);
+  });
+
+  void test("takes a row's pick off whichever picture is tapped, and stays picked", () => {
+    let state = tapPicture(startPlay(CARD), 1, 2);
+    state = tapEraser(state);
+    const other = tapPicture(state, 1, 0);
+    assert.equal(other.picks[1], null);
+    assert.equal(other.eraser, true);
+    assert.equal(other.dirty, true);
+  });
+
+  void test("a row without a pick stays as it is (apart from the cursor)", () => {
+    const state = tapPicture(tapEraser(startPlay(CARD)), 0, 1);
+    assert.deepEqual(state.picks, [null, null, null, null]);
+    assert.deepEqual(state.cursor, { row: 0, col: 1 });
+  });
+
+  void test("erasing a wrong pick takes its row out of wrong and turns the check off", () => {
+    const checked = checkPlay(filled([0, 0, 3, 1]), CARD);
+    assert.deepEqual(checked.wrong, [0]);
+    const state = tapPicture(tapEraser(checked), 0, 3);
+    assert.deepEqual(state.wrong, []);
+    assert.equal(canCheck(state), false);
+  });
+
+  void test("a solved card takes no eraser", () => {
+    const solved = checkPlay(filled(), CARD);
+    assert.equal(solved.eraser, false);
+    assert.equal(tapEraser(solved), solved);
   });
 });
 

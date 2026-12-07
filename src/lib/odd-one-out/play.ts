@@ -5,7 +5,8 @@ import type { OddOneOutCard } from "./rules.ts";
  * over an immutable state; the game view (`OddOneOutPlay`) keeps the state and draws it. Nothing here is saved anywhere.
  *
  * Rows are indexed top to bottom, pictures left to right. The child picks one picture per row (the paper circle): a
- * tap on another picture moves the pick, a tap on the picked one takes it off. There is no stamp and no palette.
+ * tap on another picture moves the pick, a tap on the picked one takes it off. There is no palette of pictures. The eraser
+ * (Gumka) is a tool the child picks: while it is on, a tap on any picture of a row takes that row's pick off.
  */
 
 export interface OddOneOutCursor {
@@ -18,6 +19,8 @@ export interface OddOneOutPlayState {
   readonly picks: readonly (number | null)[];
   /** The keyboard cursor, `null` until a key is used. */
   readonly cursor: OddOneOutCursor | null;
+  /** True while the eraser is picked: a tap on a picture takes its row's pick off instead of making one. */
+  readonly eraser: boolean;
   /** True until a check and again after any change of a pick: the check button waits for a change. */
   readonly dirty: boolean;
   readonly solved: boolean;
@@ -26,7 +29,7 @@ export interface OddOneOutPlayState {
 }
 
 export function startPlay(card: OddOneOutCard): OddOneOutPlayState {
-  return { picks: card.rows.map(() => null), cursor: null, dirty: true, solved: false, wrong: [] };
+  return { picks: card.rows.map(() => null), cursor: null, eraser: false, dirty: true, solved: false, wrong: [] };
 }
 
 /** Writes one row's pick. A solved card or an unchanged value leaves the state as it is. */
@@ -39,12 +42,21 @@ function setPick(state: OddOneOutPlayState, row: number, value: number | null): 
   return { ...state, picks, dirty: true, wrong: state.wrong.filter((index) => index !== row) };
 }
 
-/** A tap on a picture: picks it, moves the row's pick to it, or takes the pick off when it already holds it. */
+/** A tap on the eraser: picks it, or puts it down when it is already picked. */
+export function tapEraser(state: OddOneOutPlayState): OddOneOutPlayState {
+  return state.solved ? state : { ...state, eraser: !state.eraser };
+}
+
+/**
+ * A tap on a picture: picks it, moves the row's pick to it, or takes the pick off when it already holds it. With the
+ * eraser picked, the row's pick is taken off whichever picture is tapped.
+ */
 export function tapPicture(state: OddOneOutPlayState, row: number, col: number): OddOneOutPlayState {
   if (state.solved || row < 0 || row >= state.picks.length || col < 0) {
     return state;
   }
-  return { ...setPick(state, row, state.picks[row] === col ? null : col), cursor: { row, col } };
+  const value = state.eraser || state.picks[row] === col ? null : col;
+  return { ...setPick(state, row, value), cursor: { row, col } };
 }
 
 /**
@@ -107,7 +119,7 @@ export function checkPlay(state: OddOneOutPlayState, card: OddOneOutCard): OddOn
   if (wrong.length > 0) {
     return { ...state, dirty: false, wrong };
   }
-  return { ...state, dirty: false, wrong: [], solved: true, cursor: null };
+  return { ...state, dirty: false, wrong: [], solved: true, cursor: null, eraser: false };
 }
 
 /**
