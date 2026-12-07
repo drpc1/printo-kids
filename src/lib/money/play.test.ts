@@ -302,3 +302,26 @@ void describe("playInProgress", () => {
     assert.equal(playInProgress(state), false);
   });
 });
+
+void describe("edges the mutation run pointed at", () => {
+  void test("a tap past the last row changes nothing", () => {
+    const state = startPlay(CARD);
+    assert.equal(tapRow(state, CARD.rows.length), state);
+    assert.equal(tapRow(state, -1), state);
+  });
+
+  void test("a solved card ignores arrows and sign keys and is no longer dirty", () => {
+    const solved = checkPlay(filled(), CARD);
+    assert.equal(solved.solved, true);
+    assert.equal(solved.dirty, false);
+    assert.equal(pressKey(solved, CARD, "ArrowDown"), solved);
+    assert.equal(pressKey({ ...solved, selected: 0 }, CARD, "1").signs[0], solved.signs[0]);
+  });
+
+  void test("only a single 1, 2 or 3 writes a sign", () => {
+    const selected = { ...startPlay(CARD), selected: 0 };
+    for (const key of ["11", "a1", "0", "4", "x", ""]) {
+      assert.equal(pressKey(selected, CARD, key), selected, `key "${key}"`);
+    }
+  });
+});

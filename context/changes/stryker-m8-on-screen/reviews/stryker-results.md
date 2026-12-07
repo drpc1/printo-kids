@@ -20,3 +20,14 @@ Ocalałe 14, przejrzane pojedynczo, bez asercji (nie dają błędu widocznego dl
 - `play.ts:86` (`tool === null`): kursor i pieczątka nie są włączone naraz (strzałka wyłącza pieczątkę, `tapTool` odznacza pole).
 - `play.ts:132` (regex cyfry, trzy mutanty): `Number("a1")` i `Number("10")` dają indeks spoza palety, więc `symbol === undefined` zwraca stan bez zmian.
 - `play.ts:148`, `157`: `null` i `"eraser"` nie są liczbami symboli, więc nie trafiają do zbioru użytych symboli.
+
+## „Kto ma więcej” (`src/lib/money/play.ts`)
+
+Powtórzenie: `npm run mutate:on-screen-money` (config `stryker/on-screen-money.config.json`, testy `src/lib/money/play.test.ts`).
+
+| Przebieg                | Wynik  | Ubite | Ocalałe |
+| ----------------------- | ------ | ----- | ------- |
+| 1 (2026-12-07)          | 96,63% | 172   | 6       |
+| 2 (po 3 nowych testach) | 100%   | 178   | 0       |
+
+Dopisane testy: stuknięcie poza ostatnim wierszem, rozwiązana karta ignoruje strzałki i klawisze znaków i ma `dirty: false`, tylko pojedyncze 1, 2, 3 wpisuje znak (`"11"`, `"a1"` wpisałyby `undefined` do wiersza).
