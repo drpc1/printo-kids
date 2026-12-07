@@ -32,6 +32,22 @@ Powtórzenie: `npm run mutate:on-screen-money` (config `stryker/on-screen-money.
 
 Dopisane testy: stuknięcie poza ostatnim wierszem, rozwiązana karta ignoruje strzałki i klawisze znaków i ma `dirty: false`, tylko pojedyncze 1, 2, 3 wpisuje znak (`"11"`, `"a1"` wpisałyby `undefined` do wiersza).
 
+## „Który nie pasuje” (`src/lib/odd-one-out/play.ts`)
+
+Powtórzenie: `npm run mutate:on-screen-odd-one-out` (config `stryker/on-screen-odd-one-out.config.json`, testy `src/lib/odd-one-out/play.test.ts`).
+
+| Przebieg                | Wynik  | Ubite | Ocalałe |
+| ----------------------- | ------ | ----- | ------- |
+| 1 (2026-12-07)          | 89,09% | 147   | 18      |
+| 2 (po 5 nowych testach) | 98,79% | 163   | 2       |
+
+Dopisane testy: strzałki (każdy kierunek i krawędź, pierwsza strzałka tylko ustawia kursor), rozwiązana karta ignoruje strzałki i cyfry i ma `dirty: false`, Delete jak Backspace i brak zmiany na pustym wierszu, tylko pojedyncza cyfra 1-9 wybiera obrazek, świeża gra nie ma złych wierszy.
+
+Ocalałe 2, bez asercji:
+
+- `play.ts:59` (`card.rows[0]?.items`): karta zawsze ma wiersze, więc `?.` nie ma obserwowalnego skutku (równoważny).
+- `play.ts:86` (regex `/^[1-9]/`): `"10"` daje kolumnę 9, poza wierszem, a tę gałąź zatrzymuje `col > lastCol` (równoważny).
+
 ## Sekwencje (`src/lib/sequence/play.ts`)
 
 Powtórzenie: `npm run mutate:on-screen-sequence` (config `stryker/on-screen-sequence.config.json`, testy `src/lib/sequence/play.test.ts`).

@@ -162,3 +162,51 @@ void describe("keyboard", () => {
     assert.equal(pressKey(filled(), CARD, "Enter").solved, true);
   });
 });
+
+void describe("edges the mutation run pointed at", () => {
+  void test("arrows move the cursor one picture and stop at every edge; the first arrow only picks the first picture", () => {
+    const first = pressKey(startPlay(CARD), CARD, "ArrowDown");
+    assert.deepEqual(first.cursor, { row: 0, col: 0 });
+    const at = (row: number, col: number) => ({ ...startPlay(CARD), cursor: { row, col } });
+    const cursorAfter = (row: number, col: number, key: string) => pressKey(at(row, col), CARD, key).cursor;
+    assert.deepEqual(cursorAfter(1, 1, "ArrowUp"), { row: 0, col: 1 });
+    assert.deepEqual(cursorAfter(1, 1, "ArrowDown"), { row: 2, col: 1 });
+    assert.deepEqual(cursorAfter(1, 1, "ArrowLeft"), { row: 1, col: 0 });
+    assert.deepEqual(cursorAfter(1, 1, "ArrowRight"), { row: 1, col: 2 });
+    assert.deepEqual(cursorAfter(0, 0, "ArrowUp"), { row: 0, col: 0 });
+    assert.deepEqual(cursorAfter(0, 0, "ArrowLeft"), { row: 0, col: 0 });
+    assert.deepEqual(cursorAfter(3, 3, "ArrowDown"), { row: 3, col: 3 });
+    assert.deepEqual(cursorAfter(3, 3, "ArrowRight"), { row: 3, col: 3 });
+  });
+
+  void test("a solved card ignores arrows and digits and is no longer dirty", () => {
+    const solved = checkPlay(filled(), CARD);
+    assert.equal(solved.solved, true);
+    assert.equal(solved.dirty, false);
+    assert.equal(pressKey(solved, CARD, "ArrowDown"), solved);
+    assert.equal(pressKey({ ...solved, cursor: { row: 0, col: 0 } }, CARD, "1").picks[0], solved.picks[0]);
+  });
+
+  void test("Delete takes the row's pick off like Backspace, and does nothing on an empty row", () => {
+    const picked = pressKey({ ...startPlay(CARD), cursor: { row: 0, col: 0 } }, CARD, "2");
+    assert.equal(picked.picks[0], 1);
+    assert.equal(pressKey(picked, CARD, "Delete").picks[0], null);
+    assert.equal(pressKey(picked, CARD, "Backspace").picks[0], null);
+    const empty = { ...startPlay(CARD), cursor: { row: 0, col: 0 }, dirty: false };
+    assert.equal(pressKey(empty, CARD, "Backspace"), empty);
+    assert.equal(pressKey(empty, CARD, "Delete"), empty);
+  });
+
+  void test("only a single digit 1-9 inside the row picks a picture", () => {
+    const withCursor = { ...startPlay(CARD), cursor: { row: 0, col: 0 } };
+    for (const key of ["11", "a1", "0", "x", "", "5"]) {
+      assert.equal(pressKey(withCursor, CARD, key), withCursor, `key "${key}"`);
+    }
+    const noCursor = startPlay(CARD);
+    assert.equal(pressKey(noCursor, CARD, "1"), noCursor);
+  });
+
+  void test("a fresh game has no wrong rows", () => {
+    assert.deepEqual(startPlay(CARD).wrong, []);
+  });
+});
