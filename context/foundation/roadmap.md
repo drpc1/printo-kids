@@ -39,19 +39,19 @@ Rodzic przedszkolaka wyczerpał darmowe karty o właściwej skali trudności, a 
 
 ## At a glance
 
-| ID   | Change ID                    | Outcome (user can …)                                                                                                                 | Prerequisites            | PRD refs                       | Status      |
-| ---- | ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ | ------------------------ | ------------------------------ | ----------- |
-| S-56 | sudoku-on-screen             | Rodzic otwiera „Rozwiąż na ekranie” na stronie sudoku, a dziecko wstawia kształty stuknięciem, sprawdza ✓ i dostaje pochwałę postaci | —                        | US-43, FR-053                  | done        |
-| S-57 | sudoku-on-screen-wrong-check | Dziecko po złym sprawdzeniu widzi to, co wybrano po teście z dzieckiem (wskazane złe pola albo sam znak, że coś nie gra)             | S-56                     | US-43, FR-053                  | done        |
-| S-58 | sudoku-on-screen-parent-view | Rodzic po grze widzi, jak poszło (błędy, gdzie dziecko się myliło), w kształcie wybranym po teście z dzieckiem                       | S-56                     | US-43                          | blocked     |
-| S-61 | compare-on-screen            | Dziecko stuka `<`, `>` albo `=` w rzędach karty „Kto ma więcej” na ekranie i sprawdza ✓                                              | S-56                     | US-44, FR-054                  | done        |
-| S-62 | odd-one-out-on-screen        | Dziecko stuka w każdym rzędzie obrazek, który nie pasuje, na ekranie i sprawdza ✓                                                    | S-61                     | US-45, FR-055                  | done        |
-| S-63 | size-order-on-screen         | Dziecko przeciąga obrazki w rzędzie i wstawia je między inne, aż stoją od najmniejszego, i sprawdza ✓, bez pisania cyfr              | S-62                     | US-46, FR-056                  | done        |
-| S-64 | sequences-on-screen          | Dziecko wstawia kształty z palety i liczby z paska liczb w puste pola ciągów i sprawdza ✓                                            | S-61                     | US-47, FR-057                  | done        |
-| S-65 | shadows-on-screen            | Dziecko łączy stuknięciem obrazek z jego cieniem i sprawdza ✓                                                                        | S-61                     | US-48, FR-058                  | in-progress |
-| S-66 | interactive-tag              | Rodzic widzi w katalogu tag „Interaktywna” i chip „Interaktywne” oraz czyta o grze na ekranie w „Jak to działa”                      | S-56                     | FR-059                         | done        |
-| S-59 | stryker-m8-on-screen         | Zespół ma logikę gry na ekranie (sudoku i pięć kart) sprawdzoną mutacjami Strykera na zakresie z ryzykiem                            | S-56, S-57, S-61 … S-65  | FR-053 … FR-058                | proposed    |
-| S-60 | test-plan-m8                 | Zespół ma test-plan.md zgodny ze stanem po M-8                                                                                       | S-56 … S-59, S-61 … S-66 | US-43 … US-48, FR-053 … FR-059 | proposed    |
+| ID   | Change ID                    | Outcome (user can …)                                                                                                                 | Prerequisites            | PRD refs                       | Status   |
+| ---- | ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ | ------------------------ | ------------------------------ | -------- |
+| S-56 | sudoku-on-screen             | Rodzic otwiera „Rozwiąż na ekranie” na stronie sudoku, a dziecko wstawia kształty stuknięciem, sprawdza ✓ i dostaje pochwałę postaci | —                        | US-43, FR-053                  | done     |
+| S-57 | sudoku-on-screen-wrong-check | Dziecko po złym sprawdzeniu widzi to, co wybrano po teście z dzieckiem (wskazane złe pola albo sam znak, że coś nie gra)             | S-56                     | US-43, FR-053                  | done     |
+| S-58 | sudoku-on-screen-parent-view | Rodzic po grze widzi, jak poszło (błędy, gdzie dziecko się myliło), w kształcie wybranym po teście z dzieckiem                       | S-56                     | US-43                          | blocked  |
+| S-61 | compare-on-screen            | Dziecko stuka `<`, `>` albo `=` w rzędach karty „Kto ma więcej” na ekranie i sprawdza ✓                                              | S-56                     | US-44, FR-054                  | done     |
+| S-62 | odd-one-out-on-screen        | Dziecko stuka w każdym rzędzie obrazek, który nie pasuje, na ekranie i sprawdza ✓                                                    | S-61                     | US-45, FR-055                  | done     |
+| S-63 | size-order-on-screen         | Dziecko przeciąga obrazki w rzędzie i wstawia je między inne, aż stoją od najmniejszego, i sprawdza ✓, bez pisania cyfr              | S-62                     | US-46, FR-056                  | done     |
+| S-64 | sequences-on-screen          | Dziecko wstawia kształty z palety i liczby z paska liczb w puste pola ciągów i sprawdza ✓                                            | S-61                     | US-47, FR-057                  | done     |
+| S-65 | shadows-on-screen            | Dziecko łączy stuknięciem obrazek z jego cieniem i sprawdza ✓                                                                        | S-61                     | US-48, FR-058                  | done     |
+| S-66 | interactive-tag              | Rodzic widzi w katalogu tag „Interaktywna” i chip „Interaktywne” oraz czyta o grze na ekranie w „Jak to działa”                      | S-56                     | FR-059                         | done     |
+| S-59 | stryker-m8-on-screen         | Zespół ma logikę gry na ekranie (sudoku i pięć kart) sprawdzoną mutacjami Strykera na zakresie z ryzykiem                            | S-56, S-57, S-61 … S-65  | FR-053 … FR-058                | proposed |
+| S-60 | test-plan-m8                 | Zespół ma test-plan.md zgodny ze stanem po M-8                                                                                       | S-56 … S-59, S-61 … S-66 | US-43 … US-48, FR-053 … FR-059 | proposed |
 
 ## Streams
 
@@ -218,7 +218,7 @@ Brak. Strona sudoku, generator z jedynym rozwiązaniem, kształty i postacie ju�
 - **Blockers:** —
 - **Unknowns:** Rozstrzygnięte 2026-12-06 (PRD Open Questions 27): stuknięcie połączonej kropki zdejmuje kreskę, kreska gruba w kolorze akcentu, zła kreska po sprawdzeniu bordowa, pole stuknięcia to obrazek albo kropka.
 - **Risk:** Pierwsza nowa mechanika (linia zamiast wstawienia symbolu); stoi ostatnia, żeby wcześniejsze karty ustaliły wspólne zasady.
-- **Status:** in-progress
+- **Status:** done
 
 ## Backlog Handoff
 
@@ -289,6 +289,7 @@ Kolorowanki oraz działania na liczbach z dopiskiem waluty zostają poza tą lis
 
 ## Done
 
+- **S-65: Dziecko łączy stuknięciem kropkę obrazka z kropką jego cienia i sprawdza ✓.** — Archived 2026-12-07 → `context/archive/2026-12-04-shadows-on-screen/`. Lesson: —.
 - **S-66: Rodzic widzi w katalogu tag „Interaktywna”, zawęża katalog przełącznikiem „Interaktywne karty” (zastąpił chip) i czyta o grze na ekranie w „Jak to działa”.** — Archived 2026-12-07 → `context/archive/2026-12-04-interactive-tag/`. Lesson: —.
 - **S-57: Dziecko po złym sprawdzeniu widzi złe pola w ciągłej bordowej ramce (`--destructive`), bez dobrej odpowiedzi.** — Closed 2026-12-07 without new code: shipped in `context/archive/2026-12-06-wrong-mark-destructive/` (GH 558) after PRD Open Questions 23 was decided. Lesson: —.
 - **S-63: Dziecko przeciąga obrazki w rzędzie i wstawia je między inne (pozostałe się przesuwają), aż stoją od najmniejszego, i sprawdza ✓, bez pisania cyfr.** — Archived 2026-12-05 → `context/archive/2026-12-04-size-order-on-screen/`. Lesson: —.

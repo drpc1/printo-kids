@@ -140,6 +140,44 @@ void describe("row, then sign", () => {
   });
 });
 
+void describe("the eraser", () => {
+  void test("is a stamp: a tap picks it, another puts it down", () => {
+    let state = tapSign(startPlay(CARD), "eraser");
+    assert.equal(state.tool, "eraser");
+    state = tapSign(state, "eraser");
+    assert.equal(state.tool, null);
+  });
+
+  void test("clears every tapped row, filled or empty, and stays picked", () => {
+    let state = tapSign(tapRow(tapSign(startPlay(CARD), "left"), 0), "eraser");
+    state = tapRow(state, 0);
+    assert.equal(state.signs[0], null);
+    assert.equal(state.tool, "eraser");
+    assert.equal(tapRow(state, 1), state);
+  });
+
+  void test("a selected row is cleared once and unselected", () => {
+    const filledRow = { ...startPlay(CARD), signs: ["left", "right", null, null, null] as const, selected: 1 };
+    const state = tapSign(filledRow, "eraser");
+    assert.deepEqual(state.signs, ["left", null, null, null, null]);
+    assert.equal(state.selected, null);
+    assert.equal(state.tool, null);
+  });
+
+  void test("clearing a wrong row takes it out of wrong and turns the check off", () => {
+    const checked = checkPlay(filled(["right", "right", "equal", "right", "left"]), CARD);
+    assert.deepEqual(checked.wrong, [0]);
+    const state = tapRow(tapSign(checked, "eraser"), 0);
+    assert.deepEqual(state.wrong, []);
+    assert.equal(canCheck(state), false);
+  });
+
+  void test("a solved card takes no eraser", () => {
+    const solved = checkPlay(filled(), CARD);
+    assert.equal(tapSign(solved, "eraser"), solved);
+  });
+});
+
 void describe("canCheck and dirty", () => {
   void test("off until every row has a sign", () => {
     const state = filled();
@@ -300,5 +338,28 @@ void describe("playInProgress", () => {
   void test("false again after the only sign is cleared", () => {
     const state = tapSign(tapRow(tapSign(tapRow(startPlay(CARD), 0), "left"), 0), "left");
     assert.equal(playInProgress(state), false);
+  });
+});
+
+void describe("edges the mutation run pointed at", () => {
+  void test("a tap past the last row changes nothing", () => {
+    const state = startPlay(CARD);
+    assert.equal(tapRow(state, CARD.rows.length), state);
+    assert.equal(tapRow(state, -1), state);
+  });
+
+  void test("a solved card ignores arrows and sign keys and is no longer dirty", () => {
+    const solved = checkPlay(filled(), CARD);
+    assert.equal(solved.solved, true);
+    assert.equal(solved.dirty, false);
+    assert.equal(pressKey(solved, CARD, "ArrowDown"), solved);
+    assert.equal(pressKey({ ...solved, selected: 0 }, CARD, "1").signs[0], solved.signs[0]);
+  });
+
+  void test("only a single 1, 2 or 3 writes a sign", () => {
+    const selected = { ...startPlay(CARD), selected: 0 };
+    for (const key of ["11", "a1", "0", "4", "x", ""]) {
+      assert.equal(pressKey(selected, CARD, key), selected, `key "${key}"`);
+    }
   });
 });

@@ -105,6 +105,39 @@ test("the view covers the page, has no text, and shows the same five rows", asyn
   ).toBe("");
 });
 
+test("the eraser is a stamp that clears every tapped row, or the selected row once", async ({ page }) => {
+  await generate(page);
+  await openGame(page);
+  const answers = await readAnswers(page);
+  const eraser = game(page).getByRole("button", { name: "Gumka" });
+  await expect(eraser).toHaveAttribute("aria-pressed", "false");
+
+  // Sign, then rows; then the eraser stamp clears the tapped rows and stays picked.
+  await sign(page, answers[0]).click();
+  await field(page, 0).click();
+  await field(page, 1).click();
+  await expect(rowOf(page, 0)).toHaveAttribute("data-sign", answers[0]);
+  await eraser.click();
+  await expect(eraser).toHaveAttribute("aria-pressed", "true");
+  await expect(sign(page, answers[0])).toHaveAttribute("aria-pressed", "false");
+  await field(page, 0).click();
+  await field(page, 1).click();
+  await expect(rowOf(page, 0)).not.toHaveAttribute("data-sign");
+  await expect(rowOf(page, 1)).not.toHaveAttribute("data-sign");
+  await expect(eraser).toHaveAttribute("aria-pressed", "true");
+  await eraser.click();
+  await expect(eraser).toHaveAttribute("aria-pressed", "false");
+
+  // Row, then the eraser: the selected row is cleared once and the eraser is not left picked.
+  await sign(page, answers[2]).click();
+  await field(page, 2).click();
+  await sign(page, answers[2]).click();
+  await field(page, 2).click();
+  await eraser.click();
+  await expect(rowOf(page, 2)).not.toHaveAttribute("data-sign");
+  await expect(eraser).toHaveAttribute("aria-pressed", "false");
+});
+
 test("both fill orders, clearing, a wrong check outlines wrong rows only, a right check praises", async ({ page }) => {
   await generate(page);
   const before = await cardKey(page);

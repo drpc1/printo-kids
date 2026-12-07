@@ -319,15 +319,6 @@ void describe("field, then element", () => {
     state = tapNumber(tapField(tapTool(state, "kolo"), F.r2g7), 10);
     assert.equal(sequenceEntry(state, F.r2g7), 10);
   });
-
-  void test("a number outside the strip, without a selection or for a shape field changes nothing", () => {
-    const selected = tapField(start(), F.r2g2);
-    assert.equal(tapNumber(selected, 16), selected);
-    const plain = start();
-    assert.equal(tapNumber(plain, 15), plain);
-    const shapeField = tapField(start(), F.r0g6);
-    assert.equal(tapNumber(shapeField, 1), shapeField);
-  });
 });
 
 void describe("canCheck and checkPlay", () => {
@@ -480,5 +471,36 @@ void describe("playInProgress", () => {
   void test("false again after the only element is cleared", () => {
     const state = tapTool(tapField(tapTool(tapField(start(), F.r0g6), "serce"), F.r0g6), "eraser");
     assert.equal(playInProgress(state), false);
+  });
+});
+
+void describe("edges the mutation run pointed at", () => {
+  void test("a solved card is no longer dirty and ignores arrows and digits", () => {
+    const solved = checkPlay({ ...filled(), selected: F.r0g6 }, CARD);
+    assert.equal(solved.solved, true);
+    assert.equal(solved.dirty, false);
+    assert.equal(pressKey(solved, CARD, "ArrowRight"), solved);
+    const picked = { ...solved, selected: F.r0g6 };
+    assert.equal(pressKey(picked, CARD, "1"), picked);
+  });
+
+  void test("a card without empty fields ignores arrows", () => {
+    const full = card(SHAPE_ROWS.map((row) => ({ ...row, gaps: [] })));
+    const state = startPlay(full, fixed(0));
+    assert.equal(state.fields.length, 0);
+    assert.equal(pressKey(state, full, "ArrowRight"), state);
+    assert.equal(pressKey(state, full, "ArrowDown"), state);
+  });
+
+  void test("a number tap changes nothing with no selected field, a shape field or a solved card", () => {
+    const state = start();
+    assert.equal(tapNumber(state, 17), state, "no selected field");
+    const onShape = { ...state, selected: F.r0g6 };
+    assert.equal(tapNumber(onShape, 1), onShape, "a field without a number strip");
+    const solved = checkPlay({ ...filled(), selected: F.r0g6 }, CARD);
+    const strip = selectedNumberStrip({ ...solved, selected: F.r2g2 });
+    assert.ok(strip !== null && strip.length > 0);
+    const onNumber = { ...solved, selected: F.r2g2 };
+    assert.equal(tapNumber(onNumber, strip[0]), onNumber, "a solved card");
   });
 });

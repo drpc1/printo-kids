@@ -157,6 +157,32 @@ test("picking, moving and taking off, a wrong check outlines wrong rows only, a 
   await expect(game(page).locator("[data-row][data-pick]")).toHaveCount(0);
 });
 
+test("the eraser takes a row's pick off whichever picture is tapped and stays picked until tapped again", async ({
+  page,
+}) => {
+  await generate(page);
+  await openGame(page);
+  const eraser = game(page).getByRole("button", { name: "Gumka" });
+  await expect(eraser).toHaveAttribute("aria-pressed", "false");
+
+  await pickAll(page, [0, 0]);
+  await expect(rowOf(page, 0)).toHaveAttribute("data-pick", "0");
+  await eraser.click();
+  await expect(eraser).toHaveAttribute("aria-pressed", "true");
+  // The tapped picture need not be the picked one; a row without a pick stays empty.
+  await field(page, 0, 1).click();
+  await expect(rowOf(page, 0)).not.toHaveAttribute("data-pick");
+  await field(page, 1, 1).click();
+  await expect(rowOf(page, 1)).not.toHaveAttribute("data-pick");
+  await expect(game(page).locator("[data-ring]")).toHaveCount(0);
+  await expect(eraser).toHaveAttribute("aria-pressed", "true");
+
+  // Put down, a tap picks again.
+  await eraser.click();
+  await field(page, 0, 1).click();
+  await expect(rowOf(page, 0)).toHaveAttribute("data-pick", "1");
+});
+
 test("the keyboard: arrows move, 1-N pick, Backspace takes off, Enter checks and then lays out a new card", async ({
   page,
 }) => {

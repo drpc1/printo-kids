@@ -133,6 +133,36 @@ test("two taps draw a line, a tap on a lined dot takes it off, the selection mov
   await expect(game(page).locator("[data-line]")).toHaveCount(1);
 });
 
+test("the eraser takes a line off from either end, ignores a dot without a line and stays picked until tapped again", async ({
+  page,
+}) => {
+  await generate(page);
+  await openGame(page);
+  const answer = await readAnswer(page);
+  const eraser = game(page).getByRole("button", { name: "Gumka" });
+  await expect(eraser).toHaveAttribute("aria-pressed", "false");
+
+  await linkAll(page, [answer[0], answer[1]]);
+  await eraser.click();
+  await expect(eraser).toHaveAttribute("aria-pressed", "true");
+
+  // A dot without a line is not selected; either end of a line takes it off, and the eraser stays picked.
+  await dot(page, "picture", 2).click();
+  await expect(game(page).locator("[data-selected]")).toHaveCount(0);
+  await dot(page, "picture", 0).click();
+  await expect(line(page, 0)).toHaveCount(0);
+  await dot(page, "shadow", answer[1]).click();
+  await expect(line(page, 1)).toHaveCount(0);
+  await expect(eraser).toHaveAttribute("aria-pressed", "true");
+
+  // Put down, the next taps draw again.
+  await eraser.click();
+  await expect(eraser).toHaveAttribute("aria-pressed", "false");
+  await dot(page, "picture", 0).click();
+  await dot(page, "shadow", answer[0]).click();
+  await expect(dot(page, "picture", 0)).toHaveAttribute("data-link", String(answer[0]));
+});
+
 test("✓ waits for every line, a wrong check turns wrong lines burgundy only, a right check praises", async ({
   page,
 }) => {

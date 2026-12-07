@@ -5,7 +5,8 @@ import { answerOf, type ShadowsCard } from "./card.ts";
  * immutable state; the game view (`ShadowsPlay`) keeps the state and draws it. Nothing here is saved anywhere.
  *
  * Pictures stand in the left column, shadows in the right one, both indexed top to bottom as on the card. The child
- * draws a line (kreska) with two taps: a dot on one side, then a dot on the other. Every dot has at most one line.
+ * draws a line (kreska) with two taps: a dot on one side, then a dot on the other. Every dot has at most one line. The
+ * eraser (Gumka) is a tool the child picks: while it is on, a tap on a dot takes that dot's line off.
  */
 
 export type ShadowsSide = "picture" | "shadow";
@@ -23,6 +24,8 @@ export interface ShadowsPlayState {
   readonly selected: ShadowsDot | null;
   /** The keyboard cursor, `null` until an arrow key is used. Taps do not move it. */
   readonly cursor: ShadowsDot | null;
+  /** True while the eraser is picked: a tap on a dot takes its line off instead of starting one. */
+  readonly eraser: boolean;
   /** True until a check and again after any change of a line: the check button waits for a change. */
   readonly dirty: boolean;
   readonly solved: boolean;
@@ -31,7 +34,15 @@ export interface ShadowsPlayState {
 }
 
 export function startPlay(card: ShadowsCard): ShadowsPlayState {
-  return { links: card.pictures.map(() => null), selected: null, cursor: null, dirty: true, solved: false, wrong: [] };
+  return {
+    links: card.pictures.map(() => null),
+    selected: null,
+    cursor: null,
+    eraser: false,
+    dirty: true,
+    solved: false,
+    wrong: [],
+  };
 }
 
 function sameDot(a: ShadowsDot | null, b: ShadowsDot): boolean {
@@ -82,14 +93,26 @@ function unlink(state: ShadowsPlayState, dot: ShadowsDot): ShadowsPlayState {
   return picture === null ? state : setLink(state, picture, null);
 }
 
+/** A tap on the eraser: picks it, or puts it down when it is already picked. Any half-made line is dropped. */
+export function tapEraser(state: ShadowsPlayState): ShadowsPlayState {
+  if (state.solved) {
+    return state;
+  }
+  return { ...state, eraser: !state.eraser, selected: null };
+}
+
 /**
- * A tap on a picture or a shadow (the whole half row). With nothing selected, a dot with a line loses it and a dot
+ * A tap on a picture or a shadow (the whole half row). With the eraser picked, the dot loses its line (a dot without
+ * one stays as it is, and nothing is selected). With nothing selected, a dot with a line loses it and a dot
  * without one is selected. With a selected dot: the same dot is unselected, another dot on the same side takes the
  * selection, and a dot on the other side gets the line from the selected dot (taking it over from the dot's old line).
  */
 export function tapDot(state: ShadowsPlayState, dot: ShadowsDot): ShadowsPlayState {
   if (state.solved || !onBoard(state, dot)) {
     return state;
+  }
+  if (state.eraser) {
+    return unlink(state, dot);
   }
   const { selected } = state;
   if (selected === null) {
@@ -159,7 +182,7 @@ export function checkPlay(state: ShadowsPlayState, card: ShadowsCard): ShadowsPl
   if (wrong.length > 0) {
     return { ...state, dirty: false, selected: null, wrong };
   }
-  return { ...state, dirty: false, selected: null, wrong: [], solved: true, cursor: null };
+  return { ...state, dirty: false, selected: null, wrong: [], solved: true, cursor: null, eraser: false };
 }
 
 /**
