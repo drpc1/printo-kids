@@ -205,24 +205,24 @@ Brak: wiersze `AB` losują z 10 zamiast 7 kształtów, a sprawdzanie dwuznaczno�
 
 #### Automated
 
-- [x] 1.1 Skrypt uruchamia się i zapisuje podgląd PNG bez błędu
+- [x] 1.1 Skrypt uruchamia się i zapisuje podgląd PNG bez błędu — 60157c50
 
 #### Manual
 
-- [x] 1.2 Użytkowniczka zaakceptowała wygląd księżyca, kropli i rombu
+- [x] 1.2 Użytkowniczka zaakceptowała wygląd księżyca, kropli i rombu — 60157c50
 
 ### Phase 2: Kod
 
 #### Automated
 
-- [ ] 2.1 Testy sekwencji przechodzą: `npm test`
-- [ ] 2.2 Lint przechodzi: `npm run lint`
-- [ ] 2.3 Typy przechodzą: `npx astro check`
+- [x] 2.1 Testy sekwencji przechodzą: `npm test`
+- [x] 2.2 Lint przechodzi: `npm run lint`
+- [x] 2.3 Typy przechodzą: `npx astro check`
 
 #### Manual
 
-- [ ] 2.4 Wygenerowane karty Poziomu 1–4 pokazują nowe kształty czytelnie, a karta mieści się na jednej stronie A4
-- [ ] 2.5 Widok gry pokazuje paletę z nowymi kształtami bez zasłaniania Generuj
+- [x] 2.4 Wygenerowane karty Poziomu 1–4 pokazują nowe kształty czytelnie, a karta mieści się na jednej stronie A4
+- [x] 2.5 Widok gry pokazuje paletę z nowymi kształtami bez zasłaniania Generuj
 
 ### Phase 3: Dokumenty i weryfikacja
 

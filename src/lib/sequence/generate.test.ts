@@ -10,7 +10,7 @@ import {
   type SequenceRow,
 } from "./generate.ts";
 import { sequenceLevelById, SEQUENCE_LEVELS, type SequenceLevel } from "./levels.ts";
-import type { SequenceItem } from "./rules.ts";
+import { rowFromRule, type SequenceItem } from "./rules.ts";
 import { SEQUENCE_SHAPES, type SequenceShape } from "./shapes.ts";
 import { cpuClock } from "../cpu-clock.ts";
 
@@ -373,6 +373,34 @@ void describe("generateSequenceCard", () => {
       assert.ok(seen.lat7.has(shape), `lat7 ${shape}`);
     }
   });
+
+  void test("romb, ksiezyc and kropla appear on Poziom 1, and its rows keep one answer", () => {
+    const seen = new Set<string>();
+    for (let seed = 0; seed < SEEDS; seed += 1) {
+      const card = generateSequenceCard(mulberry32(seed), null, LAT4);
+      assert.ok(card, `lat4 seed ${seed}`);
+      assert.deepEqual(sequenceCardProblems(card, LAT4), [], `lat4 seed ${seed}`);
+      for (const item of card.rows.flatMap((row) => row.values)) {
+        if (typeof item === "string") {
+          seen.add(item);
+        }
+      }
+    }
+    for (const shape of ["romb", "ksiezyc", "kropla"]) {
+      assert.ok(seen.has(shape), `lat4 ${shape}`);
+    }
+  });
+
+  void test("Poziom 1 rows reach all 90 ordered pairs of two different shapes", () => {
+    const pairs = new Set<string>();
+    for (let seed = 1; seed <= 3000; seed += 1) {
+      const row = rowFromRule("AB", LAT4.fieldsPerRow, mulberry32(seed));
+      pairs.add(`${row[0]},${row[1]}`);
+    }
+
+    assert.equal(SEQUENCE_SHAPES.length * (SEQUENCE_SHAPES.length - 1), 90);
+    assert.equal(pairs.size, 90);
+  });
 });
 
 void describe("sequenceAnswers", () => {
@@ -496,8 +524,8 @@ void describe("sequenceRowProblems", () => {
   });
 
   void test("an unknown shape and a number outside 1 to 20 are reported", () => {
-    const values = good.values.map((item) => (item === KOLO ? ("romb" as SequenceItem) : item));
-    assert.ok(!(SEQUENCE_SHAPES as readonly string[]).includes("romb"));
+    const values = good.values.map((item) => (item === KOLO ? ("pieciokat" as SequenceItem) : item));
+    assert.ok(!(SEQUENCE_SHAPES as readonly string[]).includes("pieciokat"));
     const tooBig: SequenceRow = { rule: "up1", values: [15, 16, 17, 18, 19, 20, 21, 22], gaps: [3, 5] };
 
     assert.ok(sequenceRowProblems({ ...good, values }, LAT5).includes("unknown-item"));

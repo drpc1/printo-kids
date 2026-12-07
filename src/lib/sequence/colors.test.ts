@@ -35,11 +35,33 @@ void describe("assignSequenceColors", () => {
     assert.ok(others.some((crayon) => crayon !== first));
   });
 
-  void test("shapes on one card do not share a crayon", () => {
-    const colors = assignSequenceColors(mulberry32(8), SEQUENCE_SHAPES);
-    const crayons = SEQUENCE_SHAPES.map((shape) => colors[shape]);
+  void test("up to nine shapes on one card do not share a crayon", () => {
+    const shapes = SEQUENCE_SHAPES.slice(0, SEQUENCE_CRAYONS.length);
+    const colors = assignSequenceColors(mulberry32(8), shapes);
+    const crayons = shapes.map((shape) => colors[shape]);
 
-    assert.equal(new Set(crayons).size, SEQUENCE_SHAPES.length);
+    assert.equal(shapes.length, 9);
+    assert.deepEqual(Object.keys(colors).sort(), [...shapes].sort());
+    assert.equal(new Set(crayons).size, shapes.length);
+  });
+
+  void test("with all ten shapes every shape has a crayon and the tenth shares the crayon of the first", () => {
+    const colors = assignSequenceColors(mulberry32(8), SEQUENCE_SHAPES);
+
+    assert.equal(SEQUENCE_SHAPES.length, 10);
+    for (const shape of SEQUENCE_SHAPES) {
+      const crayon = colors[shape];
+      assert.ok(crayon !== undefined && SEQUENCE_CRAYONS.includes(crayon), shape);
+    }
+    assert.equal(colors.kropla, colors.kolo);
+    assert.equal(new Set(SEQUENCE_SHAPES.map((shape) => colors[shape])).size, SEQUENCE_CRAYONS.length);
+  });
+
+  void test("the same random source gives the same assignment for all ten shapes", () => {
+    assert.deepEqual(
+      assignSequenceColors(mulberry32(5), SEQUENCE_SHAPES),
+      assignSequenceColors(mulberry32(5), SEQUENCE_SHAPES),
+    );
   });
 
   void test("every crayon name is a token in global.css", () => {
