@@ -169,28 +169,28 @@ Brak (stan gry nie jest zapisywany).
 
 #### Automated
 
-- [x] 1.1 Testy jednostkowe przechodzą: `npm test`
-- [x] 1.2 Lint przechodzi: `npm run lint`
-- [x] 1.3 Zależności zgodne z regułami: `npm run depcruise`
+- [x] 1.1 Testy jednostkowe przechodzą: `npm test` — 07f417b8
+- [x] 1.2 Lint przechodzi: `npm run lint` — 07f417b8
+- [x] 1.3 Zależności zgodne z regułami: `npm run depcruise` — 07f417b8
 
 #### Manual
 
-- [x] 1.4 Przypadki w teście odpowiadają geometrii rysunku (np. dwie linie z rzędów 0→1 i 1→0 przecinają się w środku planszy)
+- [x] 1.4 Przypadki w teście odpowiadają geometrii rysunku (np. dwie linie z rzędów 0→1 i 1→0 przecinają się w środku planszy) — 07f417b8
 
 ### Phase 2: Dotyk w widoku, e2e i PRD
 
 #### Automated
 
-- [ ] 2.1 Lint przechodzi: `npm run lint`
-- [ ] 2.2 Typy i Astro: `npx astro check`
-- [ ] 2.3 Testy jednostkowe przechodzą: `npm test`
-- [ ] 2.4 Zależności zgodne z regułami: `npm run depcruise`
-- [ ] 2.5 Test e2e kart Cienie przechodzi (port wolny, `E2E_PORT` ustawiony): `npx playwright test tests/e2e/shadows-on-screen.spec.ts`
-- [ ] 2.6 Build przechodzi: `npm run build`
+- [x] 2.1 Lint przechodzi: `npm run lint`
+- [x] 2.2 Typy i Astro: `npx astro check`
+- [x] 2.3 Testy jednostkowe przechodzą: `npm test`
+- [x] 2.4 Zależności zgodne z regułami: `npm run depcruise`
+- [x] 2.5 Test e2e kart Cienie przechodzi (port wolny, `E2E_PORT` ustawiony): `npx playwright test tests/e2e/shadows-on-screen.spec.ts`
+- [x] 2.6 Build przechodzi: `npm run build`
 
 #### Manual
 
-- [ ] 2.7 Na telefonie (lub emulacji `phone-360`) z gumką dotknięcie środka linii zdejmuje ją, także na planszy z 4-5 liniami
-- [ ] 2.8 Dotknięcie przy przecięciu zdejmuje linię bliższą palcowi
-- [ ] 2.9 Bez gumki dotknięcie środka nic nie zmienia, a rysowanie nowej linii działa jak dotąd
-- [ ] 2.10 Promień trafienia jest wygodny (nie zdejmuje linii, gdy dotyk jest wyraźnie obok)
+- [x] 2.7 Na telefonie (lub emulacji `phone-360`) z gumką dotknięcie środka linii zdejmuje ją, także na planszy z 4-5 liniami
+- [x] 2.8 Dotknięcie przy przecięciu zdejmuje linię bliższą palcowi
+- [x] 2.9 Bez gumki dotknięcie środka nic nie zmienia, a rysowanie nowej linii działa jak dotąd
+- [x] 2.10 Promień trafienia jest wygodny (nie zdejmuje linii, gdy dotyk jest wyraźnie obok)
