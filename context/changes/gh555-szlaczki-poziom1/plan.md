@@ -190,24 +190,24 @@ Brak: generator losuje z puli i sprawdza reguły jak dotąd; limit 5 s nie jest 
 
 #### Automated
 
-- [x] 1.1 Skrypt uruchamia się i zapisuje podgląd PNG bez błędu
-- [x] 1.2 Każdy kandydat przechodzi reguły kropek na 400 losowaniach
+- [x] 1.1 Skrypt uruchamia się i zapisuje podgląd PNG bez błędu — 05f695bd
+- [x] 1.2 Każdy kandydat przechodzi reguły kropek na 400 losowaniach — 05f695bd
 
 #### Manual
 
-- [x] 1.3 Użytkowniczka wybrała wzory z podglądu
+- [x] 1.3 Użytkowniczka wybrała wzory z podglądu — 05f695bd
 
 ### Phase 2: Kod
 
 #### Automated
 
-- [ ] 2.1 Testy szlaczków przechodzą: `npm test`
-- [ ] 2.2 Lint przechodzi: `npm run lint`
-- [ ] 2.3 Typy przechodzą: `npx astro check`
+- [x] 2.1 Testy szlaczków przechodzą: `npm test`
+- [x] 2.2 Lint przechodzi: `npm run lint`
+- [x] 2.3 Typy przechodzą: `npx astro check`
 
 #### Manual
 
-- [ ] 2.4 Wygenerowane karty Poziomu 1 pokazują nowe wzory czytelnie, w 4 rzędach, na jednej stronie A4
+- [x] 2.4 Wygenerowane karty Poziomu 1 pokazują nowe wzory czytelnie, w 4 rzędach, na jednej stronie A4
 
 ### Phase 3: Dokumenty i weryfikacja
 
