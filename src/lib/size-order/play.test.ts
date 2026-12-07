@@ -276,3 +276,38 @@ void describe("keyboard", () => {
     assert.equal(pressKey(solvedRows(), CARD, "Enter").solved, true);
   });
 });
+
+void describe("edges the mutation run pointed at", () => {
+  void test("a fresh game is dirty, nothing is lifted and no row is wrong", () => {
+    const state = startPlay(CARD);
+    assert.equal(state.dirty, true);
+    assert.equal(state.lifted, false);
+    assert.deepEqual(state.wrong, []);
+  });
+
+  void test("a lifted picture can move from the second place to the first, and not past the ends", () => {
+    const lifted = { ...startPlay(CARD), cursor: { row: 0, col: 1 }, lifted: true };
+    const left = pressKey(lifted, CARD, "ArrowLeft");
+    assert.deepEqual(left.order[0], [1, 0, 2, 3]);
+    assert.deepEqual(left.cursor, { row: 0, col: 0 });
+    assert.equal(pressKey(left, CARD, "ArrowLeft"), left, "the first place stops");
+    const last = { ...startPlay(CARD), cursor: { row: 0, col: 3 }, lifted: true };
+    assert.equal(pressKey(last, CARD, "ArrowRight"), last, "the last place stops");
+  });
+
+  void test("Up and Down move the cursor between rows, and an unknown arrow key changes nothing", () => {
+    const at = { ...startPlay(CARD), cursor: { row: 1, col: 2 } };
+    assert.deepEqual(pressKey(at, CARD, "ArrowUp").cursor, { row: 0, col: 2 });
+    assert.deepEqual(pressKey(at, CARD, "ArrowDown").cursor, { row: 2, col: 2 });
+    assert.equal(pressKey(at, CARD, "ArrowFoo"), at);
+  });
+
+  void test("a solved card has no cursor, nothing lifted and is not dirty", () => {
+    const ready = { ...solvedRows(), cursor: { row: 0, col: 0 }, lifted: true };
+    const solved = pressKey(ready, CARD, "Enter");
+    assert.equal(solved.solved, true);
+    assert.equal(solved.dirty, false);
+    assert.equal(solved.lifted, false);
+    assert.equal(solved.cursor, null);
+  });
+});

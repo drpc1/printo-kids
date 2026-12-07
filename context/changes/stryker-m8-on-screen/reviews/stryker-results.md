@@ -48,6 +48,19 @@ Ocalałe 2, bez asercji:
 - `play.ts:59` (`card.rows[0]?.items`): karta zawsze ma wiersze, więc `?.` nie ma obserwowalnego skutku (równoważny).
 - `play.ts:86` (regex `/^[1-9]/`): `"10"` daje kolumnę 9, poza wierszem, a tę gałąź zatrzymuje `col > lastCol` (równoważny).
 
+## „Od najmniejszego” (`src/lib/size-order/play.ts`)
+
+Powtórzenie: `npm run mutate:on-screen-size-order` (config `stryker/on-screen-size-order.config.json`, testy `src/lib/size-order/play.test.ts`).
+
+| Przebieg                | Wynik  | Ubite | Ocalałe |
+| ----------------------- | ------ | ----- | ------- |
+| 1 (2026-12-07)          | 94,39% | 185   | 11      |
+| 2 (po 4 nowych testach) | 99,49% | 195   | 1       |
+
+Dopisane testy: świeża gra (`dirty`, `lifted`, `wrong`), podniesiony obrazek przesuwa się z drugiego miejsca na pierwsze i staje na końcach, strzałki w górę i w dół zmieniają wiersz a nieznany klawisz `Arrow…` nic nie robi, rozwiązana karta nie ma kursora ani podniesionego obrazka i ma `dirty: false`.
+
+Ocalały 1, bez asercji: `play.ts:39` (`card.rows[0]?.heights`): karta zawsze ma wiersze, więc `?.` nie ma obserwowalnego skutku (równoważny).
+
 ## Sekwencje (`src/lib/sequence/play.ts`)
 
 Powtórzenie: `npm run mutate:on-screen-sequence` (config `stryker/on-screen-sequence.config.json`, testy `src/lib/sequence/play.test.ts`).
