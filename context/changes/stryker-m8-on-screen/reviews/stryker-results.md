@@ -31,3 +31,16 @@ Powtórzenie: `npm run mutate:on-screen-money` (config `stryker/on-screen-money.
 | 2 (po 3 nowych testach) | 100%   | 178   | 0       |
 
 Dopisane testy: stuknięcie poza ostatnim wierszem, rozwiązana karta ignoruje strzałki i klawisze znaków i ma `dirty: false`, tylko pojedyncze 1, 2, 3 wpisuje znak (`"11"`, `"a1"` wpisałyby `undefined` do wiersza).
+
+## „Od najmniejszego” (`src/lib/size-order/play.ts`)
+
+Powtórzenie: `npm run mutate:on-screen-size-order` (config `stryker/on-screen-size-order.config.json`, testy `src/lib/size-order/play.test.ts`).
+
+| Przebieg                | Wynik  | Ubite | Ocalałe |
+| ----------------------- | ------ | ----- | ------- |
+| 1 (2026-12-07)          | 94,39% | 185   | 11      |
+| 2 (po 4 nowych testach) | 99,49% | 195   | 1       |
+
+Dopisane testy: świeża gra (`dirty`, `lifted`, `wrong`), podniesiony obrazek przesuwa się z drugiego miejsca na pierwsze i staje na końcach, strzałki w górę i w dół zmieniają wiersz a nieznany klawisz `Arrow…` nic nie robi, rozwiązana karta nie ma kursora ani podniesionego obrazka i ma `dirty: false`.
+
+Ocalały 1, bez asercji: `play.ts:39` (`card.rows[0]?.heights`): karta zawsze ma wiersze, więc `?.` nie ma obserwowalnego skutku (równoważny).
