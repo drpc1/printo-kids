@@ -1,7 +1,8 @@
 // Klikalna makieta karty „Cienie” rozwiązywanej na ekranie (S-65, PRD US-48, Open Questions 27). Bierze prawdziwe
 // karty z generatora (src/lib/shadows/generate.ts), tylko te, których obrazki są rastrowe (PNG z public/shadows/),
 // i kolory motywu (src/styles/global.css), a pisze jedną samodzielną stronę bez frameworka i bez skryptów z zewnątrz:
-// public/mockup-shadows.html (tymczasowa, jak public/mockup-sudoku.html; usunąć przed wydaniem na prod).
+// public/mockup-shadows.html (tymczasowa; usunięta w fazie 3 S-65, decyzje w mockup-decisions.md). Żeby ją
+// odtworzyć, uruchom skrypt poniżej i nie commituj strony.
 // Strona nie zapisuje niczego poza wybranym wariantem w localStorage tego urządzenia. To nie jest kod produktu.
 // Uruchom z katalogu repo:
 //   node --experimental-strip-types context/changes/shadows-on-screen/mockup.mts
