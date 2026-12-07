@@ -1,9 +1,9 @@
 ---
 change_id: gh603-shadows-eraser-line-hit
 title: Cienie na ekranie: gumka usuwa linię po dotknięciu w dowolnym miejscu
-status: implementing
+status: implemented
 created: 2026-12-07
-updated: 2026-12-07
+updated: 2026-12-08
 archived_at: null
 ---
 

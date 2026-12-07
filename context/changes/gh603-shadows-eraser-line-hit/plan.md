@@ -181,16 +181,16 @@ Brak (stan gry nie jest zapisywany).
 
 #### Automated
 
-- [x] 2.1 Lint przechodzi: `npm run lint`
-- [x] 2.2 Typy i Astro: `npx astro check`
-- [x] 2.3 Testy jednostkowe przechodzą: `npm test`
-- [x] 2.4 Zależności zgodne z regułami: `npm run depcruise`
-- [x] 2.5 Test e2e kart Cienie przechodzi (port wolny, `E2E_PORT` ustawiony): `npx playwright test tests/e2e/shadows-on-screen.spec.ts`
-- [x] 2.6 Build przechodzi: `npm run build`
+- [x] 2.1 Lint przechodzi: `npm run lint` — 068ef7b6
+- [x] 2.2 Typy i Astro: `npx astro check` — 068ef7b6
+- [x] 2.3 Testy jednostkowe przechodzą: `npm test` — 068ef7b6
+- [x] 2.4 Zależności zgodne z regułami: `npm run depcruise` — 068ef7b6
+- [x] 2.5 Test e2e kart Cienie przechodzi (port wolny, `E2E_PORT` ustawiony): `npx playwright test tests/e2e/shadows-on-screen.spec.ts` — 068ef7b6
+- [x] 2.6 Build przechodzi: `npm run build` — 068ef7b6
 
 #### Manual
 
-- [x] 2.7 Na telefonie (lub emulacji `phone-360`) z gumką dotknięcie środka linii zdejmuje ją, także na planszy z 4-5 liniami
-- [x] 2.8 Dotknięcie przy przecięciu zdejmuje linię bliższą palcowi
-- [x] 2.9 Bez gumki dotknięcie środka nic nie zmienia, a rysowanie nowej linii działa jak dotąd
-- [x] 2.10 Promień trafienia jest wygodny (nie zdejmuje linii, gdy dotyk jest wyraźnie obok)
+- [x] 2.7 Na telefonie (lub emulacji `phone-360`) z gumką dotknięcie środka linii zdejmuje ją, także na planszy z 4-5 liniami — 068ef7b6
+- [x] 2.8 Dotknięcie przy przecięciu zdejmuje linię bliższą palcowi — 068ef7b6
+- [x] 2.9 Bez gumki dotknięcie środka nic nie zmienia, a rysowanie nowej linii działa jak dotąd — 068ef7b6
+- [x] 2.10 Promień trafienia jest wygodny (nie zdejmuje linii, gdy dotyk jest wyraźnie obok) — 068ef7b6
