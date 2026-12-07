@@ -62,7 +62,7 @@ async function expectFits(page: Page): Promise<void> {
   const rowBoxes = await Promise.all((await rows.all()).map(box));
   const tools = game.locator("button[aria-pressed]");
   const toolBoxes = await Promise.all((await tools.all()).map(box));
-  expect(toolBoxes).toHaveLength(3);
+  expect(toolBoxes).toHaveLength(4);
   const check = await box(game.getByRole("button", { name: "Sprawdź" }));
   const exit = await box(game.getByRole("button", { name: "Wyjdź" }));
 

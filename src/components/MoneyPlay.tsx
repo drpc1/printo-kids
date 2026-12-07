@@ -1,5 +1,5 @@
 import { useState, type CSSProperties, type KeyboardEvent } from "react";
-import { Check } from "lucide-react";
+import { Check, Eraser } from "lucide-react";
 import { MoneyPlayBoard, moneyBoardAspect, MoneySignGlyph } from "@/components/MoneyPlayBoard";
 import { PaletteButton, RoundButton } from "@/components/PlayControls";
 import { GAME_KEYS, PlayShell } from "@/components/PlayShell";
@@ -21,7 +21,7 @@ const SIGN_NAMES = { right: "Mniejsze niż", equal: "Równe", left: "Większe ni
 
 /**
  * The game view of a "Kto ma więcej" card (PRD US-44, Business Logic "Karty na ekranie"): the rows with their piles and
- * sign fields, three sign buttons and ✓ on the whole screen, with no bar, profile corner, footer or text to read. It
+ * sign fields, three sign buttons, the eraser and ✓ on the whole screen, with no bar, profile corner, footer or text to read. It
  * never prints and saves nothing. The rules live in `src/lib/money/play.ts`; this view keeps the state. The way out
  * (history entry, "Gra trwa. Wyjść?", praise) is the shared `PlayShell`. The piles carry the card's currency, so the
  * view needs only the page's color setting to look like the card on the page.
@@ -116,7 +116,7 @@ export function MoneyPlay({
       }
       controls={
         <div
-          style={{ "--tools": MONEY_SIGNS.length } as CSSProperties}
+          style={{ "--tools": MONEY_SIGNS.length + 1 } as CSSProperties}
           className={cn("flex flex-wrap justify-center gap-2")}
         >
           {MONEY_SIGNS.map((sign, index) => (
@@ -136,6 +136,17 @@ export function MoneyPlay({
               </svg>
             </PaletteButton>
           ))}
+          <PaletteButton
+            label="Gumka"
+            active={playState.tool === "eraser"}
+            used={false}
+            disabled={playState.solved}
+            onPress={() => {
+              setState(tapSign(playState, "eraser"));
+            }}
+          >
+            <Eraser aria-hidden className={cn("text-foreground size-3/5")} />
+          </PaletteButton>
         </div>
       }
       action={

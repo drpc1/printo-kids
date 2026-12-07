@@ -798,7 +798,7 @@ Dodane 2026-11-29 (M-8; framing `context/changes/interactive-cards-sudoku/frame.
 #### Acceptance Criteria
 
 - Przycisk „Rozwiąż na ekranie” stoi obok Drukuj i działa przy pokazanej karcie; gra używa tej karty i ustawień z paska (poziom, waluta, kolory), bez osobnych ustawień.
-- Pole znaku w rzędzie i trzy duże przyciski `<`, `>`, `=` działają na dwa sposoby naraz jak paleta sudoku: znak, potem pola rzędów (stempel), albo pole, potem znak. Ponowne stuknięcie tym samym znakiem czyści pole. Znaków nie ubywa, bo ten sam znak może stać w kilku rzędach.
+- Pole znaku w rzędzie i trzy duże przyciski `<`, `>`, `=` działają na dwa sposoby naraz jak paleta sudoku: znak, potem pola rzędów (stempel), albo pole, potem znak. Ponowne stuknięcie tym samym znakiem czyści pole. Czwarty przycisk to gumka (bez tekstu, jak w sudoku): działa tak samo jak znak, ale czyści: wybrana jako stempel czyści każdy stuknięty rząd, a po stuknięciu rzędu czyści go raz (decyzja 2026-12-07, GitHub 600). Znaków nie ubywa, bo ten sam znak może stać w kilku rzędach.
 - ✓ jest aktywny, gdy w każdym rzędzie jest znak. Sprawdzenie porównuje znaki z odpowiedzią karty (US-23).
 - Kupki i nominały wyglądają jak na papierze, z kolorami, gdy są włączone na pasku; widok nie dodaje tekstu.
 - Strona „Jak to działa” mówi w wierszu karty jednym zdaniem, że można ją rozwiązać na ekranie.
@@ -811,7 +811,7 @@ Dodane 2026-11-29 (M-8; framing `context/changes/interactive-cards-sudoku/frame.
 
 #### Acceptance Criteria
 
-- Stuknięty obrazek dostaje grubą obwódkę w kolorze akcentu (jak zakreślenie na papierze); w rzędzie jest najwyżej jeden zaznaczony, stuknięcie innego przenosi obwódkę, a ponowne stuknięcie tego samego ją zdejmuje.
+- Stuknięty obrazek dostaje grubą obwódkę w kolorze akcentu (jak zakreślenie na papierze); w rzędzie jest najwyżej jeden zaznaczony, stuknięcie innego przenosi obwódkę, a ponowne stuknięcie tego samego ją zdejmuje. Pod planszą jest gumka (przycisk bez tekstu, jak w sudoku): gdy jest wybrana, stuknięcie dowolnego obrazka w rzędzie zdejmuje obwódkę z tego rzędu, a gumka zostaje wybrana, aż dziecko stuknie ją ponownie (decyzja 2026-12-07, GitHub 600).
 - ✓ jest aktywny, gdy w każdym rzędzie jest zaznaczony obrazek. Sprawdzenie porównuje wybory z odpowiedzią karty (US-25).
 - Kolory z paska układają nową kartę jak dotąd (US-26); karta na ekranie jest tą, którą widać na stronie. Karta nie ma „Pokaż rozwiązanie”.
 - Obrazki, rzędy i ich liczba są jak na papierze; pole stuknięcia obejmuje cały obrazek i ma co najmniej 56 px.
@@ -827,6 +827,7 @@ Dodane 2026-11-29 (M-8; framing `context/changes/interactive-cards-sudoku/frame.
 
 - Dziecko przeciąga obrazek w rzędzie palcem albo myszą i wstawia go między inne; pozostałe obrazki przesuwają się, co widać już w trakcie przeciągania (zmiana 2026-12-05, decyzja użytkowniczki po próbie stukania: stuknięcie z kolejnym miejscem nie pozwalało poprawić obrazka w środku rzędu bez utraty następnych). Kolejność obrazków w rzędzie od lewej do prawej jest odpowiedzią dziecka; obrazki zaczynają w kolejności karty. Nie ma kropek, cyfr ani pola odpowiedzi: dziecko nie pisze. Obrazek zostaje w swoim rzędzie; upuszczenie poza rzędem, w tym samym miejscu albo przerwane przeciąganie niczego nie zmienia.
 - Na komputerze działa też klawiatura: strzałki wybierają obrazek, spacja go podnosi i upuszcza, a przy podniesionym strzałki w lewo i w prawo przesuwają go w rzędzie; Enter sprawdza.
+- Gumki nie ma: dziecko nie stawia znaków, tylko ustawia kolejność, a pomyłkę poprawia, przeciągając obrazek na inne miejsce (decyzja 2026-12-07, GitHub 600).
 - ✓ jest aktywny, gdy w każdym rzędzie coś przesunięto i coś zmieniło się od ostatniego sprawdzenia. Sprawdzenie porównuje kolejność w każdym rzędzie z odpowiedzią karty (US-37).
 - Obrazki rzędu pozostają w jednej skali na wspólnej linii dolnej, jak na papierze; kolory z paska nie zmieniają karty (US-38).
 - Wiersz karty na stronie „Jak to działa” wspomina o ekranie.
@@ -854,6 +855,7 @@ Dodane 2026-11-29 (M-8; framing `context/changes/interactive-cards-sudoku/frame.
 #### Acceptance Criteria
 
 - Dziecko stuka obrazek albo jego kropkę, potem cień albo jego kropkę (albo odwrotnie); między kropkami pojawia się gruba kreska w kolorze akcentu. Pierwsze stuknięcie zaznacza kropkę; stuknięcie tej samej kropki zdejmuje zaznaczenie, a innej kropki po tej samej stronie przenosi je. Nie ma przeciągania.
+- Pod planszą jest gumka (przycisk bez tekstu, jak w sudoku). Gdy jest wybrana, stuknięcie kropki z kreską zdejmuje tę kreskę, a stuknięcie kropki bez kreski nic nie robi; gumka zostaje wybrana, aż dziecko stuknie ją ponownie (decyzja 2026-12-07, GitHub 600).
 - Kropka ma najwyżej jedną kreskę. Stuknięcie połączonej kropki, gdy nic nie jest zaznaczone, zdejmuje jej kreskę; kreska do kropki, która już ma kreskę, przejmuje ją (stara kreska znika). Pole stuknięcia to cała połowa rzędu (obrazek albo cień z kropką), co najmniej 56 px (decyzja 2026-12-06, Open Questions 27).
 - Po złym sprawdzeniu złe kreski są bordowe (kolor błędu innych kart), bez pokazania dobrej pary.
 - ✓ jest aktywny, gdy każdy obrazek ma kreskę. Sprawdzenie porównuje pary z odpowiedzią karty (US-41).

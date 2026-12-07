@@ -11,6 +11,7 @@ import {
   pressKey,
   startPlay,
   tapDot,
+  tapEraser,
   type ShadowsDot,
   type ShadowsPlayState,
 } from "./play.ts";
@@ -183,6 +184,46 @@ void describe("checking", () => {
     assert.equal(pressKey(solved, CARD, " "), solved);
     assert.equal(pressKey(solved, CARD, "Backspace"), solved);
     assert.equal(pressKey(solved, CARD, "Enter"), solved);
+  });
+});
+
+void describe("the eraser", () => {
+  void test("starts put down, a tap picks it and another puts it down, dropping a half-made line", () => {
+    assert.equal(startPlay(CARD).eraser, false);
+    const picked = tapEraser(tapDot(startPlay(CARD), picture(0)));
+    assert.equal(picked.eraser, true);
+    assert.equal(picked.selected, null);
+    assert.equal(tapEraser(picked).eraser, false);
+  });
+
+  void test("with the eraser a tap on either end of a line takes the line off and keeps the eraser", () => {
+    const eraser = tapEraser(linked([1, null, 0, null]));
+    const fromPicture = tapDot(eraser, picture(0));
+    assert.deepEqual(fromPicture.links, [null, null, 0, null]);
+    assert.equal(fromPicture.eraser, true);
+    const fromShadow = tapDot(fromPicture, shadow(0));
+    assert.deepEqual(fromShadow.links, [null, null, null, null]);
+    assert.equal(fromShadow.dirty, true);
+  });
+
+  void test("with the eraser a dot without a line is not selected and the state stays as it is", () => {
+    const eraser = tapEraser(startPlay(CARD));
+    assert.equal(tapDot(eraser, picture(1)), eraser);
+    assert.equal(tapDot(eraser, shadow(2)), eraser);
+  });
+
+  void test("erasing a wrong line takes its picture out of wrong", () => {
+    const checked = tapEraser(checkPlay(linked([0, 3, 1, 2]), CARD));
+    const state = tapDot(checked, shadow(1));
+    assert.deepEqual(state.links, [0, 3, null, 2]);
+    assert.deepEqual(state.wrong, [0]);
+    assert.equal(canCheck(state), false);
+  });
+
+  void test("a solved card keeps the eraser put down and takes no eraser tap", () => {
+    const solved = checkPlay(tapEraser(linked()), CARD);
+    assert.equal(solved.eraser, false);
+    assert.equal(tapEraser(solved), solved);
   });
 });
 

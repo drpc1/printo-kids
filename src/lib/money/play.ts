@@ -6,7 +6,8 @@ import type { MoneyAnswer, MoneyCard } from "./rules.ts";
  *
  * Rows are indexed top to bottom. A row holds a sign (`MoneyAnswer`: "right" is "<", "equal" is "=", "left" is ">",
  * the pile on that side being the larger) or `null` while empty. Signs never run out: the same sign may stand in
- * several rows, so the palette has no "used" state and no eraser; tapping the same sign again clears a row.
+ * several rows, so the palette has no "used" state; tapping the same sign again clears a row. The eraser (Gumka) is a stamp like a
+ * sign: a tap on a row clears it.
  */
 
 /** The signs in palette order, left to right: "<", "=", ">". Keys 1–3 and the palette buttons follow it. */
@@ -17,13 +18,16 @@ export function moneySignGlyph(sign: MoneyAnswer): string {
   return sign === "right" ? "<" : sign === "left" ? ">" : "=";
 }
 
+/** A palette entry picked as a stamp: a sign or the eraser. */
+export type MoneyPlayTool = MoneyAnswer | "eraser";
+
 export interface MoneyPlayState {
   /** The child's sign per row, `null` while empty. */
   readonly signs: readonly (MoneyAnswer | null)[];
   /** The row waiting for a sign (row, then sign), also the keyboard cursor. */
   readonly selected: number | null;
   /** The stamp: every tapped row gets it. */
-  readonly tool: MoneyAnswer | null;
+  readonly tool: MoneyPlayTool | null;
   /** True until a check and again after any sign change: the check button waits for a change. */
   readonly dirty: boolean;
   readonly solved: boolean;
@@ -47,7 +51,7 @@ function setSign(state: MoneyPlayState, index: number, value: MoneyAnswer | null
 
 /**
  * A tap on a row. With no stamp the tap selects or unselects the row; with a stamp the row gets that sign, or is
- * cleared when it already holds it.
+ * cleared when it already holds it; the eraser stamp clears the row.
  */
 export function tapRow(state: MoneyPlayState, index: number): MoneyPlayState {
   if (state.solved || index < 0 || index >= state.signs.length) {
@@ -56,19 +60,23 @@ export function tapRow(state: MoneyPlayState, index: number): MoneyPlayState {
   if (state.tool === null) {
     return { ...state, selected: state.selected === index ? null : index };
   }
-  return setSign(state, index, state.signs[index] === state.tool ? null : state.tool);
+  return setSign(state, index, state.tool === "eraser" || state.signs[index] === state.tool ? null : state.tool);
 }
 
 /**
- * A tap on a sign button. With a selected row and no stamp the sign goes into that row once (or clears it when the row
- * already holds it) and the row is unselected. Otherwise the tap turns the stamp on, or off when it is already the stamp.
+ * A tap on a sign button or on the eraser. With a selected row and no stamp the sign goes into that row once (or
+ * clears it when the row already holds it; the eraser clears it) and the row is unselected. Otherwise the tap turns the stamp on, or off when it is already the stamp.
  */
-export function tapSign(state: MoneyPlayState, sign: MoneyAnswer): MoneyPlayState {
+export function tapSign(state: MoneyPlayState, sign: MoneyPlayTool): MoneyPlayState {
   if (state.solved) {
     return state;
   }
   if (state.selected !== null && state.tool === null) {
-    const written = setSign(state, state.selected, state.signs[state.selected] === sign ? null : sign);
+    const written = setSign(
+      state,
+      state.selected,
+      sign === "eraser" || state.signs[state.selected] === sign ? null : sign,
+    );
     return { ...written, selected: null };
   }
   return { ...state, selected: null, tool: state.tool === sign ? null : sign };
