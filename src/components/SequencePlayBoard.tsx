@@ -37,6 +37,9 @@ export const SEQUENCE_SHAPE_NAMES: Record<SequenceShape, string> = {
   serce: "Serce",
   krzyzyk: "Krzyżyk",
   strzalka: "Strzałka",
+  romb: "Romb",
+  ksiezyc: "Księżyc",
+  kropla: "Kropla",
 };
 
 function boardWidth(fieldsPerRow: number): number {
