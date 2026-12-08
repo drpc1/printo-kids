@@ -855,7 +855,7 @@ Dodane 2026-11-29 (M-8; framing `context/changes/interactive-cards-sudoku/frame.
 #### Acceptance Criteria
 
 - Dziecko stuka obrazek albo jego kropkę, potem cień albo jego kropkę (albo odwrotnie); między kropkami pojawia się gruba kreska w kolorze akcentu. Pierwsze stuknięcie zaznacza kropkę; stuknięcie tej samej kropki zdejmuje zaznaczenie, a innej kropki po tej samej stronie przenosi je. Nie ma przeciągania.
-- Pod planszą jest gumka (przycisk bez tekstu, jak w sudoku). Gdy jest wybrana, stuknięcie kropki z kreską zdejmuje tę kreskę, a stuknięcie kropki bez kreski nic nie robi; gumka zostaje wybrana, aż dziecko stuknie ją ponownie (decyzja 2026-12-07, GitHub 600).
+- Pod planszą jest gumka (przycisk bez tekstu, jak w sudoku). Gdy jest wybrana, stuknięcie kropki z kreską zdejmuje tę kreskę, a stuknięcie samej kreski w dowolnym miejscu jej długości (z zapasem na palec) też ją zdejmuje; przy skrzyżowaniu kresek znika ta, do której stuknięcie jest bliżej. Stuknięcie kropki bez kreski zdejmuje najbliższą kreskę, jeśli jest w zasięgu palca; poza zasięgiem żadnej kreski (także puste miejsce) nic nie robi; bez gumki środek kreski nic nie robi. Gumka zostaje wybrana, aż dziecko stuknie ją ponownie (decyzja 2026-12-07, GitHub 600 i 603).
 - Kropka ma najwyżej jedną kreskę. Stuknięcie połączonej kropki, gdy nic nie jest zaznaczone, zdejmuje jej kreskę; kreska do kropki, która już ma kreskę, przejmuje ją (stara kreska znika). Pole stuknięcia to cała połowa rzędu (obrazek albo cień z kropką), co najmniej 56 px (decyzja 2026-12-06, Open Questions 27).
 - Po złym sprawdzeniu złe kreski są bordowe (kolor błędu innych kart), bez pokazania dobrej pary.
 - ✓ jest aktywny, gdy każdy obrazek ma kreskę. Sprawdzenie porównuje pary z odpowiedzią karty (US-41).

@@ -163,6 +163,78 @@ test("the eraser takes a line off from either end, ignores a dot without a line 
   await expect(dot(page, "picture", 0)).toHaveAttribute("data-link", String(answer[0]));
 });
 
+test("the eraser takes a line off where its middle is touched, and without the eraser the middle does nothing", async ({
+  page,
+}) => {
+  await generate(page);
+  await openGame(page);
+  const answer = await readAnswer(page);
+  const eraser = game(page).getByRole("button", { name: "Gumka" });
+
+  /** Taps the middle of the drawn line of `picture`, far from both of its dots. */
+  async function tapMiddle(picture: number): Promise<void> {
+    const box = await line(page, picture).boundingBox();
+    expect(box).not.toBeNull();
+    await page.mouse.click((box?.x ?? 0) + (box?.width ?? 0) / 2, (box?.y ?? 0) + (box?.height ?? 0) / 2);
+  }
+
+  await linkAll(page, [answer[0], answer[1]]);
+
+  // Without the eraser the middle of a line does nothing.
+  await tapMiddle(0);
+  await expect(line(page, 0)).toHaveCount(1);
+  await expect(game(page).locator("[data-selected]")).toHaveCount(0);
+  await expect(game(page).locator("[data-line-hit]")).toHaveCount(0);
+
+  // With it, the middle takes that line off and leaves the other; the eraser stays picked.
+  await eraser.click();
+  await expect(game(page).locator("[data-line-hit]")).toHaveCount(1);
+  await tapMiddle(0);
+  await expect(line(page, 0)).toHaveCount(0);
+  await expect(line(page, 1)).toHaveCount(1);
+  await expect(eraser).toHaveAttribute("aria-pressed", "true");
+  await tapMiddle(1);
+  await expect(game(page).locator("[data-line]")).toHaveCount(0);
+
+  // Put down, the middle layer is gone.
+  await eraser.click();
+  await expect(game(page).locator("[data-line-hit]")).toHaveCount(0);
+});
+
+test("the eraser takes a line off when its tap lands in the field of a dot that has no line", async ({ page }) => {
+  await generate(page);
+  await openGame(page);
+  const pairs = await game(page).locator('[data-dot^="picture-"]').count();
+  const eraser = game(page).getByRole("button", { name: "Gumka" });
+
+  // Picture 0 to the last shadow: a line that runs down across the fields of the shadows between (4 rows or more).
+  await linkAll(page, [pairs - 1]);
+  const box = await line(page, 0).boundingBox();
+  expect(box).not.toBeNull();
+  const x = (box?.x ?? 0) + (box?.width ?? 0) * 0.8;
+  const y = (box?.y ?? 0) + (box?.height ?? 0) * 0.8;
+
+  // The point on the line, 80% of the way, lies in the field of a shadow row that has no line.
+  const covering = await game(page)
+    .locator('[data-dot^="shadow-"]')
+    .evaluateAll(
+      (fields, point) =>
+        fields.findIndex((field) => {
+          const rect = field.getBoundingClientRect();
+          return point.x >= rect.left && point.x <= rect.right && point.y >= rect.top && point.y <= rect.bottom;
+        }),
+      { x, y },
+    );
+  expect(covering).toBeGreaterThanOrEqual(0);
+  expect(covering).not.toBe(pairs - 1);
+
+  // Without the eraser that tap only selects the dot; with it, it takes the line off.
+  await eraser.click();
+  await page.mouse.click(x, y);
+  await expect(line(page, 0)).toHaveCount(0);
+  await expect(game(page).locator("[data-selected]")).toHaveCount(0);
+});
+
 test("✓ waits for every line, a wrong check turns wrong lines burgundy only, a right check praises", async ({
   page,
 }) => {

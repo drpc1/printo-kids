@@ -1,7 +1,8 @@
-import { useMemo } from "react";
+import { useMemo, type MouseEvent } from "react";
 import { PictureInField } from "@/components/ShadowPicture";
 import { answerOf, shadowsCardKey, type ShadowsCard } from "@/lib/shadows/card";
 import { shadowPictureById } from "@/lib/shadows/families";
+import { nearestLinkedPicture, type LineHitGeometry, type LineHitPoint } from "@/lib/shadows/line-hit";
 import { linkedPicture, type ShadowsDot, type ShadowsPlayState, type ShadowsSide } from "@/lib/shadows/play";
 import { cn } from "@/lib/utils";
 
@@ -22,6 +23,8 @@ const DOT_RADIUS = 2.6;
 const LINE_WIDTH = 2.8;
 /** How far the tap field of a half row reaches past its dot towards the middle. */
 const HIT_PAST_DOT = 11;
+/** With the eraser picked, how far from a line a tap still takes it off (GitHub 603). Wider than the line, for a finger. */
+const LINE_HIT_RADIUS = 8;
 
 /** Width over height of the board, so the view can size the board to it (see `PlayShell` `boardAspect`). */
 export function shadowsBoardAspect(pairCount: number): number {
@@ -30,6 +33,23 @@ export function shadowsBoardAspect(pairCount: number): number {
 
 function rowCenter(row: number): number {
   return row * ROW + ROW / 2;
+}
+
+const LINE_HIT_GEOMETRY: LineHitGeometry = {
+  pictureX: PICTURE_DOT_X,
+  shadowX: SHADOW_DOT_X,
+  rowCenter,
+  radius: LINE_HIT_RADIUS,
+};
+
+/** A tap on the board as a point in board units, whatever the size the board is scaled to. */
+function boardPoint(event: MouseEvent<SVGElement>): LineHitPoint | null {
+  const matrix = event.currentTarget.ownerSVGElement?.getScreenCTM();
+  if (matrix === null || matrix === undefined) {
+    return null;
+  }
+  const point = new DOMPoint(event.clientX, event.clientY).matrixTransform(matrix.inverse());
+  return { x: point.x, y: point.y };
 }
 
 function dotX(side: ShadowsSide): number {
@@ -91,6 +111,18 @@ export function ShadowsPlayBoard({
   const pictures = useMemo(() => <BoardPictures card={card} />, [card]);
   const rows = Array.from({ length: pairCount }, (_, row) => row);
   const sides: readonly ShadowsSide[] = ["picture", "shadow"];
+
+  /**
+   * With the eraser picked, a tap that is not on a dot with a line takes off the line nearest to it (within
+   * `LINE_HIT_RADIUS`), so a line goes wherever it is touched. A dot with a line still takes its own line off.
+   */
+  function eraseNearest(event: MouseEvent<SVGElement>): void {
+    const point = boardPoint(event);
+    const picture = point === null ? null : nearestLinkedPicture(state.links, point, LINE_HIT_GEOMETRY);
+    if (picture !== null) {
+      onTap({ side: "picture", row: picture });
+    }
+  }
 
   return (
     <svg
@@ -162,6 +194,17 @@ export function ShadowsPlayBoard({
           pointerEvents="none"
         />
       ) : null}
+      {state.eraser ? (
+        <rect
+          data-line-hit=""
+          x={-MARGIN}
+          y={0}
+          width={WIDTH + 2 * MARGIN}
+          height={height}
+          fill="transparent"
+          onClick={eraseNearest}
+        />
+      ) : null}
       {sides.map((side) =>
         rows.map((row) => {
           const selected = state.selected?.side === side && state.selected.row === row;
@@ -174,7 +217,11 @@ export function ShadowsPlayBoard({
               data-dot={`${side}-${row}`}
               data-link={side === "picture" ? (state.links[row] ?? undefined) : undefined}
               data-answer={side === "picture" ? answer[row] : undefined}
-              onClick={() => {
+              onClick={(event) => {
+                if (state.eraser && linkedPicture(state, { side, row }) === null) {
+                  eraseNearest(event);
+                  return;
+                }
                 onTap({ side, row });
               }}
               className={cn("cursor-pointer")}
