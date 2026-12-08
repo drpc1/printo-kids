@@ -277,5 +277,5 @@ Dyktando i „Skopiuj obrazek” liczą obrys z bitmapy, a limit czasu karty (5 
 
 #### Manual
 
-- [ ] 4.3 impl-review ma werdykt APPROVED
+- [x] 4.3 impl-review ma werdykt APPROVED
 - [ ] 4.4 Użytkowniczka potwierdza wydruk próbny dyktanda z nowym kształtem na stagingu po merge

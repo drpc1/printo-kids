@@ -1,7 +1,7 @@
 ---
 change_id: gh555-dyktando-ksztalty
 title: Dyktando graficzne: nowe kształty w Jedzeniu i Kształtach
-status: implementing
+status: impl_reviewed
 created: 2026-12-07
 updated: 2026-12-08
 archived_at: null
