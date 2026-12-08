@@ -259,21 +259,21 @@ Dyktando i „Skopiuj obrazek” liczą obrys z bitmapy, a limit czasu karty (5 
 
 #### Automated
 
-- [x] 3.1 Testy przechodzą: `npm test`
-- [x] 3.2 Lint przechodzi: `npm run lint`
-- [x] 3.3 Typy przechodzą: `npx astro check`
+- [x] 3.1 Testy przechodzą: `npm test` — e1f5fe14
+- [x] 3.2 Lint przechodzi: `npm run lint` — e1f5fe14
+- [x] 3.3 Typy przechodzą: `npx astro check` — e1f5fe14
 
 #### Manual
 
-- [x] 3.4 Dyktando w kategoriach Jedzenie i Kształty losuje nowe kształty na każdym poziomie, a karta mieści się na A4
-- [x] 3.5 „Skopiuj obrazek” pokazuje nowe kształty w kolorach
+- [x] 3.4 Dyktando w kategoriach Jedzenie i Kształty losuje nowe kształty na każdym poziomie, a karta mieści się na A4 — e1f5fe14
+- [x] 3.5 „Skopiuj obrazek” pokazuje nowe kształty w kolorach — e1f5fe14
 
 ### Phase 4: Dokumenty i weryfikacja
 
 #### Automated
 
-- [ ] 4.1 Pakiet przechodzi: lint, depcruise, test, astro check, build
-- [ ] 4.2 E2E Chromium przechodzi dla dyktanda i „Skopiuj obrazek”
+- [x] 4.1 Pakiet przechodzi: lint, depcruise, test, astro check, build
+- [x] 4.2 E2E Chromium przechodzi dla dyktanda i „Skopiuj obrazek”
 
 #### Manual
 
