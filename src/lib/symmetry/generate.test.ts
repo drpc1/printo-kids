@@ -23,7 +23,7 @@ const LEVELS_WITH_TEMPLATES: readonly SymmetryLevel[] = SYMMETRY_LEVELS;
  * and the gingerbread man has a fixed mouth. They are exempt from the part-count and distinct-silhouette checks below;
  * their variant sets must still draw different colored cells. The approved Zima mockup (seasons-objects-characters,
  * 2026-11-23) adds the hat (stripes and cuff colors), the igloo (a blue door frame) and the scarf (stripes). The
- * approved Wiosna mockup (seasons-spring-objects, 2026-12-05) adds the Easter egg: one silhouette part with 40 patterns, and (2026-12-06, seasons-spring-more-objects) the daffodil: two parts whose variants differ mostly in cup color and leaves.
+ * approved Wiosna mockup (seasons-spring-objects, 2026-12-05) adds the Easter egg: one silhouette part with 40 patterns, and (2026-12-06, seasons-spring-more-objects) the daffodil: two parts whose variants differ mostly in cup color and leaves. The croissant (gh555-dyktando-ksztalty, 2026-12-08) has two parts (top and tip), too few for the 7 lat rule of three.
  */
 const COLOR_VARIANT_OBJECTS = new Set([
   "bombka",
@@ -36,6 +36,7 @@ const COLOR_VARIANT_OBJECTS = new Set([
   "stokrotka",
   "ul",
   "zonkil",
+  "rogalik",
 ]);
 const FIXED_PART_OBJECTS = new Set(["piernik"]);
 

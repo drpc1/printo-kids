@@ -248,25 +248,25 @@ Dyktando i „Skopiuj obrazek” liczą obrys z bitmapy, a limit czasu karty (5 
 
 #### Automated
 
-- [x] 2.1 Skrypt sprawdzający przechodzi dla rogalika (symetria, nonogram, dyktando, trzy rozmiary)
-- [x] 2.2 Podglądy PNG rogalika powstają bez błędu
+- [x] 2.1 Skrypt sprawdzający przechodzi dla rogalika (symetria, nonogram, dyktando, trzy rozmiary) — bf59a710
+- [x] 2.2 Podglądy PNG rogalika powstają bez błędu — bf59a710
 
 #### Manual
 
-- [x] 2.3 Użytkowniczka zatwierdziła wygląd szablonu rogalika (albo zrezygnowała z niego)
+- [x] 2.3 Użytkowniczka zatwierdziła wygląd szablonu rogalika (albo zrezygnowała z niego) — bf59a710
 
 ### Phase 3: Kod
 
 #### Automated
 
-- [ ] 3.1 Testy przechodzą: `npm test`
-- [ ] 3.2 Lint przechodzi: `npm run lint`
-- [ ] 3.3 Typy przechodzą: `npx astro check`
+- [x] 3.1 Testy przechodzą: `npm test`
+- [x] 3.2 Lint przechodzi: `npm run lint`
+- [x] 3.3 Typy przechodzą: `npx astro check`
 
 #### Manual
 
-- [ ] 3.4 Dyktando w kategoriach Jedzenie i Kształty losuje nowe kształty na każdym poziomie, a karta mieści się na A4
-- [ ] 3.5 „Skopiuj obrazek” pokazuje nowe kształty w kolorach
+- [x] 3.4 Dyktando w kategoriach Jedzenie i Kształty losuje nowe kształty na każdym poziomie, a karta mieści się na A4
+- [x] 3.5 „Skopiuj obrazek” pokazuje nowe kształty w kolorach
 
 ### Phase 4: Dokumenty i weryfikacja
 
