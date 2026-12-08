@@ -14,3 +14,7 @@ GitHub 555, punkt A. Dyktando graficzne ma za mało kształtów bez osi symetrii
 ## Decyzje z makiety (2026-12-08)
 
 Użytkowniczka zatwierdziła wszystkie 13 kształtów na narysowanych poziomach (`shapes-colored.json`): kukurydza i puzzel bez poziomu łatwego. Rogalik jest symetryczny lewo–prawo, więc w teście kształtów w kodzie (Faza 2) potrzebuje jawnego wyjątku od „odbicie to inny obrys” (lista `SYMMETRIC_OK` jak w `check-shapes.mts`). Arbuz ma subtelną asymetrię (jedna kratka skórki w prawym dolnym rogu), bez wyjątku.
+
+## Decyzje z makiety rogalika (2026-12-08)
+
+Użytkowniczka zatwierdziła szablon rogalika (czarna sylwetka; kolory zostają pomarańczowe z brązowymi prążkami i końcami, dodatkowa czekolada odrzucona). Rozmiary: half4 (9 zestawów), half6 (12), half9 (9, sierp z zagiętymi końcami); mały rozmiar wygląda bardziej jak dzwon, ale został zatwierdzony. Nonogram rogalika jest kruchy: cienkie nogi przy szerokim zagłębieniu psują jedno rozwiązanie, więc każda zmiana rysunku musi przejść `check-rogalik.mts`. Rogalik z dyktanda (`shapes-colored.json`) zostaje tylko zapisem makiety i nie trafia do `DICTATION_SHAPES`.

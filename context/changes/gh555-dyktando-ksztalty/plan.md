@@ -237,23 +237,23 @@ Dyktando i „Skopiuj obrazek” liczą obrys z bitmapy, a limit czasu karty (5 
 
 #### Automated
 
-- [x] 1.1 Skrypt sprawdzający przechodzi dla każdego narysowanego kształtu i poziomu (zwykły i odbity)
-- [x] 1.2 Podglądy PNG powstają bez błędu
+- [x] 1.1 Skrypt sprawdzający przechodzi dla każdego narysowanego kształtu i poziomu (zwykły i odbity) — 2d4e3a5f
+- [x] 1.2 Podglądy PNG powstają bez błędu — 2d4e3a5f
 
 #### Manual
 
-- [x] 1.3 Użytkowniczka wybrała z podglądów zatwierdzone kształty i poziomy
+- [x] 1.3 Użytkowniczka wybrała z podglądów zatwierdzone kształty i poziomy — 2d4e3a5f
 
 ### Phase 2: Makieta rogalika jako szablonu symetrii
 
 #### Automated
 
-- [ ] 2.1 Skrypt sprawdzający przechodzi dla rogalika (symetria, nonogram, dyktando, trzy rozmiary)
-- [ ] 2.2 Podglądy PNG rogalika powstają bez błędu
+- [x] 2.1 Skrypt sprawdzający przechodzi dla rogalika (symetria, nonogram, dyktando, trzy rozmiary)
+- [x] 2.2 Podglądy PNG rogalika powstają bez błędu
 
 #### Manual
 
-- [ ] 2.3 Użytkowniczka zatwierdziła wygląd szablonu rogalika (albo zrezygnowała z niego)
+- [x] 2.3 Użytkowniczka zatwierdziła wygląd szablonu rogalika (albo zrezygnowała z niego)
 
 ### Phase 3: Kod
 
