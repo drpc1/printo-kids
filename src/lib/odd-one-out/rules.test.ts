@@ -56,13 +56,13 @@ void describe("oddOneOutRowProblems: good rows", () => {
   });
 
   void test("category rule: one fruit among four animals", () => {
-    const items = [icon("kot"), icon("jablko"), icon("ryba"), icon("ptak"), icon("zolw")];
+    const items = [icon("kot"), icon("truskawka"), icon("ryba"), icon("kaczka"), icon("zolw")];
     assert.deepEqual(oddOneOutRowProblems(row("category", 1, ...items), false), []);
   });
 
   void test("category rule: sizes in pairs are a distractor, not an answer", () => {
     // Two small, three big: no size stands alone.
-    const items = [icon("kot"), icon("ryba", "small"), icon("ptak"), icon("jablko", "small"), icon("zolw")];
+    const items = [icon("kot"), icon("ryba", "small"), icon("kaczka"), icon("truskawka", "small"), icon("zolw")];
     assert.deepEqual(oddOneOutRowProblems(row("category", 3, ...items), false), []);
   });
 
@@ -142,19 +142,19 @@ void describe("oddOneOutRowProblems: bad rows", () => {
   });
 
   void test("an unknown icon id", () => {
-    const items = [icon("kot"), icon("ryba"), icon("ptak"), icon("nie ma")];
+    const items = [icon("kot"), icon("ryba"), icon("kaczka"), icon("nie ma")];
     assert.ok(oddOneOutRowProblems(row("category", 3, ...items), false).includes("item-kind"));
   });
 
   void test("a category row where two icons are from the other category", () => {
-    const items = [icon("kot"), icon("ryba"), icon("ptak"), icon("jablko"), icon("banan")];
+    const items = [icon("kot"), icon("ryba"), icon("kaczka"), icon("truskawka"), icon("banan")];
     const problems = oddOneOutRowProblems(row("category", 3, ...items), false);
     assert.ok(problems.includes("category-row"));
     assert.ok(problems.includes("ambiguous-row"));
   });
 
   void test("a category row that repeats an icon", () => {
-    const items = [icon("kot"), icon("kot", "small"), icon("ryba"), icon("jablko")];
+    const items = [icon("kot"), icon("kot", "small"), icon("ryba"), icon("truskawka")];
     assert.ok(oddOneOutRowProblems(row("category", 3, ...items), false).includes("category-row"));
   });
 
@@ -289,7 +289,7 @@ void describe("oddOneOutRowProblems: edges the generator relies on", () => {
 
   void test("an icon is one picture: a group of icons, an unknown icon or an icon with a crayon is the wrong kind of item", () => {
     const group: OddItem = { shape: null, icon: "kot", size: "big", count: 2, crayon: null };
-    const items = [icon("kot"), icon("ryba"), icon("ptak"), icon("jablko")];
+    const items = [icon("kot"), icon("ryba"), icon("kaczka"), icon("truskawka")];
     assert.ok(oddOneOutRowProblems(row("category", 3, ...[group, ...items.slice(1)]), false).includes("item-kind"));
     assert.ok(
       oddOneOutRowProblems(row("category", 3, ...[icon("no-such-icon"), ...items.slice(1)]), false).includes(
@@ -302,7 +302,7 @@ void describe("oddOneOutRowProblems: edges the generator relies on", () => {
 
   void test("a category row of shapes is refused, and a shape row with an icon in it is refused", () => {
     assert.ok(oddOneOutRowProblems(row("category", 3, ...circles()), false).includes("category-row"));
-    const mixed = [icon("kot"), icon("ryba"), icon("ptak"), shape("heart")];
+    const mixed = [icon("kot"), icon("ryba"), icon("kaczka"), shape("heart")];
     assert.ok(oddOneOutRowProblems(row("category", 3, ...mixed), false).includes("category-row"));
     assert.ok(
       oddOneOutRowProblems(row("shape", 3, ...[icon("kot"), ...circles().slice(1)]), false).includes("item-kind"),

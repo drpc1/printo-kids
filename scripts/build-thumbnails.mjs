@@ -649,7 +649,7 @@ function oddFigure(figure) {
       return `<polygon points="${figure.points.map((point) => point.join(",")).join(" ")}" fill="${color}"/>`;
     case "path":
       return figure.strokeWidth === undefined
-        ? `<path d="${figure.d}" fill="${color}"/>`
+        ? `<path d="${figure.d}" fill="${color}" fill-rule="evenodd"/>`
         : `<path d="${figure.d}" fill="none" stroke="${color}" stroke-width="${figure.strokeWidth}" stroke-linecap="round" stroke-linejoin="round"/>`;
     case "line":
       return `<line x1="${figure.x1}" y1="${figure.y1}" x2="${figure.x2}" y2="${figure.y2}" stroke="${color}" stroke-width="${figure.strokeWidth}" stroke-linecap="round"/>`;

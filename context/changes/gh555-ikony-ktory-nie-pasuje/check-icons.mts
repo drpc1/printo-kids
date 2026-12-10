@@ -101,7 +101,9 @@ async function thinLoss(icon: Traced): Promise<number> {
   return ink === 0 ? 0 : ((ink - kept) / ink) * 100;
 }
 
-const existing = new Set(ICONS.map((i) => i.id));
+// The 25 icons of the catalog before this change (the new ones are in ICONS now, so ICONS cannot be the reference).
+const existing = new Set(["kot", "ryba", "ptak", "zolw", "krolik", "jablko", "gruszka", "marchewka", "lody", "banan", "drzewo", "choinka", "kwiat", "grzyb", "lisc", "rakieta", "auto", "samolot", "lodka", "ufo", "domek", "wieza", "namiot", "latarnia", "wiezowiec"]);
+void ICONS;
 const seen = new Set<string>();
 const rows: string[] = [];
 const warnings: string[] = [];

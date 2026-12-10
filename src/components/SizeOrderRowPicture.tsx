@@ -57,7 +57,7 @@ function Figure({ figure, ink }: { figure: IconFigure; ink: string }) {
       );
     case "path":
       return figure.strokeWidth === undefined ? (
-        <path d={figure.d} fill={color} />
+        <path d={figure.d} fill={color} fillRule="evenodd" />
       ) : (
         <path
           d={figure.d}

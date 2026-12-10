@@ -200,23 +200,23 @@ Brak danych zapisanych po stronie użytkownika: ikony nie trafiają do profilu a
 
 #### Automated
 
-- [x] 1.1 Śledzenie i sprawdzenia przechodzą
-- [x] 1.2 Podglądy powstają
+- [x] 1.1 Śledzenie i sprawdzenia przechodzą — 2e32aeda
+- [x] 1.2 Podglądy powstają — 2e32aeda
 
 #### Manual
 
-- [x] 1.3 Użytkowniczka ocenia arkusze i wiersze 15 mm w kolorze i w czerni i zatwierdza
-- [x] 1.4 Użytkowniczka wskazuje, które 6 dzisiejszych ikon zastępują zamienniki
+- [x] 1.3 Użytkowniczka ocenia arkusze i wiersze 15 mm w kolorze i w czerni i zatwierdza — 2e32aeda
+- [x] 1.4 Użytkowniczka wskazuje, które 6 dzisiejszych ikon zastępują zamienniki — 2e32aeda
 
 ### Phase 2: Kod
 
 #### Automated
 
-- [ ] 2.1 Testy przechodzą
-- [ ] 2.2 Lint
-- [ ] 2.3 Typy
-- [ ] 2.4 Zależności
-- [ ] 2.5 Build
+- [x] 2.1 Testy przechodzą
+- [x] 2.2 Lint
+- [x] 2.3 Typy
+- [x] 2.4 Zależności
+- [x] 2.5 Build
 
 #### Manual
 

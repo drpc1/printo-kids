@@ -143,7 +143,7 @@ function Figure({ figure, colors }: { figure: IconFigure; colors: boolean }) {
       return <polygon points={figure.points.map((point) => point.join(",")).join(" ")} fill={color} />;
     case "path":
       return figure.strokeWidth === undefined ? (
-        <path d={figure.d} fill={color} />
+        <path d={figure.d} fill={color} fillRule="evenodd" />
       ) : (
         <path
           d={figure.d}
