@@ -1,10 +1,10 @@
 ---
 change_id: stryker-m8-on-screen
 title: Stryker dla gry na ekranie (S-59)
-status: new
+status: archived
 created: 2026-12-07
-updated: 2026-12-07
-archived_at: null
+updated: 2026-12-10
+archived_at: 2026-12-10T22:11:56Z
 ---
 
 ## Notes
