@@ -422,13 +422,8 @@ const SPECS: Spec[] = [
     src: { file: "kosmos.jpg", column: 1 },
     allowed: ["blue", "gray"],
   },
-  { id: "rower", name: "rower", category: "kosmos", src: { file: "kosmos.jpg", column: 2 },
-    allowed: ["red", "gray"],
-    edit: (g) => {
-      // Thicken the frame, the handlebar and the saddle (everything red) so they survive 15 mm.
-      g.paint(g.dilate(g.mask("red"), 3), "red", "empty");
-    },
-  },
+  // rower: the user approved the version without thickening (a thicker frame was tried and rejected).
+  { id: "rower", name: "rower", category: "kosmos", src: { file: "kosmos.jpg", column: 2 }, allowed: ["red", "gray"] },
   {
     id: "planeta",
     name: "planeta",

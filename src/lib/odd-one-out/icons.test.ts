@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import path from "node:path";
 import { describe, test } from "node:test";
+import { fileURLToPath } from "node:url";
 import {
   ICON_BOX,
   ICON_CATEGORIES,
@@ -12,6 +14,8 @@ import {
   type IconFigure,
 } from "./icons.ts";
 import { ODD_ONE_OUT_LEVELS } from "./levels.ts";
+
+const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../..");
 
 /** The coordinates a figure certainly reaches (rotation included). Curves of a path are checked at their end points. */
 function reach(figure: IconFigure): { x: number; y: number }[] {
@@ -183,13 +187,13 @@ void describe("ICONS", () => {
     );
     assert.ok(withHoles.length > 0);
     for (const file of ["src/components/OddOneOutPicture.tsx", "src/components/SizeOrderRowPicture.tsx"]) {
-      const filled = readFileSync(file, "utf8")
+      const filled = readFileSync(path.join(repoRoot, file), "utf8")
         .split("\n")
         .filter((row) => row.includes("<path d={figure.d} fill={color}"));
       assert.equal(filled.length, 1, file);
       assert.ok(filled[0].includes(`fillRule="evenodd"`), file);
     }
-    const thumbnails = readFileSync("scripts/build-thumbnails.mjs", "utf8")
+    const thumbnails = readFileSync(path.join(repoRoot, "scripts/build-thumbnails.mjs"), "utf8")
       .split("\n")
       .filter((row) => row.includes('<path d="${figure.d}" fill="${color}"'));
     assert.equal(thumbnails.length, 1);

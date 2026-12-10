@@ -18,7 +18,7 @@ export type IconShape =
   | { kind: "ellipse"; cx: number; cy: number; rx: number; ry: number; rotate?: number; tone: IconTone }
   | { kind: "rect"; x: number; y: number; width: number; height: number; rx?: number; rotate?: number; tone: IconTone }
   | { kind: "polygon"; points: readonly IconPoint[]; tone: IconTone }
-  /** Filled outline (drawn even-odd, so a sub-path inside another is a hole), or a stroked line set when `strokeWidth` is given. Absolute M, L, Q, C, A and Z only. */
+  /** Filled outline (drawn even-odd, so a sub-path inside another is a hole), or a stroked line set when `strokeWidth` is given. Absolute M, L, Q, C, A and Z only; a filled sub-path may be left open (the fill closes it). */
   | { kind: "path"; d: string; strokeWidth?: number; tone: IconTone }
   | { kind: "line"; x1: number; y1: number; x2: number; y2: number; strokeWidth: number; tone: IconTone };
 

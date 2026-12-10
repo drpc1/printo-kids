@@ -1,7 +1,7 @@
 ---
 change_id: gh555-ikony-ktory-nie-pasuje
 title: „Który nie pasuje”: nowe ikony kategorii
-status: implemented
+status: impl_reviewed
 created: 2026-12-08
 updated: 2026-12-10
 archived_at: null
