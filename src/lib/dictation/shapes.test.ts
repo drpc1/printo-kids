@@ -222,6 +222,32 @@ void describe("the approved shapes", () => {
     }
   });
 
+  void test("Jedzenie and Kształty have the approved shapes on the levels they are drawn for; the croissant is a symmetry template, not a dictation shape", () => {
+    const food = ["banan", "pizza", "hot-dog", "kukurydza", "arbuz", "rozek-z-lodami"];
+    const figures = ["blyskawica", "strzalka", "puzzel", "bumerang", "dymek", "lisc"];
+    const withoutEasy = new Set(["kukurydza", "puzzel"]);
+
+    for (const [category, wanted] of [
+      ["jedzenie", food],
+      ["ksztalty", figures],
+    ] as const) {
+      for (const level of DICTATION_LEVELS) {
+        const present = dictationShapesFor(level.id, category).map((shape) => shape.id);
+        for (const id of wanted) {
+          assert.equal(present.includes(id), !(level.id === "lat5" && withoutEasy.has(id)), `${id} at ${level.id}`);
+        }
+        assert.ok(present.length >= (level.id === "lat5" ? 5 : 6), `${category} at ${level.id}`);
+      }
+      for (const id of wanted) {
+        const shape = DICTATION_SHAPES.find((candidate) => candidate.id === id);
+        assert.ok(shape, id);
+        assert.deepEqual(shape.categories, [category], id);
+        assert.equal(shape.onCopyDrawing, true, id);
+      }
+    }
+    assert.ok(!DICTATION_SHAPES.some((shape) => shape.id === "rogalik"));
+  });
+
   void test("each shape sits in the approved category", () => {
     const categoryOf = (id: string): readonly string[] | undefined =>
       DICTATION_SHAPES.find((shape) => shape.id === id)?.categories;
