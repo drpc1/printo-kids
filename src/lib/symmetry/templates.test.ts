@@ -114,6 +114,15 @@ void describe("template catalog", () => {
     }
   });
 
+  void test("the croissant is in Jedzenie in every size", () => {
+    for (const { levelId } of SIZES) {
+      assert.ok(
+        symmetryTemplatesFor(levelId, "jedzenie").some((template) => template.id === "rogalik"),
+        `${levelId} rogalik`,
+      );
+    }
+  });
+
   void test("Kształty has the same figures in every size and the circle is as tall as it is wide", () => {
     const idsOf = (levelId: SymmetryLevelId): string[] =>
       symmetryTemplatesFor(levelId, "ksztalty")

@@ -131,6 +131,24 @@ void describe("generateDictationCard", () => {
     }
   });
 
+  void test("many draws in Jedzenie and Kształty reach several different outlines on every level", () => {
+    for (const category of ["jedzenie", "ksztalty"] as const) {
+      for (const level of DICTATION_LEVELS) {
+        const random = seeded(33);
+        const keys = new Set<string>();
+        let previousKey: string | null = null;
+        for (let index = 0; index < 200; index += 1) {
+          const card = generateDictationCard(random, previousKey, level, category);
+          assert.ok(card, `${category} ${level.id}`);
+          keys.add(card.key);
+          previousKey = card.key;
+        }
+
+        assert.ok(keys.size >= 5, `${category} ${level.id} drew only ${keys.size} outlines`);
+      }
+    }
+  });
+
   void test("the same random gives the same card", () => {
     assert.deepEqual(cardAt(seeded(5)), cardAt(seeded(5)));
   });

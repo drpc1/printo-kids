@@ -754,8 +754,78 @@ const LOLLIPOP_9: SymmetryTemplate = {
   ],
 };
 
+// Croissant: wide and low like the car and the bus. Drawn for the approved mockup (context/changes/gh555-dyktando-ksztalty/rogalik-mockup.json, 2026-12-08).
+
+const ROGALIK_4: SymmetryTemplate = {
+  id: "rogalik",
+  width: 4,
+  height: 8,
+  holeColor: null,
+  categories: ["jedzenie"],
+  base: drawing(["..oo", ".ono", "oooo", "ono."], 1),
+  parts: [
+    {
+      id: "top",
+      variants: [drawing([]), drawing(["...o"]), drawing(["..oo"])],
+    },
+    {
+      id: "tip",
+      variants: [drawing(["oo..", ".n.."], 5), drawing(["oo..", "on..", ".n.."], 5), drawing([".n.."], 5)],
+    },
+  ],
+};
+
+const ROGALIK_6: SymmetryTemplate = {
+  id: "rogalik",
+  width: 6,
+  height: 10,
+  holeColor: null,
+  categories: ["jedzenie"],
+  base: drawing(["...ooo", "..onoo", ".oonoo", "onoono", "ooooo."], 1),
+  parts: [
+    {
+      id: "top",
+      variants: [drawing([]), drawing([".....o"]), drawing(["....oo"]), drawing(["...ooo"])],
+    },
+    {
+      id: "tip",
+      variants: [
+        drawing(["oooo..", "oooo..", ".onn.."], 6),
+        drawing(["oooo..", "oooo..", ".ooo..", ".onn.."], 6),
+        drawing([".onn.."], 6),
+      ],
+    },
+  ],
+};
+
+const ROGALIK_9: SymmetryTemplate = {
+  id: "rogalik",
+  width: 9,
+  height: 13,
+  holeColor: null,
+  categories: ["jedzenie"],
+  base: drawing(
+    [".....oooo", "...ooonoo", "..ooonooo", ".oononooo", "ooonooooo", "oonoooo..", "oonooo...", "ooooo...."],
+    1,
+  ),
+  parts: [
+    {
+      id: "top",
+      variants: [drawing([]), drawing([".......oo"]), drawing(["......ooo"])],
+    },
+    {
+      id: "tip",
+      variants: [
+        drawing([".oooo....", "..ooo....", "...nn...."], 9),
+        drawing([".oooo....", "..ooo....", "..ooo....", "...nn...."], 9),
+        drawing([".oooo....", ".onn....."], 9),
+      ],
+    },
+  ],
+};
+
 export const JEDZENIE: SymmetryObjectSizes = {
-  half4: [STRAWBERRY_4, CUPCAKE_4, PEAR_4, CARROT_4, PINEAPPLE_4, LOLLIPOP_4],
-  half6: [STRAWBERRY, CUPCAKE_6, PEAR_6, CARROT_6, PINEAPPLE_6, LOLLIPOP_6],
-  half9: [STRAWBERRY_7, CUPCAKE_9, PEAR_9, CARROT_9, PINEAPPLE_9, LOLLIPOP_9],
+  half4: [STRAWBERRY_4, CUPCAKE_4, PEAR_4, CARROT_4, PINEAPPLE_4, LOLLIPOP_4, ROGALIK_4],
+  half6: [STRAWBERRY, CUPCAKE_6, PEAR_6, CARROT_6, PINEAPPLE_6, LOLLIPOP_6, ROGALIK_6],
+  half9: [STRAWBERRY_7, CUPCAKE_9, PEAR_9, CARROT_9, PINEAPPLE_9, LOLLIPOP_9, ROGALIK_9],
 };
