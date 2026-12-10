@@ -212,11 +212,11 @@ Brak danych zapisanych po stronie użytkownika: ikony nie trafiają do profilu a
 
 #### Automated
 
-- [x] 2.1 Testy przechodzą
-- [x] 2.2 Lint
-- [x] 2.3 Typy
-- [x] 2.4 Zależności
-- [x] 2.5 Build
+- [x] 2.1 Testy przechodzą — b13ce4fe
+- [x] 2.2 Lint — b13ce4fe
+- [x] 2.3 Typy — b13ce4fe
+- [x] 2.4 Zależności — b13ce4fe
+- [x] 2.5 Build — b13ce4fe
 
 #### Manual
 
@@ -226,7 +226,7 @@ Brak danych zapisanych po stronie użytkownika: ikony nie trafiają do profilu a
 
 #### Automated
 
-- [ ] 3.1 Wszystkie bramki
+- [x] 3.1 Wszystkie bramki
 - [ ] 3.2 E2E (Chromium)
 
 #### Manual
