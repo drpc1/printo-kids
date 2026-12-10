@@ -3,7 +3,7 @@ project: PrintoKids
 version: 1
 status: draft
 created: 2026-09-27
-updated: 2026-12-07
+updated: 2026-12-10
 prd_version: 8
 main_goal: quality
 top_blocker: decisions
@@ -50,7 +50,7 @@ Rodzic przedszkolaka wyczerpał darmowe karty o właściwej skali trudności, a 
 | S-64 | sequences-on-screen          | Dziecko wstawia kształty z palety i liczby z paska liczb w puste pola ciągów i sprawdza ✓                                            | S-61                     | US-47, FR-057                  | done     |
 | S-65 | shadows-on-screen            | Dziecko łączy stuknięciem obrazek z jego cieniem i sprawdza ✓                                                                        | S-61                     | US-48, FR-058                  | done     |
 | S-66 | interactive-tag              | Rodzic widzi w katalogu tag „Interaktywna” i chip „Interaktywne” oraz czyta o grze na ekranie w „Jak to działa”                      | S-56                     | FR-059                         | done     |
-| S-59 | stryker-m8-on-screen         | Zespół ma logikę gry na ekranie (sudoku i pięć kart) sprawdzoną mutacjami Strykera na zakresie z ryzykiem                            | S-56, S-57, S-61 … S-65  | FR-053 … FR-058                | proposed |
+| S-59 | stryker-m8-on-screen         | Zespół ma logikę gry na ekranie (sudoku i pięć kart) sprawdzoną mutacjami Strykera na zakresie z ryzykiem                            | S-56, S-57, S-61 … S-65  | FR-053 … FR-058                | done     |
 | S-60 | test-plan-m8                 | Zespół ma test-plan.md zgodny ze stanem po M-8                                                                                       | S-56 … S-59, S-61 … S-66 | US-43 … US-48, FR-053 … FR-059 | proposed |
 
 ## Streams
@@ -145,7 +145,7 @@ Brak. Strona sudoku, generator z jedynym rozwiązaniem, kształty i postacie ju�
 - **Unknowns:**
   - Który zakres dostaje Strykera? Rozstrzyga się po S-56, według ryzyk z test-plan.md; zakres wąski, bez ścigania 100%. — Owner: team. Block: no.
 - **Risk:** Po S-57, żeby objąć ostateczne zachowanie po złym sprawdzeniu; cel „jakość” trzyma go w kamieniu, a nie w „Po tym kamieniu”.
-- **Status:** proposed
+- **Status:** done
 
 ### S-60: Test plan po M-8
 
@@ -289,6 +289,7 @@ Kolorowanki oraz działania na liczbach z dopiskiem waluty zostają poza tą lis
 
 ## Done
 
+- **S-59: Zespół ma logikę gry na ekranie (sudoku i pięć kart) sprawdzoną mutacjami Strykera na wąskich zakresach, z ocalałymi mutantami przejrzanymi pojedynczo.** — Archived 2026-12-10 → `context/archive/2026-12-07-stryker-m8-on-screen/`. Lesson: —.
 - **S-65: Dziecko łączy stuknięciem kropkę obrazka z kropką jego cienia i sprawdza ✓.** — Archived 2026-12-07 → `context/archive/2026-12-04-shadows-on-screen/`. Lesson: —.
 - **S-66: Rodzic widzi w katalogu tag „Interaktywna”, zawęża katalog przełącznikiem „Interaktywne karty” (zastąpił chip) i czyta o grze na ekranie w „Jak to działa”.** — Archived 2026-12-07 → `context/archive/2026-12-04-interactive-tag/`. Lesson: —.
 - **S-57: Dziecko po złym sprawdzeniu widzi złe pola w ciągłej bordowej ramce (`--destructive`), bez dobrej odpowiedzi.** — Closed 2026-12-07 without new code: shipped in `context/archive/2026-12-06-wrong-mark-destructive/` (GH 558) after PRD Open Questions 23 was decided. Lesson: —.
