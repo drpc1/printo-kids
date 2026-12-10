@@ -226,7 +226,7 @@ Brak danych zapisanych po stronie użytkownika: ikony nie trafiają do profilu a
 
 #### Automated
 
-- [x] 3.1 Wszystkie bramki
+- [x] 3.1 Wszystkie bramki — 24bb6a77
 - [ ] 3.2 E2E (Chromium)
 
 #### Manual
