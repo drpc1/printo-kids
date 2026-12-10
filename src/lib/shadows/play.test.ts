@@ -281,3 +281,41 @@ void describe("the keyboard", () => {
     assert.equal(pressKey(linked(), CARD, "Enter").solved, true);
   });
 });
+
+void describe("edges the mutation run pointed at", () => {
+  void test("a fresh game has no wrong pictures and the eraser is down", () => {
+    const state = startPlay(CARD);
+    assert.deepEqual(state.wrong, []);
+    assert.equal(state.eraser, false);
+  });
+
+  void test("a picture and the shadow in the same row are different dots, and another dot on the same side takes the selection", () => {
+    const line = taps(startPlay(CARD), picture(2), shadow(2));
+    assert.deepEqual(line.links, [null, null, 2, null], "same row, other side: a line, not an unselect");
+    assert.equal(line.selected, null);
+
+    const moved = taps(startPlay(CARD), picture(2), picture(3));
+    assert.deepEqual(moved.selected, picture(3));
+    const movedShadow = taps(startPlay(CARD), shadow(0), shadow(1));
+    assert.deepEqual(movedShadow.selected, shadow(1));
+  });
+
+  void test("Backspace and Delete take the cursor's line off, other keys do not", () => {
+    const at = { ...linked([1, null, null, null]), cursor: picture(0) };
+    assert.deepEqual(pressKey(at, CARD, "Backspace").links, [null, null, null, null]);
+    assert.deepEqual(pressKey(at, CARD, "Delete").links, [null, null, null, null]);
+    for (const key of ["x", "a", "0", "Escape", ""]) {
+      assert.equal(pressKey(at, CARD, key), at, `key "${key}"`);
+    }
+  });
+
+  void test("a solved card is no longer dirty and has nothing selected, no cursor and no eraser", () => {
+    const ready = { ...linked(), selected: picture(0), cursor: picture(0), eraser: true };
+    const solved = checkPlay(ready, CARD);
+    assert.equal(solved.solved, true);
+    assert.equal(solved.dirty, false);
+    assert.equal(solved.selected, null);
+    assert.equal(solved.cursor, null);
+    assert.equal(solved.eraser, false);
+  });
+});
