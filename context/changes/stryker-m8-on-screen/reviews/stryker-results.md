@@ -76,3 +76,20 @@ Ocalałe 4, bez asercji:
 
 - `play.ts:154` (`state.selected === null`): bez zaznaczonego pola `selectedNumberStrip` zwraca `null`, więc dalszy warunek zatrzymuje stuknięcie tak samo (równoważny).
 - `play.ts:215` (trzy mutanty regexu cyfry): `"11"`, `"a1"` i `"0"` dają pozycję poza paletą albo paskiem, więc `value === undefined` zwraca stan bez zmian (równoważne).
+
+## „Cienie” (`src/lib/shadows/play.ts`)
+
+Powtórzenie: `npm run mutate:on-screen-shadows` (config `stryker/on-screen-shadows.config.json`, testy `src/lib/shadows/play.test.ts`; ok. 3 min). To zakres logiki gry (`play.ts`), nie generatora z `stryker/shadows.config.json`.
+
+| Przebieg                | Wynik  | Ubite | Ocalałe |
+| ----------------------- | ------ | ----- | ------- |
+| 1 (2026-12-10)          | 95,65% | 220   | 10      |
+| 2 (po 4 nowych testach) | 98,26% | 226   | 4       |
+
+Dopisane testy: świeża gra (`wrong`, `eraser`), obrazek i cień w tym samym rzędzie to różne kropki (kreska, nie odznaczenie) a inna kropka po tej samej stronie przenosi zaznaczenie, Backspace i Delete zdejmują kreskę kursora a inne klawisze nie, rozwiązana karta ma `dirty: false`, bez zaznaczenia, kursora i gumki.
+
+Ocalałe 4, bez asercji:
+
+- `play.ts:49` (`a !== null` w `sameDot`): `selected` jest tu zawsze niepuste (równoważny).
+- `play.ts:73` (kreska do tego samego cienia): niedostępne z gry, bo obrazek z kreską traci ją przy stuknięciu zamiast dostać drugą (równoważny).
+- `play.ts:77` (`shadow === null`): przy pełnej planszy, po której jest sprawdzenie, `indexOf(null)` nie znajduje nic (równoważny).
