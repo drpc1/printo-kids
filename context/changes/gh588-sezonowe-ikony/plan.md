@@ -207,11 +207,11 @@ PRD, glosariusz i pełna weryfikacja.
 
 #### Automated
 
-- [ ] 3.1 Testy
-- [ ] 3.2 Lint
-- [ ] 3.3 Typy (`astro check`)
-- [ ] 3.4 Zależności (depcruise)
-- [ ] 3.5 Build
+- [x] 3.1 Testy
+- [x] 3.2 Lint
+- [x] 3.3 Typy (`astro check`)
+- [x] 3.4 Zależności (depcruise)
+- [x] 3.5 Build
 
 #### Manual
 
