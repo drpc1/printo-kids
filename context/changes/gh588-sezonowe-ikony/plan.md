@@ -193,11 +193,11 @@ PRD, glosariusz i pełna weryfikacja.
 
 #### Automated
 
-- [ ] 2.1 Testy przechodzą
-- [ ] 2.2 Lint
-- [ ] 2.3 Typy (`astro check`)
-- [ ] 2.4 Zależności (depcruise)
-- [ ] 2.5 Build
+- [x] 2.1 Testy przechodzą
+- [x] 2.2 Lint
+- [x] 2.3 Typy (`astro check`)
+- [x] 2.4 Zależności (depcruise)
+- [x] 2.5 Build
 
 #### Manual
 
