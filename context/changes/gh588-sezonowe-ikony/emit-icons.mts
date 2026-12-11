@@ -10,6 +10,12 @@ interface Traced {
   figures: Record<string, unknown>[];
 }
 const dir = import.meta.dirname;
+
+// Guard: the icons are already in the catalog, running this again would append them twice.
+const { ICONS } = await import("../../../src/lib/odd-one-out/icons.ts");
+if (ICONS.some((icon: { id: string }) => icon.id === "tulipan")) {
+  throw new Error("emit-icons: the 16 icons are already in the catalog; do not run this again");
+}
 const root = nodePath.resolve(dir, "../../..");
 const icons = JSON.parse(fs.readFileSync(nodePath.join(dir, "icons-traced.json"), "utf8")) as Traced[];
 

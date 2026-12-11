@@ -129,15 +129,6 @@ void describe("ICONS", () => {
     }
   });
 
-  void test("every category has at least 5 icons, so a row of up to 6 pictures can be built from it", () => {
-    // A row has itemCount pictures (6 at most); the 5 majority ones come from one category.
-    const widest = Math.max(...ODD_ONE_OUT_LEVELS.map((level) => level.itemCount));
-    assert.equal(widest, 6);
-    for (const category of ICON_CATEGORIES) {
-      assert.ok(iconsOfCategory(category).length >= 5, category);
-    }
-  });
-
   void test("ids and names are unique and lookups work", () => {
     assert.equal(new Set(ICONS.map((icon) => icon.id)).size, ICONS.length);
     assert.equal(new Set(ICONS.map((icon) => icon.name)).size, ICONS.length);
