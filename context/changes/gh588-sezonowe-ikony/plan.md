@@ -181,13 +181,13 @@ PRD, glosariusz i pełna weryfikacja.
 
 #### Automated
 
-- [x] 1.1 Śledzenie i sprawdzenia przechodzą
-- [x] 1.2 Podglądy powstają
+- [x] 1.1 Śledzenie i sprawdzenia przechodzą — 476fa42d
+- [x] 1.2 Podglądy powstają — 476fa42d
 
 #### Manual
 
-- [x] 1.3 Użytkowniczka dostarcza arkusze i zatwierdza podglądy
-- [x] 1.4 Użytkowniczka wskazuje ikony Ubrań (co najmniej 5)
+- [x] 1.3 Użytkowniczka dostarcza arkusze i zatwierdza podglądy — 476fa42d
+- [x] 1.4 Użytkowniczka wskazuje ikony Ubrań (co najmniej 5) — 476fa42d
 
 ### Phase 2: Kod
 
