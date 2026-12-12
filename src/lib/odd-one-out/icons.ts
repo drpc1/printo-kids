@@ -8,13 +8,21 @@ import { BUDOWLE_ICONS } from "./icons/budowle.ts";
 import { JEDZENIE_ICONS } from "./icons/jedzenie.ts";
 import { KOSMOS_ICONS } from "./icons/kosmos.ts";
 import { PRZYRODA_ICONS } from "./icons/przyroda.ts";
+import { UBRANIA_ICONS } from "./icons/ubrania.ts";
 import { ZWIERZETA_ICONS } from "./icons/zwierzeta.ts";
 import type { Icon, IconCategory } from "./icons/types.ts";
 
 export { ICON_BOX, ICON_CRAYONS } from "./icons/types.ts";
 export type { Icon, IconCategory, IconCrayon, IconFigure, IconPoint, IconShape, IconTone } from "./icons/types.ts";
 
-export const ICON_CATEGORIES: readonly IconCategory[] = ["zwierzeta", "jedzenie", "przyroda", "kosmos", "budowle"];
+export const ICON_CATEGORIES: readonly IconCategory[] = [
+  "zwierzeta",
+  "jedzenie",
+  "przyroda",
+  "kosmos",
+  "budowle",
+  "ubrania",
+];
 
 export const ICON_CATEGORY_NAMES: Record<IconCategory, string> = {
   zwierzeta: "Zwierzęta",
@@ -22,6 +30,7 @@ export const ICON_CATEGORY_NAMES: Record<IconCategory, string> = {
   przyroda: "Przyroda",
   kosmos: "Kosmos i maszyny",
   budowle: "Domy i budowle",
+  ubrania: "Ubrania",
 };
 
 /** Every icon, category by category in `ICON_CATEGORIES` order (the hand-drawn ones of a category before the traced ones). */
@@ -31,6 +40,7 @@ export const ICONS: readonly Icon[] = [
   ...PRZYRODA_ICONS,
   ...KOSMOS_ICONS,
   ...BUDOWLE_ICONS,
+  ...UBRANIA_ICONS,
 ];
 
 export function iconById(id: string): Icon | undefined {

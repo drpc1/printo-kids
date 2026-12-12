@@ -1,5 +1,5 @@
 /** Types and constants of the icon catalog; the category files in this folder and `../icons.ts` import them from here. */
-export type IconCategory = "zwierzeta" | "jedzenie" | "przyroda" | "kosmos" | "budowle";
+export type IconCategory = "zwierzeta" | "jedzenie" | "przyroda" | "kosmos" | "budowle" | "ubrania";
 
 export type IconTone = "ink" | "paper";
 

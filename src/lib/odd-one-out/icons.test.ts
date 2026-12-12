@@ -79,29 +79,37 @@ function reach(figure: IconFigure): { x: number; y: number }[] {
 }
 
 void describe("ICONS", () => {
-  void test("five categories with 9, 8, 7, 10 and 10 icons, 44 in all", () => {
-    assert.equal(ICONS.length, 44);
-    const counts: Record<string, number> = { zwierzeta: 9, jedzenie: 8, przyroda: 7, kosmos: 10, budowle: 10 };
+  void test("six categories with 12, 9, 10, 10, 11 and 8 icons, 60 in all", () => {
+    assert.equal(ICONS.length, 60);
+    const counts: Record<string, number> = {
+      zwierzeta: 12,
+      jedzenie: 9,
+      przyroda: 10,
+      kosmos: 10,
+      budowle: 11,
+      ubrania: 8,
+    };
     for (const category of ICON_CATEGORIES) {
       assert.equal(iconsOfCategory(category).length, counts[category], category);
       assert.ok(ICON_CATEGORY_NAMES[category].length > 0);
     }
     assert.deepEqual(
       ICON_CATEGORIES.map((category) => ICON_CATEGORY_NAMES[category]),
-      ["Zwierzęta", "Jedzenie", "Przyroda", "Kosmos i maszyny", "Domy i budowle"],
+      ["Zwierzęta", "Jedzenie", "Przyroda", "Kosmos i maszyny", "Domy i budowle", "Ubrania"],
     );
   });
 
-  void test("the six replaced icons are gone and the 25 traced ones are in the catalog", () => {
+  void test("the six replaced icons are gone and the 25 traced and 16 seasonal ones are in the catalog", () => {
     for (const id of ["ptak", "jablko", "gruszka", "lisc", "grzyb", "kwiat"]) {
       assert.equal(iconById(id), undefined, id);
     }
     const traced = {
-      zwierzeta: ["kaczka", "pies", "krowa", "slon", "pszczola"],
-      jedzenie: ["truskawka", "arbuz", "ser", "babeczka", "pizza"],
-      przyroda: ["szyszka", "zoladz", "slonecznik", "stokrotka", "chmura"],
+      zwierzeta: ["kaczka", "pies", "krowa", "slon", "pszczola", "biedronka", "bocian", "pingwin"],
+      jedzenie: ["truskawka", "arbuz", "ser", "babeczka", "pizza", "pisanka"],
+      przyroda: ["szyszka", "zoladz", "slonecznik", "stokrotka", "chmura", "tulipan", "balwanek", "platek"],
       kosmos: ["traktor", "ciezarowka", "rower", "planeta", "autobus"],
-      budowle: ["kosciol", "wiatrak", "zamek", "pagoda", "blok"],
+      budowle: ["kosciol", "wiatrak", "zamek", "pagoda", "blok", "iglo"],
+      ubrania: ["czapka", "rekawiczka", "szalik", "but", "kalosze", "kurtka", "sukienka", "skarpetka"],
     };
     for (const [category, ids] of Object.entries(traced)) {
       for (const id of ids) {
