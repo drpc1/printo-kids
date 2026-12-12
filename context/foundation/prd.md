@@ -811,7 +811,7 @@ Dodane 2026-11-29 (M-8; framing `context/changes/interactive-cards-sudoku/frame.
 
 #### Acceptance Criteria
 
-- Stuknięty obrazek dostaje grubą obwódkę w kolorze akcentu (jak zakreślenie na papierze); w rzędzie jest najwyżej jeden zaznaczony, stuknięcie innego przenosi obwódkę, a ponowne stuknięcie tego samego ją zdejmuje. Pod planszą jest gumka (przycisk bez tekstu, jak w sudoku): gdy jest wybrana, stuknięcie dowolnego obrazka w rzędzie zdejmuje obwódkę z tego rzędu, a gumka zostaje wybrana, aż dziecko stuknie ją ponownie (decyzja 2026-12-07, GitHub 600).
+- Stuknięty obrazek dostaje grubą obwódkę w kolorze akcentu (jak zakreślenie na papierze); w rzędzie jest najwyżej jeden zaznaczony, stuknięcie innego przenosi obwódkę, a ponowne stuknięcie tego samego ją zdejmuje. Gumki nie ma: pomyłkę poprawia ponowne stuknięcie zaznaczonego obrazka (decyzja 2026-12-12, GitHub 613).
 - ✓ jest aktywny, gdy w każdym rzędzie jest zaznaczony obrazek. Sprawdzenie porównuje wybory z odpowiedzią karty (US-25).
 - Kolory z paska układają nową kartę jak dotąd (US-26); karta na ekranie jest tą, którą widać na stronie. Karta nie ma „Pokaż rozwiązanie”.
 - Obrazki, rzędy i ich liczba są jak na papierze; pole stuknięcia obejmuje cały obrazek i ma co najmniej 56 px.
