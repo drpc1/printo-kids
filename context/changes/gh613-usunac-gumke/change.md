@@ -1,7 +1,7 @@
 ---
 change_id: gh613-usunac-gumke
 title: Usunąć gumkę z widoku gry karty „Który nie pasuje”
-status: new
+status: impl_reviewed
 created: 2026-12-12
 updated: 2026-12-12
 archived_at: null
