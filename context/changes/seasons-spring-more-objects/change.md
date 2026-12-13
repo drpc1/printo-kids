@@ -1,9 +1,9 @@
 ---
 change_id: seasons-spring-more-objects
 title: Więcej wiosennych obiektów: żonkil, jaskółka i kurczak
-status: implemented
+status: impl_reviewed
 created: 2026-12-06
-updated: 2026-12-06
+updated: 2026-12-13
 archived_at: null
 ---
 
