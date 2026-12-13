@@ -1,10 +1,10 @@
 ---
 change_id: seasons-spring-objects
 title: Kategoria „Wiosna” z obiektami na kartach i rysunkami do „Cieni”
-status: impl_reviewed
+status: archived
 created: 2026-12-05
-updated: 2026-12-05
-archived_at: null
+updated: 2026-12-13
+archived_at: 2026-12-13T21:46:20Z
 ---
 
 ## Notes

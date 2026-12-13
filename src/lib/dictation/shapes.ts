@@ -738,7 +738,7 @@ const MITTEN: DictationShape = {
   },
 };
 
-/** Drawn for the approved Wiosna mockup (context/changes/seasons-spring-objects/shapes-colored.json). */
+/** Drawn for the approved Wiosna mockup (context/archive/2026-12-05-seasons-spring-objects/shapes-colored.json). */
 const STORK: DictationShape = {
   id: "bocian",
   categories: ["wiosna", "zwierzeta"],
@@ -800,7 +800,7 @@ const STORK: DictationShape = {
   },
 };
 
-/** Drawn for the approved Wiosna mockup (context/changes/seasons-spring-objects/shapes-colored.json). */
+/** Drawn for the approved Wiosna mockup (context/archive/2026-12-05-seasons-spring-objects/shapes-colored.json). */
 const WATERING_CAN: DictationShape = {
   id: "konewka",
   categories: ["wiosna"],
