@@ -1,6 +1,6 @@
 import { drawing, type SymmetryObjectSizes, type SymmetryTemplate } from "../template-format.ts";
 
-// Wiosna. Drawn from the approved mockup (context/changes/seasons-spring-objects/mockup-drawings.json, approved
+// Wiosna. Drawn from the approved mockup (context/archive/2026-12-05-seasons-spring-objects/mockup-drawings.json, approved
 // 2026-12-05): the first variant of every part gives the mockup picture. Half sizes as in the other catalog files:
 // 4 by 12 (4 lat), 6 by 15 (5 and 6 lat), 9 by 24 (7 lat). The tulip and the ladybird stay in przyroda.ts and
 // zwierzeta.ts with both categories. The category has a date window (see OBJECT_CATEGORIES).

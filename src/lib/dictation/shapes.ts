@@ -738,7 +738,7 @@ const MITTEN: DictationShape = {
   },
 };
 
-/** Drawn for the approved Wiosna mockup (context/changes/seasons-spring-objects/shapes-colored.json). */
+/** Drawn for the approved Wiosna mockup (context/archive/2026-12-05-seasons-spring-objects/shapes-colored.json). */
 const STORK: DictationShape = {
   id: "bocian",
   categories: ["wiosna", "zwierzeta"],
@@ -800,7 +800,7 @@ const STORK: DictationShape = {
   },
 };
 
-/** Drawn for the approved Wiosna mockup (context/changes/seasons-spring-objects/shapes-colored.json). */
+/** Drawn for the approved Wiosna mockup (context/archive/2026-12-05-seasons-spring-objects/shapes-colored.json). */
 const WATERING_CAN: DictationShape = {
   id: "konewka",
   categories: ["wiosna"],
@@ -860,7 +860,7 @@ const WATERING_CAN: DictationShape = {
   },
 };
 
-/** Drawn for the approved mockup (context/changes/seasons-spring-more-objects/shapes-colored.json, 2026-12-06). */
+/** Drawn for the approved mockup (context/archive/2026-12-06-seasons-spring-more-objects/shapes-colored.json, 2026-12-06). */
 const SWALLOW: DictationShape = {
   id: "jaskolka",
   categories: ["wiosna", "zwierzeta"],
@@ -923,7 +923,7 @@ const SWALLOW: DictationShape = {
   },
 };
 
-/** Drawn for the approved mockup (context/changes/seasons-spring-more-objects/shapes-colored.json, 2026-12-06). */
+/** Drawn for the approved mockup (context/archive/2026-12-06-seasons-spring-more-objects/shapes-colored.json, 2026-12-06). */
 const CHICK: DictationShape = {
   id: "kurczak",
   categories: ["wiosna", "zwierzeta"],
