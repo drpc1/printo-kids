@@ -116,7 +116,9 @@ void describe("every variant of every classic level", () => {
       const elapsed = cpuClock() - started;
       t.diagnostic(`${size.id}: ${passing} of ${variants.length} variants have one solution, ${elapsed.toFixed(0)} ms`);
       assert.ok(passing >= 1, `no ${size.id} variant passes`);
-      assert.ok(MUTATION_RUN || elapsed < 15000, `${size.id} took ${elapsed} ms`);
+      // This walks every variant of the catalog, not one card. With Lato (gh563, 1023 hard variants) it takes ~9 s of
+      // CPU alone and ~15.5 s next to the other test files on Windows, so the budget leaves room for both.
+      assert.ok(MUTATION_RUN || elapsed < 25000, `${size.id} took ${elapsed} ms`);
     });
   }
 

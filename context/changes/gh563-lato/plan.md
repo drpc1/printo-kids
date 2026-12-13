@@ -301,23 +301,23 @@ Brak migracji danych: zapamiętane kategorie czytają się z tablicy kategorii; 
 
 #### Automated
 
-- [x] 1.1 Sprawdzenia makiety przechodzą
-- [x] 1.2 Podglądy powstają
+- [x] 1.1 Sprawdzenia makiety przechodzą — 5d7720fb
+- [x] 1.2 Podglądy powstają — 5d7720fb
 
 #### Manual
 
-- [x] 1.3 Użytkowniczka ocenia podglądy obiektów i kształtów
-- [x] 1.4 Użytkowniczka dostaje prompty L1–L5 i dostarcza arkusze
+- [x] 1.3 Użytkowniczka ocenia podglądy obiektów i kształtów — 5d7720fb
+- [x] 1.4 Użytkowniczka dostaje prompty L1–L5 i dostarcza arkusze — 5d7720fb
 
 ### Phase 2: Kategoria Lato i obiekty szablonów
 
 #### Automated
 
-- [ ] 2.1 Testy
-- [ ] 2.2 Lint
-- [ ] 2.3 Typy
-- [ ] 2.4 Zależności
-- [ ] 2.5 Build
+- [x] 2.1 Testy
+- [x] 2.2 Lint
+- [x] 2.3 Typy
+- [x] 2.4 Zależności
+- [x] 2.5 Build
 
 #### Manual
 
