@@ -355,10 +355,10 @@ Brak migracji danych: zapamiętane kategorie czytają się z tablicy kategorii; 
 
 #### Automated
 
-- [x] 5.1 Lint i format
-- [x] 5.2 Testy
-- [x] 5.3 Build
+- [x] 5.1 Lint i format — 3d0db0eb
+- [x] 5.2 Testy — 3d0db0eb
+- [x] 5.3 Build — 3d0db0eb
 
 #### Manual
 
-- [x] 5.4 Użytkowniczka akceptuje dokumentację
+- [x] 5.4 Użytkowniczka akceptuje dokumentację — 3d0db0eb
