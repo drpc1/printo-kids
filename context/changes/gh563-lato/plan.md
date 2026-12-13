@@ -328,10 +328,10 @@ Brak migracji danych: zapamiętane kategorie czytają się z tablicy kategorii; 
 
 #### Automated
 
-- [x] 3.1 Testy
-- [x] 3.2 Lint
-- [x] 3.3 Typy
-- [x] 3.4 Build
+- [x] 3.1 Testy — 8f6488e6
+- [x] 3.2 Lint — 8f6488e6
+- [x] 3.3 Typy — 8f6488e6
+- [x] 3.4 Build — 8f6488e6
 
 #### Manual
 
@@ -355,10 +355,10 @@ Brak migracji danych: zapamiętane kategorie czytają się z tablicy kategorii; 
 
 #### Automated
 
-- [ ] 5.1 Lint i format
-- [ ] 5.2 Testy
-- [ ] 5.3 Build
+- [x] 5.1 Lint i format
+- [x] 5.2 Testy
+- [x] 5.3 Build
 
 #### Manual
 
-- [ ] 5.4 Użytkowniczka akceptuje dokumentację
+- [x] 5.4 Użytkowniczka akceptuje dokumentację
