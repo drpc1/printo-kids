@@ -168,6 +168,28 @@ const FAMILY_SHEETS = [
     whiten: true,
     floor: 0.025,
   },
+  // lato (GitHub 563, zmiana gh563-cienie): arkusze Gemini 4×2, context/changes/gh563-cienie/arkusze/
+  {
+    family: "lato-plaza",
+    label: "lato na plaży",
+    file: "lato-L1.jpg",
+    drop: [3],
+    cuts: [],
+    whiten: true,
+    floor: 0.025,
+  },
+  { family: "owoce-lata", label: "owoce lata", file: "lato-L2.jpg", drop: [], cuts: [], whiten: true, floor: 0.025 },
+  {
+    family: "letnie-rzeczy",
+    label: "letnie rzeczy",
+    file: "lato-L3.jpg",
+    drop: [],
+    cuts: [],
+    whiten: true,
+    floor: 0.025,
+  },
+  { family: "kapelusze", label: "kapelusze", file: "lato-L4.jpg", drop: [], cuts: [], whiten: true, floor: 0.025 },
+  { family: "kraby", label: "kraby", file: "lato-L5.jpg", drop: [], cuts: [], whiten: true, floor: 0.025 },
 ];
 const ONLY = process.env.ONLY?.split(","); // tylko te rodziny; dane idą wtedy do pliku OUT (do wklejenia do pliku danych)
 const SHEETS = (GROUP === "pozy" ? POSE_SHEETS : FAMILY_SHEETS).filter(
