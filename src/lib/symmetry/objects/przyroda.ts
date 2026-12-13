@@ -377,7 +377,7 @@ const CACTUS_4: SymmetryTemplate = {
   width: 4,
   height: 12,
   holeColor: "yellow",
-  categories: ["przyroda"],
+  categories: ["przyroda", "lato"],
   base: drawing([
     "....", // 0 flower (part)
     "..gg", // 1
@@ -409,7 +409,7 @@ const CACTUS_6: SymmetryTemplate = {
   width: 6,
   height: 15,
   holeColor: "yellow",
-  categories: ["przyroda"],
+  categories: ["przyroda", "lato"],
   base: drawing([
     "......", // 0 flower (part)
     "......", // 1
@@ -444,7 +444,7 @@ const CACTUS_9: SymmetryTemplate = {
   width: 9,
   height: 24,
   holeColor: "yellow",
-  categories: ["przyroda"],
+  categories: ["przyroda", "lato"],
   base: drawing([
     ".........", // 0 flower (part)
     ".........", // 1
@@ -495,7 +495,7 @@ const SUNFLOWER_4: SymmetryTemplate = {
   width: 4,
   height: 12,
   holeColor: "brown",
-  categories: ["przyroda"],
+  categories: ["przyroda", "lato"],
   base: drawing([
     "....", // 0 tips (part)
     ".yyy", // 1
@@ -534,7 +534,7 @@ const SUNFLOWER_6: SymmetryTemplate = {
   width: 6,
   height: 15,
   holeColor: "brown",
-  categories: ["przyroda"],
+  categories: ["przyroda", "lato"],
   base: drawing([
     "......", // 0 tips (part)
     ".yyyyy", // 1
@@ -576,7 +576,7 @@ const SUNFLOWER_9: SymmetryTemplate = {
   width: 9,
   height: 24,
   holeColor: "brown",
-  categories: ["przyroda"],
+  categories: ["przyroda", "lato"],
   base: drawing([
     ".........", // 0 tips (part)
     "..yyyyyyy", // 1

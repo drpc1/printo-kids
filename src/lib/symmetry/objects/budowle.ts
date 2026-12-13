@@ -244,7 +244,7 @@ const LIGHTHOUSE_4: SymmetryTemplate = {
   width: 4,
   height: 12,
   holeColor: "yellow",
-  categories: ["budowle"],
+  categories: ["budowle", "lato"],
   base: drawing([
     "...r", // 0
     "..rr", // 1
@@ -279,7 +279,7 @@ const LIGHTHOUSE_6: SymmetryTemplate = {
   width: 6,
   height: 15,
   holeColor: "yellow",
-  categories: ["budowle"],
+  categories: ["budowle", "lato"],
   base: drawing([
     "......", // 0 roof (part)
     "......", // 1
@@ -318,7 +318,7 @@ const LIGHTHOUSE_9: SymmetryTemplate = {
   width: 9,
   height: 22,
   holeColor: "yellow",
-  categories: ["budowle"],
+  categories: ["budowle", "lato"],
   base: drawing([
     ".........", // 0 roof (part)
     ".........", // 1

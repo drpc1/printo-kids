@@ -85,6 +85,31 @@ void describe("generateCopyDrawingCard", () => {
     assert.ok(!houses.has("klucz-poziomy"));
   });
 
+  void test("Lato draws only its shapes, the summer ones among them, and the bucket not on the easy level", () => {
+    for (const level of COPY_DRAWING_LEVELS) {
+      const random = mulberry32(9);
+      const shapeIds = new Set<string>();
+      let previous: string | null = null;
+      for (let count = 0; count < 600; count += 1) {
+        const card = generateCopyDrawingCard(random, previous, level, "lato");
+        assert.ok(card !== null);
+        if (card.picture.kind === "shape") {
+          shapeIds.add(card.picture.shapeId);
+        }
+        previous = card.key;
+      }
+      const allowed = new Set(dictationShapesFor(level.dictationLevel, "lato").map((shape) => shape.id));
+      assert.ok(
+        [...shapeIds].every((id) => allowed.has(id)),
+        level.id,
+      );
+      for (const id of ["zaglowka", "flaming", "krab"]) {
+        assert.ok(shapeIds.has(id), `${id} at ${level.id}`);
+      }
+      assert.equal(shapeIds.has("wiaderko"), level.dictationLevel !== "lat5", `wiaderko at ${level.id}`);
+    }
+  });
+
   void test("every object has the same chance: the i-th of the pool is drawn when random falls in its i-th share", () => {
     for (const level of COPY_DRAWING_LEVELS) {
       const templates = symmetryTemplatesFor(level.size.templateLevel, "wszystkie");

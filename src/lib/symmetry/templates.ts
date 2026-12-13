@@ -3,6 +3,7 @@ import { BUDOWLE } from "./objects/budowle.ts";
 import { JEDZENIE } from "./objects/jedzenie.ts";
 import { KOSMOS } from "./objects/kosmos.ts";
 import { KSZTALTY } from "./objects/ksztalty.ts";
+import { LATO } from "./objects/lato.ts";
 import { PRZYRODA } from "./objects/przyroda.ts";
 import { WIOSNA } from "./objects/wiosna.ts";
 import { ZIMA } from "./objects/zima.ts";
@@ -49,6 +50,7 @@ const CATALOG: readonly SymmetryObjectSizes[] = [
   BOZE_NARODZENIE,
   ZIMA,
   WIOSNA,
+  LATO,
 ];
 
 /** Drawn as the left half of a 12-column grid: 6 columns, and column 5 touches the axis. Used by 5 and 6 lat. */

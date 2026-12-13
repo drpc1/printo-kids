@@ -10,7 +10,7 @@ const STRAWBERRY: SymmetryTemplate = {
   width: 6,
   height: 15,
   holeColor: "yellow",
-  categories: ["jedzenie"],
+  categories: ["jedzenie", "lato"],
   base: drawing([
     "......", // 0 leaves (part)
     "......", // 1
@@ -54,7 +54,7 @@ const STRAWBERRY_4: SymmetryTemplate = {
   width: 4,
   height: 12,
   holeColor: "yellow",
-  categories: ["jedzenie"],
+  categories: ["jedzenie", "lato"],
   base: drawing([
     "....", // 0 leaves (part)
     "....", // 1
@@ -91,7 +91,7 @@ const STRAWBERRY_7: SymmetryTemplate = {
   width: 9,
   height: 24,
   holeColor: "yellow",
-  categories: ["jedzenie"],
+  categories: ["jedzenie", "lato"],
   base: drawing([
     ".........", // 0 leaves (part)
     ".........", // 1
@@ -541,7 +541,7 @@ const PINEAPPLE_4: SymmetryTemplate = {
   width: 4,
   height: 12,
   holeColor: "brown",
-  categories: ["jedzenie"],
+  categories: ["jedzenie", "lato"],
   base: drawing([
     "....", // 0 crown (part)
     "....", // 1
@@ -576,7 +576,7 @@ const PINEAPPLE_6: SymmetryTemplate = {
   width: 6,
   height: 15,
   holeColor: "brown",
-  categories: ["jedzenie"],
+  categories: ["jedzenie", "lato"],
   base: drawing([
     "......", // 0 crown (part)
     "......", // 1
@@ -614,7 +614,7 @@ const PINEAPPLE_9: SymmetryTemplate = {
   width: 9,
   height: 23,
   holeColor: "brown",
-  categories: ["jedzenie"],
+  categories: ["jedzenie", "lato"],
   base: drawing([
     ".........", // 0 crown (part)
     ".........", // 1

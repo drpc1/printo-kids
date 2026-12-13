@@ -1,0 +1,217 @@
+{
+  "zaglowka": {
+    "name": "żaglówka",
+    "categories": ["lato", "kosmos"],
+    "levels": {
+      "lat5": {
+        "rows": [
+          "...n....",
+          "...nb...",
+          "...nbb..",
+          "...nbbb.",
+          "...nbbbb",
+          "...nbbbb",
+          "rrrrrrrr",
+          ".rrrrrr.",
+          "..rrrr.."
+        ]
+      },
+      "lat6": {
+        "rows": [
+          "...n........",
+          "...nb.......",
+          "...nbb......",
+          "...nbbb.....",
+          "...nbbbb....",
+          "...nbbbbb...",
+          "...nbbbbbb..",
+          "...nbbbbbbb.",
+          "...nbbbbbbbb",
+          "...nbbbbbbbb",
+          "...nbbbbbbbb",
+          "rrrrrrrrrrrr",
+          ".rrrrrrrrrr.",
+          "..rrrrrrrr..",
+          "...rrrrrr..."
+        ]
+      },
+      "lat7": {
+        "rows": [
+          ".....n............",
+          ".....nb...........",
+          ".....nbb..........",
+          ".....nbbb.........",
+          ".....nbbb.........",
+          ".....nbbbb........",
+          ".....nbbbbb.......",
+          ".....nbbbbb.......",
+          ".....nbbbbbb......",
+          ".....nbbbbbbb.....",
+          ".....nbbbbbbbb....",
+          ".....nbbbbbbbb....",
+          ".....nbbbbbbbbb...",
+          ".....nbbbbbbbbbb..",
+          ".....nbbbbbbbbbb..",
+          ".....nbbbbbbbbbbb.",
+          ".....nbbbbbbbbbbbb",
+          ".....nbbbbbbbbbbbb",
+          ".....nbbbbbbbbbbbb",
+          "rrrrrrrrrrrrrrrrrr",
+          ".rrrrrrrrrrrrrrrr.",
+          "...rrrrrrrrrrrr...",
+          ".....rrrrrrrr....."
+        ]
+      }
+    }
+  },
+  "wiaderko": {
+    "name": "wiaderko z łopatką",
+    "categories": ["lato"],
+    "levels": {
+      "lat6": {
+        "rows": [
+          "...kkk..nnnn",
+          "..kk.kk..nn.",
+          "..k...k..nn.",
+          "bbbbbbbbbnn.",
+          ".yyyyyyy.nn.",
+          ".rrrrrrryyyy",
+          ".rrrrrrryyyy",
+          "..rrrrr.yyyy",
+          "..rrrrr.yyyy",
+          "..rrrrr..yy."
+        ]
+      },
+      "lat7": {
+        "rows": [
+          "....kkkk..........",
+          "...kkkkkk.........",
+          "..kkk..kkk........",
+          "..kk....kk..nnnn..",
+          "..kk....kk...nn...",
+          "bbbbbbbbbbbb.nn...",
+          ".rrrrrrrrrr..nn...",
+          ".yyyyyyyyyy..nn...",
+          ".rrrrrrrrrryyyyyy.",
+          ".rrrrrrrrrryyyyyy.",
+          ".rrrrrrrrrryyyyyy.",
+          "..rrrrrrrr.yyyyyy.",
+          "..rrrrrrrr..yyyy..",
+          "..rrrrrrrr...yy...",
+          "..rrrrrrrr........"
+        ]
+      }
+    }
+  },
+  "flaming": {
+    "name": "flaming",
+    "categories": ["lato", "zwierzeta"],
+    "levels": {
+      "lat5": {
+        "rows": [
+          "...rrr..",
+          "...rkryy",
+          "...rr..k",
+          "..rr....",
+          "..rr....",
+          "...rr...",
+          ".rrrrrr.",
+          "rrrrrrr.",
+          ".rrrrr..",
+          "....rr..",
+          "....rr..",
+          "...rrrr."
+        ]
+      },
+      "lat6": {
+        "rows": [
+          ".....rrr....",
+          "....rrkryy..",
+          "....rr...kk.",
+          "...rr.......",
+          "...rr.......",
+          "....rr......",
+          ".....rr.....",
+          "...rrrrrr...",
+          "rrrrrrrrrr..",
+          ".rrrrrrrrr..",
+          "...rrrrrr...",
+          "...rr.rr....",
+          "....rrrr....",
+          "......rr....",
+          "......rrrr.."
+        ]
+      },
+      "lat7": {
+        "rows": [
+          ".........rrrr.....",
+          "........rrkrryyy..",
+          "........rrrr..kk..",
+          ".......rrr....kk..",
+          "......rrr.........",
+          "......rrr.........",
+          "......rrr.........",
+          ".......rrr........",
+          "........rrr.......",
+          ".........rrr......",
+          "......rrrrrrr.....",
+          "...rrrrrrrrrrr....",
+          "rrrrrrrrrrrrrr....",
+          ".rrrrrrrrrrrrr....",
+          "...rrrrrrrrrr.....",
+          ".....rrrrrrr......",
+          ".....rr..rr.......",
+          "......rr.rr.......",
+          ".......rrrr.......",
+          "........rrr.......",
+          ".........rr.......",
+          ".........rr.......",
+          ".........rr.......",
+          ".........rrrrr...."
+        ]
+      }
+    }
+  },
+  "krab": {
+    "name": "krab",
+    "categories": ["lato", "zwierzeta"],
+    "levels": {
+      "lat5": {
+        "rows": ["r.r.....", "rrr...r.", ".r....r.", ".rrrrrr.", "rrrrrrrr", "rrrrrrrr", "r.r..r.r", "r.r..r.r"]
+      },
+      "lat6": {
+        "rows": [
+          "rr.rr.......",
+          "rrrrr....r.r",
+          ".rrr.....rrr",
+          "..r......r..",
+          ".rrrrrrrrrr.",
+          "rrrrrrrrrrrr",
+          "rrrrrrrrrrrr",
+          "r.r.r..r.r.r",
+          "r.r.r..r.r.r"
+        ]
+      },
+      "lat7": {
+        "rows": [
+          "rr..rr..........",
+          "rr..rr..........",
+          "rrrrrr......rr..",
+          "rrrrrr......rr..",
+          "..rr........rr..",
+          "..rr........rr..",
+          "..rrrrrrrrrrrr..",
+          "..rrrrrrrrrrrr..",
+          "rrrrrrrrrrrrrrrr",
+          "rrrrrrrrrrrrrrrr",
+          "rrrrrrrrrrrrrrrr",
+          "rrrrrrrrrrrrrrrr",
+          "rr..rr....rr..rr",
+          "rr..rr....rr..rr",
+          "rr..rr....rr..rr",
+          "rr..rr....rr..rr"
+        ]
+      }
+    }
+  }
+}

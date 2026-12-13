@@ -40,6 +40,11 @@ export const OBJECT_CATEGORIES = [
     label: "Wiosna",
     window: { from: { month: 3, day: 1 }, to: { month: 5, day: 31 } },
   },
+  {
+    id: "lato",
+    label: "Lato",
+    window: { from: { month: 6, day: 1 }, to: { month: 8, day: 31 } },
+  },
 ] as const satisfies readonly ObjectCategory[];
 
 export type ObjectCategoryId = (typeof OBJECT_CATEGORIES)[number]["id"];
