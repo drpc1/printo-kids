@@ -280,7 +280,7 @@ const TRUCK: DictationShape = {
 /** A small boat with a mast and no sail. */
 const BOAT: DictationShape = {
   id: "lodka-z-masztem",
-  categories: ["kosmos"],
+  categories: ["kosmos", "lato"],
   onCopyDrawing: true,
   byLevel: {
     lat5: ["...n....", "...n....", "...n....", "...n...r", "rrrrrrrr", ".rrrrrr.", "..rrrr.."],
@@ -315,7 +315,7 @@ const BOAT: DictationShape = {
 /** An umbrella with a hooked handle. */
 const UMBRELLA: DictationShape = {
   id: "parasol",
-  categories: ["przyroda"],
+  categories: ["przyroda", "lato"],
   onCopyDrawing: true,
   byLevel: {
     lat5: ["..yyrr..", ".ryyrry.", "rryyrryy", "...k....", "...k....", "...k....", "k..k....", "kkkk...."],
@@ -1188,7 +1188,7 @@ const CORN: DictationShape = {
 /** Drawn for the approved mockup (context/changes/gh555-dyktando-ksztalty/shapes-colored.json, 2026-12-08). */
 const WATERMELON: DictationShape = {
   id: "arbuz",
-  categories: ["jedzenie"],
+  categories: ["jedzenie", "lato"],
   onCopyDrawing: true,
   byLevel: {
     lat5: ["grrrrrrg", "grrrrrrg", "grrrrkrg", ".grkrrgg", ".grrrrg.", "..gggg.."],
@@ -1224,7 +1224,7 @@ const WATERMELON: DictationShape = {
 /** Drawn for the approved mockup (context/changes/gh555-dyktando-ksztalty/shapes-colored.json, 2026-12-08). */
 const ICE_CREAM_CONE: DictationShape = {
   id: "rozek-z-lodami",
-  categories: ["jedzenie"],
+  categories: ["jedzenie", "lato"],
   onCopyDrawing: true,
   byLevel: {
     lat5: ["yyyy..", "yyrrr.", "yyrrrr", "yyyrr.", "ooooo.", ".onoo.", ".oon..", "..oo..", "..o..."],
@@ -1566,6 +1566,201 @@ const LEAF: DictationShape = {
   },
 };
 
+/** Drawn for the approved Lato mockup (context/changes/gh563-lato/shapes-colored.json). */
+const SAILBOAT: DictationShape = {
+  id: "zaglowka",
+  categories: ["lato", "kosmos"],
+  onCopyDrawing: true,
+  byLevel: {
+    lat5: ["...n....", "...nb...", "...nbb..", "...nbbb.", "...nbbbb", "...nbbbb", "rrrrrrrr", ".rrrrrr.", "..rrrr.."],
+    lat6: [
+      "...n........",
+      "...nb.......",
+      "...nbb......",
+      "...nbbb.....",
+      "...nbbbb....",
+      "...nbbbbb...",
+      "...nbbbbbb..",
+      "...nbbbbbbb.",
+      "...nbbbbbbbb",
+      "...nbbbbbbbb",
+      "...nbbbbbbbb",
+      "rrrrrrrrrrrr",
+      ".rrrrrrrrrr.",
+      "..rrrrrrrr..",
+      "...rrrrrr...",
+    ],
+    lat7: [
+      ".....n............",
+      ".....nb...........",
+      ".....nbb..........",
+      ".....nbbb.........",
+      ".....nbbb.........",
+      ".....nbbbb........",
+      ".....nbbbbb.......",
+      ".....nbbbbb.......",
+      ".....nbbbbbb......",
+      ".....nbbbbbbb.....",
+      ".....nbbbbbbbb....",
+      ".....nbbbbbbbb....",
+      ".....nbbbbbbbbb...",
+      ".....nbbbbbbbbbb..",
+      ".....nbbbbbbbbbb..",
+      ".....nbbbbbbbbbbb.",
+      ".....nbbbbbbbbbbbb",
+      ".....nbbbbbbbbbbbb",
+      ".....nbbbbbbbbbbbb",
+      "rrrrrrrrrrrrrrrrrr",
+      ".rrrrrrrrrrrrrrrr.",
+      "...rrrrrrrrrrrr...",
+      ".....rrrrrrrr.....",
+    ],
+  },
+};
+
+/** Drawn for the approved Lato mockup (context/changes/gh563-lato/shapes-colored.json). */
+const BUCKET: DictationShape = {
+  id: "wiaderko",
+  categories: ["lato"],
+  onCopyDrawing: true,
+  byLevel: {
+    lat6: [
+      "...kkk..nnnn",
+      "..kk.kk..nn.",
+      "..k...k..nn.",
+      "bbbbbbbbbnn.",
+      ".yyyyyyy.nn.",
+      ".rrrrrrryyyy",
+      ".rrrrrrryyyy",
+      "..rrrrr.yyyy",
+      "..rrrrr.yyyy",
+      "..rrrrr..yy.",
+    ],
+    lat7: [
+      "....kkkk..........",
+      "...kkkkkk.........",
+      "..kkk..kkk........",
+      "..kk....kk..nnnn..",
+      "..kk....kk...nn...",
+      "bbbbbbbbbbbb.nn...",
+      ".rrrrrrrrrr..nn...",
+      ".yyyyyyyyyy..nn...",
+      ".rrrrrrrrrryyyyyy.",
+      ".rrrrrrrrrryyyyyy.",
+      ".rrrrrrrrrryyyyyy.",
+      "..rrrrrrrr.yyyyyy.",
+      "..rrrrrrrr..yyyy..",
+      "..rrrrrrrr...yy...",
+      "..rrrrrrrr........",
+    ],
+  },
+};
+
+/** Drawn for the approved Lato mockup (context/changes/gh563-lato/shapes-colored.json). */
+const FLAMINGO: DictationShape = {
+  id: "flaming",
+  categories: ["lato", "zwierzeta"],
+  onCopyDrawing: true,
+  byLevel: {
+    lat5: [
+      "...rrr..",
+      "...rkryy",
+      "...rr..k",
+      "..rr....",
+      "..rr....",
+      "...rr...",
+      ".rrrrrr.",
+      "rrrrrrr.",
+      ".rrrrr..",
+      "....rr..",
+      "....rr..",
+      "...rrrr.",
+    ],
+    lat6: [
+      ".....rrr....",
+      "....rrkryy..",
+      "....rr...kk.",
+      "...rr.......",
+      "...rr.......",
+      "....rr......",
+      ".....rr.....",
+      "...rrrrrr...",
+      "rrrrrrrrrr..",
+      ".rrrrrrrrr..",
+      "...rrrrrr...",
+      "...rr.rr....",
+      "....rrrr....",
+      "......rr....",
+      "......rrrr..",
+    ],
+    lat7: [
+      ".........rrrr.....",
+      "........rrkrryyy..",
+      "........rrrr..kk..",
+      ".......rrr....kk..",
+      "......rrr.........",
+      "......rrr.........",
+      "......rrr.........",
+      ".......rrr........",
+      "........rrr.......",
+      ".........rrr......",
+      "......rrrrrrr.....",
+      "...rrrrrrrrrrr....",
+      "rrrrrrrrrrrrrr....",
+      ".rrrrrrrrrrrrr....",
+      "...rrrrrrrrrr.....",
+      ".....rrrrrrr......",
+      ".....rr..rr.......",
+      "......rr.rr.......",
+      ".......rrrr.......",
+      "........rrr.......",
+      ".........rr.......",
+      ".........rr.......",
+      ".........rr.......",
+      ".........rrrrr....",
+    ],
+  },
+};
+
+/** Drawn for the approved Lato mockup (context/changes/gh563-lato/shapes-colored.json). */
+const CRAB: DictationShape = {
+  id: "krab",
+  categories: ["lato", "zwierzeta"],
+  onCopyDrawing: true,
+  byLevel: {
+    lat5: ["r.r.....", "rrr...r.", ".r....r.", ".rrrrrr.", "rrrrrrrr", "rrrrrrrr", "r.r..r.r", "r.r..r.r"],
+    lat6: [
+      "rr.rr.......",
+      "rrrrr....r.r",
+      ".rrr.....rrr",
+      "..r......r..",
+      ".rrrrrrrrrr.",
+      "rrrrrrrrrrrr",
+      "rrrrrrrrrrrr",
+      "r.r.r..r.r.r",
+      "r.r.r..r.r.r",
+    ],
+    lat7: [
+      "rr..rr..........",
+      "rr..rr..........",
+      "rrrrrr......rr..",
+      "rrrrrr......rr..",
+      "..rr........rr..",
+      "..rr........rr..",
+      "..rrrrrrrrrrrr..",
+      "..rrrrrrrrrrrr..",
+      "rrrrrrrrrrrrrrrr",
+      "rrrrrrrrrrrrrrrr",
+      "rrrrrrrrrrrrrrrr",
+      "rrrrrrrrrrrrrrrr",
+      "rr..rr....rr..rr",
+      "rr..rr....rr..rr",
+      "rr..rr....rr..rr",
+      "rr..rr....rr..rr",
+    ],
+  },
+};
+
 export const DICTATION_SHAPES: readonly DictationShape[] = [
   FISH,
   DUCK,
@@ -1589,6 +1784,10 @@ export const DICTATION_SHAPES: readonly DictationShape[] = [
   WATERING_CAN,
   SWALLOW,
   CHICK,
+  SAILBOAT,
+  BUCKET,
+  FLAMINGO,
+  CRAB,
   BANANA,
   PIZZA,
   HOT_DOG,

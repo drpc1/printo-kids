@@ -313,11 +313,11 @@ Brak migracji danych: zapamiętane kategorie czytają się z tablicy kategorii; 
 
 #### Automated
 
-- [x] 2.1 Testy
-- [x] 2.2 Lint
-- [x] 2.3 Typy
-- [x] 2.4 Zależności
-- [x] 2.5 Build
+- [x] 2.1 Testy — 57f8ef38
+- [x] 2.2 Lint — 57f8ef38
+- [x] 2.3 Typy — 57f8ef38
+- [x] 2.4 Zależności — 57f8ef38
+- [x] 2.5 Build — 57f8ef38
 
 #### Manual
 
@@ -328,10 +328,10 @@ Brak migracji danych: zapamiętane kategorie czytają się z tablicy kategorii; 
 
 #### Automated
 
-- [ ] 3.1 Testy
-- [ ] 3.2 Lint
-- [ ] 3.3 Typy
-- [ ] 3.4 Build
+- [x] 3.1 Testy
+- [x] 3.2 Lint
+- [x] 3.3 Typy
+- [x] 3.4 Build
 
 #### Manual
 
