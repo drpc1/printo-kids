@@ -179,9 +179,9 @@ Plansza i widok gry zegara, przycisk tylko w Połącz, tag, opis, testy e2e, roa
 
 #### Automated
 
-- [x] 2.1 Testy: `npm test`
-- [x] 2.2 Lint, typy, depcruise, build: `npm run lint`, `npx astro check`, `npm run depcruise`, `npm run build`
-- [x] 2.3 E2E: `npx playwright test clock-on-screen` (z `E2E_PORT`)
+- [x] 2.1 Testy: `npm test` — 6bf78996
+- [x] 2.2 Lint, typy, depcruise, build: `npm run lint`, `npx astro check`, `npm run depcruise`, `npm run build` — 6bf78996
+- [x] 2.3 E2E: `npx playwright test clock-on-screen` (z `E2E_PORT`) — 6bf78996
 
 #### Manual
 
