@@ -52,7 +52,7 @@ Rodzic przedszkolaka wyczerpał darmowe karty o właściwej skali trudności, a 
 | S-66 | interactive-tag              | Rodzic widzi w katalogu tag „Interaktywna” i chip „Interaktywne” oraz czyta o grze na ekranie w „Jak to działa”                      | S-56                     | FR-059                         | done     |
 | S-67 | clock-connect-on-screen      | Dziecko łączy dwoma stuknięciami tarczę zegara z zegarem cyfrowym tej samej godziny (tryb Połącz) i sprawdza ✓                       | S-65                     | US-49, FR-060                  | ready    |
 | S-68 | coding-on-screen             | Dziecko wstawia strzałki drogi w pola (Zapisz) albo stuka obrazek, do którego doszło (Wykonaj), i sprawdza ✓                         | S-62, S-64               | US-50, FR-061                  | proposed |
-| S-69 | number-maze-on-screen        | Dziecko prowadzi drogę stuknięciami kolejnych sąsiednich kratek od startu do mety i sprawdza ✓                                       | S-65                     | US-51, FR-062                  | ready    |
+| S-69 | number-maze-on-screen        | Dziecko prowadzi drogę stuknięciami kolejnych sąsiednich kratek od startu do mety i sprawdza ✓                                       | S-65                     | US-51, FR-062                  | planning |
 | S-70 | math-crossword-on-screen     | Dziecko wpisuje liczby w puste pola krzyżówki klawiaturą cyfr i sprawdza ✓                                                           | S-56                     | US-52, FR-063                  | proposed |
 | S-59 | stryker-m8-on-screen         | Zespół ma logikę gry na ekranie (sudoku i pięć kart) sprawdzoną mutacjami Strykera na zakresie z ryzykiem                            | S-56, S-57, S-61 … S-65  | FR-053 … FR-058                | done     |
 | S-71 | stryker-m8-on-screen-2       | Zespół ma logikę gry na ekranie czterech kolejnych kart sprawdzoną mutacjami Strykera na zakresie z ryzykiem                         | S-67 … S-70              | FR-060 … FR-063                | proposed |
@@ -263,7 +263,7 @@ Brak. Strona sudoku, generator z jedynym rozwiązaniem, kształty i postacie ju�
 - **Unknowns:**
   - ~~Co pokazuje złe sprawdzenie i czy prowadzenie palcem ma być drugim sposobem obok stuknięć (PRD Open Questions 31).~~ Rozstrzygnięte 2026-12-14 po makiecie: pierwsza zła kratka i bordowa droga za nią, stuknięcia i palec, stuknięcie z zapasem przy końcu drogi (`context/changes/number-maze-on-screen/mockup-decisions.md`).
 - **Risk:** Poziom 4 (8×9) i 6 (7×8) dają na telefonie 360 px kratkę ok. 42–50 px, poniżej startowych 56 px; sprawdzić na prawdziwym telefonie. Makieta: Poziom 4 42 px w pionie i 38 px w poziomie, Poziom 6 48 px; wyrównują to stuknięcie z zapasem i prowadzenie palcem.
-- **Status:** ready
+- **Status:** planning
 
 ### S-70: Krzyżówka matematyczna na ekranie
 
