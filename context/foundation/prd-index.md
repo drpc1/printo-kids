@@ -22,39 +22,39 @@ PrintoKids generuje dla rodzica przedszkolaka nową, rozwiązywalną kartę na w
 
 Nagłówki w `prd.md`. „BL” oznacza sekcję w `## Business Logic`, „FR” sekcję w `## Functional Requirements`.
 
-| Karta | US | FR (sekcja) | BL |
-| --- | --- | --- | --- |
-| Labirynt | US-01–04 | Generator i druk | początek „Business Logic” (tabela poziomów 1–6) |
-| Symetria | US-06, 07, 09 | Rodzaje kart i symetria | Karta symetrii |
-| Sekwencje | US-10, 11 | Sekwencje i sudoku | Karta sekwencji |
-| Sudoku | US-12–14 | Sekwencje i sudoku | Karta sudoku |
-| Nonogram | US-15, 16 | Nonogram, dyktando… | Karta nonogramu |
-| Dyktando graficzne | US-17, 18 | Nonogram, dyktando… | Karta dyktanda graficznego |
-| Katalog obiektów i kategorie | US-19, 20 | Nonogram, dyktando… | Katalog szablonów obiektów |
-| Kto ma więcej | US-23, 24 | Kto ma więcej, Który nie pasuje… | Karta „Kto ma więcej” |
-| Który nie pasuje | US-25, 26 | j.w. | Karta „Który nie pasuje” |
-| Skopiuj obrazek | US-27, 28 | j.w. | Karta „Skopiuj obrazek” |
-| Szlaczki | US-29, 30 | j.w. | Karta szlaczków |
-| Krzyżówka matematyczna | US-31, 32 | Krzyżówka matematyczna | Karta krzyżówki matematycznej |
-| Zegar | US-33, 34 | Zegar | Karta „Zegar” |
-| Kodowanie | US-35, 36 | Kodowanie | Karta kodowania |
-| Od najmniejszego | US-37, 38 | Od najmniejszego | Karta „Od najmniejszego” |
-| Labirynt liczbowy | US-39, 40 | Labirynt liczbowy | Karta „Labirynt liczbowy” |
-| Cienie | US-41, 42 | Cienie | Karta „Cienie” |
-| Karty na ekranie (sudoku, Kto ma więcej, Który nie pasuje, Od najmniejszego, Sekwencje, Cienie) | US-43–48 | Karty na ekranie | Karty na ekranie |
+| Karta                                                                                                                                                                        | US            | FR (sekcja)                      | BL                                              |
+| ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------- | -------------------------------- | ----------------------------------------------- |
+| Labirynt                                                                                                                                                                     | US-01–04      | Generator i druk                 | początek „Business Logic” (tabela poziomów 1–6) |
+| Symetria                                                                                                                                                                     | US-06, 07, 09 | Rodzaje kart i symetria          | Karta symetrii                                  |
+| Sekwencje                                                                                                                                                                    | US-10, 11     | Sekwencje i sudoku               | Karta sekwencji                                 |
+| Sudoku                                                                                                                                                                       | US-12–14      | Sekwencje i sudoku               | Karta sudoku                                    |
+| Nonogram                                                                                                                                                                     | US-15, 16     | Nonogram, dyktando…              | Karta nonogramu                                 |
+| Dyktando graficzne                                                                                                                                                           | US-17, 18     | Nonogram, dyktando…              | Karta dyktanda graficznego                      |
+| Katalog obiektów i kategorie                                                                                                                                                 | US-19, 20     | Nonogram, dyktando…              | Katalog szablonów obiektów                      |
+| Kto ma więcej                                                                                                                                                                | US-23, 24     | Kto ma więcej, Który nie pasuje… | Karta „Kto ma więcej”                           |
+| Który nie pasuje                                                                                                                                                             | US-25, 26     | j.w.                             | Karta „Który nie pasuje”                        |
+| Skopiuj obrazek                                                                                                                                                              | US-27, 28     | j.w.                             | Karta „Skopiuj obrazek”                         |
+| Szlaczki                                                                                                                                                                     | US-29, 30     | j.w.                             | Karta szlaczków                                 |
+| Krzyżówka matematyczna                                                                                                                                                       | US-31, 32     | Krzyżówka matematyczna           | Karta krzyżówki matematycznej                   |
+| Zegar                                                                                                                                                                        | US-33, 34     | Zegar                            | Karta „Zegar”                                   |
+| Kodowanie                                                                                                                                                                    | US-35, 36     | Kodowanie                        | Karta kodowania                                 |
+| Od najmniejszego                                                                                                                                                             | US-37, 38     | Od najmniejszego                 | Karta „Od najmniejszego”                        |
+| Labirynt liczbowy                                                                                                                                                            | US-39, 40     | Labirynt liczbowy                | Karta „Labirynt liczbowy”                       |
+| Cienie                                                                                                                                                                       | US-41, 42     | Cienie                           | Karta „Cienie”                                  |
+| Karty na ekranie (sudoku, Kto ma więcej, Który nie pasuje, Od najmniejszego, Sekwencje, Cienie; w planie Zegar Połącz, Kodowanie, Labirynt liczbowy, Krzyżówka matematyczna) | US-43–52      | Karty na ekranie                 | Karty na ekranie                                |
 
 ## Tematy przekrojowe
 
-| Temat | Gdzie |
-| --- | --- |
-| Katalog postaci, okna sezonowe i wydarzeń | US-03, FR-012, początek „Business Logic” |
-| Własny obrazek rodzica | US-02 |
-| Telefon i druk | US-04, `## Non-Functional Requirements` |
-| Katalog kart, chipy umiejętności, tag „Interaktywna”, strona „Jak to działa” | US-05, BL „Umiejętności kart” |
-| Profil i zapamiętane ustawienia (tabela ustawień każdej karty) | US-08, BL „Profil i zapamiętane ustawienia” |
-| Podpowiedzi w miejscu wyboru, stopka, ponowny druk | US-22 |
-| Postać na kartach | US-21, BL „Postać na kartach” |
-| Poziomy (numeracja, nazwy) | BL „Poziomy” |
+| Temat                                                                        | Gdzie                                       |
+| ---------------------------------------------------------------------------- | ------------------------------------------- |
+| Katalog postaci, okna sezonowe i wydarzeń                                    | US-03, FR-012, początek „Business Logic”    |
+| Własny obrazek rodzica                                                       | US-02                                       |
+| Telefon i druk                                                               | US-04, `## Non-Functional Requirements`     |
+| Katalog kart, chipy umiejętności, tag „Interaktywna”, strona „Jak to działa” | US-05, BL „Umiejętności kart”               |
+| Profil i zapamiętane ustawienia (tabela ustawień każdej karty)               | US-08, BL „Profil i zapamiętane ustawienia” |
+| Podpowiedzi w miejscu wyboru, stopka, ponowny druk                           | US-22                                       |
+| Postać na kartach                                                            | US-21, BL „Postać na kartach”               |
+| Poziomy (numeracja, nazwy)                                                   | BL „Poziomy”                                |
 
 ## Pozostałe sekcje
 
@@ -62,7 +62,7 @@ Nagłówki w `prd.md`. „BL” oznacza sekcję w `## Business Logic`, „FR” 
 - `## Access Control`: jeden lokalny rodzic, bez kont.
 - `## Non-Goals`: zakres wykluczony po kamieniach M-5…M-8.
 - `## Po MVP`: odłożone pomysły (obrysy postaci, „Połącz kropki”, „Znajdź różnice”, kolejne karty na ekranie).
-- `## Open Questions`: otwarte pytania. Zamknięte są przekreślone (`~~`). Otwarte to m.in. 1, 5, 6, 7, 9, 11, 14, 16, 24–27.
+- `## Open Questions`: otwarte pytania. Zamknięte są przekreślone (`~~`). Otwarte to m.in. 1, 5, 6, 7, 9, 11, 14, 16, 24–26, 29–32.
 
 ## Jak utrzymywać indeks
 

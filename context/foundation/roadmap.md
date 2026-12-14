@@ -3,8 +3,8 @@ project: PrintoKids
 version: 1
 status: draft
 created: 2026-09-27
-updated: 2026-12-10
-prd_version: 8
+updated: 2026-12-14
+prd_version: 9
 main_goal: quality
 top_blocker: decisions
 milestone_id: first-card-on-screen
@@ -14,7 +14,7 @@ milestone_status: open
 
 # Roadmap: PrintoKids
 
-> Derived from `context/foundation/prd.md` (v7: US-43, FR-053, Business Logic „Karty na ekranie”, Open Questions 23–26) + framing i makieta `context/changes/interactive-cards-sudoku/` + codebase baseline.
+> Derived from `context/foundation/prd.md` (v7: US-43, FR-053, Business Logic „Karty na ekranie”, Open Questions 23–26; v8: US-44–US-48, FR-054–FR-059; v9: US-49–US-52, FR-060–FR-063, Open Questions 29–32) + framing i makieta `context/changes/interactive-cards-sudoku/` + codebase baseline.
 > Edit-in-place; the next milestone continues this file. Archive only when an independent roadmap replaces it.
 > Slices below are listed in dependency order. The "At a glance" table is the index.
 
@@ -25,7 +25,7 @@ milestone_status: open
 - **Intent:** Przedszkolak, który nie czyta, rozwiązuje sam sudoku na telefonie, tablecie albo komputerze rodzica: wstawia kształty stuknięciem zamiast rysowania, sprawdza planszę przyciskiem ✓, a karta bez słów przejmuje sprawdzanie, które dziś robi rodzic. Druk zostaje bez zmian. Kamień sprawdza zasady wspólne dla kolejnych kart na ekranie, zanim wejdzie druga karta.
 - **Source materials:** `context/foundation/prd.md` (v7); framing `context/changes/interactive-cards-sudoku/frame.md` i makieta `/mockup-sudoku.html` (strona tymczasowa, do usunięcia przed wydaniem na `prod`).
 - **Done when:** every S-NN below is `done`. Sekcje „Po tym kamieniu” i „Parked” nie wliczają się.
-- **Scope anchors:** US-43, FR-053; Business Logic „Karty na ekranie”; PRD Open Questions 23–25 (rozstrzyga test makiety z dzieckiem). Dziedziczone bez zmian: US-12, US-13, US-14, US-21, US-22, FR-021–FR-023.
+- **Scope anchors:** US-43–US-52, FR-053–FR-063; Business Logic „Karty na ekranie”; PRD Open Questions 23–25 (rozstrzyga test makiety z dzieckiem). Dziedziczone bez zmian: US-12, US-13, US-14, US-21, US-22, FR-021–FR-023.
 
 ## Vision recap
 
@@ -50,19 +50,25 @@ Rodzic przedszkolaka wyczerpał darmowe karty o właściwej skali trudności, a 
 | S-64 | sequences-on-screen          | Dziecko wstawia kształty z palety i liczby z paska liczb w puste pola ciągów i sprawdza ✓                                            | S-61                     | US-47, FR-057                  | done     |
 | S-65 | shadows-on-screen            | Dziecko łączy stuknięciem obrazek z jego cieniem i sprawdza ✓                                                                        | S-61                     | US-48, FR-058                  | done     |
 | S-66 | interactive-tag              | Rodzic widzi w katalogu tag „Interaktywna” i chip „Interaktywne” oraz czyta o grze na ekranie w „Jak to działa”                      | S-56                     | FR-059                         | done     |
+| S-67 | clock-connect-on-screen      | Dziecko łączy dwoma stuknięciami tarczę zegara z zegarem cyfrowym tej samej godziny (tryb Połącz) i sprawdza ✓                       | S-65                     | US-49, FR-060                  | ready    |
+| S-68 | coding-on-screen             | Dziecko wstawia strzałki drogi w pola (Zapisz) albo stuka obrazek, do którego doszło (Wykonaj), i sprawdza ✓                         | S-62, S-64               | US-50, FR-061                  | proposed |
+| S-69 | number-maze-on-screen        | Dziecko prowadzi drogę stuknięciami kolejnych sąsiednich kratek od startu do mety i sprawdza ✓                                       | S-65                     | US-51, FR-062                  | proposed |
+| S-70 | math-crossword-on-screen     | Dziecko wpisuje liczby w puste pola krzyżówki klawiaturą cyfr i sprawdza ✓                                                           | S-56                     | US-52, FR-063                  | proposed |
 | S-59 | stryker-m8-on-screen         | Zespół ma logikę gry na ekranie (sudoku i pięć kart) sprawdzoną mutacjami Strykera na zakresie z ryzykiem                            | S-56, S-57, S-61 … S-65  | FR-053 … FR-058                | done     |
-| S-60 | test-plan-m8                 | Zespół ma test-plan.md zgodny ze stanem po M-8                                                                                       | S-56 … S-59, S-61 … S-66 | US-43 … US-48, FR-053 … FR-059 | proposed |
+| S-71 | stryker-m8-on-screen-2       | Zespół ma logikę gry na ekranie czterech kolejnych kart sprawdzoną mutacjami Strykera na zakresie z ryzykiem                         | S-67 … S-70              | FR-060 … FR-063                | proposed |
+| S-60 | test-plan-m8                 | Zespół ma test-plan.md zgodny ze stanem po M-8                                                                                       | S-56 … S-59, S-61 … S-71 | US-43 … US-52, FR-053 … FR-063 | proposed |
 
 ## Streams
 
 Navigation aid — groups items that share a Prerequisites chain. Canonical ordering still lives in the dependency graph below.
 
-| Stream | Theme             | Chain                                      | Note                                                                                                                                       |
-| ------ | ----------------- | ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------ |
-| A      | Gra i jakość      | `S-56` → `S-57` → `S-59` → `S-60`          | Najpierw gra w rękach dziecka, potem błąd po teście, Stryker i test-plan.                                                                  |
-| B      | Wynik dla rodzica | `S-58`                                     | Po teście z dzieckiem, niezależnie od S-57; dołącza do strumienia A w S-60.                                                                |
-| D      | Katalog i pomoc   | `S-66`                                     | Tag „Interaktywna” i „Jak to działa”; po S-56, niezależnie od reszty; dołącza w S-60.                                                      |
-| C      | Kolejne karty     | `S-61` → `S-62` → `S-63` → `S-64` → `S-65` | Od najprostszej odpowiedzi (stuknięcie) do nowej mechaniki (linia w Cieniach); każda po S-56, S-65 dopiero po makiecie; dołączają do S-60. |
+| Stream | Theme              | Chain                                      | Note                                                                                                                                                                                          |
+| ------ | ------------------ | ------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| A      | Gra i jakość       | `S-56` → `S-57` → `S-59` → `S-60`          | Najpierw gra w rękach dziecka, potem błąd po teście, Stryker i test-plan.                                                                                                                     |
+| B      | Wynik dla rodzica  | `S-58`                                     | Po teście z dzieckiem, niezależnie od S-57; dołącza do strumienia A w S-60.                                                                                                                   |
+| D      | Katalog i pomoc    | `S-66`                                     | Tag „Interaktywna” i „Jak to działa”; po S-56, niezależnie od reszty; dołącza w S-60.                                                                                                         |
+| C      | Kolejne karty      | `S-61` → `S-62` → `S-63` → `S-64` → `S-65` | Od najprostszej odpowiedzi (stuknięcie) do nowej mechaniki (linia w Cieniach); każda po S-56, S-65 dopiero po makiecie; dołączają do S-60.                                                    |
+| E      | Karty liczb i kodu | `S-67` → `S-68` → `S-69` → `S-70` → `S-71` | Dodane 2026-12-14 (GitHub 620–623): od mechaniki z „Cieni” (S-67) do nowych (droga z kratek, klawiatura cyfr); S-68–S-70 po makiecie; Stryker S-71 po wszystkich czterech; dołączają do S-60. |
 
 ## Baseline
 
@@ -149,10 +155,10 @@ Brak. Strona sudoku, generator z jedynym rozwiązaniem, kształty i postacie ju�
 
 ### S-60: Test plan po M-8
 
-- **Outcome:** Zespół ma `context/foundation/test-plan.md` zgodny ze stanem po M-8: gra na ekranie w mapie ryzyk (dotyk na telefonach, sprawdzenie, brak zapisu), §5 i §5a (zakres Strykera z S-59).
+- **Outcome:** Zespół ma `context/foundation/test-plan.md` zgodny ze stanem po M-8: gra na ekranie dziesięciu kart w mapie ryzyk §2 (dotyk na telefonach i małych planszach, sprawdzenie, brak zapisu, a od S-67–S-70 także kreska tarcza–zegar cyfrowy, porównanie drogi kodowania i labiryntu liczbowego, ucinanie drogi przy cofaniu, wpisywanie liczb klawiaturą cyfr), §5 (testy i e2e nowych kart) i §5a (zakresy Strykera z S-59 i S-71).
 - **Change ID:** test-plan-m8
-- **PRD refs:** US-43, FR-053
-- **Prerequisites:** S-56, S-57, S-58, S-59, S-61 … S-66
+- **PRD refs:** US-43 … US-52, FR-053 … FR-063
+- **Prerequisites:** S-56, S-57, S-58, S-59, S-61 … S-71
 - **Parallel with:** —
 - **Blockers:** —
 - **Unknowns:** —
@@ -220,6 +226,71 @@ Brak. Strona sudoku, generator z jedynym rozwiązaniem, kształty i postacie ju�
 - **Risk:** Pierwsza nowa mechanika (linia zamiast wstawienia symbolu); stoi ostatnia, żeby wcześniejsze karty ustaliły wspólne zasady.
 - **Status:** done
 
+### S-67: Zegar na ekranie (Połącz)
+
+- **Outcome:** Rodzic otwiera „Rozwiąż na ekranie” na stronie „Zegar” w trybie Połącz; dziecko łączy dwoma stuknięciami każdą tarczę z zegarem cyfrowym tej samej godziny, sprawdza ✓, a po dobrym rozwiązaniu chwali je postać. Kreska, gumka i zła kreska jak w „Cieniach”; karta i ustawienia (poziom, tryb, „24 h”) z paska. Tryby Odczytaj i Dorysuj nie mają gry na ekranie.
+- **Change ID:** clock-connect-on-screen
+- **PRD refs:** US-49, FR-060
+- **Prerequisites:** S-65 (kreska z dwóch stuknięć)
+- **Parallel with:** S-68, S-70
+- **Blockers:** —
+- **Unknowns:**
+  - Co widzi rodzic w trybach Odczytaj i Dorysuj (brak przycisku czy przycisk, który przełącza na Połącz) i czy tag „Interaktywna” na karcie z jednym trybem gry nie myli (PRD Open Questions 29). — Owner: user. Block: no.
+- **Risk:** Pięć rzędów tarcz bez przewijania na telefonie 360 px: tarcza ok. 100–120 px, a Poziomy 4–5 mają kreski minut; sprawdzić czytelność na iPhonie i Androidzie. Logikę kreski z `src/lib/shadows/play.ts` lepiej wydzielić niż skopiować.
+- **Status:** ready
+
+### S-68: Kodowanie na ekranie
+
+- **Outcome:** Rodzic otwiera „Rozwiąż na ekranie” na stronie kodowania; w trybie Zapisz dziecko wstawia strzałki z palety (Poziom 4: polecenia „n →”) w pola pod kratką, w trybie Wykonaj stuka obrazek, do którego doszło. Sprawdza ✓, a po dobrym rozwiązaniu chwali je postać. Pola przykładu są polami podanymi.
+- **Change ID:** coding-on-screen
+- **PRD refs:** US-50, FR-061
+- **Prerequisites:** S-62 (obwódka wybranego obrazka), S-64 (paleta i pasek liczb)
+- **Parallel with:** S-67, S-70
+- **Blockers:** makieta trybu Zapisz
+- **Unknowns:**
+  - Co pokazuje złe sprawdzenie w Zapisz (złe pola, pierwsze złe pole albo postać idąca po strzałkach dziecka) i jak wpisać „n →” na Poziomie 4 (PRD Open Questions 30). — Owner: user. Block: yes (makieta).
+- **Risk:** Poziom 4 (kratka 10×10, ok. 9 pól odpowiedzi) na telefonie może potrzebować dwóch rzędów pól. Sprawdzenie jest proste: pól jest tyle, ile kroków jedynej najkrótszej drogi, więc każda dobra droga w polach to ta droga.
+- **Status:** proposed
+
+### S-69: „Labirynt liczbowy” na ekranie
+
+- **Outcome:** Rodzic otwiera „Rozwiąż na ekranie” na stronie „Labirynt liczbowy”; dziecko prowadzi drogę od startu, stukając kolejne sąsiednie kratki (stuknięcie wcześniejszej kratki drogi ucina drogę do niej), sprawdza ✓, gdy droga doszła do mety, a po dobrym rozwiązaniu chwali je postać. W trakcie gry droga może wejść na pułapkę, jak ołówek na papierze.
+- **Change ID:** number-maze-on-screen
+- **PRD refs:** US-51, FR-062
+- **Prerequisites:** S-65 (linia w kolorze akcentu)
+- **Parallel with:** S-70
+- **Blockers:** makieta
+- **Unknowns:**
+  - Co pokazuje złe sprawdzenie (pierwsza kratka poza dobrą drogą czy każda zła) i czy prowadzenie palcem ma być drugim sposobem obok stuknięć (PRD Open Questions 31). — Owner: user. Block: yes (makieta).
+- **Risk:** Poziom 4 (8×9) i 6 (7×8) dają na telefonie 360 px kratkę ok. 42–50 px, poniżej startowych 56 px; sprawdzić na prawdziwym telefonie.
+- **Status:** proposed
+
+### S-70: Krzyżówka matematyczna na ekranie
+
+- **Outcome:** Rodzic otwiera „Rozwiąż na ekranie” na stronie krzyżówki matematycznej; dziecko stuka puste pole i wpisuje liczbę klawiaturą cyfr (cyfry 0–9 i cofnięcie), sprawdza ✓, a po dobrym rozwiązaniu chwali je postać. Klawiatura cyfr to wspólna część widoku gry, z której potem skorzysta Zegar w trybie Odczytaj.
+- **Change ID:** math-crossword-on-screen
+- **PRD refs:** US-52, FR-063
+- **Prerequisites:** S-56 (pole, potem symbol; złe pole)
+- **Parallel with:** S-67, S-68, S-69
+- **Blockers:** makieta
+- **Unknowns:**
+  - Które poziomy mieszczą się na telefonie (Poziom 7: pole ok. 25–30 px) i co z pozostałymi (PRD Open Questions 32). — Owner: user. Block: yes (makieta).
+- **Risk:** Największa nowa mechanika z czterech (wpisywanie liczb wielocyfrowych, mała plansza na telefonie).
+- **Status:** proposed
+
+### S-71: Stryker dla gry na ekranie, część druga
+
+- **Outcome:** Zespół uruchamia Strykera na zakresie z ryzykiem gry na ekranie czterech kart z S-67–S-70, w nowych zakresach `on-screen-clock`, `on-screen-coding`, `on-screen-number-maze` i `on-screen-math-crossword` (plik w `stryker/` i skrypt `npm run mutate:<zakres>` dla każdego, na `src/lib/<karta>/play.ts`): kreska tarcza–zegar cyfrowy i jej zdejmowanie, strzałki i polecenia „n →” w polach oraz wybór obrazka-celu, przedłużanie i ucinanie drogi oraz jej porównanie z drogą karty, wpisywanie i cofanie cyfr w polu oraz warunek ✓ i sprawdzenie w każdej karcie; przegląda ocalałe mutanty pojedynczo (AGENTS.md, „Mutation testing”), a wyniki zapisuje w `reviews/stryker-results.md` zmiany.
+- **Change ID:** stryker-m8-on-screen-2
+- **PRD refs:** FR-060 … FR-063
+- **Prerequisites:** S-67, S-68, S-69, S-70
+- **Parallel with:** S-58
+- **Blockers:** —
+- **Unknowns:**
+  - Czy wspólna logika kreski (wydzielona z „Cieni” w S-67) i klawiatury cyfr (S-70) dostaje osobny zakres, czy wchodzi do zakresu karty. Rozstrzyga plan S-71 według tego, gdzie leży kod. — Owner: team. Block: no.
+- **Risk:** Ostatni przed S-60, żeby objąć ostateczne zachowanie po złym sprawdzeniu z makiet S-68–S-70; zakresy wąskie, bez ścigania 100%. Jeśli któraś karta się przeciągnie, S-71 może ruszyć na gotowych kartach i dołożyć resztę osobno.
+- **Status:** proposed
+
 ## Backlog Handoff
 
 Issues na GitHubie z etykietą `roadmap-slice` idą za „At a glance” i „Done”. Sekcje „Po tym kamieniu” i „Parked” nie dostają issue, dopóki ich kamień nie jest otwarty.
@@ -236,6 +307,11 @@ Issues na GitHubie z etykietą `roadmap-slice` idą za „At a glance” i „Do
 | S-64       | sequences-on-screen          | Sekwencje na ekranie                 | no                    | Po S-61                                                                                                              |
 | S-65       | shadows-on-screen            | „Cienie” na ekranie                  | no                    | Po S-61                                                                                                              |
 | S-66       | interactive-tag              | Tag „Interaktywna” i „Jak to działa” | yes                   | Run `/10x-new interactive-tag`; PRD FR-059 gotowe                                                                    |
+| S-67       | clock-connect-on-screen      | Zegar na ekranie: tryb Połącz        | yes                   | Run `/10x-new clock-connect-on-screen`; PRD US-49, FR-060 gotowe; GitHub 620                                         |
+| S-68       | coding-on-screen             | Kodowanie na ekranie                 | no                    | Po makiecie trybu Zapisz (Open Questions 30); GitHub 621                                                             |
+| S-69       | number-maze-on-screen        | Labirynt liczbowy na ekranie         | no                    | Po makiecie (Open Questions 31); GitHub 622                                                                          |
+| S-70       | math-crossword-on-screen     | Krzyżówka matematyczna na ekranie    | no                    | Po makiecie klawiatury cyfr (Open Questions 32); GitHub 623                                                          |
+| S-71       | stryker-m8-on-screen-2       | Stryker dla gry na ekranie, część 2  | no                    | Po S-67–S-70; GitHub 625; wzór S-59: `context/archive/2026-12-07-stryker-m8-on-screen/`                              |
 | S-60       | test-plan-m8                 | Test plan po M-8                     | no                    | Ostatni kawałek kamienia                                                                                             |
 
 ## Open Roadmap Questions
@@ -250,7 +326,7 @@ Issues na GitHubie z etykietą `roadmap-slice` idą za „At a glance” i „Do
 
 ## Parked
 
-- **Inne karty na ekranie** — Why parked: PRD §Non-Goals (M-8 zaczyna od sudoku); kandydaci w „Po tym kamieniu”.
+- **Nonogram i Zegar w trybie Odczytaj na ekranie** — Why parked: PRD §Non-Goals; kandydaci w „Po tym kamieniu”.
 - **Tryb gry na stronie głównej, w którym dziecko samo wybiera kartę** — Why parked: PRD §Non-Goals i Business Logic „Karty na ekranie”; widok gry otwiera rodzic.
 - **Głos postaci, podpowiedzi w trakcie gry (np. powtórki w rzędzie)** — Why parked: PRD §Non-Goals (M-8).
 - **Licznik rozwiązanych kart, czas, punkty, rankingi** — Why parked: PRD §Non-Goals (M-8); użytkowniczka chce wiedzieć, jak poszło, a nie ile kart (S-58).
@@ -268,7 +344,7 @@ Issues na GitHubie z etykietą `roadmap-slice` idą za „At a glance” i „Do
 
 Nie wlicza się do „Done when” M-8.
 
-- **Kolejne karty na ekranie** (PRD „Po MVP”, Business Logic „Karty na ekranie”) — docelowo więcej kart, ale nie wszystkie. Już w M-8 (S-61–S-65): „Kto ma więcej”, „Który nie pasuje”, „Od najmniejszego”, Sekwencje, „Cienie”. Pozostali kandydaci (karty bez umiejętności „Rysowanie”): Kodowanie, Labirynt liczbowy, Zegar (Połącz, potem Odczytaj), Krzyżówka matematyczna, Nonogram, w tej proponowanej kolejności; każda po teście sudoku, z makietą, gdy wstawia się inaczej niż stuknięciem w pole.
+- **Kolejne karty na ekranie** (PRD „Po MVP”, Business Logic „Karty na ekranie”) — docelowo więcej kart, ale nie wszystkie. Już w M-8: „Kto ma więcej”, „Który nie pasuje”, „Od najmniejszego”, Sekwencje, „Cienie” (S-61–S-65) oraz Zegar w trybie Połącz, Kodowanie, Labirynt liczbowy i Krzyżówka matematyczna (S-67–S-70). Pozostali kandydaci (karty bez umiejętności „Rysowanie”): Zegar w trybie Odczytaj (po klawiaturze cyfr z S-70) i Nonogram; każdy z makietą, gdy wstawia się inaczej niż stuknięciem w pole.
 - **Przeciąganie symboli we wszystkich kartach na ekranie** — drugi sposób wstawiania obok stuknięć, po teście z dzieckiem (decyzja 2026-12-04); w M-8 zostaje poza zakresem (PRD §Non-Goals).
 - **Obrysy postaci na kratce** — warunek dla „Połącz kropki” i „Nonogram i dyktando postaci”.
 - **Rysunki wektorowe do kart obrazkowych** — warunek dla „Połącz kropki” i „Znajdź różnice”.
