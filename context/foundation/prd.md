@@ -1,6 +1,6 @@
 ---
 project: PrintoKids
-version: 8
+version: 9
 status: draft
 created: 2026-09-18
 context_type: greenfield
@@ -862,6 +862,65 @@ Dodane 2026-11-29 (M-8; framing `context/changes/interactive-cards-sudoku/frame.
 - Obrazki są w kolorze, cienie czarne, jak na papierze; karta nie ma „Pokaż rozwiązanie”.
 - Wiersz karty na stronie „Jak to działa” wspomina o ekranie.
 
+### US-49: Rodzic daje dziecku kartę „Zegar” w trybie Połącz do rozwiązania na ekranie
+
+> US-49–US-52 dokładają do widoku gry cztery kolejne karty (decyzja 2026-12-14, GitHub 620–623). Zasady wspólne są w Business Logic „Karty na ekranie” i nie są tu powtarzane. Odpowiedź każdej karty to ta sama odpowiedź co na papierze (US-33, US-35, US-39, US-31).
+
+- **Given** rodzic wygenerował kartę „Zegar” w trybie Połącz
+- **When** stuknie „Rozwiąż na ekranie” i poda urządzenie dziecku
+- **Then** dziecko łączy dwoma stuknięciami każdą tarczę z zegarem cyfrowym tej samej godziny, sprawdza ✓, a za dobre rozwiązanie chwali je postać
+
+#### Acceptance Criteria
+
+- Gra jest tylko w trybie Połącz. Odczytaj (wpisanie godziny) i Dorysuj (rysowanie wskazówek) nie mają gry na ekranie; co widzi rodzic w tych trybach, rozstrzyga Open Questions 29.
+- Kreska działa jak w „Cieniach” (US-48): tarcza albo jej kropka, potem zegar cyfrowy albo jego kropka (albo odwrotnie); zaznaczenie, zdejmowanie kreski, przejmowanie kropki i gumka tak samo. Pole stuknięcia co najmniej 56 px.
+- ✓ jest aktywny, gdy każda tarcza ma kreskę. Sprawdzenie porównuje pary z odpowiedzią karty (US-33); złe kreski są bordowe, bez pokazania dobrej pary.
+- Tarcze, zegary cyfrowe i ich kolejność są jak na papierze, z poziomem i „24 h” z paska.
+- Wiersz karty na stronie „Jak to działa” wspomina o ekranie (tylko tryb Połącz).
+
+### US-50: Rodzic daje dziecku kartę kodowania do rozwiązania na ekranie
+
+- **Given** rodzic wygenerował kartę kodowania
+- **When** stuknie „Rozwiąż na ekranie” i poda urządzenie dziecku
+- **Then** w trybie Zapisz dziecko wstawia strzałki drogi w pola pod kratką, w trybie Wykonaj stuka obrazek, do którego doszło; sprawdza ✓, a za dobre rozwiązanie chwali je postać
+
+#### Acceptance Criteria
+
+- Kratka, przeszkody, postać na starcie (przy „Brak” kółko „Start”), meta albo trzy obrazki są jak na papierze; postać na starcie jest częścią zadania, nie tylko pochwały.
+- Zapisz, Poziomy 1–3: paleta ma cztery strzałki (→ ← ↑ ↓) i gumkę; strzałkę wstawia się jak symbol w sudoku (strzałka, potem pola, albo pole, potem strzałka). Pola przykładu są polami podanymi i nie da się ich zmienić.
+- Zapisz, Poziom 4: pole przyjmuje polecenie „n →” (liczba kratek i strzałka); sposób wpisania rozstrzyga makieta (Open Questions 30).
+- Wykonaj: stuknięty obrazek dostaje obwódkę jak w „Który nie pasuje” (US-45); stuknięcie innego przenosi wybór, ponowne stuknięcie go zdejmuje.
+- ✓ jest aktywny, gdy każde pole ma strzałkę (Zapisz) albo jest wybrany obrazek (Wykonaj). Pól jest tyle, ile kroków (Poziom 4: poleceń) jedynej najkrótszej drogi, więc sprawdzenie porównuje pola z drogą karty (US-35). Co pokazuje złe sprawdzenie w Zapisz, rozstrzyga makieta (Open Questions 30); w Wykonaj zły obrazek ma bordową ramkę.
+- Wiersz karty na stronie „Jak to działa” wspomina o ekranie.
+
+### US-51: Rodzic daje dziecku „Labirynt liczbowy” do rozwiązania na ekranie
+
+- **Given** rodzic wygenerował „Labirynt liczbowy”
+- **When** stuknie „Rozwiąż na ekranie” i poda urządzenie dziecku
+- **Then** dziecko prowadzi drogę od startu, stukając kolejne sąsiednie kratki, sprawdza ✓, a za dobre rozwiązanie chwali je postać
+
+#### Acceptance Criteria
+
+- Droga zaczyna się na starcie. Stuknięcie kratki sąsiedniej (bez skosów) z końcem drogi przedłuża drogę; droga to gruba linia w kolorze akcentu przez środki kratek. Stuknięcie kratki wcześniej na drodze ucina drogę do niej; stuknięcie kratki, która nie jest obok końca drogi, nic nie robi. Wartości startowe, potwierdza makieta.
+- W trakcie gry karta nie ocenia kratek: droga może wejść na pułapkę, jak ołówek na papierze.
+- ✓ jest aktywny, gdy droga doszła do mety. Sprawdzenie porównuje drogę dziecka z jedyną drogą karty (US-39). Co pokazuje złe sprawdzenie i czy drogę da się też prowadzić palcem, rozstrzyga makieta (Open Questions 31).
+- Kratka i liczby są jak na papierze, z poziomem z paska.
+- Wiersz karty na stronie „Jak to działa” wspomina o ekranie.
+
+### US-52: Rodzic daje dziecku krzyżówkę matematyczną do rozwiązania na ekranie
+
+- **Given** rodzic wygenerował krzyżówkę matematyczną
+- **When** stuknie „Rozwiąż na ekranie” i poda urządzenie dziecku
+- **Then** dziecko stuka puste pole, wpisuje liczbę klawiaturą cyfr, sprawdza ✓, a za dobre rozwiązanie chwali je postać
+
+#### Acceptance Criteria
+
+- Stuknięcie pustego pola je zaznacza; klawiatura cyfr (0–9 i cofnięcie, bez tekstu) dopisuje cyfrę do liczby w polu, najwyżej trzy cyfry. Klawiatura jest częścią widoku gry, nie klawiaturą systemu.
+- Liczby podane, znaki, „=” i zakreskowane miejsca są jak na papierze i nie da się ich zmienić. „Pokaż rozwiązanie” z paska nie przechodzi do widoku gry.
+- ✓ jest aktywny, gdy każde puste pole ma liczbę. Sprawdzenie porównuje pola z jedynym rozwiązaniem karty (US-31); złe pole ma bordową ramkę, bez dobrej liczby.
+- Które poziomy mają grę na telefonie, rozstrzyga makieta (Open Questions 32).
+- Wiersz karty na stronie „Jak to działa” wspomina o ekranie.
+
 ## Functional Requirements
 
 ### Generator i druk
@@ -1030,6 +1089,13 @@ Dodane 2026-11-29 (M-8; framing `context/changes/interactive-cards-sudoku/frame.
   > Socrates: Counter-argument considered: łączenie kreską to rysowanie, które z kryterium wyboru kart na ekran wypada. Resolution: kept (2026-12-02); na papierze karta ćwiczy spostrzegawczość, a poprowadzenie kreski jest kosztem. Na ekranie dziecko stuka obrazek i cień, więc nie rysuje (mechanika z makiety, Open Questions 27).
 - FR-059: Rodzic widzi w katalogu, które karty mają wersję na ekranie (tag „Interaktywna” na miniaturze), może zawęzić katalog przełącznikiem „Interaktywne karty” (łączy się z chipem umiejętności) i czyta o grze na ekranie na stronie „Jak to działa” (wiersz „Karty na ekranie” i zdanie w wierszu każdej takiej karty). Priority: must-have
   > Socrates: Counter-argument considered: tag miesza się z umiejętnościami, więc rodzic szuka „interaktywnej” umiejętności. Resolution: kept (2026-12-02, decyzja użytkowniczki); tag stoi osobno, wygląda jak tagi, ale nie jest umiejętnością i ma osobny chip, a karta zyskuje go dopiero z wdrożoną wersją na ekranie.
+- FR-060: Rodzic może dać dziecku kartę „Zegar” w trybie Połącz do rozwiązania na ekranie: dziecko łączy dwoma stuknięciami tarczę z zegarem cyfrowym tej samej godziny, sprawdza ✓, a po dobrym rozwiązaniu chwali je postać. Priority: must-have
+  > Socrates: Counter-argument considered: karta ćwiczy odczyt zegara, więc ekran nic nie zdejmuje. Resolution: kept (2026-12-14); w trybie Połącz kreska jest kosztem jak w „Cieniach”, a ćwiczeniem jest rozpoznanie godziny. Dorysuj ćwiczy rysowanie wskazówek i zostaje tylko do druku.
+- FR-061: Rodzic może dać dziecku kartę kodowania do rozwiązania na ekranie: w trybie Zapisz dziecko wstawia strzałki drogi w pola, w trybie Wykonaj stuka obrazek, do którego doszło, sprawdza ✓, a po dobrym rozwiązaniu chwali je postać. Priority: must-have
+- FR-062: Rodzic może dać dziecku „Labirynt liczbowy” do rozwiązania na ekranie: dziecko prowadzi drogę stuknięciami kolejnych sąsiednich kratek od startu do mety, sprawdza ✓, a po dobrym rozwiązaniu chwali je postać. Priority: must-have
+  > Socrates: Counter-argument considered: poprowadzenie linii ołówkiem jest na papierze tanie. Resolution: kept (2026-12-14); karta ćwiczy liczenie, nie rękę, a ekran przejmuje sprawdzanie drogi, które dziś robi rodzic.
+- FR-063: Rodzic może dać dziecku krzyżówkę matematyczną do rozwiązania na ekranie: dziecko wpisuje liczby w puste pola klawiaturą cyfr, sprawdza ✓, a po dobrym rozwiązaniu chwali je postać. Priority: must-have
+  > Socrates: Counter-argument considered: pasek liczb z Sekwencji (5 liczb z dobrą) jest prostszy niż klawiatura. Resolution: revised (2026-12-14); w krzyżówce wybór z pięciu liczb zamieniłby liczenie w zgadywanie, więc dziecko wpisuje liczbę cyframi.
 
 ## Non-Functional Requirements
 
@@ -1558,7 +1624,7 @@ Dodane 2026-11-29 (M-8, framing `context/changes/interactive-cards-sudoku/frame.
 
 Kryterium wyboru karty na ekran: wstawienie odpowiedzi na papierze jest kosztem, a nie ćwiczoną umiejętnością. Sudoku spełnia je najlepiej (umiejętność „Logika”, dziecko rysuje albo wycina kształty). Karty z umiejętnością „Rysowanie” (Dyktando graficzne, Labirynt, Skopiuj obrazek, Symetria, Szlaczki) ćwiczą rękę, więc ekran zabrałby im sedno.
 
-Kierunek (decyzja użytkowniczki 2026-11-29): docelowo wersję na ekranie dostaje więcej kart, ale nie wszystkie; karty, które jej nie dostają, zostają tylko do druku. Sudoku jest pierwsze, a zasady wspólne niżej obowiązują każdą kolejną kartę. Decyzja użytkowniczki 2026-12-02: do M-8 wchodzi pięć kolejnych kart, w kolejności od najprostszej odpowiedzi do nowej mechaniki: „Kto ma więcej”, „Który nie pasuje”, „Od najmniejszego”, Sekwencje i „Cienie” (US-44–US-48). Pozostali kandydaci są w „Po MVP” („Kolejne karty na ekranie”).
+Kierunek (decyzja użytkowniczki 2026-11-29): docelowo wersję na ekranie dostaje więcej kart, ale nie wszystkie; karty, które jej nie dostają, zostają tylko do druku. Sudoku jest pierwsze, a zasady wspólne niżej obowiązują każdą kolejną kartę. Decyzja użytkowniczki 2026-12-02: do M-8 wchodzi pięć kolejnych kart, w kolejności od najprostszej odpowiedzi do nowej mechaniki: „Kto ma więcej”, „Który nie pasuje”, „Od najmniejszego”, Sekwencje i „Cienie” (US-44–US-48). Decyzja użytkowniczki 2026-12-14 (GitHub 620–623): do M-8 wchodzą też Zegar w trybie Połącz, Kodowanie, „Labirynt liczbowy” i Krzyżówka matematyczna (US-49–US-52). Pozostali kandydaci są w „Po MVP” („Kolejne karty na ekranie”).
 
 Zasady wspólne dla kart na ekranie:
 
@@ -1572,13 +1638,17 @@ Sudoku na ekranie (US-43): plansza to karta z paska strony sudoku, `givens` i `s
 
 Pozostałe karty na ekranie (2026-12-02, US-44–US-48) dziedziczą zasady wspólne i sposób sprawdzenia z sudoku: karta z paska, jej odpowiedź z generatora, ✓ aktywny, gdy karta jest w pełni wypełniona, porównanie z jedyną odpowiedzią, pochwała postaci, brak zapisu. Wartości (pole stuknięcia co najmniej 56 px, układ bez przewijania) są startowe, z makiety. Różnią się tylko sposobem odpowiedzi:
 
-| Karta            | Odpowiedź dziecka                                           | ✓ aktywny, gdy                   | Wykorzystany symbol w palecie |
-| ---------------- | ----------------------------------------------------------- | -------------------------------- | ----------------------------- |
-| Kto ma więcej    | znak `<`, `>` albo `=` w polu między kupkami                | każdy rząd ma znak               | nie (znak powtarza się)       |
-| Który nie pasuje | jeden obrazek w rzędzie z obwódką                           | każdy rząd ma wybrany obrazek    | nie dotyczy (bez palety)      |
-| Od najmniejszego | obrazki przeciągane w rzędzie, kolejność od lewej do prawej | w każdym rzędzie coś przesunięto | nie dotyczy (bez palety)      |
-| Sekwencje        | kształt z palety albo liczba z paska w pustym polu ciągu    | każde puste pole ma element      | nie (element powtarza się)    |
-| Cienie           | kreska z kropki obrazka do kropki cienia (dwa stuknięcia)   | każdy obrazek ma kreskę          | nie dotyczy (bez palety)      |
+| Karta                  | Odpowiedź dziecka                                                                    | ✓ aktywny, gdy                           | Wykorzystany symbol w palecie |
+| ---------------------- | ------------------------------------------------------------------------------------ | ---------------------------------------- | ----------------------------- |
+| Kto ma więcej          | znak `<`, `>` albo `=` w polu między kupkami                                         | każdy rząd ma znak                       | nie (znak powtarza się)       |
+| Który nie pasuje       | jeden obrazek w rzędzie z obwódką                                                    | każdy rząd ma wybrany obrazek            | nie dotyczy (bez palety)      |
+| Od najmniejszego       | obrazki przeciągane w rzędzie, kolejność od lewej do prawej                          | w każdym rzędzie coś przesunięto         | nie dotyczy (bez palety)      |
+| Sekwencje              | kształt z palety albo liczba z paska w pustym polu ciągu                             | każde puste pole ma element              | nie (element powtarza się)    |
+| Cienie                 | kreska z kropki obrazka do kropki cienia (dwa stuknięcia)                            | każdy obrazek ma kreskę                  | nie dotyczy (bez palety)      |
+| Zegar (Połącz)         | kreska z kropki tarczy do kropki zegara cyfrowego, jak w „Cieniach”                  | każda tarcza ma kreskę                   | nie dotyczy (bez palety)      |
+| Kodowanie              | Zapisz: strzałka z palety w polu (Poziom 4: „n →”); Wykonaj: jeden obrazek z obwódką | każde pole ma strzałkę / wybrany obrazek | nie (strzałka powtarza się)   |
+| Labirynt liczbowy      | droga z kolejnych sąsiednich kratek od startu                                        | droga doszła do mety                     | nie dotyczy (bez palety)      |
+| Krzyżówka matematyczna | liczba z klawiatury cyfr w pustym polu                                               | każde puste pole ma liczbę               | nie (cyfry powtarzają się)    |
 
 Po złym sprawdzeniu każda z tych kart pokazuje bez słów, że coś nie gra, ciągłą bordową ramką z sudoku na złych polach albo rzędach, a w „Cieniach” bordową złą kreską, zawsze bez dobrej odpowiedzi. Wskazywanie złych pól potwierdził test sudoku z dzieckiem (decyzja 2026-12-06, Open Questions 23); pozostałe karty sprawdzi własny test. Na karcie, która ma jedną odpowiedź z dwóch możliwości (np. „Który nie pasuje” z czterema obrazkami), oznaczenie złego rzędu zdradza zawężenie; to ryzyko sprawdza test. Poziom, ustawienia z paska i karta są tymi, które widać na stronie, a widok gry niczego nie zmienia w profilu.
 
@@ -1599,7 +1669,7 @@ Wygenerowane karty nie są zapisywane; ich cykl życia kończy się po wydruku a
 - Druga karta M-7 (2026-11-18) to „Od najmniejszego” (US-37–US-38, FR-047–FR-048; S-48). Nie obejmuje kierunku „od największego”, klucza ani przełącznika „cyfry / kropki”, kategorii obrazków, porównania szerokości, długości albo ciężaru (wielkość to tylko wysokość), sylwetek z katalogu szablonów ani „Pokaż rozwiązanie”.
 - Trzecia karta M-7 (2026-11-20) to „Labirynt liczbowy” (US-39–US-40, FR-049–FR-050; S-49). Nie obejmuje skosów, startu i mety w innych miejscach niż rogi, liczenia wstecz, liczb ujemnych, działań w kratkach (np. „3 + 4”), kolorów, kategorii, obrazków w kratkach ani „Pokaż rozwiązanie”.
 - Czwarta karta M-7 (2026-11-20) to „Cienie” (US-41–US-42, FR-051–FR-052; S-47). Nie obejmuje kategorii obrazków, przełącznika „Kolory” (obrazki są zawsze w kolorze), cieni obróconych, odbitych albo w innej wielkości niż obrazek, sylwetek z katalogu szablonów, ikon z „Który nie pasuje”, cieni postaci z katalogu ani „Pokaż rozwiązanie”.
-- Kamień M-8 (2026-11-29) zaczyna od sudoku na ekranie (US-43, FR-053), a od 2026-12-02 obejmuje też „Kto ma więcej”, „Który nie pasuje”, „Od najmniejszego”, Sekwencje i „Cienie” (US-44–US-48, FR-054–FR-058). Nie obejmuje innych kart na ekranie (Kodowania, Labiryntu liczbowego, Zegara, Krzyżówki matematycznej, Nonogramu), trybu na stronie głównej, w którym dziecko samo wybiera kartę, głosu postaci czytającego polecenie, podpowiedzi w trakcie gry poza szarzeniem wykorzystanego symbolu (np. pokazywania powtórek w rzędzie), przeciągania symboli (wyjątek: obrazki rzędu w „Od najmniejszego”, US-46, od 2026-12-05), zapisu trwającej gry i wyników, licznika rozwiązanych kart, czasu, punktów ani rankingów.
+- Kamień M-8 (2026-11-29) zaczyna od sudoku na ekranie (US-43, FR-053), a od 2026-12-02 obejmuje też „Kto ma więcej”, „Który nie pasuje”, „Od najmniejszego”, Sekwencje i „Cienie” (US-44–US-48, FR-054–FR-058), a od 2026-12-14 Zegar w trybie Połącz, Kodowanie, „Labirynt liczbowy” i Krzyżówkę matematyczną (US-49–US-52, FR-060–FR-063). Nie obejmuje innych kart na ekranie (Zegara w trybach Odczytaj i Dorysuj, Nonogramu), trybu na stronie głównej, w którym dziecko samo wybiera kartę, głosu postaci czytającego polecenie, podpowiedzi w trakcie gry poza szarzeniem wykorzystanego symbolu (np. pokazywania powtórek w rzędzie), przeciągania symboli (wyjątek: obrazki rzędu w „Od najmniejszego”, US-46, od 2026-12-05), zapisu trwającej gry i wyników, licznika rozwiązanych kart, czasu, punktów ani rankingów.
 - Kamień M-5 nie obejmuje groszy i centów, banknotu 200 €, monet dolarowych, cen i reszty w „Kto ma więcej”, kwoty „ułóż dokładnie tę kwotę” ani oceny rysunku dziecka na kartach „Skopiuj obrazek” i szlaczki (decyzja 2026-11-01).
 - MVP nie używa LLM do generowania ani oceniania kart — rezultat podlega jawnym regułom algorytmicznym.
 - MVP nie ma kont rodziców ani synchronizacji między urządzeniami — ustawienia i profile pozostają lokalne.
@@ -1635,7 +1705,7 @@ Pozostałe typy nie mają kolejności. Następny typ dostaje US i FR dopiero prz
 - **Znajdź różnice.** Dwa takie same rysunki obok siebie, różniące się w kilku szczegółach; dziecko zakreśla różnice. Poziom wyznacza liczba i wielkość różnic; różnice się nie stykają, żeby dwie nie wyglądały jak jedna. Czeka na rysunki wektorowe.
 - **Nonogram i dyktando postaci.** Po rozwiązaniu widać postać zamiast obiektu z szablonów. Czeka na obrysy postaci. Nonogram i dyktando z obiektami z szablonów są już w zakresie (FR-024, FR-026). Z makiety: pełna postać w dyktandzie to 32–64 polecenia, więc pasuje do poziomu trudnego; łatwy potrzebuje prostszych obrysów.
 - **Pieniądze, ciąg dalszy.** Jedna kupka i cena („czy wystarczy?”), grosze, reszta. „Ułóż dokładnie tę kwotę” czeka na regułę, która zostawia jeden układ. Wymaga pierwszej wersji „Kto ma więcej” (M-5).
-- **Kolejne karty na ekranie.** Docelowo więcej kart, ale nie wszystkie, ma wersję na ekranie (decyzja użytkowniczki 2026-11-29; Business Logic „Karty na ekranie”). Kandydaci według kryterium (wstawienie odpowiedzi na papierze jest kosztem, nie ćwiczoną umiejętnością) to karty bez umiejętności „Rysowanie”: Sekwencje i Nonogram (rysowanie kształtów, zamalowywanie wielu kratek), „Kto ma więcej” i „Od najmniejszego” (wpisanie znaku, cyfry albo kropek), „Który nie pasuje” (zakreślenie), Krzyżówka matematyczna i Kodowanie (wpisanie liczb, strzałek), Labirynt liczbowy i „Cienie” (prowadzenie linii) oraz Zegar (tryby Odczytaj i Połącz; Dorysuj ćwiczy rysowanie wskazówek). Od 2026-12-02 pięć z nich weszło do M-8 (Sekwencje, „Kto ma więcej”, „Od najmniejszego”, „Który nie pasuje”, „Cienie”; US-44–US-48). Kolejność pozostałych to propozycja, nie decyzja: Kodowanie, Labirynt liczbowy, Zegar (Połącz, potem Odczytaj), Krzyżówka matematyczna, Nonogram. Każda wchodzi osobnym kawałkiem, z makietą, gdy wstawia się w niej inaczej niż stuknięciem w pole (linia, droga, klawiatura cyfr). Karty z „Rysowaniem” (Dyktando graficzne, Labirynt, Skopiuj obrazek, Symetria, Szlaczki) zostają tylko do druku.
+- **Kolejne karty na ekranie.** Docelowo więcej kart, ale nie wszystkie, ma wersję na ekranie (decyzja użytkowniczki 2026-11-29; Business Logic „Karty na ekranie”). Kandydaci według kryterium (wstawienie odpowiedzi na papierze jest kosztem, nie ćwiczoną umiejętnością) to karty bez umiejętności „Rysowanie”: Sekwencje i Nonogram (rysowanie kształtów, zamalowywanie wielu kratek), „Kto ma więcej” i „Od najmniejszego” (wpisanie znaku, cyfry albo kropek), „Który nie pasuje” (zakreślenie), Krzyżówka matematyczna i Kodowanie (wpisanie liczb, strzałek), Labirynt liczbowy i „Cienie” (prowadzenie linii) oraz Zegar (tryby Odczytaj i Połącz; Dorysuj ćwiczy rysowanie wskazówek). W M-8 są Sekwencje, „Kto ma więcej”, „Od najmniejszego”, „Który nie pasuje”, „Cienie” (US-44–US-48) oraz Zegar w trybie Połącz, Kodowanie, Labirynt liczbowy i Krzyżówka matematyczna (US-49–US-52). Zostają Zegar w trybie Odczytaj (po klawiaturze cyfr krzyżówki) i Nonogram. Każda wchodzi osobnym kawałkiem, z makietą, gdy wstawia się w niej inaczej niż stuknięciem w pole (linia, droga, klawiatura cyfr). Karty z „Rysowaniem” (Dyktando graficzne, Labirynt, Skopiuj obrazek, Symetria, Szlaczki) zostają tylko do druku.
 
 Poza tą listą zostają kolorowanki oraz działania na liczbach z dopiskiem waluty.
 
@@ -1669,3 +1739,7 @@ Poza tą listą zostają kolorowanki oraz działania na liczbach z dopiskiem wal
 26. **Czy postać ma czytać polecenie na głos?** — Owner: user (kierunek), team (prywatność). Block: no; poza M-8. Użytkowniczka uznała głos za ciekawy kierunek (2026-11-29). Przed planem trzeba sprawdzić, czy synteza mowy w przeglądarce nie wysyła tekstu poza urządzenie.
 27. ~~Jak działa kreska w „Cieniach” na ekranie (dwa stuknięcia), jak wygląda jej kolor i grubość, co się dzieje przy ponownym stuknięciu połączonej kropki i czy dziecko 5–6 lat to rozumie?~~ — Zamknięte 2026-12-06; pełna treść i uzasadnienie: `context/archive/prd-closed-open-questions.md` (pytanie 27).
 28. ~~Czy Sekwencje na ekranie potrzebują osobnej klawiatury liczb (do 20) i czy paleta z kształtami i liczbami mieści się na telefonie bez przewijania?~~ — Zamknięte 2026-12-04; pełna treść i uzasadnienie: `context/archive/prd-closed-open-questions.md` (pytanie 28).
+29. **Co widzi rodzic na stronie „Zegar” w trybach Odczytaj i Dorysuj (brak „Rozwiąż na ekranie” czy przycisk, który przełącza na Połącz) i czy tag „Interaktywna” na karcie z jednym trybem gry nie myli? Czy pora dnia (słowo pod tarczą przy „24 h”) zostaje w widoku gry bez tekstu?** — Owner: user. Block: no (US-49).
+30. **Kodowanie na ekranie, tryb Zapisz: co pokazuje złe sprawdzenie (ramka na złych polach, tylko na pierwszym złym polu albo postać idąca po strzałkach dziecka do przeszkody) i jak dziecko wpisuje „n →” na Poziomie 4?** — Owner: user. Block: yes dla trybu Zapisz (US-50); rozstrzyga makieta.
+31. **„Labirynt liczbowy” na ekranie: co pokazuje złe sprawdzenie (pierwsza kratka poza dobrą drogą czy każda zła), czy drogę da się też prowadzić palcem i czy Poziomy 4 i 6 mieszczą się na telefonie z polem stuknięcia ok. 56 px?** — Owner: user. Block: yes (US-51); rozstrzyga makieta.
+32. **Krzyżówka matematyczna na ekranie: jak wygląda klawiatura cyfr i które poziomy mają grę na telefonie (Poziom 7 daje pole ok. 25–30 px)?** — Owner: user. Block: yes (US-52); rozstrzyga makieta.
