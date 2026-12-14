@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, test } from "node:test";
 import { pathPolylines } from "../shadows/raster.ts";
-import { SUDOKU_SHAPES_4, sudokuShapePath } from "../sudoku/shapes.ts";
+import { SUDOKU_SHAPES, sudokuShapePath } from "../sudoku/shapes.ts";
 import {
   groupLayout,
   groupOffsets,
@@ -175,16 +175,16 @@ void describe("layout details a printed card shows", () => {
 
 void describe("shapeDrawSize: every shape stands as big as the others", () => {
   /** Longer side of the bounding box of the drawn outline, measured from the path, in page units. */
-  function extent(shape: (typeof SUDOKU_SHAPES_4)[number], unit: number): number {
+  function extent(shape: (typeof SUDOKU_SHAPES)[number], unit: number): number {
     const points = pathPolylines(sudokuShapePath(shape, 0, 0, shapeDrawSize(shape, unit))).flat();
     const xs = points.map((point) => point[0]);
     const ys = points.map((point) => point[1]);
     return Math.max(Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys));
   }
 
-  void test("the five shapes of the card have the same bounding box, within half a percent", () => {
+  void test("the nine shapes of the card have the same bounding box, within half a percent", () => {
     const unit = 100;
-    const extents = SUDOKU_SHAPES_4.map((shape) => extent(shape, unit));
+    const extents = SUDOKU_SHAPES.map((shape) => extent(shape, unit));
     assert.ok(Math.max(...extents) - Math.min(...extents) < unit * 0.005, extents.join(", "));
   });
 

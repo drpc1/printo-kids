@@ -1,4 +1,4 @@
-import type { SudokuShapeId } from "../sudoku/shapes.ts";
+import { SUDOKU_SHAPES, type SudokuShapeId } from "../sudoku/shapes.ts";
 import { iconById } from "./icons.ts";
 import { MIN_PICTURE_SHADOW_DIFFERENCE, pictureCategoryOf, pictureShadowDifference } from "./pictures.ts";
 import { rulesFor, type OddOneOutLevel, type OddOneOutLevelId, type OddRule } from "./levels.ts";
@@ -7,6 +7,15 @@ export type { OddRule } from "./levels.ts";
 
 /** The crayons of the card: the `--symmetry-*` tokens that stay clear of the black outline in print (no gray, no black). */
 export type OddCrayon = "red" | "blue" | "green" | "orange" | "purple" | "yellow" | "brown";
+
+/**
+ * The shapes a shape, size, count or color row draws: the nine of the sudoku card. Colors never depend on the shape here
+ * (a crayon is its own feature), so every shape takes every crayon.
+ */
+export const ODD_SHAPES: readonly SudokuShapeId[] = SUDOKU_SHAPES;
+
+/** Pairs a child may take for one shape: a diamond is a tilted square, so a row never holds both. */
+export const CONFUSABLE_SHAPES: readonly (readonly [SudokuShapeId, SudokuShapeId])[] = [["square", "diamond"]];
 
 export const ODD_CRAYONS: readonly OddCrayon[] = ["red", "blue", "green", "orange", "purple", "yellow", "brown"];
 
@@ -105,7 +114,8 @@ export type OddRowProblem =
   | "crayon-missing"
   | "category-row"
   | "mixed-sources"
-  | "similar-shadows";
+  | "similar-shadows"
+  | "confusable-shapes";
 
 export type OddCardProblem =
   | OddRowProblem
@@ -138,6 +148,11 @@ export function oddOneOutRowProblems(row: OddRow, colors: boolean): readonly Odd
     if (loners(items, feature).length > 0) {
       problems.add("ambiguous-row");
     }
+  }
+
+  const shapesInRow = new Set(items.map((item) => item.shape));
+  if (CONFUSABLE_SHAPES.some(([left, right]) => shapesInRow.has(left) && shapesInRow.has(right))) {
+    problems.add("confusable-shapes");
   }
 
   for (const item of items) {
