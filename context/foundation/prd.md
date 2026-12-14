@@ -872,7 +872,7 @@ Dodane 2026-11-29 (M-8; framing `context/changes/interactive-cards-sudoku/frame.
 
 #### Acceptance Criteria
 
-- Gra jest tylko w trybie Połącz. Odczytaj (wpisanie godziny) i Dorysuj (rysowanie wskazówek) nie mają gry na ekranie; co widzi rodzic w tych trybach, rozstrzyga Open Questions 29.
+- Gra jest tylko w trybie Połącz. Odczytaj (wpisanie godziny) i Dorysuj (rysowanie wskazówek) nie mają gry na ekranie, a „Rozwiąż na ekranie” jest w nich ukryte (decyzja 2026-12-14, Open Questions 29). Karta ma tag „Interaktywna”, a pora dnia przy „24 h” zostaje pod tarczą w widoku gry (jedyny tekst widoku).
 - Kreska działa jak w „Cieniach” (US-48): tarcza albo jej kropka, potem zegar cyfrowy albo jego kropka (albo odwrotnie); zaznaczenie, zdejmowanie kreski, przejmowanie kropki i gumka tak samo. Pole stuknięcia co najmniej 56 px.
 - ✓ jest aktywny, gdy każda tarcza ma kreskę. Sprawdzenie porównuje pary z odpowiedzią karty (US-33); złe kreski są bordowe, bez pokazania dobrej pary.
 - Tarcze, zegary cyfrowe i ich kolejność są jak na papierze, z poziomem i „24 h” z paska.
@@ -1739,7 +1739,7 @@ Poza tą listą zostają kolorowanki oraz działania na liczbach z dopiskiem wal
 26. **Czy postać ma czytać polecenie na głos?** — Owner: user (kierunek), team (prywatność). Block: no; poza M-8. Użytkowniczka uznała głos za ciekawy kierunek (2026-11-29). Przed planem trzeba sprawdzić, czy synteza mowy w przeglądarce nie wysyła tekstu poza urządzenie.
 27. ~~Jak działa kreska w „Cieniach” na ekranie (dwa stuknięcia), jak wygląda jej kolor i grubość, co się dzieje przy ponownym stuknięciu połączonej kropki i czy dziecko 5–6 lat to rozumie?~~ — Zamknięte 2026-12-06; pełna treść i uzasadnienie: `context/archive/prd-closed-open-questions.md` (pytanie 27).
 28. ~~Czy Sekwencje na ekranie potrzebują osobnej klawiatury liczb (do 20) i czy paleta z kształtami i liczbami mieści się na telefonie bez przewijania?~~ — Zamknięte 2026-12-04; pełna treść i uzasadnienie: `context/archive/prd-closed-open-questions.md` (pytanie 28).
-29. **Co widzi rodzic na stronie „Zegar” w trybach Odczytaj i Dorysuj (brak „Rozwiąż na ekranie” czy przycisk, który przełącza na Połącz) i czy tag „Interaktywna” na karcie z jednym trybem gry nie myli? Czy pora dnia (słowo pod tarczą przy „24 h”) zostaje w widoku gry bez tekstu?** — Owner: user. Block: no (US-49).
+29. ~~Co widzi rodzic na stronie „Zegar” w trybach Odczytaj i Dorysuj (brak „Rozwiąż na ekranie” czy przycisk, który przełącza na Połącz) i czy tag „Interaktywna” na karcie z jednym trybem gry nie myli? Czy pora dnia (słowo pod tarczą przy „24 h”) zostaje w widoku gry bez tekstu?~~ — Zamknięte 2026-12-14; pełna treść i uzasadnienie: `context/archive/prd-closed-open-questions.md` (pytanie 29).
 30. **Kodowanie na ekranie, tryb Zapisz: co pokazuje złe sprawdzenie (ramka na złych polach, tylko na pierwszym złym polu albo postać idąca po strzałkach dziecka do przeszkody) i jak dziecko wpisuje „n →” na Poziomie 4?** — Owner: user. Block: yes dla trybu Zapisz (US-50); rozstrzyga makieta.
 31. **„Labirynt liczbowy” na ekranie: co pokazuje złe sprawdzenie (pierwsza kratka poza dobrą drogą czy każda zła), czy drogę da się też prowadzić palcem i czy Poziomy 4 i 6 mieszczą się na telefonie z polem stuknięcia ok. 56 px?** — Owner: user. Block: yes (US-51); rozstrzyga makieta.
 32. **Krzyżówka matematyczna na ekranie: jak wygląda klawiatura cyfr i które poziomy mają grę na telefonie (Poziom 7 daje pole ok. 25–30 px)?** — Owner: user. Block: yes (US-52); rozstrzyga makieta.

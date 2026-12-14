@@ -1,67 +1,14 @@
+import { CentredText, ClockDialFace } from "@/components/ClockDialFace";
 import { PlainInstruction } from "@/components/PlainInstruction";
 import { CharacterInstruction } from "@/components/SpeechBand";
 import { formatClockTime, type ClockCard } from "@/lib/clock/card";
-import { drawDial, layoutClockSheet, type ClockLine, type ClockRect } from "@/lib/clock/layout";
+import { layoutClockSheet, type ClockRect } from "@/lib/clock/layout";
 import { clockLevelById, clockModeById } from "@/lib/clock/levels";
 import { CLOCK_SHEET } from "@/lib/clock/sheet";
 import { clockPlainInstruction } from "@/lib/sheet/card-instructions";
 import { layoutPlainInstruction } from "@/lib/sheet/plain-instruction";
 import { instructionBoxHeight } from "@/lib/sheet/speech";
 import { cn } from "@/lib/utils";
-
-const FONT = "ui-sans-serif, system-ui, sans-serif";
-
-/**
- * A line of text centred on (x, y). The baseline is moved down by `baselineShift` font sizes instead of using
- * `dominant-baseline`, which phone browsers place differently (GitHub 371).
- */
-function CentredText({
-  x,
-  y,
-  size,
-  bold = false,
-  halo,
-  children,
-}: {
-  x: number;
-  y: number;
-  size: number;
-  bold?: boolean;
-  /** Width of a halo in the page colour round the text, so a hand passing under it does not cross the digits. */
-  halo?: number;
-  children: string;
-}) {
-  return (
-    <text
-      x={x}
-      y={y + size * CLOCK_SHEET.baselineShift}
-      fill="var(--foreground)"
-      fontFamily={FONT}
-      fontSize={size}
-      fontWeight={bold ? "bold" : undefined}
-      textAnchor="middle"
-      {...(halo === undefined
-        ? {}
-        : { stroke: "var(--card)", strokeWidth: halo, strokeLinejoin: "round" as const, paintOrder: "stroke" })}
-    >
-      {children}
-    </text>
-  );
-}
-
-function Line({ line, round = false }: { line: ClockLine; round?: boolean }) {
-  return (
-    <line
-      x1={line.x1}
-      y1={line.y1}
-      x2={line.x2}
-      y2={line.y2}
-      stroke="var(--foreground)"
-      strokeWidth={line.stroke}
-      strokeLinecap={round ? "round" : undefined}
-    />
-  );
-}
 
 function Box({ rect, stroke, radius }: { rect: ClockRect; stroke: number; radius?: number }) {
   return (
@@ -147,38 +94,15 @@ export function ClockSheet({
       )}
       {layout.dials.map((place) => {
         const time = card.times[place.time];
-        const drawing = drawDial(
-          place.cx,
-          place.cy,
-          layout.radius,
-          level.minuteTicks,
-          card.mode === "dorysuj" ? null : time,
-        );
         return (
           <g key={place.time} data-dial>
-            <circle
+            <ClockDialFace
               cx={place.cx}
               cy={place.cy}
-              r={layout.radius}
-              fill="var(--card)"
-              stroke="var(--foreground)"
-              strokeWidth={drawing.rimStroke}
+              radius={layout.radius}
+              minuteTicks={level.minuteTicks}
+              time={card.mode === "dorysuj" ? null : time}
             />
-            {drawing.ticks.map((tick, index) => (
-              <Line key={index} line={tick} />
-            ))}
-            {drawing.hands !== null ? (
-              <g data-hands>
-                <Line line={drawing.hands.hour} round />
-                <Line line={drawing.hands.minute} round />
-              </g>
-            ) : null}
-            {drawing.numbers.map((number) => (
-              <CentredText key={number.text} x={number.x} y={number.y} size={number.size} bold halo={number.halo}>
-                {number.text}
-              </CentredText>
-            ))}
-            <circle cx={place.cx} cy={place.cy} r={drawing.centreDot} fill="var(--foreground)" />
             {place.partOfDay !== null ? (
               <g data-part-of-day>
                 <CentredText x={place.partOfDay.x} y={place.partOfDay.y} size={sheet.partOfDaySize}>

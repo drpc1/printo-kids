@@ -1,7 +1,7 @@
 ---
 change_id: clock-connect-on-screen
 title: Zegar na ekranie (tryb Połącz)
-status: impl_reviewed
+status: implemented
 created: 2026-12-14
 updated: 2026-12-14
 archived_at: null
