@@ -166,10 +166,10 @@ Plansza i widok gry zegara, przycisk tylko w Połącz, tag, opis, testy e2e, roa
 
 #### Automated
 
-- [x] 1.1 Testy: `npm test`
-- [x] 1.2 Lint: `npm run lint`
-- [x] 1.3 Typy: `npx astro check`
-- [x] 1.4 Zależności: `npm run depcruise`
+- [x] 1.1 Testy: `npm test` — fd8de668
+- [x] 1.2 Lint: `npm run lint` — fd8de668
+- [x] 1.3 Typy: `npx astro check` — fd8de668
+- [x] 1.4 Zależności: `npm run depcruise` — fd8de668
 
 #### Manual
 
