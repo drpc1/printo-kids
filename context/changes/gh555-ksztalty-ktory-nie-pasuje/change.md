@@ -1,7 +1,7 @@
 ---
 change_id: gh555-ksztalty-ktory-nie-pasuje
 title: Więcej kształtów w regule kształtu „Który nie pasuje”
-status: planned
+status: impl_reviewed
 created: 2026-12-14
 updated: 2026-12-14
 archived_at: null

@@ -1,6 +1,6 @@
 ---
 change_id: gh555-ksztalty-ktory-nie-pasuje
-status: draft
+status: implemented
 ---
 
 # Plan: więcej kształtów w regule kształtu „Który nie pasuje”
