@@ -1,10 +1,10 @@
 ---
 change_id: dictation-first-generate-budget
 title: Budżet czasu pierwszego Generuj dyktanda graficznego
-status: impl_reviewed
+status: archived
 created: 2026-12-14
 updated: 2026-12-14
-archived_at: null
+archived_at: 2026-12-14T20:54:42Z
 ---
 
 ## Notes
