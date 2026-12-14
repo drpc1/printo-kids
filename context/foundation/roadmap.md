@@ -53,7 +53,7 @@ Rodzic przedszkolaka wyczerpał darmowe karty o właściwej skali trudności, a 
 | S-67 | clock-connect-on-screen      | Dziecko łączy dwoma stuknięciami tarczę zegara z zegarem cyfrowym tej samej godziny (tryb Połącz) i sprawdza ✓                       | S-65                     | US-49, FR-060                  | ready    |
 | S-68 | coding-on-screen             | Dziecko wstawia strzałki drogi w pola (Zapisz) albo stuka obrazek, do którego doszło (Wykonaj), i sprawdza ✓                         | S-62, S-64               | US-50, FR-061                  | proposed |
 | S-69 | number-maze-on-screen        | Dziecko prowadzi drogę stuknięciami kolejnych sąsiednich kratek od startu do mety i sprawdza ✓                                       | S-65                     | US-51, FR-062                  | proposed |
-| S-70 | math-crossword-on-screen     | Dziecko wpisuje liczby w puste pola krzyżówki klawiaturą cyfr i sprawdza ✓                                                           | S-56                     | US-52, FR-063                  | ready    |
+| S-70 | math-crossword-on-screen     | Dziecko wpisuje liczby w puste pola krzyżówki klawiaturą cyfr i sprawdza ✓                                                           | S-56                     | US-52, FR-063                  | planning |
 | S-59 | stryker-m8-on-screen         | Zespół ma logikę gry na ekranie (sudoku i pięć kart) sprawdzoną mutacjami Strykera na zakresie z ryzykiem                            | S-56, S-57, S-61 … S-65  | FR-053 … FR-058                | done     |
 | S-71 | stryker-m8-on-screen-2       | Zespół ma logikę gry na ekranie czterech kolejnych kart sprawdzoną mutacjami Strykera na zakresie z ryzykiem                         | S-67 … S-70              | FR-060 … FR-063                | proposed |
 | S-60 | test-plan-m8                 | Zespół ma test-plan.md zgodny ze stanem po M-8                                                                                       | S-56 … S-59, S-61 … S-71 | US-43 … US-52, FR-053 … FR-063 | proposed |
@@ -276,7 +276,7 @@ Brak. Strona sudoku, generator z jedynym rozwiązaniem, kształty i postacie ju�
 - **Unknowns:**
   - ~~Które poziomy mieszczą się na telefonie (Poziom 7: pole ok. 25–30 px) i co z pozostałymi (PRD Open Questions 32).~~ Rozstrzygnięte 2026-12-14 po makiecie: każdy poziom na każdym urządzeniu, mała kratka przybliża planszę (US-52, `context/changes/math-crossword-on-screen/mockup-decisions.md`).
 - **Risk:** Największa nowa mechanika z czterech (wpisywanie liczb wielocyfrowych, przybliżanie i przesuwanie planszy na telefonie).
-- **Status:** ready
+- **Status:** planning
 
 ### S-71: Stryker dla gry na ekranie, część druga
 
