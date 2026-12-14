@@ -59,6 +59,19 @@ function knownBad(): readonly Bad[] {
       ...withoutColors.rows.slice(1),
     ],
   };
+  // A diamond is a tilted square, so a row with both has a second look-alike for the odd shape.
+  const confusableRow: OddRow = {
+    rule: "shape",
+    items: [
+      { shape: "diamond", icon: null, size: "big", count: 1, crayon: "red" },
+      { shape: "diamond", icon: null, size: "big", count: 1, crayon: "red" },
+      { shape: "square", icon: null, size: "big", count: 1, crayon: "red" },
+      { shape: "diamond", icon: null, size: "big", count: 1, crayon: "red" },
+      { shape: "diamond", icon: null, size: "big", count: 1, crayon: "red" },
+    ],
+    answer: 2,
+  };
+  const confusable: OddOneOutCard = { ...withColors, rows: [confusableRow, ...withColors.rows.slice(1)] };
   const repeated: OddOneOutCard = {
     ...withColors,
     rows: [withColors.rows[0], withColors.rows[0], ...withColors.rows.slice(2)],
@@ -76,6 +89,7 @@ function knownBad(): readonly Bad[] {
       settings: plain,
       expectedCode: "crayon-without-colors",
     },
+    { name: "a diamond with a square", card: confusable, settings: colored, expectedCode: "confusable-shapes" },
     { name: "the same row twice", card: repeated, settings: colored, expectedCode: "duplicate-row" },
   ];
 }

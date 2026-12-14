@@ -251,6 +251,15 @@ void describe("oddOneOutCardProblems", () => {
   });
 });
 
+void describe("confusable shapes", () => {
+  void test("a row with a diamond and a square is refused, a row with a diamond and a circle is not", () => {
+    const refused = [shape("diamond"), shape("diamond"), shape("diamond"), shape("square")];
+    assert.ok(oddOneOutRowProblems(row("shape", 3, ...refused), false).includes("confusable-shapes"));
+    const fine = [shape("diamond"), shape("diamond"), shape("diamond"), shape("circle")];
+    assert.deepEqual(oddOneOutRowProblems(row("shape", 3, ...fine), false), []);
+  });
+});
+
 void describe("ODD_CRAYONS", () => {
   void test("every crayon is a --symmetry-* token in global.css, so a colored shape never loses its fill", () => {
     const css = readFileSync(new URL("../../styles/global.css", import.meta.url), "utf8");

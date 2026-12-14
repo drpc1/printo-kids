@@ -64,7 +64,7 @@ void describe("oddOneOutSpec", () => {
     }
     assert.deepEqual(
       oddOneOutSpec.knownBad.map((bad) => bad.expectedCode),
-      ["ambiguous-row", "crayon-without-colors", "duplicate-row"],
+      ["ambiguous-row", "crayon-without-colors", "confusable-shapes", "duplicate-row"],
     );
   });
 

@@ -4,7 +4,7 @@ import { generateOddOneOutCard, type OddItem, type OddOneOutCard } from "./gener
 import { iconById } from "./icons.ts";
 import { pictureCategoryOf } from "./pictures.ts";
 import { ODD_ONE_OUT_LEVELS, rulesFor, type OddOneOutLevel } from "./levels.ts";
-import { oddOneOutCardProblems } from "./rules.ts";
+import { CONFUSABLE_SHAPES, ODD_SHAPES, oddOneOutCardProblems } from "./rules.ts";
 import { cpuClock } from "../cpu-clock.ts";
 
 // Mutation runs (stryker) instrument the code and run several times slower, so the time budget is skipped there.
@@ -186,6 +186,22 @@ void describe("generateOddOneOutCard: what each level shows", () => {
       }
     }
     assert.ok(seen >= SEEDS.length);
+  });
+
+  void test("shape rows draw from all nine shapes, and no row holds a diamond with a square", () => {
+    const seen = new Set<string>();
+    for (const level of ODD_ONE_OUT_LEVELS) {
+      for (const card of cards(level, true)) {
+        for (const row of card.rows) {
+          const shapes = new Set(row.items.map((item) => item.shape).filter((id) => id !== null));
+          for (const shape of shapes) seen.add(shape);
+          for (const [left, right] of CONFUSABLE_SHAPES) {
+            assert.ok(!(shapes.has(left) && shapes.has(right)), card.key);
+          }
+        }
+      }
+    }
+    assert.deepEqual([...seen].sort(), [...ODD_SHAPES].sort());
   });
 
   void test("200 seeds give many different cards on every level", () => {

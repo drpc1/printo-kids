@@ -180,21 +180,44 @@ const UNIT_SHAPES: Record<SudokuShapeId, UnitShape> = {
     [0, 1],
     [-0.7, 0],
   ]),
+  // A crescent made of two circles (a unit circle minus a circle of radius 0.85 shifted 0.55 right), so the horns are long
+  // and the body is thick enough to read in black and in a small group; centered and scaled to the 2×2 box.
   moon: {
-    start: [0.45, -1],
+    start: [0.724, 0.766],
     segments: [
       {
         curve: [
-          [-0.75, -0.95],
-          [-0.75, 0.95],
-          [0.45, 1],
+          [0.347, 1],
+          [-0.146, 0.924],
+          [-0.435, 0.586],
         ],
       },
       {
         curve: [
-          [-0.25, 0.6],
-          [-0.25, -0.6],
-          [0.45, -1],
+          [-0.724, 0.249],
+          [-0.724, -0.249],
+          [-0.435, -0.586],
+        ],
+      },
+      {
+        curve: [
+          [-0.146, -0.924],
+          [0.347, -1],
+          [0.724, -0.766],
+        ],
+      },
+      {
+        curve: [
+          [0.309, -0.755],
+          [-0.021, -0.415],
+          [-0.021, 0],
+        ],
+      },
+      {
+        curve: [
+          [-0.021, 0.415],
+          [0.309, 0.755],
+          [0.724, 0.766],
         ],
       },
     ],

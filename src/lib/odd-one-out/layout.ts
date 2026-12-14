@@ -73,6 +73,10 @@ export const SHAPE_FILL: Partial<Record<SudokuShapeId, number>> = {
   triangle: 0.88,
   heart: 0.88,
   cross: 0.88,
+  star: 0.925,
+  diamond: 0.88,
+  moon: 0.977,
+  drop: 0.88,
 };
 
 /** The side to pass to `sudokuShapePath` for a shape whose nominal box has side `unit`. */
