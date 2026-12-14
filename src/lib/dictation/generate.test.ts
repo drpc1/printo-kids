@@ -1,15 +1,19 @@
 import assert from "node:assert/strict";
 import { describe, test } from "node:test";
-import { symmetryTemplatesFor } from "../symmetry/templates.ts";
+import { symmetryTemplatesFor, type ObjectCategoryChoiceId } from "../symmetry/templates.ts";
 import {
+  buildDictationCatalog,
   dictationCardFor,
+  dictationCardFromSilhouette,
   dictationCardProblems,
   dictationVariantCount,
   generateDictationCard,
   variantCombinations,
   type DictationCard,
+  type DictationCatalog,
 } from "./generate.ts";
-import { DICTATION_LEVELS, DICTATION_LEVEL_LAT6 } from "./levels.ts";
+import { DICTATION_LEVELS, DICTATION_LEVEL_LAT6, type DictationLevel } from "./levels.ts";
+import { dictationShapesFor, shapeSilhouette } from "./shapes.ts";
 import { dictationSilhouette, outlineProblems, walkCommands, type DictationCommand } from "./outline.ts";
 
 const LEVEL = DICTATION_LEVEL_LAT6;
@@ -314,5 +318,47 @@ void describe("dictationCardProblems on hand-built cards", () => {
 
     assert.ok(problems.includes("not-the-outline"));
     assert.ok(!problems.includes("not-closed"));
+  });
+});
+
+void describe("buildDictationCatalog", () => {
+  /** The catalog the slow way: every combination checked on its own, nothing remembered between them. */
+  function naiveCatalog(level: DictationLevel, category: ObjectCategoryChoiceId): DictationCatalog {
+    const byKey = new Map<string, DictationCard>();
+    let total = 0;
+    let passing = 0;
+    const keep = (card: DictationCard | null): void => {
+      total += 1;
+      if (card === null || card.commands.length > level.maxCommands || dictationCardProblems(card).length > 0) {
+        return;
+      }
+      passing += 1;
+      if (!byKey.has(card.key)) {
+        byKey.set(card.key, card);
+      }
+    };
+    for (const template of symmetryTemplatesFor(level.templateLevel, category)) {
+      for (const variants of variantCombinations(template.parts.map((part) => part.variants.length))) {
+        keep(dictationCardFor(template, variants, level));
+      }
+    }
+    for (const shape of dictationShapesFor(level.id, category)) {
+      for (const mirrored of [false, true]) {
+        keep(dictationCardFromSilhouette(shapeSilhouette(shape, level.id, mirrored), level));
+      }
+    }
+    return { total, passing, cards: [...byKey.values()] };
+  }
+
+  void test("remembering a silhouette gives the same cards, in the same order, as checking every combination", () => {
+    for (const level of DICTATION_LEVELS) {
+      for (const category of ["wszystkie", "zwierzeta"] as const) {
+        assert.deepEqual(
+          buildDictationCatalog(level, category),
+          naiveCatalog(level, category),
+          `${level.id} ${category}`,
+        );
+      }
+    }
   });
 });
