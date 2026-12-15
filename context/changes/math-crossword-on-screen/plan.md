@@ -265,12 +265,12 @@ Plansza Poziomu 7 ma do ok. 120 kratek SVG; przy przesuwaniu zmienia się tylko 
 
 #### Automated
 
-- [ ] 1.1 Testy reguł zielone: `npm test`
-- [ ] 1.2 Lint, `npx astro check` i `npm run depcruise` zielone
+- [x] 1.1 Testy reguł zielone: `npm test`
+- [x] 1.2 Lint, `npx astro check` i `npm run depcruise` zielone
 
 #### Manual
 
-- [ ] 1.3 Przegląd: reguły w `play.ts` odpowiadają US-52 zdanie po zdaniu (zaznaczenie, trzy cyfry, zero, zastępowanie, gotowe, ✓, złe pole)
+- [x] 1.3 Przegląd: reguły w `play.ts` odpowiadają US-52 zdanie po zdaniu (zaznaczenie, trzy cyfry, zero, zastępowanie, gotowe, ✓, złe pole)
 
 ### Phase 2: Widok gry i integracja
 
