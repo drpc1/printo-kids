@@ -1,10 +1,10 @@
 ---
 change_id: math-crossword-on-screen
 title: Krzyżówka matematyczna na ekranie (S-70)
-status: implemented
+status: archived
 created: 2026-12-14
 updated: 2026-12-15
-archived_at: null
+archived_at: 2026-12-15T08:55:30Z
 ---
 
 ## Notes
