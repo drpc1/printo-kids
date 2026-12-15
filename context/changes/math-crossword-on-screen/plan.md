@@ -290,7 +290,7 @@ Plansza Poziomu 7 ma do ok. 120 kratek SVG; przy przesuwaniu zmienia się tylko 
 - [x] 3.1 E2E `math-crossword-on-screen-layout` zielone na `chromium`, `phone-360`, `pixel-7`, `tablet-768` — b259d7a5
 - [x] 3.2 `npm test` (katalog, `cards.test.ts`) i e2e `catalog`, `how-it-works` zielone — b259d7a5
 - [x] 3.3 Pełne bramki lokalnie zielone: lint, depcruise, test, astro check, build, smoke — b259d7a5
-- [ ] 3.4 PR do `main` przechodzi `ci`, `smoke`, `e2e`
+- [x] 3.4 PR do `main` przechodzi `ci`, `smoke`, `e2e` — 7411380e
 
 #### Manual
 
