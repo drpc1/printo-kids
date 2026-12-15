@@ -302,6 +302,14 @@
   }
 }
 
+/* The ring on the end of the child's path in the "Labirynt liczbowy" game view (src/components/NumberMazePlayBoard.tsx). */
+@keyframes play-pulse {
+  50% {
+    transform: scale(1.2);
+    opacity: 0.45;
+  }
+}
+
 /* The caret of the selected field of the math crossword game view (src/components/MathCrosswordPlayBoard.tsx). */
 @keyframes play-caret {
   0%,

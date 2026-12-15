@@ -2,6 +2,7 @@ import { useState } from "react";
 import { CardPage } from "@/components/CardPage";
 import { CharacterChoiceControl } from "@/components/CharacterChoiceControl";
 import { LevelChoice } from "@/components/LevelChoice";
+import { NumberMazePlay } from "@/components/NumberMazePlay";
 import { NumberMazeSheet } from "@/components/NumberMazeSheet";
 import { useCardPage } from "@/hooks/useCardPage";
 import { useCardSettings } from "@/hooks/useCardSettings";
@@ -24,12 +25,13 @@ import {
  * setting: it comes from `useCardSettings`, every change is remembered at once, and a level change with a card shown
  * lays out a new card (so does a profile switch that changed it). A failed draw switches the card off with its reason,
  * and Drukuj on a card that was already printed asks first. The card has no colors, no category and no "Pokaż
- * rozwiązanie": the path is never on the sheet.
+ * rozwiązanie": the path is never on the sheet. "Rozwiąż na ekranie" opens the game view on the card shown (PRD US-51).
  */
 export default function NumberMazeGenerator() {
   const { visit, bar, favorite } = useCardPage();
   const { profiles, activeId, ask, waitingForChild } = visit;
   const [levelOpen, setLevelOpen] = useState(false);
+  const [playing, setPlaying] = useState(false);
   const [sheet, setSheet] = useState<SheetState<NumberMazeCard>>({ kind: "idle", failure: null });
   const memory = useCardSettings("liczby", visit, handleProfileSwitch);
   const levelId = memory.settings.level;
@@ -75,45 +77,61 @@ export default function NumberMazeGenerator() {
   );
 
   return (
-    <CardPage
-      profiles={profiles}
-      activeId={activeId}
-      ask={ask}
-      waitingForChild={waitingForChild}
-      barCharacter={bar.character}
-      corner={memory.corner}
-      newProfileCards={memory.newProfileCards}
-      note={memory.note ?? favorite.note}
-      sheetShown={view.kind !== "idle"}
-      generateFailed={view.failure !== null}
-      failedText={
-        view.failure === null
-          ? undefined
-          : failureReason(view.failure, { levelLabel: numberMazeLevelById(levelId).label })
-      }
-      onGenerate={handleGenerate}
-      printDisabled={view.kind !== "showing"}
-      printedBefore={view.printed}
-      onRegenerate={handleGenerate}
-      onPrinted={() => {
-        setSheet(markPrinted);
-      }}
-      controls={
-        <>
-          {characterControl}
-          {levelControl}
-        </>
-      }
-      sheet={
-        view.verified !== null ? (
-          <NumberMazeSheet
-            card={view.verified.card}
-            cardKey={view.verified.key}
-            characterId={bar.character}
-            characterSrc={bar.characterSrc}
-          />
-        ) : null
-      }
-    />
+    <>
+      <CardPage
+        profiles={profiles}
+        activeId={activeId}
+        ask={ask}
+        waitingForChild={waitingForChild}
+        barCharacter={bar.character}
+        corner={memory.corner}
+        newProfileCards={memory.newProfileCards}
+        note={memory.note ?? favorite.note}
+        sheetShown={view.kind !== "idle"}
+        generateFailed={view.failure !== null}
+        failedText={
+          view.failure === null
+            ? undefined
+            : failureReason(view.failure, { levelLabel: numberMazeLevelById(levelId).label })
+        }
+        onGenerate={handleGenerate}
+        printDisabled={view.kind !== "showing"}
+        printedBefore={view.printed}
+        onRegenerate={handleGenerate}
+        onPrinted={() => {
+          setSheet(markPrinted);
+        }}
+        onPlay={() => {
+          setPlaying(true);
+        }}
+        playDisabled={view.kind !== "showing" || waitingForChild}
+        controls={
+          <>
+            {characterControl}
+            {levelControl}
+          </>
+        }
+        sheet={
+          view.verified !== null ? (
+            <NumberMazeSheet
+              card={view.verified.card}
+              cardKey={view.verified.key}
+              characterId={bar.character}
+              characterSrc={bar.characterSrc}
+            />
+          ) : null
+        }
+      />
+      {playing ? (
+        <NumberMazePlay
+          card={view.kind === "showing" && view.verified !== null ? view.verified.card : null}
+          characterSrc={bar.characterSrc}
+          onNewCard={handleGenerate}
+          onClose={() => {
+            setPlaying(false);
+          }}
+        />
+      ) : null}
+    </>
   );
 }

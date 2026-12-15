@@ -117,6 +117,47 @@ export function tapTarget(state: NumberMazePlayState, card: NumberMazeCard, poin
   return under;
 }
 
+/**
+ * The cells a finger crosses going straight from `from` to `to` (prowadzenie palcem), in order, each sharing a side
+ * with the one before, cells off the board left out. Two samples of a fast finger can be cells apart and a finger can
+ * cut a corner; tapping these cells one by one leads the path as if the finger had touched each. At a corner crossed
+ * exactly the column changes first.
+ */
+export function cellsAlong(from: BoardPoint, to: BoardPoint, cols: number, rows: number): number[] {
+  let col = Math.floor(from.col);
+  let row = Math.floor(from.row);
+  const lastCol = Math.floor(to.col);
+  const lastRow = Math.floor(to.row);
+  const dx = to.col - from.col;
+  const dy = to.row - from.row;
+  const stepCol = Math.sign(dx);
+  const stepRow = Math.sign(dy);
+  // Line parameter t from 0 at `from` to 1 at `to`: where the line crosses the next column and row border.
+  const deltaCol = stepCol === 0 ? Infinity : 1 / Math.abs(dx);
+  const deltaRow = stepRow === 0 ? Infinity : 1 / Math.abs(dy);
+  let nextCol = stepCol > 0 ? (col + 1 - from.col) / dx : stepCol < 0 ? (from.col - col) / -dx : Infinity;
+  let nextRow = stepRow > 0 ? (row + 1 - from.row) / dy : stepRow < 0 ? (from.row - row) / -dy : Infinity;
+  const cells: number[] = [];
+  const add = (): void => {
+    if (col >= 0 && col < cols && row >= 0 && row < rows) {
+      cells.push(row * cols + col);
+    }
+  };
+  add();
+  const steps = Math.abs(lastCol - col) + Math.abs(lastRow - row);
+  for (let step = 0; step < steps; step += 1) {
+    if (row === lastRow || (col !== lastCol && nextCol <= nextRow)) {
+      col += stepCol;
+      nextCol += deltaCol;
+    } else {
+      row += stepRow;
+      nextRow += deltaRow;
+    }
+    add();
+  }
+  return cells;
+}
+
 const ARROWS: Readonly<Record<string, readonly [number, number]>> = {
   ArrowUp: [0, -1],
   ArrowDown: [0, 1],
