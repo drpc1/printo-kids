@@ -41,7 +41,7 @@ Nagłówki w `prd.md`. „BL” oznacza sekcję w `## Business Logic`, „FR” 
 | Od najmniejszego                                                                                                                                                             | US-37, 38     | Od najmniejszego                 | Karta „Od najmniejszego”                        |
 | Labirynt liczbowy                                                                                                                                                            | US-39, 40     | Labirynt liczbowy                | Karta „Labirynt liczbowy”                       |
 | Cienie                                                                                                                                                                       | US-41, 42     | Cienie                           | Karta „Cienie”                                  |
-| Karty na ekranie (sudoku, Kto ma więcej, Który nie pasuje, Od najmniejszego, Sekwencje, Cienie, Zegar Połącz; w planie Kodowanie, Labirynt liczbowy, Krzyżówka matematyczna) | US-43–52      | Karty na ekranie                 | Karty na ekranie                                |
+| Karty na ekranie (sudoku, Kto ma więcej, Który nie pasuje, Od najmniejszego, Sekwencje, Cienie, Zegar Połącz, Krzyżówka matematyczna; w planie Kodowanie, Labirynt liczbowy) | US-43–52      | Karty na ekranie                 | Karty na ekranie                                |
 
 ## Tematy przekrojowe
 
@@ -62,7 +62,7 @@ Nagłówki w `prd.md`. „BL” oznacza sekcję w `## Business Logic`, „FR” 
 - `## Access Control`: jeden lokalny rodzic, bez kont.
 - `## Non-Goals`: zakres wykluczony po kamieniach M-5…M-8.
 - `## Po MVP`: odłożone pomysły (obrysy postaci, „Połącz kropki”, „Znajdź różnice”, kolejne karty na ekranie).
-- `## Open Questions`: otwarte pytania. Zamknięte są przekreślone (`~~`). Otwarte to m.in. 1, 5, 6, 7, 9, 11, 14, 16, 24–26, 30–32.
+- `## Open Questions`: otwarte pytania. Zamknięte są przekreślone (`~~`). Otwarte to m.in. 1, 5, 6, 7, 9, 11, 14, 16, 24–26, 30, 31.
 
 ## Jak utrzymywać indeks
 

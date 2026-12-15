@@ -915,10 +915,11 @@ Dodane 2026-11-29 (M-8; framing `context/changes/interactive-cards-sudoku/frame.
 
 #### Acceptance Criteria
 
-- Stuknięcie pustego pola je zaznacza; klawiatura cyfr (0–9 i cofnięcie, bez tekstu) dopisuje cyfrę do liczby w polu, najwyżej trzy cyfry. Klawiatura jest częścią widoku gry, nie klawiaturą systemu.
-- Liczby podane, znaki, „=” i zakreskowane miejsca są jak na papierze i nie da się ich zmienić. „Pokaż rozwiązanie” z paska nie przechodzi do widoku gry.
+- Stuknięcie pustego pola je zaznacza (ramka w kolorze akcentu). Klawiatura cyfr pod planszą ma dwa rzędy: 1–5 i cofnięcie, 6–0 i „gotowe”, bez tekstu; w poziomie stoi z boku planszy jako siatka 3 × 4. Jest zawsze widoczna, a bez zaznaczonego pola jej klawisze są nieaktywne. Cyfra dopisuje się do liczby w polu, najwyżej trzy cyfry; zero na początku liczby zastępuje następna cyfra. Klawiatura jest częścią widoku gry, nie klawiaturą systemu (decyzja 2026-12-14, Open Questions 32).
+- Wpis kończy „gotowe” (zdejmuje zaznaczenie), stuknięcie innego pustego pola (zaznacza tamto), stuknięcie zaznaczonego pola albo miejsca poza pustymi polami. Po zaznaczeniu pola, które ma już liczbę, pierwsza cyfra zastępuje całą liczbę, a cofnięcie usuwa ostatnią cyfrę.
+- Liczby podane, znaki i „=” stoją na szarym tle jak pola podane sudoku, zakreskowane miejsca jak na papierze; nie da się ich zmienić. Liczba dziecka jest w kolorze akcentu. „Pokaż rozwiązanie” z paska nie przechodzi do widoku gry.
+- Każdy poziom ma grę na każdym urządzeniu. Gdy kratka planszy jest na ekranie mniejsza niż ok. 40 px (telefon od Poziomu 3, w poziomie od Poziomu 1), stuknięcie pustego pola przybliża planszę wokół niego do kratki ok. 48 px; plansza przesuwa się palcem, dwa palce ją przybliżają i oddalają, a przycisk z lupą (bez tekstu) wraca do całej planszy. Wartości są startowe, z makiety.
 - ✓ jest aktywny, gdy każde puste pole ma liczbę. Sprawdzenie porównuje pola z jedynym rozwiązaniem karty (US-31); złe pole ma bordową ramkę, bez dobrej liczby.
-- Które poziomy mają grę na telefonie, rozstrzyga makieta (Open Questions 32).
 - Wiersz karty na stronie „Jak to działa” wspomina o ekranie.
 
 ## Functional Requirements
@@ -1568,7 +1569,7 @@ Dodane 2026-11-22 (S-43, GitHub 374). Każdy rodzaj karty ma jedną albo dwie um
 
 Filtr: jeden wybór, „Wszystkie” domyślne, bez zapamiętywania w profilu, w ostatnich parametrach i w adresie.
 
-Tag „Interaktywna” (2026-12-02, M-8): to znacznik wersji na ekranie, nie umiejętność. Nazwa pojęcia: „tag interaktywna” na miniaturze, „Interaktywne karty” na przełączniku nad katalogiem; w kodzie osobna cecha karty (np. `CardKind.onScreen`), a nie wpis w `CARD_SKILLS`. Ma ją karta, której widok gry jest wdrożony (sudoku, potem „Kto ma więcej”, „Który nie pasuje”, „Od najmniejszego”, Sekwencje, „Cienie”). Przełącznik „Interaktywne karty” stoi pod chipami umiejętności i nie jest chipem (decyzja 2026-12-05: chip jako jeden wybór wykluczał umiejętność, a „interaktywne” nie odpowiada na „Co dziś ćwiczymy?”). Domyślnie wyłączony, niezapamiętywany; włączony zostawia tylko karty z tagiem i łączy się z wybranym chipem umiejętności (filtr „oraz”).
+Tag „Interaktywna” (2026-12-02, M-8): to znacznik wersji na ekranie, nie umiejętność. Nazwa pojęcia: „tag interaktywna” na miniaturze, „Interaktywne karty” na przełączniku nad katalogiem; w kodzie osobna cecha karty (np. `CardKind.onScreen`), a nie wpis w `CARD_SKILLS`. Ma ją karta, której widok gry jest wdrożony (sudoku, potem „Kto ma więcej”, „Który nie pasuje”, „Od najmniejszego”, Sekwencje, „Cienie”, Zegar w trybie Połącz, krzyżówka matematyczna). Przełącznik „Interaktywne karty” stoi pod chipami umiejętności i nie jest chipem (decyzja 2026-12-05: chip jako jeden wybór wykluczał umiejętność, a „interaktywne” nie odpowiada na „Co dziś ćwiczymy?”). Domyślnie wyłączony, niezapamiętywany; włączony zostawia tylko karty z tagiem i łączy się z wybranym chipem umiejętności (filtr „oraz”).
 
 ### Poziomy
 
@@ -1742,4 +1743,4 @@ Poza tą listą zostają kolorowanki oraz działania na liczbach z dopiskiem wal
 29. ~~Co widzi rodzic na stronie „Zegar” w trybach Odczytaj i Dorysuj (brak „Rozwiąż na ekranie” czy przycisk, który przełącza na Połącz) i czy tag „Interaktywna” na karcie z jednym trybem gry nie myli? Czy pora dnia (słowo pod tarczą przy „24 h”) zostaje w widoku gry bez tekstu?~~ — Zamknięte 2026-12-14; pełna treść i uzasadnienie: `context/archive/prd-closed-open-questions.md` (pytanie 29).
 30. **Kodowanie na ekranie, tryb Zapisz: co pokazuje złe sprawdzenie (ramka na złych polach, tylko na pierwszym złym polu albo postać idąca po strzałkach dziecka do przeszkody) i jak dziecko wpisuje „n →” na Poziomie 4?** — Owner: user. Block: yes dla trybu Zapisz (US-50); rozstrzyga makieta.
 31. **„Labirynt liczbowy” na ekranie: co pokazuje złe sprawdzenie (pierwsza kratka poza dobrą drogą czy każda zła), czy drogę da się też prowadzić palcem i czy Poziomy 4 i 6 mieszczą się na telefonie z polem stuknięcia ok. 56 px?** — Owner: user. Block: yes (US-51); rozstrzyga makieta.
-32. **Krzyżówka matematyczna na ekranie: jak wygląda klawiatura cyfr i które poziomy mają grę na telefonie (Poziom 7 daje pole ok. 25–30 px)?** — Owner: user. Block: yes (US-52); rozstrzyga makieta.
+32. ~~Krzyżówka matematyczna na ekranie: jak wygląda klawiatura cyfr i które poziomy mają grę na telefonie (Poziom 7 daje pole ok. 25–30 px)?~~ — Zamknięte 2026-12-14; pełna treść i uzasadnienie: `context/archive/prd-closed-open-questions.md` (pytanie 32).
