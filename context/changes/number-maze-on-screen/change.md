@@ -1,7 +1,7 @@
 ---
 change_id: number-maze-on-screen
 title: Labirynt liczbowy na ekranie (S-69)
-status: implementing
+status: impl_reviewed
 created: 2026-12-14
 updated: 2026-12-15
 archived_at: null
