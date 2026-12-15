@@ -85,20 +85,44 @@ const setup = `
     data.levels.map((level) => ({ id: level.id, label: level.label })),
   )}</fieldset>
   <fieldset><legend>Po złym sprawdzeniu</legend>${radios("marks", [
-    { id: "first", label: "A. Pierwsza kratka poza dobrą drogą", hint: "bordowa ramka na jednej kratce: tu dziecko zgubiło liczenie; dalej droga zostaje zielona" },
-    { id: "every", label: "B. Każda zła kratka", hint: "bordowa ramka na każdej kratce, której liczba nie jest następną po poprzedniej kratce drogi (pułapka albo skrót)" },
-    { id: "tail", label: "C. Pierwsza zła kratka i droga za nią", hint: "ramka jak w A, a droga od tej kratki do mety staje się bordowa" },
+    {
+      id: "first",
+      label: "A. Pierwsza kratka poza dobrą drogą",
+      hint: "bordowa ramka na jednej kratce: tu dziecko zgubiło liczenie; dalej droga zostaje zielona",
+    },
+    {
+      id: "every",
+      label: "B. Każda zła kratka",
+      hint: "bordowa ramka na każdej kratce, której liczba nie jest następną po poprzedniej kratce drogi (pułapka albo skrót)",
+    },
+    {
+      id: "tail",
+      label: "C. Pierwsza zła kratka i droga za nią",
+      hint: "ramka jak w A, a droga od tej kratki do mety staje się bordowa",
+    },
   ])}</fieldset>
   <fieldset><legend>Prowadzenie palcem</legend>${radios("drag", [
     { id: "off", label: "Tylko stuknięcia", hint: "każda kratka osobnym stuknięciem" },
-    { id: "on", label: "Stuknięcia i prowadzenie palcem", hint: "palec przeciągnięty od drogi dokłada kolejne sąsiednie kratki, a cofnięty po drodze ją ucina; stuknięcia działają dalej" },
+    {
+      id: "on",
+      label: "Stuknięcia i prowadzenie palcem",
+      hint: "palec przeciągnięty od drogi dokłada kolejne sąsiednie kratki, a cofnięty po drodze ją ucina; stuknięcia działają dalej",
+    },
   ])}</fieldset>
   <fieldset><legend>Trafienie w małą kratkę</legend>${radios("snap", [
     { id: "exact", label: "Dokładnie w kratkę", hint: "liczy się kratka pod palcem" },
-    { id: "near", label: "Z zapasem przy końcu drogi", hint: "stuknięcie do 1,5 kratki od końca drogi trafia w najbliższą wolną kratkę obok końca; kratki drogi dalej ucina się dokładnie" },
+    {
+      id: "near",
+      label: "Z zapasem przy końcu drogi",
+      hint: "stuknięcie do 1,5 kratki od końca drogi trafia w najbliższą wolną kratkę obok końca; kratki drogi dalej ucina się dokładnie",
+    },
   ])}</fieldset>
   <fieldset><legend>Wygląd drogi</legend>${radios("look", [
-    { id: "line", label: "Gruba linia pod liczbami", hint: "linia w kolorze akcentu przez środki kratek; półprzezroczysta, liczby leżą na niej i zostają czytelne" },
+    {
+      id: "line",
+      label: "Gruba linia pod liczbami",
+      hint: "linia w kolorze akcentu przez środki kratek; półprzezroczysta, liczby leżą na niej i zostają czytelne",
+    },
     { id: "cells", label: "Linia i podświetlone kratki", hint: "jak wyżej, a kratki drogi mają blade tło akcentu" },
   ])}</fieldset>
   <fieldset><legend>Start i meta</legend>${radios("labels", [
