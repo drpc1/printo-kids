@@ -66,8 +66,9 @@ export const CARD_KINDS = [
     href: "/math-crossword",
     thumbnail: "/thumbnails/krzyzowka.svg",
     skills: ["liczby"],
+    onScreen: true,
     description:
-      "Dziecko uzupełnia puste pola krzyżówki, w której działania takie jak „3 + 4 = 7” biegną w prawo albo w dół i krzyżują się we wspólnych liczbach. Na kartce każde pole jest osobną kratką, część liczb jest wpisana, a resztę da się wyliczyć bez zgadywania. Poziom zmienia rodzaj działań, największą liczbę i wielkość krzyżówki.",
+      "Dziecko uzupełnia puste pola krzyżówki, w której działania takie jak „3 + 4 = 7” biegną w prawo albo w dół i krzyżują się we wspólnych liczbach. Na kartce każde pole jest osobną kratką, część liczb jest wpisana, a resztę da się wyliczyć bez zgadywania. Poziom zmienia rodzaj działań, największą liczbę i wielkość krzyżówki. Kartę możesz wydrukować albo stuknąć „Rozwiąż na ekranie” i podać dziecku telefon, tablet lub komputer. Dziecko stuka wtedy puste pole, wpisuje liczbę klawiaturą cyfr, sprawdza kartę przyciskiem ✓, a za dobre rozwiązanie chwali je postać. Na telefonie stuknięcie małego pola przybliża planszę.",
   },
   {
     id: "pieniadze",
@@ -179,8 +180,9 @@ export const CARD_KINDS = [
     href: "/clock",
     thumbnail: "/thumbnails/zegar.svg",
     skills: ["czas-pieniadze"],
+    onScreen: true,
     description:
-      "Dziecko odczytuje godzinę z tarczy ze wskazówkami i wpisuje ją pod zegarem, dorysowuje wskazówki do godziny podanej pod pustą tarczą albo łączy kreską tarczę z zegarem cyfrowym, zależnie od trybu. Na kartce są tarcze z liczbami 1–12: sześć przy odczytywaniu i dorysowywaniu, pięć przy łączeniu. Poziom zmienia minuty, od pełnych godzin po co minutę, a po włączeniu „24 h” pod tarczą stoi pora dnia.",
+      "Dziecko odczytuje godzinę z tarczy ze wskazówkami i wpisuje ją pod zegarem, dorysowuje wskazówki do godziny podanej pod pustą tarczą albo łączy kreską tarczę z zegarem cyfrowym, zależnie od trybu. Na kartce są tarcze z liczbami 1–12: sześć przy odczytywaniu i dorysowywaniu, pięć przy łączeniu. Poziom zmienia minuty, od pełnych godzin po co minutę, a po włączeniu „24 h” pod tarczą stoi pora dnia. W trybie łączenia możesz stuknąć „Rozwiąż na ekranie” i podać dziecku telefon, tablet lub komputer: dziecko stuka tarczę, potem jej zegar cyfrowy, między nimi pojawia się kreska, a sprawdza kartę przyciskiem ✓ i za dobre rozwiązanie chwali je postać.",
   },
 ] as const satisfies readonly CardKind[];
 

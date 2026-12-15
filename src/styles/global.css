@@ -301,3 +301,15 @@
     transform: translate(var(--dx), var(--dy)) scale(1) rotate(200deg);
   }
 }
+
+/* The caret of the selected field of the math crossword game view (src/components/MathCrosswordPlayBoard.tsx). */
+@keyframes play-caret {
+  0%,
+  50% {
+    opacity: 1;
+  }
+  50.01%,
+  100% {
+    opacity: 0;
+  }
+}

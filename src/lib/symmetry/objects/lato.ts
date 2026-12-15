@@ -1,6 +1,6 @@
 import { drawing, type SymmetryObjectSizes, type SymmetryTemplate } from "../template-format.ts";
 
-// Lato. Drawn from the approved mockup (context/changes/gh563-lato/mockup-drawings.json, approved 2026-12-13): the
+// Lato. Drawn from the approved mockup (context/archive/2026-12-12-gh563-lato/mockup-drawings.json, approved 2026-12-13): the
 // first variant of every part gives the mockup picture. Half sizes as in the other catalog files: 4 by 12 (4 lat),
 // 6 by 15 (5 and 6 lat), 9 by 24 (7 lat). The strawberry, the pineapple, the cactus, the sunflower, the lighthouse and
 // the ladybird stay in their own files with Lato added. The category has a date window (see OBJECT_CATEGORIES).

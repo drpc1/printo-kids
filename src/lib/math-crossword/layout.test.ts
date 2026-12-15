@@ -3,7 +3,7 @@ import { describe, test } from "node:test";
 import { layoutPlainInstruction } from "../sheet/plain-instruction.ts";
 import { instructionBoxHeight } from "../sheet/speech.ts";
 import { generateMathCrosswordCard } from "./generate.ts";
-import { layoutMathCrosswordSheet } from "./layout.ts";
+import { crosswordGaps, crosswordSize, layoutMathCrosswordSheet } from "./layout.ts";
 import { MATH_CROSSWORD_LEVELS } from "./levels.ts";
 import { MATH_CROSSWORD_SHEET } from "./sheet.ts";
 
@@ -85,6 +85,31 @@ void describe("layoutMathCrosswordSheet", () => {
         }
       }
     }
+  });
+
+  void test("crosswordGaps and crosswordSize give the sheet's gaps and grid in cells", () => {
+    for (const level of MATH_CROSSWORD_LEVELS) {
+      const card = generateMathCrosswordCard(mulberry32(5), null, level);
+      assert.ok(card);
+      const sheet = layoutMathCrosswordSheet(card, WITH_CHARACTER);
+      assert.deepEqual(crosswordSize(card), { cols: sheet.cols, rows: sheet.rows });
+      assert.deepEqual(
+        crosswordGaps(card).map(({ row, col }) => ({
+          x: sheet.left + col * sheet.cell,
+          y: sheet.top + row * sheet.cell,
+        })),
+        sheet.gaps,
+      );
+    }
+  });
+
+  void test("a free place framed on all four sides is a gap, one open on a side is not", () => {
+    const at = (row: number, col: number) => ({ row, col, kind: "eq" as const });
+    // A ring of eight cells around (1, 1), and a place (1, 3) open to the right.
+    const cells = [at(0, 0), at(0, 1), at(0, 2), at(1, 0), at(1, 2), at(2, 0), at(2, 1), at(2, 2), at(0, 3), at(2, 3)];
+    const card = { level: MATH_CROSSWORD_LEVELS[0].id, cells, equations: [], values: [], blanks: [] };
+    assert.deepEqual(crosswordGaps(card), [{ row: 1, col: 1 }]);
+    assert.deepEqual(crosswordSize(card), { cols: 4, rows: 3 });
   });
 
   void test("the band starts at the margin with the height it was given, and the page is A4", () => {

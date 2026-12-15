@@ -123,3 +123,8 @@ export function clockProblems(card: ClockCard, target: ClockCardTarget): readonl
   if (target.mode === "polacz" && order.some((index, i) => index === i)) problems.add("digital-beside-own-dial");
   return [...problems];
 }
+
+/** Połącz: for every dial (left), the row of the digital clock on the right that shows its time. */
+export function clockAnswerOf(card: ClockCard): number[] {
+  return card.times.map((_, dial) => card.order.indexOf(dial));
+}

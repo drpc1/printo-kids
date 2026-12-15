@@ -26,6 +26,37 @@ export interface MathCrosswordSheetLayout {
   gaps: { x: number; y: number }[];
 }
 
+/** The crossword in cells: one more than the largest column and row of a drawn cell. */
+export function crosswordSize(card: MathCrosswordCard): { cols: number; rows: number } {
+  return {
+    cols: Math.max(...card.cells.map((cell) => cell.col)) + 1,
+    rows: Math.max(...card.cells.map((cell) => cell.row)) + 1,
+  };
+}
+
+/**
+ * Places inside the crossword where no equation lies but drawn cells touch by side on all four sides, in reading order.
+ * Their frames make them look like cells to fill in, so the sheet and the game board hatch them.
+ */
+export function crosswordGaps(card: MathCrosswordCard): { row: number; col: number }[] {
+  const { cols, rows } = crosswordSize(card);
+  const taken = new Set(card.cells.map((item) => `${item.row},${item.col}`));
+  const gaps: { row: number; col: number }[] = [];
+  for (let row = 0; row < rows; row++) {
+    for (let col = 0; col < cols; col++) {
+      if (taken.has(`${row},${col}`)) continue;
+      const walls = [
+        [row - 1, col],
+        [row + 1, col],
+        [row, col - 1],
+        [row, col + 1],
+      ].filter(([r, c]) => taken.has(`${r},${c}`)).length;
+      if (walls === 4) gaps.push({ row, col });
+    }
+  }
+  return gaps;
+}
+
 /**
  * Places the instruction and the crossword. The crossword is centred in the area under the instruction, its cell the
  * largest that fits (never above the level's `maxCell`). `instructionBoxHeight` is the band with a character, the plain
@@ -37,8 +68,7 @@ export function layoutMathCrosswordSheet(
 ): MathCrosswordSheetLayout {
   const sheet = MATH_CROSSWORD_SHEET;
   const level = mathCrosswordLevelById(card.level);
-  const cols = Math.max(...card.cells.map((cell) => cell.col)) + 1;
-  const rows = Math.max(...card.cells.map((cell) => cell.row)) + 1;
+  const { cols, rows } = crosswordSize(card);
   const areaLeft = sheet.inset;
   const areaTop = sheet.inset + instructionBoxHeight + sheet.bandGap;
   const areaWidth = sheet.pageWidth - 2 * sheet.inset;
@@ -57,20 +87,6 @@ export function layoutMathCrosswordSheet(
   ) {
     throw new Error(`The crossword crosses the ${sheet.inset} mm page margin`);
   }
-  const taken = new Set(card.cells.map((item) => `${item.row},${item.col}`));
-  const gaps: { x: number; y: number }[] = [];
-  for (let row = 0; row < rows; row++) {
-    for (let col = 0; col < cols; col++) {
-      if (taken.has(`${row},${col}`)) continue;
-      const walls = [
-        [row - 1, col],
-        [row + 1, col],
-        [row, col - 1],
-        [row, col + 1],
-      ].filter(([r, c]) => taken.has(`${r},${c}`)).length;
-      if (walls === 4) gaps.push({ x: left + col * cell, y: top + row * cell });
-    }
-  }
   return {
     page: { width: sheet.pageWidth, height: sheet.pageHeight },
     band: { y: sheet.inset, height: instructionBoxHeight },
@@ -79,7 +95,7 @@ export function layoutMathCrosswordSheet(
     top,
     cols,
     rows,
-    gaps,
+    gaps: crosswordGaps(card).map(({ row, col }) => ({ x: left + col * cell, y: top + row * cell })),
     placed: card.cells.map((item) => ({ cell: item, x: left + item.col * cell, y: top + item.row * cell })),
   };
 }

@@ -50,10 +50,10 @@ Rodzic przedszkolaka wyczerpał darmowe karty o właściwej skali trudności, a 
 | S-64 | sequences-on-screen          | Dziecko wstawia kształty z palety i liczby z paska liczb w puste pola ciągów i sprawdza ✓                                            | S-61                     | US-47, FR-057                  | done        |
 | S-65 | shadows-on-screen            | Dziecko łączy stuknięciem obrazek z jego cieniem i sprawdza ✓                                                                        | S-61                     | US-48, FR-058                  | done        |
 | S-66 | interactive-tag              | Rodzic widzi w katalogu tag „Interaktywna” i chip „Interaktywne” oraz czyta o grze na ekranie w „Jak to działa”                      | S-56                     | FR-059                         | done        |
-| S-67 | clock-connect-on-screen      | Dziecko łączy dwoma stuknięciami tarczę zegara z zegarem cyfrowym tej samej godziny (tryb Połącz) i sprawdza ✓                       | S-65                     | US-49, FR-060                  | ready       |
+| S-67 | clock-connect-on-screen      | Dziecko łączy dwoma stuknięciami tarczę zegara z zegarem cyfrowym tej samej godziny (tryb Połącz) i sprawdza ✓                       | S-65                     | US-49, FR-060                  | done        |
 | S-68 | coding-on-screen             | Dziecko wstawia strzałki drogi w pola (Zapisz) albo stuka obrazek, do którego doszło (Wykonaj), i sprawdza ✓                         | S-62, S-64               | US-50, FR-061                  | proposed    |
 | S-69 | number-maze-on-screen        | Dziecko prowadzi drogę stuknięciami kolejnych sąsiednich kratek od startu do mety i sprawdza ✓                                       | S-65                     | US-51, FR-062                  | in-progress |
-| S-70 | math-crossword-on-screen     | Dziecko wpisuje liczby w puste pola krzyżówki klawiaturą cyfr i sprawdza ✓                                                           | S-56                     | US-52, FR-063                  | proposed    |
+| S-70 | math-crossword-on-screen     | Dziecko wpisuje liczby w puste pola krzyżówki klawiaturą cyfr i sprawdza ✓                                                           | S-56                     | US-52, FR-063                  | done        |
 | S-59 | stryker-m8-on-screen         | Zespół ma logikę gry na ekranie (sudoku i pięć kart) sprawdzoną mutacjami Strykera na zakresie z ryzykiem                            | S-56, S-57, S-61 … S-65  | FR-053 … FR-058                | done        |
 | S-71 | stryker-m8-on-screen-2       | Zespół ma logikę gry na ekranie czterech kolejnych kart sprawdzoną mutacjami Strykera na zakresie z ryzykiem                         | S-67 … S-70              | FR-060 … FR-063                | proposed    |
 | S-60 | test-plan-m8                 | Zespół ma test-plan.md zgodny ze stanem po M-8                                                                                       | S-56 … S-59, S-61 … S-71 | US-43 … US-52, FR-053 … FR-063 | proposed    |
@@ -237,7 +237,7 @@ Brak. Strona sudoku, generator z jedynym rozwiązaniem, kształty i postacie ju�
 - **Unknowns:**
   - Co widzi rodzic w trybach Odczytaj i Dorysuj (brak przycisku czy przycisk, który przełącza na Połącz) i czy tag „Interaktywna” na karcie z jednym trybem gry nie myli (PRD Open Questions 29). — Owner: user. Block: no.
 - **Risk:** Pięć rzędów tarcz bez przewijania na telefonie 360 px: tarcza ok. 100–120 px, a Poziomy 4–5 mają kreski minut; sprawdzić czytelność na iPhonie i Androidzie. Logikę kreski z `src/lib/shadows/play.ts` lepiej wydzielić niż skopiować.
-- **Status:** ready
+- **Status:** done
 
 ### S-68: Kodowanie na ekranie
 
@@ -272,11 +272,11 @@ Brak. Strona sudoku, generator z jedynym rozwiązaniem, kształty i postacie ju�
 - **PRD refs:** US-52, FR-063
 - **Prerequisites:** S-56 (pole, potem symbol; złe pole)
 - **Parallel with:** S-67, S-68, S-69
-- **Blockers:** makieta
+- **Blockers:** —
 - **Unknowns:**
-  - Które poziomy mieszczą się na telefonie (Poziom 7: pole ok. 25–30 px) i co z pozostałymi (PRD Open Questions 32). — Owner: user. Block: yes (makieta).
-- **Risk:** Największa nowa mechanika z czterech (wpisywanie liczb wielocyfrowych, mała plansza na telefonie).
-- **Status:** proposed
+  - ~~Które poziomy mieszczą się na telefonie (Poziom 7: pole ok. 25–30 px) i co z pozostałymi (PRD Open Questions 32).~~ Rozstrzygnięte 2026-12-14 po makiecie: każdy poziom na każdym urządzeniu, mała kratka przybliża planszę (US-52, `context/changes/math-crossword-on-screen/mockup-decisions.md`).
+- **Risk:** Największa nowa mechanika z czterech (wpisywanie liczb wielocyfrowych, przybliżanie i przesuwanie planszy na telefonie).
+- **Status:** done
 
 ### S-71: Stryker dla gry na ekranie, część druga
 
@@ -310,7 +310,7 @@ Issues na GitHubie z etykietą `roadmap-slice` idą za „At a glance” i „Do
 | S-67       | clock-connect-on-screen      | Zegar na ekranie: tryb Połącz        | yes                   | Run `/10x-new clock-connect-on-screen`; PRD US-49, FR-060 gotowe; GitHub 620                                         |
 | S-68       | coding-on-screen             | Kodowanie na ekranie                 | no                    | Po makiecie trybu Zapisz (Open Questions 30); GitHub 621                                                             |
 | S-69       | number-maze-on-screen        | Labirynt liczbowy na ekranie         | yes                   | Run `/10x-new number-maze-on-screen`; makieta rozstrzygnięta (OQ 31 zamknięte 2026-12-14); GitHub 622                |
-| S-70       | math-crossword-on-screen     | Krzyżówka matematyczna na ekranie    | no                    | Po makiecie klawiatury cyfr (Open Questions 32); GitHub 623                                                          |
+| S-70       | math-crossword-on-screen     | Krzyżówka matematyczna na ekranie    | yes                   | Makieta rozstrzygnięta 2026-12-14 (US-52); `/10x-research math-crossword-on-screen`; GitHub 623                      |
 | S-71       | stryker-m8-on-screen-2       | Stryker dla gry na ekranie, część 2  | no                    | Po S-67–S-70; GitHub 625; wzór S-59: `context/archive/2026-12-07-stryker-m8-on-screen/`                              |
 | S-60       | test-plan-m8                 | Test plan po M-8                     | no                    | Ostatni kawałek kamienia                                                                                             |
 
@@ -434,3 +434,4 @@ Kolorowanki oraz działania na liczbach z dopiskiem waluty zostają poza tą lis
 - **S-55: Rodzic dostaje na karcie „Skopiuj obrazek” także obrazki niesymetryczne lewo–prawo (np. skarpeta, laska cukrowa, ryba, dinozaur) z katalogu kształtów dyktanda, w wybranej kategorii i z kolorami po włączeniu kolorów; karta nadal ma jedną sprawdzalną odpowiedź i mieści się na A4.** — Archived 2026-11-22 → `context/archive/2026-11-21-copy-drawing-asymmetric-shapes/`. Lesson: —.
 - **S-52: Rodzic otwiera okno profilu i widzi ustawienia kart w postaci, która nie rośnie z każdą nową kartą (wiersze kart użytych i zwinięte „Domyślne (N)” z linkami); każda pozycja prowadzi do strony karty.** — Archived 2026-11-27 → `context/archive/2026-11-27-profile-card-summary/`. Lesson: —.
 - **S-51: Zespół ma `context/foundation/test-plan.md` zgodny ze stanem po M-7: nowe karty i filtr w mapie ryzyk, §5 i §5a (zakresy Strykera z S-50), bez nieaktualnych liczb kart.** — Archived 2026-11-29 → `context/archive/2026-11-28-test-plan-m7/`. Lesson: —.
+- **S-70: Dziecko stuka puste pole krzyżówki matematycznej, wpisuje liczbę klawiaturą cyfr i sprawdza ✓, a na telefonie stuknięcie małego pola przybliża planszę.** — Archived 2026-12-15 → `context/archive/2026-12-14-math-crossword-on-screen/`. Lesson: —.
