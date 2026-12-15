@@ -276,8 +276,8 @@ Plansza Poziomu 7 ma do ok. 120 kratek SVG; przy przesuwaniu zmienia się tylko 
 
 #### Automated
 
-- [ ] 2.1 `npm test`, `npm run lint`, `npx astro check`, `npm run depcruise`, `npm run build` zielone
-- [ ] 2.2 E2E `math-crossword-on-screen` oraz regresja `sequences-on-screen` i `sudoku-on-screen` zielone (z `E2E_PORT` na wolnym porcie)
+- [x] 2.1 `npm test`, `npm run lint`, `npx astro check`, `npm run depcruise`, `npm run build` zielone
+- [x] 2.2 E2E `math-crossword-on-screen` oraz regresja `sequences-on-screen` i `sudoku-on-screen` zielone (z `E2E_PORT` na wolnym porcie)
 
 #### Manual
 
