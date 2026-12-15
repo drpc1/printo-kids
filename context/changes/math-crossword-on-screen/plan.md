@@ -39,7 +39,8 @@ Reguły jako czyste funkcje: wpis cyfr i przybliżenie w module wspólnym `src/l
 ## Critical Implementation Details
 
 - **State sequencing**: zastępowanie liczby to flaga stanu ustawiana przy zaznaczeniu pola z liczbą i zdejmowana po pierwszej cyfrze albo cofnięciu; nowe zaznaczenie pustego pola jej nie ustawia. Zmiana tekstu pola ustawia `dirty` i zdejmuje pole z `wrong`, jak w Sekwencjach.
-- **User experience spec**: stuknięcie od przesunięcia odróżnia próg ruchu (ok. 8 px) — palec, który przesunął przybliżoną planszę, nie zaznacza pola. Enter na przycisku z fokusem (strzałka, ✓, klawisz) wciska ten przycisk; widok obsługuje Enter tylko, gdy fokus ma sam widok (jak `SequencePlay`).
+- **User experience spec**: jedna droga stuknięcia: pole planszy i klawisz klawiatury cyfr działają na `click` (mysz, palec, czytnik). Gesty planszy ustawiają przy `pointerdown`/`pointermove` flagę „był ruch ponad ok. 8 px albo dwa palce”, a `click` po takim geście jest pomijany — palec, który przesunął przybliżoną planszę, nie zaznacza pola. `tapBlank` przełącza zaznaczenie, więc podwójne wywołanie zaznaczyłoby i od razu odznaczyło pole. Enter na przycisku z fokusem (strzałka, ✓, klawisz) wciska ten przycisk; widok obsługuje Enter tylko, gdy fokus ma sam widok (jak `SequencePlay`).
+- **Strzałki przy przybliżeniu**: klawisze są dla komputera, gdzie kratka ma co najmniej 40 px i przybliżenie się nie włącza, więc widok nie podąża za kursorem strzałek.
 - **Timing & lifecycle**: plansza zna swój rozmiar w px z `ResizeObserver` na kontenerze; przybliżenie po zmianie rozmiaru (obrót telefonu) wraca do całości, żeby granice przesunięcia nie liczyły się ze starego rozmiaru.
 
 ## Phase 1: Reguły gry, wpisu cyfr i przybliżenia
@@ -64,7 +65,7 @@ Cała logika bez UI, z testami: wspólny wpis cyfr, wspólne przybliżenie, stan
 
 **Intent**: Matematyka przybliżenia jako czyste funkcje, żeby gesty w komponencie były cienkie i testowalne.
 
-**Contract**: `ZoomView { scale: number; x: number; y: number }` (przesunięcie w px kontenera, skala od 1), `WHOLE_BOARD`; `ZOOM_BELOW_PX = 40`, `ZOOM_CELL_PX = 48`, `MAX_SCALE`; `clampView(view, box: {width, height})` (skala 1…MAX_SCALE, plansza nie odsłania pustego miejsca poza sobą, skala ≈1 → `WHOLE_BOARD`); `zoomToCell(view, cellPx, center, box)` (bez zmian, gdy `cellPx * view.scale >= ZOOM_BELOW_PX`, inaczej skala `ZOOM_CELL_PX / cellPx` i środek pola na środku kontenera, przycięte); `zoomAround(view, factor, point, box)` (dwa palce, kółko myszy); `panBy(view, dx, dy, box)`.
+**Contract**: `ZoomView { scale: number; x: number; y: number }` (przesunięcie w px kontenera, skala od 1), `WHOLE_BOARD`; `ZOOM_BELOW_PX = 40`, `ZOOM_CELL_PX = 48`, `MAX_SCALE = 3`; `ZoomFrame { box: {width, height} /* kontener */; board: {x, y, width, height} /* prostokąt planszy w kontenerze przy skali 1, z pasami po bokach albo u góry i dołu (SVG `meet`) */ }`, `fitBoard(box, aspect)` liczy `board`; `clampView(view, frame)` (skala 1…MAX_SCALE; w każdej osi plansza po przybliżeniu nie większa niż kontener stoi na środku, większa nie odsłania pustego miejsca przy krawędzi kontenera; skala ≈1 → `WHOLE_BOARD`); `zoomToCell(view, cellPx, center, frame)` (bez zmian, gdy `cellPx * view.scale >= ZOOM_BELOW_PX`, inaczej skala `min(ZOOM_CELL_PX / cellPx, MAX_SCALE)` i środek pola na środku kontenera, przycięte); `zoomAround(view, factor, point, frame)` (dwa palce); `panBy(view, dx, dy, frame)`. Bez kółka myszy (US-52 nie wymaga, na komputerze przybliżenie się nie włącza).
 
 #### 3. Miejsca zakreskowane w kratkach
 
@@ -80,7 +81,7 @@ Cała logika bez UI, z testami: wspólny wpis cyfr, wspólne przybliżenie, stan
 
 **Intent**: Reguły US-52 jako czyste funkcje na stanie niezmiennym, jak `src/lib/sequence/play.ts`.
 
-**Contract**: `MathCrosswordPlayState { blanks: readonly number[] /* id pustych pól w kolejności czytania */; entries: readonly string[] /* "" = puste */; selected: number | null; replace: boolean; dirty: boolean; solved: boolean; wrong: readonly number[] }`; `startPlay(card)`; `tapBlank(state, id)` (zaznacza, ponowne stuknięcie zdejmuje; zaznaczenie pola z liczbą ustawia `replace`); `tapOutside(state)` (zdejmuje zaznaczenie); `typeDigit(state, digit)`, `eraseDigit(state)`, `finishEntry(state)` („gotowe”); `pressKey(state, card, key)` (cyfry 0–9 i Backspace/Delete na zaznaczonym polu; Enter: z zaznaczeniem „gotowe”, bez — sprawdzenie, gdy `canCheck`; strzałki: lewo/prawo poprzednie/następne puste pole w kolejności czytania, góra/dół najbliższe puste pole w najbliższym wierszu wyżej/niżej, pierwsza strzałka bez zaznaczenia zaznacza pierwsze pole, bez zawijania); `entryOf(state, id)`; `canCheck`, `checkPlay(state, card)` (porównuje `Number(entry)` z `card.values[id]`; dobre → `solved`, zaznaczenie zdjęte), `playInProgress`.
+**Contract**: `MathCrosswordPlayState { blanks: readonly number[] /* id pustych pól w kolejności czytania */; entries: readonly string[] /* "" = puste */; selected: number | null; replace: boolean; dirty: boolean; solved: boolean; wrong: readonly number[] }`; `startPlay(card)`; `tapBlank(state, id)` (zaznacza, ponowne stuknięcie zdejmuje; zaznaczenie pola z liczbą ustawia `replace`); `tapOutside(state)` (zdejmuje zaznaczenie); `typeDigit(state, digit)`, `eraseDigit(state)`, `finishEntry(state)` („gotowe”); `pressKey(state, card, key)` (cyfry 0–9 i Backspace/Delete na zaznaczonym polu; Enter: z zaznaczeniem „gotowe”, bez — sprawdzenie, gdy `canCheck`; strzałki: lewo/prawo poprzednie/następne puste pole w kolejności czytania, góra/dół najbliższe kolumną puste pole w najbliższym wierszu wyżej/niżej z pustym polem (remis → pole po lewej, jak Sekwencje), pierwsza strzałka bez zaznaczenia zaznacza pierwsze pole, bez zawijania); `entryOf(state, id)`; `canCheck`, `checkPlay(state, card)` (porównuje `Number(entry)` z `card.values[id]`; dobre → `solved`, zaznaczenie zdjęte), `playInProgress`.
 
 #### 5. Lista testów
 
@@ -101,7 +102,7 @@ Cała logika bez UI, z testami: wspólny wpis cyfr, wspólne przybliżenie, stan
 
 - Przegląd: reguły w `play.ts` odpowiadają US-52 zdanie po zdaniu (zaznaczenie, trzy cyfry, zero, zastępowanie, gotowe, ✓, złe pole)
 
-**Implementation Note**: Po fazie `/10x-impl-review`, potem PR.
+**Implementation Note**: Po fazie `/10x-impl-review` i commit fazy; PR jeden, po fazie 3.
 
 ---
 
@@ -119,7 +120,7 @@ Klawiatura cyfr, plansza i widok gry krzyżówki na `PlayShell`, „Rozwiąż na
 
 **Intent**: Wspólna klawiatura widoku gry, bez tekstu, nie zna karty.
 
-**Contract**: props `onDigit(digit: string)`, `onErase()`, `onDone()`, `disabled` (brak zaznaczenia: wszystkie klawisze nieaktywne, blade), `digitsDisabled`, `eraseDisabled`; nazwy dostępne „1”…„0”, „Cofnij”, „Gotowe”; ikony z `lucide-react` (cofnięcie, ↵); `data-digit-keypad`; układ dwa rzędy `1 2 3 4 5 ⌫ / 6 7 8 9 0 ↵`, przy `play-wide` siatka 3 × 4 `1–9 / ⌫ 0 ↵`; klawisz co najmniej ok. 52 × 56 px na `phone-360`, wygląd jak `PaletteButton` (obramowanie, zaokrąglenie); stuknięcie przez `pointerdown` z `preventDefault`, żeby nie zabierało fokusu, oraz `click` dla klawiatury i czytnika.
+**Contract**: props `onDigit(digit: string)`, `onErase()`, `onDone()`, `disabled` (brak zaznaczenia: wszystkie klawisze nieaktywne, blade), `digitsDisabled`, `eraseDisabled`; nazwy dostępne „1”…„0”, „Cofnij”, „Gotowe”; ikony z `lucide-react` (cofnięcie, ↵); `data-digit-keypad`; układ dwa rzędy `1 2 3 4 5 ⌫ / 6 7 8 9 0 ↵`, przy `play-wide` siatka 3 × 4 `1–9 / ⌫ 0 ↵`; klawisz co najmniej ok. 52 × 56 px na `phone-360`, wygląd jak `PaletteButton` (obramowanie, zaokrąglenie); klawisz działa tylko na `click`; `pointerdown` ma wyłącznie `preventDefault`, żeby klawisz nie zabierał fokusu widokowi (inaczej Enter z klawiatury komputera wcisnąłby ostatnio kliknięty klawisz).
 
 #### 2. Plansza krzyżówki
 
@@ -127,7 +128,7 @@ Klawiatura cyfr, plansza i widok gry krzyżówki na `PlayShell`, „Rozwiąż na
 
 **Intent**: Jedno SVG w jednostkach kratki: kratki z ramką, szare tło podanych, białe puste, zakreskowanie z `crosswordGaps`, liczby i znaki jak na papierze (stałe z `MATH_CROSSWORD_SHEET`), liczba dziecka w kolorze akcentu, zaznaczenie (ramka akcentu, kursor, podświetlenie przy `replace`), `WrongCellMark` na złych polach.
 
-**Contract**: props `card`, `state`, `onBlank(id)`, `onOutside()`; puste pole to `role="button"` z `aria-label` bez treści do czytania dla dziecka (np. „Puste pole”), `data-blank`, `data-answer`, `data-entry`, `data-selected`, `data-wrong`; `svg[data-card-key]`; `aria-label="Plansza"`.
+**Contract**: props `card`, `state`, `onBlank(id)`, `onOutside()`; pole i tło działają na `click` (jedyna droga, patrz Critical Implementation Details); puste pole to `role="button"` z `aria-label` bez treści do czytania dla dziecka (np. „Puste pole”), `data-blank`, `data-answer`, `data-entry`, `data-selected`, `data-wrong`; `svg[data-card-key]`; `aria-label="Plansza"`.
 
 #### 3. Widok gry
 
@@ -164,7 +165,7 @@ Klawiatura cyfr, plansza i widok gry krzyżówki na `PlayShell`, „Rozwiąż na
 
 - Przepływ dziecka na telefonie (Poziomy 1–2): zaznaczenie, wpis, „gotowe”, ✓, pochwała
 
-**Implementation Note**: Po fazie `/10x-impl-review`, potem PR.
+**Implementation Note**: Po fazie `/10x-impl-review` i commit fazy; PR jeden, po fazie 3.
 
 ---
 
@@ -180,15 +181,15 @@ Gesty przybliżania na planszy, e2e układu na czterech projektach, tag „Inter
 
 **File**: `src/components/MathCrosswordPlayBoard.tsx` (ew. hook `src/hooks/useBoardZoom.ts`)
 
-**Intent**: Plansza w warstwie z `transform` według `ZoomView`; rozmiar kontenera z `ResizeObserver`; stuknięcie pustego pola woła `zoomToCell`; jeden palec przy skali > 1 przesuwa (`panBy`), dwa palce i kółko myszy przybliżają (`zoomAround`); `touch-action: none` na planszy i `preventDefault` na `gesturestart` w Safari; przycisk z lupą (`aria-label="Cała plansza"`, bez tekstu) przy skali > 1 wraca do `WHOLE_BOARD`; sprawdzenie (dobre i złe) i zmiana rozmiaru wracają do całości; krótka animacja (bez niej przy `prefers-reduced-motion`).
+**Intent**: Kontener planszy z `overflow-hidden`, SVG w warstwie z `transform` według `ZoomView`; rozmiar kontenera z `ResizeObserver`, prostokąt planszy z `fitBoard`; stuknięcie pustego pola woła `zoomToCell`; jeden palec przy skali > 1 przesuwa (`panBy`), dwa palce przybliżają (`zoomAround`); `touch-action: none` na planszy i `preventDefault` na `gesturestart` w Safari; przycisk z lupą (`aria-label="Cała plansza"`, bez tekstu) nałożony w prawym górnym rogu kontenera planszy (absolute, nie w kolumnie kontrolek, która w poziomie nie ma na niego miejsca), widoczny tylko przy skali > 1, wraca do `WHOLE_BOARD`; sprawdzenie (dobre i złe) i zmiana rozmiaru wracają do całości; krótka animacja (bez niej przy `prefers-reduced-motion`).
 
-**Contract**: rozpoznanie pola po `data-blank` pod palcem (`elementFromPoint`) przy puszczeniu bez przesunięcia; próg ruchu ok. 8 px.
+**Contract**: pole dalej działa na `click`; gest z ruchem ponad ok. 8 px albo z dwoma palcami pomija następny `click` (flaga w `ref`, zerowana przy `pointerdown`).
 
 #### 2. E2E układu
 
 **File**: `tests/e2e/math-crossword-on-screen-layout.spec.ts`
 
-**Intent**: Na Poziomach 2 i 7: brak przewijania, plansza, klawiatura, ✓ i strzałka w oknie i bez nakładania; klawisz co najmniej 52 × 56 px, ✓ co najmniej 56 px; na `phone-360` (pion i poziom) stuknięcie pustego pola na Poziomie 7 przybliża (kratka na ekranie co najmniej 44 px), lupa wraca do całości, ✓ po złym sprawdzeniu oddala; na `tablet-768` i `chromium` Poziom 7 nie przybliża.
+**Intent**: Na Poziomach 2 i 7: brak przewijania, plansza, klawiatura, ✓ i strzałka w oknie i bez nakładania; klawisz co najmniej 52 × 56 px, ✓ co najmniej 56 px; na `phone-360` (pion i poziom) stuknięcie pustego pola na Poziomie 7 przybliża (kratka na ekranie co najmniej 44 px), lupa wraca do całości i nie nachodzi na klawiaturę ani ✓, ✓ po złym sprawdzeniu oddala; na `tablet-768` i `chromium` Poziom 7 nie przybliża.
 
 **Contract**: wzór `tests/e2e/sequences-on-screen-layout.spec.ts`.
 
@@ -222,7 +223,7 @@ Gesty przybliżania na planszy, e2e układu na czterech projektach, tag „Inter
 - Telefon (Safari iOS i Chrome Android): Poziom 7 — stuknięcie przybliża, palec przesuwa, dwa palce przybliżają bez przybliżania całej strony, lupa i ✓ wracają do całości
 - Tag „Interaktywna” na krzyżówce w katalogu i zdanie w „Jak to działa”
 
-**Implementation Note**: Po fazie `/10x-impl-review`, potem PR; S-70 `done` po zielonym PR.
+**Implementation Note**: Po fazie `/10x-impl-review`, commit, scalenie `main` do gałęzi, jeden PR do `main`; S-70 `done` po zielonym PR.
 
 ---
 
@@ -231,7 +232,7 @@ Gesty przybliżania na planszy, e2e układu na czterech projektach, tag „Inter
 ### Unit Tests:
 
 - `digit-entry`: limit trzech cyfr, zero wiodące, zastępowanie, cofnięcie pustego, cyfra spoza 0–9.
-- `board-zoom`: próg 40 px (bez zmian przy ≥ 40), skala do 48 px, przycięcie przesunięcia przy krawędziach, `MAX_SCALE`, powrót do całości przy skali ≈ 1, `zoomAround` zachowuje punkt pod palcem.
+- `board-zoom`: próg 40 px (bez zmian przy ≥ 40), skala do 48 px przycięta do `MAX_SCALE`, plansza z pasami (`fitBoard`): mniejsza od kontenera w osi stoi na środku, większa przycięta do krawędzi, powrót do całości przy skali ≈ 1, `zoomAround` zachowuje punkt pod palcem.
 - `play.ts`: kolejność czytania, zaznaczenie i zdejmowanie, zastępowanie tylko po zaznaczeniu pola z liczbą, `dirty` i `wrong` po zmianie, `canCheck`, `checkPlay` dobre/złe, strzałki bez zawijania, Enter z i bez zaznaczenia, rozwiązana karta bez zmian, `playInProgress`.
 - `layout`: `crosswordGaps` daje te same miejsca co dotychczasowy arkusz.
 
