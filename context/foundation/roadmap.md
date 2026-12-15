@@ -23,7 +23,7 @@ milestone_status: open
 **M-8: Pierwsza karta rozwiązywana na ekranie (sudoku)** — Status: open
 
 - **Intent:** Przedszkolak, który nie czyta, rozwiązuje sam sudoku na telefonie, tablecie albo komputerze rodzica: wstawia kształty stuknięciem zamiast rysowania, sprawdza planszę przyciskiem ✓, a karta bez słów przejmuje sprawdzanie, które dziś robi rodzic. Druk zostaje bez zmian. Kamień sprawdza zasady wspólne dla kolejnych kart na ekranie, zanim wejdzie druga karta.
-- **Source materials:** `context/foundation/prd.md` (v7); framing `context/changes/interactive-cards-sudoku/frame.md` i makieta `/mockup-sudoku.html` (strona tymczasowa, do usunięcia przed wydaniem na `prod`).
+- **Source materials:** `context/foundation/prd.md` (v7); framing `context/changes/interactive-cards-sudoku/frame.md` i makieta `/mockup-sudoku.html` (strona tymczasowa, usunięta 2026-12-15; skrypt `mockup.mts` zostaje w folderze zmiany).
 - **Done when:** every S-NN below is `done`. Sekcje „Po tym kamieniu” i „Parked” nie wliczają się.
 - **Scope anchors:** US-43–US-52, FR-053–FR-063; Business Logic „Karty na ekranie”; PRD Open Questions 23–25 (rozstrzyga test makiety z dzieckiem). Dziedziczone bez zmian: US-12, US-13, US-14, US-21, US-22, FR-021–FR-023.
 
