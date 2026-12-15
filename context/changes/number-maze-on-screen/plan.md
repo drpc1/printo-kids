@@ -251,7 +251,7 @@ Liczby kratek rysują się raz na kartę (`useMemo`), droga przy każdej zmianie
 - [x] 2.2 Lint, typy i zależności: `npm run lint`, `npx astro check`, `npm run depcruise` — 61f5647f
 - [x] 2.3 Build: `npm run build` — 61f5647f
 - [x] 2.4 E2E przepływu, katalogu i „Jak to działa” przechodzą — 61f5647f
-- [ ] 2.7 PR fazy: `ci`, `smoke` i `e2e` zielone
+- [x] 2.7 PR fazy: `ci`, `smoke` i `e2e` zielone — 33a769d8
 
 #### Manual
 
@@ -262,7 +262,7 @@ Liczby kratek rysują się raz na kartę (`useMemo`), droga przy każdej zmianie
 
 #### Automated
 
-- [ ] 3.1 E2E układu przechodzi na projektach CI
+- [x] 3.1 E2E układu przechodzi na projektach CI — f4c0c787
 - [ ] 3.2 Pełne `ci`, `smoke` i `e2e` zielone na PR do `main`
 
 #### Manual
