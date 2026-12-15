@@ -129,7 +129,7 @@ function radios(name: string, options: readonly { id: string; label: string; hin
 const setup = `
 <section id="setup" hidden>
   <h1>Makieta: liczby w Sekwencjach na ekranie</h1>
-  <p class="lead">Karty Poziomu 4 z prawdziwego generatora. Kształty działają jak dziś: kształt, potem pola (stempel), albo pole, potem kształt. Wariant zmienia tylko liczby. Ustaw wariant, stuknij „Start” i daj urządzenie dziecku; strzałka w lewym górnym rogu wraca tutaj. Sprawdź w pionie i w poziomie.</p>
+  <p class="lead">Karty Poziomu 4 z prawdziwego generatora. Kształty działają jak dziś: kształt, potem pola (stempel), albo pole, potem kształt. Wariant zmienia tylko liczby. Ustaw wariant, stuknij „Start” i daj urządzenie dziecku; strzałka w lewym górnym rogu wraca tutaj. Sprawdź w pionie i w poziomie: w poziomie wszystkie przyciski stoją po prawej stronie planszy.</p>
   <p class="lead" id="measure" hidden></p>
   <fieldset><legend>Wariant liczb</legend>${radios("variant", [
     {
@@ -140,12 +140,12 @@ const setup = `
     {
       id: "A",
       label: "A. Stały pasek liczb karty",
-      hint: "jeden pasek dla całej karty, rosnąco, zawsze pod kształtami; w poziomie w lewej kolumnie",
+      hint: "jeden pasek dla całej karty, rosnąco, zawsze w nowym rzędzie pod kształtami (w poziomie też z prawej strony)",
     },
     {
       id: "B",
       label: "B. Liczby w palecie",
-      hint: "jedna paleta: kształty, liczby karty, gumka; w poziomie liczby przechodzą do lewej kolumny",
+      hint: "jedna paleta: kształty, liczby karty, gumka, w pionie i w poziomie jednym blokiem",
     },
     { id: "C", label: "C. Stały pasek 1–20", hint: "cała oś liczb, zawsze widoczna; zestaw nie zależy od karty" },
     {
@@ -191,11 +191,13 @@ const game = `
 <section id="game" hidden>
   <button id="exit" aria-label="Wyjdź"><svg viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7" /></svg></button>
   <div id="boardWrap"><svg id="board" aria-label="Plansza"></svg><img id="cheer" alt="" hidden /><div id="stars"></div></div>
-  <div id="palette"></div>
-  <div id="numbers"></div>
-  <div id="action">
-    <button id="check" aria-label="Sprawdź"><svg viewBox="0 0 100 100"><path d="M24 52 L43 70 L77 32" /></svg></button>
-    <button id="next" aria-label="Nowa karta" hidden><svg viewBox="0 0 100 100"><path d="M22 50 H74 M54 28 L76 50 L54 72" /></svg></button>
+  <div id="controls">
+    <div id="palette"></div>
+    <div id="numbers"></div>
+    <div id="action">
+      <button id="check" aria-label="Sprawdź"><svg viewBox="0 0 100 100"><path d="M24 52 L43 70 L77 32" /></svg></button>
+      <button id="next" aria-label="Nowa karta" hidden><svg viewBox="0 0 100 100"><path d="M22 50 H74 M54 28 L76 50 L54 72" /></svg></button>
+    </div>
   </div>
 </section>`;
 
@@ -449,12 +451,10 @@ function keypad() {
   wrap.className = "keypad";
   const off = game.solved || game.selected === null;
   const keys = ["1", "2", "3", "4", "5", "erase", "6", "7", "8", "9", "0", "done"];
-  const order = { erase: 10, "0": 11, done: 12 };
   keys.forEach((key) => {
     const b = document.createElement("button");
     b.type = "button";
     b.className = "key";
-    b.style.setProperty("--wide-order", String(order[key] || Number(key)));
     b.disabled = off || (key === "erase" && typeof game.entries[game.selected] !== "number");
     b.innerHTML = key === "erase"
       ? '<svg viewBox="0 0 24 24" class="icon"><path d="M10 5a2 2 0 0 0-1.344.519l-6.328 5.74a1 1 0 0 0 0 1.481l6.328 5.741A2 2 0 0 0 10 19h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2z"/><path d="m12 9 6 6"/><path d="m18 9-6 6"/></svg>'
@@ -482,8 +482,14 @@ function drawControls() {
   const shapes = game.card.palette;
   shapes.forEach((shape) => palette.appendChild(toolButton(shape, '<svg viewBox="0 0 100 100">' + shapeMarkup(shape, "tool", 7) + "</svg>")));
   const list = numbersShown();
+  if (v !== "B") {
+    // W poziomie wszystko stoi w jednym bloku po prawej; liczby (pasek, klawiatura) zaczynają nowy rząd pod kształtami.
+    const brk = document.createElement("span");
+    brk.className = "break";
+    numbers.appendChild(brk);
+  }
   if (v === "B") {
-    // W pionie liczby stoją w tym samym bloku co kształty; gumka na końcu palety.
+    // Liczby stoją w tym samym bloku co kształty; gumka na końcu palety.
     list.forEach((n) => palette.appendChild(numberButton(n)));
   } else if (v === "A" || v === "C") {
     list.forEach((n) => numbers.appendChild(numberButton(n)));
@@ -496,27 +502,33 @@ function drawControls() {
   }
   palette.appendChild(toolButton("eraser", ERASER));
   game_.style.setProperty("--tools", String(Math.max(shapes.length + 1, 5)));
-  // Kolumny liczb w poziomie: najwyżej 4 rzędy po lewej stronie planszy (z 20 liczbami 5 kolumn).
-  const count = v === "B" ? list.length : numbers.children.length;
-  game_.style.setProperty("--ncols", String(Math.max(3, Math.ceil(count / 4))));
+  game_.style.setProperty("--rcols", String(rightColumns(v, shapes.length + 1, list.length)));
   $("check").disabled = !canCheck();
   $("check").hidden = game.solved;
   $("next").hidden = !game.solved;
 }
 
-// W poziomie w wariancie B liczby z palety przechodzą do lewej kolumny (jedna kolumna ich nie mieści).
-function placeB() {
-  if (opts.variant !== "B") return;
-  const wide = matchMedia("(orientation: landscape) and (min-aspect-ratio: 5/4)").matches;
-  const palette = $("palette"), numbers = $("numbers");
-  const nums = [...palette.querySelectorAll(".pb")].filter((b) => b.querySelector("text"));
-  if (wide) nums.forEach((b) => numbers.appendChild(b));
+// Kolumna po prawej w poziomie: dziś 3 przyciski w rzędzie; inne warianty co najmniej 6, a więcej, gdy rzędy nie
+// mieszczą się w wysokości ekranu (wtedy plansza się zwęża). tools: kształty z gumką; ✓ zajmuje miejsce przycisku.
+function rightColumns(v, tools, numbers) {
+  if (v === "dzis") return 3;
+  const H = window.innerHeight - 12;
+  const pb = Math.min(80, Math.max(56, 0.13 * window.innerHeight));
+  for (let c = 6; c < 12; c += 1) {
+    const rows = v === "B"
+      ? Math.ceil((tools + numbers + 1) / c)
+      : v === "D"
+        ? Math.ceil(tools / c) + 3
+        : Math.ceil(tools / c) + Math.ceil((numbers + 1) / c);
+    // Rząd przycisków z odstępem; podział przed liczbami dokłada jeden odstęp.
+    if (rows * (pb + 8) + 8 <= H + 8) return c;
+  }
+  return 12;
 }
 
 function render() {
   drawBoard();
   drawControls();
-  placeB();
   requestAnimationFrame(measure);
 }
 
@@ -585,13 +597,13 @@ const html = `<!doctype html>
       .row button { padding: 10px 18px; border-radius: 10px; border: 1px solid var(--border); background: var(--card); }
       .row .primary { background: var(--primary); color: var(--primary-foreground); border-color: var(--primary); }
 
-      /* Układ jak PlayShell: w pionie strzałka, plansza, paleta, liczby, ✓; w poziomie liczby z lewej, plansza, paleta i ✓ z prawej. */
+      /* Układ jak PlayShell: w pionie strzałka, plansza, a pod nią paleta, liczby i ✓; w poziomie plansza i wszystkie przyciski w jednym bloku z prawej. */
       #game {
         position: fixed; inset: 0; display: grid; gap: 8px; overflow: hidden; justify-items: center;
         --pb: clamp(56px, calc((100vw - 12px - (var(--tools) - 1) * 8px) / var(--tools)), 88px);
         grid-template-columns: minmax(0, 1fr);
-        grid-template-rows: auto minmax(0, 1fr) auto auto auto;
-        grid-template-areas: "exit" "board" "palette" "numbers" "action";
+        grid-template-rows: auto minmax(0, 1fr) auto;
+        grid-template-areas: "exit" "board" "controls";
         padding: max(6px, env(safe-area-inset-top)) max(6px, env(safe-area-inset-right)) max(6px, env(safe-area-inset-bottom)) max(6px, env(safe-area-inset-left));
       }
       #exit { grid-area: exit; justify-self: start; width: 44px; height: 44px; border: none; background: none; padding: 8px; color: var(--muted-foreground); }
@@ -599,11 +611,11 @@ const html = `<!doctype html>
       #boardWrap { grid-area: board; position: relative; min-height: 0; min-width: 0; width: 100%; height: 100%; container-type: size; }
       #board { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; font-family: system-ui, sans-serif; }
       #board .field { cursor: pointer; }
+      #controls { grid-area: controls; display: flex; flex-direction: column; align-items: center; gap: 8px; max-width: 100%; }
       #palette, #numbers { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; max-width: 100%; }
-      #palette { grid-area: palette; }
-      #numbers { grid-area: numbers; }
-      #numbers:empty { display: none; }
-      #action { grid-area: action; display: flex; align-items: center; justify-content: center; }
+      #numbers:not(:has(:not(.break))) { display: none; }
+      .break { display: none; }
+      #action { display: flex; align-items: center; justify-content: center; }
       .pb { width: var(--pb); height: var(--pb); display: flex; align-items: center; justify-content: center; padding: 6px;
         background: var(--card); border: 3px solid var(--border); border-radius: 16px; transition: transform 0.15s; }
       .pb svg { width: 100%; height: 100%; }
@@ -621,22 +633,22 @@ const html = `<!doctype html>
       @media (orientation: landscape) and (min-aspect-ratio: 5/4) {
         #game {
           --pb: clamp(56px, 13vh, 80px);
-          grid-template-columns: auto minmax(0, 1fr) auto;
-          grid-template-rows: minmax(0, 1fr) auto auto minmax(0, 1fr);
-          grid-template-areas: "numbers board ." "numbers board palette" "numbers board action" "numbers board .";
-          align-items: center;
-        }
-        #game[data-variant="dzis"] {
-          grid-template-rows: minmax(0, 1fr) auto auto auto minmax(0, 1fr);
-          grid-template-areas: ". board ." ". board palette" ". board numbers" ". board action" ". board .";
+          grid-template-columns: minmax(0, 1fr) auto;
+          grid-template-rows: minmax(0, 1fr);
+          grid-template-areas: "board controls";
         }
         #exit { position: absolute; top: max(6px, env(safe-area-inset-top)); left: max(6px, env(safe-area-inset-left)); z-index: 1; }
-        #palette, #game[data-variant="dzis"] #numbers { width: calc(3 * var(--pb) + 16px); }
-        #numbers { display: grid; grid-template-columns: repeat(var(--ncols), var(--pb)); align-self: center; }
-        #game[data-variant="dzis"] #numbers { display: flex; }
-        #numbers .keypad { grid-template-columns: repeat(3, minmax(0, 1fr)); width: clamp(168px, 24vw, 210px); }
-        #numbers:has(.keypad) { display: block; }
-        .key { height: clamp(52px, 13vh, 60px); order: var(--wide-order); }
+        /* Miejsce na strzałkę wyjścia z lewej, żeby nie zasłaniała pierwszego pola. */
+        #board { left: 50px; width: calc(100% - 50px); }
+        /* Jeden blok: kształty, gumka, liczby i ✓ płyną razem w --rcols kolumnach; liczby (bez B) od nowego rzędu. */
+        #controls { flex-direction: row; flex-wrap: wrap; justify-content: center; align-content: center; align-self: center;
+          width: calc(var(--rcols) * var(--pb) + (var(--rcols) - 1) * 8px); }
+        #palette, #numbers, #action { display: contents; }
+        #numbers:not(:has(:not(.break))) { display: contents; }
+        .break { display: block; flex-basis: 100%; height: 0; }
+        .keypad { width: 100%; }
+        .key { height: clamp(52px, 13vh, 60px); }
+        #check, #next { width: var(--pb) !important; height: var(--pb) !important; }
       }
       .wrong { animation: blink 0.45s 2; }
       #check, #next { width: 64px; height: 64px; border-radius: 50%; border: none; background: var(--primary); padding: 0; box-shadow: 0 2px 6px rgb(0 0 0 / 0.2); }
