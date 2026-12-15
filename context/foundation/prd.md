@@ -763,7 +763,7 @@ Dodane 2026-11-29 (M-8; framing `context/changes/interactive-cards-sudoku/frame.
 
 ### US-43: Rodzic daje dziecku sudoku do rozwiązania na ekranie
 
-> Dodane 2026-11-29 (M-8). Framing i klikalna makieta: `context/changes/interactive-cards-sudoku/` (`frame.md`, `mockup-notes.md`, strona tymczasowa `/mockup-sudoku.html`). Użytkowniczka sprawdziła makietę sama na iPhonie i komputerze; test z dzieckiem jest po tym wpisie i rozstrzyga Open Questions 23–25. Wartości (wielkość pola, palety) są startowe.
+> Dodane 2026-11-29 (M-8). Framing i klikalna makieta: `context/changes/interactive-cards-sudoku/` (`frame.md`, `mockup-notes.md`, strona tymczasowa `/mockup-sudoku.html`, już usunięta; skrypt `mockup.mts` zostaje). Użytkowniczka sprawdziła makietę sama na iPhonie i komputerze; test z dzieckiem jest po tym wpisie i rozstrzyga Open Questions 23–25. Wartości (wielkość pola, palety) są startowe.
 
 - **Given** rodzic wygenerował kartę sudoku na stronie „Sudoku”
 - **When** stuknie „Rozwiąż na ekranie” i poda urządzenie dziecku
