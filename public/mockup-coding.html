@@ -1,0 +1,634 @@
+<!doctype html>
+<!-- Tymczasowa makieta kodowania na ekranie. Nie jest częścią produktu; usunąć przed wydaniem na prod.
+     Generowana przez context/changes/coding-on-screen/mockup.mts; nie edytuj ręcznie. -->
+<html lang="pl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Makieta: kodowanie na ekranie</title>
+    <style>
+      :root {
+        --background: oklch(0.9621 0.0074 80.721);
+        --foreground: oklch(0.329 0.0147 71.555);
+        --card: oklch(1 0 0);
+        --primary: oklch(0.5284 0.0483 135.7039);
+        --primary-foreground: oklch(0.9621 0.0074 80.721);
+        --muted: oklch(0.9195 0.0128 86.8324);
+        --muted-foreground: oklch(0.4563 0.0149 75.2202);
+        --destructive: oklch(0.5143 0.1132 25.9362);
+        --border: oklch(0.8436 0.0177 84.5903);
+        --symmetry-red: oklch(0.58 0.21 27);
+        --symmetry-green: oklch(0.62 0.17 145);
+        --symmetry-yellow: oklch(0.8 0.16 85);
+        --symmetry-blue: oklch(0.55 0.18 255);
+        --symmetry-orange: oklch(0.7 0.18 50);
+        --symmetry-gray: oklch(0.62 0 0);
+        --symmetry-black: oklch(0.2 0 0);
+        --symmetry-purple: oklch(0.48 0.17 305);
+        --symmetry-brown: oklch(0.42 0.07 55);
+        color-scheme: light;
+      }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; background: var(--background); color: var(--foreground); font-family: system-ui, sans-serif; }
+      body { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; touch-action: manipulation; overscroll-behavior: none; }
+      button { font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+      [hidden] { display: none !important; }
+
+      #setup { max-width: 40rem; margin: 0 auto; padding: 16px 16px 40px; -webkit-user-select: text; user-select: text; }
+      #setup h1 { font-size: 1.4rem; margin: 8px 0; }
+      .lead, .note { color: var(--muted-foreground); line-height: 1.45; }
+      #measure { color: var(--foreground); font-weight: 600; }
+      fieldset { border: 1px solid var(--border); border-radius: 12px; margin: 12px 0; padding: 8px 12px 12px; background: var(--card); }
+      legend { font-weight: 600; padding: 0 6px; }
+      .opt { display: flex; gap: 10px; align-items: flex-start; padding: 6px 0; }
+      .opt input { width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--primary); flex: none; }
+      .opt small { display: block; color: var(--muted-foreground); }
+      .row { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0; }
+      .row button { padding: 10px 18px; border-radius: 10px; border: 1px solid var(--border); background: var(--card); }
+      .row .primary { background: var(--primary); color: var(--primary-foreground); border-color: var(--primary); }
+
+      /* Układ jak PlayShell: strzałka, plansza, pola i paleta; w poziomie plansza z lewej, panel z prawej. */
+      #game {
+        position: fixed; inset: 0; display: grid; gap: 8px; overflow: hidden;
+        grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto;
+        padding: max(6px, env(safe-area-inset-top)) max(6px, env(safe-area-inset-right)) max(6px, env(safe-area-inset-bottom)) max(6px, env(safe-area-inset-left));
+      }
+      #exit { width: 44px; height: 44px; border: none; background: none; padding: 8px; color: var(--muted-foreground); }
+      #exit svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+      #boardWrap { position: relative; min-height: 0; min-width: 0; container-type: size; }
+      #board { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; font-family: system-ui, sans-serif; }
+      #board .hit { cursor: pointer; }
+      #panel { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+      @media (orientation: landscape) and (min-aspect-ratio: 5/4) {
+        #game { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); padding-left: 56px; }
+        #exit { position: absolute; top: max(6px, env(safe-area-inset-top)); left: max(6px, env(safe-area-inset-left)); }
+        #panel { justify-content: center; overflow: auto; }
+      }
+
+      #boxes { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+      .box { width: var(--box-w, 48px); height: var(--box, 48px); border-radius: 8px; border: 2px solid var(--foreground); background: var(--card);
+        display: flex; align-items: center; justify-content: center; gap: 2px; padding: 0; position: relative; }
+      .box.given { background: var(--muted); border-color: var(--muted-foreground); color: var(--muted-foreground); cursor: default; }
+      .box.selected { outline: 4px solid var(--primary); outline-offset: 1px; }
+      .box.current { outline: 4px solid var(--primary); outline-offset: 1px; }
+      .box.wrong { border-color: var(--destructive); box-shadow: 0 0 0 3px var(--destructive); animation: blink 0.45s 2; }
+      .box .arrow { width: 62%; height: 62%; }
+      [data-grouped="true"] .box .arrow { width: 46%; height: 70%; }
+      .box .num { font-weight: 700; font-size: calc(var(--box, 48px) * 0.5); line-height: 1; min-width: 0.7em; text-align: center; }
+      .box .slot { display: inline-block; width: 34%; height: 62%; border: 1.5px dashed var(--muted-foreground); border-radius: 4px; }
+      .box .num.slot { min-width: 0; }
+      .arrow path { fill: none; stroke: currentColor; stroke-width: 1.1; stroke-linecap: round; stroke-linejoin: round; }
+      .tool .arrow path { stroke-width: 1.3; }
+      .tool svg[viewBox="0 0 24 24"] path { stroke-width: 2; }
+
+      #controls { display: flex; align-items: center; justify-content: center; gap: 10px; }
+      #palettes { display: flex; flex-direction: column; gap: 6px; align-items: center; min-width: 0; }
+      .palette { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+      .tool { width: 48px; height: 48px; border-radius: 10px; border: 2px solid var(--border); background: var(--card); padding: 0;
+        display: flex; align-items: center; justify-content: center; }
+      .tool .arrow { width: 62%; height: 62%; }
+      .tool.num { width: 40px; height: 44px; font-weight: 700; font-size: 1.25rem; }
+      .tool.on { background: var(--primary); color: var(--primary-foreground); border-color: var(--primary); }
+      .tool:disabled { opacity: 0.35; cursor: default; }
+      [data-mode="wykonaj"] #palettes { display: none; }
+      #check, #next { width: 64px; height: 64px; flex: none; border-radius: 50%; border: none; background: var(--primary); padding: 0; box-shadow: 0 2px 6px rgb(0 0 0 / 0.2); }
+      @media (orientation: landscape) and (min-aspect-ratio: 5/4) { #check, #next { width: 80px; height: 80px; } .tool { width: 56px; height: 56px; } }
+      #check svg, #next svg { width: 100%; height: 100%; }
+      #check path, #next path { fill: none; stroke: var(--primary-foreground); stroke-width: 11; stroke-linecap: round; stroke-linejoin: round; }
+      #check:disabled { opacity: 0.25; cursor: default; }
+      #next { animation: pop 0.4s ease-out; }
+
+      .wrong { animation: blink 0.45s 2; }
+      .shake { animation: shake 0.4s 2; transform-box: fill-box; transform-origin: center; }
+      #cheer { position: absolute; top: 50%; left: 50%; width: 55cqmin; height: 55cqmin; object-fit: contain; pointer-events: none;
+        transform: translate(-50%, -50%); filter: drop-shadow(0 4px 8px rgb(0 0 0 / 0.25)); animation: cheer 2.2s ease-out both; }
+      #stars { position: absolute; inset: 0; pointer-events: none; }
+      .star { position: absolute; top: 50%; left: 50%; width: 7cqmin; height: 7cqmin; opacity: 0;
+        clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+        animation: star 1.1s ease-out both; }
+      @keyframes blink { 50% { opacity: 0.25; } }
+      @keyframes shake { 25% { transform: translateX(-1.2px); } 75% { transform: translateX(1.2px); } }
+      @keyframes pop { from { transform: scale(0.4); } 60% { transform: scale(1.15); } to { transform: scale(1); } }
+      @keyframes cheer {
+        0% { opacity: 0; transform: translate(-50%, -10%) scale(0.2); }
+        25% { opacity: 1; transform: translate(-50%, -55%) scale(1.05); }
+        40% { transform: translate(-50%, -50%) scale(1); }
+        55% { transform: translate(-50%, -58%) scale(1); }
+        70%, 100% { transform: translate(-50%, -50%) scale(1); }
+      }
+      @keyframes star {
+        from { opacity: 1; transform: translate(-50%, -50%) scale(0.3); }
+        to { opacity: 0; transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1); }
+      }
+      @media (prefers-reduced-motion: reduce) { .wrong, .shake, #next, #cheer, .star { animation: none; } .star { display: none; } }
+    </style>
+  </head>
+  <body>
+
+<section id="setup" hidden>
+  <h1>Makieta: kodowanie na ekranie</h1>
+  <p class="lead">Zapisz: dziecko wstawia strzałki w pola pod kratką jak symbole w sudoku: strzałka z palety, potem pola (stempel; ponowne stuknięcie tą samą strzałką czyści pole), albo pole, potem strzałka. Szare pola przykładu są podane i nie da się ich zmienić. ✓ jest aktywny, gdy każde pole jest pełne. Wykonaj: dziecko stuka obrazek, do którego doszło (obwódka), ✓ sprawdza; zły obrazek dostaje bordową ramkę. Ustaw wariant, stuknij „Start” i daj urządzenie dziecku; strzałka w lewym górnym rogu wraca tutaj.</p>
+  <p class="lead" id="measure" hidden></p>
+  <fieldset><legend>Tryb</legend><label class="opt"><input type="radio" name="mode" value="zapisz" /><span><b>Zapisz</b><small>dziecko zapisuje drogę do mety</small></span></label><label class="opt"><input type="radio" name="mode" value="wykonaj" /><span><b>Wykonaj</b><small>dziecko idzie za strzałkami i stuka obrazek</small></span></label></fieldset>
+  <fieldset><legend>Poziom</legend><label class="opt"><input type="radio" name="level" value="poziom1" /><span><b>Poziom 1 (kratka 5×5, krótka droga)</b></span></label><label class="opt"><input type="radio" name="level" value="poziom2" /><span><b>Poziom 2 (kratka 6×6, dłuższa droga)</b></span></label><label class="opt"><input type="radio" name="level" value="poziom3" /><span><b>Poziom 3 (kratka 8×8, więcej zakrętów)</b></span></label><label class="opt"><input type="radio" name="level" value="poziom4" /><span><b>Poziom 4 (kratka 10×10, zapis „3 →”)</b></span></label></fieldset>
+  <fieldset><legend>Zapisz: po złym sprawdzeniu</legend><label class="opt"><input type="radio" name="marks" value="every" /><span><b>A. Każde złe pole</b><small>bordowa ramka na każdym polu, które różni się od drogi karty na tym miejscu (po jednym zgubionym kroku często prawie wszystkie dalsze)</small></span></label><label class="opt"><input type="radio" name="marks" value="first" /><span><b>B. Pierwsze złe pole</b><small>bordowa ramka na jednym polu: tu droga dziecka rozchodzi się z dobrą</small></span></label><label class="opt"><input type="radio" name="marks" value="walk" /><span><b>C. Postać idzie po strzałkach dziecka</b><small>postać idzie po kratce krok po kroku według pól (bieżące pole podświetlone); droga za nią w kolorze akcentu, od pierwszego złego kroku bordowa; staje przed przeszkodą albo brzegiem i się trzęsie; pole, na którym stanęła (albo pierwsze złe pole, gdy doszła nie tam), dostaje bordową ramkę. Po dobrym sprawdzeniu dochodzi do mety</small></span></label></fieldset>
+  <fieldset><legend>Zapisz, Poziom 4: wpisanie „n →”</legend><label class="opt"><input type="radio" name="entry" value="strip" /><span><b>A. Strzałka z palety, liczba z paska liczb</b><small>paleta jak na Poziomach 1–3 (strzałki i stempel); przy zaznaczonym polu pod paletą pasek liczb 1–9, liczba trafia tylko w zaznaczone pole (jak liczby w Sekwencjach)</small></span></label><label class="opt"><input type="radio" name="entry" value="count" /><span><b>B. Każde stuknięcie strzałki to jedna kratka</b><small>zaznaczone pole: pierwsze stuknięcie → daje „1 →”, każde następne tą samą strzałką „2 →”, „3 →”…; inna strzałka zaczyna od 1; stempel: stuknięcie pola z tą samą strzałką dodaje kratkę; gumka czyści pole</small></span></label><label class="opt"><input type="radio" name="entry" value="two" /><span><b>C. Dwie palety: liczby i strzałki</b><small>pod polami zawsze rząd liczb 1–9 i rząd strzałek; pole ma dwie części; liczbę i strzałkę wstawia się osobno, stemplem albo pole, potem symbol</small></span></label></fieldset>
+  <fieldset><legend>Zapisz: pole, potem strzałka</legend><label class="opt"><input type="radio" name="advance" value="off" /><span><b>Zaznaczenie znika</b><small>jak w sudoku: po wstawieniu pole nie jest już zaznaczone</small></span></label><label class="opt"><input type="radio" name="advance" value="on" /><span><b>Zaznaczenie przechodzi na następne puste pole</b><small>droga pisze się po kolei, jak w zeszycie; w wariancie B Poziomu 4 zaznaczenie zostaje (liczenie stuknięć)</small></span></label></fieldset>
+  <fieldset><legend>Postać na starcie i przy pochwale</legend><label class="opt"><input type="radio" name="character" value="kot" /><span><b>Kot</b></span></label><label class="opt"><input type="radio" name="character" value="dinozaur" /><span><b>Dinozaur</b></span></label><label class="opt"><input type="radio" name="character" value="jednorozec" /><span><b>Jednorożec</b></span></label><label class="opt"><input type="radio" name="character" value="" /><span><b>Brak</b></span></label></fieldset>
+  <div class="row"><button id="start" class="primary">Start</button><button id="resume" hidden>Wróć do gry</button><button id="solve" hidden>Dla testu: wpisz dobrą drogę</button><button id="spoil" hidden>Dla testu: wpisz drogę z błędem</button></div>
+  <p class="note">Strona tymczasowa, nie jest częścią PrintoKids. Zapamiętuje tylko wybrany wariant (localStorage tego urządzenia).</p>
+</section>
+
+<section id="game" hidden>
+  <button id="exit" aria-label="Wyjdź"><svg viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7" /></svg></button>
+  <div id="boardWrap"><svg id="board" aria-label="Plansza"></svg><img id="cheer" alt="" hidden /><div id="stars"></div></div>
+  <div id="panel">
+    <div id="boxes"></div>
+    <div id="controls">
+      <div id="palettes"><div id="numbers" class="palette"></div><div id="arrows" class="palette"></div></div>
+      <button id="check" aria-label="Sprawdź"><svg viewBox="0 0 100 100"><path d="M24 52 L43 70 L77 32" /></svg></button>
+      <button id="next" aria-label="Nowa karta" hidden><svg viewBox="0 0 100 100"><path d="M22 50 H74 M54 28 L76 50 L54 72" /></svg></button>
+    </div>
+  </div>
+</section>
+    <script>
+const DATA = {"levels":[{"id":"poziom1","label":"Poziom 1 (kratka 5×5, krótka droga)","cols":5,"rows":5,"grouped":false,"example":1,"cards":{"zapisz":[{"b":["00000","00000","00010","00110","11000"],"s":[4,3],"g":[0,1],"c":[[1,"U"],[1,"U"],[1,"L"],[1,"L"],[1,"L"],[1,"L"]],"t":[]},{"b":["10000","00000","00010","01001","00101"],"s":[0,4],"g":[3,4],"c":[[1,"U"],[1,"U"],[1,"R"],[1,"R"],[1,"D"],[1,"R"],[1,"D"]],"t":[]},{"b":["10000","00110","01001","00010","01100"],"s":[0,2],"g":[4,0],"c":[[1,"U"],[1,"R"],[1,"U"],[1,"R"],[1,"R"],[1,"R"]],"t":[]},{"b":["00010","01010","10000","11001","00001"],"s":[1,0],"g":[1,4],"c":[[1,"R"],[1,"D"],[1,"D"],[1,"D"],[1,"D"],[1,"L"]],"t":[]},{"b":["00100","01001","00000","10000","00001"],"s":[1,0],"g":[3,2],"c":[[1,"L"],[1,"D"],[1,"D"],[1,"R"],[1,"R"],[1,"R"]],"t":[]},{"b":["00100","01010","00000","10100","00110"],"s":[0,0],"g":[4,0],"c":[[1,"D"],[1,"D"],[1,"R"],[1,"R"],[1,"R"],[1,"R"],[1,"U"],[1,"U"]],"t":[]},{"b":["10100","01000","00000","10000","00110"],"s":[4,4],"g":[0,4],"c":[[1,"U"],[1,"L"],[1,"L"],[1,"L"],[1,"D"],[1,"L"]],"t":[]},{"b":["00110","01001","00010","00000","00010"],"s":[1,0],"g":[3,1],"c":[[1,"L"],[1,"D"],[1,"D"],[1,"R"],[1,"R"],[1,"U"],[1,"R"]],"t":[]},{"b":["00000","00001","00100","00110","01000"],"s":[3,4],"g":[0,1],"c":[[1,"R"],[1,"U"],[1,"U"],[1,"L"],[1,"U"],[1,"L"],[1,"L"],[1,"L"]],"t":[]},{"b":["00000","01110","00100","10100","00000"],"s":[1,2],"g":[4,0],"c":[[1,"L"],[1,"U"],[1,"U"],[1,"R"],[1,"R"],[1,"R"],[1,"R"]],"t":[]},{"b":["00100","10000","10010","01010","00000"],"s":[1,2],"g":[0,3],"c":[[1,"R"],[1,"D"],[1,"D"],[1,"L"],[1,"L"],[1,"U"]],"t":[]},{"b":["00101","00100","00100","00000","00100"],"s":[1,2],"g":[3,0],"c":[[1,"D"],[1,"R"],[1,"R"],[1,"U"],[1,"U"],[1,"U"]],"t":[]},{"b":["01010","10010","01010","00010","10000"],"s":[0,2],"g":[2,0],"c":[[1,"D"],[1,"R"],[1,"R"],[1,"U"],[1,"U"],[1,"U"]],"t":[]},{"b":["10010","11000","10110","00000","00010"],"s":[4,0],"g":[1,2],"c":[[1,"D"],[1,"D"],[1,"D"],[1,"L"],[1,"L"],[1,"L"],[1,"U"]],"t":[]},{"b":["00001","00000","00000","00000","01010"],"s":[4,4],"g":[0,4],"c":[[1,"U"],[1,"L"],[1,"L"],[1,"L"],[1,"L"],[1,"D"]],"t":[]},{"b":["10000","00000","00100","00010","01100"],"s":[3,2],"g":[2,3],"c":[[1,"U"],[1,"L"],[1,"L"],[1,"D"],[1,"D"],[1,"R"]],"t":[]},{"b":["01000","10100","00010","10110","10000"],"s":[4,1],"g":[1,3],"c":[[1,"D"],[1,"D"],[1,"D"],[1,"L"],[1,"L"],[1,"L"],[1,"U"]],"t":[]},{"b":["10001","00001","01001","00100","10100"],"s":[3,1],"g":[1,3],"c":[[1,"L"],[1,"L"],[1,"L"],[1,"D"],[1,"D"],[1,"R"]],"t":[]},{"b":["00000","10000","00110","01000","00000"],"s":[4,2],"g":[0,2],"c":[[1,"U"],[1,"L"],[1,"L"],[1,"L"],[1,"D"],[1,"L"]],"t":[]},{"b":["10000","10000","01101","00001","00001"],"s":[4,1],"g":[0,3],"c":[[1,"L"],[1,"D"],[1,"D"],[1,"L"],[1,"L"],[1,"L"]],"t":[]}],"wykonaj":[{"b":["00000","00010","10000","00000","01000"],"s":[2,0],"g":[0,0],"c":[[1,"D"],[1,"D"],[1,"L"],[1,"U"],[1,"U"],[1,"L"]],"t":[{"k":"heart","at":[0,0],"goal":true},{"k":"circle","at":[3,0],"goal":false},{"k":"star","at":[0,1],"goal":false}]},{"b":["00000","00000","10000","00000","00100"],"s":[3,2],"g":[0,1],"c":[[1,"R"],[1,"U"],[1,"U"],[1,"L"],[1,"L"],[1,"L"],[1,"L"],[1,"D"]],"t":[{"k":"star","at":[2,1],"goal":false},{"k":"heart","at":[1,2],"goal":false},{"k":"circle","at":[0,1],"goal":true}]},{"b":["00000","01110","00001","01110","00000"],"s":[0,4],"g":[4,0],"c":[[1,"U"],[1,"U"],[1,"U"],[1,"U"],[1,"R"],[1,"R"],[1,"R"],[1,"R"]],"t":[{"k":"heart","at":[3,2],"goal":false},{"k":"circle","at":[4,3],"goal":false},{"k":"star","at":[4,0],"goal":true}]},{"b":["10011","00000","10010","00000","11000"],"s":[1,2],"g":[4,3],"c":[[1,"R"],[1,"U"],[1,"R"],[1,"R"],[1,"D"],[1,"D"]],"t":[{"k":"star","at":[2,4],"goal":false},{"k":"circle","at":[3,3],"goal":false},{"k":"heart","at":[4,3],"goal":true}]},{"b":["00001","01001","10000","10100","00000"],"s":[3,3],"g":[0,0],"c":[[1,"U"],[1,"L"],[1,"U"],[1,"U"],[1,"L"],[1,"L"]],"t":[{"k":"circle","at":[3,0],"goal":false},{"k":"heart","at":[0,1],"goal":false},{"k":"star","at":[0,0],"goal":true}]},{"b":["00000","00010","01000","00100","00000"],"s":[1,3],"g":[4,3],"c":[[1,"L"],[1,"D"],[1,"R"],[1,"R"],[1,"R"],[1,"R"],[1,"U"]],"t":[{"k":"star","at":[3,3],"goal":false},{"k":"heart","at":[3,2],"goal":false},{"k":"circle","at":[4,3],"goal":true}]},{"b":["00000","00001","00000","00101","00010"],"s":[0,3],"g":[1,0],"c":[[1,"U"],[1,"U"],[1,"R"],[1,"R"],[1,"R"],[1,"U"],[1,"L"],[1,"L"]],"t":[{"k":"heart","at":[1,0],"goal":true},{"k":"circle","at":[4,0],"goal":false},{"k":"star","at":[1,3],"goal":false}]},{"b":["00001","10100","00000","00000","10001"],"s":[2,3],"g":[1,0],"c":[[1,"R"],[1,"U"],[1,"U"],[1,"U"],[1,"L"],[1,"L"]],"t":[{"k":"star","at":[0,0],"goal":false},{"k":"circle","at":[1,1],"goal":false},{"k":"heart","at":[1,0],"goal":true}]},{"b":["10000","00000","00010","00000","10000"],"s":[3,1],"g":[2,4],"c":[[1,"L"],[1,"L"],[1,"L"],[1,"D"],[1,"D"],[1,"R"],[1,"R"],[1,"D"]],"t":[{"k":"circle","at":[1,2],"goal":false},{"k":"heart","at":[4,3],"goal":false},{"k":"star","at":[2,4],"goal":true}]},{"b":["00001","01000","10000","00000","10001"],"s":[1,4],"g":[2,1],"c":[[1,"U"],[1,"R"],[1,"R"],[1,"R"],[1,"U"],[1,"U"],[1,"L"],[1,"L"]],"t":[{"k":"star","at":[2,1],"goal":true},{"k":"heart","at":[1,2],"goal":false},{"k":"circle","at":[0,1],"goal":false}]},{"b":["00000","01111","00000","10000","01000"],"s":[1,2],"g":[4,0],"c":[[1,"L"],[1,"U"],[1,"U"],[1,"R"],[1,"R"],[1,"R"],[1,"R"]],"t":[{"k":"circle","at":[4,0],"goal":true},{"k":"heart","at":[4,3],"goal":false},{"k":"star","at":[3,2],"goal":false}]},{"b":["10000","10101","01000","00000","00000"],"s":[2,2],"g":[2,0],"c":[[1,"D"],[1,"D"],[1,"R"],[1,"U"],[1,"U"],[1,"U"],[1,"U"],[1,"L"]],"t":[{"k":"star","at":[1,0],"goal":false},{"k":"circle","at":[1,1],"goal":false},{"k":"heart","at":[2,0],"goal":true}]},{"b":["00000","01000","00001","00000","01000"],"s":[3,4],"g":[1,0],"c":[[1,"U"],[1,"L"],[1,"U"],[1,"U"],[1,"U"],[1,"L"]],"t":[{"k":"circle","at":[1,0],"goal":true},{"k":"heart","at":[1,2],"goal":false},{"k":"star","at":[0,0],"goal":false}]},{"b":["00100","00100","00000","10000","00000"],"s":[4,3],"g":[3,2],"c":[[1,"U"],[1,"U"],[1,"U"],[1,"L"],[1,"D"],[1,"D"]],"t":[{"k":"heart","at":[3,2],"goal":true},{"k":"star","at":[1,2],"goal":false},{"k":"circle","at":[1,1],"goal":false}]},{"b":["10100","00101","00000","01100","00100"],"s":[0,3],"g":[4,2],"c":[[1,"U"],[1,"U"],[1,"R"],[1,"D"],[1,"R"],[1,"R"],[1,"R"]],"t":[{"k":"heart","at":[4,2],"goal":true},{"k":"circle","at":[3,3],"goal":false},{"k":"star","at":[3,1],"goal":false}]},{"b":["00100","01000","00110","00100","00000"],"s":[1,4],"g":[1,0],"c":[[1,"U"],[1,"U"],[1,"L"],[1,"U"],[1,"U"],[1,"R"]],"t":[{"k":"star","at":[1,0],"goal":true},{"k":"circle","at":[4,0],"goal":false},{"k":"heart","at":[3,0],"goal":false}]},{"b":["10011","00000","01000","00001","00000"],"s":[3,3],"g":[1,1],"c":[[1,"L"],[1,"L"],[1,"L"],[1,"U"],[1,"U"],[1,"R"]],"t":[{"k":"star","at":[1,1],"goal":true},{"k":"heart","at":[2,2],"goal":false},{"k":"circle","at":[3,1],"goal":false}]},{"b":["00000","00011","00001","01000","00110"],"s":[0,3],"g":[3,0],"c":[[1,"U"],[1,"U"],[1,"U"],[1,"R"],[1,"R"],[1,"R"]],"t":[{"k":"heart","at":[3,0],"goal":true},{"k":"star","at":[1,1],"goal":false},{"k":"circle","at":[3,3],"goal":false}]},{"b":["00000","01000","00100","00010","00010"],"s":[0,1],"g":[2,3],"c":[[1,"D"],[1,"R"],[1,"D"],[1,"D"],[1,"R"],[1,"U"]],"t":[{"k":"circle","at":[2,3],"goal":true},{"k":"heart","at":[4,4],"goal":false},{"k":"star","at":[0,4],"goal":false}]},{"b":["01101","00000","00000","00000","00100"],"s":[0,1],"g":[3,4],"c":[[1,"R"],[1,"R"],[1,"R"],[1,"D"],[1,"R"],[1,"D"],[1,"L"],[1,"D"]],"t":[{"k":"heart","at":[1,4],"goal":false},{"k":"circle","at":[3,4],"goal":true},{"k":"star","at":[2,3],"goal":false}]}]}},{"id":"poziom2","label":"Poziom 2 (kratka 6×6, dłuższa droga)","cols":6,"rows":6,"grouped":false,"example":1,"cards":{"zapisz":[{"b":["110010","010001","001010","010000","010011","000000"],"s":[5,5],"g":[1,2],"c":[[1,"L"],[1,"L"],[1,"L"],[1,"L"],[1,"L"],[1,"U"],[1,"U"],[1,"U"],[1,"R"]],"t":[]},{"b":["000010","110000","000110","101001","000000","000000"],"s":[5,4],"g":[5,1],"c":[[1,"L"],[1,"L"],[1,"L"],[1,"L"],[1,"U"],[1,"U"],[1,"R"],[1,"U"],[1,"R"],[1,"R"],[1,"R"]],"t":[]},{"b":["000000","000100","111010","100100","000001","010110"],"s":[4,1],"g":[0,5],"c":[[1,"R"],[1,"D"],[1,"D"],[1,"L"],[1,"D"],[1,"L"],[1,"L"],[1,"L"],[1,"L"],[1,"D"]],"t":[]},{"b":["000100","000000","000110","001010","101000","011010"],"s":[1,1],"g":[3,3],"c":[[1,"R"],[1,"R"],[1,"R"],[1,"R"],[1,"D"],[1,"D"],[1,"D"],[1,"L"],[1,"L"],[1,"U"]],"t":[]},{"b":["001000","000101","000100","110110","000000","001000"],"s":[4,2],"g":[2,1],"c":[[1,"R"],[1,"D"],[1,"D"],[1,"L"],[1,"L"],[1,"L"],[1,"U"],[1,"U"],[1,"U"]],"t":[]},{"b":["001010","000010","000000","001000","010110","010000"],"s":[2,4],"g":[5,0],"c":[[1,"D"],[1,"R"],[1,"R"],[1,"R"],[1,"U"],[1,"U"],[1,"U"],[1,"U"],[1,"U"]],"t":[]},{"b":["001001","001011","001000","010100","000000","000010"],"s":[4,0],"g":[0,4],"c":[[1,"L"],[1,"D"],[1,"D"],[1,"R"],[1,"D"],[1,"D"],[1,"L"],[1,"L"],[1,"L"],[1,"L"]],"t":[]},{"b":["000000","010000","001100","000010","000010","000000"],"s":[0,5],"g":[4,2],"c":[[1,"R"],[1,"R"],[1,"R"],[1,"R"],[1,"R"],[1,"U"],[1,"U"],[1,"U"],[1,"L"]],"t":[]},{"b":["000000","000000","011000","100000","000100","000001"],"s":[2,5],"g":[0,2],"c":[[1,"U"],[1,"U"],[1,"R"],[1,"U"],[1,"U"],[1,"L"],[1,"L"],[1,"L"],[1,"D"]],"t":[]},{"b":["001110","100000","111100","000010","001000","101001"],"s":[5,0],"g":[1,3],"c":[[1,"D"],[1,"D"],[1,"D"],[1,"D"],[1,"L"],[1,"L"],[1,"U"],[1,"L"],[1,"L"]],"t":[]},{"b":["000000","001001","000100","011100","000101","000000"],"s":[1,5],"g":[5,0],"c":[[1,"R"],[1,"R"],[1,"R"],[1,"U"],[1,"U"],[1,"U"],[1,"U"],[1,"U"],[1,"R"]],"t":[]},{"b":["001100","010010","011010","000000","000000","001100"],"s":[2,1],"g":[1,0],"c":[[1,"R"],[1,"D"],[1,"D"],[1,"L"],[1,"L"],[1,"L"],[1,"U"],[1,"U"],[1,"U"],[1,"R"]],"t":[]},{"b":["000000","011000","001001","100100","101000","001000"],"s":[2,3],"g":[3,1],"c":[[1,"L"],[1,"U"],[1,"L"],[1,"U"],[1,"U"],[1,"R"],[1,"R"],[1,"R"],[1,"D"]],"t":[]},{"b":["001001","010010","110110","010000","001001","010000"],"s":[5,2],"g":[4,0],"c":[[1,"D"],[1,"L"],[1,"L"],[1,"L"],[1,"U"],[1,"U"],[1,"R"],[1,"U"],[1,"R"]],"t":[]},{"b":["000110","101010","000010","011000","010000","000000"],"s":[0,0],"g":[5,0],"c":[[1,"R"],[1,"D"],[1,"D"],[1,"R"],[1,"R"],[1,"D"],[1,"R"],[1,"R"],[1,"U"],[1,"U"],[1,"U"]],"t":[]},{"b":["000000","001101","100111","110001","000000","101101"],"s":[4,3],"g":[5,0],"c":[[1,"L"],[1,"L"],[1,"U"],[1,"L"],[1,"U"],[1,"U"],[1,"R"],[1,"R"],[1,"R"],[1,"R"]],"t":[]},{"b":["000000","011101","010111","000100","011100","010000"],"s":[5,0],"g":[1,3],"c":[[1,"L"],[1,"L"],[1,"L"],[1,"L"],[1,"L"],[1,"D"],[1,"D"],[1,"D"],[1,"R"]],"t":[]},{"b":["000011","010100","010000","010100","001001","000011"],"s":[0,4],"g":[2,3],"c":[[1,"U"],[1,"U"],[1,"U"],[1,"U"],[1,"R"],[1,"R"],[1,"D"],[1,"D"],[1,"D"]],"t":[]},{"b":["001100","000101","010101","110010","100100","100000"],"s":[1,0],"g":[5,5],"c":[[1,"D"],[1,"R"],[1,"D"],[1,"D"],[1,"D"],[1,"D"],[1,"R"],[1,"R"],[1,"R"]],"t":[]},{"b":["000010","010010","010000","010100","100110","010100"],"s":[2,4],"g":[0,3],"c":[[1,"U"],[1,"U"],[1,"U"],[1,"U"],[1,"L"],[1,"L"],[1,"D"],[1,"D"],[1,"D"]],"t":[]}],"wykonaj":[{"b":["001001","000101","000000","000000","010010","011000"],"s":[5,2],"g":[0,2],"c":[[1,"D"],[1,"L"],[1,"L"],[1,"U"],[1,"L"],[1,"L"],[1,"U"],[1,"U"],[1,"L"],[1,"D"],[1,"D"]],"t":[{"k":"star","at":[0,2],"goal":true},{"k":"heart","at":[0,5],"goal":false},{"k":"circle","at":[2,1],"goal":false}]},{"b":["000100","001100","101000","110000","010100","000010"],"s":[2,4],"g":[4,2],"c":[[1,"U"],[1,"R"],[1,"R"],[1,"D"],[1,"R"],[1,"U"],[1,"U"],[1,"U"],[1,"U"],[1,"L"],[1,"D"],[1,"D"]],"t":[{"k":"heart","at":[3,2],"goal":false},{"k":"star","at":[1,2],"goal":false},{"k":"circle","at":[4,2],"goal":true}]},{"b":["000010","000010","000001","010001","000001","100010"],"s":[3,2],"g":[0,2],"c":[[1,"R"],[1,"D"],[1,"D"],[1,"L"],[1,"L"],[1,"L"],[1,"L"],[1,"U"],[1,"U"]],"t":[{"k":"circle","at":[2,1],"goal":false},{"k":"heart","at":[0,2],"goal":true},{"k":"star","at":[2,3],"goal":false}]},{"b":["110101","100000","100000","100000","100000","001110"],"s":[1,1],"g":[3,1],"c":[[1,"D"],[1,"R"],[1,"D"],[1,"R"],[1,"R"],[1,"R"],[1,"U"],[1,"U"],[1,"L"],[1,"L"]],"t":[{"k":"heart","at":[2,1],"goal":false},{"k":"star","at":[2,0],"goal":false},{"k":"circle","at":[3,1],"goal":true}]},{"b":["001000","010001","100001","101000","000001","000010"],"s":[3,2],"g":[0,4],"c":[[1,"D"],[1,"D"],[1,"D"],[1,"L"],[1,"U"],[1,"L"],[1,"D"],[1,"L"],[1,"U"]],"t":[{"k":"heart","at":[0,1],"goal":false},{"k":"circle","at":[0,4],"goal":true},{"k":"star","at":[1,2],"goal":false}]},{"b":["011000","111000","101010","011000","010100","001100"],"s":[5,1],"g":[3,1],"c":[[1,"D"],[1,"D"],[1,"D"],[1,"D"],[1,"L"],[1,"U"],[1,"U"],[1,"L"],[1,"U"],[1,"U"]],"t":[{"k":"circle","at":[1,2],"goal":false},{"k":"heart","at":[3,1],"goal":true},{"k":"star","at":[5,0],"goal":false}]},{"b":["110000","000110","001000","011000","000100","100011"],"s":[4,0],"g":[2,5],"c":[[1,"L"],[1,"L"],[1,"D"],[1,"L"],[1,"L"],[1,"D"],[1,"D"],[1,"D"],[1,"R"],[1,"R"],[1,"D"]],"t":[{"k":"circle","at":[3,3],"goal":false},{"k":"star","at":[3,5],"goal":false},{"k":"heart","at":[2,5],"goal":true}]},{"b":["100100","100000","000001","000111","000001","000100"],"s":[4,4],"g":[0,2],"c":[[1,"L"],[1,"L"],[1,"L"],[1,"D"],[1,"L"],[1,"U"],[1,"U"],[1,"R"],[1,"R"],[1,"U"],[1,"L"],[1,"L"]],"t":[{"k":"heart","at":[0,2],"goal":true},{"k":"star","at":[1,1],"goal":false},{"k":"circle","at":[3,2],"goal":false}]},{"b":["000000","010010","100100","001000","000010","000100"],"s":[3,4],"g":[0,0],"c":[[1,"U"],[1,"R"],[1,"R"],[1,"U"],[1,"U"],[1,"U"],[1,"L"],[1,"L"],[1,"L"],[1,"L"],[1,"L"]],"t":[{"k":"circle","at":[1,2],"goal":false},{"k":"heart","at":[2,1],"goal":false},{"k":"star","at":[0,0],"goal":true}]},{"b":["100001","000000","000001","001100","000000","000001"],"s":[2,2],"g":[1,3],"c":[[1,"R"],[1,"R"],[1,"U"],[1,"U"],[1,"L"],[1,"L"],[1,"L"],[1,"D"],[1,"D"],[1,"D"]],"t":[{"k":"star","at":[0,3],"goal":false},{"k":"circle","at":[1,3],"goal":true},{"k":"heart","at":[2,4],"goal":false}]},{"b":["000000","000000","110010","000010","000011","000000"],"s":[5,5],"g":[3,3],"c":[[1,"L"],[1,"L"],[1,"L"],[1,"L"],[1,"L"],[1,"U"],[1,"U"],[1,"R"],[1,"R"],[1,"D"],[1,"R"],[1,"U"]],"t":[{"k":"star","at":[3,2],"goal":false},{"k":"heart","at":[3,1],"goal":false},{"k":"circle","at":[3,3],"goal":true}]},{"b":["101000","110000","000000","011110","001010","100000"],"s":[5,3],"g":[1,2],"c":[[1,"D"],[1,"D"],[1,"L"],[1,"L"],[1,"L"],[1,"L"],[1,"U"],[1,"L"],[1,"U"],[1,"U"],[1,"R"]],"t":[{"k":"heart","at":[3,1],"goal":false},{"k":"star","at":[1,0],"goal":false},{"k":"circle","at":[1,2],"goal":true}]},{"b":["100100","100000","100000","100000","100001","000000"],"s":[0,5],"g":[1,2],"c":[[1,"R"],[1,"R"],[1,"U"],[1,"U"],[1,"U"],[1,"U"],[1,"U"],[1,"L"],[1,"D"],[1,"D"]],"t":[{"k":"heart","at":[1,2],"goal":true},{"k":"circle","at":[1,3],"goal":false},{"k":"star","at":[3,1],"goal":false}]},{"b":["010010","001000","000001","000000","100000","001000"],"s":[3,0],"g":[5,3],"c":[[1,"D"],[1,"D"],[1,"D"],[1,"D"],[1,"D"],[1,"R"],[1,"R"],[1,"U"],[1,"U"]],"t":[{"k":"heart","at":[4,3],"goal":false},{"k":"circle","at":[5,3],"goal":true},{"k":"star","at":[4,4],"goal":false}]},{"b":["010010","000110","100000","001010","001100","000001"],"s":[1,2],"g":[4,4],"c":[[1,"D"],[1,"L"],[1,"D"],[1,"D"],[1,"R"],[1,"R"],[1,"R"],[1,"R"],[1,"U"]],"t":[{"k":"star","at":[5,2],"goal":false},{"k":"heart","at":[4,4],"goal":true},{"k":"circle","at":[5,3],"goal":false}]},{"b":["000010","000010","000100","100000","000110","000100"],"s":[2,5],"g":[3,1],"c":[[1,"L"],[1,"L"],[1,"U"],[1,"R"],[1,"R"],[1,"U"],[1,"U"],[1,"U"],[1,"U"],[1,"R"],[1,"D"]],"t":[{"k":"circle","at":[4,2],"goal":false},{"k":"star","at":[3,1],"goal":true},{"k":"heart","at":[1,0],"goal":false}]},{"b":["000000","001010","000000","000101","000000","010000"],"s":[2,3],"g":[0,4],"c":[[1,"L"],[1,"U"],[1,"U"],[1,"U"],[1,"L"],[1,"D"],[1,"D"],[1,"D"],[1,"D"]],"t":[{"k":"star","at":[2,5],"goal":false},{"k":"circle","at":[0,4],"goal":true},{"k":"heart","at":[3,4],"goal":false}]},{"b":["000000","000000","001110","010000","010010","010100"],"s":[4,5],"g":[2,0],"c":[[1,"R"],[1,"U"],[1,"U"],[1,"U"],[1,"U"],[1,"U"],[1,"L"],[1,"L"],[1,"L"]],"t":[{"k":"star","at":[2,0],"goal":true},{"k":"heart","at":[1,1],"goal":false},{"k":"circle","at":[3,1],"goal":false}]},{"b":["000001","010000","010110","000000","010010","000100"],"s":[2,0],"g":[5,5],"c":[[1,"D"],[1,"D"],[1,"D"],[1,"D"],[1,"R"],[1,"U"],[1,"R"],[1,"R"],[1,"D"],[1,"D"]],"t":[{"k":"circle","at":[4,5],"goal":false},{"k":"star","at":[5,2],"goal":false},{"k":"heart","at":[5,5],"goal":true}]},{"b":["100001","000000","010010","110000","000010","010000"],"s":[3,4],"g":[2,5],"c":[[1,"D"],[1,"R"],[1,"R"],[1,"U"],[1,"U"],[1,"L"],[1,"L"],[1,"L"],[1,"D"],[1,"D"]],"t":[{"k":"circle","at":[1,4],"goal":false},{"k":"star","at":[0,4],"goal":false},{"k":"heart","at":[2,5],"goal":true}]}]}},{"id":"poziom3","label":"Poziom 3 (kratka 8×8, więcej zakrętów)","cols":8,"rows":8,"grouped":false,"example":2,"cards":{"zapisz":[{"b":["01000000","00100010","10010100","00100011","00100000","00000000","00000101","00001001"],"s":[0,1],"g":[5,7],"c":[[1,"R"],[1,"D"],[1,"D"],[1,"D"],[1,"D"],[1,"R"],[1,"R"],[1,"R"],[1,"R"],[1,"R"],[1,"D"],[1,"D"],[1,"L"]],"t":[]},{"b":["00000000","11010000","00010100","10100000","01001010","00011000","01001000","01010001"],"s":[1,5],"g":[1,3],"c":[[1,"R"],[1,"U"],[1,"R"],[1,"U"],[1,"R"],[1,"U"],[1,"U"],[1,"U"],[1,"L"],[1,"L"],[1,"D"],[1,"D"],[1,"L"],[1,"D"]],"t":[]},{"b":["00001100","00000000","01001110","10101100","00101001","00000101","00001011","11100001"],"s":[7,1],"g":[5,6],"c":[[1,"L"],[1,"L"],[1,"L"],[1,"L"],[1,"D"],[1,"D"],[1,"D"],[1,"D"],[1,"D"],[1,"D"],[1,"R"],[1,"R"],[1,"U"]],"t":[]},{"b":["00000101","10000011","00001001","01001100","11110100","10000001","00110000","00000000"],"s":[2,5],"g":[1,1],"c":[[1,"R"],[1,"R"],[1,"R"],[1,"R"],[1,"U"],[1,"U"],[1,"U"],[1,"L"],[1,"U"],[1,"L"],[1,"L"],[1,"L"],[1,"L"]],"t":[]},{"b":["00101010","00100011","00000100","01111010","00001101","01100000","00001101","00011100"],"s":[4,2],"g":[6,5],"c":[[1,"L"],[1,"L"],[1,"L"],[1,"L"],[1,"D"],[1,"D"],[1,"R"],[1,"R"],[1,"R"],[1,"D"],[1,"R"],[1,"R"],[1,"R"]],"t":[]},{"b":["01000000","00111110","00101010","00011001","00010010","10110100","10000000","00100100"],"s":[1,1],"g":[6,3],"c":[[1,"D"],[1,"D"],[1,"D"],[1,"D"],[1,"D"],[1,"R"],[1,"R"],[1,"R"],[1,"U"],[1,"U"],[1,"R"],[1,"U"],[1,"R"]],"t":[]},{"b":["01000010","00101001","00000010","11100000","00100100","01000000","01100111","00000000"],"s":[0,5],"g":[0,2],"c":[[1,"D"],[1,"D"],[1,"R"],[1,"R"],[1,"R"],[1,"U"],[1,"U"],[1,"U"],[1,"U"],[1,"U"],[1,"L"],[1,"L"],[1,"L"]],"t":[]},{"b":["01100000","10100011","00010000","00001000","01101011","10001000","10000001","10001101"],"s":[3,3],"g":[7,0],"c":[[1,"D"],[1,"D"],[1,"D"],[1,"R"],[1,"R"],[1,"U"],[1,"U"],[1,"U"],[1,"U"],[1,"U"],[1,"U"],[1,"R"],[1,"R"]],"t":[]},{"b":["01100001","01000100","10100010","10100100","10000110","11100010","00001101","00000000"],"s":[4,5],"g":[7,5],"c":[[1,"U"],[1,"U"],[1,"U"],[1,"U"],[1,"U"],[1,"R"],[1,"R"],[1,"D"],[1,"R"],[1,"D"],[1,"D"],[1,"D"],[1,"D"]],"t":[]},{"b":["10000001","01000000","00010000","00101000","00100111","00010010","11000001","00001000"],"s":[3,4],"g":[1,0],"c":[[1,"R"],[1,"D"],[1,"D"],[1,"L"],[1,"L"],[1,"U"],[1,"L"],[1,"U"],[1,"U"],[1,"U"],[1,"R"],[1,"U"],[1,"U"],[1,"L"]],"t":[]},{"b":["00010000","01000101","00100101","11011000","00100010","01001010","01000000","11000110"],"s":[4,4],"g":[0,1],"c":[[1,"R"],[1,"U"],[1,"R"],[1,"U"],[1,"U"],[1,"U"],[1,"L"],[1,"L"],[1,"D"],[1,"L"],[1,"L"],[1,"U"],[1,"L"],[1,"L"],[1,"D"]],"t":[]},{"b":["00000000","00101010","00010011","00010110","01000100","10100001","00101100","01000011"],"s":[7,4],"g":[7,1],"c":[[1,"L"],[1,"D"],[1,"L"],[1,"L"],[1,"U"],[1,"U"],[1,"U"],[1,"R"],[1,"U"],[1,"U"],[1,"R"],[1,"R"],[1,"D"]],"t":[]},{"b":["10000100","11101000","10100010","00110100","00100000","01001100","00011100","01001000"],"s":[2,0],"g":[0,3],"c":[[1,"R"],[1,"D"],[1,"D"],[1,"R"],[1,"D"],[1,"D"],[1,"L"],[1,"D"],[1,"L"],[1,"D"],[1,"L"],[1,"L"],[1,"U"],[1,"U"],[1,"U"]],"t":[]},{"b":["00010000","10011010","11101000","00010000","01001100","11011100","00000101","00010000"],"s":[6,5],"g":[0,4],"c":[[1,"D"],[1,"D"],[1,"L"],[1,"L"],[1,"U"],[1,"L"],[1,"L"],[1,"U"],[1,"U"],[1,"U"],[1,"L"],[1,"L"],[1,"D"]],"t":[]},{"b":["01001010","00001000","11000101","00010000","01110000","00010100","00000110","10001001"],"s":[5,0],"g":[0,4],"c":[[1,"D"],[1,"R"],[1,"D"],[1,"D"],[1,"L"],[1,"L"],[1,"U"],[1,"L"],[1,"L"],[1,"D"],[1,"L"],[1,"L"],[1,"D"]],"t":[]},{"b":["00000000","10010110","00000000","01011000","00100010","01001000","10000100","11101111"],"s":[6,6],"g":[0,5],"c":[[1,"U"],[1,"L"],[1,"U"],[1,"U"],[1,"U"],[1,"L"],[1,"L"],[1,"L"],[1,"L"],[1,"L"],[1,"D"],[1,"D"],[1,"D"]],"t":[]},{"b":["10100000","00010001","10010100","00000010","10101101","00010001","10000000","10100000"],"s":[1,6],"g":[7,3],"c":[[1,"U"],[1,"U"],[1,"U"],[1,"R"],[1,"R"],[1,"R"],[1,"U"],[1,"U"],[1,"R"],[1,"R"],[1,"D"],[1,"R"],[1,"D"]],"t":[]},{"b":["10010001","00100000","10010001","01001001","10101000","00001100","11000000","00111101"],"s":[6,1],"g":[1,1],"c":[[1,"D"],[1,"D"],[1,"D"],[1,"D"],[1,"D"],[1,"L"],[1,"L"],[1,"L"],[1,"U"],[1,"U"],[1,"U"],[1,"L"],[1,"U"],[1,"L"],[1,"U"]],"t":[]},{"b":["10000011","00011000","11010100","11000011","01101100","01000001","10010000","00101111"],"s":[6,2],"g":[5,5],"c":[[1,"U"],[1,"L"],[1,"U"],[1,"L"],[1,"L"],[1,"L"],[1,"D"],[1,"D"],[1,"D"],[1,"R"],[1,"D"],[1,"D"],[1,"R"],[1,"R"]],"t":[]},{"b":["00000000","00101101","10101110","00000110","00101000","00001011","00000001","00001111"],"s":[6,0],"g":[5,4],"c":[[1,"L"],[1,"L"],[1,"L"],[1,"D"],[1,"D"],[1,"D"],[1,"D"],[1,"D"],[1,"D"],[1,"R"],[1,"R"],[1,"U"],[1,"U"]],"t":[]}],"wykonaj":[{"b":["00101000","00000000","00001000","00000000","00010100","00010010","01001000","00000001"],"s":[1,5],"g":[7,0],"c":[[1,"U"],[1,"L"],[1,"U"],[1,"U"],[1,"U"],[1,"U"],[1,"R"],[1,"D"],[1,"D"],[1,"R"],[1,"R"],[1,"U"],[1,"R"],[1,"R"],[1,"U"],[1,"R"],[1,"R"]],"t":[{"k":"heart","at":[6,1],"goal":false},{"k":"circle","at":[6,2],"goal":false},{"k":"star","at":[7,0],"goal":true}]},{"b":["01000110","10000000","00010001","11000011","10100010","00100001","11100010","11010100"],"s":[4,4],"g":[4,1],"c":[[1,"R"],[1,"D"],[1,"D"],[1,"L"],[1,"L"],[1,"U"],[1,"U"],[1,"U"],[1,"L"],[1,"U"],[1,"U"],[1,"U"],[1,"R"],[1,"R"],[1,"D"]],"t":[{"k":"circle","at":[6,2],"goal":false},{"k":"heart","at":[4,1],"goal":true},{"k":"star","at":[3,1],"goal":false}]},{"b":["01100100","00011001","10100000","01110000","10000001","01100000","00111010","00001000"],"s":[7,3],"g":[3,4],"c":[[1,"U"],[1,"L"],[1,"D"],[1,"D"],[1,"D"],[1,"R"],[1,"D"],[1,"D"],[1,"L"],[1,"L"],[1,"U"],[1,"U"],[1,"L"],[1,"L"],[1,"U"]],"t":[{"k":"circle","at":[3,4],"goal":true},{"k":"star","at":[5,3],"goal":false},{"k":"heart","at":[5,4],"goal":false}]},{"b":["00000011","00110001","00000000","00000100","00001000","00000000","00000000","11001011"],"s":[3,2],"g":[1,5],"c":[[1,"R"],[1,"R"],[1,"R"],[1,"R"],[1,"D"],[1,"D"],[1,"L"],[1,"L"],[1,"D"],[1,"D"],[1,"L"],[1,"L"],[1,"L"],[1,"L"],[1,"U"]],"t":[{"k":"heart","at":[0,5],"goal":false},{"k":"circle","at":[1,5],"goal":true},{"k":"star","at":[2,7],"goal":false}]},{"b":["01000000","10001001","11011000","00001110","10000000","01010010","00010000","00000001"],"s":[6,4],"g":[1,6],"c":[[1,"R"],[1,"D"],[1,"D"],[1,"L"],[1,"D"],[1,"L"],[1,"L"],[1,"L"],[1,"L"],[1,"L"],[1,"L"],[1,"U"],[1,"R"]],"t":[{"k":"heart","at":[2,5],"goal":false},{"k":"star","at":[2,4],"goal":false},{"k":"circle","at":[1,6],"goal":true}]},{"b":["01000100","10000010","10101000","01010000","00010100","01000001","01000001","10000001"],"s":[3,6],"g":[5,1],"c":[[1,"D"],[1,"L"],[1,"U"],[1,"U"],[1,"R"],[1,"R"],[1,"R"],[1,"R"],[1,"U"],[1,"R"],[1,"U"],[1,"U"],[1,"L"],[1,"L"],[1,"U"]],"t":[{"k":"heart","at":[7,1],"goal":false},{"k":"circle","at":[3,1],"goal":false},{"k":"star","at":[5,1],"goal":true}]},{"b":["10011000","01000000","00110000","10110000","10000000","01011100","00100110","00010100"],"s":[0,2],"g":[5,2],"c":[[1,"R"],[1,"D"],[1,"D"],[1,"R"],[1,"R"],[1,"R"],[1,"R"],[1,"R"],[1,"R"],[1,"U"],[1,"U"],[1,"U"],[1,"U"],[1,"L"],[1,"L"],[1,"D"],[1,"D"]],"t":[{"k":"star","at":[4,1],"goal":false},{"k":"heart","at":[5,2],"goal":true},{"k":"circle","at":[6,2],"goal":false}]},{"b":["00111110","00010100","00000011","00001000","10001110","00000100","00000000","00000100"],"s":[1,2],"g":[3,7],"c":[[1,"L"],[1,"U"],[1,"U"],[1,"R"],[1,"D"],[1,"R"],[1,"D"],[1,"D"],[1,"D"],[1,"D"],[1,"D"],[1,"D"],[1,"R"]],"t":[{"k":"heart","at":[3,7],"goal":true},{"k":"circle","at":[6,7],"goal":false},{"k":"star","at":[1,7],"goal":false}]},{"b":["00010111","00001010","00100000","00000010","00001000","01000001","00000010","00010001"],"s":[3,2],"g":[6,5],"c":[[1,"D"],[1,"L"],[1,"L"],[1,"D"],[1,"L"],[1,"D"],[1,"D"],[1,"D"],[1,"R"],[1,"U"],[1,"R"],[1,"U"],[1,"R"],[1,"R"],[1,"R"],[1,"R"]],"t":[{"k":"star","at":[6,5],"goal":true},{"k":"heart","at":[5,6],"goal":false},{"k":"circle","at":[7,6],"goal":false}]},{"b":["11010010","10011010","00001001","01000000","00100001","10010010","00110000","10010010"],"s":[7,3],"g":[2,7],"c":[[1,"L"],[1,"D"],[1,"L"],[1,"L"],[1,"L"],[1,"U"],[1,"U"],[1,"L"],[1,"L"],[1,"L"],[1,"D"],[1,"D"],[1,"R"],[1,"D"],[1,"D"],[1,"D"],[1,"R"]],"t":[{"k":"star","at":[2,7],"goal":true},{"k":"circle","at":[5,7],"goal":false},{"k":"heart","at":[0,6],"goal":false}]},{"b":["01110010","10000010","10000000","00100000","10010100","01000010","00001010","10000110"],"s":[2,5],"g":[7,7],"c":[[1,"R"],[1,"R"],[1,"U"],[1,"U"],[1,"U"],[1,"U"],[1,"U"],[1,"R"],[1,"D"],[1,"D"],[1,"D"],[1,"R"],[1,"R"],[1,"D"],[1,"D"],[1,"D"],[1,"D"]],"t":[{"k":"heart","at":[7,7],"goal":true},{"k":"star","at":[5,6],"goal":false},{"k":"circle","at":[4,7],"goal":false}]},{"b":["00100000","00001100","00100010","00010010","01001001","01100000","00011000","01000001"],"s":[2,7],"g":[2,3],"c":[[1,"R"],[1,"R"],[1,"R"],[1,"R"],[1,"U"],[1,"U"],[1,"U"],[1,"L"],[1,"D"],[1,"L"],[1,"L"],[1,"U"],[1,"L"],[1,"U"]],"t":[{"k":"heart","at":[4,3],"goal":false},{"k":"circle","at":[0,2],"goal":false},{"k":"star","at":[2,3],"goal":true}]},{"b":["01100110","00000000","00000001","00001000","11000000","00100000","11000000","00100011"],"s":[2,2],"g":[6,3],"c":[[1,"R"],[1,"D"],[1,"D"],[1,"D"],[1,"D"],[1,"D"],[1,"R"],[1,"U"],[1,"R"],[1,"U"],[1,"U"],[1,"U"],[1,"U"],[1,"U"],[1,"R"],[1,"D"],[1,"D"]],"t":[{"k":"circle","at":[6,6],"goal":false},{"k":"heart","at":[6,3],"goal":true},{"k":"star","at":[7,3],"goal":false}]},{"b":["00000000","11010010","10000000","00100110","00011110","10001001","00001000","00000110"],"s":[0,7],"g":[3,2],"c":[[1,"U"],[1,"R"],[1,"D"],[1,"R"],[1,"U"],[1,"U"],[1,"U"],[1,"L"],[1,"L"],[1,"U"],[1,"R"],[1,"U"],[1,"R"],[1,"R"]],"t":[{"k":"circle","at":[3,2],"goal":true},{"k":"heart","at":[5,1],"goal":false},{"k":"star","at":[6,2],"goal":false}]},{"b":["01000000","01100100","00001100","00100110","10000110","00000000","00001001","00000000"],"s":[6,7],"g":[3,5],"c":[[1,"U"],[1,"L"],[1,"D"],[1,"L"],[1,"L"],[1,"L"],[1,"L"],[1,"L"],[1,"U"],[1,"U"],[1,"R"],[1,"D"],[1,"R"],[1,"R"],[1,"U"]],"t":[{"k":"star","at":[3,5],"goal":true},{"k":"circle","at":[3,4],"goal":false},{"k":"heart","at":[1,4],"goal":false}]},{"b":["00000100","00000000","10000001","00001001","01000000","10010001","00100000","10001001"],"s":[4,2],"g":[6,4],"c":[[1,"U"],[1,"U"],[1,"L"],[1,"L"],[1,"L"],[1,"L"],[1,"D"],[1,"R"],[1,"R"],[1,"R"],[1,"D"],[1,"D"],[1,"D"],[1,"R"],[1,"R"],[1,"R"]],"t":[{"k":"circle","at":[6,4],"goal":true},{"k":"star","at":[5,5],"goal":false},{"k":"heart","at":[6,6],"goal":false}]},{"b":["00000000","00100000","00000011","01000000","01101000","00000001","10010100","00000100"],"s":[7,1],"g":[7,6],"c":[[1,"U"],[1,"L"],[1,"L"],[1,"D"],[1,"D"],[1,"D"],[1,"D"],[1,"D"],[1,"R"],[1,"D"],[1,"D"],[1,"R"],[1,"U"]],"t":[{"k":"star","at":[7,3],"goal":false},{"k":"circle","at":[7,6],"goal":true},{"k":"heart","at":[6,4],"goal":false}]},{"b":["10000100","10000101","10010000","00000000","01000100","00010011","00010100","10100001"],"s":[7,2],"g":[0,3],"c":[[1,"L"],[1,"L"],[1,"L"],[1,"D"],[1,"L"],[1,"L"],[1,"D"],[1,"D"],[1,"D"],[1,"L"],[1,"U"],[1,"L"],[1,"U"],[1,"U"]],"t":[{"k":"circle","at":[1,2],"goal":false},{"k":"heart","at":[0,3],"goal":true},{"k":"star","at":[0,6],"goal":false}]},{"b":["00001011","10010000","00111001","00100001","00000000","00000111","01010011","00110000"],"s":[2,0],"g":[6,7],"c":[[1,"D"],[1,"L"],[1,"D"],[1,"D"],[1,"D"],[1,"R"],[1,"R"],[1,"R"],[1,"D"],[1,"D"],[1,"D"],[1,"R"],[1,"R"]],"t":[{"k":"heart","at":[5,6],"goal":false},{"k":"star","at":[6,7],"goal":true},{"k":"circle","at":[6,4],"goal":false}]},{"b":["11000000","00010000","00011010","00001110","00101000","00000000","00011000","10010001"],"s":[7,5],"g":[1,5],"c":[[1,"U"],[1,"U"],[1,"U"],[1,"U"],[1,"U"],[1,"L"],[1,"L"],[1,"L"],[1,"L"],[1,"L"],[1,"D"],[1,"D"],[1,"D"],[1,"L"],[1,"D"],[1,"D"]],"t":[{"k":"star","at":[1,5],"goal":true},{"k":"heart","at":[0,4],"goal":false},{"k":"circle","at":[2,6],"goal":false}]}]}},{"id":"poziom4","label":"Poziom 4 (kratka 10×10, zapis „3 →”)","cols":10,"rows":10,"grouped":true,"example":2,"cards":{"zapisz":[{"b":["0110001010","0000010100","1000001000","0000110010","0000010100","0000101001","1010010011","0001010110","0110000101","1010100000"],"s":[8,2],"g":[1,5],"c":[[1,"R"],[2,"D"],[1,"L"],[1,"D"],[1,"L"],[1,"D"],[1,"L"],[2,"D"],[2,"L"],[2,"U"],[1,"L"],[1,"U"],[2,"L"]],"t":[]},{"b":["0101101000","0100101000","0001100000","0001010110","1000000001","1000111110","0010100000","0000001001","0000011010","1000001000"],"s":[6,2],"g":[9,9],"c":[[2,"D"],[3,"L"],[3,"D"],[2,"R"],[1,"U"],[2,"R"],[3,"D"],[2,"R"]],"t":[]},{"b":["1000101101","0010010000","0100000100","0001101000","0001010100","0101110100","1000011100","1000101100","0001001100","0001001000"],"s":[8,8],"g":[3,6],"c":[[7,"U"],[2,"L"],[1,"D"],[4,"L"],[4,"D"],[1,"R"]],"t":[]},{"b":["0011000100","0000010010","1000001000","0001000110","0011001010","0001010010","0000001000","0101010000","0010100011","1000010011"],"s":[7,4],"g":[4,7],"c":[[2,"D"],[2,"R"],[4,"U"],[2,"L"],[1,"U"],[1,"L"],[1,"U"],[2,"L"],[7,"D"]],"t":[]},{"b":["0100010101","0000001100","0001100000","0000110000","0001110011","1000010000","0110100001","0010110101","1100101010","1000000000"],"s":[5,2],"g":[7,8],"c":[[1,"U"],[3,"L"],[4,"D"],[1,"R"],[4,"D"],[4,"R"],[1,"U"]],"t":[]},{"b":["0000001001","1011111000","1001000010","0010100011","1010010001","0000100100","0001101110","0000001010","1010010000","0000011000"],"s":[0,7],"g":[7,7],"c":[[5,"R"],[2,"U"],[1,"R"],[1,"U"],[2,"R"],[1,"D"],[1,"R"],[3,"D"],[2,"L"],[1,"U"]],"t":[]},{"b":["1000010000","0010000100","0110100001","0111000010","0001010001","0010100100","1000001110","0101011010","0111011000","0000010010"],"s":[2,4],"g":[7,7],"c":[[1,"L"],[2,"D"],[4,"R"],[1,"U"],[1,"R"],[1,"U"],[2,"R"],[1,"D"],[1,"R"],[3,"D"],[2,"L"],[1,"U"]],"t":[]},{"b":["0000101101","0000100000","0001000000","0110010100","0101010000","0100000100","0001101010","1010010000","1010101000","0000000000"],"s":[4,7],"g":[5,0],"c":[[1,"L"],[2,"D"],[2,"L"],[3,"U"],[1,"R"],[1,"U"],[2,"R"],[3,"U"],[1,"R"],[2,"U"]],"t":[]},{"b":["0001100000","0000100001","0000001101","0111011001","1001101010","1000000000","1011000111","0000000100","1110001000","1000000011"],"s":[4,3],"g":[1,6],"c":[[1,"U"],[1,"R"],[1,"U"],[3,"R"],[2,"D"],[1,"L"],[2,"D"],[6,"L"],[1,"D"]],"t":[]},{"b":["0100110001","0010001100","0000000111","1001001000","0100010110","0001100000","0011010000","1001011001","1100000000","0000100100"],"s":[5,3],"g":[7,5],"c":[[1,"L"],[1,"D"],[2,"L"],[1,"D"],[1,"L"],[2,"D"],[1,"R"],[1,"D"],[5,"R"],[3,"U"]],"t":[]},{"b":["0010000000","0000000000","1011010101","0101101000","0111000011","0011111001","1010100100","1100000001","1011010001","0000000000"],"s":[3,7],"g":[1,2],"c":[[5,"R"],[2,"U"],[1,"L"],[2,"U"],[1,"R"],[2,"U"],[7,"L"],[1,"D"]],"t":[]},{"b":["0000101000","0010001010","1001001100","1001001110","0101100010","0000001000","1000010010","1000110011","0100001100","0000101010"],"s":[1,3],"g":[8,0],"c":[[1,"R"],[2,"D"],[3,"R"],[1,"U"],[2,"R"],[1,"D"],[2,"R"],[5,"U"],[1,"L"]],"t":[]},{"b":["0000010011","0101100000","0011010100","1011000110","0011000110","1000101001","1010011010","0001000010","0010001000","0101001110"],"s":[0,1],"g":[9,6],"c":[[1,"D"],[1,"R"],[3,"D"],[2,"R"],[1,"D"],[1,"R"],[1,"D"],[3,"R"],[1,"D"],[2,"R"],[2,"U"]],"t":[]},{"b":["0110000110","1000111000","0010011101","0100110000","0000011100","0101000000","0000100000","0101101000","0100010000","0000000000"],"s":[5,0],"g":[9,0],"c":[[2,"L"],[4,"D"],[1,"R"],[1,"D"],[4,"R"],[4,"U"],[1,"R"],[1,"U"]],"t":[]},{"b":["0000001000","0000110010","1010010100","1111000110","0000101010","0000101000","0000000111","1101000011","0000101000","0010111011"],"s":[0,8],"g":[8,5],"c":[[2,"R"],[2,"U"],[3,"R"],[3,"U"],[1,"R"],[2,"U"],[1,"R"],[1,"U"],[2,"R"],[5,"D"],[1,"L"]],"t":[]},{"b":["0000111000","1101000000","0110100000","1100001101","0101000101","0011111000","0000100010","0000101100","1110000011","0000001000"],"s":[5,9],"g":[2,4],"c":[[3,"U"],[2,"R"],[1,"U"],[1,"R"],[3,"U"],[3,"L"],[1,"D"],[3,"L"],[1,"D"]],"t":[]},{"b":["0100000001","0010000000","1001011000","0001100101","1010000100","0000000000","0000000000","0100010000","1100101010","1101001100"],"s":[0,0],"g":[8,0],"c":[[1,"D"],[1,"R"],[4,"D"],[7,"R"],[5,"U"]],"t":[]},{"b":["0000111110","0111001100","0000100011","0011100111","0010100000","0111011001","0100000000","0000100100","1110000001","0000101000"],"s":[7,9],"g":[3,0],"c":[[1,"U"],[4,"L"],[1,"U"],[3,"L"],[7,"U"],[3,"R"]],"t":[]},{"b":["0001000000","1110000100","0001110011","0000100000","0001010100","1001010001","1001101001","0011000000","0000010000","0001101010"],"s":[5,3],"g":[0,4],"c":[[1,"R"],[2,"D"],[1,"R"],[2,"D"],[3,"L"],[1,"D"],[3,"L"],[4,"U"],[1,"L"]],"t":[]},{"b":["1001100000","0011010110","0000000100","1000001000","0101001100","0101000010","0111001010","0010010011","1001000110","0001001011"],"s":[7,7],"g":[9,5],"c":[[2,"U"],[2,"L"],[3,"U"],[1,"R"],[2,"U"],[3,"R"],[5,"D"]],"t":[]}],"wykonaj":[{"b":["1100010010","0000000001","0000000000","1010001100","1101100110","0000110100","0000000000","1010000111","0010010001","0010000000"],"s":[3,1],"g":[8,6],"c":[[3,"L"],[1,"D"],[3,"R"],[1,"D"],[1,"R"],[1,"U"],[5,"R"],[3,"D"],[1,"L"],[1,"D"]],"t":[{"k":"circle","at":[8,6],"goal":true},{"k":"star","at":[8,8],"goal":false},{"k":"heart","at":[6,5],"goal":false}]},{"b":["1001000101","1101101011","0100001011","0100000100","0110010000","0000001000","0010000101","0011100111","0000000100","1001010001"],"s":[1,6],"g":[3,2],"c":[[1,"D"],[1,"L"],[1,"D"],[6,"R"],[2,"U"],[1,"L"],[1,"U"],[1,"L"],[1,"U"],[1,"L"],[2,"U"]],"t":[{"k":"circle","at":[2,1],"goal":false},{"k":"heart","at":[2,0],"goal":false},{"k":"star","at":[3,2],"goal":true}]},{"b":["0100010000","0101000010","1000000100","0011001000","0011001000","0000001010","0001000100","0100000000","0100100100","1110100100"],"s":[0,4],"g":[4,3],"c":[[2,"D"],[2,"R"],[1,"U"],[1,"L"],[3,"U"],[4,"R"],[4,"D"],[1,"L"],[3,"U"]],"t":[{"k":"circle","at":[4,3],"goal":true},{"k":"heart","at":[7,3],"goal":false},{"k":"star","at":[4,0],"goal":false}]},{"b":["0000000000","0000011100","1001101001","0000000000","1100001000","1001010000","0000000000","0001110100","0000100000","0100010000"],"s":[4,5],"g":[5,2],"c":[[1,"D"],[2,"R"],[3,"D"],[2,"R"],[4,"U"],[1,"R"],[2,"U"],[4,"L"],[1,"U"]],"t":[{"k":"star","at":[7,2],"goal":false},{"k":"circle","at":[5,2],"goal":true},{"k":"heart","at":[5,4],"goal":false}]},{"b":["0101000000","0000100000","0001100001","0000000011","1000100000","1001010010","0000010100","1110010111","1110001000","1000011000"],"s":[9,0],"g":[8,6],"c":[[1,"D"],[1,"L"],[1,"U"],[3,"L"],[1,"D"],[2,"R"],[1,"D"],[2,"L"],[2,"D"],[4,"R"],[2,"D"],[1,"L"]],"t":[{"k":"star","at":[8,6],"goal":true},{"k":"heart","at":[9,8],"goal":false},{"k":"circle","at":[7,8],"goal":false}]},{"b":["0000001001","0101110100","0000100001","0100000010","1001001000","0100110101","0010000010","1000000100","0010001000","1000110000"],"s":[7,6],"g":[0,1],"c":[[3,"L"],[2,"D"],[1,"L"],[3,"U"],[1,"L"],[5,"U"],[2,"L"],[1,"D"]],"t":[{"k":"heart","at":[0,1],"goal":true},{"k":"circle","at":[0,2],"goal":false},{"k":"star","at":[0,3],"goal":false}]},{"b":["0000000000","1000001000","0001100100","0000110000","0010101000","1010000000","0000000000","0000110000","0001010100","0010100000"],"s":[1,1],"g":[3,6],"c":[[4,"R"],[1,"D"],[1,"R"],[1,"D"],[3,"R"],[2,"D"],[6,"L"],[1,"D"]],"t":[{"k":"heart","at":[3,6],"goal":true},{"k":"star","at":[3,7],"goal":false},{"k":"circle","at":[0,6],"goal":false}]},{"b":["0001100111","0000110001","0011000101","0100000000","0010001011","0100100001","0000110000","0000100010","0000010000","0100000000"],"s":[7,5],"g":[2,3],"c":[[1,"R"],[1,"D"],[1,"R"],[3,"D"],[2,"L"],[3,"U"],[1,"L"],[1,"U"],[1,"L"],[3,"U"],[1,"L"],[1,"D"],[2,"L"]],"t":[{"k":"heart","at":[1,4],"goal":false},{"k":"star","at":[1,2],"goal":false},{"k":"circle","at":[2,3],"goal":true}]},{"b":["0000000110","0000000101","0010001010","0010000110","0001100000","0101000110","0101100110","0101000010","1000001000","1000001000"],"s":[6,7],"g":[3,0],"c":[[2,"L"],[1,"D"],[1,"R"],[1,"D"],[3,"L"],[5,"U"],[2,"L"],[4,"U"],[3,"R"]],"t":[{"k":"circle","at":[3,0],"goal":true},{"k":"heart","at":[4,0],"goal":false},{"k":"star","at":[4,1],"goal":false}]},{"b":["0000100110","0010101000","0101000010","0100000010","0000000010","1000110000","1000000101","0101000000","0100000000","0100100111"],"s":[1,6],"g":[7,2],"c":[[2,"U"],[3,"R"],[2,"U"],[2,"R"],[5,"D"],[2,"R"],[2,"U"],[1,"L"],[3,"U"]],"t":[{"k":"star","at":[7,2],"goal":true},{"k":"heart","at":[9,2],"goal":false},{"k":"circle","at":[9,1],"goal":false}]},{"b":["1100000100","1001000001","1000000000","0001011000","0010010101","1100010000","0001010110","1001000100","0010000101","0000000101"],"s":[4,0],"g":[6,8],"c":[[2,"L"],[1,"D"],[1,"L"],[1,"D"],[3,"R"],[6,"D"],[1,"L"],[1,"D"],[3,"R"],[1,"U"]],"t":[{"k":"circle","at":[5,7],"goal":false},{"k":"star","at":[6,8],"goal":true},{"k":"heart","at":[8,7],"goal":false}]},{"b":["1010000011","0001100100","0000110010","0010010000","0001011001","0100000100","0110000000","0011010010","0000011100","0000000001"],"s":[2,4],"g":[3,9],"c":[[1,"D"],[4,"R"],[2,"D"],[1,"R"],[1,"U"],[1,"R"],[1,"U"],[1,"R"],[3,"D"],[1,"L"],[1,"D"],[5,"L"]],"t":[{"k":"circle","at":[2,9],"goal":false},{"k":"heart","at":[1,8],"goal":false},{"k":"star","at":[3,9],"goal":true}]},{"b":["0000100010","0100010000","0100000101","0100011001","0000000100","0000110101","0100000001","0011000001","0100000110","1010100001"],"s":[2,1],"g":[7,0],"c":[[2,"D"],[2,"R"],[1,"D"],[2,"R"],[2,"D"],[2,"R"],[5,"U"],[2,"L"],[1,"U"],[1,"R"]],"t":[{"k":"heart","at":[7,3],"goal":false},{"k":"circle","at":[7,0],"goal":true},{"k":"star","at":[5,0],"goal":false}]},{"b":["0101011001","1000000100","0000010000","0000100000","0010010000","1000010110","1000010000","0001010000","1100000001","1000100000"],"s":[3,1],"g":[9,7],"c":[[2,"L"],[6,"D"],[1,"R"],[2,"D"],[1,"R"],[1,"U"],[5,"R"],[1,"U"],[1,"R"]],"t":[{"k":"star","at":[8,9],"goal":false},{"k":"heart","at":[9,7],"goal":true},{"k":"circle","at":[9,6],"goal":false}]},{"b":["1110110000","0011011100","0000000100","1001011001","0000000000","1110001100","1000000001","0101000001","0001001100","0011100010"],"s":[3,6],"g":[5,9],"c":[[2,"R"],[1,"U"],[2,"L"],[1,"U"],[6,"R"],[1,"D"],[1,"L"],[2,"D"],[3,"L"],[2,"D"]],"t":[{"k":"star","at":[4,8],"goal":false},{"k":"circle","at":[5,9],"goal":true},{"k":"heart","at":[7,9],"goal":false}]},{"b":["1001001110","1001001111","0100001000","0100001100","0110000000","0011101110","0100010000","0001000100","1000011100","0101000100"],"s":[4,1],"g":[9,4],"c":[[1,"U"],[1,"R"],[3,"D"],[1,"L"],[1,"U"],[2,"L"],[1,"D"],[1,"R"],[1,"D"],[6,"R"]],"t":[{"k":"circle","at":[9,5],"goal":false},{"k":"heart","at":[9,4],"goal":true},{"k":"star","at":[9,6],"goal":false}]},{"b":["0000000101","0111000000","0001100010","0100000001","0100000000","0000000001","1000000000","0100000000","0010000010","1010010000"],"s":[6,3],"g":[5,4],"c":[[3,"U"],[6,"L"],[5,"D"],[5,"R"],[1,"U"]],"t":[{"k":"heart","at":[4,3],"goal":false},{"k":"star","at":[7,3],"goal":false},{"k":"circle","at":[5,4],"goal":true}]},{"b":["0011001000","0000000100","0100011110","0000000000","0000000000","0101011001","0001011000","1010100010","1000110000","0000000100"],"s":[2,4],"g":[7,7],"c":[[3,"U"],[2,"L"],[2,"D"],[1,"R"],[1,"D"],[1,"L"],[2,"D"],[1,"R"],[3,"D"],[5,"R"],[2,"U"],[1,"R"]],"t":[{"k":"star","at":[7,7],"goal":true},{"k":"circle","at":[8,5],"goal":false},{"k":"heart","at":[5,7],"goal":false}]},{"b":["0000001011","0000011001","0010000000","0101100001","0000001010","0000000100","0000000010","1000101001","0011001000","1000100111"],"s":[9,2],"g":[5,4],"c":[[1,"L"],[1,"D"],[3,"L"],[1,"U"],[2,"L"],[2,"U"],[3,"L"],[4,"D"],[5,"R"]],"t":[{"k":"circle","at":[7,4],"goal":false},{"k":"star","at":[6,6],"goal":false},{"k":"heart","at":[5,4],"goal":true}]},{"b":["0110100000","0101000100","0101000001","1000001000","0100000000","0000110000","1001000000","0100011000","0010000100","0111110010"],"s":[6,1],"g":[8,5],"c":[[2,"L"],[3,"D"],[5,"R"],[3,"D"],[2,"L"],[2,"U"],[1,"R"]],"t":[{"k":"star","at":[8,5],"goal":true},{"k":"circle","at":[8,3],"goal":false},{"k":"heart","at":[9,3],"goal":false}]}]}}]};
+const C = 10, PAD = 1.2;
+const DIRS = { R: [1, 0], L: [-1, 0], U: [0, -1], D: [0, 1] };
+const ROT = { R: 0, D: 90, L: 180, U: 270 };
+const ARROW = "M-3.2 0 H3.2 M1 -2.2 L3.2 0 L1 2.2";
+const CRAYONS = ["red", "blue", "green", "orange", "purple", "brown"];
+const $ = (id) => document.getElementById(id);
+const NS = "http://www.w3.org/2000/svg";
+const KEY = "mockup-coding-v1";
+const opts = Object.assign(
+  { mode: "zapisz", level: "poziom1", marks: "first", entry: "strip", advance: "off", character: "kot" },
+  JSON.parse(localStorage.getItem(KEY) || "{}"),
+);
+let game = null;
+let gameId = 0;
+let lastPx = null;
+let walkTimer = null;
+
+function el(name, attrs, parent) {
+  const node = document.createElementNS(NS, name);
+  for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, v);
+  if (parent) parent.appendChild(node);
+  return node;
+}
+function arrowSvg(dir, cls) {
+  return '<svg class="' + (cls || "arrow") + '" viewBox="-4 -4 8 8"><path transform="rotate(' + ROT[dir] + ')" d="' + ARROW + '" /></svg>';
+}
+
+function showSetup() {
+  stopWalk();
+  for (const [name, value] of Object.entries(opts)) {
+    const input = document.querySelector('input[name="' + name + '"][value="' + value + '"]');
+    if (input) input.checked = true;
+  }
+  const live = game !== null && !game.solved;
+  $("resume").hidden = !live;
+  $("solve").hidden = !live;
+  $("spoil").hidden = !live || game.mode !== "zapisz";
+  if (lastPx !== null) {
+    $("measure").hidden = false;
+    $("measure").textContent = "Ostatnia plansza (" + lastPx.what + ") miała na tym ekranie kratkę ok. " + lastPx.cell
+      + " px i pole odpowiedzi ok. " + lastPx.box + " px (ekran " + lastPx.screen + "). Cel z innych kart: co najmniej 44–56 px.";
+  }
+  $("setup").hidden = false;
+  $("game").hidden = true;
+}
+
+function readSetup() {
+  for (const name of Object.keys(opts)) {
+    const input = document.querySelector('input[name="' + name + '"]:checked');
+    if (input) opts[name] = input.value;
+  }
+  localStorage.setItem(KEY, JSON.stringify(opts));
+}
+
+function newGame() {
+  stopWalk();
+  const level = DATA.levels.find((l) => l.id === opts.level);
+  const mode = opts.mode;
+  const list = level.cards[mode];
+  const card = list[Math.floor(Math.random() * list.length)];
+  // boxes: pola odpowiedzi {n, d, given}; Poziomy 1–3 mają zawsze n = 1.
+  const boxes = card.c.map(([n, d], i) => {
+    const given = mode === "wykonaj" || i < level.example;
+    return given ? { n, d, given: true } : { n: level.grouped ? null : 1, d: null, given: false };
+  });
+  game = { id: ++gameId, level, mode, card, boxes, tool: null, selected: null, dirty: true, solved: false,
+    wrong: new Set(), walk: null, pick: -1, wrongPick: false, at: card.s.slice(), shake: false, current: -1 };
+  $("cheer").hidden = true;
+  $("stars").innerHTML = "";
+  showGame();
+}
+
+function showGame() {
+  $("setup").hidden = true;
+  $("game").hidden = false;
+  const { cols, rows } = game.level;
+  document.body.style.setProperty("--board-aspect", String((cols * C + 2 * PAD) / (rows * C + 2 * PAD)));
+  document.body.dataset.grouped = String(game.level.grouped);
+  document.body.dataset.mode = game.mode;
+  $("board").dataset.card = "";
+  buildPalette();
+  draw();
+  requestAnimationFrame(() => { layoutBoxes(); measure(); });
+}
+
+// ---- zasady wstawiania ----
+const grouped = () => game.level.grouped;
+const full = (b) => b.d !== null && b.n !== null;
+function nextEmpty(from) {
+  const n = game.boxes.length;
+  for (let k = 1; k <= n; k += 1) {
+    const i = (from + k) % n;
+    if (!game.boxes[i].given && !full(game.boxes[i])) return i;
+  }
+  return null;
+}
+function changed(i) {
+  game.dirty = true;
+  game.wrong.delete(i);
+  if (opts.marks === "walk") { game.wrong.clear(); resetWalk(); }
+}
+function afterWrite(i) {
+  if (grouped() && opts.entry === "count") return; // zaznaczenie zostaje, kolejne stuknięcia liczą kratki
+  if (!full(game.boxes[i])) return;
+  game.selected = opts.advance === "on" ? nextEmpty(i) : null;
+}
+/** Wstawia symbol (strzałkę, liczbę albo gumkę) w pole; stamp: czy to stempel (ponowne stuknięcie tym samym czyści). */
+function put(i, sym, stamp) {
+  const b = game.boxes[i];
+  if (sym === "eraser") {
+    b.d = null;
+    b.n = grouped() ? null : 1;
+  } else if (typeof sym === "number") {
+    b.n = stamp && b.n === sym ? null : sym;
+  } else if (grouped() && opts.entry === "count") {
+    if (b.d === sym) b.n = Math.min(9, (b.n || 0) + 1);
+    else { b.d = sym; b.n = 1; }
+  } else {
+    b.d = stamp && b.d === sym ? null : sym;
+  }
+  changed(i);
+}
+function tapBox(i) {
+  if (game.solved || game.walk || game.mode !== "zapisz") return;
+  const b = game.boxes[i];
+  if (b.given) { game.selected = null; draw(); return; }
+  if (game.tool === null) {
+    game.selected = game.selected === i ? null : i;
+  } else {
+    put(i, game.tool, true);
+  }
+  draw();
+}
+function tapTool(sym) {
+  if (game.solved || game.walk) return;
+  if (game.selected !== null && game.tool === null) {
+    const i = game.selected;
+    put(i, sym, false);
+    if (sym === "eraser") game.selected = null;
+    else afterWrite(i);
+  } else if (typeof sym === "number" && grouped() && opts.entry === "strip") {
+    // liczby z paska trafiają tylko w zaznaczone pole
+  } else {
+    game.selected = null;
+    game.tool = game.tool === sym ? null : sym;
+  }
+  draw();
+}
+
+// ---- sprawdzenie ----
+function canCheck() {
+  if (game.solved || game.walk || !game.dirty) return false;
+  if (game.mode === "wykonaj") return game.pick >= 0;
+  return game.boxes.every(full);
+}
+function blockedAt(x, y) {
+  const { cols, rows } = game.level;
+  return x < 0 || y < 0 || x >= cols || y >= rows || game.card.b[y][x] === "1";
+}
+function check() {
+  if (!canCheck()) return;
+  game.dirty = false;
+  game.selected = null;
+  game.tool = null;
+  if (game.mode === "wykonaj") {
+    const ok = game.card.t[game.pick].goal;
+    game.wrongPick = !ok;
+    if (ok) { game.solved = true; praise(); }
+    draw();
+    return;
+  }
+  const wrong = [];
+  game.boxes.forEach((b, i) => { const [n, d] = game.card.c[i]; if (b.n !== n || b.d !== d) wrong.push(i); });
+  if (opts.marks === "walk") { startWalk(wrong); return; }
+  if (wrong.length === 0) { game.solved = true; praise(); }
+  else game.wrong = new Set(opts.marks === "every" ? wrong : [wrong[0]]);
+  draw();
+}
+
+// ---- wariant C: postać idzie po strzałkach dziecka ----
+function steps() {
+  const out = [];
+  game.boxes.forEach((b, i) => { for (let k = 0; k < b.n; k += 1) out.push({ d: b.d, box: i }); });
+  return out;
+}
+function resetWalk() { stopWalk(); game.walk = null; game.trail = null; game.at = game.card.s.slice(); game.shake = false; game.current = -1; }
+function stopWalk() { if (walkTimer !== null) { clearInterval(walkTimer); walkTimer = null; } }
+function startWalk(wrong) {
+  const list = steps();
+  const firstWrongBox = wrong.length ? wrong[0] : -1;
+  // Krok, od którego droga jest bordowa: pierwszy krok pierwszego złego pola, który odchodzi od drogi karty.
+  const good = [];
+  game.card.c.forEach(([n, d]) => { for (let k = 0; k < n; k += 1) good.push(d); });
+  let badFrom = list.findIndex((s, k) => s.d !== good[k]);
+  game.trail = [game.card.s.slice()];
+  game.badFrom = badFrom; // indeks w trail, od którego linia jest bordowa (-1: cała dobra)
+  game.walk = true;
+  game.at = game.card.s.slice();
+  let k = 0;
+  draw();
+  walkTimer = setInterval(() => {
+    if (k >= list.length) {
+      stopWalk();
+      game.walk = null;
+      game.current = -1;
+      if (wrong.length === 0) { game.solved = true; praise(); }
+      else game.wrong = new Set([firstWrongBox]);
+      draw();
+      return;
+    }
+    const s = list[k];
+    game.current = s.box;
+    const [dx, dy] = DIRS[s.d];
+    const nx = game.at[0] + dx, ny = game.at[1] + dy;
+    if (blockedAt(nx, ny)) {
+      stopWalk();
+      game.walk = null;
+      game.shake = true;
+      game.current = -1;
+      game.wrong = new Set([s.box]);
+      draw();
+      return;
+    }
+    game.at = [nx, ny];
+    game.trail.push([nx, ny]);
+    k += 1;
+    draw();
+  }, 320);
+}
+
+function praise() {
+  const cheer = $("cheer");
+  if (opts.character) {
+    cheer.src = "/characters/" + opts.character + ".webp";
+    cheer.hidden = false;
+  }
+  const stars = $("stars");
+  stars.innerHTML = "";
+  for (let i = 0; i < 16; i += 1) {
+    const a = (2 * Math.PI * i) / 16, reach = 30 + (i % 4) * 6;
+    const s = document.createElement("span");
+    s.className = "star";
+    s.style.setProperty("--dx", Math.cos(a) * reach + "cqmin");
+    s.style.setProperty("--dy", Math.sin(a) * reach + "cqmin");
+    s.style.background = "var(--symmetry-" + CRAYONS[i % CRAYONS.length] + ")";
+    s.style.animationDelay = (i % 5) * 0.05 + "s";
+    stars.appendChild(s);
+  }
+}
+
+// ---- rysowanie ----
+function picture(kind, cx, cy, r, parent, attrs) {
+  const common = Object.assign({ fill: "none", stroke: "var(--foreground)", "stroke-width": 0.9, "stroke-linejoin": "round" }, attrs || {});
+  if (kind === "circle") return el("circle", Object.assign({ cx, cy, r: r * 0.8 }, common), parent);
+  if (kind === "star") {
+    const pts = [];
+    for (let i = 0; i < 10; i += 1) {
+      const a = (Math.PI / 5) * i - Math.PI / 2, rr = i % 2 ? r * 0.42 : r;
+      pts.push((cx + rr * Math.cos(a)) + "," + (cy + rr * Math.sin(a)));
+    }
+    return el("polygon", Object.assign({ points: pts.join(" ") }, common), parent);
+  }
+  const s = r * 0.95;
+  return el("path", Object.assign({}, common, { transform: "translate(" + cx + " " + cy + ") scale(" + s + ")",
+    d: "M 0 0.85 C -1.3 0 -0.7 -1 0 -0.4 C 0.7 -1 1.3 0 0 0.85 Z", "stroke-width": 0.9 / s }), parent);
+}
+function flag(cx, cy, size, parent) {
+  const g = el("g", {}, parent);
+  const pole = cx - size * 0.3, top = cy - size / 2, w = size * 0.75, h = size * 0.5;
+  el("line", { x1: pole, y1: top, x2: pole, y2: cy + size / 2, stroke: "var(--foreground)", "stroke-width": 0.5, "stroke-linecap": "round" }, g);
+  el("rect", { x: pole, y: top, width: w, height: h, fill: "var(--card)", stroke: "var(--foreground)", "stroke-width": 0.25 }, g);
+  for (let i = 0; i < 4; i += 1) for (let j = 0; j < 2; j += 1)
+    if ((i + j) % 2 === 0) el("rect", { x: pole + (i * w) / 4, y: top + (j * h) / 2, width: w / 4, height: h / 2, fill: "var(--foreground)" }, g);
+}
+const centre = ([x, y]) => ({ x: x * C + C / 2, y: y * C + C / 2 });
+
+function draw() {
+  const { level, card } = game;
+  const { cols, rows } = level;
+  const svg = $("board");
+  if (svg.dataset.card !== String(game.id)) {
+    svg.dataset.card = String(game.id);
+    svg.innerHTML = "";
+    svg.setAttribute("viewBox", -PAD + " " + -PAD + " " + (cols * C + 2 * PAD) + " " + (rows * C + 2 * PAD));
+    for (let y = 0; y < rows; y += 1) for (let x = 0; x < cols; x += 1)
+      el("rect", { x: x * C, y: y * C, width: C, height: C, fill: card.b[y][x] === "1" ? "var(--muted-foreground)" : "var(--card)",
+        stroke: "var(--foreground)", "stroke-width": 0.22 }, svg);
+    el("rect", { x: 0, y: 0, width: cols * C, height: rows * C, fill: "none", stroke: "var(--foreground)", "stroke-width": 0.5 }, svg);
+    if (game.mode === "zapisz") { const g = centre(card.g); flag(g.x, g.y, C * 0.66, svg); }
+    const picks = el("g", { id: "picks" }, svg);
+    card.t.forEach((t, i) => {
+      const c = centre(t.at);
+      const hit = el("rect", { x: t.at[0] * C, y: t.at[1] * C, width: C, height: C, fill: "transparent", class: "hit" }, picks);
+      hit.addEventListener("click", () => tapPicture(i));
+      picture(t.k, c.x, c.y, C * 0.32, picks, { "pointer-events": "none" });
+    });
+    el("g", { id: "trail", "pointer-events": "none" }, svg);
+    el("g", { id: "ring", "pointer-events": "none" }, svg);
+    el("g", { id: "who", "pointer-events": "none" }, svg);
+  }
+  // Ślad wariantu C.
+  const trail = document.getElementById("trail");
+  trail.innerHTML = "";
+  if (game.trail && game.trail.length > 1) {
+    const pts = game.trail.map(centre);
+    const attrs = { fill: "none", "stroke-width": 2.4, "stroke-linecap": "round", "stroke-linejoin": "round", "stroke-opacity": 0.6 };
+    const bad = game.badFrom >= 0 && game.badFrom < pts.length - 1 ? game.badFrom : -1;
+    const good = bad >= 0 ? pts.slice(0, bad + 1) : pts;
+    if (good.length > 1) el("polyline", Object.assign({ points: good.map((p) => p.x + "," + p.y).join(" "), stroke: "var(--primary)" }, attrs), trail);
+    if (bad >= 0) el("polyline", Object.assign({ points: pts.slice(bad).map((p) => p.x + "," + p.y).join(" "), stroke: "var(--destructive)" }, attrs), trail);
+  }
+  // Obwódka wybranego obrazka (Wykonaj).
+  const ring = document.getElementById("ring");
+  ring.innerHTML = "";
+  if (game.pick >= 0) {
+    const c = centre(card.t[game.pick].at);
+    el("circle", { cx: c.x, cy: c.y, r: C * 0.44, fill: "none", stroke: game.wrongPick ? "var(--destructive)" : "var(--primary)", "stroke-width": 1.1, class: game.wrongPick ? "wrong" : "" }, ring);
+  }
+  // Postać na starcie (albo tam, dokąd doszła w wariancie C).
+  const who = document.getElementById("who");
+  who.innerHTML = "";
+  const p = centre(game.at);
+  const g = el("g", { class: game.shake ? "shake" : "" }, who);
+  if (opts.character) {
+    const size = C * 0.88;
+    el("image", { href: "/characters/" + opts.character + ".webp", x: p.x - size / 2, y: p.y - size / 2, width: size, height: size }, g);
+  } else {
+    el("circle", { cx: p.x, cy: p.y, r: C * 0.36, fill: "var(--card)", stroke: "var(--foreground)", "stroke-width": 0.5 }, g);
+    const t = el("text", { x: p.x, y: p.y + 2.2 * 0.36, "font-size": 2.2, "text-anchor": "middle", "font-weight": 700, fill: "var(--foreground)" }, g);
+    t.textContent = "Start";
+  }
+  drawBoxes();
+  drawPalette();
+  $("check").hidden = game.solved;
+  $("check").disabled = !canCheck();
+  $("next").hidden = !game.solved;
+}
+
+function tapPicture(i) {
+  if (game.solved || game.mode !== "wykonaj") return;
+  game.pick = game.pick === i ? -1 : i;
+  game.wrongPick = false;
+  game.dirty = true;
+  draw();
+}
+
+function drawBoxes() {
+  const host = $("boxes");
+  host.innerHTML = "";
+  game.boxes.forEach((b, i) => {
+    const btn = document.createElement("button");
+    btn.className = "box" + (b.given ? " given" : "") + (game.selected === i ? " selected" : "") + (game.wrong.has(i) ? " wrong" : "")
+      + (game.current === i ? " current" : "");
+    btn.setAttribute("aria-label", "Pole " + (i + 1));
+    let inner = "";
+    if (grouped()) {
+      const two = opts.entry === "two" && !b.given;
+      inner += '<span class="num' + (two && b.n === null ? " slot" : "") + '">' + (b.n === null ? (two ? "" : (b.d !== null ? "?" : "")) : b.n) + "</span>";
+      inner += b.d === null ? (two ? '<span class="slot dirslot"></span>' : "") : arrowSvg(b.d);
+    } else if (b.d !== null) {
+      inner = arrowSvg(b.d);
+    }
+    btn.innerHTML = inner;
+    btn.addEventListener("click", () => tapBox(i));
+    host.appendChild(btn);
+  });
+}
+
+function buildPalette() {
+  const arrows = $("arrows"), numbers = $("numbers");
+  arrows.innerHTML = "";
+  numbers.innerHTML = "";
+  if (game.mode !== "zapisz") return;
+  for (const d of ["L", "R", "U", "D"]) {
+    const btn = document.createElement("button");
+    btn.className = "tool";
+    btn.dataset.sym = d;
+    btn.innerHTML = arrowSvg(d);
+    btn.addEventListener("click", () => tapTool(d));
+    arrows.appendChild(btn);
+  }
+  const eraser = document.createElement("button");
+  eraser.className = "tool";
+  eraser.dataset.sym = "eraser";
+  eraser.setAttribute("aria-label", "Gumka");
+  eraser.innerHTML = '<svg class="arrow" viewBox="0 0 24 24"><path d="M4 16 L12 8 L19 15 L14 20 H8 Z M9 11 L16 18 M3 21 H21" /></svg>';
+  eraser.addEventListener("click", () => tapTool("eraser"));
+  arrows.appendChild(eraser);
+  if (game.level.grouped && opts.entry !== "count") {
+    for (let n = 1; n <= 9; n += 1) {
+      const btn = document.createElement("button");
+      btn.className = "tool num";
+      btn.dataset.sym = String(n);
+      btn.textContent = String(n);
+      btn.addEventListener("click", () => tapTool(n));
+      numbers.appendChild(btn);
+    }
+  }
+}
+
+function drawPalette() {
+  for (const btn of document.querySelectorAll(".tool")) {
+    const sym = btn.dataset.sym;
+    btn.classList.toggle("on", String(game.tool) === sym);
+    btn.disabled = game.solved || !!game.walk;
+  }
+  // Pasek liczb wariantu A: tylko przy zaznaczonym polu.
+  const strip = game.mode === "zapisz" && grouped() && opts.entry === "strip";
+  $("numbers").hidden = game.mode !== "zapisz" || !grouped() || opts.entry === "count" || (strip && game.selected === null);
+  $("numbers").classList.toggle("strip", strip);
+}
+
+/** Rozmiar pól: jak największe (do 56 px), w tylu rzędach, ile trzeba, żeby pole miało co najmniej 44 px. */
+function layoutBoxes() {
+  const host = $("boxes");
+  const n = game.boxes.length;
+  const W = host.clientWidth;
+  const gap = 6;
+  const ratio = grouped() ? 1.55 : 1;
+  let rowsN = 1, size = 0;
+  for (rowsN = 1; rowsN <= 4; rowsN += 1) {
+    const perRow = Math.ceil(n / rowsN);
+    size = Math.min(56, Math.floor((W - gap * (perRow - 1)) / perRow / ratio));
+    if (size >= 44) break;
+  }
+  host.style.setProperty("--box", size + "px");
+  host.style.setProperty("--box-w", Math.floor(size * ratio) + "px");
+  return size;
+}
+
+function measure() {
+  const svg = $("board");
+  const box = svg.getBoundingClientRect();
+  const { cols, rows } = game.level;
+  const scale = Math.min(box.width / (cols * C + 2 * PAD), box.height / (rows * C + 2 * PAD));
+  const b = document.querySelector(".box");
+  lastPx = {
+    what: game.level.id.replace("poziom", "Poziom ") + ", " + (game.mode === "zapisz" ? "Zapisz" : "Wykonaj"),
+    cell: Math.round(scale * C),
+    box: b ? Math.round(b.getBoundingClientRect().height) : 0,
+    screen: window.innerWidth + "×" + window.innerHeight,
+  };
+}
+
+function fillAnswer(spoil) {
+  stopWalk();
+  if (game.mode === "wykonaj") { game.pick = game.card.t.findIndex((t) => t.goal); }
+  else {
+    game.boxes.forEach((b, i) => { if (!b.given) { b.n = game.card.c[i][0]; b.d = game.card.c[i][1]; } });
+    if (spoil) {
+      const free = game.boxes.map((b, i) => (b.given ? -1 : i)).filter((i) => i >= 0);
+      const i = free[Math.floor(free.length / 2)];
+      const b = game.boxes[i];
+      const others = ["R", "L", "U", "D"].filter((d) => d !== b.d);
+      b.d = others[Math.floor(Math.random() * others.length)];
+    }
+  }
+  game.wrong.clear();
+  game.wrongPick = false;
+  game.dirty = true;
+  game.selected = null;
+  game.trail = null;
+  game.at = game.card.s.slice();
+  game.shake = false;
+}
+
+$("start").addEventListener("click", () => { readSetup(); newGame(); });
+$("resume").addEventListener("click", () => { readSetup(); showGame(); });
+$("solve").addEventListener("click", () => { readSetup(); fillAnswer(false); showGame(); });
+$("spoil").addEventListener("click", () => { readSetup(); fillAnswer(true); showGame(); });
+$("exit").addEventListener("click", showSetup);
+$("check").addEventListener("click", check);
+$("next").addEventListener("click", newGame);
+window.addEventListener("resize", () => { if (!$("game").hidden) requestAnimationFrame(() => { layoutBoxes(); measure(); }); });
+showSetup();
+</script>
+  </body>
+</html>
