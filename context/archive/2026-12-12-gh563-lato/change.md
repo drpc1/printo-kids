@@ -1,10 +1,10 @@
 ---
 change_id: gh563-lato
 title: Pory roku: kategoria „Lato” z obiektami na kartach i rysunkami do „Cieni”
-status: impl_reviewed
+status: archived
 created: 2026-12-12
-updated: 2026-12-13
-archived_at: null
+updated: 2026-12-15
+archived_at: 2026-12-15T09:09:29Z
 ---
 
 ## Notes
