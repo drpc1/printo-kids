@@ -1,10 +1,10 @@
 ---
 change_id: gh563-cienie
 title: Letnie rodziny rysunków w katalogu „Cienie” (GitHub 563)
-status: impl_reviewed
+status: archived
 created: 2026-12-13
-updated: 2026-12-13
-archived_at: null
+updated: 2026-12-15
+archived_at: 2026-12-15T09:09:29Z
 ---
 
 ## Notes
