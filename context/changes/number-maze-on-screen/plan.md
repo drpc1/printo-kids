@@ -247,16 +247,16 @@ Liczby kratek rysują się raz na kartę (`useMemo`), droga przy każdej zmianie
 
 #### Automated
 
-- [x] 2.1 Testy przechodzą: `npm test`
-- [x] 2.2 Lint, typy i zależności: `npm run lint`, `npx astro check`, `npm run depcruise`
-- [x] 2.3 Build: `npm run build`
-- [x] 2.4 E2E przepływu, katalogu i „Jak to działa” przechodzą
+- [x] 2.1 Testy przechodzą: `npm test` — 61f5647f
+- [x] 2.2 Lint, typy i zależności: `npm run lint`, `npx astro check`, `npm run depcruise` — 61f5647f
+- [x] 2.3 Build: `npm run build` — 61f5647f
+- [x] 2.4 E2E przepływu, katalogu i „Jak to działa” przechodzą — 61f5647f
 - [ ] 2.7 PR fazy: `ci`, `smoke` i `e2e` zielone
 
 #### Manual
 
-- [x] 2.5 `/10x-impl-review` fazy 2 bez otwartych uwag przed PR
-- [x] 2.6 Zrzut widoku gry w przeglądarce: zła droga z ramką i bordowym ogonem, pochwała po dobrej
+- [x] 2.5 `/10x-impl-review` fazy 2 bez otwartych uwag przed PR — 61f5647f
+- [x] 2.6 Zrzut widoku gry w przeglądarce: zła droga z ramką i bordowym ogonem, pochwała po dobrej — 61f5647f
 
 ### Phase 3: Układ i porządki
 
