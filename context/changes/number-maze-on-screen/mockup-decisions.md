@@ -1,6 +1,6 @@
 # Decyzje z makiety drogi „Labiryntu liczbowego” (2026-12-14)
 
-Makieta: `public/mockup-number-maze.html` (PR #629), generowana skryptem `mockup.mts` z prawdziwych kart generatora, 20 na poziom. Rozstrzyga PRD Open Questions 31. Reguły w obowiązującym brzmieniu stoją w PRD US-51; tu zostaje historia wyboru. Użytkowniczka sprawdziła makietę na telefonie na Poziomie 6.
+Makieta: `public/mockup-number-maze.html` (PR #629, usunięta z `public/` w fazie 3), generowana skryptem `mockup.mts` z prawdziwych kart generatora, 20 na poziom. Rozstrzyga PRD Open Questions 31. Reguły w obowiązującym brzmieniu stoją w PRD US-51; tu zostaje historia wyboru. Użytkowniczka sprawdziła makietę na telefonie na Poziomie 6.
 
 ## Wybrane
 
