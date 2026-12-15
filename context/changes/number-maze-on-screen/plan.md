@@ -233,10 +233,10 @@ Liczby kratek rysują się raz na kartę (`useMemo`), droga przy każdej zmianie
 
 #### Automated
 
-- [ ] 1.1 Testy reguł przechodzą: `npm test`
-- [ ] 1.2 Lint przechodzi: `npm run lint`
-- [ ] 1.3 Typy przechodzą: `npx astro check`
-- [ ] 1.4 Reguły zależności przechodzą: `npm run depcruise`
+- [x] 1.1 Testy reguł przechodzą: `npm test`
+- [x] 1.2 Lint przechodzi: `npm run lint`
+- [x] 1.3 Typy przechodzą: `npx astro check`
+- [x] 1.4 Reguły zależności przechodzą: `npm run depcruise`
 - [ ] 1.6 PR fazy: `ci`, `smoke` i `e2e` zielone
 
 #### Manual
