@@ -1,7 +1,7 @@
 /**
- * Which line of a "Cienie" board a tap lands on (GitHub 603). The eraser takes a line off wherever it is touched, not only
- * at its dots, so the board turns a tap into a point in board units and asks here for the nearest line. Pure geometry:
- * the board's measures come in as `geometry`, nothing here knows about React or the DOM.
+ * Which line of a game board a tap lands on ("Cienie", GitHub 603; "Zegar", US-49). The eraser takes a line off wherever it
+ * is touched, not only at its dots, so the board turns a tap into a point in board units and asks here for the nearest
+ * line. Pure geometry: the board's measures come in as `geometry`, nothing here knows about React or the DOM.
  */
 
 export interface LineHitPoint {
@@ -10,10 +10,10 @@ export interface LineHitPoint {
 }
 
 export interface LineHitGeometry {
-  /** x of the dots of the pictures, where every line starts. */
-  readonly pictureX: number;
-  /** x of the dots of the shadows, where every line ends. */
-  readonly shadowX: number;
+  /** x of the dots of the left column (pictures, dials), where every line starts. */
+  readonly fromX: number;
+  /** x of the dots of the right column (shadows, digital clocks), where every line ends. */
+  readonly toX: number;
   /** y of the dots of `row`, on either side. */
   readonly rowCenter: (row: number) => number;
   /** How far from a line a tap still counts as on it. */
@@ -31,11 +31,11 @@ function distanceToSegment(point: LineHitPoint, x1: number, y1: number, x2: numb
 }
 
 /**
- * The picture whose line is nearest to `point` and no further than `geometry.radius`, or `null` when no line is that
+ * The left-column row whose line is nearest to `point` and no further than `geometry.radius`, or `null` when no line is that
  * close. `links` is `ShadowsPlayState.links`: for every picture the row of its shadow, `null` while it has no line. On
  * a tie the lower picture wins, so the answer never depends on anything but the numbers.
  */
-export function nearestLinkedPicture(
+export function nearestLinkedFrom(
   links: readonly (number | null)[],
   point: LineHitPoint,
   geometry: LineHitGeometry,
@@ -48,9 +48,9 @@ export function nearestLinkedPicture(
     }
     const distance = distanceToSegment(
       point,
-      geometry.pictureX,
+      geometry.fromX,
       geometry.rowCenter(picture),
-      geometry.shadowX,
+      geometry.toX,
       geometry.rowCenter(shadow),
     );
     if (distance <= geometry.radius && distance < bestDistance) {

@@ -50,7 +50,7 @@ Rodzic przedszkolaka wyczerpał darmowe karty o właściwej skali trudności, a 
 | S-64 | sequences-on-screen          | Dziecko wstawia kształty z palety i liczby z paska liczb w puste pola ciągów i sprawdza ✓                                            | S-61                     | US-47, FR-057                  | done     |
 | S-65 | shadows-on-screen            | Dziecko łączy stuknięciem obrazek z jego cieniem i sprawdza ✓                                                                        | S-61                     | US-48, FR-058                  | done     |
 | S-66 | interactive-tag              | Rodzic widzi w katalogu tag „Interaktywna” i chip „Interaktywne” oraz czyta o grze na ekranie w „Jak to działa”                      | S-56                     | FR-059                         | done     |
-| S-67 | clock-connect-on-screen      | Dziecko łączy dwoma stuknięciami tarczę zegara z zegarem cyfrowym tej samej godziny (tryb Połącz) i sprawdza ✓                       | S-65                     | US-49, FR-060                  | ready    |
+| S-67 | clock-connect-on-screen      | Dziecko łączy dwoma stuknięciami tarczę zegara z zegarem cyfrowym tej samej godziny (tryb Połącz) i sprawdza ✓                       | S-65                     | US-49, FR-060                  | done     |
 | S-68 | coding-on-screen             | Dziecko wstawia strzałki drogi w pola (Zapisz) albo stuka obrazek, do którego doszło (Wykonaj), i sprawdza ✓                         | S-62, S-64               | US-50, FR-061                  | proposed |
 | S-69 | number-maze-on-screen        | Dziecko prowadzi drogę stuknięciami kolejnych sąsiednich kratek od startu do mety i sprawdza ✓                                       | S-65                     | US-51, FR-062                  | proposed |
 | S-70 | math-crossword-on-screen     | Dziecko wpisuje liczby w puste pola krzyżówki klawiaturą cyfr i sprawdza ✓                                                           | S-56                     | US-52, FR-063                  | proposed |
@@ -237,7 +237,7 @@ Brak. Strona sudoku, generator z jedynym rozwiązaniem, kształty i postacie ju�
 - **Unknowns:**
   - Co widzi rodzic w trybach Odczytaj i Dorysuj (brak przycisku czy przycisk, który przełącza na Połącz) i czy tag „Interaktywna” na karcie z jednym trybem gry nie myli (PRD Open Questions 29). — Owner: user. Block: no.
 - **Risk:** Pięć rzędów tarcz bez przewijania na telefonie 360 px: tarcza ok. 100–120 px, a Poziomy 4–5 mają kreski minut; sprawdzić czytelność na iPhonie i Androidzie. Logikę kreski z `src/lib/shadows/play.ts` lepiej wydzielić niż skopiować.
-- **Status:** ready
+- **Status:** done
 
 ### S-68: Kodowanie na ekranie
 
