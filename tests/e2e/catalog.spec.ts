@@ -524,6 +524,7 @@ const ON_SCREEN_CARDS = [
   "Krzyżówka matematyczna",
   "Kto ma więcej",
   "Który nie pasuje",
+  "Labirynt liczbowy",
   "Od najmniejszego",
   "Sekwencje",
   "Sudoku",

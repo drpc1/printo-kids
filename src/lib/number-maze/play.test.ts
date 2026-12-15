@@ -8,6 +8,7 @@ import { generateNumberMazeCard } from "./generate.ts";
 import { NUMBER_MAZE_LEVELS, numberMazeLevelById } from "./levels.ts";
 import {
   canCheck,
+  cellsAlong,
   checkPlay,
   pathEnd,
   playInProgress,
@@ -128,6 +129,46 @@ void describe("taps on cells", () => {
     assert.deepEqual(state.path, [0, 5, 10]);
     assert.equal(state.wrongFrom, null);
     assert.deepEqual(wrongTail(state), []);
+  });
+});
+
+void describe("the cells a leading finger crosses", () => {
+  // Poziom 1 grid, 5×5: cell = row * 5 + col.
+  const along = (from: [number, number], to: [number, number]) =>
+    cellsAlong({ col: from[0], row: from[1] }, { col: to[0], row: to[1] }, 5, 5);
+
+  void test("a finger that stays in its cell crosses only that cell", () => {
+    assert.deepEqual(along([0.3, 0.6], [0.8, 0.2]), [0]);
+  });
+
+  void test("a jump over cells in a row or a column crosses every cell between, in order, either way", () => {
+    assert.deepEqual(along([0.5, 0.5], [3.5, 0.5]), [0, 1, 2, 3]);
+    assert.deepEqual(along([3.5, 0.5], [0.5, 0.5]), [3, 2, 1, 0]);
+    assert.deepEqual(along([1.5, 3.9], [1.5, 0.1]), [16, 11, 6, 1]);
+  });
+
+  void test("a cut corner goes through the cell the line crosses, each cell sharing a side with the one before", () => {
+    // Right of the corner: across the column border first, cell 1, then down to 6.
+    assert.deepEqual(along([0.2, 0.5], [1.5, 1.2]), [0, 1, 6]);
+    // Below the corner: down first, cell 5, then right to 6.
+    assert.deepEqual(along([0.5, 0.2], [1.2, 1.5]), [0, 5, 6]);
+    // Exactly through the corner: the column changes first.
+    assert.deepEqual(along([0.5, 0.5], [1.5, 1.5]), [0, 1, 6]);
+    assert.deepEqual(along([1.5, 1.5], [0.5, 0.5]), [6, 5, 0]);
+  });
+
+  void test("cells off the board are left out", () => {
+    assert.deepEqual(along([3.5, 0.5], [6.5, 0.5]), [3, 4]);
+    assert.deepEqual(along([-0.5, 0.5], [1.5, 0.5]), [0, 1]);
+  });
+
+  void test("tapping the crossed cells one by one leads the path over a fast finger", () => {
+    // The card's path runs 0 → 1 → 2 → 3 → 4 along the top row; one sample jumps from cell 0 to cell 3.
+    const state = along([0.5, 0.5], [3.5, 0.5]).reduce(
+      (current, cell) => tapCell(current, CARD, cell),
+      startPlay(CARD),
+    );
+    assert.deepEqual(state.path, [0, 1, 2, 3]);
   });
 });
 
