@@ -277,6 +277,20 @@ test("Poziom 4: a selected number field shows five consecutive numbers holding t
   await expect(game(page).getByRole("button", { name: "Nowa karta" })).toBeVisible();
 });
 
+/**
+ * Digits 1–9 put the Nth palette shape into the selected field; a tenth shape has no digit, so it goes in from the
+ * palette, which unselects the field, and the field is selected again as a digit would leave it.
+ */
+async function typeShape(page: Page, target: Field, palette: readonly string[]): Promise<void> {
+  const position = palette.indexOf(target.answer) + 1;
+  if (position >= 1 && position <= 9) {
+    await game(page).press(String(position));
+  } else {
+    await shape(page, target.answer).click();
+    await field(page, target.id).click();
+  }
+}
+
 test("the keyboard: arrows pick a field, digits put the Nth shape, Backspace clears, Enter checks and then lays out a new card", async ({
   page,
 }) => {
@@ -289,7 +303,7 @@ test("the keyboard: arrows pick a field, digits put the Nth shape, Backspace cle
   await game(page).press("ArrowRight");
   for (const [index, target] of fields.entries()) {
     if (index > 0) await game(page).press("ArrowRight");
-    await game(page).press(String(palette.indexOf(target.answer) + 1));
+    await typeShape(page, target, palette);
     await expect(field(page, target.id)).toHaveAttribute("data-entry", target.answer);
   }
   const last = fields[fields.length - 1];
@@ -297,7 +311,7 @@ test("the keyboard: arrows pick a field, digits put the Nth shape, Backspace cle
   await expect(field(page, last.id)).not.toHaveAttribute("data-entry");
   await game(page).press("Enter");
   await expect(game(page).locator("[data-praise]")).toHaveCount(0);
-  await game(page).press(String(palette.indexOf(last.answer) + 1));
+  await typeShape(page, last, palette);
   await game(page).press("Enter");
   await expect(game(page).getByRole("button", { name: "Nowa karta" })).toBeVisible();
   await game(page).press("Enter");
