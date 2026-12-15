@@ -267,5 +267,5 @@ Liczby kratek rysują się raz na kartę (`useMemo`), droga przy każdej zmianie
 
 #### Manual
 
-- [ ] 3.3 `/10x-impl-review` fazy 3 bez otwartych uwag przed PR
+- [x] 3.3 `/10x-impl-review` fazy 3 bez otwartych uwag przed PR
 - [ ] 3.4 Użytkowniczka sprawdza grę na stagingu na telefonie (Poziomy 4 i 6, pion i poziom)
