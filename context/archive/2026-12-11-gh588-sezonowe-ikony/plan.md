@@ -201,7 +201,7 @@ PRD, glosariusz i pełna weryfikacja.
 
 #### Manual
 
-- [ ] 2.6 Nowe ikony i wiersze z „Ubraniami” widać na `/odd-one-out` i `/size-order`
+- [x] 2.6 Nowe ikony i wiersze z „Ubraniami” widać na `/odd-one-out` i `/size-order`
 
 ### Phase 3: Dokumenty i weryfikacja
 
@@ -215,5 +215,5 @@ PRD, glosariusz i pełna weryfikacja.
 
 #### Manual
 
-- [ ] 3.6 E2E (Chromium) zielone w CI
-- [ ] 3.7 Wydruk próbny użytkowniczki na stagingu (po merge)
+- [x] 3.6 E2E (Chromium) zielone w CI
+- [x] 3.7 Wydruk próbny użytkowniczki na stagingu (po merge)

@@ -1,10 +1,10 @@
 ---
 change_id: gh588-sezonowe-ikony
 title: Sezonowe ikony (zima i wiosna) w „Który nie pasuje”
-status: impl_reviewed
+status: archived
 created: 2026-12-11
-updated: 2026-12-11
-archived_at: null
+updated: 2026-12-15
+archived_at: 2026-12-15T21:15:58Z
 ---
 
 ## Notes
