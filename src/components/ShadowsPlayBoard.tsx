@@ -2,7 +2,7 @@ import { useMemo, type MouseEvent } from "react";
 import { PictureInField } from "@/components/ShadowPicture";
 import { answerOf, shadowsCardKey, type ShadowsCard } from "@/lib/shadows/card";
 import { shadowPictureById } from "@/lib/shadows/families";
-import { nearestLinkedPicture, type LineHitGeometry, type LineHitPoint } from "@/lib/shadows/line-hit";
+import { nearestLinkedFrom, type LineHitGeometry, type LineHitPoint } from "@/lib/connect-play/line-hit";
 import { linkedPicture, type ShadowsDot, type ShadowsPlayState, type ShadowsSide } from "@/lib/shadows/play";
 import { cn } from "@/lib/utils";
 
@@ -36,8 +36,8 @@ function rowCenter(row: number): number {
 }
 
 const LINE_HIT_GEOMETRY: LineHitGeometry = {
-  pictureX: PICTURE_DOT_X,
-  shadowX: SHADOW_DOT_X,
+  fromX: PICTURE_DOT_X,
+  toX: SHADOW_DOT_X,
   rowCenter,
   radius: LINE_HIT_RADIUS,
 };
@@ -118,7 +118,7 @@ export function ShadowsPlayBoard({
    */
   function eraseNearest(event: MouseEvent<SVGElement>): void {
     const point = boardPoint(event);
-    const picture = point === null ? null : nearestLinkedPicture(state.links, point, LINE_HIT_GEOMETRY);
+    const picture = point === null ? null : nearestLinkedFrom(state.links, point, LINE_HIT_GEOMETRY);
     if (picture !== null) {
       onTap({ side: "picture", row: picture });
     }

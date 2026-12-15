@@ -223,6 +223,6 @@ test("the screen row names the cards with a game view and says the game saves no
   await expect(row).not.toContainText("chip „Interaktywne”");
   // The list comes from the data: the same cards the catalog tags.
   await expect(row).toContainText(
-    "Cienie, Krzyżówka matematyczna, Kto ma więcej, Który nie pasuje, Od najmniejszego, Sekwencje, Sudoku",
+    "Cienie, Krzyżówka matematyczna, Kto ma więcej, Który nie pasuje, Od najmniejszego, Sekwencje, Sudoku, Zegar",
   );
 });

@@ -135,6 +135,7 @@ void describe("cards on screen", () => {
         "Od najmniejszego",
         "Sekwencje",
         "Sudoku",
+        "Zegar",
       ],
     );
   });

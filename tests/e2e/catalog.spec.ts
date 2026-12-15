@@ -527,6 +527,7 @@ const ON_SCREEN_CARDS = [
   "Od najmniejszego",
   "Sekwencje",
   "Sudoku",
+  "Zegar",
 ];
 
 test("the Interaktywna tag marks the cards with a game view and the Interaktywne karty switch keeps only them", async ({
