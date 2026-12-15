@@ -173,7 +173,7 @@ Plansza i widok gry zegara, przycisk tylko w Połącz, tag, opis, testy e2e, roa
 
 #### Manual
 
-- [ ] 1.5 Strona `/shadows` gra jak przed zmianą (kreska, gumka, ✓).
+- [x] 1.5 Strona `/shadows` gra jak przed zmianą (kreska, gumka, ✓). — e2e „Cieni” na ekranie zielone w CI na `main`; użytkowniczka nie zgłosiła zmian na stagingu (2026-12-15)
 
 ### Phase 2: Widok gry, wpięcie, katalog, e2e
 
@@ -185,5 +185,5 @@ Plansza i widok gry zegara, przycisk tylko w Połącz, tag, opis, testy e2e, roa
 
 #### Manual
 
-- [ ] 2.4 W Połącz przycisk jest, w Odczytaj/Dorysuj go nie ma.
-- [ ] 2.5 Widok gry czytelny na telefonie 360 px, tarcze i zegary rozróżnialne.
+- [x] 2.4 W Połącz przycisk jest, w Odczytaj/Dorysuj go nie ma. — staging, użytkowniczka 2026-12-15
+- [x] 2.5 Widok gry czytelny na telefonie 360 px, tarcze i zegary rozróżnialne. — staging na telefonie, użytkowniczka 2026-12-15
