@@ -41,7 +41,7 @@ Nagłówki w `prd.md`. „BL” oznacza sekcję w `## Business Logic`, „FR” 
 | Od najmniejszego                                                                                                                                                             | US-37, 38     | Od najmniejszego                 | Karta „Od najmniejszego”                        |
 | Labirynt liczbowy                                                                                                                                                            | US-39, 40     | Labirynt liczbowy                | Karta „Labirynt liczbowy”                       |
 | Cienie                                                                                                                                                                       | US-41, 42     | Cienie                           | Karta „Cienie”                                  |
-| Karty na ekranie (sudoku, Kto ma więcej, Który nie pasuje, Od najmniejszego, Sekwencje, Cienie; w planie Zegar Połącz, Kodowanie, Labirynt liczbowy, Krzyżówka matematyczna) | US-43–52      | Karty na ekranie                 | Karty na ekranie                                |
+| Karty na ekranie (sudoku, Kto ma więcej, Który nie pasuje, Od najmniejszego, Sekwencje, Cienie, Krzyżówka matematyczna; w planie Zegar Połącz, Kodowanie, Labirynt liczbowy) | US-43–52      | Karty na ekranie                 | Karty na ekranie                                |
 
 ## Tematy przekrojowe
 

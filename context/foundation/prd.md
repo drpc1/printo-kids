@@ -1569,7 +1569,7 @@ Dodane 2026-11-22 (S-43, GitHub 374). Każdy rodzaj karty ma jedną albo dwie um
 
 Filtr: jeden wybór, „Wszystkie” domyślne, bez zapamiętywania w profilu, w ostatnich parametrach i w adresie.
 
-Tag „Interaktywna” (2026-12-02, M-8): to znacznik wersji na ekranie, nie umiejętność. Nazwa pojęcia: „tag interaktywna” na miniaturze, „Interaktywne karty” na przełączniku nad katalogiem; w kodzie osobna cecha karty (np. `CardKind.onScreen`), a nie wpis w `CARD_SKILLS`. Ma ją karta, której widok gry jest wdrożony (sudoku, potem „Kto ma więcej”, „Który nie pasuje”, „Od najmniejszego”, Sekwencje, „Cienie”). Przełącznik „Interaktywne karty” stoi pod chipami umiejętności i nie jest chipem (decyzja 2026-12-05: chip jako jeden wybór wykluczał umiejętność, a „interaktywne” nie odpowiada na „Co dziś ćwiczymy?”). Domyślnie wyłączony, niezapamiętywany; włączony zostawia tylko karty z tagiem i łączy się z wybranym chipem umiejętności (filtr „oraz”).
+Tag „Interaktywna” (2026-12-02, M-8): to znacznik wersji na ekranie, nie umiejętność. Nazwa pojęcia: „tag interaktywna” na miniaturze, „Interaktywne karty” na przełączniku nad katalogiem; w kodzie osobna cecha karty (np. `CardKind.onScreen`), a nie wpis w `CARD_SKILLS`. Ma ją karta, której widok gry jest wdrożony (sudoku, potem „Kto ma więcej”, „Który nie pasuje”, „Od najmniejszego”, Sekwencje, „Cienie”, krzyżówka matematyczna). Przełącznik „Interaktywne karty” stoi pod chipami umiejętności i nie jest chipem (decyzja 2026-12-05: chip jako jeden wybór wykluczał umiejętność, a „interaktywne” nie odpowiada na „Co dziś ćwiczymy?”). Domyślnie wyłączony, niezapamiętywany; włączony zostawia tylko karty z tagiem i łączy się z wybranym chipem umiejętności (filtr „oraz”).
 
 ### Poziomy
 

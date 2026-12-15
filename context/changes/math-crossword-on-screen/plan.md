@@ -181,7 +181,7 @@ Gesty przybliżania na planszy, e2e układu na czterech projektach, tag „Inter
 
 **File**: `src/components/MathCrosswordPlayBoard.tsx` (ew. hook `src/hooks/useBoardZoom.ts`)
 
-**Intent**: Kontener planszy z `overflow-hidden`, SVG w warstwie z `transform` według `ZoomView`; rozmiar kontenera z `ResizeObserver`, prostokąt planszy z `fitBoard`; stuknięcie pustego pola woła `zoomToCell`; jeden palec przy skali > 1 przesuwa (`panBy`), dwa palce przybliżają (`zoomAround`); `touch-action: none` na planszy i `preventDefault` na `gesturestart` w Safari; przycisk z lupą (`aria-label="Cała plansza"`, bez tekstu) nałożony w prawym górnym rogu kontenera planszy (absolute, nie w kolumnie kontrolek, która w poziomie nie ma na niego miejsca), widoczny tylko przy skali > 1, wraca do `WHOLE_BOARD`; sprawdzenie (dobre i złe) i zmiana rozmiaru wracają do całości; krótka animacja (bez niej przy `prefers-reduced-motion`).
+**Intent**: Kontener planszy z `overflow-hidden`, SVG w warstwie z `transform` według `ZoomView`; rozmiar kontenera z `ResizeObserver`, prostokąt planszy z `fitBoard`; stuknięcie pustego pola woła `zoomToCell`; jeden palec przy skali > 1 przesuwa (`panBy`), dwa palce przybliżają (`zoomAround`); `touch-action: none` na planszy i `preventDefault` na `gesturestart` w Safari; przycisk z lupą (`aria-label="Cała plansza"`, bez tekstu) nałożony w prawym dolnym rogu kontenera planszy (jak w makiecie) (absolute, nie w kolumnie kontrolek, która w poziomie nie ma na niego miejsca), widoczny tylko przy skali > 1, wraca do `WHOLE_BOARD`; sprawdzenie (dobre i złe) i zmiana rozmiaru wracają do całości; krótka animacja (bez niej przy `prefers-reduced-motion`).
 
 **Contract**: pole dalej działa na `click`; gest z ruchem ponad ok. 8 px albo z dwoma palcami pomija następny `click` (flaga w `ref`, zerowana przy `pointerdown`).
 
@@ -287,12 +287,12 @@ Plansza Poziomu 7 ma do ok. 120 kratek SVG; przy przesuwaniu zmienia się tylko 
 
 #### Automated
 
-- [ ] 3.1 E2E `math-crossword-on-screen-layout` zielone na `chromium`, `phone-360`, `pixel-7`, `tablet-768`
-- [ ] 3.2 `npm test` (katalog, `cards.test.ts`) i e2e `catalog`, `how-it-works` zielone
-- [ ] 3.3 Pełne bramki lokalnie zielone: lint, depcruise, test, astro check, build, smoke
+- [x] 3.1 E2E `math-crossword-on-screen-layout` zielone na `chromium`, `phone-360`, `pixel-7`, `tablet-768` — PHASE3SHA
+- [x] 3.2 `npm test` (katalog, `cards.test.ts`) i e2e `catalog`, `how-it-works` zielone — PHASE3SHA
+- [x] 3.3 Pełne bramki lokalnie zielone: lint, depcruise, test, astro check, build, smoke — PHASE3SHA
 - [ ] 3.4 PR do `main` przechodzi `ci`, `smoke`, `e2e`
 
 #### Manual
 
 - [ ] 3.5 Telefon (Safari iOS i Chrome Android): Poziom 7 — stuknięcie przybliża, palec przesuwa, dwa palce przybliżają bez przybliżania całej strony, lupa i ✓ wracają do całości
-- [ ] 3.6 Tag „Interaktywna” na krzyżówce w katalogu i zdanie w „Jak to działa”
+- [x] 3.6 Tag „Interaktywna” na krzyżówce w katalogu i zdanie w „Jak to działa” — PHASE3SHA
