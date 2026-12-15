@@ -263,9 +263,9 @@ Liczby kratek rysują się raz na kartę (`useMemo`), droga przy każdej zmianie
 #### Automated
 
 - [x] 3.1 E2E układu przechodzi na projektach CI — f4c0c787
-- [ ] 3.2 Pełne `ci`, `smoke` i `e2e` zielone na PR do `main`
+- [x] 3.2 Pełne `ci`, `smoke` i `e2e` zielone na PR do `main` — 091233c9
 
 #### Manual
 
 - [x] 3.3 `/10x-impl-review` fazy 3 bez otwartych uwag przed PR
-- [ ] 3.4 Użytkowniczka sprawdza grę na stagingu na telefonie (Poziomy 4 i 6, pion i poziom)
+- [x] 3.4 Użytkowniczka sprawdza grę na stagingu na telefonie (Poziomy 4 i 6, pion i poziom) — 2026-12-15
