@@ -321,8 +321,8 @@ Brak migracji danych: zapamiętane kategorie czytają się z tablicy kategorii; 
 
 #### Manual
 
-- [ ] 2.6 „Lato” na pasku w oknie, znika poza nim
-- [ ] 2.7 Pasek na telefonie nie ucina się
+- [x] 2.6 „Lato” na pasku w oknie, znika poza nim (sprawdzone na stagingu 2026-12-15)
+- [x] 2.7 Pasek na telefonie nie ucina się (sprawdzone na stagingu 2026-12-15)
 
 ### Phase 3: Kształty dyktanda i „Skopiuj obrazek”
 
@@ -335,7 +335,7 @@ Brak migracji danych: zapamiętane kategorie czytają się z tablicy kategorii; 
 
 #### Manual
 
-- [ ] 3.5 Użytkowniczka akceptuje kształty na kartach
+- [x] 3.5 Użytkowniczka akceptuje kształty na kartach (sprawdzone na stagingu 2026-12-15)
 
 ### Phase 4: Rodziny „Cienie” z arkuszy Gemini
 
