@@ -168,7 +168,7 @@ const FAMILY_SHEETS = [
     whiten: true,
     floor: 0.025,
   },
-  // lato (GitHub 563, zmiana gh563-cienie): arkusze Gemini 4×2, context/changes/gh563-cienie/arkusze/
+  // lato (GitHub 563, zmiana gh563-cienie): arkusze Gemini 4×2, context/archive/2026-12-13-gh563-cienie/arkusze/
   {
     family: "lato-plaza",
     label: "lato na plaży",

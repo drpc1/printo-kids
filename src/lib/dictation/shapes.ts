@@ -1566,7 +1566,7 @@ const LEAF: DictationShape = {
   },
 };
 
-/** Drawn for the approved Lato mockup (context/changes/gh563-lato/shapes-colored.json). */
+/** Drawn for the approved Lato mockup (context/archive/2026-12-12-gh563-lato/shapes-colored.json). */
 const SAILBOAT: DictationShape = {
   id: "zaglowka",
   categories: ["lato", "kosmos"],
@@ -1618,7 +1618,7 @@ const SAILBOAT: DictationShape = {
   },
 };
 
-/** Drawn for the approved Lato mockup (context/changes/gh563-lato/shapes-colored.json). */
+/** Drawn for the approved Lato mockup (context/archive/2026-12-12-gh563-lato/shapes-colored.json). */
 const BUCKET: DictationShape = {
   id: "wiaderko",
   categories: ["lato"],
@@ -1656,7 +1656,7 @@ const BUCKET: DictationShape = {
   },
 };
 
-/** Drawn for the approved Lato mockup (context/changes/gh563-lato/shapes-colored.json). */
+/** Drawn for the approved Lato mockup (context/archive/2026-12-12-gh563-lato/shapes-colored.json). */
 const FLAMINGO: DictationShape = {
   id: "flaming",
   categories: ["lato", "zwierzeta"],
@@ -1722,7 +1722,7 @@ const FLAMINGO: DictationShape = {
   },
 };
 
-/** Drawn for the approved Lato mockup (context/changes/gh563-lato/shapes-colored.json). */
+/** Drawn for the approved Lato mockup (context/archive/2026-12-12-gh563-lato/shapes-colored.json). */
 const CRAB: DictationShape = {
   id: "krab",
   categories: ["lato", "zwierzeta"],
