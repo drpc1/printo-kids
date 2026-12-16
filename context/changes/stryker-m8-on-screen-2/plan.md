@@ -258,29 +258,29 @@ Brak.
 
 #### Automated
 
-- [x] 2.1 Przebieg Strykera kończy się wynikiem: `npm run mutate:on-screen-number-maze`
-- [x] 2.2 Testy gry przechodzą
-- [x] 2.3 Cały zestaw przechodzi: `npm test`
-- [x] 2.4 Lint przechodzi: `npm run lint`
+- [x] 2.1 Przebieg Strykera kończy się wynikiem: `npm run mutate:on-screen-number-maze` — 475a6e99
+- [x] 2.2 Testy gry przechodzą — 475a6e99
+- [x] 2.3 Cały zestaw przechodzi: `npm test` — 475a6e99
+- [x] 2.4 Lint przechodzi: `npm run lint` — 475a6e99
 
 #### Manual
 
-- [x] 2.5 Każdy ocalały mutant ma decyzję w wynikach
-- [x] 2.6 Dopisane testy przechodzą break-check
+- [x] 2.5 Każdy ocalały mutant ma decyzję w wynikach — 475a6e99
+- [x] 2.6 Dopisane testy przechodzą break-check — 475a6e99
 
 ### Phase 3: Zakres `on-screen-math-crossword`
 
 #### Automated
 
-- [ ] 3.1 Przebieg Strykera kończy się wynikiem: `npm run mutate:on-screen-math-crossword`
-- [ ] 3.2 Testy zakresu przechodzą
-- [ ] 3.3 Cały zestaw przechodzi: `npm test`
-- [ ] 3.4 Lint przechodzi: `npm run lint`
+- [x] 3.1 Przebieg Strykera kończy się wynikiem: `npm run mutate:on-screen-math-crossword`
+- [x] 3.2 Testy zakresu przechodzą
+- [x] 3.3 Cały zestaw przechodzi: `npm test`
+- [x] 3.4 Lint przechodzi: `npm run lint`
 
 #### Manual
 
-- [ ] 3.5 Każdy ocalały mutant ma decyzję w wynikach
-- [ ] 3.6 Dopisane testy przechodzą break-check
+- [x] 3.5 Każdy ocalały mutant ma decyzję w wynikach
+- [x] 3.6 Dopisane testy przechodzą break-check
 
 ### Phase 4: Zamknięcie
 

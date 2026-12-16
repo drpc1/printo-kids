@@ -94,6 +94,8 @@ void describe("startPlay", () => {
     assert.equal(state.replace, false);
     assert.equal(canCheck(state), false);
     assert.equal(playInProgress(state), false);
+    assert.deepEqual(state.wrong, []);
+    assert.equal(entryOf(state, 0), "", "a given number cell has no entry");
   });
 });
 
@@ -219,6 +221,28 @@ void describe("the check", () => {
   });
 });
 
+void describe("changing a wrong field", () => {
+  /** Two fields (3 and 7) wrong after a check, nothing selected. */
+  function twoWrong(): MathCrosswordPlayState {
+    const first = finishEntry(typed(tapBlank(filledRight(), 3), "7"));
+    const both = finishEntry(typed(tapBlank(first, 7), "9"));
+    const checked = checkPlay(both, CARD);
+    assert.deepEqual(checked.wrong, [3, 7]);
+    return checked;
+  }
+
+  void test("changing one wrong field clears only its own mark", () => {
+    const fixing = finishEntry(typed(tapBlank(twoWrong(), 3), "2"));
+    assert.deepEqual(fixing.wrong, [7]);
+  });
+
+  void test("typing the same number again changes nothing: the marks stay and the check keeps waiting", () => {
+    const again = typeDigit(tapBlank(twoWrong(), 3), "7");
+    assert.deepEqual(again.wrong, [3, 7]);
+    assert.equal(canCheck(again), false);
+  });
+});
+
 void describe("pressKey", () => {
   void test("the first arrow selects the first field; digits wait for a selection", () => {
     const state = startPlay(CARD);
@@ -248,6 +272,25 @@ void describe("pressKey", () => {
     assert.equal(from(3, "ArrowUp"), 2);
     assert.equal(from(1, "ArrowUp"), 1, "no row above");
     assert.equal(from(7, "ArrowDown"), 7, "no row below");
+  });
+
+  void test("down goes to the field right below, not to a farther one to its right", () => {
+    const crowd: MathCrosswordCard = {
+      ...CARD,
+      cells: [num(0, 2, 1), num(2, 2, 2), num(2, 3, 3)],
+      blanks: [1, 2, 3],
+    };
+    assert.equal(pressKey(tapBlank(startPlay(crowd), 1), crowd, "ArrowDown").selected, 2);
+  });
+
+  void test("an arrow that stays on the same field does not arm replacing", () => {
+    const state = typed(tapBlank(startPlay(CARD), 1), "4");
+    for (const key of ["ArrowLeft", "ArrowUp"]) {
+      const stayed = pressKey(state, CARD, key);
+      assert.equal(stayed.selected, 1, key);
+      assert.equal(stayed.replace, false, key);
+      assert.equal(entryOf(typeDigit(stayed, "2"), 1), "42", key);
+    }
   });
 
   void test("an arrow onto a field with a number arms replacing", () => {

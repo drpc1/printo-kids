@@ -53,3 +53,35 @@ Ocalałe 33, przejrzane pojedynczo, bez asercji (nie dają błędu widocznego dl
 - `play.ts:196` (dwa mutanty, `path.length > 1`): przy jednej kratce `path[-1]` jest `undefined`, a kratka nigdy nim nie jest (równoważne).
 - `play.ts:229` (dwa mutanty, `wrongFrom === null`): `indexOf(null)` daje -1, wynik pusty tak samo (równoważne).
 - `play.ts:233` (`index === -1 ? [] :` w dwóch mutantach: `false` i tablica `"Stryker was here"`): `wrongFrom` spoza drogi czyści `cutTo`, więc stanu z `indexOf` równym -1 nie da się osiągnąć (równoważne, obrona w głąb).
+
+## Krzyżówka matematyczna (`math-crossword/play.ts`, `play/digit-entry.ts`, `play/board-zoom.ts`)
+
+Powtórzenie: `npm run mutate:on-screen-math-crossword` (config `stryker/on-screen-math-crossword.config.json`, testy `src/lib/math-crossword/play.test.ts`, `src/lib/play/digit-entry.test.ts`, `src/lib/play/board-zoom.test.ts`; ok. 8 min na przebieg). Oba przebiegi pełne, 351 mutantów.
+
+| Przebieg                | Wynik  | Ubite | Ocalałe | `play.ts` | `digit-entry.ts` | `board-zoom.ts` |
+| ----------------------- | ------ | ----- | ------- | --------- | ---------------- | --------------- |
+| 1 (2026-12-16)          | 91,74% | 322   | 29      | 89,43%    | 100%             | 96,00%          |
+| 2 (po 4 nowych testach) | 94,87% | 333   | 18      | 93,50%    | 100%             | 97,33%          |
+
+Dopisane testy:
+
+- `play.test.ts`, „changing one wrong field clears only its own mark" (zmiana jednego złego pola zdejmuje tylko jego znacznik, drugi zostaje).
+- `play.test.ts`, „typing the same number again changes nothing: the marks stay and the check keeps waiting" (ta sama liczba wpisana ponownie nie zdejmuje znacznika i nie włącza ✓).
+- `play.test.ts`, „down goes to the field right below, not to a farther one to its right" (strzałka w dół wybiera pole w tej samej kolumnie, nie dalsze po prawej).
+- `play.test.ts`, „an arrow that stays on the same field does not arm replacing" (strzałka w miejscu nie uzbraja zastępowania, następna cyfra dopisuje się do liczby).
+- Asercje dopisane do istniejących testów: `startPlay` (brak złych pól, `entryOf` pola podanego to `""`) i `fitBoard` (proporcje 2 i 0,5, nie tylko 1).
+
+Ocalałe 18, przejrzane pojedynczo, bez asercji (nie dają błędu widocznego dla dziecka lub rodzica):
+
+- `play.ts:35` (`if (true)` w `positions`): komórki bez id nie psują mapy pól (równoważny).
+- `play.ts:44` i `:129` (`?? {}`): id pól karty zawsze są w mapie (równoważne).
+- `play.ts:51` (`dirty: false` na starcie): puste pola i tak blokują ✓ (równoważny).
+- `play.ts:64` (`true &&`): `entries[-1]` daje `""`, więc `replace` zostaje fałszem (równoważny).
+- `play.ts:69` (dwa mutanty): `setSelected` jest wołane tylko z zaznaczonym polem (równoważne).
+- `play.ts:70` (trzy mutanty: `solved`, `index < 0`, `&&`): rozwiązaną kartę i brak zaznaczenia odcinają wcześniej `typeDigit` i `eraseDigit` (równoważne).
+- `play.ts:91` (`tapOutside` bez zaznaczenia): ta sama wartość stanu, inna tożsamość obiektu (równoważny).
+- `play.ts:96` (dwa mutanty, regex bez `^` albo `$`): `typeDigit` w `digit-entry.ts` odrzuca wszystko poza jedną cyfrą (równoważne).
+- `play.ts:165` (`blanks.length === 0`): karta zawsze ma puste pola (równoważny).
+- `play.ts:198` (dwa mutanty, `dirty: true` i `replace: true` po rozwiązaniu): rozwiązana karta jest zablokowana, ✓ i cyfry nie działają (równoważne).
+- `board-zoom.ts:62` (`drawn < room`): przy równości obie gałęzie dają to samo przesunięcie (równoważny).
+- `board-zoom.ts:71` (`scale <= WHOLE_BELOW`): różnica tylko przy skali dokładnie 1,01, niewidoczna na planszy.
