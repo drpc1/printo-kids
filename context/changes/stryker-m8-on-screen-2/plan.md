@@ -272,24 +272,24 @@ Brak.
 
 #### Automated
 
-- [x] 3.1 Przebieg Strykera kończy się wynikiem: `npm run mutate:on-screen-math-crossword`
-- [x] 3.2 Testy zakresu przechodzą
-- [x] 3.3 Cały zestaw przechodzi: `npm test`
-- [x] 3.4 Lint przechodzi: `npm run lint`
+- [x] 3.1 Przebieg Strykera kończy się wynikiem: `npm run mutate:on-screen-math-crossword` — cf65e05e
+- [x] 3.2 Testy zakresu przechodzą — cf65e05e
+- [x] 3.3 Cały zestaw przechodzi: `npm test` — cf65e05e
+- [x] 3.4 Lint przechodzi: `npm run lint` — cf65e05e
 
 #### Manual
 
-- [x] 3.5 Każdy ocalały mutant ma decyzję w wynikach
-- [x] 3.6 Dopisane testy przechodzą break-check
+- [x] 3.5 Każdy ocalały mutant ma decyzję w wynikach — cf65e05e
+- [x] 3.6 Dopisane testy przechodzą break-check — cf65e05e
 
 ### Phase 4: Zamknięcie
 
 #### Automated
 
-- [ ] 4.1 Lint, typy i zależności: `npm run lint`, `npx astro check`, `npm run depcruise`
-- [ ] 4.2 Testy i build: `npm test`, `npm run build`
+- [x] 4.1 Lint, typy i zależności: `npm run lint`, `npx astro check`, `npm run depcruise`
+- [x] 4.2 Testy i build: `npm test`, `npm run build`
 
 #### Manual
 
-- [ ] 4.3 Wyniki w `stryker-results.md` zgadzają się z wierszami w §5a
+- [x] 4.3 Wyniki w `stryker-results.md` zgadzają się z wierszami w §5a
 - [ ] 4.4 Użytkownik zdecydował o pushu i PR-ze
