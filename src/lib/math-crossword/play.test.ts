@@ -186,6 +186,7 @@ void describe("the check", () => {
   void test("all right: solved, nothing selected, nothing more changes", () => {
     const solved = checkPlay(tapBlank(filledRight(), 3), CARD);
     assert.equal(solved.solved, true);
+    assert.equal(solved.dirty, false);
     assert.equal(solved.selected, null);
     assert.deepEqual(solved.wrong, []);
     assert.equal(playInProgress(solved), false);
@@ -249,6 +250,13 @@ void describe("pressKey", () => {
     assert.equal(pressKey(state, CARD, "5"), state);
     assert.equal(pressKey(state, CARD, "ArrowDown").selected, 1);
     assert.equal(pressKey(state, CARD, "x"), state);
+  });
+
+  void test("a key that only ends in a digit (F1) changes nothing and keeps replacing armed", () => {
+    const armed = tapBlank(finishEntry(typed(tapBlank(startPlay(CARD), 1), "42")), 1);
+    assert.equal(armed.replace, true);
+    assert.equal(pressKey(armed, CARD, "F1"), armed);
+    assert.equal(pressKey(armed, CARD, "F12"), armed);
   });
 
   void test("left and right go through the fields in reading order without wrapping", () => {

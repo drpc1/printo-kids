@@ -139,6 +139,20 @@ void describe("checking", () => {
     assert.equal(playInProgress(state), true);
   });
 
+  void test("drawing a line that is already there, after the selection moved to its dial, keeps the marks and the check as they were", () => {
+    const checked = checkPlay(linked([3, 1, 0, 2, 4]), CARD);
+    assert.deepEqual(checked.wrong, [0, 1]);
+    // Dial 4 loses its line (so it is a free dot), is selected, then the selection moves to dial 0, which has a line to clock 3.
+    const moved = taps(checked, dial(4), dial(4), dial(0));
+    assert.deepEqual(moved.selected, dial(0));
+    assert.deepEqual(moved.wrong, [0, 1]);
+    const again = tapDot(moved, digital(3));
+    assert.deepEqual(again.links, moved.links);
+    assert.equal(again.selected, null);
+    assert.deepEqual(again.wrong, moved.wrong);
+    assert.equal(again.dirty, moved.dirty);
+  });
+
   void test("Enter checks through the keyboard only when the check is ready", () => {
     const partial = linked([1, 3, 0, 2, null]);
     assert.equal(pressKey(partial, CARD, "Enter"), partial);

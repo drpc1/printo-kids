@@ -6,20 +6,20 @@ Kodowanie na ekranie (`on-screen-coding`) wejdzie po S-68, bo tej karty na ekran
 
 Powtórzenie: `npm run mutate:on-screen-clock` (config `stryker/on-screen-clock.config.json`, testy `src/lib/clock/play.test.ts`, `src/lib/shadows/play.test.ts`, `src/lib/connect-play/line-hit.test.ts`; ok. 6 min). Wspólna logika kreski (`connect-play/play.ts`) nie ma własnego testu, kryją ją testy Zegara i Cieni, dlatego zakres uruchamia oba pliki.
 
-| Przebieg                | Wynik  | Ubite | Ocalałe |
-| ----------------------- | ------ | ----- | ------- |
-| 1 (2026-12-15)          | 96,04% | 267   | 11      |
-| 2 (po 3 nowych testach) | 98,20% | 273   | 5       |
+| Przebieg                    | Wynik  | Ubite | Ocalałe |
+| --------------------------- | ------ | ----- | ------- |
+| 1 (2026-12-15)              | 96,04% | 267   | 11      |
+| 2 (po 3 nowych testach)     | 98,20% | 273   | 5       |
+| 3 (po teście kreski, pełny) | 98,92% | 275   | 3       |
 
-Przebieg 2 policzony z przebiegu zawężonego do `line-hit.ts` (`--mutate "src/lib/connect-play/line-hit.ts"`: 39 z 39 ubitych, było 33 z 39); `play.ts` obu plików nie zmieniał się.
+Przebieg 2 policzony z przebiegu zawężonego do `line-hit.ts` (`--mutate "src/lib/connect-play/line-hit.ts"`: 39 z 39 ubitych, było 33 z 39); `play.ts` obu plików nie zmieniał się. Przebieg 3 jest pełny, na całym zakresie (278 mutantów: `clock/play.ts` 91,67%, `connect-play/line-hit.ts` 100%, `connect-play/play.ts` 99,12%), po przeglądzie wdrożenia (F2).
 
-Dopisane testy (`src/lib/connect-play/line-hit.test.ts`): dotyk dokładnie na promieniu nadal trafia w kreskę, stroma kreska przy kolumnie obrazków poza x 0 jest trafiana na całej długości (dotyk w środku i bliżej początku, nie w dalszej części), kreska o zerowej długości jest trafiana dotykiem przy kropce.
+Dopisane testy (`src/lib/connect-play/line-hit.test.ts`): dotyk dokładnie na promieniu nadal trafia w kreskę, stroma kreska przy kolumnie obrazków poza x 0 jest trafiana na całej długości (dotyk w środku i bliżej początku, nie w dalszej części), kreska o zerowej długości jest trafiana dotykiem przy kropce. Po przeglądzie dopisany test w `src/lib/clock/play.test.ts`: „drawing a line that is already there, after the selection moved to its dial, keeps the marks and the check as they were” (po złym ✓ zdjęcie kreski z kropki, zaznaczenie jej, przeniesienie zaznaczenia na kropkę z kreską i stuknięcie kropki, do której ta kreska już prowadzi: `wrong` zostaje, bez tego dziecko traciłoby czerwony znacznik bez zmiany kreski). `dirty` jest w tej sekwencji z konieczności już `true` (kropkę bez kreski po ✓ da się dostać tylko przez zdjęcie kreski), więc test chroni `wrong`, a nie `dirty`.
 
-Ocalałe 5, przejrzane pojedynczo, bez asercji (nie dają błędu widocznego dla dziecka):
+Ocalałe 3 (w przebiegu 3), przejrzane pojedynczo, bez asercji (nie dają błędu widocznego dla dziecka):
 
 - `clock/play.ts:24` (treść błędu `startPlay` poza Połącz): komunikat to wyjątek programisty, UI nigdy nie startuje gry poza Połącz.
 - `connect-play/play.ts:64` (`a !== null` w `sameDot`): `selected` jest w tym miejscu zawsze niepuste (równoważny).
-- `connect-play/play.ts:87` (dwa mutanty, wczesny powrót w `setLink`, gdy kreska już tam jest): zaznaczona kropka nie ma kreski, więc taka sama kreska nie powstaje z gry (równoważne).
 - `connect-play/play.ts:91` (`to === null ? -1 : indexOf`): przy zdejmowaniu kreski `indexOf(null)` w kopii nie znajduje już innego pustego pola z `wrong` (po sprawdzeniu każde pole ma kreskę, a zdejmuje się po jednej), więc wynik taki sam (równoważny).
 
 ## Labirynt liczbowy (`number-maze/play.ts`)
@@ -38,7 +38,7 @@ Dopisane testy (`src/lib/number-maze/play.test.ts`):
 - „a long slanted line crosses the cells in the order the line meets their borders, in all four directions” (`cellsAlong`: długa skośna linia w czterech kierunkach; szybki palec po skosie prowadzi drogę przez właściwe kratki).
 - „cells above and below the board are left out” (`cellsAlong`: kratki nad i pod planszą).
 - „the slack never leads to a cell of the path: the nearest free cell wins even when the path cell is nearer” (`tapTarget`: stuknięcie z zapasem nie ucina drogi, tylko wybiera wolną kratkę).
-- „a point exactly 1.5 cells from the end's centre still reaches; a tie goes to the first free cell” (`tapTarget`: granica `TAP_SLACK` i remis).
+- „a point exactly 1.5 cells from the end's centre still reaches” (`tapTarget`: granica `TAP_SLACK`) i „a tie goes to the first free cell” (remis idzie do pierwszej wolnej kratki); po przeglądzie rozdzielone z jednego testu.
 - „a point just off the left, top or bottom edge, out of the slack, is no cell and never a cell of another row” (`tapTarget`: palec tuż za lewą krawędzią nie trafia w ostatnią kratkę poprzedniego rzędu).
 - „a first step off the card's path frames the cell after the start and the whole rest is the tail” (`wrongTail`: zły pierwszy krok, ogon bez zerowania).
 
@@ -56,12 +56,13 @@ Ocalałe 33, przejrzane pojedynczo, bez asercji (nie dają błędu widocznego dl
 
 ## Krzyżówka matematyczna (`math-crossword/play.ts`, `play/digit-entry.ts`, `play/board-zoom.ts`)
 
-Powtórzenie: `npm run mutate:on-screen-math-crossword` (config `stryker/on-screen-math-crossword.config.json`, testy `src/lib/math-crossword/play.test.ts`, `src/lib/play/digit-entry.test.ts`, `src/lib/play/board-zoom.test.ts`; ok. 8 min na przebieg). Oba przebiegi pełne, 351 mutantów.
+Powtórzenie: `npm run mutate:on-screen-math-crossword` (config `stryker/on-screen-math-crossword.config.json`, testy `src/lib/math-crossword/play.test.ts`, `src/lib/play/digit-entry.test.ts`, `src/lib/play/board-zoom.test.ts`; ok. 8 min na przebieg). Wszystkie trzy przebiegi pełne, 351 mutantów.
 
-| Przebieg                | Wynik  | Ubite | Ocalałe | `play.ts` | `digit-entry.ts` | `board-zoom.ts` |
-| ----------------------- | ------ | ----- | ------- | --------- | ---------------- | --------------- |
-| 1 (2026-12-16)          | 91,74% | 322   | 29      | 89,43%    | 100%             | 96,00%          |
-| 2 (po 4 nowych testach) | 94,87% | 333   | 18      | 93,50%    | 100%             | 97,33%          |
+| Przebieg                  | Wynik  | Ubite | Ocalałe | `play.ts` | `digit-entry.ts` | `board-zoom.ts` |
+| ------------------------- | ------ | ----- | ------- | --------- | ---------------- | --------------- |
+| 1 (2026-12-16)            | 91,74% | 322   | 29      | 89,43%    | 100%             | 96,00%          |
+| 2 (po 4 nowych testach)   | 94,87% | 333   | 18      | 93,50%    | 100%             | 97,33%          |
+| 3 (po przeglądzie, pełny) | 95,44% | 335   | 16      | 94,31%    | 100%             | 97,33%          |
 
 Dopisane testy:
 
@@ -69,9 +70,10 @@ Dopisane testy:
 - `play.test.ts`, „typing the same number again changes nothing: the marks stay and the check keeps waiting" (ta sama liczba wpisana ponownie nie zdejmuje znacznika i nie włącza ✓).
 - `play.test.ts`, „down goes to the field right below, not to a farther one to its right" (strzałka w dół wybiera pole w tej samej kolumnie, nie dalsze po prawej).
 - `play.test.ts`, „an arrow that stays on the same field does not arm replacing" (strzałka w miejscu nie uzbraja zastępowania, następna cyfra dopisuje się do liczby).
-- Asercje dopisane do istniejących testów: `startPlay` (brak złych pól, `entryOf` pola podanego to `""`) i `fitBoard` (proporcje 2 i 0,5, nie tylko 1).
+- `play.test.ts`, „a key that only ends in a digit (F1) changes nothing and keeps replacing armed” (po przeglądzie: klawisz F1–F12 nie rozbraja zastępowania).
+- Asercje dopisane do istniejących testów: `startPlay` (brak złych pól, `entryOf` pola podanego to `""`) i `fitBoard` (proporcje 2 i 0,5, nie tylko 1), „all right: solved…” (po dobrym ✓ `dirty` jest `false`; z mutantem plansza zostawałaby przybliżona podczas pochwały).
 
-Ocalałe 18, przejrzane pojedynczo, bez asercji (nie dają błędu widocznego dla dziecka lub rodzica):
+Ocalałe 16 (w przebiegu 3), przejrzane pojedynczo, bez asercji (nie dają błędu widocznego dla dziecka lub rodzica):
 
 - `play.ts:35` (`if (true)` w `positions`): komórki bez id nie psują mapy pól (równoważny).
 - `play.ts:44` i `:129` (`?? {}`): id pól karty zawsze są w mapie (równoważne).
@@ -80,8 +82,8 @@ Ocalałe 18, przejrzane pojedynczo, bez asercji (nie dają błędu widocznego dl
 - `play.ts:69` (dwa mutanty): `setSelected` jest wołane tylko z zaznaczonym polem (równoważne).
 - `play.ts:70` (trzy mutanty: `solved`, `index < 0`, `&&`): rozwiązaną kartę i brak zaznaczenia odcinają wcześniej `typeDigit` i `eraseDigit` (równoważne).
 - `play.ts:91` (`tapOutside` bez zaznaczenia): ta sama wartość stanu, inna tożsamość obiektu (równoważny).
-- `play.ts:96` (dwa mutanty, regex bez `^` albo `$`): `typeDigit` w `digit-entry.ts` odrzuca wszystko poza jedną cyfrą (równoważne).
+- `play.ts:96` (jeden mutant, regex bez `$`): `^[0-9]` przepuszcza tylko klawisze zaczynające się cyfrą, a taki klawisz nie istnieje (równoważny). Mutant bez `^` nie jest równoważny i jest zabity: `”F1”` przechodziłby i rozbrajał zastępowanie.
 - `play.ts:165` (`blanks.length === 0`): karta zawsze ma puste pola (równoważny).
-- `play.ts:198` (dwa mutanty, `dirty: true` i `replace: true` po rozwiązaniu): rozwiązana karta jest zablokowana, ✓ i cyfry nie działają (równoważne).
+- `play.ts:198` (jeden mutant, `replace: true` po rozwiązaniu): rozwiązana karta jest zablokowana, cyfry nie działają (równoważny). Mutant `dirty: true` nie jest równoważny i jest zabity: bez `dirty: false` plansza zostawałaby przybliżona podczas pochwały.
 - `board-zoom.ts:62` (`drawn < room`): przy równości obie gałęzie dają to samo przesunięcie (równoważny).
 - `board-zoom.ts:71` (`scale <= WHOLE_BELOW`): różnica tylko przy skali dokładnie 1,01, niewidoczna na planszy.

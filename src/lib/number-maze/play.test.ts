@@ -220,8 +220,11 @@ void describe("the tap with slack", () => {
     assert.equal(tapTarget(at6(), CARD, { col: 2.1, row: 0.8 }), 7);
   });
 
-  void test("a point exactly 1.5 cells from the end's centre still reaches; a tie goes to the first free cell", () => {
+  void test("a point exactly 1.5 cells from the end's centre still reaches", () => {
     assert.equal(tapTarget(startPlay(CARD), CARD, { col: 2, row: 0.5 }), 1);
+  });
+
+  void test("a tie goes to the first free cell", () => {
     // The corner between cells 7 and 11 below-right of the end 6 is as near one as the other: down (11) comes first.
     assert.equal(tapTarget(at6(), CARD, { col: 2, row: 2 }), 11);
   });

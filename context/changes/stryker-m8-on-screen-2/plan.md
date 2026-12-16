@@ -286,10 +286,10 @@ Brak.
 
 #### Automated
 
-- [x] 4.1 Lint, typy i zależności: `npm run lint`, `npx astro check`, `npm run depcruise`
-- [x] 4.2 Testy i build: `npm test`, `npm run build`
+- [x] 4.1 Lint, typy i zależności: `npm run lint`, `npx astro check`, `npm run depcruise` — 27d07893
+- [x] 4.2 Testy i build: `npm test`, `npm run build` — 27d07893
 
 #### Manual
 
 - [x] 4.3 Wyniki w `stryker-results.md` zgadzają się z wierszami w §5a
-- [ ] 4.4 Użytkownik zdecydował o pushu i PR-ze
+- [x] 4.4 Użytkownik zdecydował o pushu i PR-ze

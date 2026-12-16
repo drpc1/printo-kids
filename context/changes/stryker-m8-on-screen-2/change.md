@@ -1,7 +1,7 @@
 ---
 change_id: stryker-m8-on-screen-2
 title: Stryker dla kolejnych kart na ekranie (S-71)
-status: implementing
+status: impl_reviewed
 created: 2026-12-15
 updated: 2026-12-16
 archived_at: null
