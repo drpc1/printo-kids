@@ -478,15 +478,15 @@ Kratka i przeszkody rysują się raz na kartę (`useMemo`). Droga i postać prze
 
 #### Automated
 
-- [x] 1.1 Testy reguł przechodzą: `npm test`
-- [x] 1.2 Lint przechodzi: `npm run lint`
-- [x] 1.3 Typy przechodzą: `npx astro check`
-- [x] 1.4 Reguły zależności przechodzą: `npm run depcruise`
+- [x] 1.1 Testy reguł przechodzą: `npm test` — 992fae83
+- [x] 1.2 Lint przechodzi: `npm run lint` — 992fae83
+- [x] 1.3 Typy przechodzą: `npx astro check` — 992fae83
+- [x] 1.4 Reguły zależności przechodzą: `npm run depcruise` — 992fae83
 - [ ] 1.5 PR fazy: `ci`, `smoke` i `e2e` zielone
 
 #### Manual
 
-- [x] 1.6 `/10x-impl-review` fazy 1 bez otwartych uwag przed PR
+- [x] 1.6 `/10x-impl-review` fazy 1 bez otwartych uwag przed PR — 992fae83
 
 ### Phase 2: Widok gry i strona
 
