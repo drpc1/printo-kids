@@ -609,7 +609,7 @@ void describe("cards from the engine", () => {
     }
   });
 
-  void test("every \"n →\" command fits the number palette 1–9", () => {
+  void test('every "n →" command fits the number palette 1–9', () => {
     // A run on a grid of n cells has at most n − 1 steps; a larger grid would need numbers the palette does not have.
     for (const level of CODING_LEVELS.filter((candidate) => candidate.grouped)) {
       assert.ok(Math.max(level.cols, level.rows) - 1 <= CODING_MAX_COUNT, level.id);
