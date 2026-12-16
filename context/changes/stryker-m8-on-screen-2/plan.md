@@ -244,29 +244,29 @@ Brak.
 
 #### Automated
 
-- [x] 1.1 Zakres przechodzi pierwszy przebieg i daje wynik: `npm run mutate:on-screen-clock`
-- [x] 1.2 Testy zakresu przechodzą
-- [x] 1.3 Cały zestaw przechodzi: `npm test`
-- [x] 1.4 Lint przechodzi: `npm run lint`
+- [x] 1.1 Zakres przechodzi pierwszy przebieg i daje wynik: `npm run mutate:on-screen-clock` — 457f5d8a
+- [x] 1.2 Testy zakresu przechodzą — 457f5d8a
+- [x] 1.3 Cały zestaw przechodzi: `npm test` — 457f5d8a
+- [x] 1.4 Lint przechodzi: `npm run lint` — 457f5d8a
 
 #### Manual
 
-- [x] 1.5 Każdy ocalały mutant w wynikach ma decyzję (asercja albo jedno zdanie uzasadnienia)
-- [x] 1.6 Dopisane testy zepsute break-checkiem czerwienią się
+- [x] 1.5 Każdy ocalały mutant w wynikach ma decyzję (asercja albo jedno zdanie uzasadnienia) — 457f5d8a
+- [x] 1.6 Dopisane testy zepsute break-checkiem czerwienią się — 457f5d8a
 
 ### Phase 2: Zakres `on-screen-number-maze`
 
 #### Automated
 
-- [ ] 2.1 Przebieg Strykera kończy się wynikiem: `npm run mutate:on-screen-number-maze`
-- [ ] 2.2 Testy gry przechodzą
-- [ ] 2.3 Cały zestaw przechodzi: `npm test`
-- [ ] 2.4 Lint przechodzi: `npm run lint`
+- [x] 2.1 Przebieg Strykera kończy się wynikiem: `npm run mutate:on-screen-number-maze`
+- [x] 2.2 Testy gry przechodzą
+- [x] 2.3 Cały zestaw przechodzi: `npm test`
+- [x] 2.4 Lint przechodzi: `npm run lint`
 
 #### Manual
 
-- [ ] 2.5 Każdy ocalały mutant ma decyzję w wynikach
-- [ ] 2.6 Dopisane testy przechodzą break-check
+- [x] 2.5 Każdy ocalały mutant ma decyzję w wynikach
+- [x] 2.6 Dopisane testy przechodzą break-check
 
 ### Phase 3: Zakres `on-screen-math-crossword`
 
