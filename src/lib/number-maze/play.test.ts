@@ -162,6 +162,18 @@ void describe("the cells a leading finger crosses", () => {
     assert.deepEqual(along([-0.5, 0.5], [1.5, 0.5]), [0, 1]);
   });
 
+  void test("a long slanted line crosses the cells in the order the line meets their borders, in all four directions", () => {
+    assert.deepEqual(along([0.2, 0.1], [3.8, 2.9]), [0, 1, 6, 7, 12, 13]);
+    assert.deepEqual(along([3.8, 2.9], [0.2, 0.1]), [13, 12, 7, 6, 1, 0]);
+    assert.deepEqual(along([0.2, 2.9], [3.8, 0.1]), [10, 11, 6, 7, 2, 3]);
+    assert.deepEqual(along([3.8, 0.1], [0.2, 2.9]), [3, 2, 7, 6, 11, 10]);
+  });
+
+  void test("cells above and below the board are left out", () => {
+    assert.deepEqual(along([2.5, -1.5], [2.5, 1.5]), [2, 7]);
+    assert.deepEqual(along([2.5, 3.5], [2.5, 6.5]), [17, 22]);
+  });
+
   void test("tapping the crossed cells one by one leads the path over a fast finger", () => {
     // The card's path runs 0 → 1 → 2 → 3 → 4 along the top row; one sample jumps from cell 0 to cell 3.
     const state = along([0.5, 0.5], [3.5, 0.5]).reduce(
@@ -201,6 +213,27 @@ void describe("the tap with slack", () => {
     assert.equal(tapTarget(state, CARD, at(1.4)), 7);
     assert.equal(tapTarget(state, CARD, at(1.6)), 12);
     assert.equal(tapCell(state, CARD, 12), state, "the cell under the point is not next to the end");
+  });
+
+  void test("the slack never leads to a cell of the path: the nearest free cell wins even when the path cell is nearer", () => {
+    // Cell 2 (2, 0) is diagonal to the end 6; the path cell 1 is nearest its point, but only free cells are added.
+    assert.equal(tapTarget(at6(), CARD, { col: 2.1, row: 0.8 }), 7);
+  });
+
+  void test("a point exactly 1.5 cells from the end's centre still reaches", () => {
+    assert.equal(tapTarget(startPlay(CARD), CARD, { col: 2, row: 0.5 }), 1);
+  });
+
+  void test("a tie goes to the first free cell", () => {
+    // The corner between cells 7 and 11 below-right of the end 6 is as near one as the other: down (11) comes first.
+    assert.equal(tapTarget(at6(), CARD, { col: 2, row: 2 }), 11);
+  });
+
+  void test("a point just off the left, top or bottom edge, out of the slack, is no cell and never a cell of another row", () => {
+    // Left of the board in row 1 is not cell 4 of the row above, the end of this path.
+    assert.equal(tapTarget(walked([0, 1, 2, 3, 4]), CARD, { col: -0.5, row: 1.2 }), null);
+    assert.equal(tapTarget(startPlay(CARD), CARD, { col: 3.5, row: -0.5 }), null);
+    assert.equal(tapTarget(startPlay(CARD), CARD, { col: 3.5, row: 5.5 }), null);
   });
 
   void test("a point on a cell of the path is that cell, even within the slack: the cut is exact", () => {
@@ -311,6 +344,13 @@ void describe("checking", () => {
     assert.deepEqual(wrongTail(state), [5, 10, 15, 20, 21, 22, 23, 24]);
     assert.deepEqual(state.path, TRAP_PATH, "the path stays");
     assert.equal(playInProgress(state), true);
+  });
+
+  void test("a first step off the card's path frames the cell after the start and the whole rest is the tail", () => {
+    const path = [0, 5, 10, 15, 20, 21, 22, 23, 24];
+    const state = checkPlay(walked(path), CARD);
+    assert.equal(state.wrongFrom, 5);
+    assert.deepEqual(wrongTail(state), path.slice(1));
   });
 
   void test("a shortcut over the card's own cells frames the first cell out of turn", () => {
