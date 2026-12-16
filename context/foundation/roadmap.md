@@ -246,10 +246,10 @@ Brak. Strona sudoku, generator z jedynym rozwiązaniem, kształty i postacie ju�
 - **PRD refs:** US-50, FR-061
 - **Prerequisites:** S-62 (obwódka wybranego obrazka), S-64 (paleta i pasek liczb)
 - **Parallel with:** S-67, S-70
-- **Blockers:** makieta trybu Zapisz
+- **Blockers:** —
 - **Unknowns:**
-  - Co pokazuje złe sprawdzenie w Zapisz (złe pola, pierwsze złe pole albo postać idąca po strzałkach dziecka) i jak wpisać „n →” na Poziomie 4 (PRD Open Questions 30). — Owner: user. Block: yes (makieta).
-- **Risk:** Poziom 4 (kratka 10×10, ok. 9 pól odpowiedzi) na telefonie może potrzebować dwóch rzędów pól. Sprawdzenie jest proste: pól jest tyle, ile kroków jedynej najkrótszej drogi, więc każda dobra droga w polach to ta droga.
+  - ~~Co pokazuje złe sprawdzenie w Zapisz (złe pola, pierwsze złe pole albo postać idąca po strzałkach dziecka) i jak wpisać „n →” na Poziomie 4 (PRD Open Questions 30).~~ Rozstrzygnięte 2026-12-15 po makiecie: postać idzie po strzałkach dziecka i staje przed przeszkodą, ramka na polu, na którym stanęła; na Poziomie 4 dwie palety (liczby 1–9 i strzałki); zaznaczenie przechodzi na następne puste pole (`context/changes/coding-on-screen/mockup-decisions.md`).
+- **Risk:** Poziom 4 (kratka 10×10, 5–13 pól odpowiedzi) z dwiema paletami: na telefonie 360 px w pionie mieści się (kratka 32–34 px, pole 53–56 px), w poziomie przy 9 i więcej polach panel trzeba przewinąć w makiecie; układ w poziomie rozwiązuje plan. Chodzenie postaci po strzałkach to nowa animacja z blokadą pól na czas chodzenia. Sprawdzenie jest proste: pól jest tyle, ile kroków jedynej najkrótszej drogi, więc każda dobra droga w polach to ta droga.
 - **Status:** proposed
 
 ### S-69: „Labirynt liczbowy” na ekranie
@@ -308,7 +308,7 @@ Issues na GitHubie z etykietą `roadmap-slice` idą za „At a glance” i „Do
 | S-65       | shadows-on-screen            | „Cienie” na ekranie                  | no                    | Po S-61                                                                                                              |
 | S-66       | interactive-tag              | Tag „Interaktywna” i „Jak to działa” | yes                   | Run `/10x-new interactive-tag`; PRD FR-059 gotowe                                                                    |
 | S-67       | clock-connect-on-screen      | Zegar na ekranie: tryb Połącz        | no                    | Zrobione; zarchiwizowane 2026-12-15; GitHub 620                                                                      |
-| S-68       | coding-on-screen             | Kodowanie na ekranie                 | no                    | Po makiecie trybu Zapisz (Open Questions 30); GitHub 621                                                             |
+| S-68       | coding-on-screen             | Kodowanie na ekranie                 | yes                   | Makieta rozstrzygnięta 2026-12-15 (US-50); `/10x-research coding-on-screen`; GitHub 621                              |
 | S-69       | number-maze-on-screen        | Labirynt liczbowy na ekranie         | no                    | Zrobione; `/10x-archive number-maze-on-screen` po sprawdzeniu na stagingu; GitHub 622                                |
 | S-70       | math-crossword-on-screen     | Krzyżówka matematyczna na ekranie    | yes                   | Makieta rozstrzygnięta 2026-12-14 (US-52); `/10x-research math-crossword-on-screen`; GitHub 623                      |
 | S-71       | stryker-m8-on-screen-2       | Stryker dla gry na ekranie, część 2  | no                    | Po S-67–S-70; GitHub 625; wzór S-59: `context/archive/2026-12-07-stryker-m8-on-screen/`                              |
