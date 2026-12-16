@@ -66,6 +66,8 @@ void describe("fitBoard", () => {
     near(FRAME.board.y, (560 - FRAME.board.height) / 2);
     const wide = fitBoard({ width: 700, height: 300 }, 1);
     assert.deepEqual(wide, { x: 200, y: 0, width: 300, height: 300 });
+    assert.deepEqual(fitBoard({ width: 700, height: 300 }, 2), { x: 50, y: 0, width: 600, height: 300 });
+    assert.deepEqual(fitBoard({ width: 300, height: 400 }, 0.5), { x: 50, y: 0, width: 200, height: 400 });
   });
 });
 
