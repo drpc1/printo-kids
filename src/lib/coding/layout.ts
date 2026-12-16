@@ -1,4 +1,4 @@
-import { groupSteps, type CodingCard, type Dir, type TargetKind } from "./card.ts";
+import { codingCommands, type CodingCard, type Dir, type TargetKind } from "./card.ts";
 import { codingLevelById } from "./levels.ts";
 import { CODING_SHEET } from "./sheet.ts";
 
@@ -73,7 +73,7 @@ export function layoutCodingSheet(card: CodingCard, instructionBoxHeight: number
   const areaWidth = sheet.pageWidth - 2 * sheet.inset;
   const areaHeight = sheet.pageHeight - sheet.inset - areaTop;
 
-  const commands: [number, Dir][] = level.grouped ? groupSteps(card.path) : card.path.map((dir) => [1, dir]);
+  const commands = codingCommands(card);
   const boxWidth = level.grouped ? sheet.groupBox.width : sheet.box[level.id];
   const boxHeight = level.grouped ? sheet.groupBox.height : sheet.box[level.id];
   const perRow = Math.max(1, Math.floor((areaWidth + sheet.boxGap) / (boxWidth + sheet.boxGap)));
