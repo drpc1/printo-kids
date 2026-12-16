@@ -32,6 +32,7 @@
     "mutate:coding": "stryker run stryker/coding.config.json",
     "mutate:shadows": "stryker run stryker/shadows.config.json",
     "mutate:on-screen-shadows": "stryker run stryker/on-screen-shadows.config.json",
+    "mutate:on-screen-clock": "stryker run stryker/on-screen-clock.config.json",
     "mutate:size-order": "stryker run stryker/size-order.config.json",
     "mutate:on-screen-size-order": "stryker run stryker/on-screen-size-order.config.json",
     "mutate:number-maze": "stryker run stryker/number-maze.config.json",

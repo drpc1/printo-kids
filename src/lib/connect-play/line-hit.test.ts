@@ -47,4 +47,22 @@ void describe("nearestLinkedFrom", () => {
     // Just past the picture end, within the radius of the end dot.
     assert.equal(nearestLinkedFrom([2], { x: -5, y: 5 }, GEOMETRY), 0);
   });
+
+  void test("a tap exactly at the radius still finds the line", () => {
+    assert.equal(nearestLinkedFrom([0], { x: 50, y: 5 + 8 }, GEOMETRY), 0);
+  });
+
+  void test("a steep line whose picture column is not at x 0 is found along its whole length", () => {
+    // Columns at x 20 and 120: picture 0 (20, 5) to shadow row 9 (120, 95); (70, 50) is its middle.
+    const shifted: LineHitGeometry = { fromX: 20, toX: 120, rowCenter: (row) => row * 10 + 5, radius: 8 };
+    assert.equal(nearestLinkedFrom([9], { x: 70, y: 50 }, shifted), 0);
+    assert.equal(nearestLinkedFrom([9], { x: 45, y: 27.5 }, shifted), 0);
+    assert.equal(nearestLinkedFrom([9], { x: 70, y: 70 }, shifted), null);
+  });
+
+  void test("a line of zero length is found by a tap near its dot", () => {
+    const flat: LineHitGeometry = { fromX: 50, toX: 50, rowCenter: (row) => row * 10 + 5, radius: 8 };
+    assert.equal(nearestLinkedFrom([0], { x: 50, y: 5 + 3 }, flat), 0);
+    assert.equal(nearestLinkedFrom([0], { x: 50, y: 5 + 9 }, flat), null);
+  });
 });
