@@ -507,15 +507,15 @@ Kratka i przeszkody rysują się raz na kartę (`useMemo`). Droga i postać prze
 
 #### Automated
 
-- [x] 3.1 Testy przechodzą: `npm test`
-- [x] 3.2 Lint, typy i zależności: `npm run lint`, `npx astro check`, `npm run depcruise`
-- [x] 3.3 E2E przepływu przechodzi
+- [x] 3.1 Testy przechodzą: `npm test` — 7a027e40
+- [x] 3.2 Lint, typy i zależności: `npm run lint`, `npx astro check`, `npm run depcruise` — 7a027e40
+- [x] 3.3 E2E przepływu przechodzi — 7a027e40
 - [ ] 3.4 PR fazy: `ci`, `smoke` i `e2e` zielone
 
 #### Manual
 
-- [x] 3.5 `/10x-impl-review` fazy 3 bez otwartych uwag przed PR
-- [x] 3.6 W przeglądarce: przejście po złej drodze, po dobrej i z ograniczonym ruchem
+- [x] 3.5 `/10x-impl-review` fazy 3 bez otwartych uwag przed PR — 7a027e40
+- [x] 3.6 W przeglądarce: przejście po złej drodze, po dobrej i z ograniczonym ruchem — 7a027e40
 
 ### Phase 4: Układ i porządki
 
