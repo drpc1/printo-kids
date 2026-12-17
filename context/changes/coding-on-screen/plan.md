@@ -482,7 +482,7 @@ Kratka i przeszkody rysują się raz na kartę (`useMemo`). Droga i postać prze
 - [x] 1.2 Lint przechodzi: `npm run lint` — 992fae83
 - [x] 1.3 Typy przechodzą: `npx astro check` — 992fae83
 - [x] 1.4 Reguły zależności przechodzą: `npm run depcruise` — 992fae83
-- [ ] 1.5 PR fazy: `ci`, `smoke` i `e2e` zielone
+- [x] 1.5 PR fazy: `ci`, `smoke` i `e2e` zielone — b27d2d19
 
 #### Manual
 
@@ -492,16 +492,16 @@ Kratka i przeszkody rysują się raz na kartę (`useMemo`). Droga i postać prze
 
 #### Automated
 
-- [ ] 2.1 Testy przechodzą: `npm test`
-- [ ] 2.2 Lint, typy i zależności: `npm run lint`, `npx astro check`, `npm run depcruise`
-- [ ] 2.3 Build: `npm run build`
-- [ ] 2.4 E2E przepływu, karty, katalogu i „Jak to działa” przechodzą
+- [x] 2.1 Testy przechodzą: `npm test` — 6da6565e
+- [x] 2.2 Lint, typy i zależności: `npm run lint`, `npx astro check`, `npm run depcruise` — 6da6565e
+- [x] 2.3 Build: `npm run build` — 6da6565e
+- [x] 2.4 E2E przepływu, karty, katalogu i „Jak to działa” przechodzą — 6da6565e
 - [ ] 2.5 PR fazy: `ci`, `smoke` i `e2e` zielone
 
 #### Manual
 
-- [ ] 2.6 `/10x-impl-review` fazy 2 bez otwartych uwag przed PR
-- [ ] 2.7 Zrzut widoku gry w przeglądarce: Zapisz Poziom 4 ze złym sprawdzeniem (droga, ramka), Wykonaj z pochwałą
+- [x] 2.6 `/10x-impl-review` fazy 2 bez otwartych uwag przed PR — 6da6565e
+- [x] 2.7 Zrzut widoku gry w przeglądarce: Zapisz Poziom 4 ze złym sprawdzeniem (droga, ramka), Wykonaj z pochwałą — 6da6565e
 
 ### Phase 3: Przejście postaci
 

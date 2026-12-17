@@ -129,6 +129,7 @@ void describe("cards on screen", () => {
       cardsOnScreen().map((kind) => kind.title),
       [
         "Cienie",
+        "Kodowanie",
         "Krzyżówka matematyczna",
         "Kto ma więcej",
         "Który nie pasuje",

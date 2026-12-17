@@ -2,6 +2,7 @@ import { useState } from "react";
 import { CardPage } from "@/components/CardPage";
 import { CharacterChoiceControl } from "@/components/CharacterChoiceControl";
 import { CodingModeChoice } from "@/components/CodingModeChoice";
+import { CodingPlay } from "@/components/CodingPlay";
 import { CodingSheet } from "@/components/CodingSheet";
 import { LevelChoice } from "@/components/LevelChoice";
 import { useCardPage } from "@/hooks/useCardPage";
@@ -25,12 +26,14 @@ import {
  * two settings come from `useCardSettings` and every change is remembered at once. Each of them changes the grid or the
  * task, so with a card shown every change draws a new card; so does a profile switch that changed one of them. The
  * card has no "Pokaż rozwiązanie", colors or category: the answer can be checked by following the arrows with a finger.
+ * "Rozwiąż na ekranie" opens the game view on the card shown (PRD US-50).
  */
 export default function CodingGenerator() {
   const { visit, bar, favorite } = useCardPage();
   const { profiles, activeId, ask, waitingForChild } = visit;
   const [levelOpen, setLevelOpen] = useState(false);
   const [modeOpen, setModeOpen] = useState(false);
+  const [playing, setPlaying] = useState(false);
   const [sheet, setSheet] = useState<SheetState<CodingCard>>({ kind: "idle", failure: null });
   const memory = useCardSettings("kodowanie", visit, handleProfileSwitch);
   const { level: levelId, mode: modeId } = memory.settings;
@@ -94,44 +97,62 @@ export default function CodingGenerator() {
   );
 
   return (
-    <CardPage
-      profiles={profiles}
-      activeId={activeId}
-      ask={ask}
-      waitingForChild={waitingForChild}
-      barCharacter={bar.character}
-      corner={memory.corner}
-      newProfileCards={memory.newProfileCards}
-      note={memory.note ?? favorite.note}
-      sheetShown={view.kind !== "idle"}
-      generateFailed={view.failure !== null}
-      failedText={
-        view.failure === null ? undefined : failureReason(view.failure, { levelLabel: codingLevelById(levelId).label })
-      }
-      onGenerate={handleGenerate}
-      printDisabled={view.kind !== "showing"}
-      printedBefore={view.printed}
-      onRegenerate={handleGenerate}
-      onPrinted={() => {
-        setSheet(markPrinted);
-      }}
-      controls={
-        <>
-          {characterControl}
-          {levelControl}
-          {modeControl}
-        </>
-      }
-      sheet={
-        view.verified !== null ? (
-          <CodingSheet
-            card={view.verified.card}
-            cardKey={view.verified.key}
-            characterId={bar.character}
-            characterSrc={bar.characterSrc}
-          />
-        ) : null
-      }
-    />
+    <>
+      <CardPage
+        profiles={profiles}
+        activeId={activeId}
+        ask={ask}
+        waitingForChild={waitingForChild}
+        barCharacter={bar.character}
+        corner={memory.corner}
+        newProfileCards={memory.newProfileCards}
+        note={memory.note ?? favorite.note}
+        sheetShown={view.kind !== "idle"}
+        generateFailed={view.failure !== null}
+        failedText={
+          view.failure === null
+            ? undefined
+            : failureReason(view.failure, { levelLabel: codingLevelById(levelId).label })
+        }
+        onGenerate={handleGenerate}
+        printDisabled={view.kind !== "showing"}
+        printedBefore={view.printed}
+        onRegenerate={handleGenerate}
+        onPrinted={() => {
+          setSheet(markPrinted);
+        }}
+        onPlay={() => {
+          setPlaying(true);
+        }}
+        playDisabled={view.kind !== "showing" || waitingForChild}
+        controls={
+          <>
+            {characterControl}
+            {levelControl}
+            {modeControl}
+          </>
+        }
+        sheet={
+          view.verified !== null ? (
+            <CodingSheet
+              card={view.verified.card}
+              cardKey={view.verified.key}
+              characterId={bar.character}
+              characterSrc={bar.characterSrc}
+            />
+          ) : null
+        }
+      />
+      {playing ? (
+        <CodingPlay
+          card={view.kind === "showing" && view.verified !== null ? view.verified.card : null}
+          characterSrc={bar.characterSrc}
+          onNewCard={handleGenerate}
+          onClose={() => {
+            setPlaying(false);
+          }}
+        />
+      ) : null}
+    </>
   );
 }
