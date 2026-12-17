@@ -521,6 +521,7 @@ test("the skill chips narrow the catalog, keep a card under both its skills and 
 // The on-screen tag is not a skill: it marks the cards with a game view, and its own switch keeps only those.
 const ON_SCREEN_CARDS = [
   "Cienie",
+  "Kodowanie",
   "Krzyżówka matematyczna",
   "Kto ma więcej",
   "Który nie pasuje",
@@ -574,7 +575,7 @@ test("the Interaktywna tag marks the cards with a game view and the Interaktywne
   // It combines with a skill chip.
   await group.getByRole("button", { name: "Logika" }).click();
   const logic = await shown();
-  expect(sorted(logic)).toEqual(["Który nie pasuje", "Sekwencje", "Sudoku"]);
+  expect(sorted(logic)).toEqual(["Kodowanie", "Który nie pasuje", "Sekwencje", "Sudoku"]);
   expect(logic).not.toContain("Labirynt");
   expect(logic).not.toContain("Nonogram");
 

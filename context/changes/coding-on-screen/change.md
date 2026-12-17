@@ -3,7 +3,7 @@ change_id: coding-on-screen
 title: Kodowanie na ekranie (S-68)
 status: impl_reviewed
 created: 2026-12-15
-updated: 2026-12-16
+updated: 2026-12-17
 archived_at: null
 ---
 
