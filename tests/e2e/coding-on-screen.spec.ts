@@ -2,12 +2,15 @@
 // The "Kodowanie" game view: "Rozwiąż na ekranie" opens the shown card on the whole screen with the character on the
 // start. Zapisz: the child puts arrows into the fields under the grid like symbols in sudoku (a stamp, or a field, then
 // an arrow, after which the selection moves on to the next empty field); the example fields are given; on Poziom 4 a
-// field takes a number and an arrow and is full only with both. ✓ waits for full fields; a wrong check frames one field
-// and leaves the character where the child's arrows led it, a change of a field takes the frame and the walk off, a
-// right check shows the praise and "Nowa karta". Wykonaj: the child taps the picture the arrows lead to; a wrong one is
-// framed, the right one is praised. The keyboard writes arrows (Zapisz) or moves the pick (Wykonaj). The arrow leaves at
-// once on empty fields and asks "Gra trwa. Wyjść?" during a game. The view has no text but "Start" on the board without
-// a character and the leave dialog. The walk in time is phase 3, the layout on phones and tablets phase 4.
+// field takes a number and an arrow and is full only with both. ✓ waits for full fields; after a check the character
+// walks the child's arrows step by step (phase 3: one step every 320 ms, the field of its step ringed, the fields, the
+// palette and ✓ resting); a wrong check then frames one field and leaves the character where the arrows led it, a
+// change of a field takes the frame and the walk off, a right check shows the praise and "Nowa karta" only once the
+// character has arrived. With reduced motion the end of the walk shows at once. Wykonaj: the child taps the picture the
+// arrows lead to; a wrong one is framed, to the right one the character walks and then it is praised. The keyboard
+// writes arrows (Zapisz) or moves the pick (Wykonaj). The arrow leaves at once on empty fields and asks "Gra trwa.
+// Wyjść?" during a game. The view has no text but "Start" on the board without a character and the leave dialog. The
+// layout on phones and tablets is phase 4.
 import { expect, test, type Locator, type Page } from "@playwright/test";
 
 test.beforeEach(({ page: _page }, testInfo) => {
@@ -30,6 +33,8 @@ const ARROW_LABELS: Record<Dir, string> = {
 };
 const ARROW_KEYS: Record<Dir, string> = { R: "ArrowRight", L: "ArrowLeft", U: "ArrowUp", D: "ArrowDown" };
 const DELTA: Record<Dir, readonly [number, number]> = { R: [1, 0], L: [-1, 0], U: [0, -1], D: [0, 1] };
+/** A walk takes one step every 320 ms; the longest (Poziom 4, 24 steps) is under 9 s. */
+const WALK_TIMEOUT = 15_000;
 
 async function choose(page: Page, bar: string, option: string, shown: string): Promise<void> {
   await page.getByRole("button", { name: new RegExp(`^${bar}:`) }).click();
@@ -85,6 +90,16 @@ function tool(page: Page, name: string): Locator {
 
 function check(page: Page): Locator {
   return game(page).getByRole("button", { name: "Sprawdź" });
+}
+
+function praise(page: Page): Locator {
+  return game(page).locator("[data-praise]");
+}
+
+/** Waits until the character has walked the whole check. */
+async function walkDone(page: Page): Promise<void> {
+  await expect(game(page)).toHaveAttribute("data-walk-done", "", { timeout: WALK_TIMEOUT });
+  await expect(game(page)).not.toHaveAttribute("data-walking");
 }
 
 /** The card's commands, one per field, read from the board. The view never shows them. */
@@ -270,6 +285,7 @@ test("✓ waits for full fields; a wrong check frames a field, a change takes it
   await tool(page, ARROW_LABELS[wrongDir]).click();
   await expect(check(page)).toBeEnabled();
   await check(page).click();
+  await walkDone(page);
 
   // Only the changed field is framed; the character stands where the arrows led it; no praise.
   await expect(game(page).locator("[data-field][data-wrong]")).toHaveCount(1);
@@ -289,7 +305,8 @@ test("✓ waits for full fields; a wrong check frames a field, a change takes it
   await expect(walker(page)).toHaveAttribute("data-cell", start ?? "");
 
   await check(page).click();
-  await expect(game(page).locator("[data-praise]")).toBeAttached();
+  await walkDone(page);
+  await expect(praise(page)).toBeAttached();
   await expect(game(page).locator("[data-wrong-tail]")).toHaveCount(0);
   const next = game(page).getByRole("button", { name: "Nowa karta" });
   await expect(next).toBeVisible();
@@ -331,8 +348,103 @@ test("Wykonaj: every field is given, a wrong picture is framed, the right one is
 
   await target(page, goal).click();
   await check(page).click();
-  await expect(game(page).locator("[data-praise]")).toBeAttached();
+  await walkDone(page);
+  await expect(praise(page)).toBeAttached();
   await expect(walker(page)).toHaveAttribute("data-cell", (await target(page, goal).getAttribute("data-cell")) ?? "");
+});
+
+test("the walk: after ✓ the character walks step by step while the view rests; the frame or the praise come at the end", async ({
+  page,
+}) => {
+  await generate(page);
+  await openGame(page);
+  const answer = await readAnswer(page);
+  const start = (await walker(page).getAttribute("data-cell")) ?? "";
+  const flag = await endOfArrows(page);
+  const first = await firstChildField(page);
+  const last = answer.length - 1;
+  const wrongDir = (["R", "L", "U", "D"] as const).find((dir) => dir !== answer[last].dir) ?? "R";
+  await writeArrows(page, [...answer.slice(first, -1).map((command) => command.dir), wrongDir]);
+  const view = game(page);
+
+  // A wrong check: the character sets off from the start, the field of its step is ringed.
+  await check(page).click();
+  await expect(view).toHaveAttribute("data-walking");
+  await expect(view).not.toHaveAttribute("data-walk-done");
+  await expect(view.locator("[data-field][data-current]")).toHaveCount(1);
+  await expect(walker(page)).not.toHaveAttribute("data-cell", start);
+  // While it walks there is no frame, ✓ and the palette are off, and a field takes no tap.
+  await expect(view.locator("[data-wrong-mark]")).toHaveCount(0);
+  await expect(check(page)).toBeDisabled();
+  await expect(tool(page, ARROW_LABELS.R)).toBeDisabled();
+  await field(page, first).click({ force: true });
+  await expect(field(page, first)).not.toHaveAttribute("data-selected");
+  await expect(view).toHaveAttribute("data-walking");
+
+  // At the end the frame is on the changed field and the ring is gone.
+  await walkDone(page);
+  await expect(field(page, last)).toHaveAttribute("data-wrong");
+  await expect(view.locator("[data-wrong-mark]")).toHaveCount(1);
+  await expect(view.locator("[data-field][data-current]")).toHaveCount(0);
+  await expect(praise(page)).toHaveCount(0);
+
+  // A right check: no praise on the way, the praise once the character stands on the flag.
+  await field(page, last).click();
+  await tool(page, ARROW_LABELS[answer[last].dir]).click();
+  await expect(walker(page)).toHaveAttribute("data-cell", start);
+  await check(page).click();
+  await expect(view).toHaveAttribute("data-walking");
+  await expect(praise(page)).toHaveCount(0);
+  await expect(view.getByRole("button", { name: "Nowa karta" })).toHaveCount(0);
+  await walkDone(page);
+  await expect(walker(page)).toHaveAttribute("data-cell", flag);
+  await expect(praise(page)).toBeAttached();
+});
+
+test("with reduced motion the end of the walk shows at once", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await generate(page);
+  await openGame(page);
+  const answer = await readAnswer(page);
+  const flag = await endOfArrows(page);
+  const first = await firstChildField(page);
+  // Records whether the view is ever marked as walking.
+  await game(page).evaluate((view) => {
+    view.setAttribute("data-test-walked", "no");
+    new MutationObserver(() => {
+      if (view.hasAttribute("data-walking")) {
+        view.setAttribute("data-test-walked", "yes");
+      }
+    }).observe(view, { attributes: true, attributeFilter: ["data-walking"] });
+  });
+
+  await writeArrows(
+    page,
+    answer.slice(first).map((command) => command.dir),
+  );
+  await check(page).click();
+  await expect(game(page)).toHaveAttribute("data-walk-done");
+  await expect(walker(page)).toHaveAttribute("data-cell", flag);
+  await expect(praise(page)).toBeAttached();
+  await expect(game(page)).toHaveAttribute("data-test-walked", "no");
+  await expect(game(page)).not.toHaveAttribute("data-walking");
+});
+
+test("Wykonaj: after a right pick the character walks to the picture, then the praise comes", async ({ page }) => {
+  await generate(page, { wykonaj: true });
+  await openGame(page);
+  const goal = await goalPicture(page);
+  const start = (await walker(page).getAttribute("data-cell")) ?? "";
+  const goalCell = (await target(page, goal).getAttribute("data-cell")) ?? "";
+
+  await target(page, goal).click();
+  await check(page).click();
+  await expect(game(page)).toHaveAttribute("data-walking");
+  await expect(walker(page)).not.toHaveAttribute("data-cell", start);
+  await expect(praise(page)).toHaveCount(0);
+  await walkDone(page);
+  await expect(walker(page)).toHaveAttribute("data-cell", goalCell);
+  await expect(praise(page)).toBeAttached();
 });
 
 test("the keyboard in Zapisz: arrows write, digits on Poziom 1 do nothing, Backspace clears, Enter checks", async ({
@@ -363,6 +475,7 @@ test("the keyboard in Zapisz: arrows write, digits on Poziom 1 do nothing, Backs
   }
   await expect(field(page, answer.length - 1)).toHaveAttribute("data-dir", answer[answer.length - 1].dir);
   await view.press("Enter");
+  await walkDone(page);
   await expect(view.getByRole("button", { name: "Nowa karta" })).toBeVisible();
   // Enter on a solved card lays out the next one.
   await view.press("Enter");
@@ -383,7 +496,8 @@ test("the keyboard in Wykonaj: arrows move the pick through the pictures, Enter 
   }
   await expect(target(page, goal)).toHaveAttribute("data-picked");
   await view.press("Enter");
-  await expect(game(page).locator("[data-praise]")).toBeAttached();
+  await walkDone(page);
+  await expect(praise(page)).toBeAttached();
 });
 
 test("leaving: the arrow leaves empty fields at once; during a game the arrow and Back ask first", async ({ page }) => {
