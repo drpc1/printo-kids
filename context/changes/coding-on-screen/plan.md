@@ -523,10 +523,10 @@ Kratka i przeszkody rysują się raz na kartę (`useMemo`). Droga i postać prze
 
 #### Automated
 
-- [x] 4.1 E2E układu przechodzi na projektach CI
+- [x] 4.1 E2E układu przechodzi na projektach CI — 8d0fcefd
 - [ ] 4.2 Pełne `ci`, `smoke` i `e2e` zielone na PR do `main`
 
 #### Manual
 
-- [x] 4.3 `/10x-impl-review` fazy 4 bez otwartych uwag przed PR
+- [x] 4.3 `/10x-impl-review` fazy 4 bez otwartych uwag przed PR — 8d0fcefd
 - [ ] 4.4 Użytkowniczka sprawdza grę na stagingu na telefonie (Poziomy 3 i 4, oba tryby, pion i poziom)
