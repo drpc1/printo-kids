@@ -1,10 +1,11 @@
 import { useState, type CSSProperties, type KeyboardEvent, type ReactNode } from "react";
 import { Check, Eraser } from "lucide-react";
 import { Arrow } from "@/components/CodingDrawings";
-import { CodingPlayBoard, codingBoardAspect } from "@/components/CodingPlayBoard";
+import { CodingPlayBoard } from "@/components/CodingPlayBoard";
 import { PaletteButton, RoundButton } from "@/components/PlayControls";
 import { GAME_KEYS, PlayShell } from "@/components/PlayShell";
 import { useWalkReplay } from "@/hooks/useWalkReplay";
+import { useWideBoardAspect } from "@/hooks/useWideBoardAspect";
 import { codingKey, type CodingCard, type Dir } from "@/lib/coding/card";
 import { codingLevelById } from "@/lib/coding/levels";
 import {
@@ -36,6 +37,15 @@ const NUMBERS = Array.from({ length: CODING_MAX_COUNT }, (_, index) => index + 1
 /** Font size of a palette number in its 100-unit button. */
 const NUMBER_SIZE = 56;
 const NUMBER_BASELINE_SHIFT = 0.36;
+/** The rows of numbers upright: 1–5 and 6–9. */
+const NUMBER_ROWS = [NUMBERS.slice(0, 5), NUMBERS.slice(5)];
+/**
+ * Poziom 4 has 14 tools, so its palette buttons are smaller than the 56 px of every other palette, but at least 44 px
+ * (decision 2026-12-16): upright three rows (1–5, 6–9, the arrows with the eraser) by the screen's height; sideways one
+ * grid three buttons wide (the numbers 3 × 3, then the arrows, the eraser and ✓), as narrow as the 44 px floor allows
+ * on a phone, so the board keeps the width.
+ */
+const GROUPED_TOOL = "size-[clamp(44px,6.5vh,56px)] play-wide:size-[clamp(44px,9vh,56px)]";
 
 /**
  * The game view of a "Kodowanie" card (PRD US-50, Business Logic "Karty na ekranie"): the grid with the character on
@@ -75,6 +85,9 @@ export function CodingPlay({
   // The new game's state has no check, so a new card also stops the walk.
   const replay = useWalkReplay(state?.check ?? null);
   const { walking, done } = replay;
+  const [controls, setControls] = useState<HTMLDivElement | null>(null);
+  // Sideways the board takes the whole middle between the side columns and lays its fields out in it.
+  const boardAspect = useWideBoardAspect(controls, 1);
 
   if (card === null || state === null) {
     // The shell stays mounted so it leaves its history entry; it renders nothing.
@@ -127,6 +140,8 @@ export function CodingPlay({
     update((current) => pressKey(current, playCard, key));
   }
 
+  const grouped = level.grouped && playCard.mode === "zapisz";
+
   function toolButton(tool: CodingTool, label: string, symbol: number, glyph: ReactNode): ReactNode {
     return (
       <PaletteButton
@@ -139,62 +154,98 @@ export function CodingPlay({
         onPress={() => {
           update((current) => tapTool(current, playCard, tool));
         }}
+        className={cn(grouped && GROUPED_TOOL)}
       >
         {glyph}
       </PaletteButton>
     );
   }
 
-  const palette =
-    playCard.mode === "zapisz" ? (
-      <div
-        style={{ "--tools": ARROW_TOOLS.length + 1 } as CSSProperties}
-        className={cn("flex flex-col items-center gap-2")}
+  function checkButton(className?: string): ReactNode {
+    return (
+      <RoundButton
+        label="Sprawdź"
+        onPress={() => {
+          update((current) => checkPlay(current, playCard));
+        }}
+        disabled={walking || !canCheck(playState, playCard)}
+        className={className}
       >
-        {level.grouped ? (
-          <div data-numbers="" className={cn("flex flex-wrap justify-center gap-2")}>
-            {NUMBERS.map((count) =>
-              toolButton(
-                { kind: "count", count },
-                String(count),
-                count,
-                <svg viewBox="0 0 100 100" aria-hidden className={cn("size-full")}>
-                  <text
-                    x={50}
-                    y={50 + NUMBER_SIZE * NUMBER_BASELINE_SHIFT}
-                    fill="var(--foreground)"
-                    fontFamily="ui-sans-serif, system-ui, sans-serif"
-                    fontSize={NUMBER_SIZE}
-                    fontWeight="bold"
-                    textAnchor="middle"
-                  >
-                    {count}
-                  </text>
-                </svg>,
-              ),
-            )}
-          </div>
-        ) : null}
-        <div data-arrows="" className={cn("flex flex-wrap justify-center gap-2")}>
-          {ARROW_TOOLS.map(({ dir, label }, index) =>
-            toolButton(
-              { kind: "dir", dir },
-              label,
-              index,
-              <svg viewBox="-4 -4 8 8" aria-hidden className={cn("size-3/5")}>
-                <Arrow cx={0} cy={0} length={6.4} dir={dir} color="var(--foreground)" strokeWidth={1.3} />
-              </svg>,
-            ),
-          )}
-          {toolButton(
-            { kind: "eraser" },
-            "Gumka",
-            ARROW_TOOLS.length,
-            <Eraser aria-hidden className={cn("text-foreground size-3/5")} />,
-          )}
+        <Check aria-hidden className={cn("size-1/2")} />
+      </RoundButton>
+    );
+  }
+
+  const numberRows = NUMBER_ROWS.map((row, index) => (
+    <div key={index} data-numbers="" className={cn("play-wide:contents flex justify-center gap-1.5")}>
+      {row.map((count) =>
+        toolButton(
+          { kind: "count", count },
+          String(count),
+          count,
+          <svg viewBox="0 0 100 100" aria-hidden className={cn("size-full")}>
+            <text
+              x={50}
+              y={50 + NUMBER_SIZE * NUMBER_BASELINE_SHIFT}
+              fill="var(--foreground)"
+              fontFamily="ui-sans-serif, system-ui, sans-serif"
+              fontSize={NUMBER_SIZE}
+              fontWeight="bold"
+              textAnchor="middle"
+            >
+              {count}
+            </text>
+          </svg>,
+        ),
+      )}
+    </div>
+  ));
+  const arrowTools = [
+    ...ARROW_TOOLS.map(({ dir, label }, index) =>
+      toolButton(
+        { kind: "dir", dir },
+        label,
+        index,
+        <svg viewBox="-4 -4 8 8" aria-hidden className={cn("size-3/5")}>
+          <Arrow cx={0} cy={0} length={6.4} dir={dir} color="var(--foreground)" strokeWidth={1.3} />
+        </svg>,
+      ),
+    ),
+    toolButton(
+      { kind: "eraser" },
+      "Gumka",
+      ARROW_TOOLS.length,
+      <Eraser aria-hidden className={cn("text-foreground size-3/5")} />,
+    ),
+  ];
+
+  // The element passed as `controls` is always there (hidden in Wykonaj), so the wide board can measure the column.
+  const palette =
+    playCard.mode === "wykonaj" ? (
+      <div ref={setControls} className={cn("hidden")} />
+    ) : grouped ? (
+      // Upright three rows; sideways the rows dissolve into one grid three buttons wide, with ✓ in its last place.
+      <div ref={setControls} className={cn("play-wide:grid play-wide:grid-cols-3 flex flex-col items-center gap-1.5")}>
+        {numberRows}
+        <div data-arrows="" className={cn("play-wide:contents flex justify-center gap-1.5")}>
+          {arrowTools}
+          {checkButton(cn("hidden play-wide:flex play-wide:size-[clamp(44px,9vh,56px)]"))}
         </div>
       </div>
-    ) : null;
+    ) : (
+      // Upright one row; sideways two columns, so the board keeps the width, with the eraser alone in the middle.
+      <div
+        ref={setControls}
+        data-arrows=""
+        style={{ "--tools": ARROW_TOOLS.length + 1 } as CSSProperties}
+        className={cn(
+          "flex flex-wrap justify-center gap-2",
+          "play-wide:grid play-wide:grid-cols-2 play-wide:[&>:last-child]:col-span-2 play-wide:[&>:last-child]:justify-self-center",
+        )}
+      >
+        {arrowTools}
+      </div>
+    );
 
   return (
     <PlayShell
@@ -212,7 +263,7 @@ export function CodingPlay({
       onClose={onClose}
       onNext={onNewCard}
       onGameKey={handleKeyDown}
-      boardAspect={codingBoardAspect(playCard)}
+      boardAspect={boardAspect}
       board={
         <CodingPlayBoard
           card={playCard}
@@ -232,17 +283,7 @@ export function CodingPlay({
         />
       }
       controls={palette}
-      action={
-        <RoundButton
-          label="Sprawdź"
-          onPress={() => {
-            update((current) => checkPlay(current, playCard));
-          }}
-          disabled={walking || !canCheck(playState, playCard)}
-        >
-          <Check aria-hidden className={cn("size-1/2")} />
-        </RoundButton>
-      }
+      action={checkButton(cn(grouped && "play-wide:hidden"))}
     />
   );
 }

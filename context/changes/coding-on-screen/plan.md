@@ -431,6 +431,8 @@ W `prd-index.md` wiersz „Karty na ekranie” ma Kodowanie i Labirynt liczbowy 
 
 **Implementation Note**: Po zielonym PR fazy 4 S-68 ma status `done`; archiwizacja zmiany następuje po sprawdzeniu na stagingu.
 
+**Addendum (2026-12-17, przegląd fazy 4, F1)**: Karta Poziomu 4 z 15 lub więcej polami (`maxAnswers` 18) nie mieści pól 44 px na telefonie 360 px, w pionie ani w poziomie. Dla takich kart próg pola wynosi co najmniej 40 px; nic się nie przewija, a kratka zostaje ≥ 24 px. Zmierzono 40,5 px przy 780×360 i 41 px w pionie przy 18 polach. Takie karty są rzadkie: w 80 losowaniach przy 780×360 było od 5 do 13 pól. Generator i druk zostają bez zmian. Test układu stosuje ten próg (`CROWDED_FIELDS`, `MIN_CROWDED_FIELD`).
+
 ---
 
 ## Testing Strategy
@@ -510,7 +512,7 @@ Kratka i przeszkody rysują się raz na kartę (`useMemo`). Droga i postać prze
 - [x] 3.1 Testy przechodzą: `npm test` — 7a027e40
 - [x] 3.2 Lint, typy i zależności: `npm run lint`, `npx astro check`, `npm run depcruise` — 7a027e40
 - [x] 3.3 E2E przepływu przechodzi — 7a027e40
-- [ ] 3.4 PR fazy: `ci`, `smoke` i `e2e` zielone
+- [x] 3.4 PR fazy: `ci`, `smoke` i `e2e` zielone — 67e9665d
 
 #### Manual
 
@@ -521,10 +523,10 @@ Kratka i przeszkody rysują się raz na kartę (`useMemo`). Droga i postać prze
 
 #### Automated
 
-- [ ] 4.1 E2E układu przechodzi na projektach CI
+- [x] 4.1 E2E układu przechodzi na projektach CI — 8d0fcefd
 - [ ] 4.2 Pełne `ci`, `smoke` i `e2e` zielone na PR do `main`
 
 #### Manual
 
-- [ ] 4.3 `/10x-impl-review` fazy 4 bez otwartych uwag przed PR
+- [x] 4.3 `/10x-impl-review` fazy 4 bez otwartych uwag przed PR — 8d0fcefd
 - [ ] 4.4 Użytkowniczka sprawdza grę na stagingu na telefonie (Poziomy 3 i 4, oba tryby, pion i poziom)

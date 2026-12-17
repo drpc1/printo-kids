@@ -201,6 +201,8 @@ export function PlayShell({
             {board}
             {praise ? <Praise characterSrc={characterSrc} /> : null}
           </div>
+          {/* `useWideBoardAspect` (the "Kodowanie" game) finds this column as the parent of `controls` and the view as
+              the column's parent: keep `controls` a direct child here and this column a direct child of the view. */}
           <div
             className={cn(
               "play-wide:col-start-3 play-wide:max-w-full play-wide:self-center play-wide:justify-self-center flex flex-col items-center justify-center gap-3",
