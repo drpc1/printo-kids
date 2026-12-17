@@ -10,7 +10,7 @@
 // arrows lead to; a wrong one is framed, to the right one the character walks and then it is praised. The keyboard
 // writes arrows (Zapisz) or moves the pick (Wykonaj). The arrow leaves at once on empty fields and asks "Gra trwa.
 // Wyjść?" during a game. The view has no text but "Start" on the board without a character and the leave dialog. The
-// layout on phones and tablets is phase 4.
+// layout on phones and tablets is in coding-on-screen-layout.spec.ts.
 import { expect, test, type Locator, type Page } from "@playwright/test";
 
 test.beforeEach(({ page: _page }, testInfo) => {

@@ -2,7 +2,8 @@ import { cn } from "@/lib/utils";
 
 /**
  * A palette button of a game view (symbol or eraser). `used` marks a symbol whose count is spent: the button shows
- * a hollow dashed slot and the parent disables it. The size follows the number of tools (`--tools`) set by the parent.
+ * a hollow dashed slot and the parent disables it. The size follows the number of tools (`--tools`) set by the parent;
+ * `className` (merged with `cn()`) lets a card with more tools set another size (Poziom 4 of "Kodowanie").
  */
 export function PaletteButton({
   label,
@@ -11,6 +12,7 @@ export function PaletteButton({
   used,
   disabled,
   onPress,
+  className,
   children,
 }: {
   label: string;
@@ -24,6 +26,7 @@ export function PaletteButton({
   used: boolean;
   disabled: boolean;
   onPress: () => void;
+  className?: string;
   children: React.ReactNode;
 }) {
   return (
@@ -41,6 +44,7 @@ export function PaletteButton({
         "focus-visible:ring-ring/50 focus-visible:ring-[3px] disabled:opacity-40",
         active && "border-primary ring-primary/40 scale-105 ring-4",
         used && "border-dashed bg-transparent disabled:opacity-100 [&>*]:opacity-25",
+        className,
       )}
     >
       {children}

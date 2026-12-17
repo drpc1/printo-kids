@@ -3,7 +3,7 @@ project: PrintoKids
 version: 1
 status: draft
 created: 2026-09-27
-updated: 2026-12-16
+updated: 2026-12-17
 prd_version: 9
 main_goal: quality
 top_blocker: decisions
@@ -51,7 +51,7 @@ Rodzic przedszkolaka wyczerpał darmowe karty o właściwej skali trudności, a 
 | S-65 | shadows-on-screen            | Dziecko łączy stuknięciem obrazek z jego cieniem i sprawdza ✓                                                                        | S-61                     | US-48, FR-058                  | done        |
 | S-66 | interactive-tag              | Rodzic widzi w katalogu tag „Interaktywna” i chip „Interaktywne” oraz czyta o grze na ekranie w „Jak to działa”                      | S-56                     | FR-059                         | done        |
 | S-67 | clock-connect-on-screen      | Dziecko łączy dwoma stuknięciami tarczę zegara z zegarem cyfrowym tej samej godziny (tryb Połącz) i sprawdza ✓                       | S-65                     | US-49, FR-060                  | done        |
-| S-68 | coding-on-screen             | Dziecko wstawia strzałki drogi w pola (Zapisz) albo stuka obrazek, do którego doszło (Wykonaj), i sprawdza ✓                         | S-62, S-64               | US-50, FR-061                  | in-progress |
+| S-68 | coding-on-screen             | Dziecko wstawia strzałki drogi w pola (Zapisz) albo stuka obrazek, do którego doszło (Wykonaj), i sprawdza ✓                         | S-62, S-64               | US-50, FR-061                  | done        |
 | S-69 | number-maze-on-screen        | Dziecko prowadzi drogę stuknięciami kolejnych sąsiednich kratek od startu do mety i sprawdza ✓                                       | S-65                     | US-51, FR-062                  | done        |
 | S-70 | math-crossword-on-screen     | Dziecko wpisuje liczby w puste pola krzyżówki klawiaturą cyfr i sprawdza ✓                                                           | S-56                     | US-52, FR-063                  | done        |
 | S-59 | stryker-m8-on-screen         | Zespół ma logikę gry na ekranie (sudoku i pięć kart) sprawdzoną mutacjami Strykera na zakresie z ryzykiem                            | S-56, S-57, S-61 … S-65  | FR-053 … FR-058                | done        |
@@ -250,7 +250,7 @@ Brak. Strona sudoku, generator z jedynym rozwiązaniem, kształty i postacie ju�
 - **Unknowns:**
   - ~~Co pokazuje złe sprawdzenie w Zapisz (złe pola, pierwsze złe pole albo postać idąca po strzałkach dziecka) i jak wpisać „n →” na Poziomie 4 (PRD Open Questions 30).~~ Rozstrzygnięte 2026-12-15 po makiecie: postać idzie po strzałkach dziecka i staje przed przeszkodą, ramka na polu, na którym stanęła; na Poziomie 4 dwie palety (liczby 1–9 i strzałki); zaznaczenie przechodzi na następne puste pole (`context/changes/coding-on-screen/mockup-decisions.md`).
 - **Risk:** Poziom 4 (kratka 10×10, 5–13 pól odpowiedzi) z dwiema paletami: na telefonie 360 px w pionie mieści się (kratka 32–34 px, pole 53–56 px), w poziomie przy 9 i więcej polach panel trzeba przewinąć w makiecie; układ w poziomie rozwiązuje plan. Chodzenie postaci po strzałkach to nowa animacja z blokadą pól na czas chodzenia. Sprawdzenie jest proste: pól jest tyle, ile kroków jedynej najkrótszej drogi, więc każda dobra droga w polach to ta droga.
-- **Status:** in-progress
+- **Status:** done
 
 ### S-69: „Labirynt liczbowy” na ekranie
 
@@ -308,7 +308,7 @@ Issues na GitHubie z etykietą `roadmap-slice` idą za „At a glance” i „Do
 | S-65       | shadows-on-screen            | „Cienie” na ekranie                  | no                    | Po S-61                                                                                                              |
 | S-66       | interactive-tag              | Tag „Interaktywna” i „Jak to działa” | yes                   | Run `/10x-new interactive-tag`; PRD FR-059 gotowe                                                                    |
 | S-67       | clock-connect-on-screen      | Zegar na ekranie: tryb Połącz        | no                    | Zrobione; zarchiwizowane 2026-12-15; GitHub 620                                                                      |
-| S-68       | coding-on-screen             | Kodowanie na ekranie                 | yes                   | Makieta rozstrzygnięta 2026-12-15 (US-50); `/10x-research coding-on-screen`; GitHub 621                              |
+| S-68       | coding-on-screen             | Kodowanie na ekranie                 | no                    | Zrobione; `/10x-archive coding-on-screen` po sprawdzeniu na stagingu; GitHub 621                                     |
 | S-69       | number-maze-on-screen        | Labirynt liczbowy na ekranie         | no                    | Zrobione; `/10x-archive number-maze-on-screen` po sprawdzeniu na stagingu; GitHub 622                                |
 | S-70       | math-crossword-on-screen     | Krzyżówka matematyczna na ekranie    | yes                   | Makieta rozstrzygnięta 2026-12-14 (US-52); `/10x-research math-crossword-on-screen`; GitHub 623                      |
 | S-71       | stryker-m8-on-screen-2       | Stryker dla gry na ekranie, część 2  | no                    | Po S-67–S-70; GitHub 625; wzór S-59: `context/archive/2026-12-07-stryker-m8-on-screen/`                              |
