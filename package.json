@@ -38,6 +38,7 @@
     "mutate:on-screen-size-order": "stryker run stryker/on-screen-size-order.config.json",
     "mutate:number-maze": "stryker run stryker/number-maze.config.json",
     "mutate:on-screen-number-maze": "stryker run stryker/on-screen-number-maze.config.json",
+    "mutate:on-screen-coding": "stryker run stryker/on-screen-coding.config.json",
     "mutate:card-layouts": "stryker run stryker/card-layouts.config.json",
     "mutate:card-contract": "stryker run stryker/card-contract.config.json",
     "thumbnails": "node --experimental-strip-types scripts/build-thumbnails.mjs",

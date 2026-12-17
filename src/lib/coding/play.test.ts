@@ -258,6 +258,24 @@ void describe("the stamp", () => {
       assert.equal(tapTool(long, LONG, number(count)), long, `number ${count}`);
     }
   });
+
+  void test("the largest number, 9, is on the palette: a stamp, and a key", () => {
+    const long = startPlay(LONG);
+    assert.ok(sameTool(tapTool(long, LONG, number(9)).tool, number(9)));
+    assert.deepEqual(pressKey(long, LONG, "9").fields[2], { count: 9, dir: null });
+  });
+
+  void test("a palette tap on the stamp's own entry turns it off, on any other entry moves the stamp there", () => {
+    const stamps = [arrow("R"), arrow("L"), number(3), number(4), ERASER];
+    for (const first of stamps) {
+      const on = tapTool(startPlay(LONG), LONG, first);
+      assert.ok(sameTool(on.tool, first));
+      assert.equal(tapTool(on, LONG, first).tool, null, "the same entry again turns the stamp off");
+      for (const second of stamps.filter((other) => !sameTool(other, first))) {
+        assert.ok(sameTool(tapTool(on, LONG, second).tool, second), `from ${first.kind} to ${second.kind}`);
+      }
+    }
+  });
 });
 
 void describe("field, then symbol", () => {
@@ -366,6 +384,15 @@ void describe("the keyboard in Zapisz", () => {
     assert.equal(pressKey(empty, LONG, "Backspace"), empty, "nothing to clear: the examples stay");
   });
 
+  void test("Backspace clears the selected field, not the last one holding something", () => {
+    let state = keys(startPlay(LONG), LONG, "3", "ArrowLeft", "4", "ArrowDown");
+    state = tapField(state, LONG, 2);
+    state = pressKey(state, LONG, "Backspace");
+    assert.deepEqual(state.fields[2], { count: null, dir: null });
+    assert.deepEqual(state.fields[3], { count: 4, dir: "D" }, "the later field keeps what the child put there");
+    assert.equal(state.selected, 2);
+  });
+
   void test("Enter checks a full board and does nothing before", () => {
     const partial = keys(startPlay(CORRIDOR), CORRIDOR, "ArrowRight");
     assert.equal(pressKey(partial, CORRIDOR, "Enter"), partial);
@@ -389,6 +416,31 @@ void describe("the keyboard in Wykonaj", () => {
     }
     state = keys(state, FOLLOW, "ArrowRight", "Enter");
     assert.equal(state.solved, true);
+  });
+});
+
+void describe("the keyboard in Wykonaj, more closely", () => {
+  void test("the first arrow of any direction picks the first picture, whichever way it points", () => {
+    for (const key of ["ArrowRight", "ArrowDown", "ArrowLeft", "ArrowUp"]) {
+      assert.equal(pressKey(startPlay(FOLLOW), FOLLOW, key).pick, 0, key);
+    }
+  });
+
+  void test("right and down move on, left and up move back, one picture at a time", () => {
+    const middle = tapPicture(startPlay(FOLLOW), FOLLOW, 1);
+    assert.deepEqual(
+      ["ArrowRight", "ArrowDown", "ArrowLeft", "ArrowUp"].map((key) => pressKey(middle, FOLLOW, key).pick),
+      [2, 2, 0, 0],
+    );
+  });
+
+  void test("a key that is not an arrow leaves the pick where it is, picked or not", () => {
+    const none = startPlay(FOLLOW);
+    const middle = tapPicture(none, FOLLOW, 1);
+    for (const key of ["x", "Tab", "1", "Backspace", " "]) {
+      assert.equal(pressKey(none, FOLLOW, key), none, `key "${key}" with no pick`);
+      assert.equal(pressKey(middle, FOLLOW, key), middle, `key "${key}" with a pick`);
+    }
   });
 });
 
