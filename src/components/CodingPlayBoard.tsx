@@ -1,6 +1,7 @@
 import { useMemo, type ReactNode } from "react";
 import { Arrow, CentredText, Flag, Picture, StartMarker } from "@/components/CodingDrawings";
 import { WrongCellMark } from "@/components/WrongCellMark";
+import type { WalkReplay } from "@/hooks/useWalkReplay";
 import { codingCommands, codingKey, type Cell, type CodingCard } from "@/lib/coding/card";
 import { codingLevelById, type CodingLevel } from "@/lib/coding/levels";
 import { codingAnswer, isGivenField, type CodingPlayState } from "@/lib/coding/play";
@@ -154,10 +155,12 @@ function BoardGrid({ card, level }: { card: CodingCard; level: CodingLevel }) {
  * the answer boxes on paper. Example fields (and every field in Wykonaj) are grey and given; an empty part of a field
  * has a dashed frame; the selected field has a ring in the accent colour.
  *
- * After a check the character stands on the last cell it reached and the cells it walked are joined by a thick line
- * in the accent colour, burgundy from the first step off the card's path; the framed field (or the wrong picture) has
- * the burgundy frame. The right way is never shown. The board has no text to read but "Start" without a character,
- * which is part of the card.
+ * After a check the character walks the check's cells step by step (`replay`, see `useWalkReplay`): it stands on the
+ * last cell shown and the cells it walked are joined by a thick line in the accent colour, burgundy from the first step
+ * off the card's path; the field whose step it has just made has the accent ring. Once the walk is over the framed
+ * field (or the wrong picture) has the burgundy frame, and a character stopped before an obstacle or the edge shakes.
+ * The right way is never shown. While it walks the fields and pictures take no taps. The board has no text to read but
+ * "Start" without a character, which is part of the card.
  *
  * Each field and picture is a button for assistive technology and carries data attributes for the end-to-end tests;
  * `data-answer` on the board is the card's commands, which the view never shows. The board is one SVG that scales to
@@ -166,12 +169,15 @@ function BoardGrid({ card, level }: { card: CodingCard; level: CodingLevel }) {
 export function CodingPlayBoard({
   card,
   state,
+  replay,
   characterSrc,
   onField,
   onPicture,
 }: {
   card: CodingCard;
   state: CodingPlayState;
+  /** How much of the check's walk is seen. */
+  replay: WalkReplay;
   /** The character in the start cell; `null` for "Brak" (the "Start" circle). */
   characterSrc: string | null;
   onField: (index: number) => void;
@@ -183,13 +189,17 @@ export function CodingPlayBoard({
   const { px } = layout;
   const grid = useMemo(() => <BoardGrid card={card} level={level} />, [card, level]);
   const check = state.check;
-  const walked = check?.cells ?? [card.start];
+  const { shown, walking, done } = replay;
+  const walked = check === null ? [card.start] : check.cells.slice(0, shown + 1);
   const walker = walked[walked.length - 1];
   const wrongFromStep = check?.mode === "zapisz" ? check.wrongFromStep : null;
   const goodCells = wrongFromStep === null ? walked : walked.slice(0, wrongFromStep + 1);
   const tailCells = wrongFromStep === null ? [] : walked.slice(wrongFromStep);
-  const framedField = check?.mode === "zapisz" ? check.framedField : null;
-  const wrongPick = check?.mode === "wykonaj" ? check.wrongPick : null;
+  const framedField = done && check?.mode === "zapisz" ? check.framedField : null;
+  const wrongPick = done && check?.mode === "wykonaj" ? check.wrongPick : null;
+  // The field whose step the character has just made.
+  const currentField = walking && check?.mode === "zapisz" && shown > 0 ? check.stepField[shown - 1] : null;
+  const blocked = done && check?.mode === "zapisz" && check.stop.kind === "blocked";
   const walkerCentre = centre(walker);
   const goalCentre = centre(card.goal);
 
@@ -265,7 +275,16 @@ export function CodingPlayBoard({
           />
         );
       })}
-      <g data-walker="" data-cell={`${walker[0]},${walker[1]}`} pointerEvents="none">
+      <g
+        data-walker=""
+        data-cell={`${walker[0]},${walker[1]}`}
+        data-blocked={blocked || undefined}
+        pointerEvents="none"
+        className={cn(
+          blocked &&
+            "[transform-origin:center] animate-[play-shake_0.4s_ease-in-out_2] [transform-box:fill-box] motion-reduce:animate-none",
+        )}
+      >
         <StartMarker
           x={walkerCentre.x}
           y={walkerCentre.y}
@@ -280,6 +299,9 @@ export function CodingPlayBoard({
         const place = layout.fields[index];
         const given = isGivenField(card, index);
         const selected = state.selected === index;
+        const current = currentField === index;
+        // While the character walks only the field of its step has the ring.
+        const ringed = walking ? current : selected;
         const wrong = framedField === index;
         const ink = given ? "var(--muted-foreground)" : "var(--foreground)";
         const side = place.height;
@@ -304,19 +326,20 @@ export function CodingPlayBoard({
             role="button"
             aria-label={`Pole ${index + 1}`}
             aria-pressed={selected}
-            aria-disabled={given || undefined}
+            aria-disabled={given || walking || undefined}
             data-field={index}
             data-given={given || undefined}
             data-selected={selected || undefined}
+            data-current={current || undefined}
             data-count={field.count ?? undefined}
             data-dir={field.dir ?? undefined}
             data-wrong={wrong || undefined}
             onClick={() => {
               onField(index);
             }}
-            className={cn(!given && "cursor-pointer")}
+            className={cn(!given && !walking && "cursor-pointer")}
           >
-            {selected ? (
+            {ringed ? (
               <rect
                 x={place.x - (SELECTED_OFFSET_PX + SELECTED_STROKE_PX / 2) * px}
                 y={place.y - (SELECTED_OFFSET_PX + SELECTED_STROKE_PX / 2) * px}
@@ -388,10 +411,11 @@ export function CodingPlayBoard({
           data-cell={`${target.cell[0]},${target.cell[1]}`}
           data-picked={state.pick === index || undefined}
           data-wrong={wrongPick === index || undefined}
+          aria-disabled={walking || undefined}
           onClick={() => {
             onPicture(index);
           }}
-          className={cn("cursor-pointer")}
+          className={cn(!walking && "cursor-pointer")}
         >
           <rect x={target.cell[0] * CELL} y={target.cell[1] * CELL} width={CELL} height={CELL} fill="transparent" />
         </g>
