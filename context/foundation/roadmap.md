@@ -3,7 +3,7 @@ project: PrintoKids
 version: 1
 status: draft
 created: 2026-09-27
-updated: 2026-12-17
+updated: 2026-12-18
 prd_version: 9
 main_goal: quality
 top_blocker: decisions
@@ -56,7 +56,7 @@ Rodzic przedszkolaka wyczerpał darmowe karty o właściwej skali trudności, a 
 | S-70 | math-crossword-on-screen     | Dziecko wpisuje liczby w puste pola krzyżówki klawiaturą cyfr i sprawdza ✓                                                           | S-56                     | US-52, FR-063                  | done        |
 | S-59 | stryker-m8-on-screen         | Zespół ma logikę gry na ekranie (sudoku i pięć kart) sprawdzoną mutacjami Strykera na zakresie z ryzykiem                            | S-56, S-57, S-61 … S-65  | FR-053 … FR-058                | done        |
 | S-71 | stryker-m8-on-screen-2       | Zespół ma logikę gry na ekranie czterech kolejnych kart sprawdzoną mutacjami Strykera na zakresie z ryzykiem                         | S-67 … S-70              | FR-060 … FR-063                | in-progress |
-| S-60 | test-plan-m8                 | Zespół ma test-plan.md zgodny ze stanem po M-8                                                                                       | S-56 … S-59, S-61 … S-71 | US-43 … US-52, FR-053 … FR-063 | proposed    |
+| S-60 | test-plan-m8                 | Zespół ma test-plan.md zgodny ze stanem po M-8                                                                                       | S-56 … S-59, S-61 … S-71 | US-43 … US-52, FR-053 … FR-063 | planning    |
 
 ## Streams
 
@@ -163,7 +163,7 @@ Brak. Strona sudoku, generator z jedynym rozwiązaniem, kształty i postacie ju�
 - **Blockers:** —
 - **Unknowns:** —
 - **Risk:** Ostatni kawałek kamienia: opisuje to, co zbudowały i sprawdziły poprzednie.
-- **Status:** proposed
+- **Status:** planning
 
 ### S-61: „Kto ma więcej” na ekranie
 
