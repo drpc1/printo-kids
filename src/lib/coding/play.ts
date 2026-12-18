@@ -1,6 +1,5 @@
 import { codingCommands, walk, type Cell, type CodingCard, type Dir } from "./card.ts";
 import { codingLevelById } from "./levels.ts";
-import { isFree, step } from "./search.ts";
 
 /**
  * The rules of a coding card solved on screen (PRD US-50, Business Logic "Karty na ekranie"). Pure functions over an
@@ -8,9 +7,10 @@ import { isFree, step } from "./search.ts";
  *
  * Zapisz: the child fills the answer boxes (fields) under the grid with arrows, on Poziom 4 with "n →" commands of a
  * number and an arrow, like symbols in sudoku (a stamp, or a field, then a symbol). The example fields are given. The
- * check walks the character along the child's steps and stops it before an obstacle or the edge of the grid. Only
- * fields equal to the card's commands solve the card: on Poziom 4 a longer way to the goal with the same number of
- * fields is wrong (the instruction asks for the shortest way; decision 2026-12-16).
+ * check does not move the character: it compares every field with the card's command and marks every field that
+ * differs (`wrong`), so the child sees all of them at once. Only fields equal to the card's commands solve the card: on
+ * Poziom 4 a longer way to the goal with the same number of fields is wrong (the instruction asks for the shortest way;
+ * decision 2026-12-16).
  *
  * Wykonaj: every field is given; the child picks the picture the arrows lead to, as in "Który nie pasuje".
  */
@@ -30,21 +30,11 @@ export type CodingTool =
   | { readonly kind: "count"; readonly count: number }
   | { readonly kind: "eraser" };
 
-/** Why the character stopped: before an obstacle or the edge on the step of `field`, or after the last field. */
-export type CodingStop = { readonly kind: "blocked"; readonly field: number } | { readonly kind: "end" };
-
-/** The result of a Zapisz check: the whole walk at once, so the view can replay it without the rules knowing time. */
+/** The result of a Zapisz check. The character stays on the start; the wrong fields are `CodingPlayState.wrong`. */
 export interface CodingWriteCheck {
   readonly mode: "zapisz";
-  /** The start, then the cell after every step the character made. */
+  /** Only the start: the character does not walk in Zapisz. */
   readonly cells: readonly Cell[];
-  /** The field of every step the character made (`cells[k]` → `cells[k + 1]`). */
-  readonly stepField: readonly number[];
-  readonly stop: CodingStop;
-  /** The first step made off the card's path (another direction, or past its end); `null` when every step is on it. */
-  readonly wrongFromStep: number | null;
-  /** The framed field: the field of the step that could not be made, else the first field unlike the card's command. */
-  readonly framedField: number | null;
 }
 
 /** The result of a Wykonaj check. */
@@ -67,6 +57,11 @@ export interface CodingPlayState {
   readonly tool: CodingTool | null;
   /** Wykonaj: the picked picture, an index in `card.targets`. */
   readonly pick: number | null;
+  /**
+   * Zapisz: the child fields that differed from the card's command at the last check, minus those changed since (the
+   * others keep their mark while the child corrects).
+   */
+  readonly wrong: readonly number[];
   /** True until a check and again after any change of a field or the pick: the check button waits for a change. */
   readonly dirty: boolean;
   readonly solved: boolean;
@@ -148,7 +143,7 @@ function setField(state: CodingPlayState, card: CodingCard, index: number, field
   }
   const fields = [...state.fields];
   fields[index] = field;
-  return { ...state, fields, dirty: true, check: null };
+  return { ...state, fields, wrong: state.wrong.filter((mark) => mark !== index), dirty: true, check: null };
 }
 
 /** Moves the pick. A solved card or an unchanged pick leave the state as it is. */
@@ -173,6 +168,7 @@ export function startPlay(card: CodingCard): CodingPlayState {
     selected: null,
     tool: null,
     pick: null,
+    wrong: [],
     dirty: true,
     solved: false,
     check: null,
@@ -206,20 +202,29 @@ function nextChildField(card: CodingCard, fields: readonly CodingField[], index:
   return null;
 }
 
+/** The first wrong field after `index` in reading order; `null` after the last one. */
+function nextWrongField(state: CodingPlayState, index: number): number | null {
+  return state.wrong.find((mark) => mark > index) ?? null;
+}
+
 /**
  * Puts the tool's part into a field once (field, then symbol). A field full after it hands the selection on to the next
  * field that is not full, or to none; a field still missing a part keeps it. A field that was full already is being
- * corrected: an arrow put into it hands the selection to the next child field even when that one is full, so after a
- * wrong check the child writes over the way from the framed field on without tapping each field (past the last one,
- * the next field that is not full); a number or the eraser keeps the selection. The stamp is off afterwards, so a stamp
- * and a selected field are never on at once.
+ * corrected: an arrow put into it hands the selection to the next wrong field of the last check (none left: the next
+ * field that is not full), so after a wrong check the child writes over the wrong fields without tapping each one and
+ * without touching the right ones. With no wrong field marked it goes to the next child field even when that one is
+ * full. A number or the eraser keeps the selection. The stamp is off afterwards, so a stamp and a selected field are
+ * never on at once.
  */
 function writeInto(state: CodingPlayState, card: CodingCard, index: number, tool: CodingTool): CodingPlayState {
   const corrected = isFieldFull(state.fields[index]);
   const written = setField(state, card, index, applyTool(card, state.fields[index], tool, false));
+  const marked = state.wrong.some((mark) => mark !== index);
   const selected = corrected
     ? tool.kind === "dir"
-      ? (nextChildField(card, written.fields, index) ?? nextEmptyField(written, card, index))
+      ? marked
+        ? (nextWrongField(state, index) ?? nextEmptyField(written, card, index))
+        : (nextChildField(card, written.fields, index) ?? nextEmptyField(written, card, index))
       : index
     : isFieldFull(written.fields[index])
       ? nextEmptyField(written, card, index)
@@ -334,80 +339,48 @@ export function canCheck(state: CodingPlayState, card: CodingCard): boolean {
   return card.mode === "zapisz" ? state.fields.every(isFieldFull) : state.pick !== null;
 }
 
-/** Walks the character along the fields from the start, step by step, until a step would leave the free cells. */
-function walkFields(
-  fields: readonly CodingField[],
+function checkWrite(
+  state: CodingPlayState,
   card: CodingCard,
-): Pick<CodingWriteCheck, "cells" | "stepField" | "stop"> {
-  const cells: Cell[] = [card.start];
-  const stepField: number[] = [];
-  for (const [index, { count, dir }] of fields.entries()) {
-    if (count === null || dir === null) {
-      continue;
-    }
-    for (let made = 0; made < count; made += 1) {
-      const next = step(cells[cells.length - 1], dir);
-      if (!isFree(card.blocked, next)) {
-        return { cells, stepField, stop: { kind: "blocked", field: index } };
-      }
-      cells.push(next);
-      stepField.push(index);
-    }
-  }
-  return { cells, stepField, stop: { kind: "end" } };
-}
-
-function checkWrite(state: CodingPlayState, card: CodingCard): { check: CodingWriteCheck; solved: boolean } {
+): { check: CodingWriteCheck; solved: boolean; wrong: readonly number[] } {
   const commands = codingCommands(card);
-  const unlike = state.fields.findIndex(
-    (field, index) => field.count !== commands[index]?.[0] || field.dir !== commands[index]?.[1],
+  const wrong = state.fields.flatMap((field, index) =>
+    field.count !== commands[index]?.[0] || field.dir !== commands[index]?.[1] ? [index] : [],
   );
-  const solved = state.fields.length === commands.length && unlike === -1;
-  const { cells, stepField, stop } = walkFields(state.fields, card);
-  const wrongStep = stepField.findIndex(
-    (field, made) => made >= card.path.length || state.fields[field].dir !== card.path[made],
-  );
-  const framedField = stop.kind === "blocked" ? stop.field : unlike === -1 ? null : unlike;
-  return {
-    check: {
-      mode: "zapisz",
-      cells,
-      stepField,
-      stop,
-      wrongFromStep: wrongStep === -1 ? null : wrongStep,
-      framedField,
-    },
-    solved,
-  };
+  const solved = state.fields.length === commands.length && wrong.length === 0;
+  return { check: { mode: "zapisz", cells: [card.start] }, solved, wrong };
 }
 
-function checkFollow(pick: number, card: CodingCard): { check: CodingFollowCheck; solved: boolean } {
+function checkFollow(
+  pick: number,
+  card: CodingCard,
+): { check: CodingFollowCheck; solved: boolean; wrong: readonly number[] } {
   const solved = card.targets[pick].isGoal;
   return {
     check: { mode: "wykonaj", cells: solved ? walk(card) : [card.start], wrongPick: solved ? null : pick },
     solved,
+    wrong: [],
   };
 }
 
 /**
- * Checks the answer. Zapisz: walks the child's steps (see `CodingWriteCheck`); fields equal to the card's commands
- * solve the card, reaching the goal by another way does not; a wrong check selects the framed field (and turns the
- * stamp off), so the child corrects from there. Wykonaj: the picture at the end of the path solves it.
+ * Checks the answer. Zapisz: every field unlike the card's command is marked wrong and the first of them is selected
+ * (the stamp goes off), so the child corrects from there; fields equal to the card's commands solve the card, reaching
+ * the goal by another way does not. Wykonaj: the picture at the end of the path solves it.
  * Not ready (see `canCheck`) → no change.
  */
 export function checkPlay(state: CodingPlayState, card: CodingCard): CodingPlayState {
   if (!canCheck(state, card)) {
     return state;
   }
-  const { check, solved } =
+  const { check, solved, wrong } =
     card.mode === "wykonaj" && state.pick !== null ? checkFollow(state.pick, card) : checkWrite(state, card);
-  if (!solved) {
-    const framed = check.mode === "zapisz" ? check.framedField : null;
-    return framed === null
-      ? { ...state, dirty: false, check }
-      : { ...state, dirty: false, check, selected: framed, tool: null };
+  if (solved) {
+    return { ...state, dirty: false, check, wrong: [], solved: true, selected: null, tool: null };
   }
-  return { ...state, dirty: false, check, solved: true, selected: null, tool: null };
+  return wrong.length === 0
+    ? { ...state, dirty: false, check, wrong }
+    : { ...state, dirty: false, check, wrong, selected: wrong[0], tool: null };
 }
 
 /**

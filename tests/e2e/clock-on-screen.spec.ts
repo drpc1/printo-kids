@@ -169,9 +169,10 @@ test("the eraser takes a line off from either end and where the middle of the li
   await openGame(page);
   const answer = await readAnswer(page);
   const eraser = game(page).getByRole("button", { name: "Gumka" });
-  await expect(eraser).toHaveAttribute("aria-pressed", "false");
+  await expect(eraser).toBeDisabled();
 
   await linkAll(page, [answer[0], answer[1], answer[2]]);
+  await expect(eraser).toBeEnabled();
   await eraser.click();
   await expect(eraser).toHaveAttribute("aria-pressed", "true");
 
@@ -188,10 +189,9 @@ test("the eraser takes a line off from either end and where the middle of the li
   expect(box).not.toBeNull();
   await page.mouse.click((box?.x ?? 0) + (box?.width ?? 0) / 2, (box?.y ?? 0) + (box?.height ?? 0) / 2);
   await expect(game(page).locator("[data-line]")).toHaveCount(0);
-  await expect(eraser).toHaveAttribute("aria-pressed", "true");
-
-  await eraser.click();
+  // The last line gone, the eraser is put down on its own and cannot be picked again.
   await expect(eraser).toHaveAttribute("aria-pressed", "false");
+  await expect(eraser).toBeDisabled();
   await expect(game(page).locator("[data-line-hit]")).toHaveCount(0);
 });
 

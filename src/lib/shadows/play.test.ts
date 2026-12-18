@@ -11,6 +11,7 @@ import {
   pressKey,
   startPlay,
   tapDot,
+  canErase,
   tapEraser,
   type ShadowsDot,
   type ShadowsPlayState,
@@ -190,10 +191,28 @@ void describe("checking", () => {
 void describe("the eraser", () => {
   void test("starts put down, a tap picks it and another puts it down, dropping a half-made line", () => {
     assert.equal(startPlay(CARD).eraser, false);
-    const picked = tapEraser(tapDot(startPlay(CARD), picture(0)));
+    const picked = tapEraser({ ...linked([1, null, null, null]), selected: picture(2) });
     assert.equal(picked.eraser, true);
     assert.equal(picked.selected, null);
     assert.equal(tapEraser(picked).eraser, false);
+  });
+
+  void test("with no line on the board the eraser cannot be picked", () => {
+    const empty = startPlay(CARD);
+    assert.equal(canErase(empty), false);
+    assert.equal(tapEraser(empty), empty);
+    assert.equal(canErase(linked([1, null, null, null])), true);
+  });
+
+  void test("taking off the last line puts the eraser down; a line left keeps it", () => {
+    const eraser = tapEraser(linked([1, null, 0, null]));
+    const one = tapDot(eraser, picture(0));
+    assert.equal(one.eraser, true, "a line is left");
+    const none = tapDot(one, picture(2));
+    assert.deepEqual(none.links, [null, null, null, null]);
+    assert.equal(none.eraser, false);
+    assert.equal(canErase(none), false);
+    assert.equal(tapEraser(none), none);
   });
 
   void test("with the eraser a tap on either end of a line takes the line off and keeps the eraser", () => {
@@ -207,7 +226,7 @@ void describe("the eraser", () => {
   });
 
   void test("with the eraser a dot without a line is not selected and the state stays as it is", () => {
-    const eraser = tapEraser(startPlay(CARD));
+    const eraser = tapEraser(linked([null, null, 0, null]));
     assert.equal(tapDot(eraser, picture(1)), eraser);
     assert.equal(tapDot(eraser, shadow(2)), eraser);
   });

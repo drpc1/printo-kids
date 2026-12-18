@@ -24,6 +24,8 @@ export function startPlay(card: ShadowsCard): ShadowsPlayState {
 /** The picture whose line ends at `dot`, or `null` when the dot has no line or is off the board. */
 export const linkedPicture = rules.linkedFrom;
 
+export const canErase = rules.canErase;
+
 export const tapEraser = rules.tapEraser;
 
 export const tapDot = rules.tapDot;
