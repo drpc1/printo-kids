@@ -479,6 +479,7 @@ Kratka i przeszkody rysują się raz na kartę (`useMemo`). Droga i postać prze
 - Research: `context/changes/coding-on-screen/research.md`
 - Decyzje z makiety: `context/changes/coding-on-screen/mockup-decisions.md`, makieta `context/changes/coding-on-screen/mockup.mts`
 - PRD: US-50, FR-061, Business Logic „Karty na ekranie”
+- Stryker (zakres `on-screen-coding`, PR 654): 85,39% → 89,09% po 6 nowych testach; wyniki w `context/changes/coding-on-screen/reviews/stryker-results.md`
 - Wzór: `context/archive/2026-12-14-number-maze-on-screen/plan.md`, `src/lib/sudoku/play.ts:60-91`, `src/components/ShadowsPlay.tsx`, `src/components/ShadowsGenerator.tsx:117-147`, `src/components/DigitKeypad.tsx:14-27`, `tests/e2e/number-maze-on-screen*.spec.ts`
 
 ## Progress

@@ -279,7 +279,7 @@ void describe("the stamp", () => {
   });
 
   void test("the largest number, 9, is on the palette: a stamp, and a key", () => {
-    const long = startPlay(LONG);
+    const long = unselected(LONG);
     assert.ok(sameTool(tapTool(long, LONG, number(9)).tool, number(9)));
     assert.deepEqual(pressKey(long, LONG, "9").fields[2], { count: 9, dir: null });
   });
@@ -287,7 +287,7 @@ void describe("the stamp", () => {
   void test("a palette tap on the stamp's own entry turns it off, on any other entry moves the stamp there", () => {
     const stamps = [arrow("R"), arrow("L"), number(3), number(4), ERASER];
     for (const first of stamps) {
-      const on = tapTool(startPlay(LONG), LONG, first);
+      const on = tapTool(unselected(LONG), LONG, first);
       assert.ok(sameTool(on.tool, first));
       assert.equal(tapTool(on, LONG, first).tool, null, "the same entry again turns the stamp off");
       for (const second of stamps.filter((other) => !sameTool(other, first))) {
