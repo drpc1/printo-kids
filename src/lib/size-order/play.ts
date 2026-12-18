@@ -123,9 +123,13 @@ export function pressKey(state: SizeOrderPlayState, card: SizeOrderCard, key: st
   return state;
 }
 
-/** The check button is on once every row was moved and something changed since the last check. */
+/**
+ * The check button is on once a picture of any row was moved and something changed since the last check. No row stands
+ * in order on a card (`row-already-ordered`), so a row left alone is simply wrong when checked; the child is not made to
+ * touch every row first.
+ */
 export function canCheck(state: SizeOrderPlayState): boolean {
-  return !state.solved && state.dirty && state.moved.every(Boolean);
+  return !state.solved && state.dirty && state.moved.some(Boolean);
 }
 
 /**
