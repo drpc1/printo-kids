@@ -133,7 +133,25 @@ test("two taps draw a line, a tap on a lined dot takes it off, the selection mov
   await expect(game(page).locator("[data-line]")).toHaveCount(1);
 });
 
-test("the eraser takes a line off from either end, ignores a dot without a line and stays picked until tapped again", async ({
+test("the eraser cannot be picked without a line and puts itself down when the last line goes", async ({ page }) => {
+  await generate(page);
+  await openGame(page);
+  const answer = await readAnswer(page);
+  const eraser = game(page).getByRole("button", { name: "Gumka" });
+  await expect(eraser).toBeDisabled();
+
+  await linkAll(page, [answer[0]]);
+  await expect(eraser).toBeEnabled();
+  await eraser.click();
+  await expect(eraser).toHaveAttribute("aria-pressed", "true");
+  await dot(page, "picture", 0).click();
+  await expect(line(page, 0)).toHaveCount(0);
+  await expect(eraser).toHaveAttribute("aria-pressed", "false");
+  await expect(eraser).toBeDisabled();
+  await expect(eraser).not.toBeFocused();
+});
+
+test("the eraser takes a line off from either end, ignores a dot without a line and stays picked while a line is left", async ({
   page,
 }) => {
   await generate(page);
@@ -151,12 +169,11 @@ test("the eraser takes a line off from either end, ignores a dot without a line 
   await expect(game(page).locator("[data-selected]")).toHaveCount(0);
   await dot(page, "picture", 0).click();
   await expect(line(page, 0)).toHaveCount(0);
+  await expect(eraser).toHaveAttribute("aria-pressed", "true");
   await dot(page, "shadow", answer[1]).click();
   await expect(line(page, 1)).toHaveCount(0);
-  await expect(eraser).toHaveAttribute("aria-pressed", "true");
 
-  // Put down, the next taps draw again.
-  await eraser.click();
+  // The last line gone, the eraser is put down on its own and the next taps draw again.
   await expect(eraser).toHaveAttribute("aria-pressed", "false");
   await dot(page, "picture", 0).click();
   await dot(page, "shadow", answer[0]).click();
@@ -196,8 +213,8 @@ test("the eraser takes a line off where its middle is touched, and without the e
   await tapMiddle(1);
   await expect(game(page).locator("[data-line]")).toHaveCount(0);
 
-  // Put down, the middle layer is gone.
-  await eraser.click();
+  // The last line gone, the eraser is put down and the middle layer is gone.
+  await expect(eraser).toHaveAttribute("aria-pressed", "false");
   await expect(game(page).locator("[data-line-hit]")).toHaveCount(0);
 });
 

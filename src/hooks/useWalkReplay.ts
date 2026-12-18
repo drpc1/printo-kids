@@ -31,7 +31,7 @@ function prefersReducedMotion(): boolean {
  * Replays a check of a "Kodowanie" game in time (PRD US-50): the check holds the whole walk at once, and this hook says
  * how much of it is seen. It starts on the start cell and adds one step every `WALK_STEP_MS`; after the last step it
  * waits one more beat, so the child sees the character arrive before the frame or the praise. A check with no step
- * (a wrong picture in Wykonaj, or an obstacle right on the first step) is over at once, and so is every check with
+ * (a wrong picture in Wykonaj, or any Zapisz check, where the character stays on the start) is over at once, and so is every check with
  * `prefers-reduced-motion: reduce`.
  *
  * A new check (another reference) starts again from the start; `null` (no check, a changed field, a new card) resets

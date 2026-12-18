@@ -35,6 +35,7 @@ export interface ConnectPlay<S extends string> {
   readonly start: (count: number) => ConnectPlayState<S>;
   /** The `from` row whose line ends at `dot`, or `null` when the dot has no line or is off the board. */
   readonly linkedFrom: (state: ConnectPlayState<S>, dot: ConnectDot<S>) => number | null;
+  readonly canErase: (state: ConnectPlayState<S>) => boolean;
   readonly tapEraser: (state: ConnectPlayState<S>) => ConnectPlayState<S>;
   readonly tapDot: (state: ConnectPlayState<S>, dot: ConnectDot<S>) => ConnectPlayState<S>;
   readonly pressKey: (state: ConnectPlayState<S>, answer: readonly number[], key: string) => ConnectPlayState<S>;
@@ -96,6 +97,8 @@ export function createConnectPlay<S extends string>(sides: { readonly from: S; r
     return {
       ...state,
       links,
+      // The last line gone: the eraser has nothing left to take off, so it is put down.
+      eraser: state.eraser && links.some((link) => link !== null),
       dirty: true,
       wrong: state.wrong.filter((index) => index !== from && index !== previous),
     };
@@ -107,9 +110,17 @@ export function createConnectPlay<S extends string>(sides: { readonly from: S; r
     return from === null ? state : setLink(state, from, null);
   }
 
-  /** A tap on the eraser: picks it, or puts it down when it is already picked. Any half-made line is dropped. */
+  /** The eraser can be picked while the board has a line. */
+  function canErase(state: State): boolean {
+    return !state.solved && state.links.some((link) => link !== null);
+  }
+
+  /**
+   * A tap on the eraser: picks it, or puts it down when it is already picked. Any half-made line is dropped. With no
+   * line on the board there is nothing to erase, so it cannot be picked (`canErase`).
+   */
   function tapEraser(state: State): State {
-    if (state.solved) {
+    if (state.solved || (!state.eraser && !canErase(state))) {
       return state;
     }
     return { ...state, eraser: !state.eraser, selected: null };
@@ -206,5 +217,5 @@ export function createConnectPlay<S extends string>(sides: { readonly from: S; r
     return !state.solved && state.links.some((link) => link !== null);
   }
 
-  return { start, linkedFrom, tapEraser, tapDot, pressKey, canCheck, checkPlay, playInProgress };
+  return { start, linkedFrom, canErase, tapEraser, tapDot, pressKey, canCheck, checkPlay, playInProgress };
 }

@@ -11,6 +11,7 @@ import {
   pressKey,
   startPlay,
   tapDot,
+  canErase,
   tapEraser,
   type ClockPlayState,
 } from "@/lib/clock/play";
@@ -120,7 +121,7 @@ export function ClockPlay({
             label="Gumka"
             active={playState.eraser}
             used={false}
-            disabled={playState.solved}
+            disabled={!canErase(playState) && !playState.eraser}
             onPress={() => {
               setState((current) => (current === null ? current : tapEraser(current)));
             }}

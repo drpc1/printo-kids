@@ -42,6 +42,7 @@ export function PlayShell({
   onGameKey,
   board,
   boardAspect,
+  controlsBeside = false,
   controls,
   action,
 }: {
@@ -72,6 +73,12 @@ export function PlayShell({
    * and centers the controls in the free space to the right of the board.
    */
   boardAspect: number;
+  /**
+   * Landscape only: the board and the controls column stand next to each other in the middle of the screen, each as
+   * wide as it is (`boardAspect` and the controls' own width), instead of the board in the middle and the controls
+   * centered in the free space to its right. For a view whose controls need more than half of what the board leaves.
+   */
+  controlsBeside?: boolean;
   /** The controls panel (palette, buttons) shown above `action`. */
   controls: ReactNode;
   /** The card's check button, shown until the card is solved. */
@@ -179,7 +186,9 @@ export function PlayShell({
             "bg-background fixed inset-0 z-50 grid touch-manipulation gap-2 overscroll-none outline-none select-none [-webkit-touch-callout:none] print:hidden",
             "pt-[max(6px,env(safe-area-inset-top))] pr-[max(6px,env(safe-area-inset-right))] pb-[max(6px,env(safe-area-inset-bottom))] pl-[max(6px,env(safe-area-inset-left))]",
             "grid-cols-[minmax(0,1fr)] grid-rows-[auto_minmax(0,1fr)_auto]",
-            "play-wide:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] play-wide:grid-rows-[minmax(0,1fr)]",
+            controlsBeside
+              ? "play-wide:grid-cols-[minmax(0,1fr)_auto_auto_minmax(0,1fr)] play-wide:grid-rows-[minmax(0,1fr)]"
+              : "play-wide:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] play-wide:grid-rows-[minmax(0,1fr)]",
           )}
         >
           <DialogPrimitive.Title className={cn("sr-only")}>{title}</DialogPrimitive.Title>

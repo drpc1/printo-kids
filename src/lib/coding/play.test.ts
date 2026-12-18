@@ -22,10 +22,8 @@ import {
   tapField,
   tapPicture,
   tapTool,
-  type CodingCheck,
   type CodingPlayState,
   type CodingTool,
-  type CodingWriteCheck,
 } from "./play.ts";
 
 function mulberry32(seed: number): () => number {
@@ -120,11 +118,6 @@ function written(card: CodingCard, commands: readonly string[]): CodingPlayState
     if (isGivenField(card, index)) assert.deepEqual(field, start.fields[index], `field ${index} is an example`);
   });
   return { ...start, fields, selected: null };
-}
-
-function writeCheck(check: CodingCheck | null): CodingWriteCheck {
-  assert.ok(check !== null && check.mode === "zapisz");
-  return check;
 }
 
 /** Taps the fields in order. */
@@ -475,7 +468,7 @@ void describe("the check button", () => {
     assert.equal(state.solved, false);
     assert.equal(canCheck(state, LONG), false, "no second check without a change");
     assert.equal(checkPlay(state, LONG), state);
-    assert.equal(state.selected, 4, "the wrong check selects the framed field");
+    assert.equal(state.selected, 4, "the wrong check selects the first wrong field");
     state = tapTool(state, LONG, arrow("R"));
     assert.equal(canCheck(state, LONG), true);
     state = tapTool(tapField(state, LONG, 4), LONG, ERASER);
@@ -491,108 +484,76 @@ void describe("the check button", () => {
 });
 
 void describe("a wrong Zapisz check", () => {
-  const cellsOf = (check: CodingWriteCheck): string[] => check.cells.map(([c, r]) => `${c},${r}`);
-
-  void test("stops before an obstacle: the field of the step that could not be made is framed", () => {
+  void test("the character does not move: the check holds only the start", () => {
     const state = checkPlay(written(CORRIDOR, ["1R", "1L", "1U", "1U", "1U", "1U"]), CORRIDOR);
     assert.equal(state.solved, false);
     assert.equal(state.dirty, false);
-    const check = writeCheck(state.check);
-    assert.deepEqual(cellsOf(check), ["0,4", "1,4", "0,4"]);
-    assert.deepEqual(check.stepField, [0, 1]);
-    assert.deepEqual(check.stop, { kind: "blocked", field: 2 });
-    assert.equal(check.wrongFromStep, 1);
-    assert.equal(check.framedField, 2);
+    assert.deepEqual(state.check, { mode: "zapisz", cells: [CORRIDOR.start] });
   });
 
-  void test("stops before the edge of the grid", () => {
-    const check = writeCheck(checkPlay(written(CORRIDOR, ["1R", "1D", "1U", "1U", "1U", "1U"]), CORRIDOR).check);
-    assert.deepEqual(cellsOf(check), ["0,4", "1,4"]);
-    assert.deepEqual(check.stepField, [0]);
-    assert.deepEqual(check.stop, { kind: "blocked", field: 1 });
-    assert.equal(check.wrongFromStep, null, "every step made is on the card's path");
-    assert.equal(check.framedField, 1);
+  void test("every field unlike the card's command is wrong, not only the first one that hits a wall", () => {
+    // R R R U U U is the answer: field 1 (L) is the first wrong one, the walk would hit the wall only at field 2.
+    const state = checkPlay(written(CORRIDOR, ["1R", "1L", "1U", "1U", "1U", "1D"]), CORRIDOR);
+    assert.deepEqual(state.wrong, [1, 2, 5]);
+    assert.equal(state.selected, 1, "the first wrong field is selected");
+    assert.equal(state.tool, null);
   });
 
-  void test("ends off the goal: the first field unlike the card's command is framed", () => {
-    const check = writeCheck(checkPlay(written(CORRIDOR, ["1R", "1L", "1R", "1R", "1R", "1U"]), CORRIDOR).check);
-    assert.deepEqual(cellsOf(check), ["0,4", "1,4", "0,4", "1,4", "2,4", "3,4", "3,3"]);
-    assert.deepEqual(check.stepField, [0, 1, 2, 3, 4, 5]);
-    assert.deepEqual(check.stop, { kind: "end" });
-    assert.equal(check.wrongFromStep, 1);
-    assert.equal(check.framedField, 1);
+  void test("a field whose step would leave the grid is wrong like any other, and later right fields are not", () => {
+    const state = checkPlay(written(CORRIDOR, ["1R", "1D", "1R", "1U", "1U", "1U"]), CORRIDOR);
+    assert.deepEqual(state.wrong, [1]);
+    assert.equal(state.selected, 1);
   });
 
-  void test("Poziom 4: stops before an obstacle in the middle of a command", () => {
-    const check = writeCheck(checkPlay(written(LONG, ["5R", "4D", "5L", "4D", "6R"]), LONG).check);
-    assert.equal(check.cells.length, 1 + 9 + 4);
-    assert.deepEqual(check.cells.at(-1), [1, 4]);
-    assert.deepEqual(check.stepField, [0, 0, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 2]);
-    assert.deepEqual(check.stop, { kind: "blocked", field: 2 });
-    assert.equal(check.wrongFromStep, 12, "the fourth step left is the first off the card's path");
-    assert.equal(check.framedField, 2);
+  void test("Poziom 4: a wrong number or a wrong arrow makes the field wrong; the goal by a longer way is wrong", () => {
+    const longer = checkPlay(written(LONG, ["5R", "4D", "4L", "4D", "7R"]), LONG);
+    assert.equal(longer.solved, false);
+    assert.deepEqual(longer.wrong, [2, 4]);
+    const shortNumber = checkPlay(written(LONG, ["5R", "4D", "3L", "4D", "5R"]), LONG);
+    assert.deepEqual(shortNumber.wrong, [4]);
+    assert.equal(shortNumber.selected, 4);
   });
 
-  void test("Poziom 4: stops before the edge in the middle of a command", () => {
-    const check = writeCheck(checkPlay(written(LONG, ["5R", "4D", "3L", "4D", "9R"]), LONG).check);
-    assert.equal(check.cells.length, 1 + 16 + 7);
-    assert.deepEqual(check.cells.at(-1), [9, 8]);
-    assert.deepEqual(check.stepField.slice(16), [4, 4, 4, 4, 4, 4, 4]);
-    assert.deepEqual(check.stop, { kind: "blocked", field: 4 });
-    assert.equal(check.wrongFromStep, 22, "the step past the goal is past the card's path");
-    assert.equal(check.framedField, 4);
-  });
-
-  void test("Poziom 4: the goal by a longer way with as many fields is wrong", () => {
-    const state = checkPlay(written(LONG, ["5R", "4D", "4L", "4D", "7R"]), LONG);
-    assert.equal(state.solved, false);
-    const check = writeCheck(state.check);
-    assert.equal(check.cells.length, 1 + 24);
-    assert.deepEqual(check.cells.at(-1), LONG.goal, "the character stands on the goal");
-    assert.deepEqual(check.stop, { kind: "end" });
-    assert.equal(check.wrongFromStep, 12);
-    assert.equal(check.framedField, 2);
-  });
-
-  void test("Poziom 4: a walk that stays on the card's path and stops short has no wrong step but a framed field", () => {
-    const check = writeCheck(checkPlay(written(LONG, ["5R", "4D", "3L", "4D", "5R"]), LONG).check);
-    assert.deepEqual(check.cells.at(-1), [7, 8]);
-    assert.deepEqual(check.stop, { kind: "end" });
-    assert.equal(check.wrongFromStep, null);
-    assert.equal(check.framedField, 4);
-  });
-
-  void test("a change of a field after the check takes the check off; selecting a field does not", () => {
-    const checked = checkPlay(written(CORRIDOR, ["1R", "1L", "1U", "1U", "1U", "1U"]), CORRIDOR);
-    assert.equal(checked.selected, writeCheck(checked.check).framedField, "the wrong check selects the framed field");
+  void test("a change of a field takes the check off and only that field's mark; selecting a field does not", () => {
+    const checked = checkPlay(written(CORRIDOR, ["1R", "1L", "1U", "1U", "1U", "1D"]), CORRIDOR);
     const selected = tapField(checked, CORRIDOR, 3);
     assert.equal(selected.check, checked.check);
     assert.equal(selected.dirty, false);
-    const changed = tapTool(selected, CORRIDOR, arrow("R"));
+    assert.deepEqual(selected.wrong, [1, 2, 5]);
+    const changed = tapTool(tapField(selected, CORRIDOR, 2), CORRIDOR, arrow("R"));
     assert.equal(changed.check, null);
     assert.equal(changed.dirty, true);
-    const unchanged = tapTool(checked, CORRIDOR, arrow(checked.fields[checked.selected ?? 0].dir ?? "U"));
+    assert.deepEqual(changed.wrong, [1, 5], "the field written over loses its mark, the others keep theirs");
+    const unchanged = tapTool(checked, CORRIDOR, arrow("L"));
     assert.equal(unchanged.check, checked.check, "writing the same arrow is not a change");
+    assert.deepEqual(unchanged.wrong, checked.wrong);
+  });
+
+  void test("the marks go when the card is solved", () => {
+    const wrong = checkPlay(written(CORRIDOR, ["1R", "1L", "1R", "1U", "1U", "1U"]), CORRIDOR);
+    const fixed = checkPlay(tapTool({ ...wrong, selected: 1 }, CORRIDOR, arrow("R")), CORRIDOR);
+    assert.equal(fixed.solved, true);
+    assert.deepEqual(fixed.wrong, []);
   });
 });
 
 void describe("correcting after a wrong check", () => {
-  void test("the framed field is selected and each arrow writes over the next field, full or not, to the end", () => {
-    let state = checkPlay(written(CORRIDOR, ["1R", "1R", "1R", "1U", "1L", "1L"]), CORRIDOR);
-    const framed = writeCheck(state.check).framedField;
-    assert.ok(framed !== null && framed < 5, "a full field follows the framed one");
-    assert.equal(state.selected, framed);
+  void test("the first wrong field is selected and each arrow moves to the next wrong one, skipping right fields", () => {
+    let state = checkPlay(written(CORRIDOR, ["1R", "1L", "1R", "1D", "1U", "1L"]), CORRIDOR);
+    assert.deepEqual(state.wrong, [1, 3, 5]);
+    assert.equal(state.selected, 1);
     assert.equal(state.tool, null);
-    const answer = ["R", "R", "R", "U", "U", "U"] as const;
-    for (let index = framed; index < answer.length; index += 1) {
-      assert.equal(state.selected, index, `field ${index} is selected although it is full`);
-      state = tapTool(state, CORRIDOR, arrow(answer[index]));
-    }
-    assert.equal(state.selected, null, "past the last field with no empty field left nothing is selected");
+    state = tapTool(state, CORRIDOR, arrow("R"));
+    assert.equal(state.selected, 3, "field 2 is right and is skipped");
+    state = tapTool(state, CORRIDOR, arrow("U"));
+    assert.equal(state.selected, 5, "field 4 is right and is skipped");
+    state = tapTool(state, CORRIDOR, arrow("U"));
+    assert.equal(state.selected, null, "no wrong field and no empty field left");
+    assert.deepEqual(state.wrong, []);
     assert.equal(pressKey(state, CORRIDOR, "Enter").solved, true);
   });
 
-  void test("after the last field the selection goes to an empty field when there is one", () => {
+  void test("the selection goes to an empty field when the wrong ones are done", () => {
     const state = { ...written(CORRIDOR, ["1R", "1R", "1R", "1U", "1U", "1L"]), selected: 5 };
     const holes: CodingPlayState = {
       ...state,
@@ -601,29 +562,30 @@ void describe("correcting after a wrong check", () => {
     assert.equal(tapTool(holes, CORRIDOR, arrow("U")).selected, 2);
   });
 
+  void test("with no mark on the board an arrow in a full field still moves on to the next child field", () => {
+    const state = { ...written(CORRIDOR, ["1R", "1R", "1R", "1U", "1U", "1U"]), selected: 2 };
+    assert.equal(tapTool(state, CORRIDOR, arrow("R")).selected, 3);
+  });
+
   void test("Poziom 4: a number put into a full field keeps the selection; the arrow moves it on", () => {
-    let state = checkPlay(written(LONG, ["5R", "4D", "3L", "4D", "6L"]), LONG);
-    assert.equal(state.selected, 4);
-    state = { ...state, selected: 2 };
-    state = tapTool(state, LONG, number(2));
-    assert.deepEqual(state.fields[2], { count: 2, dir: "L" });
+    let state = checkPlay(written(LONG, ["5R", "4D", "2L", "4D", "6L"]), LONG);
+    assert.deepEqual(state.wrong, [2, 4]);
+    assert.equal(state.selected, 2);
+    state = tapTool(state, LONG, number(3));
+    assert.deepEqual(state.fields[2], { count: 3, dir: "L" });
     assert.equal(state.selected, 2);
     state = tapTool(state, LONG, arrow("L"));
-    assert.equal(state.selected, 3, "the next field is full and gets the selection");
+    assert.equal(state.selected, 4, "the next wrong field gets the selection");
     state = tapTool(state, LONG, ERASER);
-    assert.equal(state.selected, 3, "the eraser keeps the selection");
+    assert.equal(state.selected, 4, "the eraser keeps the selection");
   });
 });
 
 void describe("a right Zapisz check", () => {
-  void test("solves the card: the walk ends on the goal, nothing framed, and the card then ignores taps and keys", () => {
+  void test("solves the card: nothing is wrong, and the card then ignores taps and keys", () => {
     const state = checkPlay(written(LONG, ["5R", "4D", "3L", "4D", "6R"]), LONG);
     assert.equal(state.solved, true);
-    const check = writeCheck(state.check);
-    assert.deepEqual(check.cells, walk(LONG));
-    assert.deepEqual(check.stop, { kind: "end" });
-    assert.equal(check.wrongFromStep, null);
-    assert.equal(check.framedField, null);
+    assert.deepEqual(state.wrong, []);
     assert.equal(tapField(state, LONG, 3), state);
     assert.equal(tapTool(state, LONG, ERASER), state);
     for (const key of ["Backspace", "ArrowUp", "3", "Enter"]) {
@@ -715,10 +677,7 @@ void describe("cards from the engine", () => {
           assert.equal(codingAnswer(card), state.fields.map((f) => `${f.count}${f.dir}`).join(","), name);
           state = pressKey(state, card, "Enter");
           assert.equal(state.solved, true, name);
-          const check = writeCheck(state.check);
-          assert.deepEqual(check.cells.at(-1), card.goal, name);
-          assert.equal(check.framedField, null, name);
-          assert.equal(check.wrongFromStep, null, name);
+          assert.deepEqual(state.wrong, [], name);
         }
       }
     }

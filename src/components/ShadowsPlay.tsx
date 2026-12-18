@@ -11,6 +11,7 @@ import {
   pressKey,
   startPlay,
   tapDot,
+  canErase,
   tapEraser,
   type ShadowsPlayState,
 } from "@/lib/shadows/play";
@@ -117,7 +118,7 @@ export function ShadowsPlay({
             label="Gumka"
             active={playState.eraser}
             used={false}
-            disabled={playState.solved}
+            disabled={!canErase(playState) && !playState.eraser}
             onPress={() => {
               setState((current) => (current === null ? current : tapEraser(current)));
             }}

@@ -29,6 +29,8 @@ export function startPlay(card: ClockCard): ClockPlayState {
 /** The dial whose line ends at `dot`, or `null` when the dot has no line or is off the board. */
 export const linkedDial = rules.linkedFrom;
 
+export const canErase = rules.canErase;
+
 export const tapEraser = rules.tapEraser;
 
 export const tapDot = rules.tapDot;

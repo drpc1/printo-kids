@@ -1,8 +1,8 @@
 // Provenance: sequences-on-screen (S-64, phase 2; PRD US-47, FR-057)
 // The Sekwencje game view: "Rozwiąż na ekranie" opens the shown card on the whole screen, the child puts a shape from
 // the palette into the empty fields (shape then fields as a stamp, or field then shape; the eraser clears), on Poziom 4
-// a selected number field shows the number strip (five consecutive numbers holding the answer; a number goes in once),
-// ✓ checks the card against the answers, a wrong check marks the wrong fields, a right one shows the praise and
+// the card's numbers stand in the same palette (every answer and four others, the same for every field, put in like
+// shapes; GitHub 636), ✓ checks the card against the answers, a wrong check marks the wrong fields, a right one shows the praise and
 // "Nowa karta". The arrow leaves at once on an empty or solved card and asks "Gra trwa. Wyjść?" during a game; Back does
 // the same. The view has no text but the leave dialog. Layout on phones and tablets is phase 3.
 import { expect, test, type Locator, type Page } from "@playwright/test";
@@ -65,12 +65,17 @@ function eraser(page: Page): Locator {
   return game(page).getByRole("button", { name: "Gumka" });
 }
 
-function strip(page: Page): Locator {
-  return game(page).locator("[data-number-strip]");
+/** The palette button of a number of the card (Poziom 4). */
+function numberButton(page: Page, value: string): Locator {
+  return game(page).locator("[data-palette]").getByRole("button", { name: value, exact: true });
 }
 
-function stripNumber(page: Page, value: string): Locator {
-  return strip(page).locator(`button[data-symbol="${value}"]`);
+/** The numbers on the palette, left to right. */
+async function readNumbers(page: Page): Promise<number[]> {
+  const labels = await game(page)
+    .locator("[data-palette] button")
+    .evaluateAll((buttons) => buttons.map((button) => button.getAttribute("aria-label") ?? ""));
+  return labels.filter((label) => /^\d+$/.test(label)).map(Number);
 }
 
 /** The empty fields in reading order with their answers, read from the board. The view never shows them. */
@@ -101,12 +106,9 @@ function isNumber(answer: string): boolean {
 async function put(page: Page, target: Field, palette: readonly string[], wrong = false): Promise<void> {
   await field(page, target.id).click();
   if (isNumber(target.answer)) {
-    await expect(strip(page)).toBeVisible();
-    const numbers = await strip(page)
-      .locator("button")
-      .evaluateAll((buttons) => buttons.map((button) => button.getAttribute("data-symbol") ?? ""));
+    const numbers = (await readNumbers(page)).map(String);
     const value = wrong ? (numbers.find((number) => number !== target.answer) ?? "") : target.answer;
-    await stripNumber(page, value).click();
+    await numberButton(page, value).click();
     return;
   }
   const name = wrong ? (palette.find((candidate) => candidate !== target.answer) ?? "") : target.answer;
@@ -130,14 +132,15 @@ test("the view covers the page, has no text, and shows the card's rows with the 
   // Given fields are drawn, not tappable; only empty fields are buttons on the board.
   await expect(game(page).locator("[data-given-field]").first()).toBeAttached();
   await expect(game(page).locator('[data-given-field][role="button"]')).toHaveCount(0);
-  // Poziom 2 has shapes only: the palette is the card's shapes and the eraser, and no number strip.
+  // Poziom 2 has shapes only: the palette is the card's shapes and the eraser, and no numbers.
   const palette = await readPalette(page);
   expect(palette.length).toBeGreaterThanOrEqual(2);
   for (const target of fields) {
     expect(palette).toContain(target.answer);
   }
   await expect(eraser(page)).toBeVisible();
-  await expect(strip(page)).toHaveCount(0);
+  expect(await readNumbers(page)).toEqual([]);
+  await expect(game(page).locator("[data-palette] button")).toHaveCount(palette.length + 1);
   await expect(game(page).getByRole("button", { name: "Sprawdź" })).toBeDisabled();
   expect(
     await game(page).evaluate((view) =>
@@ -221,52 +224,67 @@ test("stamp, field then shape, the eraser, a wrong check marks the wrong field, 
   await expect(game(page).locator("[data-field][data-entry]")).toHaveCount(0);
 });
 
-test("Poziom 4: a selected number field shows five consecutive numbers holding the answer; a number goes in once", async ({
+test("Poziom 4: the card's numbers stand in the palette, the same for every field; a number goes in like a shape", async ({
   page,
 }) => {
   await generate(page, "Poziom 4");
   await openGame(page);
   const fields = await readFields(page);
   const palette = await readPalette(page);
-  const numberField = fields.find((target) => isNumber(target.answer));
-  expect(numberField).toBeDefined();
-  if (numberField === undefined) return;
+  const numberFields = fields.filter((target) => isNumber(target.answer));
+  expect(numberFields.length).toBeGreaterThan(1);
+  const answers = new Set(numberFields.map((target) => Number(target.answer)));
 
-  // No field selected: the strip is not shown.
-  await expect(strip(page)).toBeHidden();
-  await field(page, numberField.id).click();
-  await expect(strip(page)).toBeVisible();
-  const numbers = (
-    await strip(page)
-      .locator("button")
-      .evaluateAll((buttons) => buttons.map((button) => Number(button.getAttribute("data-symbol"))))
-  ).sort((a, b) => a - b);
-  expect(numbers).toHaveLength(5);
-  expect(numbers).toContain(Number(numberField.answer));
-  numbers.forEach((value, index) => {
-    expect(value).toBe(numbers[0] + index);
+  // The numbers are there before any field is selected: ascending, within 1–20, every answer once and four others.
+  const numbers = await readNumbers(page);
+  expect(numbers).toEqual([...numbers].sort((a, b) => a - b));
+  expect(new Set(numbers).size).toBe(numbers.length);
+  expect(numbers).toHaveLength(Math.min(20, answers.size + 4));
+  for (const value of numbers) {
     expect(value).toBeGreaterThanOrEqual(1);
     expect(value).toBeLessThanOrEqual(20);
-  });
+  }
+  for (const answer of answers) {
+    expect(numbers).toContain(answer);
+  }
+  // The same list whichever field is selected, and numbers stand after the shapes and before the eraser.
+  await field(page, numberFields[0].id).click();
+  expect(await readNumbers(page)).toEqual(numbers);
+  const shapeField = fields.find((target) => !isNumber(target.answer));
+  if (shapeField !== undefined) {
+    await field(page, shapeField.id).click();
+    expect(await readNumbers(page)).toEqual(numbers);
+  }
+  const order = (
+    await game(page)
+      .locator("[data-palette] button")
+      .evaluateAll((buttons) => buttons.map((button) => button.getAttribute("aria-label") ?? ""))
+  ).filter((label) => label !== "Sprawdź");
+  expect(order.at(-1)).toBe("Gumka");
+  expect(order.slice(palette.length, -1)).toEqual(numbers.map(String));
+  await field(page, shapeField?.id ?? numberFields[0].id).click();
 
-  await stripNumber(page, numberField.answer).click();
-  await expect(field(page, numberField.id)).toHaveAttribute("data-entry", numberField.answer);
-  await expect(strip(page)).toBeHidden();
-  // Selecting the field again shows the same strip.
-  await field(page, numberField.id).click();
-  const again = (
-    await strip(page)
-      .locator("button")
-      .evaluateAll((buttons) => buttons.map((button) => Number(button.getAttribute("data-symbol"))))
-  ).sort((a, b) => a - b);
-  expect(again).toEqual(numbers);
-  await field(page, numberField.id).click();
-  await expect(strip(page)).toBeHidden();
+  // Field, then number: it goes in once and the field is unselected.
+  const [first, second] = numberFields;
+  await field(page, first.id).click();
+  await numberButton(page, first.answer).click();
+  await expect(field(page, first.id)).toHaveAttribute("data-entry", first.answer);
+  await expect(game(page).locator("[data-selected]")).toHaveCount(0);
 
-  // A shape stamp goes into a number field too, like a slip on paper; the eraser stamp clears it.
+  // Stamp: the number fills every tapped field (also a field whose answer is a shape); the same number clears it.
+  await numberButton(page, second.answer).click();
+  await expect(numberButton(page, second.answer)).toHaveAttribute("aria-pressed", "true");
+  await field(page, second.id).click();
+  await expect(field(page, second.id)).toHaveAttribute("data-entry", second.answer);
+  await field(page, second.id).click();
+  await expect(field(page, second.id)).not.toHaveAttribute("data-entry");
+  await numberButton(page, second.answer).click();
+  await expect(numberButton(page, second.answer)).toHaveAttribute("aria-pressed", "false");
+
+  // A shape stamp goes into a number field too, like a slip on paper.
   await shape(page, palette[0]).click();
-  await field(page, numberField.id).click();
-  await expect(field(page, numberField.id)).toHaveAttribute("data-entry", palette[0]);
+  await field(page, first.id).click();
+  await expect(field(page, first.id)).toHaveAttribute("data-entry", palette[0]);
   await shape(page, palette[0]).click();
 
   for (const target of fields) {

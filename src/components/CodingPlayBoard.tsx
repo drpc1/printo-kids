@@ -225,12 +225,12 @@ function BoardGrid({ card, level }: { card: CodingCard; level: CodingLevel }) {
  * game view gives it (measured): the fields at least 44 px and the grid cell as big as the rest of the box allows, with
  * the fields under the grid on a phone upright and mostly beside it on a phone turned sideways.
  *
- * After a check the character walks the check's cells step by step (`replay`, see `useWalkReplay`): it stands on the
- * last cell shown and the cells it walked are joined by a thick line in the accent colour, burgundy from the first step
- * off the card's path; the field whose step it has just made has the accent ring. Once the walk is over the framed
- * field (or the wrong picture) has the burgundy frame, and a character stopped before an obstacle or the edge shakes.
- * The right way is never shown. While it walks the fields and pictures take no taps. The board has no text to read but
- * "Start" without a character, which is part of the card.
+ * After a Wykonaj check the character walks the check's cells step by step (`replay`, see `useWalkReplay`): it stands
+ * on the last cell shown and the cells it walked are joined by a thick line in the accent colour; the wrong picture has
+ * the burgundy frame. A Zapisz check does not move the character: every field unlike the card's command has the burgundy
+ * frame at once (`state.wrong`) and the first of them is selected. The right way is never shown. While the character
+ * walks the fields and pictures take no taps. The board has no text to read but "Start" without a character, which is
+ * part of the card.
  *
  * Each field and picture is a button for assistive technology and carries data attributes for the end-to-end tests;
  * `data-answer` on the board is the card's commands, which the view never shows; `data-grid` is the grid's frame.
@@ -264,14 +264,7 @@ export function CodingPlayBoard({
   const { shown, walking, done } = replay;
   const walked = check === null ? [card.start] : check.cells.slice(0, shown + 1);
   const walker = walked[walked.length - 1];
-  const wrongFromStep = check?.mode === "zapisz" ? check.wrongFromStep : null;
-  const goodCells = wrongFromStep === null ? walked : walked.slice(0, wrongFromStep + 1);
-  const tailCells = wrongFromStep === null ? [] : walked.slice(wrongFromStep);
-  const framedField = done && check?.mode === "zapisz" ? check.framedField : null;
   const wrongPick = done && check?.mode === "wykonaj" ? check.wrongPick : null;
-  // The field whose step the character has just made.
-  const currentField = walking && check?.mode === "zapisz" && shown > 0 ? check.stepField[shown - 1] : null;
-  const blocked = done && check?.mode === "zapisz" && check.stop.kind === "blocked";
   const walkerCentre = centre(walker);
   const goalCentre = centre(card.goal);
 
@@ -320,10 +313,7 @@ export function CodingPlayBoard({
           strokeOpacity={WALK_OPACITY}
           pointerEvents="none"
         >
-          {goodCells.length > 1 ? <polyline points={points(goodCells)} stroke="var(--primary)" /> : null}
-          {tailCells.length > 1 ? (
-            <polyline data-wrong-tail="" points={points(tailCells)} stroke="var(--destructive)" />
-          ) : null}
+          <polyline points={points(walked)} stroke="var(--primary)" />
         </g>
       ) : null}
       {card.targets.map((target, index) => {
@@ -348,16 +338,7 @@ export function CodingPlayBoard({
           />
         );
       })}
-      <g
-        data-walker=""
-        data-cell={`${walker[0]},${walker[1]}`}
-        data-blocked={blocked || undefined}
-        pointerEvents="none"
-        className={cn(
-          blocked &&
-            "[transform-origin:center] animate-[play-shake_0.4s_ease-in-out_2] [transform-box:fill-box] motion-reduce:animate-none",
-        )}
-      >
+      <g data-walker="" data-cell={`${walker[0]},${walker[1]}`} pointerEvents="none">
         <StartMarker
           x={walkerCentre.x}
           y={walkerCentre.y}
@@ -371,13 +352,9 @@ export function CodingPlayBoard({
       {state.fields.map((field, index) => {
         const place = layout.fields[index];
         const given = isGivenField(card, index);
-        // A wrong check selects the framed field at once; while the character walks the selection stays hidden
-        // (also from assistive technology), so it does not give the field away before the frame comes.
+        // A wrong check selects the first wrong field at once; the selection stays hidden while the character walks.
         const selected = !walking && state.selected === index;
-        const current = currentField === index;
-        // While the character walks only the field of its step has the ring.
-        const ringed = walking ? current : selected;
-        const wrong = framedField === index;
+        const wrong = state.wrong.includes(index);
         const ink = given ? "var(--muted-foreground)" : "var(--foreground)";
         const side = place.height;
         const midY = place.y + side / 2;
@@ -405,7 +382,6 @@ export function CodingPlayBoard({
             data-field={index}
             data-given={given || undefined}
             data-selected={selected || undefined}
-            data-current={current || undefined}
             data-count={field.count ?? undefined}
             data-dir={field.dir ?? undefined}
             data-wrong={wrong || undefined}
@@ -414,7 +390,7 @@ export function CodingPlayBoard({
             }}
             className={cn(!given && !walking && "cursor-pointer")}
           >
-            {ringed ? (
+            {selected ? (
               <rect
                 x={place.x - (SELECTED_OFFSET_PX + SELECTED_STROKE_PX / 2) * px}
                 y={place.y - (SELECTED_OFFSET_PX + SELECTED_STROKE_PX / 2) * px}
