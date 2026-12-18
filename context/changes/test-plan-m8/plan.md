@@ -213,8 +213,8 @@ Brak nowego kodu, więc brak nowych testów. Weryfikacja jest dokumentowa: Prett
 
 #### Manual
 
-- [ ] 1.4 Ryzyka 22–24 mają źródło w PRD, roadmapie albo archiwum i nie cytują `plik:linia` ani nazw funkcji w scenariuszu
-- [ ] 1.5 Przeniesione wiersze 12–16 w §3 zachowały treść z commitu `cbf61709`
+- [x] 1.4 Ryzyka 22–24 mają źródło w PRD, roadmapie albo archiwum i nie cytują `plik:linia` ani nazw funkcji w scenariuszu
+- [x] 1.5 Przeniesione wiersze 12–16 w §3 zachowały treść z commitu `cbf61709`
 
 ### Phase 2: §4–§7 i frontmatter
 
@@ -227,8 +227,8 @@ Brak nowego kodu, więc brak nowych testów. Weryfikacja jest dokumentowa: Prett
 
 #### Manual
 
-- [ ] 2.5 Każda liczba w nowych wierszach Strykera zgadza się z `stryker-results.md` z S-59
-- [ ] 2.6 Żaden nowy akapit nie twierdzi, że test istnieje, jeśli go w repozytorium nie ma
+- [x] 2.5 Każda liczba w nowych wierszach Strykera zgadza się z `stryker-results.md` z S-59
+- [x] 2.6 Żaden nowy akapit nie twierdzi, że test istnieje, jeśli go w repozytorium nie ma
 
 ### Phase 3: Kodowanie na ekranie, roadmapa i przegląd
 
