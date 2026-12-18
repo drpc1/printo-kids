@@ -433,6 +433,15 @@ W `prd-index.md` wiersz „Karty na ekranie” ma Kodowanie i Labirynt liczbowy 
 
 **Addendum (2026-12-17, przegląd fazy 4, F1)**: Karta Poziomu 4 z 15 lub więcej polami (`maxAnswers` 18) nie mieści pól 44 px na telefonie 360 px, w pionie ani w poziomie. Dla takich kart próg pola wynosi co najmniej 40 px; nic się nie przewija, a kratka zostaje ≥ 24 px. Zmierzono 40,5 px przy 780×360 i 41 px w pionie przy 18 polach. Takie karty są rzadkie: w 80 losowaniach przy 780×360 było od 5 do 13 pól. Generator i druk zostają bez zmian. Test układu stosuje ten próg (`CROWDED_FIELDS`, `MIN_CROWDED_FIELD`).
 
+**Addendum (2026-12-18, uwagi ze stagingu)**: Dwie poprawki zgłoszone po sprawdzeniu stagingu.
+
+1. Na starcie gry w trybie Zapisz zaznaczone jest pierwsze puste pole dziecka (`startPlay`), a wcześniej nic nie było zaznaczone. Stuknięcie tego pola zdejmuje zaznaczenie, a paleta działa wtedy jak stempel.
+2. Wyróżnienie po złym sprawdzeniu. Zostaje jedna ramka (decyzja C z `mockup-decisions.md`; wariant A, czyli ramka na każdym złym polu, był odrzucony). Ramka miała wadę: każde następne pole trzeba było poprawiać ręcznie. Wybrano „pisanie od ramki”:
+   - `checkPlay` zaznacza pole z ramką;
+   - strzałka wpisana w pole, które było już pełne, przenosi zaznaczenie na następne pole dziecka (`nextChildField`), także pełne, a za ostatnim na pierwsze puste;
+   - liczba na Poziomie 4 i gumka zostawiają zaznaczenie na miejscu;
+   - w czasie przejścia zaznaczenie jest ukryte, także dla czytników ekranu (`CodingPlayBoard`), żeby nie zdradzało pola przed ramką.
+
 ---
 
 ## Testing Strategy
@@ -524,7 +533,7 @@ Kratka i przeszkody rysują się raz na kartę (`useMemo`). Droga i postać prze
 #### Automated
 
 - [x] 4.1 E2E układu przechodzi na projektach CI — 8d0fcefd
-- [ ] 4.2 Pełne `ci`, `smoke` i `e2e` zielone na PR do `main`
+- [x] 4.2 Pełne `ci`, `smoke` i `e2e` zielone na PR do `main` — 09cc6260
 
 #### Manual
 

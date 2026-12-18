@@ -371,7 +371,9 @@ export function CodingPlayBoard({
       {state.fields.map((field, index) => {
         const place = layout.fields[index];
         const given = isGivenField(card, index);
-        const selected = state.selected === index;
+        // A wrong check selects the framed field at once; while the character walks the selection stays hidden
+        // (also from assistive technology), so it does not give the field away before the frame comes.
+        const selected = !walking && state.selected === index;
         const current = currentField === index;
         // While the character walks only the field of its step has the ring.
         const ringed = walking ? current : selected;
