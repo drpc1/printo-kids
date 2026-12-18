@@ -1,10 +1,10 @@
 ---
 change_id: gh659-on-screen-fixes
 title: Cienie: gumka bez linii; Kodowanie (Zapisz): wszystkie błędne pola
-status: impl_reviewed
+status: archived
 created: 2026-12-18
-updated: 2026-12-18
-archived_at: null
+updated: 2026-12-19
+archived_at: 2026-12-18T23:02:33Z
 ---
 
 ## Notes
