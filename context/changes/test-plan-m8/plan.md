@@ -207,28 +207,28 @@ Brak nowego kodu, więc brak nowych testów. Weryfikacja jest dokumentowa: Prett
 
 #### Automated
 
-- [x] 1.1 Prettier przechodzi: `npx prettier --check context/foundation/test-plan.md`
-- [x] 1.2 Numeracja i kształt tabel: §2 numery 1–24 po jednym wierszu z pięcioma kolumnami, §3 numery 1–17 z siedmioma kolumnami
-- [x] 1.3 Risk Response Guidance ma po jednym wierszu dla ryzyk 1–24
+- [x] 1.1 Prettier przechodzi: `npx prettier --check context/foundation/test-plan.md` — f3c10e07
+- [x] 1.2 Numeracja i kształt tabel: §2 numery 1–24 po jednym wierszu z pięcioma kolumnami, §3 numery 1–17 z siedmioma kolumnami — f3c10e07
+- [x] 1.3 Risk Response Guidance ma po jednym wierszu dla ryzyk 1–24 — f3c10e07
 
 #### Manual
 
-- [ ] 1.4 Ryzyka 22–24 mają źródło w PRD, roadmapie albo archiwum i nie cytują `plik:linia` ani nazw funkcji w scenariuszu
-- [ ] 1.5 Przeniesione wiersze 12–16 w §3 zachowały treść z commitu `cbf61709`
+- [x] 1.4 Ryzyka 22–24 mają źródło w PRD, roadmapie albo archiwum i nie cytują `plik:linia` ani nazw funkcji w scenariuszu — f3c10e07
+- [x] 1.5 Przeniesione wiersze 12–16 w §3 zachowały treść z commitu `cbf61709` — f3c10e07
 
 ### Phase 2: §4–§7 i frontmatter
 
 #### Automated
 
-- [x] 2.1 Prettier przechodzi: `npx prettier --check context/foundation/test-plan.md`
-- [x] 2.2 Liczba rodzajów kart w dokumencie zgadza się z `CARD_KINDS`
-- [x] 2.3 Liczba testów w §4 i §5 zgadza się z ostatnim `npm test`
-- [x] 2.4 Pliki testów wymienione w nowym akapicie §5 istnieją
+- [x] 2.1 Prettier przechodzi: `npx prettier --check context/foundation/test-plan.md` — f3c10e07
+- [x] 2.2 Liczba rodzajów kart w dokumencie zgadza się z `CARD_KINDS` — f3c10e07
+- [x] 2.3 Liczba testów w §4 i §5 zgadza się z ostatnim `npm test` — f3c10e07
+- [x] 2.4 Pliki testów wymienione w nowym akapicie §5 istnieją — f3c10e07
 
 #### Manual
 
-- [ ] 2.5 Każda liczba w nowych wierszach Strykera zgadza się z `stryker-results.md` z S-59
-- [ ] 2.6 Żaden nowy akapit nie twierdzi, że test istnieje, jeśli go w repozytorium nie ma
+- [x] 2.5 Każda liczba w nowych wierszach Strykera zgadza się z `stryker-results.md` z S-59
+- [x] 2.6 Żaden nowy akapit nie twierdzi, że test istnieje, jeśli go w repozytorium nie ma
 
 ### Phase 3: Kodowanie na ekranie, roadmapa i przegląd
 
