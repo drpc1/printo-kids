@@ -225,8 +225,8 @@ Jedna animacja CSS na jednym elemencie, bez pętli w JS; znika po pierwszym doty
 
 #### Automated
 
-- [x] 2.1 Układ widoku: `npx playwright test size-order-on-screen-layout`
-- [x] 2.2 Lint i typy: `npm run lint` i `npx astro check`
+- [x] 2.1 Układ widoku: `npx playwright test size-order-on-screen-layout` — 7807969b
+- [x] 2.2 Lint i typy: `npm run lint` i `npx astro check` — 7807969b
 
 #### Manual
 
