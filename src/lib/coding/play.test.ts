@@ -119,7 +119,7 @@ function written(card: CodingCard, commands: readonly string[]): CodingPlayState
   fields.forEach((field, index) => {
     if (isGivenField(card, index)) assert.deepEqual(field, start.fields[index], `field ${index} is an example`);
   });
-  return { ...start, fields };
+  return { ...start, fields, selected: null };
 }
 
 function writeCheck(check: CodingCheck | null): CodingWriteCheck {
@@ -135,6 +135,12 @@ function taps(state: CodingPlayState, card: CodingCard, ...fields: number[]): Co
 /** Presses the keys in order. */
 function keys(state: CodingPlayState, card: CodingCard, ...pressed: string[]): CodingPlayState {
   return pressed.reduce((s, key) => pressKey(s, card, key), state);
+}
+
+/** A new game with nothing selected, as after a tap on the field selected at the start: the palette then stamps. */
+function unselected(card: CodingCard): CodingPlayState {
+  const start = startPlay(card);
+  return tapField(start, card, start.selected ?? 0);
 }
 
 void describe("the hand-made cards", () => {
@@ -168,8 +174,9 @@ void describe("starting a game", () => {
       [1, 2].map((i) => isGivenField(LONG, i)),
       [true, false],
     );
+    assert.equal(state.selected, 1, "the first empty child field is selected, past the example");
+    assert.equal(long.selected, 2, "on Poziom 4 past both examples");
     for (const s of [state, long]) {
-      assert.equal(s.selected, null);
       assert.equal(s.tool, null);
       assert.equal(s.pick, null);
       assert.equal(s.dirty, true);
@@ -186,6 +193,18 @@ void describe("starting a game", () => {
     );
     assert.ok(state.fields.every((_, i) => isGivenField(FOLLOW, i)));
     assert.equal(nextEmptyField(state, FOLLOW, null), null);
+    assert.equal(state.selected, null, "Wykonaj has no field to select");
+  });
+
+  void test("Zapisz: the child can put in an arrow at once; a tap on the selected field unselects it and the palette stamps", () => {
+    const start = startPlay(CORRIDOR);
+    const first = tapTool(start, CORRIDOR, arrow("R"));
+    assert.deepEqual(first.fields[1], { count: 1, dir: "R" });
+    assert.equal(first.selected, 2);
+    assert.equal(first.tool, null);
+    const stamp = tapTool(tapField(start, CORRIDOR, 1), CORRIDOR, arrow("R"));
+    assert.equal(stamp.selected, null);
+    assert.ok(sameTool(stamp.tool, arrow("R")));
   });
 
   void test("example fields never change: taps, stamps, the eraser and keys leave them alone", () => {
@@ -210,7 +229,7 @@ void describe("starting a game", () => {
 
 void describe("the stamp", () => {
   void test("an arrow stamp fills every tapped field, the same arrow again clears it, a second palette tap turns it off", () => {
-    let state = tapTool(startPlay(CORRIDOR), CORRIDOR, arrow("R"));
+    let state = tapTool(unselected(CORRIDOR), CORRIDOR, arrow("R"));
     assert.ok(sameTool(state.tool, arrow("R")));
     state = taps(state, CORRIDOR, 1, 2);
     assert.deepEqual(state.fields[1], { count: 1, dir: "R" });
@@ -228,7 +247,7 @@ void describe("the stamp", () => {
   });
 
   void test("Poziom 4: a number and an arrow stamp set their own part; the same value clears only that part", () => {
-    let state = tapField(tapTool(startPlay(LONG), LONG, number(3)), LONG, 2);
+    let state = tapField(tapTool(unselected(LONG), LONG, number(3)), LONG, 2);
     assert.deepEqual(state.fields[2], { count: 3, dir: null });
     state = tapField(tapTool(state, LONG, arrow("L")), LONG, 2);
     assert.deepEqual(state.fields[2], { count: 3, dir: "L" });
@@ -243,7 +262,7 @@ void describe("the stamp", () => {
     let state = written(LONG, ["5R", "4D", "3L", "4D", "6R"]);
     state = tapField(tapTool(state, LONG, ERASER), LONG, 3);
     assert.deepEqual(state.fields[3], { count: null, dir: null });
-    let corridor = tapField(tapTool(startPlay(CORRIDOR), CORRIDOR, arrow("R")), CORRIDOR, 1);
+    let corridor = tapField(tapTool(unselected(CORRIDOR), CORRIDOR, arrow("R")), CORRIDOR, 1);
     corridor = tapField(tapTool(corridor, CORRIDOR, ERASER), CORRIDOR, 1);
     assert.deepEqual(corridor.fields[1], { count: 1, dir: null });
   });
@@ -260,7 +279,7 @@ void describe("the stamp", () => {
   });
 
   void test("the largest number, 9, is on the palette: a stamp, and a key", () => {
-    const long = startPlay(LONG);
+    const long = unselected(LONG);
     assert.ok(sameTool(tapTool(long, LONG, number(9)).tool, number(9)));
     assert.deepEqual(pressKey(long, LONG, "9").fields[2], { count: 9, dir: null });
   });
@@ -268,7 +287,7 @@ void describe("the stamp", () => {
   void test("a palette tap on the stamp's own entry turns it off, on any other entry moves the stamp there", () => {
     const stamps = [arrow("R"), arrow("L"), number(3), number(4), ERASER];
     for (const first of stamps) {
-      const on = tapTool(startPlay(LONG), LONG, first);
+      const on = tapTool(unselected(LONG), LONG, first);
       assert.ok(sameTool(on.tool, first));
       assert.equal(tapTool(on, LONG, first).tool, null, "the same entry again turns the stamp off");
       for (const second of stamps.filter((other) => !sameTool(other, first))) {
@@ -280,7 +299,7 @@ void describe("the stamp", () => {
 
 void describe("field, then symbol", () => {
   void test("a full field hands the selection to the next empty child field, skipping examples and full fields, wrapping, then none", () => {
-    let state = tapField(startPlay(CORRIDOR), CORRIDOR, 1);
+    let state = tapField(unselected(CORRIDOR), CORRIDOR, 1);
     assert.equal(state.selected, 1);
     state = tapTool(state, CORRIDOR, arrow("R"));
     assert.deepEqual(state.fields[1], { count: 1, dir: "R" });
@@ -311,7 +330,7 @@ void describe("field, then symbol", () => {
   });
 
   void test("Poziom 4: a number alone or an arrow alone keeps the selection; both move it on", () => {
-    let state = tapTool(tapField(startPlay(LONG), LONG, 2), LONG, number(3));
+    let state = tapTool(tapField(unselected(LONG), LONG, 2), LONG, number(3));
     assert.deepEqual(state.fields[2], { count: 3, dir: null });
     assert.equal(state.selected, 2);
     state = tapTool(state, LONG, arrow("L"));
@@ -325,7 +344,7 @@ void describe("field, then symbol", () => {
   });
 
   void test("the palette writes rather than toggles, and the eraser clears the selected field and keeps it selected", () => {
-    let state = tapTool(tapField(startPlay(LONG), LONG, 2), LONG, number(3));
+    let state = tapTool(tapField(unselected(LONG), LONG, 2), LONG, number(3));
     state = tapTool(state, LONG, number(3));
     assert.deepEqual(state.fields[2], { count: 3, dir: null }, "the same number again stays");
     state = tapTool(state, LONG, ERASER);
@@ -335,9 +354,9 @@ void describe("field, then symbol", () => {
   });
 
   void test("a second tap unselects the field; a palette tap with nothing selected turns the stamp on", () => {
-    const selected = tapField(startPlay(CORRIDOR), CORRIDOR, 2);
+    const selected = tapField(unselected(CORRIDOR), CORRIDOR, 2);
     assert.equal(tapField(selected, CORRIDOR, 2).selected, null);
-    const stamp = tapTool(startPlay(CORRIDOR), CORRIDOR, ERASER);
+    const stamp = tapTool(unselected(CORRIDOR), CORRIDOR, ERASER);
     assert.ok(sameTool(stamp.tool, ERASER));
     assert.equal(stamp.selected, null);
   });
@@ -345,7 +364,7 @@ void describe("field, then symbol", () => {
 
 void describe("the keyboard in Zapisz", () => {
   void test("an arrow with nothing selected goes into the first empty child field, then the selection moves on", () => {
-    let state = tapTool(startPlay(CORRIDOR), CORRIDOR, arrow("U"));
+    let state = tapTool(unselected(CORRIDOR), CORRIDOR, arrow("U"));
     state = pressKey(state, CORRIDOR, "ArrowRight");
     assert.deepEqual(state.fields[1], { count: 1, dir: "R" });
     assert.equal(state.selected, 2);
@@ -456,7 +475,8 @@ void describe("the check button", () => {
     assert.equal(state.solved, false);
     assert.equal(canCheck(state, LONG), false, "no second check without a change");
     assert.equal(checkPlay(state, LONG), state);
-    state = tapTool(tapField(state, LONG, 4), LONG, arrow("R"));
+    assert.equal(state.selected, 4, "the wrong check selects the framed field");
+    state = tapTool(state, LONG, arrow("R"));
     assert.equal(canCheck(state, LONG), true);
     state = tapTool(tapField(state, LONG, 4), LONG, ERASER);
     assert.equal(canCheck(state, LONG), false, "a field with nothing in it cannot be checked");
@@ -544,14 +564,54 @@ void describe("a wrong Zapisz check", () => {
 
   void test("a change of a field after the check takes the check off; selecting a field does not", () => {
     const checked = checkPlay(written(CORRIDOR, ["1R", "1L", "1U", "1U", "1U", "1U"]), CORRIDOR);
-    const selected = tapField(checked, CORRIDOR, 2);
+    assert.equal(checked.selected, writeCheck(checked.check).framedField, "the wrong check selects the framed field");
+    const selected = tapField(checked, CORRIDOR, 3);
     assert.equal(selected.check, checked.check);
     assert.equal(selected.dirty, false);
     const changed = tapTool(selected, CORRIDOR, arrow("R"));
     assert.equal(changed.check, null);
     assert.equal(changed.dirty, true);
-    const unchanged = tapTool(tapField(checked, CORRIDOR, 1), CORRIDOR, arrow("L"));
+    const unchanged = tapTool(checked, CORRIDOR, arrow(checked.fields[checked.selected ?? 0].dir ?? "U"));
     assert.equal(unchanged.check, checked.check, "writing the same arrow is not a change");
+  });
+});
+
+void describe("correcting after a wrong check", () => {
+  void test("the framed field is selected and each arrow writes over the next field, full or not, to the end", () => {
+    let state = checkPlay(written(CORRIDOR, ["1R", "1R", "1R", "1U", "1L", "1L"]), CORRIDOR);
+    const framed = writeCheck(state.check).framedField;
+    assert.ok(framed !== null && framed < 5, "a full field follows the framed one");
+    assert.equal(state.selected, framed);
+    assert.equal(state.tool, null);
+    const answer = ["R", "R", "R", "U", "U", "U"] as const;
+    for (let index = framed; index < answer.length; index += 1) {
+      assert.equal(state.selected, index, `field ${index} is selected although it is full`);
+      state = tapTool(state, CORRIDOR, arrow(answer[index]));
+    }
+    assert.equal(state.selected, null, "past the last field with no empty field left nothing is selected");
+    assert.equal(pressKey(state, CORRIDOR, "Enter").solved, true);
+  });
+
+  void test("after the last field the selection goes to an empty field when there is one", () => {
+    const state = { ...written(CORRIDOR, ["1R", "1R", "1R", "1U", "1U", "1L"]), selected: 5 };
+    const holes: CodingPlayState = {
+      ...state,
+      fields: state.fields.map((f, i) => (i === 2 ? { count: 1, dir: null } : f)),
+    };
+    assert.equal(tapTool(holes, CORRIDOR, arrow("U")).selected, 2);
+  });
+
+  void test("Poziom 4: a number put into a full field keeps the selection; the arrow moves it on", () => {
+    let state = checkPlay(written(LONG, ["5R", "4D", "3L", "4D", "6L"]), LONG);
+    assert.equal(state.selected, 4);
+    state = { ...state, selected: 2 };
+    state = tapTool(state, LONG, number(2));
+    assert.deepEqual(state.fields[2], { count: 2, dir: "L" });
+    assert.equal(state.selected, 2);
+    state = tapTool(state, LONG, arrow("L"));
+    assert.equal(state.selected, 3, "the next field is full and gets the selection");
+    state = tapTool(state, LONG, ERASER);
+    assert.equal(state.selected, 3, "the eraser keeps the selection");
   });
 });
 
@@ -607,8 +667,12 @@ void describe("Wykonaj", () => {
 
 void describe("the game in progress", () => {
   void test("starts with the first part the child puts in or the first pick and ends with a solved card", () => {
-    const corridor = startPlay(CORRIDOR);
-    assert.equal(playInProgress(corridor, CORRIDOR), false, "the example and the hidden 1 are not the child's work");
+    const corridor = unselected(CORRIDOR);
+    assert.equal(
+      playInProgress(startPlay(CORRIDOR), CORRIDOR),
+      false,
+      "the example and the hidden 1 are not the child's work",
+    );
     const placed = tapField(tapTool(corridor, CORRIDOR, arrow("R")), CORRIDOR, 1);
     assert.equal(playInProgress(placed, CORRIDOR), true);
     assert.equal(playInProgress(tapField(placed, CORRIDOR, 1), CORRIDOR), false, "clearing it ends it");
@@ -641,7 +705,6 @@ void describe("cards from the engine", () => {
             continue;
           }
           const commands = codingCommands(card);
-          state = tapField(state, card, level.exampleCells);
           for (const [index, [count, dir]] of commands.entries()) {
             if (isGivenField(card, index)) continue;
             assert.equal(state.selected, index, `${name}: the selection is on field ${index}`);

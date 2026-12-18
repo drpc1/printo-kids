@@ -159,11 +159,25 @@ function setPick(state: CodingPlayState, pick: number | null): CodingPlayState {
   return { ...state, pick, dirty: true, check: null };
 }
 
+/**
+ * A new game: the example fields (and in Wykonaj every field) hold the card's commands, the rest are empty. In Zapisz
+ * the first empty child field is selected from the start, so the child can put in an arrow at once; a tap on it
+ * unselects it and the palette then works as a stamp. Wykonaj has no empty field, so nothing is selected.
+ */
 export function startPlay(card: CodingCard): CodingPlayState {
   const fields = codingCommands(card).map(([count, dir], index): CodingField =>
     isGivenField(card, index) ? { count, dir } : emptyField(card),
   );
-  return { fields, selected: null, tool: null, pick: null, dirty: true, solved: false, check: null };
+  const state: CodingPlayState = {
+    fields,
+    selected: null,
+    tool: null,
+    pick: null,
+    dirty: true,
+    solved: false,
+    check: null,
+  };
+  return { ...state, selected: nextEmptyField(state, card, null) };
 }
 
 /**
@@ -182,14 +196,34 @@ export function nextEmptyField(state: CodingPlayState, card: CodingCard, from: n
   return null;
 }
 
+/** The first child field after `index` in reading order, full or not; `null` after the last one. */
+function nextChildField(card: CodingCard, fields: readonly CodingField[], index: number): number | null {
+  for (let next = index + 1; next < fields.length; next += 1) {
+    if (!isGivenField(card, next)) {
+      return next;
+    }
+  }
+  return null;
+}
+
 /**
  * Puts the tool's part into a field once (field, then symbol). A field full after it hands the selection on to the next
- * field that is not full, or to none; a field still missing a part keeps it. The stamp is off afterwards, so a stamp
+ * field that is not full, or to none; a field still missing a part keeps it. A field that was full already is being
+ * corrected: an arrow put into it hands the selection to the next child field even when that one is full, so after a
+ * wrong check the child writes over the way from the framed field on without tapping each field (past the last one,
+ * the next field that is not full); a number or the eraser keeps the selection. The stamp is off afterwards, so a stamp
  * and a selected field are never on at once.
  */
 function writeInto(state: CodingPlayState, card: CodingCard, index: number, tool: CodingTool): CodingPlayState {
+  const corrected = isFieldFull(state.fields[index]);
   const written = setField(state, card, index, applyTool(card, state.fields[index], tool, false));
-  const selected = isFieldFull(written.fields[index]) ? nextEmptyField(written, card, index) : index;
+  const selected = corrected
+    ? tool.kind === "dir"
+      ? (nextChildField(card, written.fields, index) ?? nextEmptyField(written, card, index))
+      : index
+    : isFieldFull(written.fields[index])
+      ? nextEmptyField(written, card, index)
+      : index;
   if (written.selected === selected && written.tool === null) {
     return written;
   }
@@ -357,7 +391,8 @@ function checkFollow(pick: number, card: CodingCard): { check: CodingFollowCheck
 
 /**
  * Checks the answer. Zapisz: walks the child's steps (see `CodingWriteCheck`); fields equal to the card's commands
- * solve the card, reaching the goal by another way does not. Wykonaj: the picture at the end of the path solves it.
+ * solve the card, reaching the goal by another way does not; a wrong check selects the framed field (and turns the
+ * stamp off), so the child corrects from there. Wykonaj: the picture at the end of the path solves it.
  * Not ready (see `canCheck`) → no change.
  */
 export function checkPlay(state: CodingPlayState, card: CodingCard): CodingPlayState {
@@ -367,7 +402,10 @@ export function checkPlay(state: CodingPlayState, card: CodingCard): CodingPlayS
   const { check, solved } =
     card.mode === "wykonaj" && state.pick !== null ? checkFollow(state.pick, card) : checkWrite(state, card);
   if (!solved) {
-    return { ...state, dirty: false, check };
+    const framed = check.mode === "zapisz" ? check.framedField : null;
+    return framed === null
+      ? { ...state, dirty: false, check }
+      : { ...state, dirty: false, check, selected: framed, tool: null };
   }
   return { ...state, dirty: false, check, solved: true, selected: null, tool: null };
 }

@@ -113,9 +113,9 @@ async function firstChildField(page: Page): Promise<number> {
   return game(page).locator("[data-field]:not([data-given])").first().getAttribute("data-field").then(Number);
 }
 
-/** Zapisz, Poziomy 1–3: selects the first child field and puts in the arrows, letting the selection move on. */
+/** Zapisz, Poziomy 1–3: puts the arrows in from the first child field (selected from the start), letting the selection move on. */
 async function writeArrows(page: Page, dirs: readonly Dir[]): Promise<void> {
-  await field(page, await firstChildField(page)).click();
+  await expect(field(page, await firstChildField(page))).toHaveAttribute("data-selected");
   for (const dir of dirs) {
     await tool(page, ARROW_LABELS[dir]).click();
   }
@@ -165,6 +165,8 @@ test("the view covers the page, has no text, and shows the card with the example
   await expect(field(page, 0)).toHaveAttribute("data-dir", answer[0].dir);
   await expect(field(page, 1)).not.toHaveAttribute("data-given");
   await expect(field(page, 1)).not.toHaveAttribute("data-dir");
+  await expect(field(page, 1)).toHaveAttribute("data-selected");
+  await expect(game(page).locator("[data-field][data-selected]")).toHaveCount(1);
   await expect(walker(page)).toHaveCount(1);
   await expect(game(page).locator("[data-flag]")).toHaveCount(1);
   await expect(game(page).locator("[data-walk]")).toHaveCount(0);
@@ -192,6 +194,10 @@ test("Zapisz, Poziom 1: the example field takes nothing, a stamp puts in and tak
   await expect(field(page, 0)).toHaveAttribute("aria-disabled", "true");
   await field(page, 0).click({ force: true });
   await expect(field(page, 0)).not.toHaveAttribute("data-selected");
+  // The first child field is selected from the start; a tap on it takes the selection off, so the palette stamps.
+  await expect(field(page, 1)).toHaveAttribute("data-selected");
+  await field(page, 1).click();
+  await expect(field(page, 1)).not.toHaveAttribute("data-selected");
   const right = tool(page, ARROW_LABELS.R);
   await right.click();
   await expect(right).toHaveAttribute("aria-pressed", "true");
@@ -234,6 +240,8 @@ test("Zapisz, Poziom 4: a field takes a number and an arrow, each by stamp or af
   await openGame(page);
   await expect(game(page).locator("[data-field][data-given]")).toHaveCount(2);
   await expect(field(page, 1)).toHaveAttribute("data-count");
+  await expect(field(page, 2)).toHaveAttribute("data-selected");
+  await field(page, 2).click();
 
   // A number stamp sets only the number; the same number again takes it off.
   const three = tool(page, "3");
@@ -295,9 +303,10 @@ test("✓ waits for full fields; a wrong check frames a field, a change takes it
   await expect(walker(page)).not.toHaveAttribute("data-cell", start ?? "");
   await expect(check(page)).toBeDisabled();
   await expect(game(page).locator("[data-praise]")).toHaveCount(0);
+  // The framed field is selected, so the child writes straight over it.
+  await expect(field(page, last)).toHaveAttribute("data-selected");
 
   // A change of a field takes the frame and the walk off and puts the character back on the start.
-  await field(page, last).click();
   await tool(page, ARROW_LABELS[answer[last].dir]).click();
   await expect(game(page).locator("[data-wrong-mark]")).toHaveCount(0);
   await expect(game(page).locator("[data-field][data-wrong]")).toHaveCount(0);
@@ -319,6 +328,36 @@ test("✓ waits for full fields; a wrong check frames a field, a change takes it
   await expect(game(page).locator("[data-praise]")).toHaveCount(0);
   await expect.poll(() => cardKey(page)).not.toBe(before);
   await expect(game(page).locator("[data-walk]")).toHaveCount(0);
+});
+
+test("after a wrong check the framed field is selected and each arrow goes over the next field", async ({ page }) => {
+  await generate(page);
+  await openGame(page);
+  const answer = await readAnswer(page);
+  const first = await firstChildField(page);
+  const wrongDir = (["R", "L", "U", "D"] as const).find((dir) => dir !== answer[first].dir) ?? "R";
+  await writeArrows(page, [wrongDir, ...answer.slice(first + 1).map((command) => command.dir)]);
+  await check(page).click();
+  await walkDone(page);
+
+  const framed = Number(await game(page).locator("[data-field][data-wrong]").getAttribute("data-field"));
+  await expect(field(page, framed)).toHaveAttribute("data-selected");
+  // From the frame on the child writes every field again, full or not, and the selection follows.
+  for (let index = framed; index < answer.length; index += 1) {
+    await expect(field(page, index)).toHaveAttribute("data-selected");
+    await tool(page, ARROW_LABELS[answer[index].dir]).click();
+    await expect(field(page, index)).toHaveAttribute("data-dir", answer[index].dir);
+  }
+  await expect(game(page).locator("[data-field][data-selected]")).toHaveCount(0);
+  // When the wrong first arrow led the character into an obstacle later on, the frame is on a later field and the
+  // first one is still wrong.
+  if (framed > first) {
+    await field(page, first).click();
+    await tool(page, ARROW_LABELS[answer[first].dir]).click();
+  }
+  await check(page).click();
+  await walkDone(page);
+  await expect(praise(page)).toBeAttached();
 });
 
 test("Wykonaj: every field is given, a wrong picture is framed, the right one is praised", async ({ page }) => {
@@ -375,6 +414,8 @@ test("the walk: after ✓ the character walks step by step while the view rests;
   await expect(walker(page)).not.toHaveAttribute("data-cell", start);
   // While it walks there is no frame, ✓ and the palette are off, and a field takes no tap.
   await expect(view.locator("[data-wrong-mark]")).toHaveCount(0);
+  // The framed field is already selected, but the selection does not show until the walk ends.
+  await expect(view.locator("[data-field][data-selected]")).toHaveCount(0);
   await expect(check(page)).toBeDisabled();
   await expect(tool(page, ARROW_LABELS.R)).toBeDisabled();
   await field(page, first).click({ force: true });
@@ -386,10 +427,10 @@ test("the walk: after ✓ the character walks step by step while the view rests;
   await expect(field(page, last)).toHaveAttribute("data-wrong");
   await expect(view.locator("[data-wrong-mark]")).toHaveCount(1);
   await expect(view.locator("[data-field][data-current]")).toHaveCount(0);
+  await expect(field(page, last)).toHaveAttribute("data-selected");
   await expect(praise(page)).toHaveCount(0);
 
   // A right check: no praise on the way, the praise once the character stands on the flag.
-  await field(page, last).click();
   await tool(page, ARROW_LABELS[answer[last].dir]).click();
   await expect(walker(page)).toHaveAttribute("data-cell", start);
   await check(page).click();
@@ -457,7 +498,7 @@ test("the keyboard in Zapisz: arrows write, digits on Poziom 1 do nothing, Backs
   const first = await firstChildField(page);
   const view = game(page);
 
-  // With no field selected an arrow goes into the first empty field, and the selection moves on.
+  // The first empty field is selected from the start: an arrow goes into it, and the selection moves on.
   await view.press(ARROW_KEYS[answer[first].dir]);
   await expect(field(page, first)).toHaveAttribute("data-dir", answer[first].dir);
   await expect(field(page, first + 1)).toHaveAttribute("data-selected");
@@ -513,7 +554,6 @@ test("leaving: the arrow leaves empty fields at once; during a game the arrow an
   expect(await cardKey(page)).toBe(before);
 
   await openGame(page);
-  await field(page, await firstChildField(page)).click();
   await tool(page, ARROW_LABELS.R).click();
   await game(page).getByRole("button", { name: "Wyjdź" }).click();
   const ask = page.getByRole("dialog", { name: "Gra trwa. Wyjść?" });
