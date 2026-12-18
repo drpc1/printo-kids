@@ -310,6 +310,43 @@
   }
 }
 
+/* The hand that shows how to drag at the start of the "Od najmniejszego" game view (src/components/SizeOrderPlayBoard.tsx):
+   it rests on a picture, presses, glides to the next place, lets go and fades. */
+@keyframes play-hint {
+  0%,
+  8% {
+    translate: 0 0;
+    scale: 1;
+    opacity: 0;
+  }
+  20% {
+    translate: 0 0;
+    scale: 1;
+    opacity: 1;
+  }
+  32% {
+    translate: 0 0;
+    scale: 0.88;
+    opacity: 1;
+  }
+  68% {
+    translate: var(--hint-dx) 0;
+    scale: 0.88;
+    opacity: 1;
+  }
+  80% {
+    translate: var(--hint-dx) 0;
+    scale: 1;
+    opacity: 1;
+  }
+  92%,
+  100% {
+    translate: var(--hint-dx) 0;
+    scale: 1;
+    opacity: 0;
+  }
+}
+
 /* The caret of the selected field of the math crossword game view (src/components/MathCrosswordPlayBoard.tsx). */
 @keyframes play-caret {
   0%,

@@ -1,4 +1,5 @@
-import { useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
+import { useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from "react";
+import { Pointer } from "lucide-react";
 import { SizeOrderRowPicture } from "@/components/SizeOrderRowPicture";
 import { WrongRowMark } from "@/components/WrongRowMark";
 import { answerOf, type SizeOrderCard } from "@/lib/size-order/card";
@@ -31,6 +32,8 @@ const LIFT_SCALE = 1.12;
 const GUTTER = 20;
 const DIRECTION_RADII = [1.5, 2.4, 3.3];
 const DIRECTION_GAP = 1.5;
+/** The hand of the start hint, in board units: it glides over the first row from one picture to the next. */
+const HAND = 24;
 const DIRECTION_DOTS = DIRECTION_RADII.map((radius, index) => ({
   radius,
   cx: 1.5 + DIRECTION_RADII.slice(0, index).reduce((sum, before) => sum + 2 * before + DIRECTION_GAP, 0) + radius,
@@ -63,6 +66,36 @@ function DirectionMark({ baseline }: { baseline: number }) {
       {DIRECTION_DOTS.map(({ cx, radius }) => (
         <circle key={radius} cx={cx} cy={baseline - radius} r={radius} />
       ))}
+    </g>
+  );
+}
+
+/**
+ * The hand that shows a child how to drag: it rests on the first picture of the first row, presses, glides over to the
+ * next place and lets go, again and again until the child touches the board (`play-hint` in global.css; with reduced
+ * motion it stands still). It is not a grip, takes no touch and shows no right place, so it gives away no answer.
+ */
+function DragHint() {
+  const style = { "--hint-dx": `${CELL}px`, transformBox: "fill-box", transformOrigin: "center" } as CSSProperties;
+  return (
+    <g
+      data-drag-hint=""
+      aria-hidden="true"
+      pointerEvents="none"
+      transform={`translate(${GUTTER} 0)`}
+      color="var(--foreground)"
+    >
+      <g style={style} className={cn("animate-[play-hint_2.8s_ease-in-out_infinite] motion-reduce:animate-none")}>
+        <Pointer
+          x={CELL / 2 - HAND * 0.35}
+          y={CELL - PAD - HAND * 0.9}
+          width={HAND}
+          height={HAND}
+          fill="var(--background)"
+          stroke="currentColor"
+          strokeWidth={1.4}
+        />
+      </g>
     </g>
   );
 }
@@ -103,14 +136,20 @@ export function SizeOrderPlayBoard({
   cardKey,
   colors,
   state,
+  hint,
   onMove,
+  onTouch,
 }: {
   card: SizeOrderCard;
   cardKey: string;
   colors: boolean;
   state: SizeOrderPlayState;
+  /** Whether the hand shows how to drag; the view hides it for good once the child touched the board. */
+  hint: boolean;
   /** The picture at position `from` of the row was let go at position `to`. */
   onMove: (row: number, from: number, to: number) => void;
+  /** A picture was touched. */
+  onTouch: () => void;
 }) {
   const svgRef = useRef<SVGSVGElement>(null);
   const dragRef = useRef<Drag | null>(null);
@@ -135,6 +174,7 @@ export function SizeOrderPlayBoard({
     if (point === null) {
       return;
     }
+    onTouch();
     svg.setPointerCapture(event.pointerId);
     setDrag({
       row,
@@ -287,6 +327,7 @@ export function SizeOrderPlayBoard({
           </g>
         );
       })}
+      {hint ? <DragHint /> : null}
     </svg>
   );
 }

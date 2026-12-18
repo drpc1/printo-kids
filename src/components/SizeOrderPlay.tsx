@@ -44,10 +44,13 @@ export function SizeOrderPlay({
 }) {
   const [state, setState] = useState<SizeOrderPlayState | null>(() => (card === null ? null : startPlay(card)));
   const [shownKey, setShownKey] = useState(cardKey);
+  /** The child touched the board or pressed a key: the hand that shows how to drag is gone for this game. */
+  const [touched, setTouched] = useState(false);
 
   // A new card (Nowa karta, or the page's card changed) starts a new game.
   if (cardKey !== shownKey) {
     setShownKey(cardKey);
+    setTouched(false);
     setState(card === null ? null : startPlay(card));
   }
 
@@ -83,6 +86,7 @@ export function SizeOrderPlay({
       return;
     }
     event.preventDefault();
+    setTouched(true);
     if (event.key === "Enter" && playState.solved) {
       onNewCard();
       return;
@@ -109,6 +113,10 @@ export function SizeOrderPlay({
           cardKey={cardKey}
           colors={colors}
           state={playState}
+          hint={!touched && !playState.solved && !playState.moved.some(Boolean)}
+          onTouch={() => {
+            setTouched(true);
+          }}
           onMove={(row, from, to) => {
             setState(moveInRow(playState, row, from, to));
           }}
