@@ -212,9 +212,9 @@ Jedna animacja CSS na jednym elemencie, bez pętli w JS; znika po pierwszym doty
 
 #### Automated
 
-- [x] 1.1 Testy reguł przechodzą: `node --test src/lib/size-order/play.test.ts`
-- [x] 1.2 Pełny zestaw: `npm test`
-- [x] 1.3 Lint i typy: `npm run lint` i `npx astro check`
+- [x] 1.1 Testy reguł przechodzą: `node --test src/lib/size-order/play.test.ts` — cd59cbf6
+- [x] 1.2 Pełny zestaw: `npm test` — cd59cbf6
+- [x] 1.3 Lint i typy: `npm run lint` i `npx astro check` — cd59cbf6
 
 #### Manual
 
