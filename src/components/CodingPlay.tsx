@@ -51,12 +51,12 @@ const GROUPED_TOOL = "size-[clamp(44px,6.5vh,56px)] play-wide:size-[clamp(44px,9
  * The game view of a "Kodowanie" card (PRD US-50, Business Logic "Karty na ekranie"): the grid with the character on
  * the start and the fields under it on the whole screen. Zapisz: the child puts arrows from the palette into the fields
  * (on Poziom 4 a number from the row 1–9 and an arrow), like symbols in sudoku: a stamp, or a field, then a symbol,
- * after which the selection moves on to the next empty field; ✓ checks and the character walks where the arrows lead.
- * Wykonaj: every field is given and the child taps the picture the arrows lead to; there is no palette; after a right
- * pick the character walks to it. No bar, profile corner, footer or text to read; it never prints and saves nothing.
- * The rules live in `src/lib/coding/play.ts`; this view keeps the state and replays each check in time
- * (`useWalkReplay`): while the character walks the fields, the palette, ✓ and the keys rest, and the frame or the
- * praise come once it has arrived. The way out (history entry, "Gra trwa. Wyjść?", praise) is the shared `PlayShell`;
+ * after which the selection moves on to the next empty field; ✓ checks, the character stays on the start and every
+ * field unlike the card's command gets the frame (GitHub 659). Wykonaj: every field is given and the child taps the
+ * picture the arrows lead to; there is no palette; after a right pick the character walks to it. No bar, profile corner, footer or text to read; it never prints and saves nothing.
+ * The rules live in `src/lib/coding/play.ts`; this view keeps the state and replays a Wykonaj check in
+ * time (`useWalkReplay`): while the character walks the fields, the palette, ✓ and the keys rest, and the frame or the
+ * praise come once it has arrived; a Zapisz check has no walk, so the frames and the praise show at once. The way out (history entry, "Gra trwa. Wyjść?", praise) is the shared `PlayShell`;
  * leaving asks only while the game is in progress, so not during the walk to a solved card.
  */
 export function CodingPlay({

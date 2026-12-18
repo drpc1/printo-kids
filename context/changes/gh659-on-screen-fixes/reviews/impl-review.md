@@ -29,7 +29,7 @@
 - **Location**: src/components/CodingPlay.tsx:54-60, src/hooks/useWalkReplay.ts:34, src/styles/global.css:315
 - **Detail**: The header of `CodingPlay` still says "✓ checks and the character walks where the arrows lead" and that the frame comes after the walk; `useWalkReplay` mentions "an obstacle right on the first step"; the `play-shake` keyframe (only the blocked character used it) has no user left.
 - **Fix**: Reword the two comments for Wykonaj-only walking and delete the `play-shake` keyframe (check first that nothing else references it; `grep` found only the definition).
-- **Decision**: PENDING
+- **Decision**: FIXED (comments reworded, `play-shake` keyframe removed)
 
 ### F2 — Success criteria still open
 

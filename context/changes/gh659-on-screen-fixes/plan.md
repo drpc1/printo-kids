@@ -168,7 +168,7 @@ Zapisać regułę obowiązującą (bez historii).
 
 - [x] 1.1 Testy jednostkowe: `npm test`
 - [x] 1.2 Lint: `npm run lint`
-- [ ] 1.3 Typy: `npx astro check`
+- [x] 1.3 Typy: `npx astro check`
 
 #### Manual
 

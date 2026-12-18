@@ -310,21 +310,6 @@
   }
 }
 
-/* The character of the "Kodowanie" game view stopped before an obstacle or the edge of the grid
-   (src/components/CodingPlayBoard.tsx). */
-@keyframes play-shake {
-  0%,
-  100% {
-    transform: translateX(0);
-  }
-  25% {
-    transform: translateX(-14%);
-  }
-  75% {
-    transform: translateX(14%);
-  }
-}
-
 /* The caret of the selected field of the math crossword game view (src/components/MathCrosswordPlayBoard.tsx). */
 @keyframes play-caret {
   0%,
