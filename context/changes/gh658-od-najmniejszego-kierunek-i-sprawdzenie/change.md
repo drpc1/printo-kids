@@ -1,9 +1,9 @@
 ---
 change_id: gh658-od-najmniejszego-kierunek-i-sprawdzenie
 title: Od najmniejszego na ekranie: kierunek niewidoczny i ✓ zdradza brak dobrych rzędów
-status: preparing
+status: impl_reviewed
 created: 2026-12-18
-updated: 2026-12-18
+updated: 2026-12-19
 archived_at: null
 ---
 

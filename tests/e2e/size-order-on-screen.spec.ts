@@ -221,7 +221,7 @@ test("letting go in the same place, outside the row, or after a cancel changes n
   await expect(check).toBeDisabled();
 });
 
-test("✓ waits until every row was moved; a wrong check outlines the wrong rows only, a right check praises", async ({
+test("✓ waits for a move in any row (not in every row); a wrong check outlines the wrong rows only, a right check praises", async ({
   page,
 }) => {
   await generate(page);
@@ -231,7 +231,7 @@ test("✓ waits until every row was moved; a wrong check outlines the wrong rows
   const check = game(page).getByRole("button", { name: "Sprawdź" });
   const wrongRows = [1, 3].filter((row) => row < answers.length);
 
-  // Every row but the last moved: ✓ still waits.
+  // Every row but the last moved: ✓ is already on (a move in any row is enough); the last row is moved before checking.
   for (const [row, answer] of answers.entries()) {
     if (row < answers.length - 1) {
       await arrange(page, row, rightOrder(answer));
@@ -240,7 +240,7 @@ test("✓ waits until every row was moved; a wrong check outlines the wrong rows
       }
     }
   }
-  await expect(check).toBeDisabled();
+  await expect(check).toBeEnabled();
   const lastRow = answers.length - 1;
   await arrange(page, lastRow, rightOrder(answers[lastRow]));
   if (wrongRows.includes(lastRow)) {
@@ -302,7 +302,7 @@ test("the keyboard: arrows move the cursor, Space picks up and drops, arrows mov
   await openGame(page);
   const answers = await readAnswers(page);
 
-  // Enter before every row was moved checks nothing.
+  // Enter before anything was moved checks nothing.
   await game(page).press("Enter");
   await expect(game(page).locator("[data-wrong], [data-praise]")).toHaveCount(0);
 

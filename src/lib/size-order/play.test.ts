@@ -113,13 +113,25 @@ void describe("moving a picture in its row", () => {
 });
 
 void describe("checking", () => {
-  void test("is off until every row was moved", () => {
-    assert.equal(canCheck(moveInRow(startPlay(CARD), 0, 0, 1)), false);
+  void test("is off until a picture of any row was moved, then on", () => {
+    assert.equal(canCheck(startPlay(CARD)), false);
+    assert.equal(canCheck(moveInRow(startPlay(CARD), 0, 0, 1)), true);
+    assert.equal(canCheck(moveInRow(startPlay(CARD), 3, 0, 1)), true);
     assert.equal(canCheck(solvedRows()), true);
+  });
+
+  void test("a row left alone is wrong when the others were moved and checked", () => {
     const threeRows = CARD.rows
       .slice(0, 3)
       .reduce((state, _row, index) => arrange(state, index, rightOrder(CARD, index)), startPlay(CARD));
-    assert.equal(canCheck(threeRows), false);
+    const checked = checkPlay(threeRows, CARD);
+    assert.equal(checked.solved, false);
+    assert.deepEqual(checked.wrong, [3]);
+  });
+
+  void test("Enter on a card nothing was moved on checks nothing", () => {
+    const start = startPlay(CARD);
+    assert.equal(pressKey(start, CARD, "Enter"), start);
   });
 
   void test("the right order in every row solves the card", () => {
@@ -171,8 +183,10 @@ void describe("checking", () => {
   });
 
   void test("checking while not ready changes nothing", () => {
-    const state = moveInRow(startPlay(CARD), 0, 0, 1);
-    assert.equal(checkPlay(state, CARD), state);
+    const start = startPlay(CARD);
+    assert.equal(checkPlay(start, CARD), start);
+    const checked = checkPlay(moveInRow(start, 0, 0, 1), CARD);
+    assert.equal(checkPlay(checked, CARD), checked);
   });
 
   void test("a solved card takes no more changes", () => {
