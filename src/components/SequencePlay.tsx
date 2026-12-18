@@ -95,12 +95,15 @@ export function SequencePlay({
   // Sideways the block stands next to the board, as many buttons wide as its rows need in the height of the screen.
   const wideColumnCount = wideColumns(palette.length + numbers.length + 2, viewport.height);
   const wideWidth = wideBlockWidth(wideColumnCount, viewport.height);
-  const boardAspect = wideBoardAspect(
-    sequenceBoardAspect(playCard.fieldsPerRow, playCard.rows.length),
-    wideWidth,
-    viewport.width,
-    viewport.height,
-  );
+  // Without numbers the palette is short and the board keeps its place in the middle, as on every other card.
+  const boardAspect = !hasNumbers
+    ? sequenceBoardAspect(playCard.fieldsPerRow, playCard.rows.length)
+    : wideBoardAspect(
+        sequenceBoardAspect(playCard.fieldsPerRow, playCard.rows.length),
+        wideWidth,
+        viewport.width,
+        viewport.height,
+      );
 
   function checkButton(className: string): React.ReactNode {
     return (
@@ -151,7 +154,7 @@ export function SequencePlay({
       onNext={onNewCard}
       onGameKey={handleKeyDown}
       boardAspect={boardAspect}
-      controlsBeside
+      controlsBeside={hasNumbers}
       board={
         <SequencePlayBoard
           card={playCard}
@@ -164,8 +167,8 @@ export function SequencePlay({
       }
       controls={
         <div
-          style={{ "--tools": tools, "--wide-width": `${wideWidth}px` } as CSSProperties}
-          className={cn("play-wide:w-(--wide-width) flex flex-col items-center gap-2")}
+          style={{ "--tools": tools, ...(hasNumbers && { "--wide-width": `${wideWidth}px` }) } as CSSProperties}
+          className={cn("flex flex-col items-center gap-2", hasNumbers && "play-wide:w-(--wide-width)")}
         >
           <div data-palette="" className={cn("flex flex-wrap justify-center gap-2")}>
             {palette.map((shape, index) => (
