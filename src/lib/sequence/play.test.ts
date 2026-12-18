@@ -1,5 +1,5 @@
 // Provenance: sequences-on-screen (S-64, phase 1). The rules of the on-screen sequence game (US-47): stamp and
-// field-then-element input, eraser, the number strip, the check button, wrong fields and the keyboard.
+// field-then-element input, eraser, the number palette, the check button, wrong fields and the keyboard.
 import assert from "node:assert/strict";
 import { describe, test } from "node:test";
 import { generateSequenceCard, type SequenceCard, type SequenceRow } from "./generate.ts";
@@ -7,15 +7,13 @@ import { sequenceLevelById } from "./levels.ts";
 import {
   canCheck,
   checkPlay,
-  SEQUENCE_STRIP_LENGTH,
+  SEQUENCE_EXTRA_NUMBERS,
   playInProgress,
   pressKey,
-  selectedNumberStrip,
   sequenceEntry,
   sequencePalette,
   startPlay,
   tapField,
-  tapNumber,
   tapTool,
   type SequenceField,
   type SequencePlayState,
@@ -96,12 +94,12 @@ void describe("startPlay", () => {
     assert.equal(playInProgress(state), false);
   });
 
-  void test("a number strip only for fields whose answer is a number", () => {
-    const state = start();
-    assert.deepEqual(
-      state.numberStrips.map((strip) => strip !== null),
-      ANSWERS.map((answer) => typeof answer === "number"),
-    );
+  void test("the card's numbers: every number answer and four others, ascending", () => {
+    const { numbers } = start();
+    assert.equal(numbers.length, 4 + SEQUENCE_EXTRA_NUMBERS);
+    for (const answer of [15, 10, 3, 4]) {
+      assert.ok(numbers.includes(answer));
+    }
   });
 });
 
@@ -135,83 +133,130 @@ void describe("sequencePalette", () => {
   });
 });
 
-void describe("number strip", () => {
-  function stripFor(answer: number, random: () => number): readonly number[] {
-    const one = card([{ rule: "up1", values: [answer], gaps: [0] }]);
-    const strip = startPlay(one, random).numberStrips[0];
-    assert.ok(strip !== null);
-    return strip;
+void describe("the card's numbers on the palette", () => {
+  function numbersFor(answers: readonly number[], random: () => number = fixed(0)): readonly number[] {
+    const one = card([{ rule: "mixed", values: answers, gaps: answers.map((_, index) => index) }]);
+    return startPlay(one, random).numbers;
   }
 
-  void test("five consecutive numbers with the answer at the place `random` picks", () => {
-    assert.deepEqual(stripFor(10, fixed(0)), [6, 7, 8, 9, 10]);
-    assert.deepEqual(stripFor(10, fixed(0.5)), [8, 9, 10, 11, 12]);
-    assert.deepEqual(stripFor(10, fixed(0.999)), [10, 11, 12, 13, 14]);
-  });
-
-  void test("the answer can stand at every place of the strip", () => {
-    const places = new Set([0, 0.2, 0.4, 0.6, 0.8].map((value) => stripFor(10, fixed(value)).indexOf(10)));
-    assert.deepEqual([...places].sort(), [0, 1, 2, 3, 4]);
-  });
-
-  void test("clamped to 1–20 at the ends of the range", () => {
-    for (const value of [0, 0.5, 0.999]) {
-      assert.deepEqual(stripFor(1, fixed(value)), [1, 2, 3, 4, 5]);
-      assert.deepEqual(stripFor(20, fixed(value)), [16, 17, 18, 19, 20]);
+  void test("every number answer once plus four others, ascending", () => {
+    const numbers = numbersFor([3, 4, 10, 15, 15]);
+    assert.equal(numbers.length, 4 + SEQUENCE_EXTRA_NUMBERS);
+    assert.deepEqual(
+      numbers,
+      [...numbers].sort((a, b) => a - b),
+    );
+    assert.equal(new Set(numbers).size, numbers.length);
+    for (const answer of [3, 4, 10, 15]) {
+      assert.ok(numbers.includes(answer));
     }
-    assert.deepEqual(stripFor(2, fixed(0.999)), [2, 3, 4, 5, 6]);
-    assert.deepEqual(stripFor(2, fixed(0)), [1, 2, 3, 4, 5]);
-    assert.deepEqual(stripFor(19, fixed(0)), [15, 16, 17, 18, 19]);
-    assert.deepEqual(stripFor(19, fixed(0.999)), [16, 17, 18, 19, 20]);
   });
 
-  void test("every answer 1–20 at every draw: consecutive, inside 1–20, holds the answer", () => {
-    const random = mulberry32(3);
-    for (let answer = 1; answer <= SEQUENCE_NUMBER_MAX; answer += 1) {
-      for (let draw = 0; draw < 30; draw += 1) {
-        const strip = stripFor(answer, random);
-        assert.equal(strip.length, SEQUENCE_STRIP_LENGTH);
-        assert.ok(strip.includes(answer));
-        assert.ok(strip[0] >= 1 && strip[SEQUENCE_STRIP_LENGTH - 1] <= SEQUENCE_NUMBER_MAX);
-        assert.ok(strip.every((value, index) => index === 0 || value === strip[index - 1] + 1));
+  void test("the other numbers come from the holes between the smallest and the largest answer", () => {
+    for (const value of [0, 0.3, 0.7, 0.999]) {
+      const numbers = numbersFor([3, 4, 10, 15], fixed(value));
+      assert.ok(
+        numbers.every((number) => number >= 3 && number <= 15),
+        `inside 3–15: ${numbers.join()}`,
+      );
+    }
+  });
+
+  void test("the holes are drawn at random: every hole can be picked", () => {
+    const picked = new Set<number>();
+    for (let seed = 1; seed <= 200; seed += 1) {
+      for (const number of numbersFor([3, 15], mulberry32(seed))) {
+        picked.add(number);
       }
     }
+    assert.deepEqual(
+      [...picked].sort((a, b) => a - b),
+      Array.from({ length: 13 }, (_, index) => index + 3),
+    );
   });
 
-  void test("generated Level 4 cards: each number field's strip holds its answer", () => {
+  void test("with too few holes the rest comes from beyond the answers, higher first, inside 1–20", () => {
+    assert.deepEqual(numbersFor([10, 11]), [8, 9, 10, 11, 12, 13]);
+    assert.deepEqual(numbersFor([1, 2]), [1, 2, 3, 4, 5, 6]);
+    assert.deepEqual(numbersFor([19, 20]), [15, 16, 17, 18, 19, 20]);
+    assert.deepEqual(numbersFor([10]), [8, 9, 10, 11, 12]);
+  });
+
+  void test("a card of the whole range has no number to add", () => {
+    const all = Array.from({ length: SEQUENCE_NUMBER_MAX }, (_, index) => index + 1);
+    assert.deepEqual(numbersFor(all), all);
+  });
+
+  void test("a card without a number answer has none", () => {
+    assert.deepEqual(startPlay(card(SHAPE_ROWS), fixed(0)).numbers, []);
+  });
+
+  void test("generated Level 4 cards: every number answer is there, all inside 1–20", () => {
     const random = mulberry32(5);
     for (let index = 0; index < 20; index += 1) {
       const generated = generateSequenceCard(random, null, sequenceLevelById("lat7"));
       assert.ok(generated !== null);
-      const state = startPlay(generated, random);
-      for (const [position, { row, gap }] of state.fields.entries()) {
+      const { numbers, fields } = startPlay(generated, random);
+      assert.ok(numbers.every((number) => number >= 1 && number <= SEQUENCE_NUMBER_MAX));
+      const answers = new Set<number>();
+      for (const { row, gap } of fields) {
         const answer = generated.rows[row].values[gap];
-        const strip = state.numberStrips[position];
         if (typeof answer === "number") {
-          assert.ok(strip?.includes(answer));
-        } else {
-          assert.equal(strip, null);
+          answers.add(answer);
+          assert.ok(numbers.includes(answer));
         }
       }
+      assert.equal(numbers.length, Math.min(SEQUENCE_NUMBER_MAX, answers.size + SEQUENCE_EXTRA_NUMBERS));
     }
   });
 
-  void test("shown only for a selected number field, the same strip every time it is selected", () => {
+  void test("the same for every selection: nothing but the game start changes it", () => {
     let state = start();
-    assert.equal(selectedNumberStrip(state), null);
-    state = tapField(state, F.r0g6);
-    assert.equal(selectedNumberStrip(state), null);
-    state = tapField(state, F.r2g2);
-    const first = selectedNumberStrip(state);
-    assert.deepEqual(first, [11, 12, 13, 14, 15]);
-    state = tapField(tapField(tapField(state, F.r2g2), F.r3g5), F.r2g2);
-    assert.deepEqual(selectedNumberStrip(state), first);
+    const numbers = state.numbers;
+    for (const field of [F.r0g6, F.r2g2, F.r3g5, F.r2g2]) {
+      state = tapField(state, field);
+      assert.deepEqual(state.numbers, numbers);
+    }
+    state = tapTool(state, 4);
+    assert.deepEqual(state.numbers, numbers);
+  });
+});
+
+void describe("a number stamp", () => {
+  void test("a number turns the stamp on, the same number turns it off, a shape switches it", () => {
+    let state = tapTool(start(), 4);
+    assert.equal(state.tool, 4);
+    state = tapTool(state, 4);
+    assert.equal(state.tool, null);
+    state = tapTool(tapTool(state, 4), "kolo");
+    assert.equal(state.tool, "kolo");
   });
 
-  void test("a stamp never shows the strip: tapping a number field with a stamp selects nothing", () => {
-    const state = tapField(tapTool(start(), "kolo"), F.r2g2);
-    assert.equal(state.selected, null);
-    assert.equal(selectedNumberStrip(state), null);
+  void test("every tapped field gets the number, and the same number again clears it", () => {
+    let state = tapTool(start(), 4);
+    state = tapField(tapField(state, F.r2g2), F.r3g5);
+    assert.equal(sequenceEntry(state, F.r2g2), 4);
+    assert.equal(sequenceEntry(state, F.r3g5), 4);
+    state = tapField(state, F.r2g2);
+    assert.equal(sequenceEntry(state, F.r2g2), null);
+  });
+
+  void test("also a field whose answer is a shape, like a slip on paper", () => {
+    const state = tapField(tapTool(start(), 4), F.r0g6);
+    assert.equal(sequenceEntry(state, F.r0g6), 4);
+  });
+
+  void test("a number off the card's list changes nothing", () => {
+    const state = start();
+    assert.ok(!state.numbers.includes(20));
+    assert.equal(tapTool(state, 20), state);
+    const selected = { ...state, selected: F.r2g2 };
+    assert.equal(tapTool(selected, 20), selected);
+  });
+
+  void test("a palette number does not count as a stamp when no field is tapped: it is off after an arrow key", () => {
+    const state = pressKey(tapTool(start(), 4), CARD, "ArrowRight");
+    assert.equal(state.tool, null);
   });
 });
 
@@ -305,18 +350,18 @@ void describe("field, then element", () => {
     assert.equal(state.tool, "serce");
   });
 
-  void test("a number of the strip goes into the selected field once and unselects it", () => {
-    const state = tapNumber(tapField(start(), F.r2g2), 15);
+  void test("a number of the palette goes into the selected field once and unselects it", () => {
+    const state = tapTool(tapField(start(), F.r2g2), 15);
     assert.equal(sequenceEntry(state, F.r2g2), 15);
     assert.equal(state.selected, null);
     assert.equal(state.tool, null);
-    const replaced = tapNumber(tapField(state, F.r2g2), 13);
-    assert.equal(sequenceEntry(replaced, F.r2g2), 13);
+    const replaced = tapTool(tapField(state, F.r2g2), 10);
+    assert.equal(sequenceEntry(replaced, F.r2g2), 10);
   });
 
   void test("a number replaces a shape stamped into a number field", () => {
     let state = tapField(tapTool(start(), "kolo"), F.r2g7);
-    state = tapNumber(tapField(tapTool(state, "kolo"), F.r2g7), 10);
+    state = tapField(tapTool(tapTool(state, "kolo"), 10), F.r2g7);
     assert.equal(sequenceEntry(state, F.r2g7), 10);
   });
 });
@@ -363,8 +408,8 @@ void describe("canCheck and checkPlay", () => {
     state = tapTool(tapField(state, F.r0g7), "kolo");
     assert.deepEqual(state.wrong, [F.r2g2, F.r3g5]);
     assert.equal(canCheck(state), true);
-    state = tapNumber(tapField(state, F.r2g2), 15);
-    state = tapNumber(tapField(state, F.r3g5), 3);
+    state = tapTool(tapField(state, F.r2g2), 15);
+    state = tapTool(tapField(state, F.r3g5), 3);
     assert.deepEqual(state.wrong, []);
     assert.equal(checkPlay(state, CARD).solved, true);
   });
@@ -428,11 +473,13 @@ void describe("pressKey", () => {
     assert.equal(pressKey(state, CARD, "6"), state);
   });
 
-  void test("digits put the Nth number of the strip into a number field", () => {
+  void test("digits put the Nth number of the palette into a number field", () => {
     const selected = { ...start(), selected: F.r2g2 };
-    assert.equal(sequenceEntry(pressKey(selected, CARD, "5"), F.r2g2), 15);
-    assert.equal(sequenceEntry(pressKey(selected, CARD, "1"), F.r2g2), 11);
-    assert.equal(pressKey(selected, CARD, "6"), selected);
+    const { numbers } = selected;
+    assert.equal(sequenceEntry(pressKey(selected, CARD, "1"), F.r2g2), numbers[0]);
+    assert.equal(sequenceEntry(pressKey(selected, CARD, "5"), F.r2g2), numbers[4]);
+    assert.deepEqual(pressKey(selected, CARD, "5").selected, F.r2g2);
+    assert.equal(sequenceEntry(pressKey(selected, CARD, "8"), F.r2g2), numbers[7]);
   });
 
   void test("Backspace and Delete clear the selected field", () => {
@@ -464,7 +511,7 @@ void describe("pressKey", () => {
 void describe("playInProgress", () => {
   void test("true while an empty field holds an element and the card is not solved", () => {
     assert.equal(playInProgress(tapTool(tapField(start(), F.r0g6), "serce")), true);
-    assert.equal(playInProgress(tapNumber(tapField(start(), F.r2g2), 15)), true);
+    assert.equal(playInProgress(tapTool(tapField(start(), F.r2g2), 15)), true);
     assert.equal(playInProgress(tapTool(start(), "serce")), false);
   });
 
@@ -492,15 +539,12 @@ void describe("edges the mutation run pointed at", () => {
     assert.equal(pressKey(state, full, "ArrowDown"), state);
   });
 
-  void test("a number tap changes nothing with no selected field, a shape field or a solved card", () => {
+  void test("a number tap changes nothing off the list, and nothing on a solved card", () => {
     const state = start();
-    assert.equal(tapNumber(state, 17), state, "no selected field");
-    const onShape = { ...state, selected: F.r0g6 };
-    assert.equal(tapNumber(onShape, 1), onShape, "a field without a number strip");
+    assert.equal(tapTool(state, 17), state, "17 is not on this card's palette");
     const solved = checkPlay({ ...filled(), selected: F.r0g6 }, CARD);
-    const strip = selectedNumberStrip({ ...solved, selected: F.r2g2 });
-    assert.ok(strip !== null && strip.length > 0);
-    const onNumber = { ...solved, selected: F.r2g2 };
-    assert.equal(tapNumber(onNumber, strip[0]), onNumber, "a solved card");
+    assert.equal(tapTool(solved, 4), solved, "a solved card");
+    const solvedOnNumber = { ...solved, selected: F.r2g2 };
+    assert.equal(tapTool(solvedOnNumber, 4), solvedOnNumber, "a solved card with a selected field");
   });
 });

@@ -100,7 +100,7 @@ for (let guard = 0; cards.length < CARDS && guard < CARDS * 10; guard += 1) {
     colors: card.shapeColors,
     palette: sequencePalette(card),
     // Dzisiejszy pasek każdego pustego pola (w kolejności czytania), null dla pola z kształtem.
-    strips: play.numberStrips,
+    strips: [], // wariant „Dziś” (paski na pole) usunięty z kodu 2026-12-18; makieta zostaje do usunięcia przed wydaniem
     card: cardNumbers(answers),
     range: rangeNumbers(answers),
   });

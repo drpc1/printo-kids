@@ -1,5 +1,5 @@
 import type { SequenceCard } from "./generate.ts";
-import { pick } from "./random.ts";
+import { shuffle } from "./random.ts";
 import { SEQUENCE_NUMBER_MAX, type SequenceItem } from "./rules.ts";
 import { SEQUENCE_SHAPES, type SequenceShape } from "./shapes.ts";
 
@@ -9,9 +9,9 @@ import { SEQUENCE_SHAPES, type SequenceShape } from "./shapes.ts";
  *
  * A field is named by its row and its index in the row (`{ row, gap }`, `gap` being one of `row.gaps`). Only empty
  * fields take the child's elements. Shapes come from the palette (the card's shapes, eraser last) and never run out.
- * Numbers are not in the palette: a selected empty field whose answer is a number shows the number strip, five
- * consecutive numbers with the right one at a random place, and a number goes in only field-then-number (no stamp),
- * because every number field has its own answer (decision 2026-12-04).
+ * Numbers are in the palette too, after the shapes and before the eraser: the card's number answers (each once) and
+ * `SEQUENCE_EXTRA_NUMBERS` others, ascending, the same for the whole game and for every field. A number goes in like a shape (stamp,
+ * or field, then number; decision 2026-12-18, GitHub 636, after 2026-12-04). A card without a number answer has none.
  */
 
 export interface SequenceField {
@@ -20,11 +20,11 @@ export interface SequenceField {
   readonly gap: number;
 }
 
-/** A palette entry picked as a stamp: a shape or the eraser. */
-export type SequencePlayTool = SequenceShape | "eraser";
+/** A palette entry picked as a stamp: a shape, a number of the card's list or the eraser. */
+export type SequencePlayTool = SequenceShape | number | "eraser";
 
-/** Numbers in the number strip. */
-export const SEQUENCE_STRIP_LENGTH = 5;
+/** Numbers on the palette that are no answer of the card. */
+export const SEQUENCE_EXTRA_NUMBERS = 4;
 
 export interface SequencePlayState {
   /** The card's empty fields in reading order: row by row, left to right. */
@@ -36,11 +36,11 @@ export interface SequencePlayState {
   /** The stamp: every tapped empty field gets it. */
   readonly tool: SequencePlayTool | null;
   /**
-   * The number strip per empty field (aligned with `fields`): five consecutive numbers within 1–20 holding the answer,
-   * for a field whose answer is a number; `null` for a field whose answer is a shape. Drawn once when the game starts,
-   * so selecting the field again shows the same strip.
+   * The card's numbers on the palette, ascending: every number answer once and `SEQUENCE_EXTRA_NUMBERS` others within
+   * 1–20 (holes between the smallest and the largest answer first, then beyond them); empty when no empty field has a
+   * number answer. Drawn once when the game starts.
    */
-  readonly numberStrips: readonly (readonly number[] | null)[];
+  readonly numbers: readonly number[];
   /** True until a check and again after any change: the check button waits for a change. */
   readonly dirty: boolean;
   readonly solved: boolean;
@@ -48,26 +48,48 @@ export interface SequencePlayState {
   readonly wrong: readonly SequenceField[];
 }
 
-/** Five consecutive numbers within 1–20 with `answer` at a random place (clamped at the ends of the range). */
-function numberStrip(answer: number, random: () => number): number[] {
-  const lowest = Math.max(1, answer - (SEQUENCE_STRIP_LENGTH - 1));
-  const highest = Math.min(answer, SEQUENCE_NUMBER_MAX - (SEQUENCE_STRIP_LENGTH - 1));
-  const start = lowest + pick(random, highest - lowest + 1);
-  return Array.from({ length: SEQUENCE_STRIP_LENGTH }, (_, offset) => start + offset);
+/** The card's numbers on the palette (see `SequencePlayState.numbers`). */
+function numberList(card: SequenceCard, fields: readonly SequenceField[], random: () => number): number[] {
+  const answers = new Set(
+    fields
+      .map(({ row, gap }) => card.rows[row].values[gap])
+      .filter((value): value is number => typeof value === "number"),
+  );
+  if (answers.size === 0) {
+    return [];
+  }
+  const low = Math.min(...answers);
+  const high = Math.max(...answers);
+  const holes = shuffle(
+    random,
+    Array.from({ length: high - low + 1 }, (_, offset) => low + offset).filter((value) => !answers.has(value)),
+  );
+  const edges: number[] = [];
+  for (let step = 1; step <= SEQUENCE_NUMBER_MAX; step += 1) {
+    for (const value of [high + step, low - step]) {
+      if (value >= 1 && value <= SEQUENCE_NUMBER_MAX) {
+        edges.push(value);
+      }
+    }
+  }
+  const numbers = new Set(answers);
+  for (const value of [...holes, ...edges]) {
+    if (numbers.size >= answers.size + SEQUENCE_EXTRA_NUMBERS) {
+      break;
+    }
+    numbers.add(value);
+  }
+  return [...numbers].sort((a, b) => a - b);
 }
 
 export function startPlay(card: SequenceCard, random: () => number): SequencePlayState {
   const fields = card.rows.flatMap((row, index) => row.gaps.map((gap) => ({ row: index, gap })));
-  const numberStrips = fields.map(({ row, gap }) => {
-    const answer = card.rows[row].values[gap];
-    return typeof answer === "number" ? numberStrip(answer, random) : null;
-  });
   return {
     fields,
     entries: fields.map(() => null),
     selected: null,
     tool: null,
-    numberStrips,
+    numbers: numberList(card, fields, random),
     dirty: true,
     solved: false,
     wrong: [],
@@ -94,11 +116,6 @@ export function sequenceEntry(state: SequencePlayState, field: SequenceField): S
   return state.entries[fieldIndex(state, field)] ?? null;
 }
 
-/** The number strip to show: the selected field's strip, or `null` with no selection or a shape field selected. */
-export function selectedNumberStrip(state: SequencePlayState): readonly number[] | null {
-  return state.selected === null ? null : (state.numberStrips[fieldIndex(state, state.selected)] ?? null);
-}
-
 /** Writes one empty field. A solved card or an unchanged value leaves the state as it is. */
 function setEntry(state: SequencePlayState, index: number, value: SequenceItem | null): SequencePlayState {
   if (state.solved || state.entries[index] === value) {
@@ -112,8 +129,8 @@ function setEntry(state: SequencePlayState, index: number, value: SequenceItem |
 
 /**
  * A tap on an empty field. With no stamp the tap selects or unselects the field; the eraser stamp clears it; a shape
- * stamp fills it (also a field whose answer is a number, like a slip on paper), or clears it when it already holds that
- * shape. A given field or a field off the card leaves the state as it is.
+ * or number stamp fills it (also a field whose answer is the other kind, like a slip on paper), or clears it when it
+ * already holds that shape or number. A given field or a field off the card leaves the state as it is.
  */
 export function tapField(state: SequencePlayState, field: SequenceField): SequencePlayState {
   const index = fieldIndex(state, field);
@@ -131,11 +148,12 @@ export function tapField(state: SequencePlayState, field: SequenceField): Sequen
 }
 
 /**
- * A tap on a palette entry. With a selected field and no stamp the shape (or the eraser) goes into that field once and
- * the field is unselected. Otherwise the tap turns the stamp on, or off when it is already the stamp.
+ * A tap on a palette entry. With a selected field and no stamp the shape, number (or the eraser) goes into that field
+ * once and the field is unselected. Otherwise the tap turns the stamp on, or off when it is already the stamp. A number
+ * outside the card's list changes nothing.
  */
 export function tapTool(state: SequencePlayState, tool: SequencePlayTool): SequencePlayState {
-  if (state.solved) {
+  if (state.solved || (typeof tool === "number" && !state.numbers.includes(tool))) {
     return state;
   }
   if (state.selected !== null && state.tool === null) {
@@ -143,18 +161,6 @@ export function tapTool(state: SequencePlayState, tool: SequencePlayTool): Seque
     return { ...written, selected: null };
   }
   return { ...state, selected: null, tool: state.tool === tool ? null : tool };
-}
-
-/**
- * A tap on a number of the strip: the number goes into the selected field once and the field is unselected. Without a
- * selected field with a strip, or for a number outside its strip, nothing changes.
- */
-export function tapNumber(state: SequencePlayState, value: number): SequencePlayState {
-  const strip = selectedNumberStrip(state);
-  if (state.solved || state.selected === null || !strip?.includes(value)) {
-    return state;
-  }
-  return { ...setEntry(state, fieldIndex(state, state.selected), value), selected: null };
 }
 
 /** The empty field an arrow moves the cursor to; the cursor stops at the first and the last field and never wraps. */
@@ -189,8 +195,8 @@ function moved(state: SequencePlayState, from: SequenceField, key: string): Sequ
 /**
  * A key on a computer: arrows move the cursor between empty fields (left and right to the previous and next empty field
  * in reading order, up and down to the nearest empty field of the row above or below; the first arrow picks the first
- * empty field; no wrapping) and turn a stamp off. Digits 1–9 put the Nth number of the strip into the selected field
- * when it has a strip, otherwise the Nth palette shape; Backspace and Delete clear it; Enter checks when the check is
+ * empty field; no wrapping) and turn a stamp off. Digits 1–9 put the Nth number of the list into the selected field
+ * when its answer is a number, otherwise the Nth palette shape; Backspace and Delete clear it; Enter checks when the check is
  * ready. A digit keeps the field selected. Any other key leaves the state as it is.
  */
 export function pressKey(state: SequencePlayState, card: SequenceCard, key: string): SequencePlayState {
@@ -214,8 +220,10 @@ export function pressKey(state: SequencePlayState, card: SequenceCard, key: stri
   }
   if (/^[1-9]$/.test(key)) {
     const position = Number(key) - 1;
-    const strip = state.numberStrips[index];
-    const value = (strip === null ? sequencePalette(card)[position] : strip[position]) as SequenceItem | undefined;
+    const { row, gap } = state.fields[index];
+    const choices: readonly SequenceItem[] =
+      typeof card.rows[row].values[gap] === "number" ? state.numbers : sequencePalette(card);
+    const value = choices[position] as SequenceItem | undefined;
     return value === undefined ? state : setEntry(state, index, value);
   }
   return state;

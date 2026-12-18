@@ -1,7 +1,7 @@
 // Provenance: sequences-on-screen (S-64, phase 3; PRD US-47, NFR "Karty na ekranie")
-// The Sekwencje game view on Poziom 4 (eight fields, seven rows, the number strip shown) fits every screen without
-// scrolling: the board, the palette, the number strip, ✓ and the back arrow stay inside the window and apart. A palette
-// or strip button and ✓ are at least 56 px; an empty field's tap area is at least as tall and as wide as a field. Runs
+// The Sekwencje game view on Poziom 4 (eight fields, seven rows, the numbers in the palette) fits every screen without
+// scrolling: the board, the palette with its numbers, ✓ and the back arrow stay inside the window and apart. A palette
+// button and ✓ are at least 56 px; an empty field's tap area is at least as tall and as wide as a field. Runs
 // on every CI project (desktop, phone-360, pixel-7, tablet-768) and, on phone-360, also with the phone turned sideways.
 // The game rules themselves are in sequences-on-screen.spec.ts.
 import { expect, test, type Locator, type Page } from "@playwright/test";
@@ -13,7 +13,7 @@ interface Box {
   height: number;
 }
 
-/** PRD NFR (2026-12-04): 56 px for the palette, the number strip and ✓. */
+/** PRD NFR (2026-12-04): 56 px for the palette (shapes and numbers) and ✓. */
 const MIN_TAP = 56;
 
 async function box(locator: Locator): Promise<Box> {
@@ -38,7 +38,7 @@ function game(page: Page): Locator {
   return page.getByRole("dialog", { name: "Sekwencje na ekranie" });
 }
 
-/** Opens Poziom 4 on screen and selects its first number field, so the number strip is shown. */
+/** Opens Poziom 4 on screen. */
 async function openGame(page: Page): Promise<void> {
   await page.goto("/sequences");
   await page.getByRole("button", { name: /^Poziom:/ }).click();
@@ -49,17 +49,11 @@ async function openGame(page: Page): Promise<void> {
   await page.getByRole("button", { name: "Rozwiąż na ekranie" }).click();
   await expect(game(page)).toBeVisible();
 
-  // Poziom 4 always has mixed rows, so a field whose answer is a number exists.
-  const ids = await game(page)
-    .locator("[data-field]")
-    .evaluateAll((fields) =>
-      fields
-        .filter((element) => /^\d+$/.test(element.getAttribute("data-answer") ?? ""))
-        .map((element) => element.getAttribute("data-field") ?? ""),
-    );
-  expect(ids.length).toBeGreaterThan(0);
-  await game(page).locator(`[data-field="${ids[0]}"]`).click();
-  await expect(game(page).locator("[data-number-strip]")).toBeVisible();
+  // Poziom 4 always has mixed rows, so a field whose answer is a number exists and its numbers are on the palette.
+  const numbers = await game(page)
+    .locator("[data-palette] button")
+    .evaluateAll((buttons) => buttons.filter((button) => /^\d+$/.test(button.getAttribute("aria-label") ?? "")).length);
+  expect(numbers).toBeGreaterThan(0);
 }
 
 async function expectFits(page: Page): Promise<void> {
@@ -78,7 +72,7 @@ async function expectFits(page: Page): Promise<void> {
 
   const board = await box(view.locator("svg[data-card-key]"));
   const tools = await Promise.all(
-    (await view.locator("[data-palette] button, [data-number-strip] button").all()).map(box),
+    (await view.locator('[data-palette] button:not([aria-label="Sprawdź"])').all()).map(box),
   );
   const check = await box(view.getByRole("button", { name: "Sprawdź" }));
   const exit = await box(view.getByRole("button", { name: "Wyjdź" }));
@@ -112,7 +106,7 @@ async function expectFits(page: Page): Promise<void> {
   }
 }
 
-test("the game view on Poziom 4 fits the screen with the number strip shown", async ({ page }) => {
+test("the game view on Poziom 4 fits the screen with the numbers in the palette", async ({ page }) => {
   await openGame(page);
   await expectFits(page);
 });
