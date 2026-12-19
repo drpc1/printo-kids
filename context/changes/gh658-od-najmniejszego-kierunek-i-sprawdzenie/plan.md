@@ -218,8 +218,8 @@ Jedna animacja CSS na jednym elemencie, bez pętli w JS; znika po pierwszym doty
 
 #### Manual
 
-- [ ] 1.4 W grze ✓ jest szary na starcie i aktywny po przesunięciu jednego obrazka w jednym rzędzie
-- [ ] 1.5 Sprawdzenie po jednym ruchu wskazuje złe rzędy, w tym nietknięte
+- [x] 1.4 W grze ✓ jest szary na starcie i aktywny po przesunięciu jednego obrazka w jednym rzędzie
+- [x] 1.5 Sprawdzenie po jednym ruchu wskazuje złe rzędy, w tym nietknięte
 
 ### Phase 2: Znak kierunku przy rzędach
 
@@ -230,8 +230,8 @@ Jedna animacja CSS na jednym elemencie, bez pętli w JS; znika po pierwszym doty
 
 #### Manual
 
-- [ ] 2.3 Znak jest czytelny przy każdym poziomie na telefonie w pionie i w poziomie
-- [ ] 2.4 Znak nie wygląda jak obrazek do przeciągnięcia
+- [x] 2.3 Znak jest czytelny przy każdym poziomie na telefonie w pionie i w poziomie
+- [x] 2.4 Znak nie wygląda jak obrazek do przeciągnięcia
 
 ### Phase 3: Animowana dłoń na starcie
 
@@ -242,8 +242,8 @@ Jedna animacja CSS na jednym elemencie, bez pętli w JS; znika po pierwszym doty
 
 #### Manual
 
-- [ ] 3.3 Dłoń widać od pierwszej sekundy, znika po dotyku i nie zasłania obrazków do przeciągnięcia
-- [ ] 3.4 Przy ograniczonym ruchu w systemie dłoń nie jest animowana
+- [x] 3.3 Dłoń widać od pierwszej sekundy, znika po dotyku i nie zasłania obrazków do przeciągnięcia
+- [x] 3.4 Przy ograniczonym ruchu w systemie dłoń nie jest animowana
 
 ### Phase 4: Testy e2e i dokumentacja
 
@@ -254,4 +254,4 @@ Jedna animacja CSS na jednym elemencie, bez pętli w JS; znika po pierwszym doty
 
 #### Manual
 
-- [ ] 4.3 Gra „Od najmniejszego” na telefonie: dziecko bez wyjaśnień przeciąga i układa od najmniejszego
+- [x] 4.3 Gra „Od najmniejszego” na telefonie: dziecko bez wyjaśnień przeciąga i układa od najmniejszego
