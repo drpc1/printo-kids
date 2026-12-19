@@ -28,6 +28,8 @@ interface Command {
 }
 
 const SHEET = "Kodowanie";
+/** A Zapisz check replays the walk at 320 ms a step; Poziom 4 has up to 22 steps. */
+const WALK_TIMEOUT = 15_000;
 const ARROW_LABELS: Record<Dir, string> = {
   R: "Strzałka w prawo",
   L: "Strzałka w lewo",
@@ -93,6 +95,13 @@ function tool(page: Page, name: string): Locator {
 
 function check(page: Page): Locator {
   return game(page).getByRole("button", { name: "Sprawdź" });
+}
+
+/** Presses ✓ and waits for the end of the walk (a Wykonaj check has none): only then the frames and the praise show. */
+async function runCheck(page: Page): Promise<void> {
+  await check(page).click();
+  await expect(game(page)).toHaveAttribute("data-walk-done", "", { timeout: WALK_TIMEOUT });
+  await expect(game(page)).not.toHaveAttribute("data-walking");
 }
 
 function praise(page: Page): Locator {
@@ -384,13 +393,14 @@ test("✓ waits for full fields; a wrong check frames the wrong field, a change 
   await expect(check(page)).toBeDisabled();
   await tool(page, ARROW_LABELS[wrongDir]).click();
   await expect(check(page)).toBeEnabled();
-  await check(page).click();
+  await runCheck(page);
 
-  // Only the changed field is framed; the character stays on the start; no walk, no praise.
+  // Only the changed field is framed, after the walk; no praise.
   await expect(game(page).locator("[data-field][data-wrong]")).toHaveCount(1);
   await expect(field(page, last)).toHaveAttribute("data-wrong");
   await expect(game(page).locator("[data-wrong-mark]")).toHaveCount(1);
-  await expect(game(page).locator("[data-route]")).toHaveCount(0);
+  // The walk stays drawn as a line (this game has no character, so the "Start" circle stays on the start).
+  await expect(game(page).locator("[data-route]")).toHaveCount(1);
   await expect(walker(page)).toHaveAttribute("data-cell", start ?? "");
   await expect(check(page)).toBeDisabled();
   await expect(game(page).locator("[data-praise]")).toHaveCount(0);
@@ -403,7 +413,7 @@ test("✓ waits for full fields; a wrong check frames the wrong field, a change 
   await expect(game(page).locator("[data-field][data-wrong]")).toHaveCount(0);
   await expect(walker(page)).toHaveAttribute("data-cell", start ?? "");
 
-  await check(page).click();
+  await runCheck(page);
   await expect(praise(page)).toBeAttached();
   await expect(walker(page)).toHaveAttribute("data-cell", start ?? "");
   const next = game(page).getByRole("button", { name: "Nowa karta" });
@@ -433,7 +443,7 @@ test("a wrong check frames every wrong field, not only the first; arrows move on
   dirs[0] = other(answer[first].dir);
   dirs[dirs.length - 1] = other(answer[last].dir);
   await writeArrows(page, dirs);
-  await check(page).click();
+  await runCheck(page);
 
   await expect(game(page).locator("[data-field][data-wrong]")).toHaveCount(2);
   await expect(game(page).locator("[data-wrong-mark]")).toHaveCount(2);
@@ -449,7 +459,7 @@ test("a wrong check frames every wrong field, not only the first; arrows move on
   await expect(field(page, last)).toHaveAttribute("data-selected");
   await tool(page, ARROW_LABELS[answer[last].dir]).click();
   await expect(game(page).locator("[data-field][data-selected]")).toHaveCount(0);
-  await check(page).click();
+  await runCheck(page);
   await expect(praise(page)).toBeAttached();
 });
 
@@ -601,7 +611,7 @@ test("Wykonaj: a wrong route frames its first cell off the card's path and turns
   await expect(check(page)).toBeEnabled();
   // The fields light up with the steps, not with the route being right.
   await expect(game(page).locator("[data-field][data-done]")).toHaveCount(answer.length);
-  await check(page).click();
+  await runCheck(page);
 
   await expect(game(page).locator("[data-wrong-from]")).toHaveCount(1);
   await expect(cellButton(page, wrong[firstWrong])).toHaveAttribute("data-wrong-from");
@@ -620,7 +630,7 @@ test("Wykonaj: a wrong route frames its first cell off the card's path and turns
 
   await tapCells(page, path.slice(firstWrong));
   await expect(check(page)).toBeEnabled();
-  await check(page).click();
+  await runCheck(page);
   await expect(praise(page)).toBeAttached();
   const next = game(page).getByRole("button", { name: "Nowa karta" });
   await expect(next).toBeVisible();
@@ -651,8 +661,10 @@ test("Wykonaj without a character: the Start circle stays on the start, only the
   await expect(game(page).locator("[data-field][data-done]")).toHaveCount(doneAfter(answer, 2));
 });
 
-test("Zapisz: the character never moves, whatever the check says", async ({ page }) => {
-  await generate(page);
+test("Zapisz: ✓ lets the character walk the fields, the frames and the praise come after the walk", async ({
+  page,
+}) => {
+  await generate(page, { character: "Dinozaur" });
   await openGame(page);
   const answer = await readAnswer(page);
   const start = (await walker(page).getAttribute("data-cell")) ?? "";
@@ -663,14 +675,39 @@ test("Zapisz: the character never moves, whatever the check says", async ({ page
   const view = game(page);
 
   await check(page).click();
-  await expect(view.locator("[data-route]")).toHaveCount(0);
-  await expect(walker(page)).toHaveAttribute("data-cell", start);
+  // While the character walks, the fields, the palette and ✓ rest and nothing is framed yet.
+  await expect(view).toHaveAttribute("data-walking");
+  await expect(check(page)).toBeDisabled();
+  await expect(tool(page, ARROW_LABELS.R)).toBeDisabled();
+  await expect(view.locator("[data-field][data-wrong]")).toHaveCount(0);
+  await expect(view).toHaveAttribute("data-walk-done", "", { timeout: WALK_TIMEOUT });
+  await expect(view).not.toHaveAttribute("data-walking");
+  await expect(walker(page)).not.toHaveAttribute("data-cell", start);
   await expect(field(page, last)).toHaveAttribute("data-wrong");
   await expect(praise(page)).toHaveCount(0);
 
   await tool(page, ARROW_LABELS[answer[last].dir]).click();
+  await runCheck(page);
+  await expect(praise(page)).toBeAttached();
+});
+
+test("Zapisz without a character: the Start circle stays on the start, only the line builds", async ({ page }) => {
+  await generate(page, { character: "Brak" });
+  await openGame(page);
+  const answer = await readAnswer(page);
+  const start = (await walker(page).getAttribute("data-cell")) ?? "";
+  const first = await firstChildField(page);
+  await writeArrows(
+    page,
+    answer.slice(first).map((command) => command.dir),
+  );
+
   await check(page).click();
+  await expect(game(page)).toHaveAttribute("data-walking");
+  await expect(game(page)).toHaveAttribute("data-walk-done", "", { timeout: WALK_TIMEOUT });
   await expect(walker(page)).toHaveAttribute("data-cell", start);
+  await expect(game(page).locator("[data-route]")).toHaveCount(1);
+  await expect(game(page).locator("[data-route-end]")).toHaveCount(1);
   await expect(praise(page)).toBeAttached();
 });
 
@@ -702,7 +739,7 @@ test("the keyboard in Zapisz: arrows write, digits on Poziom 1 do nothing, Backs
   }
   await expect(field(page, answer.length - 1)).toHaveAttribute("data-dir", answer[answer.length - 1].dir);
   await view.press("Enter");
-  await expect(view.getByRole("button", { name: "Nowa karta" })).toBeVisible();
+  await expect(view.getByRole("button", { name: "Nowa karta" })).toBeVisible({ timeout: WALK_TIMEOUT });
   // Enter on a solved card lays out the next one.
   await view.press("Enter");
   await expect.poll(() => cardKey(page)).not.toBe(before);

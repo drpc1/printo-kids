@@ -3,6 +3,7 @@ import { Arrow, CentredText, Flag, Picture, StartMarker } from "@/components/Cod
 import { WrongCellMark } from "@/components/WrongCellMark";
 import { useElementSize, type ElementSize } from "@/hooks/useElementSize";
 import { useGridPathPointer } from "@/hooks/useGridPathPointer";
+import type { WalkReplay } from "@/hooks/useWalkReplay";
 import { codingKey, type Cell, type CodingCard } from "@/lib/coding/card";
 import { codingLevelById, type CodingLevel } from "@/lib/coding/levels";
 import { codingAnswer, doneFields, isGivenField, routeTarget, tapRoute, type CodingPlayState } from "@/lib/coding/play";
@@ -243,8 +244,11 @@ function BoardGrid({ card, level }: { card: CodingCard; level: CodingLevel }) {
  * game view gives it (measured), by the floors of the mode (`SIZES`): the grid cell as big as the rest of the box
  * allows, with the fields under the grid on a phone upright and mostly beside it on a phone turned sideways.
  *
- * Zapisz: a check does not move the character: every field unlike the card's command has the burgundy frame at once
- * (`state.wrong`) and the first of them is selected. The right way is never shown.
+ * Zapisz: a check lets the character walk the child's fields, one step at a time (`replay`; the walk is
+ * `CodingWriteCheck.cells`); without a character ("Brak") the "Start" circle stays on the start and the line of the
+ * walk, with a dot on its end, builds. While it goes the fields, the palette and ✓ rest; after it every field unlike
+ * the card's command has the burgundy frame (`state.wrong`) and the first of them is selected. The right way is never
+ * shown.
  *
  * Wykonaj: the child leads the route over the grid (droga dziecka, `state.route`) by taps and with a finger
  * (`useGridPathPointer`; `routeTarget` and `tapRoute` are the rules). The character stands on the end of the route and
@@ -262,12 +266,15 @@ function BoardGrid({ card, level }: { card: CodingCard; level: CodingLevel }) {
 export function CodingPlayBoard({
   card,
   state,
+  replay,
   characterSrc,
   onField,
   onCell,
 }: {
   card: CodingCard;
   state: CodingPlayState;
+  /** How much of the Zapisz check's walk is seen; the board rests while it goes. */
+  replay: WalkReplay;
   /** The character in the start cell; `null` for "Brak" (the "Start" circle). */
   characterSrc: string | null;
   onField: (index: number) => void;
@@ -308,7 +315,9 @@ export function CodingPlayBoard({
     },
     [svgRef],
   );
-  const route = state.route;
+  const { shown, walking } = replay;
+  // Zapisz: the walk of the check up to the step seen (the start alone without a check); Wykonaj: the child's route.
+  const route = follows || state.check?.mode !== "zapisz" ? state.route : state.check.cells.slice(0, shown + 1);
   const routeEnd = route[route.length - 1];
   // The wrong cell is never the start, so the line up to it keeps at least the start and the tail starts one cell back.
   const { wrongFrom } = state;
@@ -424,8 +433,8 @@ export function CodingPlayBoard({
         const place = layout.fields[index];
         const given = isGivenField(card, index);
         // A wrong check selects the first wrong field at once.
-        const selected = state.selected === index;
-        const wrong = state.wrong.includes(index);
+        const selected = !walking && state.selected === index;
+        const wrong = !walking && state.wrong.includes(index);
         // Wykonaj: a field the route has done is lit; the others are grey like given fields on paper.
         const lit = follows && index < done;
         const ink = given && !lit ? "var(--muted-foreground)" : "var(--foreground)";
@@ -451,7 +460,7 @@ export function CodingPlayBoard({
             role="button"
             aria-label={`Pole ${index + 1}`}
             aria-pressed={selected}
-            aria-disabled={given || undefined}
+            aria-disabled={given || walking || undefined}
             data-done={lit || undefined}
             data-field={index}
             data-given={given || undefined}
@@ -470,7 +479,7 @@ export function CodingPlayBoard({
                   }
                 : undefined
             }
-            className={cn(!given && "cursor-pointer")}
+            className={cn(!given && !walking && "cursor-pointer")}
           >
             {selected ? (
               <rect

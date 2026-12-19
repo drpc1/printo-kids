@@ -518,11 +518,26 @@ void describe("the check button", () => {
 });
 
 void describe("a wrong Zapisz check", () => {
-  void test("the character does not move: the check holds only the start", () => {
+  void test("the character walks the child's fields and stops before an obstacle", () => {
+    // R, L lead back to the start; U from (0, 4) would enter an obstacle, so the walk ends there.
     const state = checkPlay(written(CORRIDOR, ["1R", "1L", "1U", "1U", "1U", "1U"]), CORRIDOR);
     assert.equal(state.solved, false);
     assert.equal(state.dirty, false);
-    assert.deepEqual(state.check, { mode: "zapisz", cells: [CORRIDOR.start] });
+    assert.deepEqual(state.check, { mode: "zapisz", cells: [CORRIDOR.start, [1, 4], CORRIDOR.start] });
+  });
+
+  void test("the walk stops before the edge of the grid, and a wrong field still walks on its own arrow", () => {
+    const off = checkPlay(written(CORRIDOR, ["1R", "1D", "1R", "1U", "1U", "1U"]), CORRIDOR);
+    assert.deepEqual(off.check, { mode: "zapisz", cells: [CORRIDOR.start, [1, 4]] });
+    const wrongWay = checkPlay(written(CORRIDOR, ["1R", "1R", "1R", "1U", "1U", "1D"]), CORRIDOR);
+    assert.deepEqual(wrongWay.check, { mode: "zapisz", cells: [...walk(CORRIDOR).slice(0, 6), [3, 3]] });
+  });
+
+  void test("Poziom 4: a field walks as many steps as its number", () => {
+    const state = checkPlay(written(LONG, ["5R", "4D", "4L", "4D", "7R"]), LONG);
+    const cells = state.check?.mode === "zapisz" ? state.check.cells : [];
+    assert.deepEqual(cells.slice(0, 10), walk(LONG).slice(0, 10), "5R then 4D");
+    assert.equal(cells.length, 1 + 5 + 4 + 4 + 4 + 7, "every step is made on this card");
   });
 
   void test("every field unlike the card's command is wrong, not only the first one that hits a wall", () => {
@@ -628,9 +643,10 @@ void describe("correcting after a wrong check", () => {
 });
 
 void describe("a right Zapisz check", () => {
-  void test("solves the card: nothing is wrong, and the card then ignores taps and keys", () => {
+  void test("solves the card: nothing is wrong, the character walks the card's path, and the card then ignores taps and keys", () => {
     const state = checkPlay(written(LONG, ["5R", "4D", "3L", "4D", "6R"]), LONG);
     assert.equal(state.solved, true);
+    assert.deepEqual(state.check, { mode: "zapisz", cells: walk(LONG) });
     assert.deepEqual(state.wrong, []);
     assert.equal(tapField(state, LONG, 3), state);
     assert.equal(tapTool(state, LONG, ERASER), state);
