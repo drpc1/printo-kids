@@ -225,7 +225,10 @@ test("stamp, field then shape, the eraser, a wrong check marks the wrong field, 
   await expect(game(page).locator("[data-praise]")).toBeAttached();
   const next = game(page).getByRole("button", { name: "Nowa karta" });
   await expect(next).toBeVisible();
-  await expect(eraser(page)).toBeDisabled();
+  // In portrait the eraser stays in the palette, disabled; sideways it stood next to ✓ and leaves with it.
+  for (const left of await eraser(page).all()) {
+    await expect(left).toBeDisabled();
+  }
 
   await next.click();
   await expect(game(page).locator("[data-praise]")).toHaveCount(0);

@@ -74,9 +74,10 @@ export function PlayShell({
    */
   boardAspect: number;
   /**
-   * Landscape only: the board and the controls column stand next to each other in the middle of the screen, each as
-   * wide as it is (`boardAspect` and the controls' own width), instead of the board in the middle and the controls
-   * centered in the free space to its right. For a view whose controls need more than half of what the board leaves.
+   * Landscape only: the controls column stands at the right edge, as wide as it is, and the board takes all the rest of
+   * the screen (clear of the exit arrow), drawn as large as fits and centered there (`boardAspect` is not used). For a
+   * view whose controls need more than half of what a centered board leaves. The board must fill its box itself (an
+   * SVG with a `viewBox` keeps its shape).
    */
   controlsBeside?: boolean;
   /** The controls panel (palette, buttons) shown above `action`. */
@@ -187,7 +188,7 @@ export function PlayShell({
             "pt-[max(6px,env(safe-area-inset-top))] pr-[max(6px,env(safe-area-inset-right))] pb-[max(6px,env(safe-area-inset-bottom))] pl-[max(6px,env(safe-area-inset-left))]",
             "grid-cols-[minmax(0,1fr)] grid-rows-[auto_minmax(0,1fr)_auto]",
             controlsBeside
-              ? "play-wide:grid-cols-[minmax(0,1fr)_auto_auto_minmax(0,1fr)] play-wide:grid-rows-[minmax(0,1fr)]"
+              ? "play-wide:grid-cols-[minmax(0,1fr)_auto] play-wide:grid-rows-[minmax(0,1fr)] play-wide:gap-3"
               : "play-wide:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] play-wide:grid-rows-[minmax(0,1fr)]",
           )}
         >
@@ -204,7 +205,9 @@ export function PlayShell({
             style={{ "--board-aspect": boardAspect } as CSSProperties}
             className={cn(
               "[container-type:size] relative min-h-0 min-w-0",
-              "play-wide:aspect-(--board-aspect) play-wide:col-start-2 play-wide:h-full",
+              controlsBeside
+                ? "play-wide:col-start-1 play-wide:row-start-1 play-wide:ml-12 play-wide:h-full"
+                : "play-wide:aspect-(--board-aspect) play-wide:col-start-2 play-wide:h-full",
             )}
           >
             {board}
@@ -214,7 +217,8 @@ export function PlayShell({
               the column's parent: keep `controls` a direct child here and this column a direct child of the view. */}
           <div
             className={cn(
-              "play-wide:col-start-3 play-wide:max-w-full play-wide:self-center play-wide:justify-self-center flex flex-col items-center justify-center gap-3",
+              "play-wide:max-w-full play-wide:self-center play-wide:justify-self-center flex flex-col items-center justify-center gap-3",
+              controlsBeside ? "play-wide:col-start-2 play-wide:row-start-1" : "play-wide:col-start-3",
             )}
           >
             {controls}
