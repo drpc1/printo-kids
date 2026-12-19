@@ -97,7 +97,7 @@ export function SequencePlay({
   const tools = Math.min(palette.length + numbers.length + 1, 8);
   const sizes = {
     "--button": `clamp(44px, min(calc(${fieldW} * (100vw - 12px)), calc((100vw - 36px - ${tools - 1} * 8px) / ${tools})), 56px)`,
-    "--wide-button": `clamp(44px, min(calc(${fieldH} * (100dvh - 12px)), calc(${fieldW} * (100vw - 360px))), 80px)`,
+    "--wide-button": `clamp(44px, min(calc(${fieldH} * (100dvh - 12px)), calc(${fieldW} * (100vw - 360px))), 128px)`,
   } as CSSProperties;
   const buttonSize = cn("size-(--button) play-wide:size-(--wide-button)");
 
@@ -186,7 +186,7 @@ export function SequencePlay({
             data-palette=""
             className={cn(
               "bg-muted flex max-w-full flex-wrap justify-center gap-2 rounded-3xl p-3",
-              "play-wide:grid play-wide:grid-flow-col play-wide:auto-cols-max play-wide:grid-rows-[repeat(auto-fill,var(--wide-button))] play-wide:max-h-[calc(100dvh_-_104px)]",
+              "play-wide:grid play-wide:grid-flow-col play-wide:auto-cols-max play-wide:grid-rows-[repeat(auto-fill,var(--wide-button))] play-wide:max-h-[calc(100dvh_-_24px_-_max(80px,var(--wide-button)))]",
             )}
           >
             {palette.map((shape, index) => (
@@ -250,10 +250,10 @@ export function SequencePlay({
       }
       action={
         // Sideways the palette fills columns from the top; the eraser is a tool, not an answer, so it stands next to ✓ (and
-        // leaves with it when the card is solved). The palette leaves 80 px under it for this row and "Nowa karta".
+        // leaves with it when the card is solved). The palette leaves room under it for this row (a button, or 80 px for "Nowa karta").
         <div style={sizes} className={cn("flex items-center gap-3")}>
           {eraserButton(cn("play-wide:flex hidden"))}
-          {checkButton(cn("play-wide:size-14"))}
+          {checkButton(cn("play-wide:size-[max(56px,var(--wide-button))]"))}
         </div>
       }
     />

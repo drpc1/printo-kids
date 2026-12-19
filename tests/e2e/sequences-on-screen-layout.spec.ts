@@ -152,3 +152,17 @@ test("the game view on a short level fits a narrow phone turned sideways", async
   await openGame(page, 3);
   await expectFits(page);
 });
+
+test("on a large screen (a browser zoomed out) the palette buttons grow with the fields", async ({
+  page,
+}, testInfo) => {
+  test.skip(testInfo.project.name !== "chromium", "a large desktop screen is checked on the desktop project");
+  await page.setViewportSize({ width: 2560, height: 1183 });
+  await openGame(page);
+  await expectFits(page);
+  const view = game(page);
+  const button = await box(view.locator("[data-palette] button:visible").first());
+  const field = await box(view.locator("[data-given-field]").first());
+  // A button is at most 128 px; below that it is as large as a field (a fixed 80 px cap left it at 60 % of one).
+  expect(button.width, "a button is close to a field").toBeGreaterThanOrEqual(0.9 * Math.min(field.width, 128));
+});
