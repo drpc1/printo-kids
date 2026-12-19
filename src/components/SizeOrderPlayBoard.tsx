@@ -96,8 +96,14 @@ function DragHint() {
   return (
     <g data-drag-hint="" aria-hidden="true" pointerEvents="none" color="var(--foreground)">
       <g style={style} className={cn("animate-[play-hint_2.8s_ease-in-out_infinite] motion-reduce:animate-none")}>
-        {/* The icon's fingers are open paths, so a fill leaves gaps the picture shows through. A thick white stroke under
-            the outline closes them: the hand is solid white. */}
+        {/* The icon's fingers are open paths, so a fill or a stroke alone leaves gaps the picture shows through (the
+            palm under the knuckles, in WebKit). A solid white silhouette in icon units (24 × 24) closes them, and the
+            thick white stroke of the icon below gives it a rim: the hand is white all through. */}
+        <g transform={`translate(${HAND_X} ${HAND_Y}) scale(${HAND / 24})`} fill="var(--card)" data-hand-body="">
+          <rect x={6} y={2} width={4} height={14} rx={2} />
+          <rect x={9} y={7} width={13} height={9} rx={2} />
+          <path d="M18 11a2 2 0 1 1 4 0v3a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15Z" />
+        </g>
         <Pointer
           x={HAND_X}
           y={HAND_Y}
