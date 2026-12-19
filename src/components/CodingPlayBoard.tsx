@@ -24,9 +24,6 @@ const CHARACTER_SHARE = 0.88;
 const START_CIRCLE_SHARE = 0.36;
 const START_CIRCLE_STROKE = 0.5;
 const START_TEXT_SIZE = 2.2;
-/** The ring around the picked picture (Wykonaj). */
-const RING_SHARE = 0.44;
-const RING_STROKE = 1.1;
 /** The character's walk after a check: a thick, see-through line through the centres of its cells. */
 const WALK_WIDTH = 2.4;
 const WALK_OPACITY = 0.6;
@@ -225,9 +222,8 @@ function BoardGrid({ card, level }: { card: CodingCard; level: CodingLevel }) {
  * game view gives it (measured): the fields at least 44 px and the grid cell as big as the rest of the box allows, with
  * the fields under the grid on a phone upright and mostly beside it on a phone turned sideways.
  *
- * After a Wykonaj check the character walks the check's cells step by step (`replay`, see `useWalkReplay`): it stands
- * on the last cell shown and the cells it walked are joined by a thick line in the accent colour; the wrong picture has
- * the burgundy frame. A Zapisz check does not move the character: every field unlike the card's command has the burgundy
+ * In Wykonaj the character stands on the end of the child's route (`state.route`) and the cells of the route are
+ * joined by a thick line in the accent colour; the pictures take no taps. A Zapisz check does not move the character: every field unlike the card's command has the burgundy
  * frame at once (`state.wrong`) and the first of them is selected. The right way is never shown. While the character
  * walks the fields and pictures take no taps. The board has no text to read but "Start" without a character, which is
  * part of the card.
@@ -241,7 +237,6 @@ export function CodingPlayBoard({
   replay,
   characterSrc,
   onField,
-  onPicture,
 }: {
   card: CodingCard;
   state: CodingPlayState;
@@ -250,7 +245,6 @@ export function CodingPlayBoard({
   /** The character in the start cell; `null` for "Brak" (the "Start" circle). */
   characterSrc: string | null;
   onField: (index: number) => void;
-  onPicture: (index: number) => void;
 }) {
   const level = codingLevelById(card.level);
   const [element, setElement] = useState<SVGSVGElement | null>(null);
@@ -260,11 +254,9 @@ export function CodingPlayBoard({
   const layout = useMemo(() => layoutBoard(level, count, box), [level, count, box]);
   const { px } = layout;
   const grid = useMemo(() => <BoardGrid card={card} level={level} />, [card, level]);
-  const check = state.check;
-  const { shown, walking, done } = replay;
-  const walked = check === null ? [card.start] : check.cells.slice(0, shown + 1);
+  const { walking } = replay;
+  const walked = state.route;
   const walker = walked[walked.length - 1];
-  const wrongPick = done && check?.mode === "wykonaj" ? check.wrongPick : null;
   const walkerCentre = centre(walker);
   const goalCentre = centre(card.goal);
 
@@ -316,28 +308,6 @@ export function CodingPlayBoard({
           <polyline points={points(walked)} stroke="var(--primary)" />
         </g>
       ) : null}
-      {card.targets.map((target, index) => {
-        if (state.pick !== index) {
-          return null;
-        }
-        const { x, y } = centre(target.cell);
-        return index === wrongPick ? (
-          <WrongCellMark key={index} x={target.cell[0] * CELL} y={target.cell[1] * CELL} side={CELL} />
-        ) : (
-          <circle
-            key={index}
-            data-ring=""
-            cx={x}
-            cy={y}
-            r={CELL * RING_SHARE}
-            fill="none"
-            stroke="var(--primary)"
-            strokeWidth={RING_STROKE}
-            pointerEvents="none"
-            className={cn("animate-[play-fade-in_0.15s_ease-out] motion-reduce:animate-none")}
-          />
-        );
-      })}
       <g data-walker="" data-cell={`${walker[0]},${walker[1]}`} pointerEvents="none">
         <StartMarker
           x={walkerCentre.x}
@@ -452,25 +422,6 @@ export function CodingPlayBoard({
           </g>
         );
       })}
-      {card.targets.map((target, index) => (
-        <g
-          key={target.kind}
-          role="button"
-          aria-label={`Obrazek ${index + 1}`}
-          aria-pressed={state.pick === index}
-          data-target={index}
-          data-cell={`${target.cell[0]},${target.cell[1]}`}
-          data-picked={state.pick === index || undefined}
-          data-wrong={wrongPick === index || undefined}
-          aria-disabled={walking || undefined}
-          onClick={() => {
-            onPicture(index);
-          }}
-          className={cn(!walking && "cursor-pointer")}
-        >
-          <rect x={target.cell[0] * CELL} y={target.cell[1] * CELL} width={CELL} height={CELL} fill="transparent" />
-        </g>
-      ))}
     </svg>
   );
 }

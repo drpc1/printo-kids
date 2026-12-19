@@ -1,5 +1,5 @@
 import { useEffect, useState, useSyncExternalStore } from "react";
-import type { CodingCheck } from "@/lib/coding/play";
+import type { CodingWriteCheck } from "@/lib/coding/play";
 
 /** The pace of the character's walk after a check: one step every 320 ms (the mockup's pace). */
 export const WALK_STEP_MS = 320;
@@ -37,9 +37,9 @@ function prefersReducedMotion(): boolean {
  * A new check (another reference) starts again from the start; `null` (no check, a changed field, a new card) resets
  * it. The timer is cleared on unmount and whenever the walk stops or the check changes.
  */
-export function useWalkReplay(check: CodingCheck | null): WalkReplay {
+export function useWalkReplay(check: CodingWriteCheck | null): WalkReplay {
   const reduced = useSyncExternalStore(subscribeReducedMotion, prefersReducedMotion, () => false);
-  const [replay, setReplay] = useState<{ check: CodingCheck | null; ticks: number }>({ check, ticks: 0 });
+  const [replay, setReplay] = useState<{ check: CodingWriteCheck | null; ticks: number }>({ check, ticks: 0 });
 
   let ticks = replay.ticks;
   if (replay.check !== check) {

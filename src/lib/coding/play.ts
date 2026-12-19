@@ -1,5 +1,7 @@
+import { gridTapTarget, type BoardPoint } from "../play/grid-path.ts";
 import { codingCommands, walk, type Cell, type CodingCard, type Dir } from "./card.ts";
 import { codingLevelById } from "./levels.ts";
+import { isFree, step } from "./search.ts";
 
 /**
  * The rules of a coding card solved on screen (PRD US-50, Business Logic "Karty na ekranie"). Pure functions over an
@@ -12,7 +14,13 @@ import { codingLevelById } from "./levels.ts";
  * Poziom 4 a longer way to the goal with the same number of fields is wrong (the instruction asks for the shortest way;
  * decision 2026-12-16).
  *
- * Wykonaj: every field is given; the child picks the picture the arrows lead to, as in "Który nie pasuje".
+ * Wykonaj: every field is given and the child leads the character over the grid cell by cell (the child's route,
+ * `CodingPlayState.route`), reading the arrows. A tap on a free cell next to the end of the route (no diagonals, no
+ * obstacle, no cell the route already visited) adds it; a tap on an earlier cell of the route cuts the route back to it
+ * (no eraser, no undo button). The route has at most as many steps as the card's path. While playing nothing is judged,
+ * so the route may go anywhere the rules allow. The check is on once the route has every step; only the card's own path
+ * (`walk(card)`) solves the card, another way to the same picture does not. A wrong check keeps the first cell of the
+ * route off the card's path (`wrongFrom`).
  */
 
 /** Poziom 4: the largest number of a "n →" command (a run on a 10×10 grid has at most 9 steps). */
@@ -37,13 +45,9 @@ export interface CodingWriteCheck {
   readonly cells: readonly Cell[];
 }
 
-/** The result of a Wykonaj check. */
+/** The result of a Wykonaj check. The character already stands on the end of the child's route; `wrongFrom` says where it left the card's path. */
 export interface CodingFollowCheck {
   readonly mode: "wykonaj";
-  /** A right pick: the card's path from the start to the picture; a wrong one: only the start. */
-  readonly cells: readonly Cell[];
-  /** The picked picture when it is not the one at the end of the path. */
-  readonly wrongPick: number | null;
 }
 
 export type CodingCheck = CodingWriteCheck | CodingFollowCheck;
@@ -55,17 +59,25 @@ export interface CodingPlayState {
   readonly selected: number | null;
   /** The stamp: every tapped field gets it. */
   readonly tool: CodingTool | null;
-  /** Wykonaj: the picked picture, an index in `card.targets`. */
-  readonly pick: number | null;
+  /**
+   * Wykonaj: the child's route (droga dziecka): cells from `card.start` to its end in the order the child chose them,
+   * none twice, none an obstacle, at most `card.path.length + 1` of them. Zapisz: only the start.
+   */
+  readonly route: readonly Cell[];
+  /**
+   * Wykonaj: the first cell of the route off the card's path at the last check (framed on the board), `null` when
+   * there is none or it was cut off the route since.
+   */
+  readonly wrongFrom: Cell | null;
   /**
    * Zapisz: the child fields that differed from the card's command at the last check, minus those changed since (the
    * others keep their mark while the child corrects).
    */
   readonly wrong: readonly number[];
-  /** True until a check and again after any change of a field or the pick: the check button waits for a change. */
+  /** True until a check and again after any change of a field or the route: the check button waits for a change. */
   readonly dirty: boolean;
   readonly solved: boolean;
-  /** The last check; any change of a field or the pick takes it off (the character goes back to the start). */
+  /** The last check; any change of a field or the route takes it off. */
   readonly check: CodingCheck | null;
 }
 
@@ -146,12 +158,37 @@ function setField(state: CodingPlayState, card: CodingCard, index: number, field
   return { ...state, fields, wrong: state.wrong.filter((mark) => mark !== index), dirty: true, check: null };
 }
 
-/** Moves the pick. A solved card or an unchanged pick leave the state as it is. */
-function setPick(state: CodingPlayState, pick: number | null): CodingPlayState {
-  if (state.solved || state.pick === pick) {
-    return state;
+function sameCell(a: Cell, b: Cell): boolean {
+  return a[0] === b[0] && a[1] === b[1];
+}
+
+/** The last cell of the child's route. */
+function routeEnd(state: CodingPlayState): Cell {
+  return state.route[state.route.length - 1];
+}
+
+/** The most cells a route has: the start and one for every step of the card's path. */
+function maxRoute(card: CodingCard): number {
+  return card.path.length + 1;
+}
+
+/** The cells next to the end of the route (up, down, left, right) that a tap adds: free, not visited, and only while the route can grow. */
+function freeNext(state: CodingPlayState, card: CodingCard): Cell[] {
+  if (state.route.length >= maxRoute(card)) {
+    return [];
   }
-  return { ...state, pick, dirty: true, check: null };
+  const end = routeEnd(state);
+  return (["U", "D", "L", "R"] as const)
+    .map((dir) => step(end, dir))
+    .filter((cell) => isFree(card.blocked, cell) && !state.route.some((visited) => sameCell(visited, cell)));
+}
+
+/** Cuts the route back so that it ends at `index`; the framed cell goes when it falls off the route. */
+function cutTo(state: CodingPlayState, index: number): CodingPlayState {
+  const route = state.route.slice(0, index + 1);
+  const framed = state.wrongFrom;
+  const wrongFrom = framed !== null && route.some((cell) => sameCell(cell, framed)) ? framed : null;
+  return { ...state, route, wrongFrom, dirty: true, check: null };
 }
 
 /**
@@ -167,7 +204,8 @@ export function startPlay(card: CodingCard): CodingPlayState {
     fields,
     selected: null,
     tool: null,
-    pick: null,
+    route: [card.start],
+    wrongFrom: null,
     wrong: [],
     dirty: true,
     solved: false,
@@ -264,18 +302,63 @@ export function tapTool(state: CodingPlayState, card: CodingCard, tool: CodingTo
   return { ...state, selected: null, tool: sameTool(state.tool, tool) ? null : tool };
 }
 
-/** A tap on a picture (Wykonaj only): picks it, moves the pick to it, or takes the pick off when it already holds it. */
-export function tapPicture(state: CodingPlayState, card: CodingCard, index: number): CodingPlayState {
-  if (
-    state.solved ||
-    card.mode !== "wykonaj" ||
-    !Number.isInteger(index) ||
-    index < 0 ||
-    index >= card.targets.length
-  ) {
+/**
+ * A tap on a cell (Wykonaj only; a finger moving onto one counts too). An earlier cell of the route cuts the route back
+ * to it. A free cell next to the end adds it, unless the route has every step already. The end itself, an obstacle, a
+ * cell off the grid and any other cell leave the state as it is. A solved card takes no taps.
+ */
+export function tapRoute(state: CodingPlayState, card: CodingCard, cell: Cell): CodingPlayState {
+  if (state.solved || card.mode !== "wykonaj") {
     return state;
   }
-  return setPick(state, state.pick === index ? null : index);
+  const index = state.route.findIndex((visited) => sameCell(visited, cell));
+  if (index === state.route.length - 1) {
+    return state;
+  }
+  if (index !== -1) {
+    return cutTo(state, index);
+  }
+  if (!freeNext(state, card).some((free) => sameCell(free, cell))) {
+    return state;
+  }
+  return { ...state, route: [...state.route, cell], dirty: true, check: null };
+}
+
+/**
+ * The cell a tap at `point` means (a tap with slack, stuknięcie z zapasem; see `gridTapTarget`): the cell under the
+ * point when it is on the route or a free cell next to the end, otherwise the free cell next to the end nearest the
+ * point when the point lies within 1.5 cells of the end. `null` off the grid or outside Wykonaj. The cell under the
+ * point may be an obstacle or a cell too far from the end; `tapRoute` leaves those alone.
+ */
+export function routeTarget(state: CodingPlayState, card: CodingCard, point: BoardPoint): Cell | null {
+  if (card.mode !== "wykonaj") {
+    return null;
+  }
+  const { cols, rows } = codingLevelById(card.level);
+  const toIndex = (cell: Cell): number => cell[1] * cols + cell[0];
+  const index = gridTapTarget(point, cols, rows, state.route.map(toIndex), freeNext(state, card).map(toIndex));
+  return index === null ? null : [index % cols, Math.floor(index / cols)];
+}
+
+/**
+ * Wykonaj: how many of the first fields (arrows, on Poziom 4 "n →" commands) the route has done: a field counts once
+ * every step of its command is made, so on Poziom 4 "3 →" counts after three steps. The count follows the length of
+ * the route only; it says nothing about whether the route is right. Zapisz: 0.
+ */
+export function doneFields(state: CodingPlayState, card: CodingCard): number {
+  if (card.mode !== "wykonaj") {
+    return 0;
+  }
+  let steps = state.route.length - 1;
+  let done = 0;
+  for (const [count] of codingCommands(card)) {
+    if (steps < count) {
+      break;
+    }
+    steps -= count;
+    done += 1;
+  }
+  return done;
 }
 
 const ARROW_DIRS: Readonly<Record<string, Dir>> = { ArrowRight: "R", ArrowLeft: "L", ArrowUp: "U", ArrowDown: "D" };
@@ -306,20 +389,27 @@ function pressWriteKey(state: CodingPlayState, card: CodingCard, key: string): C
 }
 
 function pressFollowKey(state: CodingPlayState, card: CodingCard, key: string): CodingPlayState {
-  const move = key === "ArrowRight" || key === "ArrowDown" ? 1 : key === "ArrowLeft" || key === "ArrowUp" ? -1 : 0;
-  if (move === 0 || card.targets.length === 0) {
+  if (key === "Backspace" || key === "Delete") {
+    return state.route.length > 1 ? cutTo(state, state.route.length - 2) : state;
+  }
+  const dir = ARROW_DIRS[key] as Dir | undefined;
+  if (dir === undefined) {
     return state;
   }
-  const pick = state.pick === null ? 0 : Math.min(card.targets.length - 1, Math.max(0, state.pick + move));
-  return setPick(state, pick);
+  const cell = step(routeEnd(state), dir);
+  if (state.route.length > 1 && sameCell(cell, state.route[state.route.length - 2])) {
+    return cutTo(state, state.route.length - 2);
+  }
+  return state.route.some((visited) => sameCell(visited, cell)) ? state : tapRoute(state, card, cell);
 }
 
 /**
  * A key on a computer. Zapisz: an arrow key writes its arrow and 1–9 (Poziom 4) its number into the selected field,
  * with none selected into the first field that is not full, then the selection moves on as after a palette tap;
  * Backspace and Delete clear the selected field, with none selected the last child field holding anything, which is
- * then selected. Wykonaj: arrow keys move the pick through the pictures in card order without wrapping (the first
- * arrow picks the first picture). Enter checks when the check is ready. Any other key leaves the state as it is.
+ * then selected. Wykonaj: an arrow key looks at the cell next to the end of the route in its direction: the previous
+ * cell of the route cuts the last cell off, a free cell is added, anything else does nothing; Backspace and Delete cut
+ * the last cell off (never the start). Enter checks when the check is ready. Any other key leaves the state as it is.
  */
 export function pressKey(state: CodingPlayState, card: CodingCard, key: string): CodingPlayState {
   if (key === "Enter") {
@@ -331,12 +421,12 @@ export function pressKey(state: CodingPlayState, card: CodingCard, key: string):
   return card.mode === "zapisz" ? pressWriteKey(state, card, key) : pressFollowKey(state, card, key);
 }
 
-/** The check button is on when every field is full (Zapisz) or a picture is picked (Wykonaj), and changed since a check. */
+/** The check button is on when every field is full (Zapisz) or the route has every step (Wykonaj), and changed since a check. */
 export function canCheck(state: CodingPlayState, card: CodingCard): boolean {
   if (state.solved || !state.dirty) {
     return false;
   }
-  return card.mode === "zapisz" ? state.fields.every(isFieldFull) : state.pick !== null;
+  return card.mode === "zapisz" ? state.fields.every(isFieldFull) : state.route.length === maxRoute(card);
 }
 
 function checkWrite(
@@ -351,30 +441,34 @@ function checkWrite(
   return { check: { mode: "zapisz", cells: [card.start] }, solved, wrong };
 }
 
+/** Wykonaj: the route solves the card only when it is the card's own path; otherwise its first cell off it is framed. */
 function checkFollow(
-  pick: number,
+  state: CodingPlayState,
   card: CodingCard,
-): { check: CodingFollowCheck; solved: boolean; wrong: readonly number[] } {
-  const solved = card.targets[pick].isGoal;
-  return {
-    check: { mode: "wykonaj", cells: solved ? walk(card) : [card.start], wrongPick: solved ? null : pick },
-    solved,
-    wrong: [],
-  };
+): { check: CodingFollowCheck; solved: boolean; wrongFrom: Cell | null } {
+  const way = walk(card);
+  const wrongFrom = state.route.find((cell, index) => !sameCell(cell, way[index])) ?? null;
+  return { check: { mode: "wykonaj" }, solved: wrongFrom === null, wrongFrom };
 }
 
 /**
  * Checks the answer. Zapisz: every field unlike the card's command is marked wrong and the first of them is selected
  * (the stamp goes off), so the child corrects from there; fields equal to the card's commands solve the card, reaching
- * the goal by another way does not. Wykonaj: the picture at the end of the path solves it.
+ * the goal by another way does not. Wykonaj: the route equal to the card's path solves it; another route, even to the
+ * same picture, does not and its first cell off the card's path is kept as `wrongFrom`.
  * Not ready (see `canCheck`) → no change.
  */
 export function checkPlay(state: CodingPlayState, card: CodingCard): CodingPlayState {
   if (!canCheck(state, card)) {
     return state;
   }
-  const { check, solved, wrong } =
-    card.mode === "wykonaj" && state.pick !== null ? checkFollow(state.pick, card) : checkWrite(state, card);
+  if (card.mode === "wykonaj") {
+    const { check, solved, wrongFrom } = checkFollow(state, card);
+    return solved
+      ? { ...state, dirty: false, check, wrong: [], wrongFrom: null, solved: true, selected: null, tool: null }
+      : { ...state, dirty: false, check, wrongFrom };
+  }
+  const { check, solved, wrong } = checkWrite(state, card);
   if (solved) {
     return { ...state, dirty: false, check, wrong: [], solved: true, selected: null, tool: null };
   }
@@ -384,13 +478,13 @@ export function checkPlay(state: CodingPlayState, card: CodingCard): CodingPlayS
 }
 
 /**
- * True while leaving would lose the child's work: a child field holds a part or a picture is picked, and the card is
- * not solved. Only then does leaving the game view ask the parent first.
+ * True while leaving would lose the child's work: a child field holds a part or the route is longer than the start, and
+ * the card is not solved. Only then does leaving the game view ask the parent first.
  */
 export function playInProgress(state: CodingPlayState, card: CodingCard): boolean {
   return (
     !state.solved &&
-    (state.pick !== null || state.fields.some((field, index) => !isGivenField(card, index) && hasPart(card, field)))
+    (state.route.length > 1 || state.fields.some((field, index) => !isGivenField(card, index) && hasPart(card, field)))
   );
 }
 

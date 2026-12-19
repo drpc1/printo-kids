@@ -1,9 +1,9 @@
 ---
 change_id: gh657-kodowanie-wykonaj-droga
 title: Kodowanie na ekranie, Wykonaj: dziecko prowadzi drogę po planszy
-status: new
+status: implementing
 created: 2026-12-18
-updated: 2026-12-18
+updated: 2026-12-19
 archived_at: null
 ---
 

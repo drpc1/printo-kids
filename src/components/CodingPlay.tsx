@@ -17,7 +17,6 @@ import {
   sameTool,
   startPlay,
   tapField,
-  tapPicture,
   tapTool,
   type CodingPlayState,
   type CodingTool,
@@ -52,11 +51,10 @@ const GROUPED_TOOL = "size-[clamp(44px,6.5vh,56px)] play-wide:size-[clamp(44px,9
  * the start and the fields under it on the whole screen. Zapisz: the child puts arrows from the palette into the fields
  * (on Poziom 4 a number from the row 1–9 and an arrow), like symbols in sudoku: a stamp, or a field, then a symbol,
  * after which the selection moves on to the next empty field; ✓ checks, the character stays on the start and every
- * field unlike the card's command gets the frame (GitHub 659). Wykonaj: every field is given and the child taps the
- * picture the arrows lead to; there is no palette; after a right pick the character walks to it. No bar, profile corner, footer or text to read; it never prints and saves nothing.
- * The rules live in `src/lib/coding/play.ts`; this view keeps the state and replays a Wykonaj check in
- * time (`useWalkReplay`): while the character walks the fields, the palette, ✓ and the keys rest, and the frame or the
- * praise come once it has arrived; a Zapisz check has no walk, so the frames and the praise show at once. The way out (history entry, "Gra trwa. Wyjść?", praise) is the shared `PlayShell`;
+ * field unlike the card's command gets the frame (GitHub 659). Wykonaj: every field is given; there is no palette and
+ * (for now) the board takes no touch, the route is led by the rules in `play.ts` only (the touch view is a later step). No bar, profile corner, footer or text to read; it never prints and saves nothing.
+ * The rules live in `src/lib/coding/play.ts`; this view keeps the state; a Zapisz check goes through
+ * `useWalkReplay`, which has no steps to walk, so the frames and the praise show at once. The way out (history entry, "Gra trwa. Wyjść?", praise) is the shared `PlayShell`;
  * leaving asks only while the game is in progress, so not during the walk to a solved card.
  */
 export function CodingPlay({
@@ -82,8 +80,9 @@ export function CodingPlay({
     setShownKey(cardKey);
     setState(card === null ? null : startPlay(card));
   }
-  // The new game's state has no check, so a new card also stops the walk.
-  const replay = useWalkReplay(state?.check ?? null);
+  // Only a Zapisz check goes through the replay (it has no steps); Wykonaj has no walk to replay.
+  const check = state?.check ?? null;
+  const replay = useWalkReplay(check?.mode === "zapisz" ? check : null);
   const { walking, done } = replay;
   const [controls, setControls] = useState<HTMLDivElement | null>(null);
   // Sideways the board takes the whole middle between the side columns and lays its fields out in it.
@@ -257,7 +256,7 @@ export function CodingPlay({
       }}
       closed={false}
       inProgress={playInProgress(playState, playCard)}
-      praise={playState.solved && done}
+      praise={playState.solved}
       characterSrc={characterSrc}
       nextLabel="Nowa karta"
       onClose={onClose}
@@ -273,11 +272,6 @@ export function CodingPlay({
           onField={(index) => {
             if (!walking) {
               update((current) => tapField(current, playCard, index));
-            }
-          }}
-          onPicture={(index) => {
-            if (!walking) {
-              update((current) => tapPicture(current, playCard, index));
             }
           }}
         />
