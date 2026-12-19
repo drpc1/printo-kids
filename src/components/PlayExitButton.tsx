@@ -18,10 +18,10 @@ export function PlayExitButton({ onExit }: { onExit: () => void }) {
         }
       }}
       className={cn(
-        "text-muted-foreground hover:text-foreground focus-visible:ring-ring/50 flex size-11 items-center justify-center rounded-full outline-none [-webkit-tap-highlight-color:transparent] focus-visible:ring-[3px]",
+        "text-muted-foreground hover:text-foreground focus-visible:ring-ring/50 flex size-14 items-center justify-center rounded-full outline-none [-webkit-tap-highlight-color:transparent] focus-visible:ring-[3px]",
       )}
     >
-      <ArrowLeft aria-hidden className={cn("size-7")} />
+      <ArrowLeft aria-hidden className={cn("size-9")} />
     </button>
   );
 }
