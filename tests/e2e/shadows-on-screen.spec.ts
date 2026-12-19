@@ -185,7 +185,6 @@ test("the eraser takes a line off where its middle is touched, and without the e
 }) => {
   await generate(page);
   await openGame(page);
-  const answer = await readAnswer(page);
   const eraser = game(page).getByRole("button", { name: "Gumka" });
 
   /** Taps the middle of the drawn line of `picture`, far from both of its dots. */
@@ -195,7 +194,9 @@ test("the eraser takes a line off where its middle is touched, and without the e
     await page.mouse.click((box?.x ?? 0) + (box?.width ?? 0) / 2, (box?.y ?? 0) + (box?.height ?? 0) / 2);
   }
 
-  await linkAll(page, [answer[0], answer[1]]);
+  // Pictures 0 and 1 to shadows 0 and 1: two parallel lines, so their middles never meet. (The answer would draw
+  // crossing lines whenever the shadows of the two are swapped, and then both middles are the same point.)
+  await linkAll(page, [0, 1]);
 
   // Without the eraser the middle of a line does nothing.
   await tapMiddle(0);
