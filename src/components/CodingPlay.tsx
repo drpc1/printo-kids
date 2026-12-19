@@ -4,7 +4,6 @@ import { Arrow } from "@/components/CodingDrawings";
 import { CodingPlayBoard } from "@/components/CodingPlayBoard";
 import { PaletteButton, RoundButton } from "@/components/PlayControls";
 import { GAME_KEYS, PlayShell } from "@/components/PlayShell";
-import { useWalkReplay } from "@/hooks/useWalkReplay";
 import { useWideBoardAspect } from "@/hooks/useWideBoardAspect";
 import { codingKey, type CodingCard, type Dir } from "@/lib/coding/card";
 import { codingLevelById } from "@/lib/coding/levels";
@@ -17,6 +16,7 @@ import {
   sameTool,
   startPlay,
   tapField,
+  tapRoute,
   tapTool,
   type CodingPlayState,
   type CodingTool,
@@ -51,11 +51,12 @@ const GROUPED_TOOL = "size-[clamp(44px,6.5vh,56px)] play-wide:size-[clamp(44px,9
  * the start and the fields under it on the whole screen. Zapisz: the child puts arrows from the palette into the fields
  * (on Poziom 4 a number from the row 1–9 and an arrow), like symbols in sudoku: a stamp, or a field, then a symbol,
  * after which the selection moves on to the next empty field; ✓ checks, the character stays on the start and every
- * field unlike the card's command gets the frame (GitHub 659). Wykonaj: every field is given; there is no palette and
- * (for now) the board takes no touch, the route is led by the rules in `play.ts` only (the touch view is a later step). No bar, profile corner, footer or text to read; it never prints and saves nothing.
- * The rules live in `src/lib/coding/play.ts`; this view keeps the state; a Zapisz check goes through
- * `useWalkReplay`, which has no steps to walk, so the frames and the praise show at once. The way out (history entry, "Gra trwa. Wyjść?", praise) is the shared `PlayShell`;
- * leaving asks only while the game is in progress, so not during the walk to a solved card.
+ * field unlike the card's command gets the frame (GitHub 659). Wykonaj: every field is given and there is no palette;
+ * the child leads the character over the grid by tapping cells or with a finger, and the board lights the fields as
+ * the steps are made (GitHub 657); ✓ checks the route once it has every step, and a right route is praised at once. No
+ * bar, profile corner, footer or text to read; it never prints and saves nothing. The rules live in
+ * `src/lib/coding/play.ts`; this view keeps the state. The way out (history entry, "Gra trwa. Wyjść?", praise) is the
+ * shared `PlayShell`.
  */
 export function CodingPlay({
   card,
@@ -80,10 +81,6 @@ export function CodingPlay({
     setShownKey(cardKey);
     setState(card === null ? null : startPlay(card));
   }
-  // Only a Zapisz check goes through the replay (it has no steps); Wykonaj has no walk to replay.
-  const check = state?.check ?? null;
-  const replay = useWalkReplay(check?.mode === "zapisz" ? check : null);
-  const { walking, done } = replay;
   const [controls, setControls] = useState<HTMLDivElement | null>(null);
   // Sideways the board takes the whole middle between the side columns and lays its fields out in it.
   const boardAspect = useWideBoardAspect(controls, 1);
@@ -127,10 +124,6 @@ export function CodingPlay({
       return;
     }
     event.preventDefault();
-    if (walking) {
-      // The keys rest while the character walks.
-      return;
-    }
     if (event.key === "Enter" && playState.solved) {
       onNewCard();
       return;
@@ -149,7 +142,7 @@ export function CodingPlay({
         symbol={symbol}
         active={sameTool(playState.tool, tool)}
         used={false}
-        disabled={playState.solved || walking}
+        disabled={playState.solved}
         onPress={() => {
           update((current) => tapTool(current, playCard, tool));
         }}
@@ -167,7 +160,7 @@ export function CodingPlay({
         onPress={() => {
           update((current) => checkPlay(current, playCard));
         }}
-        disabled={walking || !canCheck(playState, playCard)}
+        disabled={!canCheck(playState, playCard)}
         className={className}
       >
         <Check aria-hidden className={cn("size-1/2")} />
@@ -249,11 +242,7 @@ export function CodingPlay({
   return (
     <PlayShell
       title={TITLE}
-      contentProps={{
-        "data-coding-play": "",
-        ...(walking ? { "data-walking": "" } : {}),
-        ...(done ? { "data-walk-done": "" } : {}),
-      }}
+      contentProps={{ "data-coding-play": "" }}
       closed={false}
       inProgress={playInProgress(playState, playCard)}
       praise={playState.solved}
@@ -267,12 +256,12 @@ export function CodingPlay({
         <CodingPlayBoard
           card={playCard}
           state={playState}
-          replay={replay}
           characterSrc={characterSrc}
           onField={(index) => {
-            if (!walking) {
-              update((current) => tapField(current, playCard, index));
-            }
+            update((current) => tapField(current, playCard, index));
+          }}
+          onCell={(cell) => {
+            update((current) => tapRoute(current, playCard, cell));
           }}
         />
       }

@@ -305,20 +305,20 @@ Brak danych do migracji: gra niczego nie zapisuje, a ustawienia karty (poziom, t
 
 #### Automated
 
-- [ ] 2.1 Testy przechodzą: `npm test`
-- [ ] 2.2 Lint przechodzi: `npm run lint`
-- [ ] 2.3 Typy przechodzą: `npx astro check`
-- [ ] 2.4 Zależności przechodzą (w tym brak osieroconego hooka): `npm run depcruise`
-- [ ] 2.5 Budowanie przechodzi: `npm run build`
-- [ ] 2.6 e2e „Labiryntu liczbowego” na ekranie przechodzi bez zmian: `npx playwright test tests/e2e/number-maze-on-screen.spec.ts`
+- [x] 2.1 Testy przechodzą: `npm test`
+- [x] 2.2 Lint przechodzi: `npm run lint`
+- [x] 2.3 Typy przechodzą: `npx astro check`
+- [x] 2.4 Zależności przechodzą (w tym brak osieroconego hooka): `npm run depcruise`
+- [x] 2.5 Budowanie przechodzi: `npm run build`
+- [x] 2.6 e2e „Labiryntu liczbowego” na ekranie przechodzi bez zmian: `npx playwright test tests/e2e/number-maze-on-screen.spec.ts`
 
 #### Manual
 
-- [ ] 2.7 Na telefonie w pionie i w poziomie, na Poziomach 1–4, droga prowadzi się palcem i stukaniem, kratka jest wygodna, a pola strzałek czytelne
-- [ ] 2.8 Postać idzie z końcem drogi; przy „Brak” rusza się sama droga, a kółko „Start” stoi
-- [ ] 2.9 Strzałki zapalają się według zrobionych kroków (na Poziomie 4 polecenie „n →” po n krokach) i nie oceniają drogi
-- [ ] 2.10 Zła droga pokazuje pierwszą kratkę poza drogą karty i bordowy ogon, bez pokazywania dobrej drogi; ucięcie drogi zdejmuje ramkę
-- [ ] 2.11 Zapisz wygląda i działa jak przed zmianą
+- [x] 2.7 Na telefonie w pionie i w poziomie, na Poziomach 1–4, droga prowadzi się palcem i stukaniem, kratka jest wygodna, a pola strzałek czytelne
+- [x] 2.8 Postać idzie z końcem drogi; przy „Brak” rusza się sama droga, a kółko „Start” stoi
+- [x] 2.9 Strzałki zapalają się według zrobionych kroków (na Poziomie 4 polecenie „n →” po n krokach) i nie oceniają drogi
+- [x] 2.10 Zła droga pokazuje pierwszą kratkę poza drogą karty i bordowy ogon, bez pokazywania dobrej drogi; ucięcie drogi zdejmuje ramkę
+- [x] 2.11 Zapisz wygląda i działa jak przed zmianą
 
 ### Phase 3: PRD i glosariusz
 

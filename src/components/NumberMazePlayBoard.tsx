@@ -1,16 +1,9 @@
-import { useMemo, useRef, type PointerEvent as ReactPointerEvent } from "react";
+import { useMemo } from "react";
 import { WrongCellMark } from "@/components/WrongCellMark";
+import { useGridPathPointer } from "@/hooks/useGridPathPointer";
 import { numberMazeCardKey, type NumberMazeCard } from "@/lib/number-maze/card";
 import { numberMazeLevelById, type NumberMazeLevel } from "@/lib/number-maze/levels";
-import {
-  cellsAlong,
-  pathEnd,
-  tapCell,
-  tapTarget,
-  wrongTail,
-  type BoardPoint,
-  type NumberMazePlayState,
-} from "@/lib/number-maze/play";
+import { pathEnd, tapCell, tapTarget, wrongTail, type NumberMazePlayState } from "@/lib/number-maze/play";
 import { NUMBER_MAZE_SHEET } from "@/lib/number-maze/sheet";
 import { cn } from "@/lib/utils";
 
@@ -166,11 +159,6 @@ export function NumberMazePlayBoard({
   /** A tap on a cell (or a finger leading the path onto it). */
   onCell: (cell: number) => void;
 }) {
-  const svgRef = useRef<SVGSVGElement>(null);
-  /** The pointer that leads the path, `null` while none does. */
-  const leadRef = useRef<number | null>(null);
-  /** Where the leading finger was at its last sample, in cell units. */
-  const lastPointRef = useRef<BoardPoint | null>(null);
   const level = numberMazeLevelById(card.levelId);
   const { cols, rows } = level;
   const goal = cols * rows - 1;
@@ -186,61 +174,15 @@ export function NumberMazePlayBoard({
   const grid = useMemo(() => <BoardGrid level={level} />, [level]);
   const numbers = useMemo(() => <BoardNumbers card={card} cols={level.cols} />, [card, level.cols]);
 
-  /** A client point in cell units, or `null` while the SVG has no layout. */
-  function toBoard(clientX: number, clientY: number): BoardPoint | null {
-    const matrix = svgRef.current?.getScreenCTM();
-    if (matrix === null || matrix === undefined) {
-      return null;
-    }
-    const point = new DOMPoint(clientX, clientY).matrixTransform(matrix.inverse());
-    return { col: point.x / CELL, row: point.y / CELL };
-  }
-
-  function handleDown(event: ReactPointerEvent<SVGSVGElement>): void {
-    if (state.solved || leadRef.current !== null || !event.isPrimary || event.button !== 0) {
-      return;
-    }
-    const point = toBoard(event.clientX, event.clientY);
-    const cell = point === null ? null : tapTarget(state, card, point);
-    if (cell === null) {
-      return;
-    }
-    const leads = onPath.has(cell) || tapCell(state, card, cell) !== state;
-    onCell(cell);
-    if (leads && point !== null) {
-      leadRef.current = event.pointerId;
-      lastPointRef.current = point;
-      svgRef.current?.setPointerCapture(event.pointerId);
-    }
-  }
-
-  function handleMove(event: ReactPointerEvent<SVGSVGElement>): void {
-    if (leadRef.current !== event.pointerId || state.solved) {
-      return;
-    }
-    const point = toBoard(event.clientX, event.clientY);
-    if (point === null) {
-      return;
-    }
-    const from = lastPointRef.current ?? point;
-    lastPointRef.current = point;
-    // Every cell the finger crossed since its last sample, without slack: a fast finger or a cut corner skips none. A
-    // tap on the end of the path changes nothing; back on the cell before it, it cuts the last one.
-    for (const cell of cellsAlong(from, point, cols, rows)) {
-      onCell(cell);
-    }
-  }
-
-  function handleUp(event: ReactPointerEvent<SVGSVGElement>): void {
-    if (leadRef.current !== event.pointerId) {
-      return;
-    }
-    leadRef.current = null;
-    lastPointRef.current = null;
-    if (svgRef.current?.hasPointerCapture(event.pointerId) === true) {
-      svgRef.current.releasePointerCapture(event.pointerId);
-    }
-  }
+  const { svgRef, svgProps, clickCell } = useGridPathPointer({
+    cols,
+    rows,
+    unit: CELL,
+    disabled: state.solved,
+    target: (point) => tapTarget(state, card, point),
+    leads: (cell) => onPath.has(cell) || tapCell(state, card, cell) !== state,
+    onCell,
+  });
 
   return (
     <svg
@@ -251,11 +193,7 @@ export function NumberMazePlayBoard({
       data-card-key={numberMazeCardKey(card)}
       data-path={state.path.join(",")}
       data-answer={card.path.join(",")}
-      onPointerDown={handleDown}
-      onPointerMove={handleMove}
-      onPointerUp={handleUp}
-      onPointerCancel={handleUp}
-      onLostPointerCapture={handleUp}
+      {...svgProps}
       className={cn("absolute inset-0 size-full cursor-pointer touch-none overflow-visible")}
     >
       <rect x={0} y={0} width={width} height={height} fill="var(--card)" pointerEvents="none" />
@@ -315,10 +253,7 @@ export function NumberMazePlayBoard({
           data-on-path={onPath.has(cell) || undefined}
           data-wrong={cell === state.wrongFrom || undefined}
           onClick={(event) => {
-            // A click without a pointer (assistive technology) taps the cell; a pointer already did on pointerdown.
-            if (event.detail === 0) {
-              onCell(cell);
-            }
+            clickCell(event, cell);
           }}
         >
           <rect x={cellX(cell, cols)} y={cellY(cell, cols)} width={CELL} height={CELL} fill="transparent" />

@@ -3,7 +3,9 @@
 // field, palette button, ✓ and the back arrow stay inside the window and off the grid (and the controls off the
 // fields), and the sizes keep the plan's floors (decision 2026-12-16): a palette button of Poziomy 1-3 at least 56 px
 // like every card, a palette button of Poziom 4 (two palettes, numbers 1-9 and arrows) at least 44 px, a field at least
-// 44 px, and a grid cell at least 24 px (in Zapisz the child does not tap the grid). On Poziom 4 Zapisz the test draws
+// 44 px, and a grid cell at least 24 px (in Zapisz the child does not tap the grid). In Wykonaj the fields are only
+// read and the child leads a finger over the grid (GitHub 657), so a field may be 32 px and a grid cell must be at
+// least 32 px. On Poziom 4 Zapisz the test draws
 // cards until one has at least 9 fields, where the mockup ran off a phone turned sideways. Runs on every CI project
 // (desktop, phone-360, pixel-7, tablet-768) and, on phone-360, also with the phone turned sideways. The game rules are
 // in coding-on-screen.spec.ts.
@@ -31,6 +33,9 @@ const MIN_FIELD = 44;
 const CROWDED_FIELDS = 15;
 const MIN_CROWDED_FIELD = 40;
 const MIN_CELL = 24;
+/** Wykonaj: the fields are only read (smaller), the grid cell is led over with a finger (bigger). */
+const MIN_FOLLOW_FIELD = 32;
+const MIN_FOLLOW_CELL = 32;
 const LEVELS: readonly Level[] = [
   { label: "Poziom 1", bar: "1", cols: 5, minTool: 56 },
   { label: "Poziom 2", bar: "2", cols: 6, minTool: 56 },
@@ -131,7 +136,8 @@ async function expectFits(page: Page, level: Level, mode: string, fieldCount: nu
   const grid = await box(gridFrame);
   const [gridSize] = await drawnSizes(gridFrame);
   const cell = gridSize.width / level.cols;
-  expect(cell, `${label}: grid cell`).toBeGreaterThanOrEqual(MIN_CELL - 0.5);
+  const minCell = mode === "Wykonaj" ? MIN_FOLLOW_CELL : MIN_CELL;
+  expect(cell, `${label}: grid cell`).toBeGreaterThanOrEqual(minCell - 0.5);
   expect(inside(grid, width, height), `${label}: grid inside the window`).toBe(true);
 
   const fields = game(page).locator("[data-field]");
@@ -145,7 +151,7 @@ async function expectFits(page: Page, level: Level, mode: string, fieldCount: nu
   const check = await box(game(page).getByRole("button", { name: "Sprawdź" }));
   const exit = await box(game(page).getByRole("button", { name: "Wyjdź" }));
 
-  const minField = fieldCount >= CROWDED_FIELDS ? MIN_CROWDED_FIELD : MIN_FIELD;
+  const minField = mode === "Wykonaj" ? MIN_FOLLOW_FIELD : fieldCount >= CROWDED_FIELDS ? MIN_CROWDED_FIELD : MIN_FIELD;
   for (const [i, field] of fieldBoxes.entries()) {
     expect(inside(field, width, height), `${label}: field ${i} inside the window`).toBe(true);
     expect(fieldSizes[i].height, `${label}: field ${i} height`).toBeGreaterThanOrEqual(minField - 0.5);
