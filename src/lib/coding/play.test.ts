@@ -790,6 +790,10 @@ void describe("the tap with slack in Wykonaj", () => {
     assert.deepEqual(routeTarget(at11(), FOLLOW, { col: 2.1, row: 2.3 }), [1, 2]);
   });
 
+  void test("a point near a cell the route has already visited reaches a free cell, not the visited one", () => {
+    assert.deepEqual(routeTarget(at11(), FOLLOW, { col: 0.3, row: 2.1 }), [1, 2]);
+  });
+
   void test("a point 1.4 cells from the end reaches, 1.6 cells does not", () => {
     const at = (distance: number) => ({
       col: 1.5 + distance * Math.cos(Math.PI / 6),

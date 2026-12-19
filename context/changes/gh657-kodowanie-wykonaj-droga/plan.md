@@ -337,9 +337,9 @@ Brak danych do migracji: gra niczego nie zapisuje, a ustawienia karty (poziom, t
 
 #### Automated
 
-- [ ] 4.1 e2e kodowania na ekranie przechodzą na projektach Chromium: `npx playwright test tests/e2e/coding-on-screen.spec.ts tests/e2e/coding-on-screen-layout.spec.ts --project=chromium --project=phone-360 --project=pixel-7 --project=tablet-768`
-- [ ] 4.2 Stryker dla zawężonego zakresu zakończony, wyniki w `reviews/stryker-results.md`: `npm run mutate:on-screen-coding -- --mutate "src/lib/coding/play.ts:start-end"`
-- [ ] 4.3 Lint, depcruise, testy, typy i budowanie: `npm run lint`, `npm run depcruise`, `npm test`, `npx astro check`, `npm run build`
+- [x] 4.1 e2e kodowania na ekranie przechodzą na projektach Chromium: `npx playwright test tests/e2e/coding-on-screen.spec.ts tests/e2e/coding-on-screen-layout.spec.ts --project=chromium --project=phone-360 --project=pixel-7 --project=tablet-768`
+- [x] 4.2 Stryker dla zawężonego zakresu zakończony, wyniki w `reviews/stryker-results.md`: `npm run mutate:on-screen-coding -- --mutate "src/lib/coding/play.ts:start-end"`
+- [x] 4.3 Lint, depcruise, testy, typy i budowanie: `npm run lint`, `npm run depcruise`, `npm test`, `npx astro check`, `npm run build`
 
 #### Manual
 
