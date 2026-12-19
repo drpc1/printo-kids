@@ -1,11 +1,11 @@
 // Provenance: coding-on-screen (S-68, phase 1). The rules of the on-screen coding game (US-50): Zapisz with the stamp
 // and field-then-symbol input of arrows and (Poziom 4) numbers, the selection moving on to the next field that is not
 // full, the keyboard, the check button, the walk of the character with its stop, wrong steps and framed field;
-// Wykonaj with the picked picture.
+// Wykonaj with the child's route over the grid (S-68, GitHub 657).
 import assert from "node:assert/strict";
 import { describe, test } from "node:test";
 import type { CodingSettings } from "../card-settings.ts";
-import { codingCommands, codingProblems, walk, type CodingCard, type Dir } from "./card.ts";
+import { codingCommands, codingProblems, walk, type Cell, type CodingCard, type Dir } from "./card.ts";
 import { codingEngine } from "./engine.ts";
 import { CODING_LEVELS, CODING_MODES } from "./levels.ts";
 import {
@@ -13,14 +13,16 @@ import {
   checkPlay,
   CODING_MAX_COUNT,
   codingAnswer,
+  doneFields,
   isGivenField,
   nextEmptyField,
   playInProgress,
   pressKey,
   sameTool,
+  routeTarget,
   startPlay,
   tapField,
-  tapPicture,
+  tapRoute,
   tapTool,
   type CodingPlayState,
   type CodingTool,
@@ -103,7 +105,19 @@ const FOLLOW: CodingCard = {
     { kind: "circle", cell: [4, 3], isGoal: false },
   ],
 };
-const GOAL_PICTURE = 1;
+
+/** Poziom 4 Wykonaj on the grid of `LONG`: the same way, 22 steps in five commands (no pictures needed by the rules). */
+const LONG_FOLLOW: CodingCard = { ...LONG, mode: "wykonaj" };
+
+/** A fresh Wykonaj game with the route taken over `cells` (the start included) by taps. */
+function routed(card: CodingCard, cells: readonly Cell[]): CodingPlayState {
+  return cells.slice(1).reduce((state, cell) => tapRoute(state, card, cell), startPlay(card));
+}
+
+/** The first `steps` steps of the card's own path, as a game. */
+function walkedBy(card: CodingCard, steps: number): CodingPlayState {
+  return routed(card, walk(card).slice(0, steps + 1));
+}
 
 const arrow = (dir: Dir): CodingTool => ({ kind: "dir", dir });
 const number = (count: number): CodingTool => ({ kind: "count", count });
@@ -171,7 +185,8 @@ void describe("starting a game", () => {
     assert.equal(long.selected, 2, "on Poziom 4 past both examples");
     for (const s of [state, long]) {
       assert.equal(s.tool, null);
-      assert.equal(s.pick, null);
+      assert.deepEqual(s.route, [s.fields.length === 5 ? LONG.start : CORRIDOR.start]);
+      assert.equal(s.wrongFrom, null);
       assert.equal(s.dirty, true);
       assert.equal(s.solved, false);
       assert.equal(s.check, null);
@@ -414,44 +429,57 @@ void describe("the keyboard in Zapisz", () => {
 });
 
 void describe("the keyboard in Wykonaj", () => {
-  void test("arrows move the pick through the pictures in card order without wrapping; Enter checks; other keys do nothing", () => {
+  void test("an arrow adds the cell next to the end in its direction, an arrow back cuts it off", () => {
+    let state = keys(startPlay(FOLLOW), FOLLOW, "ArrowRight", "ArrowRight", "ArrowDown");
+    assert.deepEqual(state.route, [
+      [0, 1],
+      [1, 1],
+      [2, 1],
+      [2, 2],
+    ]);
+    assert.equal(state.dirty, true);
+    state = pressKey(state, FOLLOW, "ArrowUp");
+    assert.deepEqual(state.route.at(-1), [2, 1], "the arrow onto the previous cell cuts the last cell off");
+    assert.equal(state.route.length, 3);
+  });
+
+  void test("an arrow onto an obstacle, an earlier cell, past the grid or past the last step does nothing", () => {
+    const top = keys(startPlay(FOLLOW), FOLLOW, "ArrowUp");
+    assert.deepEqual(top.route.at(-1), [0, 0]);
+    assert.equal(pressKey(top, FOLLOW, "ArrowRight"), top, "the obstacle at (1, 0)");
     const start = startPlay(FOLLOW);
-    let state = pressKey(start, FOLLOW, "ArrowLeft");
-    assert.equal(state.pick, 0, "the first arrow picks the first picture");
-    state = keys(state, FOLLOW, "ArrowRight", "ArrowDown");
-    assert.equal(state.pick, 2);
-    assert.equal(pressKey(state, FOLLOW, "ArrowRight"), state, "the last picture stays");
-    state = keys(state, FOLLOW, "ArrowUp", "ArrowLeft", "ArrowLeft");
-    assert.equal(state.pick, 0);
-    for (const key of ["Backspace", "Delete", "1", "x"]) {
-      assert.equal(pressKey(state, FOLLOW, key), state, `key ${key}`);
+    assert.equal(pressKey(start, FOLLOW, "ArrowLeft"), start, "off the grid");
+    const loop = keys(start, FOLLOW, "ArrowRight", "ArrowDown", "ArrowLeft");
+    assert.equal(pressKey(loop, FOLLOW, "ArrowUp"), loop, "(0, 1) is on the route but not the previous cell");
+    const full = walkedBy(FOLLOW, FOLLOW.path.length);
+    assert.equal(pressKey(full, FOLLOW, "ArrowRight"), full, "past the last step");
+    assert.equal(pressKey(full, FOLLOW, "ArrowLeft"), full, "(2, 4) is free but the route has every step");
+    assert.equal(pressKey(full, FOLLOW, "ArrowUp").route.length, FOLLOW.path.length, "the previous cell cuts");
+  });
+
+  void test("Backspace and Delete cut the last cell off, never the start; other keys do nothing", () => {
+    const state = keys(startPlay(FOLLOW), FOLLOW, "ArrowRight", "ArrowRight");
+    assert.equal(pressKey(state, FOLLOW, "Backspace").route.length, 2);
+    assert.equal(pressKey(state, FOLLOW, "Delete").route.length, 2);
+    const start = startPlay(FOLLOW);
+    assert.equal(pressKey(start, FOLLOW, "Backspace"), start);
+    assert.equal(pressKey(start, FOLLOW, "Delete"), start);
+    for (const key of ["x", "Tab", "1", " "]) {
+      assert.equal(pressKey(state, FOLLOW, key), state, `key "${key}"`);
     }
-    state = keys(state, FOLLOW, "ArrowRight", "Enter");
-    assert.equal(state.solved, true);
-  });
-});
-
-void describe("the keyboard in Wykonaj, more closely", () => {
-  void test("the first arrow of any direction picks the first picture, whichever way it points", () => {
-    for (const key of ["ArrowRight", "ArrowDown", "ArrowLeft", "ArrowUp"]) {
-      assert.equal(pressKey(startPlay(FOLLOW), FOLLOW, key).pick, 0, key);
-    }
   });
 
-  void test("right and down move on, left and up move back, one picture at a time", () => {
-    const middle = tapPicture(startPlay(FOLLOW), FOLLOW, 1);
-    assert.deepEqual(
-      ["ArrowRight", "ArrowDown", "ArrowLeft", "ArrowUp"].map((key) => pressKey(middle, FOLLOW, key).pick),
-      [2, 2, 0, 0],
-    );
+  void test("Enter checks the route only when it has every step", () => {
+    const partial = keys(startPlay(FOLLOW), FOLLOW, "ArrowRight", "ArrowRight");
+    assert.equal(pressKey(partial, FOLLOW, "Enter"), partial);
+    const arrows = FOLLOW.path.map((dir) => ({ R: "ArrowRight", L: "ArrowLeft", U: "ArrowUp", D: "ArrowDown" })[dir]);
+    assert.equal(keys(startPlay(FOLLOW), FOLLOW, ...arrows, "Enter").solved, true);
   });
 
-  void test("a key that is not an arrow leaves the pick where it is, picked or not", () => {
-    const none = startPlay(FOLLOW);
-    const middle = tapPicture(none, FOLLOW, 1);
-    for (const key of ["x", "Tab", "1", "Backspace", " "]) {
-      assert.equal(pressKey(none, FOLLOW, key), none, `key "${key}" with no pick`);
-      assert.equal(pressKey(middle, FOLLOW, key), middle, `key "${key}" with a pick`);
+  void test("a solved card takes no keys", () => {
+    const solved = checkPlay(walkedBy(FOLLOW, FOLLOW.path.length), FOLLOW);
+    for (const key of ["ArrowUp", "ArrowLeft", "Backspace", "Delete", "Enter"]) {
+      assert.equal(pressKey(solved, FOLLOW, key), solved, `key ${key}`);
     }
   });
 });
@@ -475,11 +503,17 @@ void describe("the check button", () => {
     assert.equal(canCheck(state, LONG), false, "a field with nothing in it cannot be checked");
   });
 
-  void test("Wykonaj: on once a picture is picked", () => {
+  void test("Wykonaj: on once the route has every step, and after a check only when the route changed", () => {
     const start = startPlay(FOLLOW);
     assert.equal(canCheck(start, FOLLOW), false);
     assert.equal(checkPlay(start, FOLLOW), start);
-    assert.equal(canCheck(tapPicture(start, FOLLOW, 0), FOLLOW), true);
+    assert.equal(canCheck(walkedBy(FOLLOW, FOLLOW.path.length - 1), FOLLOW), false, "one step short");
+    const full = walkedBy(FOLLOW, FOLLOW.path.length);
+    assert.equal(canCheck(full, FOLLOW), true);
+    const checked = checkPlay(routed(FOLLOW, [...walk(FOLLOW).slice(0, 4), [3, 2], [3, 3], [3, 4]]), FOLLOW);
+    assert.equal(checked.solved, false);
+    assert.equal(canCheck(checked, FOLLOW), false, "no second check without a change");
+    assert.equal(canCheck(tapRoute(checked, FOLLOW, walk(FOLLOW)[3]), FOLLOW), false, "a route cut short is not ready");
   });
 });
 
@@ -594,41 +628,196 @@ void describe("a right Zapisz check", () => {
   });
 });
 
-void describe("Wykonaj", () => {
-  void test("a tap picks a picture, another tap moves the pick, the same tap takes it off; fields and palette do nothing", () => {
+void describe("the route in Wykonaj", () => {
+  void test("a free cell next to the end adds it; the end, a diagonal cell and a cell two away do nothing", () => {
     const start = startPlay(FOLLOW);
-    let state = tapPicture(start, FOLLOW, 0);
-    assert.equal(state.pick, 0);
-    state = tapPicture(state, FOLLOW, 2);
-    assert.equal(state.pick, 2);
-    state = tapPicture(state, FOLLOW, 2);
-    assert.equal(state.pick, null);
-    assert.equal(tapPicture(start, FOLLOW, 3), start, "no such picture");
+    const state = tapRoute(start, FOLLOW, [1, 1]);
+    assert.deepEqual(state.route, [FOLLOW.start, [1, 1]]);
+    assert.equal(state.dirty, true);
+    assert.equal(tapRoute(state, FOLLOW, [1, 1]), state, "the end itself");
+    assert.equal(tapRoute(state, FOLLOW, [2, 2]), state, "diagonal");
+    assert.equal(tapRoute(state, FOLLOW, [3, 1]), state, "two away");
+    assert.equal(tapRoute(state, FOLLOW, [1.5, 1]), state, "not a cell");
+  });
+
+  void test("an obstacle, a cell off the grid and the way back onto a visited cell are not added", () => {
+    const start = tapRoute(startPlay(FOLLOW), FOLLOW, [1, 1]);
+    assert.equal(tapRoute(start, FOLLOW, [1, 0]), start, "the obstacle at (1, 0)");
+    assert.equal(tapRoute(startPlay(FOLLOW), FOLLOW, [-1, 1]).route.length, 1, "off the grid");
+    const loop = routed(FOLLOW, [
+      [0, 1],
+      [1, 1],
+      [1, 2],
+      [0, 2],
+    ]);
+    assert.equal(tapRoute(loop, FOLLOW, [0, 1]).route.length, 1, "a visited cell is a cut, not a new cell");
+  });
+
+  void test("a tap on an earlier cell cuts the route back to it; the start cuts it to the start", () => {
+    const state = walkedBy(FOLLOW, 4);
+    const cut = tapRoute(state, FOLLOW, walk(FOLLOW)[2]);
+    assert.deepEqual(cut.route, walk(FOLLOW).slice(0, 3));
+    assert.equal(cut.dirty, true);
+    assert.equal(tapRoute(cut, FOLLOW, [4, 1]).route.length, 3, "(4, 1) is not next to the end");
+    assert.equal(tapRoute(cut, FOLLOW, walk(FOLLOW)[3]).route.length, 4);
+    assert.deepEqual(tapRoute(state, FOLLOW, FOLLOW.start).route, [FOLLOW.start]);
+  });
+
+  void test("the route has at most as many steps as the card's path", () => {
+    const full = walkedBy(FOLLOW, FOLLOW.path.length);
+    assert.equal(full.route.length, FOLLOW.path.length + 1);
+    // (4, 4) is free and next to the end (3, 4).
+    assert.equal(tapRoute(full, FOLLOW, [4, 4]), full);
+    assert.equal(tapRoute(full, FOLLOW, [3, 3]).route.length, FOLLOW.path.length, "a visited cell still cuts");
+  });
+
+  void test("Zapisz takes no route, fields and the palette do nothing in Wykonaj", () => {
+    const zapisz = startPlay(CORRIDOR);
+    assert.equal(tapRoute(zapisz, CORRIDOR, [1, 4]), zapisz);
+    const start = startPlay(FOLLOW);
     assert.equal(tapField(start, FOLLOW, 0), start);
     assert.equal(tapTool(start, FOLLOW, arrow("R")), start);
-    assert.equal(tapPicture(startPlay(CORRIDOR), CORRIDOR, 0).pick, null, "Zapisz has no pictures to pick");
   });
 
-  void test("a wrong picture is marked and the character stays on the start; a new pick takes the mark off", () => {
-    const state = checkPlay(tapPicture(startPlay(FOLLOW), FOLLOW, 0), FOLLOW);
-    assert.equal(state.solved, false);
-    assert.deepEqual(state.check, { mode: "wykonaj", cells: [FOLLOW.start], wrongPick: 0 });
-    const moved = tapPicture(state, FOLLOW, GOAL_PICTURE);
-    assert.equal(moved.check, null);
-    assert.equal(moved.dirty, true);
-  });
-
-  void test("the picture at the end of the path solves the card and the character walks the card's path to it", () => {
-    const state = checkPlay(tapPicture(startPlay(FOLLOW), FOLLOW, GOAL_PICTURE), FOLLOW);
+  void test("the route is the card's path: the check solves the card and the route stays", () => {
+    const state = checkPlay(walkedBy(FOLLOW, FOLLOW.path.length), FOLLOW);
     assert.equal(state.solved, true);
-    assert.deepEqual(state.check, { mode: "wykonaj", cells: walk(FOLLOW), wrongPick: null });
-    assert.deepEqual(walk(FOLLOW).at(-1), FOLLOW.targets[GOAL_PICTURE].cell);
-    assert.equal(tapPicture(state, FOLLOW, 0), state);
+    assert.equal(state.dirty, false);
+    assert.equal(state.wrongFrom, null);
+    assert.deepEqual(state.check, { mode: "wykonaj" });
+    assert.deepEqual(state.route, walk(FOLLOW));
+    assert.equal(tapRoute(state, FOLLOW, walk(FOLLOW)[2]), state, "a solved card takes no taps");
+  });
+
+  void test("another way to the same picture is wrong and keeps the first cell off the card's path", () => {
+    // The card goes R R D D R D; this goes D R R R D D to the same cell (3, 4).
+    const other: Cell[] = [
+      [0, 1],
+      [0, 2],
+      [1, 2],
+      [2, 2],
+      [3, 2],
+      [3, 3],
+      [3, 4],
+    ];
+    const state = checkPlay(routed(FOLLOW, other), FOLLOW);
+    assert.equal(state.solved, false);
+    assert.deepEqual(state.route.at(-1), FOLLOW.goal);
+    assert.deepEqual(state.wrongFrom, [0, 2]);
+    assert.equal(state.dirty, false);
+    assert.deepEqual(state.check, { mode: "wykonaj" });
+  });
+
+  void test("the framed cell is the first cell off the card's path, even when the route met the path again later", () => {
+    const route: Cell[] = [...walk(FOLLOW).slice(0, 5), [1, 3], [1, 4]];
+    const state = checkPlay(routed(FOLLOW, route), FOLLOW);
+    assert.deepEqual(state.wrongFrom, [1, 3]);
+  });
+
+  void test("a cut behind the framed cell keeps the frame, a cut before it takes the frame off", () => {
+    const other: Cell[] = [
+      [0, 1],
+      [1, 1],
+      [2, 1],
+      [3, 1],
+      [3, 2],
+      [3, 3],
+      [3, 4],
+    ];
+    const checked = checkPlay(routed(FOLLOW, other), FOLLOW);
+    assert.deepEqual(checked.wrongFrom, [3, 1]);
+    assert.deepEqual(tapRoute(checked, FOLLOW, [3, 1]).wrongFrom, [3, 1], "a cut onto the framed cell");
+    assert.deepEqual(tapRoute(checked, FOLLOW, [3, 2]).wrongFrom, [3, 1], "a cut behind it");
+    const before = tapRoute(checked, FOLLOW, [2, 1]);
+    assert.equal(before.wrongFrom, null);
+    assert.equal(before.check, null);
+    assert.equal(pressKey(tapRoute(checked, FOLLOW, [3, 1]), FOLLOW, "Backspace").wrongFrom, null);
+    const fixed = checkPlay(
+      walk(FOLLOW)
+        .slice(3)
+        .reduce((state, cell) => tapRoute(state, FOLLOW, cell), before),
+      FOLLOW,
+    );
+    assert.equal(fixed.solved, true);
+    assert.equal(fixed.wrongFrom, null);
+  });
+});
+
+void describe("the fields done by the route", () => {
+  void test("Poziomy 1–3: one field per step of the route", () => {
+    for (const steps of [0, 1, 2, 3, 6]) {
+      assert.equal(doneFields(walkedBy(FOLLOW, steps), FOLLOW), steps, `${steps} steps`);
+    }
+  });
+
+  void test('Poziom 4: a field "n →" counts once all its n steps are made', () => {
+    // The commands are 5R, 4D, 3L, 4D, 6R: 5, 9, 12, 16, 22 steps close the fields.
+    const done = (steps: number): number => doneFields(walkedBy(LONG_FOLLOW, steps), LONG_FOLLOW);
+    assert.deepEqual([0, 1, 4, 5, 6, 8, 9, 11, 12, 15, 16, 21, 22].map(done), [0, 0, 0, 1, 1, 1, 2, 2, 3, 3, 4, 4, 5]);
+  });
+
+  void test("the count follows the length of the route, not its direction; Zapisz has none", () => {
+    const wrongWay = routed(FOLLOW, [
+      [0, 1],
+      [0, 2],
+      [0, 3],
+    ]);
+    assert.equal(doneFields(wrongWay, FOLLOW), 2);
+    assert.equal(doneFields(cutBack(walkedBy(FOLLOW, 4)), FOLLOW), 3);
+    assert.equal(doneFields(startPlay(CORRIDOR), CORRIDOR), 0);
+  });
+});
+
+function cutBack(state: CodingPlayState): CodingPlayState {
+  return pressKey(state, FOLLOW, "Backspace");
+}
+
+void describe("the tap with slack in Wykonaj", () => {
+  // The route ends on (1, 1) (centre 1.5, 1.5), coming from (0, 1); free next: (1, 2), (2, 1). (1, 0) is an obstacle.
+  const at11 = (): CodingPlayState =>
+    routed(FOLLOW, [
+      [0, 1],
+      [1, 1],
+    ]);
+
+  void test("a point on the route or on a free cell next to the end is that cell", () => {
+    assert.deepEqual(routeTarget(at11(), FOLLOW, { col: 2.9, row: 1.1 }), [2, 1]);
+    assert.deepEqual(routeTarget(at11(), FOLLOW, { col: 0.5, row: 1.5 }), [0, 1]);
+  });
+
+  void test("a point diagonal to the end reaches the nearest free cell next to it", () => {
+    assert.deepEqual(routeTarget(at11(), FOLLOW, { col: 2.3, row: 2.1 }), [2, 1]);
+    assert.deepEqual(routeTarget(at11(), FOLLOW, { col: 2.1, row: 2.3 }), [1, 2]);
+  });
+
+  void test("a point near a cell the route has already visited reaches a free cell, not the visited one", () => {
+    assert.deepEqual(routeTarget(at11(), FOLLOW, { col: 0.3, row: 2.1 }), [1, 2]);
+  });
+
+  void test("a point 1.4 cells from the end reaches, 1.6 cells does not", () => {
+    const at = (distance: number) => ({
+      col: 1.5 + distance * Math.cos(Math.PI / 6),
+      row: 1.5 + distance * Math.sin(Math.PI / 6),
+    });
+    assert.deepEqual(routeTarget(at11(), FOLLOW, at(1.4)), [2, 1]);
+    assert.deepEqual(
+      routeTarget(at11(), FOLLOW, at(1.6)),
+      [2, 2],
+      "the cell under the point, which tapRoute leaves alone",
+    );
+  });
+
+  void test("the slack is off once the route has every step, and off the grid there is no cell", () => {
+    const full = walkedBy(FOLLOW, FOLLOW.path.length);
+    assert.deepEqual(routeTarget(full, FOLLOW, { col: 4.2, row: 4.2 }), [4, 4]);
+    assert.deepEqual(routeTarget(full, FOLLOW, { col: 4.4, row: 2.6 }), [4, 2]);
+    assert.equal(routeTarget(startPlay(FOLLOW), FOLLOW, { col: -3, row: -3 }), null);
+    assert.equal(routeTarget(startPlay(CORRIDOR), CORRIDOR, { col: 1.5, row: 4.5 }), null, "Zapisz has no route");
   });
 });
 
 void describe("the game in progress", () => {
-  void test("starts with the first part the child puts in or the first pick and ends with a solved card", () => {
+  void test("starts with the first part the child puts in or the first cell of the route and ends with a solved card", () => {
     const corridor = unselected(CORRIDOR);
     assert.equal(
       playInProgress(startPlay(CORRIDOR), CORRIDOR),
@@ -642,10 +831,11 @@ void describe("the game in progress", () => {
     const long = pressKey(startPlay(LONG), LONG, "2");
     assert.equal(playInProgress(long, LONG), true, "a number alone is the child's work");
 
-    const follow = tapPicture(startPlay(FOLLOW), FOLLOW, 0);
+    const follow = tapRoute(startPlay(FOLLOW), FOLLOW, [1, 1]);
     assert.equal(playInProgress(startPlay(FOLLOW), FOLLOW), false);
     assert.equal(playInProgress(follow, FOLLOW), true);
-    assert.equal(playInProgress(checkPlay(tapPicture(follow, FOLLOW, GOAL_PICTURE), FOLLOW), FOLLOW), false);
+    assert.equal(playInProgress(tapRoute(follow, FOLLOW, FOLLOW.start), FOLLOW), false, "cut back to the start");
+    assert.equal(playInProgress(checkPlay(walkedBy(FOLLOW, FOLLOW.path.length), FOLLOW), FOLLOW), false);
     assert.equal(playInProgress(checkPlay(written(LONG, ["5R", "4D", "3L", "4D", "6R"]), LONG), LONG), false);
   });
 });
@@ -660,10 +850,14 @@ void describe("cards from the engine", () => {
           const name = `${level.id} ${mode.id} seed ${seed}`;
           let state = startPlay(card);
           if (mode.id === "wykonaj") {
-            const goal = card.targets.findIndex((target) => target.isGoal);
-            state = checkPlay(tapPicture(state, card, goal), card);
+            const cells = walk(card);
+            state = routed(card, cells);
+            assert.equal(state.route.length, card.path.length + 1, name);
+            assert.equal(doneFields(state, card), codingCommands(card).length, name);
+            assert.equal(canCheck(state, card), true, name);
+            state = checkPlay(state, card);
             assert.equal(state.solved, true, name);
-            assert.deepEqual(state.check?.cells.at(-1), card.goal, name);
+            assert.deepEqual(state.route.at(-1), card.goal, name);
             continue;
           }
           const commands = codingCommands(card);
