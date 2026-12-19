@@ -830,7 +830,7 @@ Dodane 2026-11-29 (M-8; framing `context/changes/interactive-cards-sudoku/frame.
 - Gumki nie ma: dziecko nie stawia znaków, tylko ustawia kolejność, a pomyłkę poprawia, przeciągając obrazek na inne miejsce (decyzja 2026-12-07, GitHub 600).
 - ✓ jest aktywny, gdy w którymkolwiek rzędzie coś przesunięto i coś zmieniło się od ostatniego sprawdzenia; żaden rząd nie stoi na starcie w kolejności (US-37), więc rząd, którego dziecko nie ruszyło, wychodzi przy sprawdzeniu jako zły (decyzja 2026-12-18, GitHub 658). Sprawdzenie porównuje kolejność w każdym rzędzie z odpowiedzią karty (US-37).
 - Obrazki rzędu pozostają w jednej skali na wspólnej linii dolnej, jak na papierze; kolory z paska nie zmieniają karty (US-38).
-- Bez tekstu widok mówi dziecku, co robić: przy lewej krawędzi każdego rzędu stoi znak z trzema rosnącymi kropkami (od najmniejszej), a na starcie dłoń sunie z pierwszego obrazka na drugi i pokazuje przeciąganie, nie wskazując dobrego miejsca. Dłoń znika po pierwszym dotyku planszy albo klawiszu i wraca w nowej grze; przy ograniczonym ruchu w systemie stoi (decyzja 2026-12-18, GitHub 658).
+- Bez tekstu widok mówi dziecku, co robić: nad planszą stoi raz znak z trzema rosnącymi kropkami (od najmniejszej), a na starcie dłoń sunie z pierwszego obrazka na drugi i pokazuje przeciąganie, nie wskazując dobrego miejsca. Dłoń znika po pierwszym dotyku planszy albo klawiszu i wraca w nowej grze; przy ograniczonym ruchu w systemie stoi (decyzja 2026-12-18, GitHub 658).
 - Wiersz karty na stronie „Jak to działa” wspomina o ekranie.
 
 ### US-47: Rodzic daje dziecku kartę Sekwencji do rozwiązania na ekranie

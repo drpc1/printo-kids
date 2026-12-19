@@ -419,24 +419,28 @@ test("the game view does not print; the card does", async ({ page }) => {
   await expect(page.locator(`svg[aria-label="${SHEET}"]`)).toBeVisible();
 });
 
-test("every row shows the direction, the hand shows how to drag until the first touch and comes back in a new game (GitHub 658)", async ({
+test("the direction is shown once above the rows, the hand shows how to drag until the first touch and comes back in a new game (GitHub 658)", async ({
   page,
 }) => {
   await generate(page);
-  const rows = await page.locator(`svg[aria-label='${SHEET}'] [data-row]`).count();
   await openGame(page);
 
-  // One mark of three dots, growing from the left, in every row; none of it takes a touch.
-  await expect(game(page).locator("[data-direction-mark]")).toHaveCount(rows);
-  for (let row = 0; row < rows; row += 1) {
-    const dots = rowOf(page, row).locator("[data-direction-mark] circle");
-    await expect(dots).toHaveCount(3);
-    const radii = await dots.evaluateAll((circles) => circles.map((circle) => Number(circle.getAttribute("r"))));
-    expect(radii).toEqual([...radii].sort((a, b) => a - b));
-    expect(new Set(radii).size).toBe(3);
+  // One mark of three dots above the first row, growing from the left; none of it takes a touch.
+  const mark = game(page).locator("[data-direction-mark]");
+  await expect(mark).toHaveCount(1);
+  const dots = mark.locator("circle");
+  await expect(dots).toHaveCount(3);
+  const radii = await dots.evaluateAll((circles) => circles.map((circle) => Number(circle.getAttribute("r"))));
+  expect(radii).toEqual([...radii].sort((x, y) => x - y));
+  expect(new Set(radii).size).toBe(3);
+  const markBox = await mark.boundingBox();
+  const firstRow = await rowOf(page, 0).boundingBox();
+  if (markBox === null || firstRow === null) {
+    throw new Error("no box");
   }
-  await expect(game(page).locator("[data-direction-mark]").first()).toHaveAttribute("aria-hidden", "true");
-  await expect(game(page).locator("[data-direction-mark]").first()).toHaveCSS("pointer-events", "none");
+  expect(markBox.y + markBox.height).toBeLessThanOrEqual(firstRow.y + 0.5);
+  await expect(mark).toHaveAttribute("aria-hidden", "true");
+  await expect(mark).toHaveCSS("pointer-events", "none");
 
   // The hand is there from the start and keeps no answer: nothing moves and no row is marked.
   await expect(game(page).locator("[data-drag-hint]")).toHaveCount(1);
