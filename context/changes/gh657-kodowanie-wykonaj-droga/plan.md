@@ -324,14 +324,14 @@ Brak danych do migracji: gra niczego nie zapisuje, a ustawienia karty (poziom, t
 
 #### Automated
 
-- [ ] 3.1 Prettier przechodzi: `npx prettier --check context/foundation/prd.md context/domain/glossary.md`
-- [ ] 3.2 Brak śladów starej reguły w PRD i glosariuszu: `rg -n "stuka obrazek|Stuknięty obrazek|wrongPick" context/foundation/prd.md context/domain/glossary.md` nic nie zwraca
-- [ ] 3.3 Nazwy z glosariusza istnieją w kodzie: `rg -n "doneFields|tapRoute" src/lib/coding/play.ts`
+- [x] 3.1 Prettier przechodzi: `npx prettier --check context/foundation/prd.md context/domain/glossary.md`
+- [x] 3.2 Brak śladów starej reguły w PRD i glosariuszu: `rg -n "stuka obrazek|Stuknięty obrazek|wrongPick" context/foundation/prd.md context/domain/glossary.md` nic nie zwraca
+- [x] 3.3 Nazwy z glosariusza istnieją w kodzie: `rg -n "doneFields|tapRoute" src/lib/coding/play.ts`
 
 #### Manual
 
-- [ ] 3.4 US-50, FR-061 i tabela „Karty na ekranie” mówią to samo co działający widok
-- [ ] 3.5 PRD nie ma historii zmian ani dat poza jedną krótką referencją
+- [x] 3.4 US-50, FR-061 i tabela „Karty na ekranie” mówią to samo co działający widok
+- [x] 3.5 PRD nie ma historii zmian ani dat poza jedną krótką referencją
 
 ### Phase 4: e2e, Stryker, przegląd
 
