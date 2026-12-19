@@ -601,6 +601,18 @@ void describe("correcting after a wrong check", () => {
     assert.equal(tapTool(state, CORRIDOR, arrow("R")).selected, 3);
   });
 
+  void test("clearing a wrong field and writing it again moves on to the next wrong field, not out of the game", () => {
+    let state = checkPlay(written(CORRIDOR, ["1R", "1L", "1R", "1D", "1U", "1L"]), CORRIDOR);
+    assert.deepEqual(state.wrong, [1, 3, 5]);
+    state = tapTool(state, CORRIDOR, ERASER);
+    assert.equal(state.selected, 1, "the eraser keeps the selection");
+    state = tapTool(state, CORRIDOR, arrow("R"));
+    assert.equal(state.selected, 3, "the cleared field is written again: the selection goes to the next wrong one");
+    state = tapTool(state, CORRIDOR, ERASER);
+    state = tapTool(state, CORRIDOR, arrow("U"));
+    assert.equal(state.selected, 5);
+  });
+
   void test("Poziom 4: a number put into a full field keeps the selection; the arrow moves it on", () => {
     let state = checkPlay(written(LONG, ["5R", "4D", "2L", "4D", "6L"]), LONG);
     assert.deepEqual(state.wrong, [2, 4]);

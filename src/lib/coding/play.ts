@@ -253,6 +253,8 @@ function nextWrongField(state: CodingPlayState, index: number): number | null {
  * without touching the right ones. With no wrong field marked it goes to the next child field even when that one is
  * full. A number or the eraser keeps the selection. The stamp is off afterwards, so a stamp and a selected field are
  * never on at once.
+ * A field that was empty (the child cleared a wrong one to write it again) and is full after the write behaves the same
+ * way while other wrong fields are marked: the selection goes to the next wrong field, not past them to an empty one.
  */
 function writeInto(state: CodingPlayState, card: CodingCard, index: number, tool: CodingTool): CodingPlayState {
   const corrected = isFieldFull(state.fields[index]);
@@ -265,7 +267,9 @@ function writeInto(state: CodingPlayState, card: CodingCard, index: number, tool
         : (nextChildField(card, written.fields, index) ?? nextEmptyField(written, card, index))
       : index
     : isFieldFull(written.fields[index])
-      ? nextEmptyField(written, card, index)
+      ? marked
+        ? (nextWrongField(state, index) ?? nextEmptyField(written, card, index))
+        : nextEmptyField(written, card, index)
       : index;
   if (written.selected === selected && written.tool === null) {
     return written;
