@@ -249,8 +249,8 @@ Jedna animacja CSS na jednym elemencie, bez pętli w JS; znika po pierwszym doty
 
 #### Automated
 
-- [ ] 4.1 e2e karty: `npx playwright test size-order` (z `E2E_PORT`)
-- [ ] 4.2 Całość: `npm run lint`, `npm run depcruise`, `npm test`, `npx astro check`, `npm run build`
+- [x] 4.1 e2e karty: `npx playwright test size-order` (z `E2E_PORT`) — fe66b2f3
+- [x] 4.2 Całość: `npm run lint`, `npm run depcruise`, `npm test`, `npx astro check`, `npm run build` — fe66b2f3
 
 #### Manual
 
