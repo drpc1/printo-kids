@@ -55,6 +55,11 @@ export function sequenceFieldPerBoardWidth(fieldsPerRow: number): number {
   return CELL / (boardWidth(fieldsPerRow) + 2 * MARGIN);
 }
 
+/** A field's share of the board's height (a field is `CELL` in a board `boardHeight + 2 * MARGIN` tall). */
+export function sequenceFieldPerBoardHeight(rowCount: number): number {
+  return CELL / (boardHeight(rowCount) + 2 * MARGIN);
+}
+
 /** Width over height of the board, so the view can size the board's cell to it (see `PlayShell` `boardAspect`). */
 export function sequenceBoardAspect(fieldsPerRow: number, rowCount: number): number {
   return (boardWidth(fieldsPerRow) + 2 * MARGIN) / (boardHeight(rowCount) + 2 * MARGIN);

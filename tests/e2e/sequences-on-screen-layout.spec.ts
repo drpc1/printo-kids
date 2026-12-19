@@ -82,9 +82,7 @@ async function expectFits(page: Page): Promise<void> {
   expect(panel.panel, "the panel differs from the page").not.toBe(panel.page);
 
   const board = await box(view.locator("svg[data-card-key]"));
-  const tools = await Promise.all(
-    (await view.locator('[data-palette] button:not([aria-label="Sprawdź"])').all()).map(box),
-  );
+  const tools = await Promise.all((await view.locator("[data-palette] button:visible").all()).map(box));
   const check = await box(view.getByRole("button", { name: "Sprawdź" }));
   const exit = await box(view.getByRole("button", { name: "Wyjdź" }));
   const given = await box(view.locator("[data-given-field]").first());
@@ -100,6 +98,13 @@ async function expectFits(page: Page): Promise<void> {
   for (const [name, part] of parts) {
     expect(inside(part, width, height), `${label}: ${name} inside the window`).toBe(true);
   }
+  // The board takes the screen: as wide as the window in portrait, as tall as it sideways (a tiny board slipped through
+  // once, 2026-12-19), and its fields are not much smaller than the palette's buttons.
+  expect(
+    Math.max(board.width / (width - 12), board.height / (height - 12)),
+    `${label}: board fills the screen`,
+  ).toBeGreaterThan(0.9);
+  expect(given.width, `${label}: a field is close to a button`).toBeGreaterThanOrEqual(0.75 * tools[0].width);
   for (const [i, tool] of tools.entries()) {
     expect(tool.width, `${label}: button ${i} width`).toBeGreaterThanOrEqual(MIN_BUTTON - 0.5);
     expect(tool.height, `${label}: button ${i} height`).toBeGreaterThanOrEqual(MIN_BUTTON - 0.5);

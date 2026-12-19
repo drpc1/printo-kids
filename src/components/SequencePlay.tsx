@@ -1,6 +1,5 @@
 import { useState, type CSSProperties, type KeyboardEvent } from "react";
 import { Check, Eraser } from "lucide-react";
-import { useViewportSize } from "@/hooks/useViewportSize";
 import { PaletteButton, RoundButton } from "@/components/PlayControls";
 import { GAME_KEYS, PlayShell } from "@/components/PlayShell";
 import {
@@ -8,6 +7,7 @@ import {
   SEQUENCE_SHAPE_NAMES,
   SequencePlayBoard,
   sequenceBoardAspect,
+  sequenceFieldPerBoardHeight,
   sequenceFieldPerBoardWidth,
 } from "@/components/SequencePlayBoard";
 import { SequenceShapeGlyph } from "@/components/SequenceShapeGlyph";
@@ -26,7 +26,6 @@ import {
   type SequencePlayTool,
 } from "@/lib/sequence/play";
 import { SEQUENCE_SHEET } from "@/lib/sequence/sheet";
-import { portraitButtonSize, wideLayout } from "@/lib/sequence/wide";
 import { cn } from "@/lib/utils";
 
 /** Font size of a number in its 100-unit palette button, so it reads like the numbers on the board. */
@@ -58,7 +57,6 @@ export function SequencePlay({
     card === null ? null : startPlay(card, Math.random),
   );
   const [shownKey, setShownKey] = useState(card?.key ?? null);
-  const viewport = useViewportSize();
 
   // A new card (Nowa karta, or the page's card changed) starts a new game.
   if ((card?.key ?? null) !== shownKey) {
@@ -90,25 +88,17 @@ export function SequencePlay({
   const playState = state;
   const palette = sequencePalette(playCard);
   const numbers = playState.numbers;
-  // A palette button is as large as a field of the board (at least 44 px), so answers and fields feel alike and both
-  // can be tapped. Sideways the panel stands next to the board, as many buttons wide as its rows need in the height of
-  // the screen (shapes, numbers, the eraser and ✓ of two slots), and the board takes the rest of the width.
-  const fieldShare = sequenceFieldPerBoardWidth(playCard.fieldsPerRow);
-  const wide = wideLayout(
-    palette.length + numbers.length + 3,
-    sequenceBoardAspect(playCard.fieldsPerRow, playCard.rows.length),
-    fieldShare,
-    viewport.width,
-    viewport.height,
-  );
-  const portraitButton = portraitButtonSize(
-    palette.length + numbers.length + 1,
-    sequenceBoardAspect(playCard.fieldsPerRow, playCard.rows.length),
-    fieldShare,
-    viewport.width,
-    viewport.height,
-  );
-  const boardAspect = wide.aspect;
+  // A palette button is about as large as a field of the board (but 44 px at least), so answers and fields look alike
+  // and both can be tapped. The sizes are CSS of the window, so they always agree with the layout: in portrait a field
+  // is its share of the screen's width (the buttons at most 56 px and as many as fit in a row up to eight); sideways the
+  // board is as tall as the screen, a field is its share of that height, and the palette fills columns from the top.
+  const fieldW = sequenceFieldPerBoardWidth(playCard.fieldsPerRow);
+  const fieldH = sequenceFieldPerBoardHeight(playCard.rows.length);
+  const tools = Math.min(palette.length + numbers.length + 1, 8);
+  const sizes = {
+    "--button": `clamp(44px, min(calc(${fieldW} * (100vw - 12px)), calc((100vw - 36px - ${tools - 1} * 8px) / ${tools})), 56px)`,
+    "--wide-button": `clamp(44px, min(calc(${fieldH} * (100dvh - 12px)), calc(${fieldW} * (100vw - 360px))), 80px)`,
+  } as CSSProperties;
   const buttonSize = cn("size-(--button) play-wide:size-(--wide-button)");
 
   function checkButton(className: string): React.ReactNode {
@@ -123,6 +113,23 @@ export function SequencePlay({
       >
         <Check aria-hidden className={cn("size-1/2")} />
       </RoundButton>
+    );
+  }
+
+  function eraserButton(className: string): React.ReactNode {
+    return (
+      <PaletteButton
+        label="Gumka"
+        className={cn(buttonSize, className)}
+        active={playState.tool === "eraser"}
+        used={false}
+        disabled={playState.solved}
+        onPress={() => {
+          handleTool("eraser");
+        }}
+      >
+        <Eraser aria-hidden className={cn("text-foreground size-3/5")} />
+      </PaletteButton>
     );
   }
 
@@ -159,7 +166,7 @@ export function SequencePlay({
       onClose={onClose}
       onNext={onNewCard}
       onGameKey={handleKeyDown}
-      boardAspect={boardAspect}
+      boardAspect={sequenceBoardAspect(playCard.fieldsPerRow, playCard.rows.length)}
       controlsBeside
       board={
         <SequencePlayBoard
@@ -172,21 +179,15 @@ export function SequencePlay({
         />
       }
       controls={
-        <div
-          style={
-            {
-              "--button": `${portraitButton}px`,
-              "--wide-button": `${wide.button}px`,
-              "--wide-width": `${wide.panelWidth}px`,
-            } as CSSProperties
-          }
-          className={cn("play-wide:w-(--wide-width) flex flex-col items-center gap-2")}
-        >
+        <div style={sizes} className={cn("flex max-h-full flex-col items-center gap-2")}>
           {/* The palette stands on its own panel, so the answers are told apart from the board (decision 2026-12-19);
-              `p-3` is PANEL_PADDING in `src/lib/sequence/wide.ts`. */}
+              sideways it fills columns from the top, as many rows as the height takes, and ✓ stands under it. */}
           <div
             data-palette=""
-            className={cn("bg-muted play-wide:w-full flex max-w-full flex-wrap justify-center gap-2 rounded-3xl p-3")}
+            className={cn(
+              "bg-muted flex max-w-full flex-wrap justify-center gap-2 rounded-3xl p-3",
+              "play-wide:grid play-wide:grid-flow-col play-wide:auto-cols-max play-wide:grid-rows-[repeat(auto-fill,var(--wide-button))] play-wide:max-h-[calc(100dvh_-_104px)]",
+            )}
           >
             {palette.map((shape, index) => (
               <PaletteButton
@@ -243,25 +244,18 @@ export function SequencePlay({
                 </svg>
               </PaletteButton>
             ))}
-            <PaletteButton
-              label="Gumka"
-              className={buttonSize}
-              active={playState.tool === "eraser"}
-              used={false}
-              disabled={playState.solved}
-              onPress={() => {
-                handleTool("eraser");
-              }}
-            >
-              <Eraser aria-hidden className={cn("text-foreground size-3/5")} />
-            </PaletteButton>
-            {/* A phone on its side has no room for ✓ under the palette rows, so on a wide screen ✓ takes the next
-                place of the block; the one under the controls is hidden there. */}
-            {checkButton(cn("hidden play-wide:flex play-wide:size-14"))}
+            {eraserButton(cn("play-wide:hidden"))}
           </div>
         </div>
       }
-      action={checkButton(cn("play-wide:hidden"))}
+      action={
+        // Sideways the palette fills columns from the top; the eraser is a tool, not an answer, so it stands next to ✓ (and
+        // leaves with it when the card is solved). The palette leaves 80 px under it for this row and "Nowa karta".
+        <div style={sizes} className={cn("flex items-center gap-3")}>
+          {eraserButton(cn("play-wide:flex hidden"))}
+          {checkButton(cn("play-wide:size-14"))}
+        </div>
+      }
     />
   );
 }
