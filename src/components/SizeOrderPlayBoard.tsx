@@ -37,6 +37,10 @@ const DIRECTION_GAP = 2;
 const STRIP_GAP = 1.5;
 /** The hand of the start hint, in board units: it glides over the first row from one picture to the next. */
 const HAND = 24;
+const HAND_X = CELL / 2 - HAND * 0.35;
+const HAND_Y = CELL - PAD - HAND * 0.9;
+/** The white body under the hand's outline, in icon units: wider than a finger (4), so no gap is left. */
+const HAND_BODY_STROKE = 4.4;
 /** The dots of the strip from its left edge (board units). */
 const DIRECTION_DOTS = DIRECTION_RADII.map((radius, index) => ({
   radius,
@@ -92,15 +96,18 @@ function DragHint() {
   return (
     <g data-drag-hint="" aria-hidden="true" pointerEvents="none" color="var(--foreground)">
       <g style={style} className={cn("animate-[play-hint_2.8s_ease-in-out_infinite] motion-reduce:animate-none")}>
+        {/* The icon's fingers are open paths, so a fill leaves gaps the picture shows through. A thick white stroke under
+            the outline closes them: the hand is solid white. */}
         <Pointer
-          x={CELL / 2 - HAND * 0.35}
-          y={CELL - PAD - HAND * 0.9}
+          x={HAND_X}
+          y={HAND_Y}
           width={HAND}
           height={HAND}
-          fill="var(--background)"
-          stroke="currentColor"
-          strokeWidth={1.4}
+          fill="var(--card)"
+          stroke="var(--card)"
+          strokeWidth={HAND_BODY_STROKE}
         />
+        <Pointer x={HAND_X} y={HAND_Y} width={HAND} height={HAND} fill="none" stroke="currentColor" strokeWidth={1.4} />
       </g>
     </g>
   );
