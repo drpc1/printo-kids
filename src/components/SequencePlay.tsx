@@ -8,6 +8,7 @@ import {
   SEQUENCE_SHAPE_NAMES,
   SequencePlayBoard,
   sequenceBoardAspect,
+  sequenceFieldPerBoardWidth,
 } from "@/components/SequencePlayBoard";
 import { SequenceShapeGlyph } from "@/components/SequenceShapeGlyph";
 import { sequenceShapeInk } from "@/lib/sequence/colors";
@@ -25,7 +26,7 @@ import {
   type SequencePlayTool,
 } from "@/lib/sequence/play";
 import { SEQUENCE_SHEET } from "@/lib/sequence/sheet";
-import { wideBoardAspect, wideColumns, widePanelBlockWidth } from "@/lib/sequence/wide";
+import { portraitButtonSize, wideLayout } from "@/lib/sequence/wide";
 import { cn } from "@/lib/utils";
 
 /** Font size of a number in its 100-unit palette button, so it reads like the numbers on the board. */
@@ -89,18 +90,26 @@ export function SequencePlay({
   const playState = state;
   const palette = sequencePalette(playCard);
   const numbers = playState.numbers;
-  // Shapes, numbers and the eraser are one block; its buttons are sized as if at most eight stood in a row.
-  const tools = Math.min(palette.length + numbers.length + 1, 8);
-  // Sideways the panel stands next to the board, as many buttons wide as its rows need in the height of the screen
-  // (shapes, numbers, the eraser and ✓), and the board takes the rest of the width.
-  const wideColumnCount = wideColumns(palette.length + numbers.length + 2, viewport.height);
-  const widePanelWidth = widePanelBlockWidth(wideColumnCount, viewport.height);
-  const boardAspect = wideBoardAspect(
+  // A palette button is as large as a field of the board (at least 44 px), so answers and fields feel alike and both
+  // can be tapped. Sideways the panel stands next to the board, as many buttons wide as its rows need in the height of
+  // the screen (shapes, numbers, the eraser and ✓ of two slots), and the board takes the rest of the width.
+  const fieldShare = sequenceFieldPerBoardWidth(playCard.fieldsPerRow);
+  const wide = wideLayout(
+    palette.length + numbers.length + 3,
     sequenceBoardAspect(playCard.fieldsPerRow, playCard.rows.length),
-    widePanelWidth,
+    fieldShare,
     viewport.width,
     viewport.height,
   );
+  const portraitButton = portraitButtonSize(
+    palette.length + numbers.length + 1,
+    sequenceBoardAspect(playCard.fieldsPerRow, playCard.rows.length),
+    fieldShare,
+    viewport.width,
+    viewport.height,
+  );
+  const boardAspect = wide.aspect;
+  const buttonSize = cn("size-(--button) play-wide:size-(--wide-button)");
 
   function checkButton(className: string): React.ReactNode {
     return (
@@ -164,7 +173,13 @@ export function SequencePlay({
       }
       controls={
         <div
-          style={{ "--tools": tools, "--wide-width": `${widePanelWidth}px` } as CSSProperties}
+          style={
+            {
+              "--button": `${portraitButton}px`,
+              "--wide-button": `${wide.button}px`,
+              "--wide-width": `${wide.panelWidth}px`,
+            } as CSSProperties
+          }
           className={cn("play-wide:w-(--wide-width) flex flex-col items-center gap-2")}
         >
           {/* The palette stands on its own panel, so the answers are told apart from the board (decision 2026-12-19);
@@ -176,6 +191,7 @@ export function SequencePlay({
             {palette.map((shape, index) => (
               <PaletteButton
                 key={shape}
+                className={buttonSize}
                 label={SEQUENCE_SHAPE_NAMES[shape]}
                 symbol={index}
                 active={playState.tool === shape}
@@ -201,6 +217,7 @@ export function SequencePlay({
             {numbers.map((value) => (
               <PaletteButton
                 key={value}
+                className={buttonSize}
                 label={String(value)}
                 symbol={palette.length + numbers.indexOf(value)}
                 active={playState.tool === value}
@@ -228,6 +245,7 @@ export function SequencePlay({
             ))}
             <PaletteButton
               label="Gumka"
+              className={buttonSize}
               active={playState.tool === "eraser"}
               used={false}
               disabled={playState.solved}
