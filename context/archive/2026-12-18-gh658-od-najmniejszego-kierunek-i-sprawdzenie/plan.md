@@ -218,32 +218,32 @@ Jedna animacja CSS na jednym elemencie, bez pętli w JS; znika po pierwszym doty
 
 #### Manual
 
-- [ ] 1.4 W grze ✓ jest szary na starcie i aktywny po przesunięciu jednego obrazka w jednym rzędzie
-- [ ] 1.5 Sprawdzenie po jednym ruchu wskazuje złe rzędy, w tym nietknięte
+- [x] 1.4 W grze ✓ jest szary na starcie i aktywny po przesunięciu jednego obrazka w jednym rzędzie
+- [x] 1.5 Sprawdzenie po jednym ruchu wskazuje złe rzędy, w tym nietknięte
 
 ### Phase 2: Znak kierunku przy rzędach
 
 #### Automated
 
-- [x] 2.1 Układ widoku: `npx playwright test size-order-on-screen-layout` — 7807969b
-- [x] 2.2 Lint i typy: `npm run lint` i `npx astro check` — 7807969b
+- [x] 2.1 Układ widoku: `npx playwright test size-order-on-screen-layout` — 9cad7e82
+- [x] 2.2 Lint i typy: `npm run lint` i `npx astro check` — 9cad7e82
 
 #### Manual
 
-- [ ] 2.3 Znak jest czytelny przy każdym poziomie na telefonie w pionie i w poziomie
-- [ ] 2.4 Znak nie wygląda jak obrazek do przeciągnięcia
+- [x] 2.3 Znak jest czytelny przy każdym poziomie na telefonie w pionie i w poziomie
+- [x] 2.4 Znak nie wygląda jak obrazek do przeciągnięcia
 
 ### Phase 3: Animowana dłoń na starcie
 
 #### Automated
 
-- [x] 3.1 Lint i typy: `npm run lint` i `npx astro check` — 7ef0a33c
-- [x] 3.2 Dependency rules: `npm run depcruise` — 7ef0a33c
+- [x] 3.1 Lint i typy: `npm run lint` i `npx astro check` — 4844e8ca
+- [x] 3.2 Dependency rules: `npm run depcruise` — 4844e8ca
 
 #### Manual
 
-- [ ] 3.3 Dłoń widać od pierwszej sekundy, znika po dotyku i nie zasłania obrazków do przeciągnięcia
-- [ ] 3.4 Przy ograniczonym ruchu w systemie dłoń nie jest animowana
+- [x] 3.3 Dłoń widać od pierwszej sekundy, znika po dotyku i nie zasłania obrazków do przeciągnięcia
+- [x] 3.4 Przy ograniczonym ruchu w systemie dłoń nie jest animowana
 
 ### Phase 4: Testy e2e i dokumentacja
 
@@ -254,4 +254,4 @@ Jedna animacja CSS na jednym elemencie, bez pętli w JS; znika po pierwszym doty
 
 #### Manual
 
-- [ ] 4.3 Gra „Od najmniejszego” na telefonie: dziecko bez wyjaśnień przeciąga i układa od najmniejszego
+- [x] 4.3 Gra „Od najmniejszego” na telefonie: dziecko bez wyjaśnień przeciąga i układa od najmniejszego

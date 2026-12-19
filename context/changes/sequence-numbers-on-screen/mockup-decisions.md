@@ -21,4 +21,4 @@ Wariant wybrany 2026-12-18: **B, liczby w palecie** (makieta `mockup.mts`, waria
 
 - `src/lib/sequence/play.ts`, `src/components/SequencePlay.tsx`, testy `play.test.ts`.
 - PRD US-47 (kryterium o palecie), słownik („Pasek liczb” → „Liczby w palecie”), wiersz „Paleta” w słowniku.
-- `mockup.mts` i `public/mockup-sequence-numbers.html` usunąć przed wydaniem na `prod` (strona tymczasowa).
+- `mockup.mts` i `public/mockup-sequence-numbers.html` usunięte 2026-12-19, przed wydaniem na `prod`.

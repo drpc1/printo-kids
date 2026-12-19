@@ -1,11 +1,11 @@
-import { useMemo, useState, type ReactNode } from "react";
+import { useCallback, useMemo, useState, type ReactNode } from "react";
 import { Arrow, CentredText, Flag, Picture, StartMarker } from "@/components/CodingDrawings";
 import { WrongCellMark } from "@/components/WrongCellMark";
 import { useElementSize, type ElementSize } from "@/hooks/useElementSize";
-import type { WalkReplay } from "@/hooks/useWalkReplay";
+import { useGridPathPointer } from "@/hooks/useGridPathPointer";
 import { codingKey, type Cell, type CodingCard } from "@/lib/coding/card";
 import { codingLevelById, type CodingLevel } from "@/lib/coding/levels";
-import { codingAnswer, isGivenField, type CodingPlayState } from "@/lib/coding/play";
+import { codingAnswer, doneFields, isGivenField, routeTarget, tapRoute, type CodingPlayState } from "@/lib/coding/play";
 import { cn } from "@/lib/utils";
 
 /**
@@ -24,28 +24,36 @@ const CHARACTER_SHARE = 0.88;
 const START_CIRCLE_SHARE = 0.36;
 const START_CIRCLE_STROKE = 0.5;
 const START_TEXT_SIZE = 2.2;
-/** The ring around the picked picture (Wykonaj). */
-const RING_SHARE = 0.44;
-const RING_STROKE = 1.1;
-/** The character's walk after a check: a thick, see-through line through the centres of its cells. */
-const WALK_WIDTH = 2.4;
-const WALK_OPACITY = 0.6;
+/** The child's route (Wykonaj): a thick, see-through line through the centres of its cells. */
+const ROUTE_WIDTH = 2.4;
+const ROUTE_OPACITY = 0.6;
+/** The dot on the end of the route when there is no character to stand there ("Brak"). */
+const ROUTE_END_RADIUS = ROUTE_WIDTH * 0.9;
 
 /**
- * The fields and the grid are sized in screen pixels, by the plan's floors (decision 2026-12-16): a field 44–56 px
- * high, a grid cell at least 24 px (in Zapisz the child does not tap the grid). Fields stand 4 px apart (seven "3 →"
- * fields of 44 px fit one above another on a phone turned sideways), 10 px from the grid, with `MARGIN_PX` around the
- * board for the selection ring; a "3 →" field is `GROUPED_RATIO` times as wide as high (the mockup's sizes). Only a
- * screen too small for the floors gets smaller fields, down to `FIELD_FLOOR_PX`. `CELL_COMFORT_PX` is the grid cell
- * of Poziom 4 on a phone upright in the mockup: while the cell can stay that big the fields keep 56 px, below it the
- * fields and the cell shrink together.
+ * The fields and the grid are sized in screen pixels, by floors per mode (`SIZES`). Zapisz (decision 2026-12-16): a
+ * field 44–56 px high, a grid cell at least 24 px, because the child writes into the fields and does not tap the grid.
+ * Wykonaj: the fields are only read, so they may be 32–40 px high and the grid cell, which the child taps and leads a
+ * finger over, is at least 32 px. Fields stand 4 px apart (seven "3 →" fields of 44 px fit one above another on a phone
+ * turned sideways), 10 px from the grid, with `MARGIN_PX` around the board for the selection ring; a "3 →" field is
+ * `GROUPED_RATIO` times as wide as high (the mockup's sizes). Only a screen too small for the floors gets smaller
+ * fields, down to `FIELD_FLOOR_PX`. `cellComfort` is the grid cell up to which a bigger cell counts for more than
+ * bigger fields: while the cell can stay that big the fields keep their largest size, below it the fields and the cell
+ * shrink together (in Wykonaj the cell comes first).
  */
-const FIELD_MAX_PX = 56;
-const FIELD_MIN_PX = 44;
-const CELL_MIN_PX = 24;
+interface ModeSizes {
+  fieldMax: number;
+  fieldMin: number;
+  cellMin: number;
+  cellComfort: number;
+}
+
+const SIZES: Readonly<Record<CodingCard["mode"], ModeSizes>> = {
+  zapisz: { fieldMax: 56, fieldMin: 44, cellMin: 24, cellComfort: 34 },
+  wykonaj: { fieldMax: 40, fieldMin: 32, cellMin: 32, cellComfort: 48 },
+};
 const FIELD_FLOOR_PX = 28;
 const FIELD_STEP_PX = 0.5;
-const CELL_COMFORT_PX = 34;
 const FIELD_GAP_PX = 4;
 const FIELDS_FROM_GRID_PX = 10;
 const MARGIN_PX = 6;
@@ -81,7 +89,7 @@ interface Arrangement {
   /** Field height and grid cell, px. */
   field: number;
   cell: number;
-  /** The field and the cell keep the floors. */
+  /** The field and the cell keep the floors of the mode. */
   floors: boolean;
   score: number;
 }
@@ -89,11 +97,12 @@ interface Arrangement {
 /**
  * Picks where the fields go in the board's box (px). They stand in rows like text, in one block under the grid (its
  * rows may be wider than the grid) or beside it, with the number of rows and the field size that keep the floors and
- * let the cell and the fields be biggest: the score is the smaller of the cell over `CELL_COMFORT_PX` and the field
- * over `FIELD_MAX_PX`, and a tie goes to the bigger cell. A box too small for the floors takes the best score. Upright the block lands under the grid; on a phone turned sideways the block of
+ * let the cell and the fields be biggest: the score is the smaller of the cell over the mode's comfortable cell and the field
+ * over its largest field, and a tie goes to the bigger cell. A box too small for the floors takes the best score. Upright the block lands under the grid; on a phone turned sideways the block of
  * many fields lands beside it.
  */
-function arrange(level: CodingLevel, count: number, box: ElementSize): Arrangement {
+function arrange(level: CodingLevel, count: number, box: ElementSize, mode: CodingCard["mode"]): Arrangement {
+  const { fieldMax, fieldMin, cellMin, cellComfort } = SIZES[mode];
   const width = box.width - 2 * MARGIN_PX;
   const height = box.height - 2 * MARGIN_PX;
   const ratio = level.grouped ? GROUPED_RATIO : 1;
@@ -105,7 +114,7 @@ function arrange(level: CodingLevel, count: number, box: ElementSize): Arrangeme
         // One row fewer holds as many to a row: the same block, already tried.
         continue;
       }
-      for (let field = FIELD_MAX_PX; field >= FIELD_FLOOR_PX; field -= FIELD_STEP_PX) {
+      for (let field = fieldMax; field >= FIELD_FLOOR_PX; field -= FIELD_STEP_PX) {
         const blockWidth = perRow * field * ratio + (perRow - 1) * FIELD_GAP_PX;
         const blockHeight = rows * field + (rows - 1) * FIELD_GAP_PX;
         const fits = beside ? blockHeight <= height : blockWidth <= width;
@@ -115,8 +124,8 @@ function arrange(level: CodingLevel, count: number, box: ElementSize): Arrangeme
         if (!fits || cell <= 0) {
           continue;
         }
-        const floors = field >= FIELD_MIN_PX && cell >= CELL_MIN_PX;
-        const score = Math.min(cell / CELL_COMFORT_PX, field / FIELD_MAX_PX);
+        const floors = field >= fieldMin && cell >= cellMin;
+        const score = Math.min(cell / cellComfort, field / fieldMax);
         const better =
           best === null ||
           (floors && !best.floors) ||
@@ -136,8 +145,8 @@ function arrange(level: CodingLevel, count: number, box: ElementSize): Arrangeme
  * are counted from the arrangement in pixels. The SVG fits the view box into the box (`meet`), so on screen a cell is
  * the arranged cell and a field the arranged field.
  */
-function layoutBoard(level: CodingLevel, count: number, box: ElementSize): BoardLayout {
-  const { beside, rows, perRow, field, cell } = arrange(level, count, box);
+function layoutBoard(level: CodingLevel, count: number, box: ElementSize, mode: CodingCard["mode"]): BoardLayout {
+  const { beside, rows, perRow, field, cell } = arrange(level, count, box, mode);
   const fieldWidth = field * (level.grouped ? GROUPED_RATIO : 1);
   const gridWidth = level.cols * cell;
   const gridHeight = level.rows * cell;
@@ -169,6 +178,15 @@ function layoutBoard(level: CodingLevel, count: number, box: ElementSize): Board
     (contentHeight + 2 * MARGIN_PX) * px,
   ].join(" ");
   return { px, fields, viewBox };
+}
+
+function sameCell(a: Cell, b: Cell): boolean {
+  return a[0] === b[0] && a[1] === b[1];
+}
+
+/** The cell of a grid index (`row * cols + col`). */
+function cellOf(index: number, cols: number): Cell {
+  return [index % cols, Math.floor(index / cols)];
 }
 
 function centre(cell: Cell): { x: number; y: number } {
@@ -222,61 +240,96 @@ function BoardGrid({ card, level }: { card: CodingCard; level: CodingLevel }) {
  * "Start" circle without one), the flag (Zapisz) or the three pictures (Wykonaj), and the fields under the grid like
  * the answer boxes on paper. Example fields (and every field in Wykonaj) are grey and given; an empty part of a field
  * has a dashed frame; the selected field has a ring in the accent colour. The board lays itself out in the box the
- * game view gives it (measured): the fields at least 44 px and the grid cell as big as the rest of the box allows, with
- * the fields under the grid on a phone upright and mostly beside it on a phone turned sideways.
+ * game view gives it (measured), by the floors of the mode (`SIZES`): the grid cell as big as the rest of the box
+ * allows, with the fields under the grid on a phone upright and mostly beside it on a phone turned sideways.
  *
- * After a Wykonaj check the character walks the check's cells step by step (`replay`, see `useWalkReplay`): it stands
- * on the last cell shown and the cells it walked are joined by a thick line in the accent colour; the wrong picture has
- * the burgundy frame. A Zapisz check does not move the character: every field unlike the card's command has the burgundy
- * frame at once (`state.wrong`) and the first of them is selected. The right way is never shown. While the character
- * walks the fields and pictures take no taps. The board has no text to read but "Start" without a character, which is
- * part of the card.
+ * Zapisz: a check does not move the character: every field unlike the card's command has the burgundy frame at once
+ * (`state.wrong`) and the first of them is selected. The right way is never shown.
  *
- * Each field and picture is a button for assistive technology and carries data attributes for the end-to-end tests;
- * `data-answer` on the board is the card's commands, which the view never shows; `data-grid` is the grid's frame.
+ * Wykonaj: the child leads the route over the grid (droga dziecka, `state.route`) by taps and with a finger
+ * (`useGridPathPointer`; `routeTarget` and `tapRoute` are the rules). The character stands on the end of the route and
+ * goes on with it; the cells of the route are joined by a thick, see-through line in the accent colour. Without a
+ * character ("Brak") the "Start" circle stays on the start and only the line, with a dot on its end, moves. The fields
+ * are only read: the first `doneFields` of them are lit (ink colour), the rest grey, whatever the route is. After a
+ * wrong check the first cell off the card's path has the burgundy frame and the route from it on is burgundy (zła
+ * droga); the right way is never shown. The board has no text to read but "Start" without a character, which is part
+ * of the card.
+ *
+ * Each field, and in Wykonaj each cell, is a button for assistive technology and carries data attributes for the
+ * end-to-end tests; `data-answer` on the board is the card's commands, which the view never shows; `data-grid` is the
+ * grid's frame; `data-route` is the line of the route.
  */
 export function CodingPlayBoard({
   card,
   state,
-  replay,
   characterSrc,
   onField,
-  onPicture,
+  onCell,
 }: {
   card: CodingCard;
   state: CodingPlayState;
-  /** How much of the check's walk is seen. */
-  replay: WalkReplay;
   /** The character in the start cell; `null` for "Brak" (the "Start" circle). */
   characterSrc: string | null;
   onField: (index: number) => void;
-  onPicture: (index: number) => void;
+  /** A tap on a cell (or a finger leading the route onto it); Wykonaj only. */
+  onCell: (cell: Cell) => void;
 }) {
   const level = codingLevelById(card.level);
+  const follows = card.mode === "wykonaj";
+  const { cols, rows } = level;
   const [element, setElement] = useState<SVGSVGElement | null>(null);
   const measured = useElementSize(element);
   const box = measured === null || measured.width <= 0 || measured.height <= 0 ? FALLBACK_BOX : measured;
   const count = state.fields.length;
-  const layout = useMemo(() => layoutBoard(level, count, box), [level, count, box]);
+  const layout = useMemo(() => layoutBoard(level, count, box, card.mode), [level, count, box, card.mode]);
   const { px } = layout;
   const grid = useMemo(() => <BoardGrid card={card} level={level} />, [card, level]);
-  const check = state.check;
-  const { shown, walking, done } = replay;
-  const walked = check === null ? [card.start] : check.cells.slice(0, shown + 1);
-  const walker = walked[walked.length - 1];
-  const wrongPick = done && check?.mode === "wykonaj" ? check.wrongPick : null;
+  const { svgRef, svgProps, clickCell } = useGridPathPointer({
+    cols,
+    rows,
+    unit: CELL,
+    disabled: !follows || state.solved,
+    target: (point) => {
+      const cell = routeTarget(state, card, point);
+      return cell === null ? null : cell[1] * cols + cell[0];
+    },
+    leads: (index) => {
+      const cell = cellOf(index, cols);
+      return state.route.some((visited) => sameCell(visited, cell)) || tapRoute(state, card, cell) !== state;
+    },
+    onCell: (index) => {
+      onCell(cellOf(index, cols));
+    },
+  });
+  const attach = useCallback(
+    (node: SVGSVGElement | null) => {
+      svgRef.current = node;
+      setElement(node);
+    },
+    [svgRef],
+  );
+  const route = state.route;
+  const routeEnd = route[route.length - 1];
+  // The wrong cell is never the start, so the line up to it keeps at least the start and the tail starts one cell back.
+  const { wrongFrom } = state;
+  const wrongAt = wrongFrom === null ? -1 : route.findIndex((cell) => sameCell(cell, wrongFrom));
+  const goodCells = wrongAt > 0 ? route.slice(0, wrongAt) : route;
+  const tailCells = wrongAt > 0 ? route.slice(wrongAt - 1) : [];
+  const walker = characterSrc === null ? card.start : routeEnd;
   const walkerCentre = centre(walker);
   const goalCentre = centre(card.goal);
+  const done = doneFields(state, card);
 
   return (
     <svg
-      ref={setElement}
+      ref={attach}
       viewBox={layout.viewBox}
       role="group"
       aria-label="Karta"
       data-card-key={codingKey(card)}
       data-answer={codingAnswer(card)}
-      className={cn("absolute inset-0 size-full overflow-visible")}
+      {...(follows ? svgProps : {})}
+      className={cn("absolute inset-0 size-full overflow-visible", follows && "cursor-pointer touch-none")}
     >
       {grid}
       <g pointerEvents="none">
@@ -303,41 +356,31 @@ export function CodingPlayBoard({
           );
         })}
       </g>
-      {walked.length > 1 ? (
+      {route.length > 1 ? (
         <g
-          data-walk=""
           fill="none"
-          strokeWidth={WALK_WIDTH}
+          strokeWidth={ROUTE_WIDTH}
           strokeLinecap="round"
           strokeLinejoin="round"
-          strokeOpacity={WALK_OPACITY}
+          strokeOpacity={ROUTE_OPACITY}
           pointerEvents="none"
         >
-          <polyline points={points(walked)} stroke="var(--primary)" />
+          {goodCells.length > 1 ? <polyline data-route="" points={points(goodCells)} stroke="var(--primary)" /> : null}
+          {tailCells.length > 1 ? (
+            <polyline data-wrong-tail="" points={points(tailCells)} stroke="var(--destructive)" />
+          ) : null}
         </g>
       ) : null}
-      {card.targets.map((target, index) => {
-        if (state.pick !== index) {
-          return null;
-        }
-        const { x, y } = centre(target.cell);
-        return index === wrongPick ? (
-          <WrongCellMark key={index} x={target.cell[0] * CELL} y={target.cell[1] * CELL} side={CELL} />
-        ) : (
-          <circle
-            key={index}
-            data-ring=""
-            cx={x}
-            cy={y}
-            r={CELL * RING_SHARE}
-            fill="none"
-            stroke="var(--primary)"
-            strokeWidth={RING_STROKE}
-            pointerEvents="none"
-            className={cn("animate-[play-fade-in_0.15s_ease-out] motion-reduce:animate-none")}
-          />
-        );
-      })}
+      {route.length > 1 && characterSrc === null ? (
+        <circle
+          data-route-end=""
+          cx={centre(routeEnd).x}
+          cy={centre(routeEnd).y}
+          r={ROUTE_END_RADIUS}
+          fill={tailCells.length > 0 ? "var(--destructive)" : "var(--primary)"}
+          pointerEvents="none"
+        />
+      ) : null}
       <g data-walker="" data-cell={`${walker[0]},${walker[1]}`} pointerEvents="none">
         <StartMarker
           x={walkerCentre.x}
@@ -349,13 +392,43 @@ export function CodingPlayBoard({
           circleStroke={START_CIRCLE_STROKE}
         />
       </g>
+      {follows && state.wrongFrom !== null ? (
+        <WrongCellMark x={state.wrongFrom[0] * CELL} y={state.wrongFrom[1] * CELL} side={CELL} />
+      ) : null}
+      {follows
+        ? card.blocked.flatMap((blockedRow, r) =>
+            blockedRow.map((blocked, c) => {
+              const cell: Cell = [c, r];
+              const onRoute = route.some((visited) => sameCell(visited, cell));
+              return (
+                <g
+                  key={`${r}-${c}`}
+                  role="button"
+                  aria-label={`Rząd ${r + 1}, kolumna ${c + 1}`}
+                  aria-pressed={onRoute}
+                  aria-disabled={blocked || undefined}
+                  data-cell={`${c},${r}`}
+                  data-on-route={onRoute || undefined}
+                  data-wrong-from={(state.wrongFrom !== null && sameCell(state.wrongFrom, cell)) || undefined}
+                  onClick={(event) => {
+                    clickCell(event, r * cols + c);
+                  }}
+                >
+                  <rect x={c * CELL} y={r * CELL} width={CELL} height={CELL} fill="transparent" />
+                </g>
+              );
+            }),
+          )
+        : null}
       {state.fields.map((field, index) => {
         const place = layout.fields[index];
         const given = isGivenField(card, index);
-        // A wrong check selects the first wrong field at once; the selection stays hidden while the character walks.
-        const selected = !walking && state.selected === index;
+        // A wrong check selects the first wrong field at once.
+        const selected = state.selected === index;
         const wrong = state.wrong.includes(index);
-        const ink = given ? "var(--muted-foreground)" : "var(--foreground)";
+        // Wykonaj: a field the route has done is lit; the others are grey like given fields on paper.
+        const lit = follows && index < done;
+        const ink = given && !lit ? "var(--muted-foreground)" : "var(--foreground)";
         const side = place.height;
         const midY = place.y + side / 2;
         const slot = (cx: number): ReactNode => (
@@ -378,7 +451,8 @@ export function CodingPlayBoard({
             role="button"
             aria-label={`Pole ${index + 1}`}
             aria-pressed={selected}
-            aria-disabled={given || walking || undefined}
+            aria-disabled={given || undefined}
+            data-done={lit || undefined}
             data-field={index}
             data-given={given || undefined}
             data-selected={selected || undefined}
@@ -388,7 +462,15 @@ export function CodingPlayBoard({
             onClick={() => {
               onField(index);
             }}
-            className={cn(!given && !walking && "cursor-pointer")}
+            onPointerDown={
+              follows
+                ? (event) => {
+                    // The fields are only read: a touch on one is not a tap on the grid.
+                    event.stopPropagation();
+                  }
+                : undefined
+            }
+            className={cn(!given && "cursor-pointer")}
           >
             {selected ? (
               <rect
@@ -410,8 +492,8 @@ export function CodingPlayBoard({
               width={place.width}
               height={side}
               rx={FIELD_RADIUS_PX * px}
-              fill={given ? "var(--muted)" : "var(--card)"}
-              stroke={given ? "var(--muted-foreground)" : "var(--foreground)"}
+              fill={given && !lit ? "var(--muted)" : "var(--card)"}
+              stroke={given && !lit ? "var(--muted-foreground)" : "var(--foreground)"}
               strokeWidth={FIELD_STROKE_PX * px}
             />
             <g pointerEvents="none">
@@ -452,25 +534,6 @@ export function CodingPlayBoard({
           </g>
         );
       })}
-      {card.targets.map((target, index) => (
-        <g
-          key={target.kind}
-          role="button"
-          aria-label={`Obrazek ${index + 1}`}
-          aria-pressed={state.pick === index}
-          data-target={index}
-          data-cell={`${target.cell[0]},${target.cell[1]}`}
-          data-picked={state.pick === index || undefined}
-          data-wrong={wrongPick === index || undefined}
-          aria-disabled={walking || undefined}
-          onClick={() => {
-            onPicture(index);
-          }}
-          className={cn(!walking && "cursor-pointer")}
-        >
-          <rect x={target.cell[0] * CELL} y={target.cell[1] * CELL} width={CELL} height={CELL} fill="transparent" />
-        </g>
-      ))}
     </svg>
   );
 }
