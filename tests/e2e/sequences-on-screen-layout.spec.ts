@@ -1,7 +1,7 @@
 // Provenance: sequences-on-screen (S-64, phase 3; PRD US-47, NFR "Karty na ekranie")
 // The Sekwencje game view on Poziom 4 (eight fields, seven rows, the numbers in the palette) fits every screen without
 // scrolling: the board, the palette with its numbers, ✓ and the back arrow stay inside the window and apart. A palette
-// button and ✓ are at least 56 px; an empty field's tap area is at least as tall and as wide as a field. Runs
+// button is at least 44 px and not larger than a field of the board (answers and fields feel alike), ✓ is at least 56 px; an empty field's tap area is at least as tall and as wide as a field. Runs
 // on every CI project (desktop, phone-360, pixel-7, tablet-768) and, on phone-360, also with the phone turned sideways.
 // The game rules themselves are in sequences-on-screen.spec.ts.
 import { expect, test, type Locator, type Page } from "@playwright/test";
@@ -13,8 +13,9 @@ interface Box {
   height: number;
 }
 
-/** PRD NFR (2026-12-04): 56 px for the palette (shapes and numbers) and ✓. */
-const MIN_TAP = 56;
+/** PRD US-47 (decision 2026-12-19): a palette button (shapes and numbers) is at least 44 px, ✓ at least 56 px. */
+const MIN_BUTTON = 44;
+const MIN_CHECK = 56;
 
 async function box(locator: Locator): Promise<Box> {
   const found = await locator.boundingBox();
@@ -99,10 +100,15 @@ async function expectFits(page: Page): Promise<void> {
   for (const [name, part] of parts) {
     expect(inside(part, width, height), `${label}: ${name} inside the window`).toBe(true);
   }
-  for (const [i, tool] of [...tools, check].entries()) {
-    expect(tool.width, `${label}: button ${i} width`).toBeGreaterThanOrEqual(MIN_TAP - 0.5);
-    expect(tool.height, `${label}: button ${i} height`).toBeGreaterThanOrEqual(MIN_TAP - 0.5);
+  for (const [i, tool] of tools.entries()) {
+    expect(tool.width, `${label}: button ${i} width`).toBeGreaterThanOrEqual(MIN_BUTTON - 0.5);
+    expect(tool.height, `${label}: button ${i} height`).toBeGreaterThanOrEqual(MIN_BUTTON - 0.5);
+    expect(tool.width, `${label}: button ${i} is not larger than a field`).toBeLessThanOrEqual(
+      Math.max(MIN_BUTTON, given.width) + 1,
+    );
   }
+  expect(check.width, `${label}: ✓ width`).toBeGreaterThanOrEqual(MIN_CHECK - 0.5);
+  expect(check.height, `${label}: ✓ height`).toBeGreaterThanOrEqual(MIN_CHECK - 0.5);
   for (const [i, tool] of tools.entries()) {
     expect(overlaps(tool, board), `${label}: tool ${i} over the board`).toBe(false);
     expect(overlaps(tool, check), `${label}: tool ${i} over ✓`).toBe(false);
