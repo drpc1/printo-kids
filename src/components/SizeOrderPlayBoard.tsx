@@ -26,22 +26,27 @@ const ROW_REACH = 0.75;
 /** The size of a picture while it is held. */
 const LIFT_SCALE = 1.12;
 /**
- * The strip left of every row that shows the direction without a word: three dots, growing from the left, on the row's
- * baseline ("from the smallest", as the child reads). It is not a grip and takes no touch.
+ * The strip above the board that shows the direction without a word, once for the whole card: three dots growing from
+ * the left ("from the smallest", as the child reads), centered over the rows. It is not a grip and takes no touch. The
+ * strip lies above the first row, at negative board y, so the rows keep their coordinates.
  */
-const GUTTER = 20;
-const DIRECTION_RADII = [1.5, 2.4, 3.3];
-const DIRECTION_GAP = 1.5;
+const STRIP = 12;
+const DIRECTION_RADII = [2, 3.2, 4.4];
+const DIRECTION_GAP = 2;
+/** The gap between the strip's dots and the first row's frame. */
+const STRIP_GAP = 1.5;
 /** The hand of the start hint, in board units: it glides over the first row from one picture to the next. */
 const HAND = 24;
+/** The dots of the strip from its left edge (board units). */
 const DIRECTION_DOTS = DIRECTION_RADII.map((radius, index) => ({
   radius,
-  cx: 1.5 + DIRECTION_RADII.slice(0, index).reduce((sum, before) => sum + 2 * before + DIRECTION_GAP, 0) + radius,
+  cx: DIRECTION_RADII.slice(0, index).reduce((sum, before) => sum + 2 * before + DIRECTION_GAP, 0) + radius,
 }));
+const DIRECTION_WIDTH = DIRECTION_RADII.reduce((sum, radius) => sum + 2 * radius, 0) + DIRECTION_GAP * 2;
 
 /** Width over height of the board, so the view can size the board's cell to it (see `PlayShell` `boardAspect`). */
 export function sizeOrderBoardAspect(rowCount: number, itemCount: number): number {
-  return (GUTTER + itemCount * CELL + 2 * MARGIN) / (rowCount * CELL + 2 * MARGIN);
+  return (itemCount * CELL + 2 * MARGIN) / (STRIP + rowCount * CELL + 2 * MARGIN);
 }
 
 interface Drag {
@@ -59,10 +64,17 @@ interface Drag {
   readonly outside: boolean;
 }
 
-/** Three dots growing to the right on the row's baseline: the way the pictures are ordered (smallest first). */
-function DirectionMark({ baseline }: { baseline: number }) {
+/** Three dots growing to the right above the first row: the way the pictures are ordered (smallest first). */
+function DirectionMark({ width }: { width: number }) {
+  const baseline = -STRIP_GAP;
   return (
-    <g data-direction-mark="" aria-hidden="true" pointerEvents="none" fill="var(--muted-foreground)">
+    <g
+      data-direction-mark=""
+      aria-hidden="true"
+      pointerEvents="none"
+      fill="var(--muted-foreground)"
+      transform={`translate(${(width - DIRECTION_WIDTH) / 2} 0)`}
+    >
       {DIRECTION_DOTS.map(({ cx, radius }) => (
         <circle key={radius} cx={cx} cy={baseline - radius} r={radius} />
       ))}
@@ -78,13 +90,7 @@ function DirectionMark({ baseline }: { baseline: number }) {
 function DragHint() {
   const style = { "--hint-dx": `${CELL}px`, transformBox: "fill-box", transformOrigin: "center" } as CSSProperties;
   return (
-    <g
-      data-drag-hint=""
-      aria-hidden="true"
-      pointerEvents="none"
-      transform={`translate(${GUTTER} 0)`}
-      color="var(--foreground)"
-    >
+    <g data-drag-hint="" aria-hidden="true" pointerEvents="none" color="var(--foreground)">
       <g style={style} className={cn("animate-[play-hint_2.8s_ease-in-out_infinite] motion-reduce:animate-none")}>
         <Pointer
           x={CELL / 2 - HAND * 0.35}
@@ -221,7 +227,7 @@ export function SizeOrderPlayBoard({
   return (
     <svg
       ref={svgRef}
-      viewBox={`${-MARGIN} ${-MARGIN} ${GUTTER + width + 2 * MARGIN} ${height + 2 * MARGIN}`}
+      viewBox={`${-MARGIN} ${-MARGIN - STRIP} ${width + 2 * MARGIN} ${STRIP + height + 2 * MARGIN}`}
       role="group"
       aria-label="Karta"
       data-card-key={cardKey}
@@ -244,89 +250,87 @@ export function SizeOrderPlayBoard({
         const pictures = [...order].sort((a, b) => Number(a === heldPicture) - Number(b === heldPicture) || a - b);
         return (
           <g key={rowIndex} data-row={rowIndex} data-wrong={wrong.has(rowIndex) || undefined}>
-            <DirectionMark baseline={baseline} />
-            <g transform={`translate(${GUTTER} 0)`}>
+            <rect
+              x={FRAME_STROKE}
+              y={top + FRAME_STROKE}
+              width={width - 2 * FRAME_STROKE}
+              height={CELL - 2 * FRAME_STROKE}
+              rx={3}
+              fill="var(--card)"
+              stroke="var(--border)"
+              strokeWidth={FRAME_STROKE}
+            />
+            {state.cursor?.row === rowIndex ? (
               <rect
-                x={FRAME_STROKE}
-                y={top + FRAME_STROKE}
-                width={width - 2 * FRAME_STROKE}
-                height={CELL - 2 * FRAME_STROKE}
+                data-cursor=""
+                x={state.cursor.col * CELL + 1.5}
+                y={top + 1.5}
+                width={CELL - 3}
+                height={CELL - 3}
                 rx={3}
-                fill="var(--card)"
-                stroke="var(--border)"
-                strokeWidth={FRAME_STROKE}
+                fill="none"
+                stroke="var(--ring)"
+                strokeWidth={1}
+                strokeDasharray="3 2"
+                pointerEvents="none"
               />
-              {state.cursor?.row === rowIndex ? (
-                <rect
-                  data-cursor=""
-                  x={state.cursor.col * CELL + 1.5}
-                  y={top + 1.5}
-                  width={CELL - 3}
-                  height={CELL - 3}
-                  rx={3}
-                  fill="none"
-                  stroke="var(--ring)"
-                  strokeWidth={1}
-                  strokeDasharray="3 2"
-                  pointerEvents="none"
-                />
-              ) : null}
-              {pictures.map((picture) => {
-                const position = order.indexOf(picture);
-                const isHeld = picture === heldPicture;
-                const lifted =
-                  isHeld || (state.cursor?.row === rowIndex && state.cursor.col === position && state.lifted);
-                const slot = shown.indexOf(picture);
-                const shift = isHeld && held !== null ? held.centerX - (picture + 0.5) * CELL : (slot - picture) * CELL;
-                return (
-                  <g
-                    key={picture}
-                    role="button"
-                    aria-label={`Obrazek ${rowIndex + 1}.${position + 1}`}
-                    aria-pressed={lifted}
-                    data-picture-field={`${rowIndex}-${position}`}
-                    data-picture-id={picture}
-                    data-answer={answer[picture]}
-                    data-lifted={lifted || undefined}
-                    onPointerDown={(event) => {
-                      handleDown(event, rowIndex, position);
-                    }}
-                    style={{
-                      transform: `translate(${shift}px, 0px) scale(${lifted ? LIFT_SCALE : 1})`,
-                      transformBox: "fill-box",
-                      transformOrigin: "center",
-                    }}
-                    className={cn(
-                      "cursor-grab transition-transform duration-150 ease-out motion-reduce:transition-none",
-                      isHeld && "cursor-grabbing transition-none",
-                    )}
+            ) : null}
+            {pictures.map((picture) => {
+              const position = order.indexOf(picture);
+              const isHeld = picture === heldPicture;
+              const lifted =
+                isHeld || (state.cursor?.row === rowIndex && state.cursor.col === position && state.lifted);
+              const slot = shown.indexOf(picture);
+              const shift = isHeld && held !== null ? held.centerX - (picture + 0.5) * CELL : (slot - picture) * CELL;
+              return (
+                <g
+                  key={picture}
+                  role="button"
+                  aria-label={`Obrazek ${rowIndex + 1}.${position + 1}`}
+                  aria-pressed={lifted}
+                  data-picture-field={`${rowIndex}-${position}`}
+                  data-picture-id={picture}
+                  data-answer={answer[picture]}
+                  data-lifted={lifted || undefined}
+                  onPointerDown={(event) => {
+                    handleDown(event, rowIndex, position);
+                  }}
+                  style={{
+                    transform: `translate(${shift}px, 0px) scale(${lifted ? LIFT_SCALE : 1})`,
+                    transformBox: "fill-box",
+                    transformOrigin: "center",
+                  }}
+                  className={cn(
+                    "cursor-grab transition-transform duration-150 ease-out motion-reduce:transition-none",
+                    isHeld && "cursor-grabbing transition-none",
+                  )}
+                >
+                  {/* A nested SVG keeps a drawing's empty margin inside its cell: the grip is exactly the cell. */}
+                  <svg
+                    x={picture * CELL}
+                    y={top}
+                    width={CELL}
+                    height={CELL}
+                    viewBox={`${picture * CELL} ${top} ${CELL} ${CELL}`}
                   >
-                    {/* A nested SVG keeps a drawing's empty margin inside its cell: the grip is exactly the cell. */}
-                    <svg
-                      x={picture * CELL}
-                      y={top}
-                      width={CELL}
-                      height={CELL}
-                      viewBox={`${picture * CELL} ${top} ${CELL} ${CELL}`}
-                    >
-                      <rect x={picture * CELL} y={top} width={CELL} height={CELL} fill="transparent" />
-                      <SizeOrderRowPicture
-                        picture={row.picture}
-                        cx={(picture + 0.5) * CELL}
-                        baseline={baseline}
-                        height={row.heights[picture] * rowTallest}
-                        ink={ink}
-                        colors={colors}
-                      />
-                    </svg>
-                  </g>
-                );
-              })}
-              {wrong.has(rowIndex) ? <WrongRowMark x={0} y={top} width={width} height={CELL} /> : null}
-            </g>
+                    <rect x={picture * CELL} y={top} width={CELL} height={CELL} fill="transparent" />
+                    <SizeOrderRowPicture
+                      picture={row.picture}
+                      cx={(picture + 0.5) * CELL}
+                      baseline={baseline}
+                      height={row.heights[picture] * rowTallest}
+                      ink={ink}
+                      colors={colors}
+                    />
+                  </svg>
+                </g>
+              );
+            })}
+            {wrong.has(rowIndex) ? <WrongRowMark x={0} y={top} width={width} height={CELL} /> : null}
           </g>
         );
       })}
+      <DirectionMark width={width} />
       {hint ? <DragHint /> : null}
     </svg>
   );

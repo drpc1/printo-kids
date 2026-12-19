@@ -104,7 +104,10 @@ function isNumber(answer: string): boolean {
 
 /** Puts an element into one field, field then element; `wrong` puts another element of the same kind instead. */
 async function put(page: Page, target: Field, palette: readonly string[], wrong = false): Promise<void> {
-  await field(page, target.id).click();
+  // A filled field hands the selection to the next empty one, which a second tap would take off.
+  if ((await field(page, target.id).getAttribute("aria-current")) !== "true") {
+    await field(page, target.id).click();
+  }
   if (isNumber(target.answer)) {
     const numbers = (await readNumbers(page)).map(String);
     const value = wrong ? (numbers.find((number) => number !== target.answer) ?? "") : target.answer;
@@ -140,7 +143,7 @@ test("the view covers the page, has no text, and shows the card's rows with the 
   }
   await expect(eraser(page)).toBeVisible();
   expect(await readNumbers(page)).toEqual([]);
-  await expect(game(page).locator("[data-palette] button")).toHaveCount(palette.length + 1);
+  await expect(game(page).locator('[data-palette] button:not([aria-label="Sprawdź"])')).toHaveCount(palette.length + 1);
   await expect(game(page).getByRole("button", { name: "Sprawdź" })).toBeDisabled();
   expect(
     await game(page).evaluate((view) =>
@@ -172,12 +175,18 @@ test("stamp, field then shape, the eraser, a wrong check marks the wrong field, 
   const first = fields[0];
   const check = game(page).getByRole("button", { name: "Sprawdź" });
 
-  // Field, then shape: the shape goes in once and the field is unselected.
+  // Field, then shape: the shape goes in once and the selection moves on to the next empty field.
   await field(page, first.id).click();
   await expect(field(page, first.id)).toHaveAttribute("aria-current", "true");
   await shape(page, first.answer).click();
   await expect(field(page, first.id)).toHaveAttribute("data-entry", first.answer);
-  await expect(game(page).locator("[data-selected]")).toHaveCount(0);
+  if (fields.length > 1) {
+    await expect(field(page, fields[1].id)).toHaveAttribute("aria-current", "true");
+    await expect(game(page).locator('[aria-current="true"]')).toHaveCount(1);
+    // Tapping the selected field takes the selection off, so the next palette tap is a stamp.
+    await field(page, fields[1].id).click();
+  }
+  await expect(game(page).locator('[aria-current="true"]')).toHaveCount(0);
 
   // The eraser stamp clears; a second tap on the eraser turns the stamp off.
   await eraser(page).click();
@@ -264,12 +273,17 @@ test("Poziom 4: the card's numbers stand in the palette, the same for every fiel
   expect(order.slice(palette.length, -1)).toEqual(numbers.map(String));
   await field(page, shapeField?.id ?? numberFields[0].id).click();
 
-  // Field, then number: it goes in once and the field is unselected.
+  // Field, then number: it goes in once and the selection moves on to the next empty field.
   const [first, second] = numberFields;
   await field(page, first.id).click();
   await numberButton(page, first.answer).click();
   await expect(field(page, first.id)).toHaveAttribute("data-entry", first.answer);
-  await expect(game(page).locator("[data-selected]")).toHaveCount(0);
+  const selected = game(page).locator('[aria-current="true"]');
+  await expect(selected).toHaveCount(1);
+  await expect(field(page, first.id)).not.toHaveAttribute("aria-current", "true");
+  // Tapping the selected field takes the selection off, so the next palette tap is a stamp.
+  await selected.click();
+  await expect(selected).toHaveCount(0);
 
   // Stamp: the number fills every tapped field (also a field whose answer is a shape); the same number clears it.
   await numberButton(page, second.answer).click();

@@ -148,17 +148,38 @@ export function tapField(state: SequencePlayState, field: SequenceField): Sequen
 }
 
 /**
- * A tap on a palette entry. With a selected field and no stamp the shape, number (or the eraser) goes into that field
- * once and the field is unselected. Otherwise the tap turns the stamp on, or off when it is already the stamp. A number
- * outside the card's list changes nothing.
+ * The field the selection moves on to after the field at `index` was filled: the next empty field in reading order,
+ * wrapping to the start; with none empty, the next field marked wrong at the last check; with none, `null`.
+ */
+function nextSelection(state: SequencePlayState, index: number): SequenceField | null {
+  const others = state.fields
+    .map((_, offset) => (index + 1 + offset) % state.fields.length)
+    .filter((at) => at !== index);
+  const empty = others.find((at) => state.entries[at] === null);
+  if (empty !== undefined) {
+    return state.fields[empty];
+  }
+  const wrong = others.find((at) => state.wrong.some((field) => sameField(field, state.fields[at])));
+  return wrong === undefined ? null : state.fields[wrong];
+}
+
+/**
+ * A tap on a palette entry. With a selected field and no stamp the shape or number goes into that field once and the
+ * selection moves on to the next empty field (see `nextSelection`); the eraser clears the field and unselects it.
+ * Otherwise the tap turns the stamp on, or off when it is already the stamp. A number outside the card's list changes
+ * nothing.
  */
 export function tapTool(state: SequencePlayState, tool: SequencePlayTool): SequencePlayState {
   if (state.solved || (typeof tool === "number" && !state.numbers.includes(tool))) {
     return state;
   }
   if (state.selected !== null && state.tool === null) {
-    const written = setEntry(state, fieldIndex(state, state.selected), tool === "eraser" ? null : tool);
-    return { ...written, selected: null };
+    const index = fieldIndex(state, state.selected);
+    if (tool === "eraser") {
+      return { ...setEntry(state, index, null), selected: null };
+    }
+    const written = setEntry(state, index, tool);
+    return { ...written, selected: nextSelection(written, index) };
   }
   return { ...state, selected: null, tool: state.tool === tool ? null : tool };
 }

@@ -25,7 +25,7 @@ import {
   type SequencePlayTool,
 } from "@/lib/sequence/play";
 import { SEQUENCE_SHEET } from "@/lib/sequence/sheet";
-import { wideBlockWidth, wideBoardAspect, wideColumns } from "@/lib/sequence/wide";
+import { wideBoardAspect, wideColumns, widePanelBlockWidth } from "@/lib/sequence/wide";
 import { cn } from "@/lib/utils";
 
 /** Font size of a number in its 100-unit palette button, so it reads like the numbers on the board. */
@@ -89,21 +89,18 @@ export function SequencePlay({
   const playState = state;
   const palette = sequencePalette(playCard);
   const numbers = playState.numbers;
-  const hasNumbers = numbers.length > 0;
   // Shapes, numbers and the eraser are one block; its buttons are sized as if at most eight stood in a row.
   const tools = Math.min(palette.length + numbers.length + 1, 8);
-  // Sideways the block stands next to the board, as many buttons wide as its rows need in the height of the screen.
+  // Sideways the panel stands next to the board, as many buttons wide as its rows need in the height of the screen
+  // (shapes, numbers, the eraser and ✓), and the board takes the rest of the width.
   const wideColumnCount = wideColumns(palette.length + numbers.length + 2, viewport.height);
-  const wideWidth = wideBlockWidth(wideColumnCount, viewport.height);
-  // Without numbers the palette is short and the board keeps its place in the middle, as on every other card.
-  const boardAspect = !hasNumbers
-    ? sequenceBoardAspect(playCard.fieldsPerRow, playCard.rows.length)
-    : wideBoardAspect(
-        sequenceBoardAspect(playCard.fieldsPerRow, playCard.rows.length),
-        wideWidth,
-        viewport.width,
-        viewport.height,
-      );
+  const widePanelWidth = widePanelBlockWidth(wideColumnCount, viewport.height);
+  const boardAspect = wideBoardAspect(
+    sequenceBoardAspect(playCard.fieldsPerRow, playCard.rows.length),
+    widePanelWidth,
+    viewport.width,
+    viewport.height,
+  );
 
   function checkButton(className: string): React.ReactNode {
     return (
@@ -154,7 +151,7 @@ export function SequencePlay({
       onNext={onNewCard}
       onGameKey={handleKeyDown}
       boardAspect={boardAspect}
-      controlsBeside={hasNumbers}
+      controlsBeside
       board={
         <SequencePlayBoard
           card={playCard}
@@ -167,10 +164,15 @@ export function SequencePlay({
       }
       controls={
         <div
-          style={{ "--tools": tools, ...(hasNumbers && { "--wide-width": `${wideWidth}px` }) } as CSSProperties}
-          className={cn("flex flex-col items-center gap-2", hasNumbers && "play-wide:w-(--wide-width)")}
+          style={{ "--tools": tools, "--wide-width": `${widePanelWidth}px` } as CSSProperties}
+          className={cn("play-wide:w-(--wide-width) flex flex-col items-center gap-2")}
         >
-          <div data-palette="" className={cn("flex flex-wrap justify-center gap-2")}>
+          {/* The palette stands on its own panel, so the answers are told apart from the board (decision 2026-12-19);
+              `p-3` is PANEL_PADDING in `src/lib/sequence/wide.ts`. */}
+          <div
+            data-palette=""
+            className={cn("bg-muted play-wide:w-full flex max-w-full flex-wrap justify-center gap-2 rounded-3xl p-3")}
+          >
             {palette.map((shape, index) => (
               <PaletteButton
                 key={shape}
@@ -235,13 +237,13 @@ export function SequencePlay({
             >
               <Eraser aria-hidden className={cn("text-foreground size-3/5")} />
             </PaletteButton>
-            {/* A phone on its side has no room for ✓ under four palette rows, so on a wide screen ✓ takes the next
+            {/* A phone on its side has no room for ✓ under the palette rows, so on a wide screen ✓ takes the next
                 place of the block; the one under the controls is hidden there. */}
-            {hasNumbers ? checkButton(cn("hidden play-wide:flex play-wide:size-14")) : null}
+            {checkButton(cn("hidden play-wide:flex play-wide:size-14"))}
           </div>
         </div>
       }
-      action={checkButton(cn(hasNumbers && "play-wide:hidden"))}
+      action={checkButton(cn("play-wide:hidden"))}
     />
   );
 }

@@ -38,12 +38,12 @@ function game(page: Page): Locator {
   return page.getByRole("dialog", { name: "Sekwencje na ekranie" });
 }
 
-/** Opens Poziom 4 on screen. */
-async function openGame(page: Page): Promise<void> {
+/** Opens a level (Poziom 4 by default) on screen. */
+async function openGame(page: Page, level = 4): Promise<void> {
   await page.goto("/sequences");
   await page.getByRole("button", { name: /^Poziom:/ }).click();
-  await page.getByRole("button", { name: /^Poziom 4\b/ }).click();
-  await expect(page.getByRole("button", { name: "Poziom: 4" })).toBeVisible();
+  await page.getByRole("button", { name: new RegExp(`^Poziom ${level}\\b`) }).click();
+  await expect(page.getByRole("button", { name: `Poziom: ${level}` })).toBeVisible();
   await page.getByRole("button", { name: "Generuj" }).click();
   await expect(page.getByRole("img", { name: "Sekwencje" })).toBeVisible();
   await page.getByRole("button", { name: "Rozwiąż na ekranie" }).click();
@@ -53,7 +53,9 @@ async function openGame(page: Page): Promise<void> {
   const numbers = await game(page)
     .locator("[data-palette] button")
     .evaluateAll((buttons) => buttons.filter((button) => /^\d+$/.test(button.getAttribute("aria-label") ?? "")).length);
-  expect(numbers).toBeGreaterThan(0);
+  if (level === 4) {
+    expect(numbers).toBeGreaterThan(0);
+  }
 }
 
 async function expectFits(page: Page): Promise<void> {
@@ -69,6 +71,14 @@ async function expectFits(page: Page): Promise<void> {
   expect(scroll.scrollWidth, "no sideways scroll in the view").toBeLessThanOrEqual(scroll.clientWidth);
   expect(scroll.clientHeight).toBeLessThanOrEqual(height);
   expect(scroll.clientWidth).toBeLessThanOrEqual(width);
+
+  // The palette stands on its own panel: a background that is not the page's, so the answers are told apart from the board.
+  const panel = await view.locator("[data-palette]").evaluate((element) => ({
+    panel: getComputedStyle(element).backgroundColor,
+    page: getComputedStyle(element.closest("[data-sequence-play]") ?? document.body).backgroundColor,
+  }));
+  expect(panel.panel, "the palette has a panel").not.toBe("rgba(0, 0, 0, 0)");
+  expect(panel.panel, "the panel differs from the page").not.toBe(panel.page);
 
   const board = await box(view.locator("svg[data-card-key]"));
   const tools = await Promise.all(
@@ -115,5 +125,19 @@ test("the game view on Poziom 4 fits a phone turned sideways", async ({ page }, 
   test.skip(testInfo.project.name !== "phone-360", "sideways is checked on the 360 px phone");
   await page.setViewportSize({ width: 780, height: 360 });
   await openGame(page);
+  await expectFits(page);
+});
+
+test("the game view on Poziom 4 fits a wide phone turned sideways", async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== "phone-360", "sideways is checked on the 360 px phone");
+  await page.setViewportSize({ width: 915, height: 412 });
+  await openGame(page);
+  await expectFits(page);
+});
+
+test("the game view on a short level fits a narrow phone turned sideways", async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== "phone-360", "sideways is checked on the 360 px phone");
+  await page.setViewportSize({ width: 667, height: 375 });
+  await openGame(page, 3);
   await expectFits(page);
 });
