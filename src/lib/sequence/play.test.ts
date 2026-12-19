@@ -325,10 +325,10 @@ void describe("field, then element", () => {
     assert.equal(playInProgress(state), false);
   });
 
-  void test("a shape goes into the selected field once and unselects it, without turning the stamp on", () => {
+  void test("a shape goes into the selected field once and the selection moves on, without turning the stamp on", () => {
     const state = tapTool(tapField(start(), F.r1g3), "trojkat");
     assert.equal(sequenceEntry(state, F.r1g3), "trojkat");
-    assert.equal(state.selected, null);
+    assert.deepEqual(state.selected, F.r1g5);
     assert.equal(state.tool, null);
   });
 
@@ -350,12 +350,12 @@ void describe("field, then element", () => {
     assert.equal(state.tool, "serce");
   });
 
-  void test("a number of the palette goes into the selected field once and unselects it", () => {
+  void test("a number of the palette goes into the selected field once and the selection moves on", () => {
     const state = tapTool(tapField(start(), F.r2g2), 15);
     assert.equal(sequenceEntry(state, F.r2g2), 15);
-    assert.equal(state.selected, null);
+    assert.deepEqual(state.selected, F.r2g7);
     assert.equal(state.tool, null);
-    const replaced = tapTool(tapField(state, F.r2g2), 10);
+    const replaced = tapTool(tapField(tapField(state, F.r2g7), F.r2g2), 10);
     assert.equal(sequenceEntry(replaced, F.r2g2), 10);
   });
 
@@ -363,6 +363,45 @@ void describe("field, then element", () => {
     let state = tapField(tapTool(start(), "kolo"), F.r2g7);
     state = tapField(tapTool(tapTool(state, "kolo"), 10), F.r2g7);
     assert.equal(sequenceEntry(state, F.r2g7), 10);
+  });
+});
+
+void describe("the selection moves on after a field is filled", () => {
+  void test("to the next empty field in reading order, skipping full ones", () => {
+    const entries = start().entries.map((_, i) => (i === 1 ? "kolo" : null));
+    const state = tapTool(tapField({ ...start(), entries }, F.r0g6), "serce");
+    assert.deepEqual(state.selected, F.r1g3);
+    // F.r0g7 is full: from the first field the next empty one is F.r1g3.
+    assert.equal(sequenceEntry(state, F.r0g7), "kolo");
+  });
+
+  void test("wraps to the start when only earlier fields are empty", () => {
+    const entries = ANSWERS.map((answer, i) => (i === 0 ? null : answer));
+    const state = tapTool({ ...start(), entries, selected: F.r3g7 }, 4);
+    assert.deepEqual(state.selected, F.r0g6);
+  });
+
+  void test("with no empty or wrong field left nothing is selected, and the selection never stays on the filled field", () => {
+    const entries = ANSWERS.map((answer, i) => (i === 8 ? null : answer));
+    const state = tapTool({ ...start(), entries, selected: F.r3g7 }, 4);
+    assert.equal(state.selected, null);
+    assert.equal(canCheck(state), true);
+  });
+
+  void test("a number moves it on the same way", () => {
+    const state = tapTool(tapField(start(), F.r0g6), 4);
+    assert.deepEqual(state.selected, F.r0g7);
+  });
+
+  void test("a stamp or a tap without a selected field selects nothing", () => {
+    const stamped = tapField(tapTool(start(), "kolo"), F.r0g6);
+    assert.equal(stamped.selected, null);
+    assert.equal(sequenceEntry(stamped, F.r0g6), "kolo");
+  });
+
+  void test("the keyboard keeps the field selected", () => {
+    const state = pressKey({ ...start(), selected: F.r0g6 }, CARD, "4");
+    assert.deepEqual(state.selected, F.r0g6);
   });
 });
 
@@ -408,8 +447,12 @@ void describe("canCheck and checkPlay", () => {
     state = tapTool(tapField(state, F.r0g7), "kolo");
     assert.deepEqual(state.wrong, [F.r2g2, F.r3g5]);
     assert.equal(canCheck(state), true);
-    state = tapTool(tapField(state, F.r2g2), 15);
-    state = tapTool(tapField(state, F.r3g5), 3);
+    // The selection moved from the fixed field to the next wrong one, then on to the last one.
+    assert.deepEqual(state.selected, F.r2g2);
+    state = tapTool(state, 15);
+    assert.deepEqual(state.selected, F.r3g5);
+    state = tapTool(state, 3);
+    assert.equal(state.selected, null);
     assert.deepEqual(state.wrong, []);
     assert.equal(checkPlay(state, CARD).solved, true);
   });
