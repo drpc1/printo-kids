@@ -290,16 +290,16 @@ Brak danych do migracji: gra niczego nie zapisuje, a ustawienia karty (poziom, t
 
 #### Automated
 
-- [x] 1.1 Testy kodowania i labiryntu liczbowego przechodzą: `node --test src/lib/coding/play.test.ts src/lib/number-maze/play.test.ts`
-- [x] 1.2 Cały zestaw testów przechodzi: `npm test`
-- [x] 1.3 Lint przechodzi: `npm run lint`
-- [x] 1.4 Zależności przechodzą: `npm run depcruise`
-- [x] 1.5 Typy przechodzą: `npx astro check`
+- [x] 1.1 Testy kodowania i labiryntu liczbowego przechodzą: `node --test src/lib/coding/play.test.ts src/lib/number-maze/play.test.ts` — 901cf4af
+- [x] 1.2 Cały zestaw testów przechodzi: `npm test` — 901cf4af
+- [x] 1.3 Lint przechodzi: `npm run lint` — 901cf4af
+- [x] 1.4 Zależności przechodzą: `npm run depcruise` — 901cf4af
+- [x] 1.5 Typy przechodzą: `npx astro check` — 901cf4af
 
 #### Manual
 
-- [x] 1.6 „Labirynt liczbowy” na ekranie działa jak przed zmianą (stuknięcia i prowadzenie palcem)
-- [x] 1.7 Przegląd kodu: w Wykonaj nie zostało odwołanie do `pick`, `tapPicture` ani `wrongPick`
+- [x] 1.6 „Labirynt liczbowy” na ekranie działa jak przed zmianą (stuknięcia i prowadzenie palcem) — 901cf4af
+- [x] 1.7 Przegląd kodu: w Wykonaj nie zostało odwołanie do `pick`, `tapPicture` ani `wrongPick` — 901cf4af
 
 ### Phase 2: Widok Wykonaj
 
