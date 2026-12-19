@@ -2,7 +2,14 @@
 // block's width and the board's share of the window.
 import assert from "node:assert/strict";
 import { describe, test } from "node:test";
-import { wideBlockWidth, wideBoardAspect, wideButtonSize, wideColumns } from "./wide.ts";
+import {
+  PANEL_PADDING,
+  wideBlockWidth,
+  wideBoardAspect,
+  wideButtonSize,
+  wideColumns,
+  widePanelBlockWidth,
+} from "./wide.ts";
 
 void describe("wideButtonSize", () => {
   void test("13 % of the height, between 56 and 80 px", () => {
@@ -50,15 +57,21 @@ void describe("wideBlockWidth", () => {
   });
 });
 
+void describe("widePanelBlockWidth", () => {
+  void test("the block plus the panel's padding on both sides", () => {
+    assert.equal(widePanelBlockWidth(4, 360), wideBlockWidth(4, 360) + 2 * PANEL_PADDING);
+  });
+});
+
 void describe("wideBoardAspect", () => {
   void test("the board keeps its own aspect when it fits next to the block", () => {
     assert.equal(wideBoardAspect(1.07, wideBlockWidth(4, 360), 780, 360), 1.07);
   });
 
   void test("a narrow window gives the board only what the block leaves", () => {
-    // 568 × 320: 568 - 12 - 8 - 312 = 236 px wide, 308 px tall.
+    // 568 × 320: 568 - 12 - 24 - 88 (arrow room on both sides) - 312 = 132 px wide, 308 px tall.
     const aspect = wideBoardAspect(1.07, wideBlockWidth(5, 320), 568, 320);
-    assert.ok(Math.abs(aspect - 236 / 308) < 1e-9);
+    assert.ok(Math.abs(aspect - 132 / 308) < 1e-9);
     assert.ok(aspect < 1.07);
   });
 
