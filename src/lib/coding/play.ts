@@ -9,8 +9,8 @@ import { isFree, step } from "./search.ts";
  *
  * Zapisz: the child fills the answer boxes (fields) under the grid with arrows, on Poziom 4 with "n →" commands of a
  * number and an arrow, like symbols in sudoku (a stamp, or a field, then a symbol). The example fields are given. The
- * check does not move the character: it compares every field with the card's command and marks every field that
- * differs (`wrong`), so the child sees all of them at once. Only fields equal to the card's commands solve the card: on
+ * check lets the character walk the child's fields (`CodingWriteCheck`, replayed by the view), and compares every
+ * field with the card's command and marks every field that differs (`wrong`), so the child sees all of them at once. Only fields equal to the card's commands solve the card: on
  * Poziom 4 a longer way to the goal with the same number of fields is wrong (the instruction asks for the shortest way;
  * decision 2026-12-16).
  *
@@ -38,10 +38,14 @@ export type CodingTool =
   | { readonly kind: "count"; readonly count: number }
   | { readonly kind: "eraser" };
 
-/** The result of a Zapisz check. The character stays on the start; the wrong fields are `CodingPlayState.wrong`. */
+/** The result of a Zapisz check: the character's walk along the child's fields; the wrong fields are `CodingPlayState.wrong`. */
 export interface CodingWriteCheck {
   readonly mode: "zapisz";
-  /** Only the start: the character does not walk in Zapisz. */
+  /**
+   * The whole walk at once, so the view can replay it without the rules knowing time: the start, then the cell after
+   * every step the child's fields make, until a step that would enter an obstacle or leave the grid (the character
+   * stops before it). The wrong fields are `CodingPlayState.wrong`, whatever the walk.
+   */
   readonly cells: readonly Cell[];
 }
 
@@ -442,7 +446,29 @@ function checkWrite(
     field.count !== commands[index]?.[0] || field.dir !== commands[index]?.[1] ? [index] : [],
   );
   const solved = state.fields.length === commands.length && wrong.length === 0;
-  return { check: { mode: "zapisz", cells: [card.start] }, solved, wrong };
+  return { check: { mode: "zapisz", cells: walkFields(state.fields, card) }, solved, wrong };
+}
+
+/**
+ * The cells the character walks over when it follows the child's fields in order: each field with both parts makes its
+ * number of steps in its arrow's direction; the walk ends before a step into an obstacle or
+ * off the grid. Fields missing a part are skipped.
+ */
+function walkFields(fields: readonly CodingField[], card: CodingCard): Cell[] {
+  const cells: Cell[] = [card.start];
+  for (const { count, dir } of fields) {
+    if (count === null || dir === null) {
+      continue;
+    }
+    for (let made = 0; made < count; made += 1) {
+      const next = step(cells[cells.length - 1], dir);
+      if (!isFree(card.blocked, next)) {
+        return cells;
+      }
+      cells.push(next);
+    }
+  }
+  return cells;
 }
 
 /** Wykonaj: the route solves the card only when it is the card's own path; otherwise its first cell off it is framed. */
