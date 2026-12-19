@@ -237,8 +237,8 @@ Jedna animacja CSS na jednym elemencie, bez pętli w JS; znika po pierwszym doty
 
 #### Automated
 
-- [ ] 3.1 Lint i typy: `npm run lint` i `npx astro check`
-- [ ] 3.2 Dependency rules: `npm run depcruise`
+- [x] 3.1 Lint i typy: `npm run lint` i `npx astro check` — 7ef0a33c
+- [x] 3.2 Dependency rules: `npm run depcruise` — 7ef0a33c
 
 #### Manual
 
