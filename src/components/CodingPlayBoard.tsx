@@ -36,7 +36,7 @@ const ROUTE_END_RADIUS = ROUTE_WIDTH * 0.9;
  * Wykonaj: the fields are only read, so they may be 32–40 px high and the grid cell, which the child taps and leads a
  * finger over, is at least 32 px. Fields stand 4 px apart (seven "3 →" fields of 44 px fit one above another on a phone
  * turned sideways), 10 px from the grid, with `MARGIN_PX` around the board for the selection ring; a "3 →" field is
- * `GROUPED_RATIO` times as wide as high (the mockup\x27s sizes). Only a screen too small for the floors gets smaller
+ * `GROUPED_RATIO` times as wide as high (the mockup's sizes). Only a screen too small for the floors gets smaller
  * fields, down to `FIELD_FLOOR_PX`. `cellComfort` is the grid cell up to which a bigger cell counts for more than
  * bigger fields: while the cell can stay that big the fields keep their largest size, below it the fields and the cell
  * shrink together (in Wykonaj the cell comes first).
