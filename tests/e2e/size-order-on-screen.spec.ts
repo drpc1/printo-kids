@@ -418,3 +418,57 @@ test("the game view does not print; the card does", async ({ page }) => {
   await expect(page.locator("[data-size-order-play]")).toBeHidden();
   await expect(page.locator(`svg[aria-label="${SHEET}"]`)).toBeVisible();
 });
+
+test("every row shows the direction, the hand shows how to drag until the first touch and comes back in a new game (GitHub 658)", async ({
+  page,
+}) => {
+  await generate(page);
+  const rows = await page.locator(`svg[aria-label='${SHEET}'] [data-row]`).count();
+  await openGame(page);
+
+  // One mark of three dots, growing from the left, in every row; none of it takes a touch.
+  await expect(game(page).locator("[data-direction-mark]")).toHaveCount(rows);
+  for (let row = 0; row < rows; row += 1) {
+    const dots = rowOf(page, row).locator("[data-direction-mark] circle");
+    await expect(dots).toHaveCount(3);
+    const radii = await dots.evaluateAll((circles) => circles.map((circle) => Number(circle.getAttribute("r"))));
+    expect(radii).toEqual([...radii].sort((a, b) => a - b));
+    expect(new Set(radii).size).toBe(3);
+  }
+  await expect(game(page).locator("[data-direction-mark]").first()).toHaveAttribute("aria-hidden", "true");
+  await expect(game(page).locator("[data-direction-mark]").first()).toHaveCSS("pointer-events", "none");
+
+  // The hand is there from the start and keeps no answer: nothing moves and no row is marked.
+  await expect(game(page).locator("[data-drag-hint]")).toHaveCount(1);
+  await expect(game(page).locator("[data-drag-hint]")).toHaveAttribute("aria-hidden", "true");
+  await expect(game(page).locator("[data-drag-hint]")).toHaveCSS("pointer-events", "none");
+  await expect(game(page).locator("[data-wrong]")).toHaveCount(0);
+
+  // A first touch on a picture takes it away, even when nothing is moved.
+  const box = await field(page, 0, 0).boundingBox();
+  if (box === null) {
+    throw new Error("picture has no box");
+  }
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+  await page.mouse.down();
+  await expect(game(page).locator("[data-drag-hint]")).toHaveCount(0);
+  await page.mouse.up();
+  await expect(game(page).locator("[data-drag-hint]")).toHaveCount(0);
+
+  // A new game (the view opened again) shows it again; a key takes it away too.
+  await game(page).getByRole("button", { name: "Wyjdź" }).click();
+  await expect(game(page)).toHaveCount(0);
+  await openGame(page);
+  await expect(game(page).locator("[data-drag-hint]")).toHaveCount(1);
+  await game(page).press("ArrowDown");
+  await expect(game(page).locator("[data-drag-hint]")).toHaveCount(0);
+});
+
+test("with reduced motion the hand stands still (GitHub 658)", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await generate(page);
+  await openGame(page);
+  const hand = game(page).locator("[data-drag-hint] > g");
+  await expect(hand).toHaveCount(1);
+  await expect(hand).toHaveCSS("animation-name", "none");
+});
