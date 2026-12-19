@@ -64,7 +64,9 @@ async function expectFits(page: Page, level: (typeof LEVELS)[number]): Promise<v
   const fields = game.locator("[data-picture-field]");
   const fieldBoxes = await Promise.all((await fields.all()).map(box));
   expect(fieldBoxes, `${level}: pictures on the board`).toHaveLength(FIELDS[level]);
-  const rowBoxes = await Promise.all((await game.locator("[data-row]").all()).map(box));
+  // The frame of a row, not the whole row: a picture's drawing may spill past its clipped cell, which getBoundingClientRect
+  // of the row group counts although nothing of it is drawn there.
+  const rowBoxes = await Promise.all((await game.locator("[data-row] > rect:first-child").all()).map(box));
   const check = await box(game.getByRole("button", { name: "Sprawdź" }));
   const exit = await box(game.getByRole("button", { name: "Wyjdź" }));
 
