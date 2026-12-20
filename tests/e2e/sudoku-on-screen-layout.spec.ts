@@ -2,8 +2,11 @@
 // The game view fits every screen without scrolling: board, palette, ✓ and the back arrow stay inside the window and
 // apart, a 9×9 cell is at least ~38 px (also on a 360 px phone), a 4×4 cell at least ~85 px on a phone held upright,
 // and a palette button at least 56 px. Runs on every CI project (desktop, phone-360, pixel-7, tablet-768) and, on
-// phone-360, also with the phone turned sideways. The game rules themselves are in sudoku-on-screen.spec.ts.
+// phone-360, also with the phone turned sideways. The game rules themselves are in sudoku-on-screen.spec.ts. With a
+// Polish voice (a stand-in, speech-mock.ts) the speaker stands beside the back arrow and, like it, stays inside the
+// window and off the board, the palette and ✓ (gh683-glosnik-polecenia).
 import { expect, test, type Locator, type Page } from "@playwright/test";
+import { expectSpeakerClear, LOCAL_POLISH, mockSpeech, TOOL_SELECTOR } from "./speech-mock";
 
 interface Box {
   x: number;
@@ -47,6 +50,7 @@ function inside(inner: Box, width: number, height: number): boolean {
 }
 
 async function openBoard(page: Page, board: Board): Promise<void> {
+  await mockSpeech(page, [LOCAL_POLISH]);
   await page.goto("/sudoku");
   await page.getByRole("button", { name: "Generuj" }).click();
   await expect(page.getByRole("img", { name: "Sudoku" })).toBeVisible();
@@ -90,12 +94,19 @@ async function expectFits(page: Page, board: Board, upright: boolean): Promise<v
     width: last.x + last.width - first.x,
     height: last.y + last.height - first.y,
   };
-  const tools = game.locator("button[aria-pressed]");
+  const tools = game.locator(TOOL_SELECTOR);
   const toolBoxes = await Promise.all((await tools.all()).map(box));
+  expect(toolBoxes).toHaveLength(n + 1);
   const check = await box(game.getByRole("button", { name: "Sprawdź" }));
   const exit = await box(game.getByRole("button", { name: "Wyjdź" }));
 
   const label = `${board.size}${board.digits ? " cyfry" : ""} at ${width}×${height}`;
+  await expectSpeakerClear(game, label, [
+    ["the board", boardBox],
+    ["✓", check],
+    ["the exit", exit],
+    ...toolBoxes.map((t, i) => [`tool ${i}`, t] as const),
+  ]);
   for (const [name, part] of [
     ["board", boardBox],
     ["check", check],

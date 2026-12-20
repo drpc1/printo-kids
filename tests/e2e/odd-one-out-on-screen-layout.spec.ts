@@ -2,8 +2,11 @@
 // The game view of "Który nie pasuje" fits every screen without scrolling at every level (4×5, 5×5 and 6×6 pictures):
 // the rows, ✓ and the back arrow stay inside the window and apart, and a picture field is at least 56 px. Runs on every
 // CI project (desktop, phone-360, pixel-7, tablet-768) and, on phone-360, also with the phone turned sideways. The
-// game rules themselves are in odd-one-out-on-screen.spec.ts.
+// game rules themselves are in odd-one-out-on-screen.spec.ts. With a Polish voice (a stand-in, speech-mock.ts) the
+// speaker stands beside the back arrow and, like it, stays inside the window and off the rows and ✓
+// (gh683-glosnik-polecenia).
 import { expect, test, type Locator, type Page } from "@playwright/test";
+import { expectSpeakerClear, LOCAL_POLISH, mockSpeech } from "./speech-mock";
 
 interface Box {
   x: number;
@@ -35,6 +38,7 @@ function inside(inner: Box, width: number, height: number): boolean {
 }
 
 async function openGame(page: Page, level: string): Promise<void> {
+  await mockSpeech(page, [LOCAL_POLISH]);
   await page.goto("/odd-one-out");
   await page.getByRole("button", { name: /^Poziom:/ }).click();
   await page.getByRole("button", { name: new RegExp(`^${level}(?=\\s|$)`) }).click();
@@ -74,6 +78,7 @@ async function expectFits(page: Page, level: string): Promise<void> {
   for (const [name, part] of parts) {
     expect(inside(part, width, height), `${label}: ${name} inside the window`).toBe(true);
   }
+  await expectSpeakerClear(game, label, parts);
   for (const [i, field] of fieldBoxes.entries()) {
     expect(field.width, `${label}: picture field ${i} width`).toBeGreaterThanOrEqual(MIN_TAP - 0.5);
     expect(field.height, `${label}: picture field ${i} height`).toBeGreaterThanOrEqual(MIN_TAP - 0.5);

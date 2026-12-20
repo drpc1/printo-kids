@@ -64,7 +64,7 @@ export const mathCrosswordPlainInstruction = (): PlainInstructionInput => ({
 });
 
 export const moneyPlainInstruction = (): PlainInstructionInput => ({
-  text: MONEY_SHEET.instructionLines.join(" "),
+  text: MONEY_SHEET.instructionText,
   size: MONEY_SHEET.plainInstructionSize,
   ...page(MONEY_SHEET),
 });
@@ -82,7 +82,7 @@ export const numberMazePlainInstruction = (text: string): PlainInstructionInput 
 });
 
 export const oddOneOutPlainInstruction = (): PlainInstructionInput => ({
-  text: ODD_ONE_OUT_SHEET.instructionLines.join(" "),
+  text: ODD_ONE_OUT_SHEET.instructionText,
   size: ODD_ONE_OUT_SHEET.plainInstructionSize,
   ...page(ODD_ONE_OUT_SHEET),
 });

@@ -327,11 +327,11 @@ Brak danych do migracji: głośnik niczego nie zapisuje.
 
 #### Automated
 
-- [ ] 2.1 Testy jednostkowe przechodzą: `npm test`
-- [ ] 2.2 Lint, reguły zależności i typy bez błędów
-- [ ] 2.3 Build: `npm run build`
-- [ ] 2.4 E2E głośnika, układu i przebiegu wszystkich 10 kart przechodzą
-- [ ] 2.5 Dymek na kartce bez zmian
+- [x] 2.1 Testy jednostkowe przechodzą: `npm test`
+- [x] 2.2 Lint, reguły zależności i typy bez błędów
+- [x] 2.3 Build: `npm run build`
+- [x] 2.4 E2E głośnika, układu i przebiegu wszystkich 10 kart przechodzą
+- [x] 2.5 Dymek na kartce bez zmian
 
 #### Manual
 

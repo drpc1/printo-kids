@@ -1,3 +1,5 @@
+const INSTRUCTION_LINES = ["Gdzie jest więcej pieniędzy?", "Wskaż <, > lub =."] as const;
+
 /**
  * How the "Kto ma więcej" card is drawn, in page units (mm on an A4 sheet). The page component, the catalog
  * thumbnail script and the mockup script all read these, so none of them can drift from the printed card.
@@ -45,7 +47,14 @@ export const MONEY_SHEET = {
   /** Font size of the instruction when no character stands in the band (one line). */
   plainInstructionSize: 7,
   /** The instruction, one entry per line of the speech bubble. */
-  instructionLines: ["Gdzie jest więcej pieniędzy?", "Wskaż <, > lub =."],
+  instructionLines: INSTRUCTION_LINES,
+  /** The instruction as one sentence, as the character says it in the speech bubble. */
+  instructionText: INSTRUCTION_LINES.join(" "),
+  /**
+   * What the speaker of the game view reads (GitHub 683): on screen the child puts a sign from the palette, and the
+   * signs are named in words, since a voice reads "<" badly.
+   */
+  screenInstruction: "Gdzie jest więcej pieniędzy? Wstaw znak: większe, mniejsze albo równe.",
 } as const;
 
 /** Most pieces one pile may have on each level; the generator keeps to it and the layout test draws it. */

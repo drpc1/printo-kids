@@ -30,8 +30,6 @@ import {
 } from "@/lib/sheet-state";
 import { cn } from "@/lib/utils";
 
-const INSTRUCTION_TEXT = MONEY_SHEET.instructionLines.join(" ");
-
 /**
  * The "Kto ma więcej" card page: Generuj, the character and level buttons, the card, Drukuj, and the shared profile
  * corner. The chosen character stands by the instruction on the card and says it. The level comes from
@@ -241,7 +239,7 @@ function MoneySheet({
           top={sheet.band.y}
           characterId={characterId}
           characterSrc={characterSrc}
-          text={INSTRUCTION_TEXT}
+          text={MONEY_SHEET.instructionText}
         />
       ) : (
         <PlainInstruction

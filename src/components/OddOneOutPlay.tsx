@@ -13,6 +13,7 @@ import {
   type OddOneOutPlayState,
 } from "@/lib/odd-one-out/play";
 import type { OddOneOutCard } from "@/lib/odd-one-out/rules";
+import { ODD_ONE_OUT_SHEET } from "@/lib/odd-one-out/sheet";
 import { cn } from "@/lib/utils";
 
 /**
@@ -121,6 +122,7 @@ export function OddOneOutPlay({
           <Check aria-hidden className={cn("size-1/2")} />
         </RoundButton>
       }
+      speech={{ text: ODD_ONE_OUT_SHEET.screenInstruction, key: playCard.key }}
     />
   );
 }

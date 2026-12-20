@@ -4,6 +4,7 @@ import { ClockPlayBoard, clockBoardAspect } from "@/components/ClockPlayBoard";
 import { PaletteButton, RoundButton } from "@/components/PlayControls";
 import { GAME_KEYS, PlayShell } from "@/components/PlayShell";
 import { clockKey, type ClockCard } from "@/lib/clock/card";
+import { clockModeById } from "@/lib/clock/levels";
 import {
   canCheck,
   checkPlay,
@@ -141,6 +142,7 @@ export function ClockPlay({
           <Check aria-hidden className={cn("size-1/2")} />
         </RoundButton>
       }
+      speech={{ text: clockModeById(playCard.mode).instruction, key: clockKey(playCard) }}
     />
   );
 }

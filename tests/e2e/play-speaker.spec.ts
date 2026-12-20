@@ -4,8 +4,10 @@
 // network one) and a second tap stops it. It reads nothing by itself; the leave dialog, leaving and a new card stop the
 // reading, and so does nothing on the board. Without a Polish voice there is no speaker; a voice list that comes late
 // (Chrome sends `voiceschanged`, Safari may send nothing) still brings it. Enter still checks the board
-// after a tap on it, and the game saves nothing. Phase 1 covers "Kodowanie" (Zapisz and Wykonaj); the layout with the
-// speaker is in coding-on-screen-layout.spec.ts.
+// after a tap on it, and the game saves nothing. Phase 1 covers "Kodowanie" (Zapisz and Wykonaj) in depth; phase 2
+// checks the other nine game views: the speaker is there with a Polish voice, reads the card's sentence (the table of
+// the plan, decision 2026-12-20) and is gone without voices. The layout with the speaker is in the
+// *-on-screen-layout.spec.ts files.
 import { expect, test, type Locator, type Page } from "@playwright/test";
 import {
   LOCAL_ENGLISH,
@@ -77,6 +79,129 @@ async function wykonajKeys(page: Page): Promise<string[]> {
 
 async function cardKey(page: Page): Promise<string> {
   return (await page.locator("[data-card-key]").first().getAttribute("data-card-key")) ?? "";
+}
+
+interface OtherCard {
+  name: string;
+  path: string;
+  /** Accessible name of the card on the page. */
+  image: string;
+  /** Accessible name of the game view. */
+  view: string;
+  /** Bar choices made before Generuj: bar, option, the value the bar then shows. */
+  bar?: readonly [string, string, string];
+  sentence: string;
+}
+
+const OTHER_CARDS: readonly OtherCard[] = [
+  {
+    name: "Sudoku",
+    path: "/sudoku",
+    image: "Sudoku",
+    view: "Sudoku na ekranie",
+    sentence: "Uzupełnij puste pola. Nic się nie powtarza w rzędzie, kolumnie i bloku.",
+  },
+  {
+    name: "Kto ma więcej",
+    path: "/money",
+    image: "Kto ma więcej",
+    view: "Kto ma więcej na ekranie",
+    sentence: "Gdzie jest więcej pieniędzy? Wstaw znak: większe, mniejsze albo równe.",
+  },
+  {
+    name: "Który nie pasuje",
+    path: "/odd-one-out",
+    image: "Który nie pasuje",
+    view: "Który nie pasuje na ekranie",
+    sentence: "Wybierz element, który nie pasuje do innych w rzędzie.",
+  },
+  {
+    name: "Od najmniejszego",
+    path: "/size-order",
+    image: "Od najmniejszego",
+    view: "Od najmniejszego na ekranie",
+    sentence: "Ułóż obrazki od najmniejszego. Przeciągnij je palcem.",
+  },
+  {
+    name: "Sekwencje",
+    path: "/sequences",
+    image: "Sekwencje",
+    view: "Sekwencje na ekranie",
+    sentence: "Co pasuje w puste pole? Uzupełnij.",
+  },
+  {
+    name: "Cienie",
+    path: "/shadows",
+    image: "Cienie",
+    view: "Cienie na ekranie",
+    sentence: "Połącz każdy obrazek z jego cieniem.",
+  },
+  {
+    name: "Zegar Połącz",
+    path: "/clock",
+    image: "Zegar",
+    view: "Zegar na ekranie",
+    bar: ["Tryb", "Połącz", "Połącz"],
+    sentence: "Połącz zegar z tą samą godziną.",
+  },
+  {
+    name: "Krzyżówka matematyczna",
+    path: "/math-crossword",
+    image: "Krzyżówka matematyczna",
+    view: "Krzyżówka matematyczna na ekranie",
+    sentence: "Uzupełnij krzyżówkę. Działania czytaj w prawo i w dół.",
+  },
+  {
+    name: "Labirynt liczbowy Poziom 1",
+    path: "/number-maze",
+    image: "Labirynt liczbowy",
+    view: "Labirynt liczbowy na ekranie",
+    bar: ["Poziom", "Poziom 1", "1"],
+    sentence: "Prowadź palcem po liczbach: jeden, dwa, trzy i dalej, od startu do mety.",
+  },
+  {
+    name: "Labirynt liczbowy Poziom 5",
+    path: "/number-maze",
+    image: "Labirynt liczbowy",
+    view: "Labirynt liczbowy na ekranie",
+    bar: ["Poziom", "Poziom 5", "5"],
+    sentence: "Licz co dwa: dwa, cztery, sześć i dalej, od startu do mety.",
+  },
+];
+
+async function openOther(page: Page, card: OtherCard, voices: readonly MockVoice[]): Promise<Locator> {
+  await mockSpeech(page, voices);
+  await page.goto(card.path);
+  if (card.bar !== undefined) {
+    await choose(page, ...card.bar);
+  }
+  await page.getByRole("button", { name: "Generuj" }).click();
+  await expect(page.getByRole("img", { name: card.image })).toBeVisible();
+  await page.getByRole("button", { name: "Rozwiąż na ekranie" }).click();
+  const view = page.getByRole("dialog", { name: card.view });
+  await expect(view).toBeVisible();
+  return view;
+}
+
+for (const card of OTHER_CARDS) {
+  test(`${card.name}: with a Polish voice a tap reads the card's sentence, a second tap stops it`, async ({ page }) => {
+    const view = await openOther(page, card, [LOCAL_POLISH]);
+    const button = view.getByRole("button", { name: SPEAKER });
+    await expect(button).toBeVisible();
+    expect((await speechLog(page)).spoken).toEqual([]);
+    await button.click();
+    await expect(button).toHaveAttribute("aria-pressed", "true");
+    expect((await speechLog(page)).spoken).toEqual([{ text: card.sentence, voice: LOCAL_POLISH.name, lang: "pl-PL" }]);
+    await button.click();
+    await expect(button).toHaveAttribute("aria-pressed", "false");
+    expect((await speechLog(page)).speaking).toBe(false);
+  });
+
+  test(`${card.name}: an empty voice list has no speaker`, async ({ page }) => {
+    const view = await openOther(page, card, []);
+    await expect(view.getByRole("button", { name: "Wyjdź" })).toBeVisible();
+    await expect(view.getByRole("button", { name: SPEAKER })).toHaveCount(0);
+  });
 }
 
 test("a local Polish voice: a tap reads the Zapisz instruction, a second tap stops it", async ({ page }) => {
