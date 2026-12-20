@@ -1,9 +1,9 @@
 ---
 change_id: test-plan-m8
 title: Test plan po M-8 (S-60)
-status: impl_reviewed
+status: implemented
 created: 2026-12-18
-updated: 2026-12-18
+updated: 2026-12-20
 archived_at: null
 ---
 
