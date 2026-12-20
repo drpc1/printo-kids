@@ -175,8 +175,8 @@ test("stamp, field then shape, the eraser, a wrong check marks the wrong field, 
   const first = fields[0];
   const check = game(page).getByRole("button", { name: "Sprawdź" });
 
-  // Field, then shape: the shape goes in once and the selection moves on to the next empty field.
-  await field(page, first.id).click();
+  // The game opens with the first empty field selected. Field, then shape: the shape goes in once and the selection
+  // moves on to the next empty field.
   await expect(field(page, first.id)).toHaveAttribute("aria-current", "true");
   await shape(page, first.answer).click();
   await expect(field(page, first.id)).toHaveAttribute("data-entry", first.answer);
@@ -335,7 +335,8 @@ test("the keyboard: arrows pick a field, digits put the Nth shape, Backspace cle
   const fields = await readFields(page);
   const palette = await readPalette(page);
 
-  await game(page).press("ArrowRight");
+  // The first empty field is selected from the start, so the digits go there without an arrow.
+  await expect(field(page, fields[0].id)).toHaveAttribute("aria-current", "true");
   for (const [index, target] of fields.entries()) {
     if (index > 0) await game(page).press("ArrowRight");
     await typeShape(page, target, palette);

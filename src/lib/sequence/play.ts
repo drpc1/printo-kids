@@ -82,12 +82,13 @@ function numberList(card: SequenceCard, fields: readonly SequenceField[], random
   return [...numbers].sort((a, b) => a - b);
 }
 
+/** A new game: every empty field of the card empty, the first one (in reading order) selected, no stamp. */
 export function startPlay(card: SequenceCard, random: () => number): SequencePlayState {
   const fields = card.rows.flatMap((row, index) => row.gaps.map((gap) => ({ row: index, gap })));
   return {
     fields,
     entries: fields.map(() => null),
-    selected: null,
+    selected: fields[0] ?? null,
     tool: null,
     numbers: numberList(card, fields, random),
     dirty: true,
