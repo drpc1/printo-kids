@@ -48,3 +48,24 @@ Przebieg 1 pokazał jeden obszar słabo pilnowany: klawiatura w Wykonaj, przeł�
 | `play.ts:372` (`dirty: false` po dobrym)  | 1       | Po rozwiązaniu ✓ jest wyłączone przez `state.solved`, więc `dirty` nie ma wpływu na widok (równoważny; inaczej niż w krzyżówce, gdzie `dirty` zdejmuje przybliżenie planszy).                                                                                                                                                                                                    |
 
 Suma: 8 + 2 + 2 + 3 + 1 + 1 + 4 + 5 + 8 + 2 + 2 + 1 + 5 + 5 + 3 + 1 = 53. Nie wykryto żadnego błędu w kodzie produkcyjnym: wszystkie ocalałe mutanty to kod równoważny albo obrona przed wejściem, którego widok nie wysyła.
+
+## Sprawdzenie w Zapisz (GitHub 659 i 657): przebieg 3 na zakresie zmian
+
+Powtórzenie: `npm run mutate:on-screen-coding -- --mutate "src/lib/coding/play.ts:248-290" --mutate "src/lib/coding/play.ts:440-520"` (2026-12-20, ok. 3 minuty). Zakres to `nextWrongField`, `writeInto`, `checkWrite`, `walkFields` i `checkPlay`, czyli kod, który zmienił GitHub 659 (wszystkie błędne pola po ✓, zaznaczenie pierwszego i przejście na następne błędne). Test: `src/lib/coding/play.test.ts`.
+
+| Przebieg  | Wynik  | Ubite | Limit czasu | Ocalałe |
+| --------- | ------ | ----- | ----------- | ------- |
+| 3 (wąski) | 87,13% | 88    | 0           | 13      |
+
+101 mutantów, bez mutantów bez pokrycia i bez błędów. Bez nowych testów: wszystkie 13 ocalałych jest równoważnych albo niedostępnych (przejrzane pojedynczo).
+
+| Linia                                        | Mutanty | Decyzja                                                                                                                                                                                                                                        |
+| -------------------------------------------- | ------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `play.ts:446` (`commands[index]?.`)          | 2       | Pól jest tyle, ile poleceń karty (`startPlay` buduje je z poleceń), więc `commands[index]` nigdy nie jest `undefined` (równoważne).                                                                                                            |
+| `play.ts:448` (`fields.length === …`)        | 1       | Z tego samego powodu warunek jest zawsze prawdziwy (równoważny).                                                                                                                                                                               |
+| `play.ts:460` (`walkFields`, pole niepełne)  | 5       | ✓ jest wyłączone, dopóki wszystkie pola nie są pełne (`canCheck`), więc pole bez liczby albo strzałki nie dochodzi do sprawdzenia (równoważne; to samo co wiersz `play.ts:311` w przebiegu 2).                                                 |
+| `play.ts:498` (`wrong` po dobrym Wykonaj)    | 1       | Wykonaj nigdy nie ustawia `wrong` (zawsze `[]`), więc mutant wstawiający element do pustej listy nie zmienia stanu, który widok czyta po rozwiązaniu (niedostępny).                                                                            |
+| `play.ts:503` (`dirty` po dobrym Zapisz)     | 1       | Po rozwiązaniu ✓ jest wyłączone przez `state.solved`, więc `dirty` nie ma wpływu na widok (równoważny, jak `play.ts:372` w przebiegu 2).                                                                                                       |
+| `play.ts:505-506` (`wrong.length === 0 ? …`) | 3       | Gałąź „bez błędnych pól” po nierozwiązanej karcie jest niedostępna: skoro pól jest tyle co poleceń, brak błędnych pól oznacza rozwiązaną kartę, którą obsługuje wcześniejszy `return` (martwa gałąź; jej usunięcie byłoby uproszczeniem kodu). |
+
+Suma: 2 + 1 + 5 + 1 + 1 + 3 = 13. Nie wykryto błędu w kodzie produkcyjnym. Zachowanie z GitHub 659 (wszystkie błędne pola, zaznaczenie pierwszego, przejście zaznaczenia po poprawieniu) pilnują istniejące testy `a wrong Zapisz check` i `correcting after a wrong check`.
