@@ -1,4 +1,4 @@
-import { Volume, Volume2 } from "lucide-react";
+import { Volume2 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 /**
@@ -8,7 +8,6 @@ import { cn } from "@/lib/utils";
  * board.
  */
 export function PlaySpeakButton({ speaking, onToggle }: { speaking: boolean; onToggle: () => void }) {
-  const Icon = speaking ? Volume2 : Volume;
   return (
     <button
       type="button"
@@ -24,10 +23,13 @@ export function PlaySpeakButton({ speaking, onToggle }: { speaking: boolean; onT
         }
       }}
       className={cn(
-        "text-muted-foreground hover:text-foreground focus-visible:ring-ring/50 flex size-11 items-center justify-center rounded-full outline-none [-webkit-tap-highlight-color:transparent] focus-visible:ring-[3px]",
+        "text-foreground focus-visible:ring-ring/50 flex size-11 items-center justify-center rounded-full outline-none [-webkit-tap-highlight-color:transparent] focus-visible:ring-[3px]",
+        speaking && "bg-muted text-primary",
       )}
     >
-      <Icon aria-hidden className={cn("size-8")} />
+      {/* A speaker with sound waves in the text colour and a thicker line, so a child spots it next to the paler arrow;
+          while it reads, it stands on a round patch in the accent colour. */}
+      <Volume2 aria-hidden strokeWidth={2.5} className={cn("size-8")} />
     </button>
   );
 }
