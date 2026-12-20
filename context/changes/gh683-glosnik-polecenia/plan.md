@@ -319,9 +319,9 @@ Brak danych do migracji: głośnik niczego nie zapisuje.
 
 #### Manual
 
-- [ ] 1.7 iPhone Safari: Kodowanie czyta i przerywa; wyciszenie zanotowane
-- [ ] 1.8 Windows Chrome i Edge: przycisk jest; zanotowany głos
-- [ ] 1.9 Telefon w pionie i poziomie: przycisk obok strzałki, plansza bez zmian
+- [x] 1.7 iPhone Safari: Kodowanie czyta i przerywa; wyciszenie zanotowane
+- [x] 1.8 Windows Chrome i Edge: przycisk jest; zanotowany głos
+- [x] 1.9 Telefon w pionie i poziomie: przycisk obok strzałki, plansza bez zmian
 
 ### Phase 2: Pozostałe 9 kart
 
@@ -335,10 +335,10 @@ Brak danych do migracji: głośnik niczego nie zapisuje.
 
 #### Manual
 
-- [ ] 2.6 iPhone Safari, Chrome i Brave: każda z 10 kart czyta swoje zdanie
-- [ ] 2.7 Android Chrome: każda z 10 kart czyta swoje zdanie
-- [ ] 2.8 Windows Chrome i Edge: przycisk jest we wszystkich kartach
-- [ ] 2.9 Telefon w poziomie: Sekwencje i Kodowanie Poziom 4 bez nachodzenia
+- [x] 2.6 iPhone Safari, Chrome i Brave: każda z 10 kart czyta swoje zdanie
+- [x] 2.7 Android Chrome: każda z 10 kart czyta swoje zdanie
+- [x] 2.8 Windows Chrome i Edge: przycisk jest we wszystkich kartach
+- [x] 2.9 Telefon w poziomie: Sekwencje i Kodowanie Poziom 4 bez nachodzenia
 
 ### Phase 3: PRD, słownik i plan testów
 
