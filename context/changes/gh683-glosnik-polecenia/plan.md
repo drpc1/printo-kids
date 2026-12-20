@@ -310,12 +310,12 @@ Brak danych do migracji: głośnik niczego nie zapisuje.
 
 #### Automated
 
-- [ ] 1.1 Testy jednostkowe przechodzą: `npm test`
-- [ ] 1.2 Lint bez błędów: `npm run lint`
-- [ ] 1.3 Reguły zależności bez błędów: `npm run depcruise`
-- [ ] 1.4 Typy: `npx astro check`
-- [ ] 1.5 Build: `npm run build`
-- [ ] 1.6 E2E głośnika i układu Kodowania przechodzą
+- [x] 1.1 Testy jednostkowe przechodzą: `npm test`
+- [x] 1.2 Lint bez błędów: `npm run lint`
+- [x] 1.3 Reguły zależności bez błędów: `npm run depcruise`
+- [x] 1.4 Typy: `npx astro check`
+- [x] 1.5 Build: `npm run build`
+- [x] 1.6 E2E głośnika i układu Kodowania przechodzą
 
 #### Manual
 

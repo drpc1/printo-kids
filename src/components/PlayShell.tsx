@@ -5,6 +5,8 @@ import { RoundButton } from "@/components/PlayControls";
 import { PlayExitButton } from "@/components/PlayExitButton";
 import { LeaveDialog } from "@/components/PlayLeaveDialog";
 import { Praise } from "@/components/PlayPraise";
+import { PlaySpeakButton } from "@/components/PlaySpeakButton";
+import { useInstructionSpeech } from "@/hooks/useInstructionSpeech";
 import { cn } from "@/lib/utils";
 
 /** Keys the game handles itself; their browser default (scrolling, a button's click on Enter) never runs. */
@@ -45,6 +47,7 @@ export function PlayShell({
   controlsBeside = false,
   controls,
   action,
+  speech,
 }: {
   /** Screen-reader title of the view (the view has no visible text). */
   title: string;
@@ -84,6 +87,13 @@ export function PlayShell({
   controls: ReactNode;
   /** The card's check button, shown until the card is solved. */
   action: ReactNode;
+  /**
+   * The card's instruction for the speaker (GitHub 683): a button beside the exit arrow reads `text` aloud on a tap and
+   * stops on a second one. It is there only while the browser has a Polish voice, and reads nothing by itself. The
+   * reading also stops when the leave dialog opens, on leaving, and when `key` (the card's key) or `text` changes, so a
+   * new card never goes on reading the old one; playing does not stop it. A card without `speech` has no button.
+   */
+  speech?: { text: string; key: string };
 }) {
   const [confirmOpen, setConfirmOpen] = useState(false);
   const contentRef = useRef<HTMLDivElement>(null);
@@ -91,6 +101,15 @@ export function PlayShell({
   const tokenRef = useRef<string | null>(null);
   const inProgressRef = useRef(false);
   const onCloseRef = useRef(onClose);
+  const voice = useInstructionSpeech();
+  const stopSpeaking = voice.stop;
+  const speechText = speech?.text;
+  const speechKey = speech?.key;
+
+  useEffect(() => {
+    // A new card or sentence, or the leave dialog: whatever is read stops.
+    stopSpeaking();
+  }, [stopSpeaking, speechText, speechKey, confirmOpen]);
 
   useEffect(() => {
     onCloseRef.current = onClose;
@@ -125,6 +144,7 @@ export function PlayShell({
       return;
     }
     leavingRef.current = true;
+    stopSpeaking();
     setConfirmOpen(false);
     window.history.back();
   }
@@ -199,11 +219,23 @@ export function PlayShell({
           <DialogPrimitive.Title className={cn("sr-only")}>{title}</DialogPrimitive.Title>
           <div
             className={cn(
-              "self-start justify-self-start",
-              "play-wide:absolute play-wide:top-[max(6px,env(safe-area-inset-top))] play-wide:left-[max(6px,env(safe-area-inset-left))]",
+              "flex items-center gap-1 self-start justify-self-start",
+              "play-wide:absolute play-wide:flex-col play-wide:items-start play-wide:top-[max(6px,env(safe-area-inset-top))] play-wide:left-[max(6px,env(safe-area-inset-left))]",
             )}
           >
             <PlayExitButton onExit={handleExit} />
+            {speech !== undefined && voice.available ? (
+              <PlaySpeakButton
+                speaking={voice.speaking}
+                onToggle={() => {
+                  if (voice.speaking) {
+                    voice.stop();
+                  } else {
+                    voice.speak(speech.text);
+                  }
+                }}
+              />
+            ) : null}
           </div>
           <div
             style={{ "--board-aspect": boardAspect } as CSSProperties}
