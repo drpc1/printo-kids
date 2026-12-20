@@ -13,6 +13,7 @@ import {
   startPlay,
   type SizeOrderPlayState,
 } from "@/lib/size-order/play";
+import { SIZE_ORDER_SHEET } from "@/lib/size-order/sheet";
 import { cn } from "@/lib/utils";
 
 /**
@@ -134,6 +135,7 @@ export function SizeOrderPlay({
           <Check aria-hidden className={cn("size-1/2")} />
         </RoundButton>
       }
+      speech={{ text: SIZE_ORDER_SHEET.screenInstruction, key: cardKey }}
     />
   );
 }

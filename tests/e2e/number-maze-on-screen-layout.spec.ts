@@ -5,7 +5,10 @@
 // 32 px is a floor against regressions, measured near 34 px at 780×360 with the "Start"/"Meta" bands. If the bands
 // push a cell below it, make the bands smaller, not the floor. Runs on every CI project (desktop, phone-360, pixel-7,
 // tablet-768) and, on phone-360, also with the phone turned sideways. The game rules are in number-maze-on-screen.spec.ts.
+// With a Polish voice (a stand-in, speech-mock.ts) the speaker stands beside the back arrow and, like it, stays inside
+// the window and off the cells, the "Start" and "Meta" labels and ✓ (gh683-glosnik-polecenia).
 import { expect, test, type Locator, type Page } from "@playwright/test";
+import { expectSpeakerClear, LOCAL_POLISH, mockSpeech } from "./speech-mock";
 
 interface Box {
   x: number;
@@ -48,6 +51,7 @@ function game(page: Page): Locator {
 }
 
 async function openGame(page: Page, level: string): Promise<void> {
+  await mockSpeech(page, [LOCAL_POLISH]);
   await page.goto("/number-maze");
   await page.getByRole("button", { name: /^Poziom:/ }).click();
   await page.getByRole("button", { name: new RegExp(`^${level}(?=\\s|$)`) }).click();
@@ -87,6 +91,14 @@ async function expectFits(page: Page, level: string, cells: number): Promise<voi
     expect(overlaps(check, cell), `${label}: ✓ over cell ${i}`).toBe(false);
     expect(overlaps(exit, cell), `${label}: arrow over cell ${i}`).toBe(false);
   }
+  const labels = await Promise.all((await game(page).locator("[data-label]").all()).map(box));
+  expect(labels, `${label}: the Start and Meta labels`).toHaveLength(2);
+  await expectSpeakerClear(game(page), label, [
+    ["✓", check],
+    ["the exit", exit],
+    ...labels.map((band, i) => [i === 0 ? "Start" : "Meta", band] as const),
+    ...cellBoxes.map((cell, i) => [`cell ${i}`, cell] as const),
+  ]);
 }
 
 for (const { label, cells } of LEVELS) {

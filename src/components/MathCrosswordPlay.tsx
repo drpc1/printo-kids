@@ -19,6 +19,7 @@ import {
   typeDigit,
   type MathCrosswordPlayState,
 } from "@/lib/math-crossword/play";
+import { MATH_CROSSWORD_SHEET } from "@/lib/math-crossword/sheet";
 import { canType } from "@/lib/play/digit-entry";
 import { cn } from "@/lib/utils";
 
@@ -151,6 +152,7 @@ export function MathCrosswordPlay({
           <Check aria-hidden className={cn("size-1/2")} />
         </RoundButton>
       }
+      speech={{ text: MATH_CROSSWORD_SHEET.instruction, key: cardKey }}
     />
   );
 }

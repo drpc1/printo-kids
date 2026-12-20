@@ -27,8 +27,6 @@ import {
 } from "@/lib/sheet-state";
 import { cn } from "@/lib/utils";
 
-const INSTRUCTION_TEXT = ODD_ONE_OUT_SHEET.instructionLines.join(" ");
-
 /**
  * The "Który nie pasuje" card page: Generuj, the character, level and Kolory controls, the card, Drukuj, and the shared
  * profile corner. The chosen character stands by the instruction on the card and says it. Level and colors both
@@ -193,7 +191,7 @@ function OddOneOutSheet({
           top={sheet.band.y}
           characterId={characterId}
           characterSrc={characterSrc}
-          text={INSTRUCTION_TEXT}
+          text={ODD_ONE_OUT_SHEET.instructionText}
         />
       ) : (
         <PlainInstruction

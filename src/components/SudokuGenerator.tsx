@@ -257,7 +257,7 @@ function SudokuSheet({
           top={sheet.instruction.top}
           characterId={characterId}
           characterSrc={characterSrc}
-          text={SUDOKU_SHEET.instructionLines.join(" ")}
+          text={SUDOKU_SHEET.instructionText}
         />
       ) : (
         <PlainInstruction layout={plain} centerX={sheet.instruction.x} top={sheet.instruction.top} />

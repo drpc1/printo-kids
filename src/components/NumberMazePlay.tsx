@@ -72,6 +72,7 @@ export function NumberMazePlay({
   }
   const playCard = card;
   const playState = state;
+  const level = numberMazeLevelById(playCard.levelId);
 
   // Updates read the latest state (not `playState`): a finger leading the path moves quicker than a render.
   function handleKeyDown(event: KeyboardEvent<HTMLDivElement>): void {
@@ -103,7 +104,7 @@ export function NumberMazePlay({
       onClose={onClose}
       onNext={onNewCard}
       onGameKey={handleKeyDown}
-      boardAspect={numberMazeBoardAspect(numberMazeLevelById(playCard.levelId))}
+      boardAspect={numberMazeBoardAspect(level)}
       board={
         <NumberMazePlayBoard
           card={playCard}
@@ -125,6 +126,7 @@ export function NumberMazePlay({
           <Check aria-hidden className={cn("size-1/2")} />
         </RoundButton>
       }
+      speech={{ text: level.screenInstruction, key: numberMazeCardKey(playCard) }}
     />
   );
 }

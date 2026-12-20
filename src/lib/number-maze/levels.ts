@@ -21,11 +21,17 @@ export interface NumberMazeLevel {
   near: number;
   /** The instruction in the speech bubble. */
   instruction: string;
+  /**
+   * What the speaker of the game view reads (GitHub 683): the numbers in words, since a voice reads "1, 2, 3…" and
+   * "co 2" badly, and the child leads a finger instead of drawing.
+   */
+  screenInstruction: string;
 }
 
 export const DEFAULT_NUMBER_MAZE_LEVEL_ID: NumberMazeLevelId = "poziom1";
 
 const BY_ONE = "Idź po liczbach 1, 2, 3… od startu do mety.";
+const BY_ONE_SCREEN = "Prowadź palcem po liczbach: jeden, dwa, trzy i dalej, od startu do mety.";
 
 // Values from the accepted mockup (context/changes/number-maze-card/, PRD Business Logic); the trial print decides.
 // Every path length keeps the parity of the shortest path to the goal, so the goal can be reached.
@@ -42,6 +48,7 @@ export const NUMBER_MAZE_LEVELS: readonly NumberMazeLevel[] = [
     count: 15,
     near: 3,
     instruction: BY_ONE,
+    screenInstruction: BY_ONE_SCREEN,
   },
   {
     id: "poziom2",
@@ -55,6 +62,7 @@ export const NUMBER_MAZE_LEVELS: readonly NumberMazeLevel[] = [
     count: 20,
     near: 3,
     instruction: BY_ONE,
+    screenInstruction: BY_ONE_SCREEN,
   },
   {
     id: "poziom3",
@@ -68,6 +76,7 @@ export const NUMBER_MAZE_LEVELS: readonly NumberMazeLevel[] = [
     count: 30,
     near: 2,
     instruction: BY_ONE,
+    screenInstruction: BY_ONE_SCREEN,
   },
   {
     id: "poziom4",
@@ -81,6 +90,7 @@ export const NUMBER_MAZE_LEVELS: readonly NumberMazeLevel[] = [
     count: 50,
     near: 2,
     instruction: BY_ONE,
+    screenInstruction: BY_ONE_SCREEN,
   },
   {
     id: "poziom5",
@@ -94,6 +104,7 @@ export const NUMBER_MAZE_LEVELS: readonly NumberMazeLevel[] = [
     count: 30,
     near: 2,
     instruction: "Licz co 2: 2, 4, 6… od startu do mety.",
+    screenInstruction: "Licz co dwa: dwa, cztery, sześć i dalej, od startu do mety.",
   },
   {
     id: "poziom6",
@@ -107,6 +118,7 @@ export const NUMBER_MAZE_LEVELS: readonly NumberMazeLevel[] = [
     count: 40,
     near: 2,
     instruction: "Licz co 5: 5, 10, 15… od startu do mety.",
+    screenInstruction: "Licz co pięć: pięć, dziesięć, piętnaście i dalej, od startu do mety.",
   },
 ];
 

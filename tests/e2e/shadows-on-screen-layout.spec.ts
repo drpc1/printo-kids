@@ -3,7 +3,10 @@
 // (each half row: a picture or a shadow with its dot), ✓ and the back arrow stay inside the window and apart, and a tap
 // field is at least 56 px. Runs on every CI project (desktop, phone-360, pixel-7, tablet-768) and, on phone-360, also
 // with the phone turned sideways, where 6 pairs are the tightest case. The game rules are in shadows-on-screen.spec.ts.
+// With a Polish voice (a stand-in, speech-mock.ts) the speaker stands beside the back arrow and, like it, stays inside
+// the window and off the tap fields, the eraser and ✓ (gh683-glosnik-polecenia).
 import { expect, test, type Locator, type Page } from "@playwright/test";
+import { expectSpeakerClear, LOCAL_POLISH, mockSpeech, TOOL_SELECTOR } from "./speech-mock";
 
 interface Box {
   x: number;
@@ -44,6 +47,7 @@ function game(page: Page): Locator {
 }
 
 async function openGame(page: Page, level: string): Promise<void> {
+  await mockSpeech(page, [LOCAL_POLISH]);
   await page.goto("/shadows");
   await page.getByRole("button", { name: /^Poziom:/ }).click();
   await page.getByRole("button", { name: new RegExp(`^${level}(?=\\s|$)`) }).click();
@@ -83,6 +87,14 @@ async function expectFits(page: Page, level: string, pairs: number): Promise<voi
     expect(overlaps(check, field), `${label}: ✓ over tap field ${i}`).toBe(false);
     expect(overlaps(exit, field), `${label}: arrow over tap field ${i}`).toBe(false);
   }
+  const tools = await Promise.all((await game(page).locator(TOOL_SELECTOR).all()).map(box));
+  expect(tools, `${label}: the eraser is the one tool`).toHaveLength(1);
+  await expectSpeakerClear(game(page), label, [
+    ["✓", check],
+    ["the exit", exit],
+    ["the eraser", tools[0]],
+    ...fieldBoxes.map((field, i) => [`tap field ${i}`, field] as const),
+  ]);
 }
 
 for (const { label, pairs } of LEVELS) {

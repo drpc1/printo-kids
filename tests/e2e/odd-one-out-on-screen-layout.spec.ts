@@ -2,8 +2,11 @@
 // The game view of "Który nie pasuje" fits every screen without scrolling at every level (4×5, 5×5 and 6×6 pictures):
 // the rows, ✓ and the back arrow stay inside the window and apart, and a picture field is at least 56 px. Runs on every
 // CI project (desktop, phone-360, pixel-7, tablet-768) and, on phone-360, also with the phone turned sideways. The
-// game rules themselves are in odd-one-out-on-screen.spec.ts.
+// game rules themselves are in odd-one-out-on-screen.spec.ts. With a Polish voice (a stand-in, speech-mock.ts) the
+// speaker stands beside the back arrow and, like it, stays inside the window and off the rows and ✓
+// (gh683-glosnik-polecenia).
 import { expect, test, type Locator, type Page } from "@playwright/test";
+import { expectSpeakerClear, LOCAL_POLISH, mockSpeech } from "./speech-mock";
 
 interface Box {
   x: number;
@@ -15,6 +18,8 @@ interface Box {
 /** PRD US-45: a tap target of at least 56 px for a picture. */
 const MIN_TAP = 56;
 const LEVELS = ["łatwy", "średni", "trudny"] as const;
+/** Rows of a card on each level (`rowCount` in src/lib/odd-one-out/levels.ts). */
+const ROWS: Record<(typeof LEVELS)[number], number> = { łatwy: 5, średni: 5, trudny: 6 };
 
 async function box(locator: Locator): Promise<Box> {
   const found = await locator.boundingBox();
@@ -35,6 +40,7 @@ function inside(inner: Box, width: number, height: number): boolean {
 }
 
 async function openGame(page: Page, level: string): Promise<void> {
+  await mockSpeech(page, [LOCAL_POLISH]);
   await page.goto("/odd-one-out");
   await page.getByRole("button", { name: /^Poziom:/ }).click();
   await page.getByRole("button", { name: new RegExp(`^${level}(?=\\s|$)`) }).click();
@@ -44,7 +50,7 @@ async function openGame(page: Page, level: string): Promise<void> {
   await expect(page.getByRole("dialog", { name: "Który nie pasuje na ekranie" })).toBeVisible();
 }
 
-async function expectFits(page: Page, level: string): Promise<void> {
+async function expectFits(page: Page, level: (typeof LEVELS)[number]): Promise<void> {
   const game = page.getByRole("dialog", { name: "Który nie pasuje na ekranie" });
   const { width, height } = await page.evaluate(() => ({ width: window.innerWidth, height: window.innerHeight }));
   const view = await page.locator("[data-odd-one-out-play]").evaluate((element) => ({
@@ -62,6 +68,7 @@ async function expectFits(page: Page, level: string): Promise<void> {
   const fieldBoxes = await Promise.all((await fields.all()).map(box));
   expect(fieldBoxes.length).toBeGreaterThanOrEqual(20);
   const rowBoxes = await Promise.all((await game.locator("[data-row]").all()).map(box));
+  expect(rowBoxes, `${level}: rows on the board`).toHaveLength(ROWS[level]);
   const check = await box(game.getByRole("button", { name: "Sprawdź" }));
   const exit = await box(game.getByRole("button", { name: "Wyjdź" }));
 
@@ -74,6 +81,7 @@ async function expectFits(page: Page, level: string): Promise<void> {
   for (const [name, part] of parts) {
     expect(inside(part, width, height), `${label}: ${name} inside the window`).toBe(true);
   }
+  await expectSpeakerClear(game, label, parts);
   for (const [i, field] of fieldBoxes.entries()) {
     expect(field.width, `${label}: picture field ${i} width`).toBeGreaterThanOrEqual(MIN_TAP - 0.5);
     expect(field.height, `${label}: picture field ${i} height`).toBeGreaterThanOrEqual(MIN_TAP - 0.5);

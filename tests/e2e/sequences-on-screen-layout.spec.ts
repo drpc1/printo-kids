@@ -3,8 +3,11 @@
 // scrolling: the board, the palette with its numbers, ✓ and the back arrow stay inside the window and apart. A palette
 // button is at least 44 px and not larger than a field of the board (answers and fields feel alike), ✓ is at least 56 px; an empty field's tap area is at least as tall and as wide as a field. Runs
 // on every CI project (desktop, phone-360, pixel-7, tablet-768) and, on phone-360, also with the phone turned sideways.
-// The game rules themselves are in sequences-on-screen.spec.ts.
+// The game rules themselves are in sequences-on-screen.spec.ts. With a Polish voice (a stand-in, speech-mock.ts) the
+// speaker stands beside the back arrow and, like it, stays inside the window and off the board, the palette, the
+// eraser and ✓, also sideways where the palette reaches down to 104 px above the bottom (gh683-glosnik-polecenia).
 import { expect, test, type Locator, type Page } from "@playwright/test";
+import { expectSpeakerClear, LOCAL_POLISH, mockSpeech } from "./speech-mock";
 
 interface Box {
   x: number;
@@ -41,6 +44,7 @@ function game(page: Page): Locator {
 
 /** Opens a level (Poziom 4 by default) on screen. */
 async function openGame(page: Page, level = 4): Promise<void> {
+  await mockSpeech(page, [LOCAL_POLISH]);
   await page.goto("/sequences");
   await page.getByRole("button", { name: /^Poziom:/ }).click();
   await page.getByRole("button", { name: new RegExp(`^Poziom ${level}\\b`) }).click();
@@ -98,6 +102,9 @@ async function expectFits(page: Page): Promise<void> {
   for (const [name, part] of parts) {
     expect(inside(part, width, height), `${label}: ${name} inside the window`).toBe(true);
   }
+  // Sideways the eraser stands next to ✓, out of the palette.
+  const eraser = await box(view.locator("button[aria-label='Gumka']:visible"));
+  await expectSpeakerClear(view, label, [...parts, ["the eraser", eraser]]);
   // The board takes the screen: as wide as the window in portrait, as tall as it sideways (a tiny board slipped through
   // once, 2026-12-19), and its fields are not much smaller than the palette's buttons.
   expect(

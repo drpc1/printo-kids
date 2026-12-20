@@ -2,8 +2,11 @@
 // The game view of "Kto ma więcej" fits every screen without scrolling: the five rows, the three sign buttons, ✓ and
 // the back arrow stay inside the window and apart, a sign field and a sign button are at least 56 px. Runs on every CI
 // project (desktop, phone-360, pixel-7, tablet-768) and, on phone-360, also with the phone turned sideways. The game
-// rules themselves are in money-on-screen.spec.ts.
+// rules themselves are in money-on-screen.spec.ts. With a Polish voice (a stand-in, speech-mock.ts) the speaker stands
+// beside the back arrow and, like it, stays inside the window and off the rows, the sign buttons and ✓
+// (gh683-glosnik-polecenia).
 import { expect, test, type Locator, type Page } from "@playwright/test";
+import { expectSpeakerClear, LOCAL_POLISH, mockSpeech, TOOL_SELECTOR } from "./speech-mock";
 
 interface Box {
   x: number;
@@ -34,6 +37,7 @@ function inside(inner: Box, width: number, height: number): boolean {
 }
 
 async function openGame(page: Page): Promise<void> {
+  await mockSpeech(page, [LOCAL_POLISH]);
   await page.goto("/money");
   await page.getByRole("button", { name: "Generuj" }).click();
   await expect(page.getByRole("img", { name: "Kto ma więcej" })).toBeVisible();
@@ -60,7 +64,7 @@ async function expectFits(page: Page): Promise<void> {
   const fieldBoxes = await Promise.all((await fields.all()).map(box));
   const rows = game.locator("[data-row]");
   const rowBoxes = await Promise.all((await rows.all()).map(box));
-  const tools = game.locator("button[aria-pressed]");
+  const tools = game.locator(TOOL_SELECTOR);
   const toolBoxes = await Promise.all((await tools.all()).map(box));
   expect(toolBoxes).toHaveLength(4);
   const check = await box(game.getByRole("button", { name: "Sprawdź" }));
@@ -76,6 +80,7 @@ async function expectFits(page: Page): Promise<void> {
   for (const [name, part] of parts) {
     expect(inside(part, width, height), `${label}: ${name} inside the window`).toBe(true);
   }
+  await expectSpeakerClear(game, label, parts);
   for (const [i, field] of fieldBoxes.entries()) {
     expect(field.width, `${label}: sign field ${i} width`).toBeGreaterThanOrEqual(MIN_TAP - 0.5);
     expect(field.height, `${label}: sign field ${i} height`).toBeGreaterThanOrEqual(MIN_TAP - 0.5);

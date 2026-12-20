@@ -2,8 +2,11 @@
 // The game view of "Zegar" (Połącz) fits every screen without scrolling at every level, with and without "24 h": the tap
 // fields (each half row: a dial or a digital clock with its dot), ✓ and the back arrow stay inside the window and apart,
 // and a tap field is at least 56 px. Runs on every CI project (desktop, phone-360, pixel-7, tablet-768) and, on
-// phone-360, also with the phone turned sideways. The game rules are in clock-on-screen.spec.ts.
+// phone-360, also with the phone turned sideways. The game rules are in clock-on-screen.spec.ts. With a Polish voice (a
+// stand-in, speech-mock.ts) the speaker stands beside the back arrow and, like it, stays inside the window and off the
+// tap fields, the eraser and ✓ (gh683-glosnik-polecenia).
 import { expect, test, type Locator, type Page } from "@playwright/test";
+import { expectSpeakerClear, LOCAL_POLISH, mockSpeech, TOOL_SELECTOR } from "./speech-mock";
 
 interface Box {
   x: number;
@@ -45,6 +48,7 @@ async function choose(page: Page, bar: string, option: string): Promise<void> {
 }
 
 async function openGame(page: Page, level: string, h24: boolean): Promise<void> {
+  await mockSpeech(page, [LOCAL_POLISH]);
   await page.goto("/clock");
   await choose(page, "Tryb", "Połącz");
   await page.getByRole("button", { name: /^Poziom:/ }).click();
@@ -88,6 +92,14 @@ async function expectFits(page: Page, label: string): Promise<void> {
     expect(overlaps(check, field), `${where}: ✓ over tap field ${i}`).toBe(false);
     expect(overlaps(exit, field), `${where}: arrow over tap field ${i}`).toBe(false);
   }
+  const tools = await Promise.all((await game(page).locator(TOOL_SELECTOR).all()).map(box));
+  expect(tools, `${where}: the eraser is the one tool`).toHaveLength(1);
+  await expectSpeakerClear(game(page), where, [
+    ["✓", check],
+    ["the exit", exit],
+    ["the eraser", tools[0]],
+    ...fieldBoxes.map((field, i) => [`tap field ${i}`, field] as const),
+  ]);
 }
 
 for (const level of LEVELS) {

@@ -15,6 +15,7 @@ import {
   tapEraser,
   type ShadowsPlayState,
 } from "@/lib/shadows/play";
+import { SHADOWS_SHEET } from "@/lib/shadows/sheet";
 import { cn } from "@/lib/utils";
 
 /**
@@ -138,6 +139,7 @@ export function ShadowsPlay({
           <Check aria-hidden className={cn("size-1/2")} />
         </RoundButton>
       }
+      speech={{ text: SHADOWS_SHEET.instruction, key: shadowsCardKey(playCard) }}
     />
   );
 }

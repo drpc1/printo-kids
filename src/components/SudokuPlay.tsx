@@ -19,6 +19,7 @@ import {
   type PlayTool,
 } from "@/lib/sudoku/play";
 import { SUDOKU_SHAPE_NAMES, sudokuShapePath } from "@/lib/sudoku/shapes";
+import { SUDOKU_SHEET } from "@/lib/sudoku/sheet";
 import { cn } from "@/lib/utils";
 
 /**
@@ -183,6 +184,7 @@ export function SudokuPlay({
           <Check aria-hidden className={cn("size-1/2")} />
         </RoundButton>
       }
+      speech={{ text: SUDOKU_SHEET.instructionText, key: playCard.key }}
     />
   );
 }

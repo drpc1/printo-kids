@@ -265,6 +265,7 @@ export function SequencePlay({
           {checkButton(cn("play-wide:size-[max(56px,var(--wide-button))]"))}
         </div>
       }
+      speech={{ text: SEQUENCE_SHEET.instructionText, key: playCard.key }}
     />
   );
 }

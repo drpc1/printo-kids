@@ -15,6 +15,7 @@ import {
   tapSign,
   type MoneyPlayState,
 } from "@/lib/money/play";
+import { MONEY_SHEET } from "@/lib/money/sheet";
 import { cn } from "@/lib/utils";
 
 const SIGN_NAMES = { right: "Mniejsze niż", equal: "Równe", left: "Większe niż" } as const;
@@ -160,6 +161,7 @@ export function MoneyPlay({
           <Check aria-hidden className={cn("size-1/2")} />
         </RoundButton>
       }
+      speech={{ text: MONEY_SHEET.screenInstruction, key: playCard.key }}
     />
   );
 }

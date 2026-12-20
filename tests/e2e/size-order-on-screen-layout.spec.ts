@@ -3,8 +3,11 @@
 // the rows, ✓ and the back arrow stay inside the window and apart, and the grip of a picture (its whole cell, there are
 // no answer fields) is at least 56 px both ways. Runs on every
 // CI project (desktop, phone-360, pixel-7, tablet-768) and, on phone-360, also with the phone turned sideways. The
-// game rules themselves are in size-order-on-screen.spec.ts.
+// game rules themselves are in size-order-on-screen.spec.ts. With a Polish voice (a stand-in, speech-mock.ts) the
+// speaker stands beside the back arrow and, like it, stays inside the window and off the rows and ✓
+// (gh683-glosnik-polecenia).
 import { expect, test, type Locator, type Page } from "@playwright/test";
+import { expectSpeakerClear, LOCAL_POLISH, mockSpeech } from "./speech-mock";
 
 interface Box {
   x: number;
@@ -18,6 +21,8 @@ const MIN_TAP = 56;
 const LEVELS = ["łatwy", "średni", "trudny"] as const;
 /** Pictures on the board per level: 3×4, 4×4 and 5×5. */
 const FIELDS: Record<(typeof LEVELS)[number], number> = { łatwy: 12, średni: 16, trudny: 25 };
+/** Rows of a card on each level (`rowCount` in src/lib/size-order/levels.ts). */
+const ROWS: Record<(typeof LEVELS)[number], number> = { łatwy: 4, średni: 4, trudny: 5 };
 
 async function box(locator: Locator): Promise<Box> {
   const found = await locator.boundingBox();
@@ -38,6 +43,7 @@ function inside(inner: Box, width: number, height: number): boolean {
 }
 
 async function openGame(page: Page, level: string): Promise<void> {
+  await mockSpeech(page, [LOCAL_POLISH]);
   await page.goto("/size-order");
   await page.getByRole("button", { name: /^Poziom:/ }).click();
   await page.getByRole("button", { name: new RegExp(`^${level}(?=\\s|$)`) }).click();
@@ -67,6 +73,7 @@ async function expectFits(page: Page, level: (typeof LEVELS)[number]): Promise<v
   // The frame of a row, not the whole row: a picture's drawing may spill past its clipped cell, which getBoundingClientRect
   // of the row group counts although nothing of it is drawn there.
   const rowBoxes = await Promise.all((await game.locator("[data-row] > rect:first-child").all()).map(box));
+  expect(rowBoxes, `${level}: rows on the board`).toHaveLength(ROWS[level]);
   const check = await box(game.getByRole("button", { name: "Sprawdź" }));
   const exit = await box(game.getByRole("button", { name: "Wyjdź" }));
 
@@ -79,6 +86,7 @@ async function expectFits(page: Page, level: (typeof LEVELS)[number]): Promise<v
   for (const [name, part] of parts) {
     expect(inside(part, width, height), `${label}: ${name} inside the window`).toBe(true);
   }
+  await expectSpeakerClear(game, label, parts);
   for (const [i, field] of fieldBoxes.entries()) {
     expect(field.width, `${label}: picture grip ${i} width`).toBeGreaterThanOrEqual(MIN_TAP - 0.5);
     expect(field.height, `${label}: picture grip ${i} height`).toBeGreaterThanOrEqual(MIN_TAP - 0.5);

@@ -5,8 +5,12 @@
 // than 40 px on screen (the 360 px phone on Poziom 7, upright and sideways), a tap on an empty field zooms the board to
 // a cell of about 48 px; the magnifier button goes back to the whole board without covering the keypad or ✓, and a
 // check zooms out too. Where a cell is at least 40 px (the tablet), a tap does not zoom. Runs on every CI project
-// (desktop, phone-360, pixel-7, tablet-768). The game rules themselves are in math-crossword-on-screen.spec.ts.
+// (desktop, phone-360, pixel-7, tablet-768). The game rules themselves are in math-crossword-on-screen.spec.ts. With a
+// Polish voice (a stand-in, speech-mock.ts) the speaker stands beside the back arrow and, like it, stays inside the
+// window and off the board, the keypad and ✓; a tap on it keeps the zoomed board and the selected field
+// (gh683-glosnik-polecenia).
 import { expect, test, type Locator, type Page, type TestInfo } from "@playwright/test";
+import { expectSpeakerClear, LOCAL_POLISH, mockSpeech, SPEAKER } from "./speech-mock";
 
 interface Box {
   x: number;
@@ -56,6 +60,7 @@ async function cellPx(page: Page, id: string): Promise<number> {
 }
 
 async function openGame(page: Page, level: number): Promise<void> {
+  await mockSpeech(page, [LOCAL_POLISH]);
   await page.goto("/math-crossword");
   await page.getByRole("button", { name: /^Poziom:/ }).click();
   await page.getByRole("button", { name: new RegExp(`^Poziom ${level}\\b`) }).click();
@@ -114,6 +119,7 @@ async function expectFits(page: Page): Promise<void> {
   for (const [name, part] of parts) {
     expect(inside(part, width, height), `${label}: ${name} inside the window`).toBe(true);
   }
+  await expectSpeakerClear(view, label, parts);
   for (const [i, key] of keys.entries()) {
     expect(key.width, `${label}: key ${i} width`).toBeGreaterThanOrEqual(MIN_KEY - 0.5);
     expect(key.height, `${label}: key ${i} height`).toBeGreaterThanOrEqual((sideways ? MIN_KEY : MIN_TAP) - 0.5);
@@ -160,6 +166,15 @@ async function expectZoomRule(page: Page, testInfo: TestInfo): Promise<boolean> 
     expect(overlaps(magnifier, await box(key)), "magnifier over a key").toBe(false);
   }
   expect(overlaps(magnifier, await box(view.getByRole("button", { name: "Sprawdź" }))), "magnifier over ✓").toBe(false);
+  // Reading the instruction is no tap on the board: the zoom and the selected field stay.
+  const speaker = view.getByRole("button", { name: SPEAKER });
+  expect(overlaps(magnifier, await box(speaker)), "magnifier under the speaker").toBe(false);
+  const scale = await zoomScale(page);
+  await tap(speaker, testInfo);
+  await expect(speaker).toHaveAttribute("aria-pressed", "true");
+  expect(await zoomScale(page), "the zoom after the speaker").toBe(scale);
+  await expect(whole).toBeVisible();
+  await expect(view.locator(`[data-blank="${id}"]`)).toHaveAttribute("data-selected", "true");
 
   await tap(whole, testInfo);
   await expect.poll(() => zoomScale(page)).toBe(1);
