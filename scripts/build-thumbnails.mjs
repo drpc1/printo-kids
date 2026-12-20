@@ -63,6 +63,7 @@ import { layoutPlainInstruction } from "../src/lib/sheet/plain-instruction.ts";
 import { codingInstruction, codingLevelById, codingModeById } from "../src/lib/coding/levels.ts";
 import { CODING_SHEET } from "../src/lib/coding/sheet.ts";
 import { generateSizeOrderCard } from "../src/lib/size-order/generate.ts";
+import { drawingBounds } from "../src/lib/size-order/drawings.ts";
 import { iconBounds, layoutSizeOrderSheet } from "../src/lib/size-order/layout.ts";
 import { DEFAULT_SIZE_ORDER_LEVEL_ID, sizeOrderLevelById } from "../src/lib/size-order/levels.ts";
 import { SIZE_ORDER_SHEET } from "../src/lib/size-order/sheet.ts";
@@ -1037,6 +1038,67 @@ const codingOutFile = resolve(dirname(fileURLToPath(import.meta.url)), "../publi
 writeFileSync(codingOutFile, codingLines.join("\n"));
 console.log(`Wrote ${codingOutFile} (${codingCard.path.join("")})`);
 
+// Pictures of the "Cienie" catalog, shared by the size-order card (its drawing rows) and the shadows card: the picture
+// colors read from src/styles/global.css (--picture-*), a picture in two passes (outlines, then fills, then details) and
+// a shadow as the body shapes in black. A raster picture (an image cut from a sheet) is embedded as a data URI, because
+// a thumbnail is shown as an <img> and cannot load another file.
+const shadowsCss = readFileSync(resolve(dirname(fileURLToPath(import.meta.url)), "../src/styles/global.css"), "utf8");
+const PICTURE_HEX = Object.fromEntries(
+  [...shadowsCss.matchAll(/--picture-(\w+): (#[0-9a-f]{6});/g)].map((match) => [match[1], match[2]]),
+);
+const SHADOW_OUTLINE = 2 * PICTURE_LINE_WIDTH;
+
+function shadowShapeSvg(shape, color, pad) {
+  const edge = pad > 0 ? ` stroke="${color}" stroke-width="${pad}" stroke-linejoin="round"` : "";
+  switch (shape.kind) {
+    case "path":
+      return `<path d="${shape.d}" fill="${color}"${edge}/>`;
+    case "rect":
+      return `<rect x="${shape.x}" y="${shape.y}" width="${shape.width}" height="${shape.height}" rx="${shape.rx ?? 0}" fill="${color}"${edge}/>`;
+    case "circle":
+      return `<circle cx="${shape.cx}" cy="${shape.cy}" r="${shape.r}" fill="${color}"${edge}/>`;
+    case "ellipse":
+      return `<ellipse cx="${shape.cx}" cy="${shape.cy}" rx="${shape.rx}" ry="${shape.ry}" transform="rotate(${shape.rotate ?? 0} ${shape.cx} ${shape.cy})" fill="${color}"${edge}/>`;
+    default:
+      return `<path d="${shape.d}" fill="none" stroke="${color}" stroke-width="${num(shape.width - SHADOW_OUTLINE + pad)}" stroke-linecap="round" stroke-linejoin="round"/>`;
+  }
+}
+
+function shadowsPictureSvg(id, field, shadow) {
+  const picture = shadowPictureById(id);
+  if (picture === undefined) {
+    throw new Error(`Unknown shadows picture ${id}`);
+  }
+  if (picture.raster !== undefined) {
+    const png = readFileSync(
+      resolve(
+        dirname(fileURLToPath(import.meta.url)),
+        `../public${shadow ? picture.raster.shadow : picture.raster.image}`,
+      ),
+    );
+    return `<g transform="translate(${num(field.x)} ${num(field.y)}) scale(${num(field.size / PICTURE_BOX)})"><image href="data:image/png;base64,${png.toString("base64")}" width="${PICTURE_BOX}" height="${PICTURE_BOX}"/></g>`;
+  }
+  const body = picture.shapes.filter((shape) => shape.detail !== true);
+  const details = picture.shapes.filter((shape) => shape.detail === true);
+  const parts = shadow
+    ? body.map((shape) => shadowShapeSvg(shape, "#000", SHADOW_OUTLINE))
+    : [
+        ...body.map((shape) => shadowShapeSvg(shape, PICTURE_HEX.line, SHADOW_OUTLINE)),
+        ...body.map((shape) => shadowShapeSvg(shape, PICTURE_HEX[shape.paint], 0)),
+        ...details.flatMap((shape) =>
+          shape.kind === "stroke"
+            ? [
+                `<path d="${shape.d}" fill="none" stroke="${PICTURE_HEX[shape.paint]}" stroke-width="${shape.width}" stroke-linecap="round" stroke-linejoin="round"/>`,
+              ]
+            : [
+                shadowShapeSvg(shape, PICTURE_HEX.line, SHADOW_OUTLINE),
+                shadowShapeSvg(shape, PICTURE_HEX[shape.paint], 0),
+              ],
+        ),
+      ];
+  return `<g transform="translate(${num(field.x)} ${num(field.y)}) scale(${num(field.size / PICTURE_BOX)})">${parts.join("")}</g>`;
+}
+
 // Size-order card: the same elements SizeOrderSheet draws (src/components/SizeOrderSheet.tsx), in literal black and white
 // at the default level (łatwy) without colors, with positions from `layoutSizeOrderSheet` and the shared constants from
 // src/lib/size-order/sheet.ts. The band holds the plain instruction (no character).
@@ -1078,6 +1140,19 @@ sizeCard.rows.forEach((row, rowIndex) => {
         ...icon.figures.map(oddFigure),
         "</g>",
       );
+    } else if (row.picture.kind === "drawing") {
+      // Without colors a drawing is its black shadow, as tall as the slot (its shadow's box), on the baseline.
+      const bounds = drawingBounds(row.picture.id);
+      if (bounds === null) {
+        throw new Error(`Drawing ${row.picture.id} has no shadow box`);
+      }
+      const factor = slot.height / (bounds.y1 - bounds.y0);
+      const field = {
+        x: slot.cx - ((bounds.x0 + bounds.x1) / 2) * factor,
+        y: rowLayout.baseline - bounds.y1 * factor,
+        size: PICTURE_BOX * factor,
+      };
+      sizeLines.push(shadowsPictureSvg(row.picture.id, field, true));
     } else {
       sizeLines.push(
         `<path d="${sudokuShapePath(row.picture.id, slot.cx, rowLayout.baseline - slot.height / 2, slot.height - SIZE.shapeStroke)}" fill="#fff" stroke="#000" stroke-width="${SIZE.shapeStroke}" stroke-linejoin="round"/>`,
@@ -1149,15 +1224,10 @@ writeFileSync(numberOutFile, numberLines.join("\n"));
 console.log(`Wrote ${numberOutFile} (${numberCard.path.length} path cells)`);
 
 // Shadows card: the same elements ShadowsSheet draws (src/components/ShadowsSheet.tsx) at the default level (łatwy),
-// with positions from `layoutShadowsSheet` and the picture colors read from src/styles/global.css (--picture-*). The
-// band holds the plain instruction (no character). Pictures draw in two passes (outlines, then fills, then details);
-// shadows are the body shapes in black.
+// with positions from `layoutShadowsSheet` and the pictures drawn by `shadowsPictureSvg` above. The band holds the plain
+// instruction (no character).
 const SHADOWS_SEED = 20261121;
 const SHADOWS = SHADOWS_SHEET;
-const shadowsCss = readFileSync(resolve(dirname(fileURLToPath(import.meta.url)), "../src/styles/global.css"), "utf8");
-const PICTURE_HEX = Object.fromEntries(
-  [...shadowsCss.matchAll(/--picture-(\w+): (#[0-9a-f]{6});/g)].map((match) => [match[1], match[2]]),
-);
 const shadowsCard = generateShadowsCard(mulberry32(SHADOWS_SEED), shadowsLevelById(DEFAULT_SHADOWS_LEVEL_ID));
 if (shadowsCard === null) {
   throw new Error(`Seed ${SHADOWS_SEED} did not produce a valid shadows card`);
@@ -1169,49 +1239,6 @@ const shadowsPlain = layoutPlainInstruction({
   inset: SHADOWS.inset,
 });
 const shadowsLayout = layoutShadowsSheet(shadowsCard, shadowsPlain.height);
-const SHADOW_OUTLINE = 2 * PICTURE_LINE_WIDTH;
-
-function shadowShapeSvg(shape, color, pad) {
-  const edge = pad > 0 ? ` stroke="${color}" stroke-width="${pad}" stroke-linejoin="round"` : "";
-  switch (shape.kind) {
-    case "path":
-      return `<path d="${shape.d}" fill="${color}"${edge}/>`;
-    case "rect":
-      return `<rect x="${shape.x}" y="${shape.y}" width="${shape.width}" height="${shape.height}" rx="${shape.rx ?? 0}" fill="${color}"${edge}/>`;
-    case "circle":
-      return `<circle cx="${shape.cx}" cy="${shape.cy}" r="${shape.r}" fill="${color}"${edge}/>`;
-    case "ellipse":
-      return `<ellipse cx="${shape.cx}" cy="${shape.cy}" rx="${shape.rx}" ry="${shape.ry}" transform="rotate(${shape.rotate ?? 0} ${shape.cx} ${shape.cy})" fill="${color}"${edge}/>`;
-    default:
-      return `<path d="${shape.d}" fill="none" stroke="${color}" stroke-width="${num(shape.width - SHADOW_OUTLINE + pad)}" stroke-linecap="round" stroke-linejoin="round"/>`;
-  }
-}
-
-function shadowsPictureSvg(id, field, shadow) {
-  const picture = shadowPictureById(id);
-  if (picture === undefined) {
-    throw new Error(`Unknown shadows picture ${id}`);
-  }
-  const body = picture.shapes.filter((shape) => shape.detail !== true);
-  const details = picture.shapes.filter((shape) => shape.detail === true);
-  const parts = shadow
-    ? body.map((shape) => shadowShapeSvg(shape, "#000", SHADOW_OUTLINE))
-    : [
-        ...body.map((shape) => shadowShapeSvg(shape, PICTURE_HEX.line, SHADOW_OUTLINE)),
-        ...body.map((shape) => shadowShapeSvg(shape, PICTURE_HEX[shape.paint], 0)),
-        ...details.flatMap((shape) =>
-          shape.kind === "stroke"
-            ? [
-                `<path d="${shape.d}" fill="none" stroke="${PICTURE_HEX[shape.paint]}" stroke-width="${shape.width}" stroke-linecap="round" stroke-linejoin="round"/>`,
-              ]
-            : [
-                shadowShapeSvg(shape, PICTURE_HEX.line, SHADOW_OUTLINE),
-                shadowShapeSvg(shape, PICTURE_HEX[shape.paint], 0),
-              ],
-        ),
-      ];
-  return `<g transform="translate(${num(field.x)} ${num(field.y)}) scale(${num(field.size / PICTURE_BOX)})">${parts.join("")}</g>`;
-}
 
 const shadowsLines = [
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${SHADOWS.pageWidth} ${SHADOWS.pageHeight}" width="${SHADOWS.pageWidth}" height="${SHADOWS.pageHeight}">`,
