@@ -84,6 +84,12 @@ async function expectFits(page: Page): Promise<void> {
   }));
   expect(panel.panel, "the palette has a panel").not.toBe("rgba(0, 0, 0, 0)");
   expect(panel.panel, "the panel differs from the page").not.toBe(panel.page);
+  // The buttons fit inside the panel: sideways its columns follow the number of buttons (three columns stuck from the
+  // first render ran 18 buttons past the panel onto the eraser and ✓, 2026-12-20).
+  const spill = await view
+    .locator("[data-palette]")
+    .evaluate((element) => ({ scrollHeight: element.scrollHeight, clientHeight: element.clientHeight }));
+  expect(spill.scrollHeight, "the palette's buttons fit its panel").toBeLessThanOrEqual(spill.clientHeight);
 
   const board = await box(view.locator("svg[data-card-key]"));
   const tools = await Promise.all((await view.locator("[data-palette] button:visible").all()).map(box));
