@@ -240,5 +240,5 @@ Brak nowego kodu, więc brak nowych testów. Weryfikacja jest dokumentowa: Prett
 
 #### Manual
 
-- [x] 3.4 Liczby wiersza `on-screen-coding` zgadzają się z plikiem wyników Strykera
+- [x] 3.4 Liczby wiersza `on-screen-coding` zgadzają się z plikiem wyników Strykera — db96a771
 - [x] 3.5 Raport `/10x-impl-review` ma werdykt APPROVED — db96a771
