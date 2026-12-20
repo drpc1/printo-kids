@@ -344,7 +344,7 @@ Brak danych do migracji: głośnik niczego nie zapisuje.
 
 #### Automated
 
-- [x] 3.1 Formatowanie dokumentów
+- [x] 3.1 Formatowanie dokumentów — 114de251
 
 #### Manual
 

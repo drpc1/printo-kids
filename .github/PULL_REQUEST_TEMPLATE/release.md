@@ -18,7 +18,7 @@ Strona: printo-kids-staging (adres Workera na workers.dev).
 - [ ] Postacie wydarzeń (Babcia, Dziadek, Miś, Amorek, Zajączek i pozostałe) pokazują się tylko w swoich oknach dat; wydruk karty z kilkoma nowymi postaciami (np. Babcia, Amorek, Bocian) jest czytelny
 - [ ] Zapamiętana postać sezonowa albo wydarzeniowa zostaje na liście i na karcie także poza oknem (sprawdź po przejściu jesień → zima)
 - [ ] „Cienie” na kilku poziomach układają się po usunięciu wektorowej świnki, a Poziom 2 (farma, plaża, plac zabaw, safari) ma kompletne obrazki
-- [ ] Głośnik czyta polecenie na iPhonie i Androidzie: w widoku gry stuknięcie czyta polecenie karty po polsku, drugie przerywa, wyjście przerywa, a wyciszony iPhone zostaje cichy
+- [ ] Głośnik czyta polecenie na iPhonie i Androidzie: w widoku gry stuknięcie czyta polecenie karty po polsku, drugie przerywa, wyjście przerywa; zanotuj, czy wyciszony iPhone milczy
 - [ ] Profil dziecka i zapamiętane ustawienia działają
 - [ ] Staging zwraca `X-Robots-Tag: noindex`, produkcja go nie ma
 
