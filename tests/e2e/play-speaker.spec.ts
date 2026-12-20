@@ -2,7 +2,8 @@
 // The speaker of the game view, on a stand-in for the browser's speech synthesis (speech-mock.ts). With a Polish voice
 // the speaker stands beside the exit arrow; a tap reads the card's instruction in that voice (a local voice before a
 // network one) and a second tap stops it. It reads nothing by itself; the leave dialog, leaving and a new card stop the
-// reading, and so does nothing on the board. Without a Polish voice there is no speaker. Enter still checks the board
+// reading, and so does nothing on the board. Without a Polish voice there is no speaker; a voice list that comes late
+// (Chrome sends `voiceschanged`, Safari may send nothing) still brings it. Enter still checks the board
 // after a tap on it, and the game saves nothing. Phase 1 covers "Kodowanie" (Zapisz and Wykonaj); the layout with the
 // speaker is in coding-on-screen-layout.spec.ts.
 import { expect, test, type Locator, type Page } from "@playwright/test";
@@ -14,6 +15,7 @@ import {
   SPEAKER,
   endSpeech,
   speechLog,
+  voicesArrive,
   type MockVoice,
 } from "./speech-mock";
 
@@ -26,7 +28,7 @@ type Dir = "R" | "L" | "U" | "D";
 const ZAPISZ_1 = "Zapisz strzałkami najkrótszą drogę do mety. Jedna strzałka to jeden krok.";
 const ZAPISZ_4 = "Zapisz najkrótszą drogę do mety. Liczba kratek i strzałka.";
 const WYKONAJ = "Poprowadź drogę zgodnie ze strzałkami.";
-/** The speaker shows once the voice list arrives; the hook rereads it for about 3 s. */
+/** The hook rereads the voice list for about 3 s after opening; past that only `voiceschanged` brings it. */
 const VOICE_WAIT_MS = 3500;
 const ARROW_KEYS: Record<Dir, string> = { R: "ArrowRight", L: "ArrowLeft", U: "ArrowUp", D: "ArrowDown" };
 
@@ -47,9 +49,9 @@ function speaker(page: Page): Locator {
 async function openCoding(
   page: Page,
   voices: readonly MockVoice[],
-  options: { level?: 4; wykonaj?: boolean } = {},
+  options: { level?: 4; wykonaj?: boolean; late?: boolean } = {},
 ): Promise<void> {
-  await mockSpeech(page, voices);
+  await mockSpeech(page, voices, { late: options.late });
   await page.goto("/coding");
   if (options.level === 4) {
     await choose(page, "Poziom", "Poziom 4", "4");
@@ -124,15 +126,33 @@ test("Poziom 4 Zapisz reads its own card sentence, Wykonaj the screen sentence",
 
 test("no Polish voice: there is no speaker, and nothing breaks", async ({ page }) => {
   await openCoding(page, [LOCAL_ENGLISH]);
-  await page.waitForTimeout(VOICE_WAIT_MS);
   await expect(speaker(page)).toHaveCount(0);
   await expect(game(page).getByRole("button", { name: "Wyjdź" })).toBeVisible();
 });
 
 test("an empty voice list: there is no speaker", async ({ page }) => {
   await openCoding(page, []);
+  await expect(speaker(page)).toHaveCount(0);
+});
+
+test("Chrome: a voice list that comes with voiceschanged after the rereads still brings the speaker", async ({
+  page,
+}) => {
+  await openCoding(page, [LOCAL_POLISH], { late: true });
+  // Past the rereads only the event can bring the voices.
   await page.waitForTimeout(VOICE_WAIT_MS);
   await expect(speaker(page)).toHaveCount(0);
+  await voicesArrive(page, true);
+  await expect(speaker(page)).toBeVisible();
+  await speaker(page).click();
+  expect((await speechLog(page)).spoken.map((line) => line.text)).toEqual([ZAPISZ_1]);
+});
+
+test("Safari: a voice list that comes without an event is found by a reread", async ({ page }) => {
+  await openCoding(page, [LOCAL_POLISH], { late: true });
+  await expect(speaker(page)).toHaveCount(0);
+  await voicesArrive(page, false);
+  await expect(speaker(page)).toBeVisible({ timeout: VOICE_WAIT_MS });
 });
 
 test("only a network Polish voice: the speaker is there and reads with it", async ({ page }) => {

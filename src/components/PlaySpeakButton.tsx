@@ -3,8 +3,9 @@ import { cn } from "@/lib/utils";
 
 /**
  * The speaker of the game view, next to the exit arrow (GitHub 683): one tap reads the card's instruction, a second one
- * while it is read stops it. It has no visible text (the view has none) and keeps the keyboard to the game: Enter and
- * Space never press it, and a press does not take the focus from the view, so Enter still checks the board.
+ * while it is read stops it. It has no visible text (the view has none). It keeps Enter and Space to itself (they never
+ * reach the game, as on the exit arrow), and a tap does not take the focus from the view, so Enter still checks the
+ * board.
  */
 export function PlaySpeakButton({ speaking, onToggle }: { speaking: boolean; onToggle: () => void }) {
   const Icon = speaking ? Volume2 : Volume;

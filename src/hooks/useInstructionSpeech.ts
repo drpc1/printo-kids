@@ -7,8 +7,20 @@ const VOICE_POLL_MS = [250, 500, 1000, 2000, 3000];
 const FALLBACK_MS_PER_CHAR = 120;
 const FALLBACK_MS_BASE = 3000;
 
+/** The browser's speech synthesis; `null` on the server and where a browser has only half of it (no utterances). */
 function synthesis(): SpeechSynthesis | null {
-  return typeof window !== "undefined" && "speechSynthesis" in window ? window.speechSynthesis : null;
+  return typeof window !== "undefined" && "speechSynthesis" in window && "SpeechSynthesisUtterance" in window
+    ? window.speechSynthesis
+    : null;
+}
+
+/** The voice to read with; a browser whose voice list fails counts as one without a Polish voice. */
+function polishVoice(synth: SpeechSynthesis | null): SpeechSynthesisVoice | null {
+  try {
+    return pickPolishVoice(synth?.getVoices() ?? []);
+  } catch {
+    return null;
+  }
 }
 
 function subscribeVoices(onChange: () => void): () => void {
@@ -27,7 +39,7 @@ function subscribeVoices(onChange: () => void): () => void {
 }
 
 function hasPolishVoice(): boolean {
-  return pickPolishVoice(synthesis()?.getVoices() ?? []) !== null;
+  return polishVoice(synthesis()) !== null;
 }
 
 export interface InstructionSpeech {
@@ -74,7 +86,7 @@ export function useInstructionSpeech(): InstructionSpeech {
   const speak = useCallback(
     (text: string): void => {
       const synth = synthesis();
-      const voice = pickPolishVoice(synth?.getVoices() ?? []);
+      const voice = polishVoice(synth);
       if (synth === null || voice === null) {
         return;
       }
