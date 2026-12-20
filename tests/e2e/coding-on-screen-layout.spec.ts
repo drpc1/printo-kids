@@ -8,8 +8,10 @@
 // least 32 px. On Poziom 4 Zapisz the test draws
 // cards until one has at least 9 fields, where the mockup ran off a phone turned sideways. Runs on every CI project
 // (desktop, phone-360, pixel-7, tablet-768) and, on phone-360, also with the phone turned sideways. The game rules are
-// in coding-on-screen.spec.ts.
+// in coding-on-screen.spec.ts. With a Polish voice (a stand-in, speech-mock.ts) the speaker stands beside the back
+// arrow and, like it, stays inside the window and off the grid, the fields, the palette and ✓ (gh683-glosnik-polecenia).
 import { expect, test, type Locator, type Page } from "@playwright/test";
+import { LOCAL_POLISH, mockSpeech, SPEAKER } from "./speech-mock";
 
 interface Box {
   x: number;
@@ -93,6 +95,7 @@ async function choose(page: Page, bar: string, option: string, shown: string): P
 
 /** Opens the game of a card of the level and mode; on Poziom 4 Zapisz of a card with many fields. */
 async function openGame(page: Page, level: Level, mode: (typeof MODES)[number]): Promise<number> {
+  await mockSpeech(page, [LOCAL_POLISH]);
   await page.goto("/coding");
   await choose(page, "Poziom", level.label, level.bar);
   await choose(page, "Tryb", mode, mode);
@@ -145,11 +148,17 @@ async function expectFits(page: Page, level: Level, mode: string, fieldCount: nu
   const fieldBoxes = await Promise.all((await fields.all()).map(box));
   // With no field selected yet, a field's shapes are its box and what it holds.
   const fieldSizes = await drawnSizes(fields);
-  const tools = game(page).locator("button[aria-pressed]");
+  const tools = game(page).locator(`button[aria-pressed]:not([aria-label='${SPEAKER}'])`);
   await expect(tools).toHaveCount(mode === "Zapisz" ? (level.cols === 10 ? 14 : 5) : 0);
   const toolBoxes = await Promise.all((await tools.all()).map(box));
   const check = await box(game(page).getByRole("button", { name: "Sprawdź" }));
   const exit = await box(game(page).getByRole("button", { name: "Wyjdź" }));
+  const speaker = await box(game(page).getByRole("button", { name: SPEAKER }));
+  expect(overlaps(speaker, exit), `${label}: speaker over the exit`).toBe(false);
+  expect(overlaps(speaker, check), `${label}: speaker over ✓`).toBe(false);
+  for (const [i, tool] of toolBoxes.entries()) {
+    expect(overlaps(speaker, tool), `${label}: speaker over palette button ${i}`).toBe(false);
+  }
 
   const minField = mode === "Wykonaj" ? MIN_FOLLOW_FIELD : fieldCount >= CROWDED_FIELDS ? MIN_CROWDED_FIELD : MIN_FIELD;
   for (const [i, field] of fieldBoxes.entries()) {
@@ -162,6 +171,7 @@ async function expectFits(page: Page, level: Level, mode: string, fieldCount: nu
     ...toolBoxes.map((tool, i) => [`palette button ${i}`, tool] as const),
     ["check", check] as const,
     ["exit", exit] as const,
+    ["speaker", speaker] as const,
   ];
   for (const [name, part] of controls) {
     expect(inside(part, width, height), `${label}: ${name} inside the window`).toBe(true);

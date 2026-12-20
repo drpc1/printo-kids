@@ -7,7 +7,7 @@ import { GAME_KEYS, PlayShell } from "@/components/PlayShell";
 import { useWalkReplay } from "@/hooks/useWalkReplay";
 import { useWideBoardAspect } from "@/hooks/useWideBoardAspect";
 import { codingKey, type CodingCard, type Dir } from "@/lib/coding/card";
-import { codingLevelById } from "@/lib/coding/levels";
+import { codingLevelById, codingModeById, codingScreenInstruction } from "@/lib/coding/levels";
 import {
   canCheck,
   checkPlay,
@@ -282,6 +282,7 @@ export function CodingPlay({
       }
       controls={palette}
       action={checkButton(cn(grouped && "play-wide:hidden"))}
+      speech={{ text: codingScreenInstruction(level, codingModeById(playCard.mode)), key: codingKey(playCard) }}
     />
   );
 }
