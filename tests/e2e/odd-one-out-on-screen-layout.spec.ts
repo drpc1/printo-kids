@@ -18,6 +18,8 @@ interface Box {
 /** PRD US-45: a tap target of at least 56 px for a picture. */
 const MIN_TAP = 56;
 const LEVELS = ["łatwy", "średni", "trudny"] as const;
+/** Rows of a card on each level (`rowCount` in src/lib/odd-one-out/levels.ts). */
+const ROWS: Record<(typeof LEVELS)[number], number> = { łatwy: 5, średni: 5, trudny: 6 };
 
 async function box(locator: Locator): Promise<Box> {
   const found = await locator.boundingBox();
@@ -48,7 +50,7 @@ async function openGame(page: Page, level: string): Promise<void> {
   await expect(page.getByRole("dialog", { name: "Który nie pasuje na ekranie" })).toBeVisible();
 }
 
-async function expectFits(page: Page, level: string): Promise<void> {
+async function expectFits(page: Page, level: (typeof LEVELS)[number]): Promise<void> {
   const game = page.getByRole("dialog", { name: "Który nie pasuje na ekranie" });
   const { width, height } = await page.evaluate(() => ({ width: window.innerWidth, height: window.innerHeight }));
   const view = await page.locator("[data-odd-one-out-play]").evaluate((element) => ({
@@ -66,6 +68,7 @@ async function expectFits(page: Page, level: string): Promise<void> {
   const fieldBoxes = await Promise.all((await fields.all()).map(box));
   expect(fieldBoxes.length).toBeGreaterThanOrEqual(20);
   const rowBoxes = await Promise.all((await game.locator("[data-row]").all()).map(box));
+  expect(rowBoxes, `${level}: rows on the board`).toHaveLength(ROWS[level]);
   const check = await box(game.getByRole("button", { name: "Sprawdź" }));
   const exit = await box(game.getByRole("button", { name: "Wyjdź" }));
 

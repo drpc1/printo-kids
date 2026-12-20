@@ -11,7 +11,7 @@
 // in coding-on-screen.spec.ts. With a Polish voice (a stand-in, speech-mock.ts) the speaker stands beside the back
 // arrow and, like it, stays inside the window and off the grid, the fields, the palette and ✓ (gh683-glosnik-polecenia).
 import { expect, test, type Locator, type Page } from "@playwright/test";
-import { LOCAL_POLISH, mockSpeech, SPEAKER } from "./speech-mock";
+import { LOCAL_POLISH, mockSpeech, SPEAKER, TOOL_SELECTOR } from "./speech-mock";
 
 interface Box {
   x: number;
@@ -148,7 +148,7 @@ async function expectFits(page: Page, level: Level, mode: string, fieldCount: nu
   const fieldBoxes = await Promise.all((await fields.all()).map(box));
   // With no field selected yet, a field's shapes are its box and what it holds.
   const fieldSizes = await drawnSizes(fields);
-  const tools = game(page).locator(`button[aria-pressed]:not([aria-label='${SPEAKER}'])`);
+  const tools = game(page).locator(TOOL_SELECTOR);
   await expect(tools).toHaveCount(mode === "Zapisz" ? (level.cols === 10 ? 14 : 5) : 0);
   const toolBoxes = await Promise.all((await tools.all()).map(box));
   const check = await box(game(page).getByRole("button", { name: "Sprawdź" }));

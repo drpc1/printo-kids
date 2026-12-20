@@ -21,6 +21,8 @@ const MIN_TAP = 56;
 const LEVELS = ["łatwy", "średni", "trudny"] as const;
 /** Pictures on the board per level: 3×4, 4×4 and 5×5. */
 const FIELDS: Record<(typeof LEVELS)[number], number> = { łatwy: 12, średni: 16, trudny: 25 };
+/** Rows of a card on each level (`rowCount` in src/lib/size-order/levels.ts). */
+const ROWS: Record<(typeof LEVELS)[number], number> = { łatwy: 4, średni: 4, trudny: 5 };
 
 async function box(locator: Locator): Promise<Box> {
   const found = await locator.boundingBox();
@@ -71,6 +73,7 @@ async function expectFits(page: Page, level: (typeof LEVELS)[number]): Promise<v
   // The frame of a row, not the whole row: a picture's drawing may spill past its clipped cell, which getBoundingClientRect
   // of the row group counts although nothing of it is drawn there.
   const rowBoxes = await Promise.all((await game.locator("[data-row] > rect:first-child").all()).map(box));
+  expect(rowBoxes, `${level}: rows on the board`).toHaveLength(ROWS[level]);
   const check = await box(game.getByRole("button", { name: "Sprawdź" }));
   const exit = await box(game.getByRole("button", { name: "Wyjdź" }));
 

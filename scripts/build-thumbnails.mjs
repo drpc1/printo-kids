@@ -527,7 +527,7 @@ if (moneyCard === null) {
 }
 
 const moneyPlain = layoutPlainInstruction({
-  text: MONEY.instructionLines.join(" "),
+  text: MONEY.instructionText,
   size: MONEY.plainInstructionSize,
   pageWidth: MONEY.pageWidth,
   inset: MONEY.inset,
@@ -609,7 +609,7 @@ if (oddCard === null) {
 }
 
 const oddPlain = layoutPlainInstruction({
-  text: ODD.instructionLines.join(" "),
+  text: ODD.instructionText,
   size: ODD.plainInstructionSize,
   pageWidth: ODD.pageWidth,
   inset: ODD.inset,

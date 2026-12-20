@@ -23,8 +23,10 @@ interface Spoken {
   speaker: string;
   /** The sentence on the paper card. */
   paper: string;
-  /** The screen sentence of the plan's table, or `null` when the speaker reads the paper sentence. */
-  screen: string | null;
+  /** The sentence of the plan's table, written out, so a changed field cannot pass by itself. */
+  expected: string;
+  /** The card has its own screen sentence; otherwise the speaker reads the paper sentence. */
+  screen: boolean;
 }
 
 const zapisz = codingModeById("zapisz");
@@ -32,58 +34,91 @@ const wykonaj = codingModeById("wykonaj");
 const polacz = clockModeById("polacz");
 
 const SPOKEN: readonly Spoken[] = [
-  { name: "Sudoku", speaker: SUDOKU_SHEET.instructionText, paper: SUDOKU_SHEET.instructionText, screen: null },
+  {
+    name: "Sudoku",
+    speaker: SUDOKU_SHEET.instructionText,
+    paper: SUDOKU_SHEET.instructionText,
+    expected: "Uzupełnij puste pola. Nic się nie powtarza w rzędzie, kolumnie i bloku.",
+    screen: false,
+  },
   {
     name: "Kto ma więcej",
     speaker: MONEY_SHEET.screenInstruction,
     paper: MONEY_SHEET.instructionText,
-    screen: "Gdzie jest więcej pieniędzy? Wstaw znak: większe, mniejsze albo równe.",
+    expected: "Gdzie jest więcej pieniędzy? Wstaw znak: większe, mniejsze albo równe.",
+    screen: true,
   },
   {
     name: "Który nie pasuje",
     speaker: ODD_ONE_OUT_SHEET.screenInstruction,
     paper: ODD_ONE_OUT_SHEET.instructionText,
-    screen: "Wybierz element, który nie pasuje do innych w rzędzie.",
+    expected: "Wybierz element, który nie pasuje do innych w rzędzie.",
+    screen: true,
   },
   {
     name: "Od najmniejszego",
     speaker: SIZE_ORDER_SHEET.screenInstruction,
     paper: SIZE_ORDER_SHEET.instruction,
-    screen: "Ułóż obrazki od najmniejszego. Przeciągnij je palcem.",
+    expected: "Ułóż obrazki od najmniejszego. Przeciągnij je palcem.",
+    screen: true,
   },
-  { name: "Sekwencje", speaker: SEQUENCE_SHEET.instructionText, paper: SEQUENCE_SHEET.instructionText, screen: null },
-  { name: "Cienie", speaker: SHADOWS_SHEET.instruction, paper: SHADOWS_SHEET.instruction, screen: null },
-  { name: "Zegar Połącz", speaker: polacz.instruction, paper: polacz.instruction, screen: null },
+  {
+    name: "Sekwencje",
+    speaker: SEQUENCE_SHEET.instructionText,
+    paper: SEQUENCE_SHEET.instructionText,
+    expected: "Co pasuje w puste pole? Uzupełnij.",
+    screen: false,
+  },
+  {
+    name: "Cienie",
+    speaker: SHADOWS_SHEET.instruction,
+    paper: SHADOWS_SHEET.instruction,
+    expected: "Połącz każdy obrazek z jego cieniem.",
+    screen: false,
+  },
+  {
+    name: "Zegar Połącz",
+    speaker: polacz.instruction,
+    paper: polacz.instruction,
+    expected: "Połącz zegar z tą samą godziną.",
+    screen: false,
+  },
   {
     name: "Krzyżówka matematyczna",
     speaker: MATH_CROSSWORD_SHEET.instruction,
     paper: MATH_CROSSWORD_SHEET.instruction,
-    screen: null,
+    expected: "Uzupełnij krzyżówkę. Działania czytaj w prawo i w dół.",
+    screen: false,
   },
   ...CODING_LEVELS.flatMap((level) => [
     {
       name: `Kodowanie ${level.label} Zapisz`,
       speaker: codingScreenInstruction(level, zapisz),
       paper: codingInstruction(level, zapisz),
-      screen: null,
+      expected: level.grouped
+        ? "Zapisz najkrótszą drogę do mety. Liczba kratek i strzałka."
+        : "Zapisz strzałkami najkrótszą drogę do mety. Jedna strzałka to jeden krok.",
+      screen: false,
     },
     {
       name: `Kodowanie ${level.label} Wykonaj`,
       speaker: codingScreenInstruction(level, wykonaj),
       paper: codingInstruction(level, wykonaj),
-      screen: "Poprowadź drogę zgodnie ze strzałkami.",
+      expected: "Poprowadź drogę zgodnie ze strzałkami.",
+      screen: true,
     },
   ]),
   ...NUMBER_MAZE_LEVELS.map((level) => ({
     name: `Labirynt liczbowy ${level.label}`,
     speaker: level.screenInstruction,
     paper: level.instruction,
-    screen:
+    expected:
       level.step === 1
         ? "Prowadź palcem po liczbach: jeden, dwa, trzy i dalej, od startu do mety."
         : level.step === 2
           ? "Licz co dwa: dwa, cztery, sześć i dalej, od startu do mety."
           : "Licz co pięć: pięć, dziesięć, piętnaście i dalej, od startu do mety.",
+    screen: true,
   })),
 ];
 
@@ -101,19 +136,13 @@ void describe("the sentences the speaker of the game view reads", () => {
       assert.doesNotMatch(line.speaker, /[<>=…\d]/);
     });
 
-    void test(`${line.name}: ${line.screen === null ? "the paper sentence" : "the screen sentence of the plan"}`, () => {
-      if (line.screen === null) {
-        assert.equal(line.speaker, line.paper);
+    void test(`${line.name}: ${line.screen ? "the screen sentence" : "the paper sentence"} of the plan`, () => {
+      assert.equal(line.speaker, line.expected);
+      if (line.screen) {
+        assert.notEqual(line.paper, line.expected);
       } else {
-        assert.equal(line.speaker, line.screen);
-        assert.notEqual(line.speaker, line.paper);
+        assert.equal(line.paper, line.expected);
       }
     });
   }
-
-  void test("the speech bubble on paper says the joined lines of the cards that set their instruction in lines", () => {
-    assert.equal(SUDOKU_SHEET.instructionText, SUDOKU_SHEET.instructionLines.join(" "));
-    assert.equal(MONEY_SHEET.instructionText, MONEY_SHEET.instructionLines.join(" "));
-    assert.equal(ODD_ONE_OUT_SHEET.instructionText, ODD_ONE_OUT_SHEET.instructionLines.join(" "));
-  });
 });
