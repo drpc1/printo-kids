@@ -518,6 +518,85 @@ test("the skill chips narrow the catalog, keep a card under both its skills and 
   await expect(page.locator("a[data-card-title]:visible")).toHaveCount(total);
 });
 
+// The on-screen tag is not a skill: it marks the cards with a game view, and its own switch keeps only those.
+const ON_SCREEN_CARDS = [
+  "Cienie",
+  "Kodowanie",
+  "Krzyżówka matematyczna",
+  "Kto ma więcej",
+  "Który nie pasuje",
+  "Labirynt liczbowy",
+  "Od najmniejszego",
+  "Sekwencje",
+  "Sudoku",
+  "Zegar",
+];
+
+test("the Interaktywna tag marks the cards with a game view and the Interaktywne karty switch keeps only them", async ({
+  page,
+}, testInfo) => {
+  test.skip(testInfo.project.name !== "chromium", "layout-independent flow");
+  await page.goto("/");
+
+  const group = page.getByRole("group", { name: "Co dziś ćwiczymy?" });
+  const toggle = group.getByRole("switch", { name: "Interaktywne karty" });
+  const links = page.locator("a[data-card-title]");
+  const total = await links.count();
+  const sorted = (titles: string[]) => titles.sort((a, b) => a.localeCompare(b, "pl"));
+  const shown = () =>
+    page
+      .locator("a[data-card-title]:visible")
+      .evaluateAll((anchors) => anchors.map((anchor) => anchor.getAttribute("data-card-title") ?? ""));
+
+  // The tag sits on the thumbnail of exactly these cards, outside the skill tags.
+  const tagged = await page
+    .locator("li[data-on-screen]")
+    .evaluateAll((items) => items.map((item) => item.querySelector("a")?.getAttribute("data-card-title") ?? ""));
+  expect(sorted(tagged)).toEqual(ON_SCREEN_CARDS);
+  await expect(page.locator("[data-on-screen-tag]")).toHaveCount(ON_SCREEN_CARDS.length);
+  await expect(page.locator("[data-on-screen-tag]").first()).toHaveText("Interaktywna");
+  await expect(page.locator("[data-on-screen-tag]").first().locator("svg")).toHaveCount(1);
+  expect(
+    await page
+      .locator("[data-on-screen-tag]")
+      .first()
+      .evaluate((tag) => tag.parentElement?.className),
+  ).not.toMatch(/flex-col/);
+
+  // No chip for it any more: the chips are the skills.
+  expect(await group.getByRole("button").allTextContents()).not.toContain("Interaktywne");
+
+  // The switch starts off and keeps only the tagged cards.
+  await expect(toggle).toHaveAttribute("aria-checked", "false");
+  await toggle.click();
+  await expect(toggle).toHaveAttribute("aria-checked", "true");
+  expect(sorted(await shown())).toEqual(ON_SCREEN_CARDS);
+
+  // It combines with a skill chip.
+  await group.getByRole("button", { name: "Logika" }).click();
+  const logic = await shown();
+  expect(sorted(logic)).toEqual(["Kodowanie", "Który nie pasuje", "Sekwencje", "Sudoku"]);
+  expect(logic).not.toContain("Labirynt");
+  expect(logic).not.toContain("Nonogram");
+
+  // Off again: back to the skill cards.
+  await toggle.click();
+  await expect(toggle).toHaveAttribute("aria-checked", "false");
+  expect(await shown()).toContain("Labirynt");
+
+  await group.getByRole("button", { name: "Wszystkie", exact: true }).click();
+  await expect(page.locator("a[data-card-title]:visible")).toHaveCount(total);
+
+  // Not kept: coming back starts with the switch off at Wszystkie.
+  await toggle.click();
+  await group.getByRole("button", { name: "Logika" }).click();
+  await page.goto("/how-it-works");
+  await page.goBack();
+  await expect(toggle).toHaveAttribute("aria-checked", "false");
+  await expect(group.getByRole("button", { name: "Wszystkie", exact: true })).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator("a[data-card-title]:visible")).toHaveCount(total);
+});
+
 test("the skill choice is not kept: coming back to the catalog starts at Wszystkie", async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== "chromium", "layout-independent flow");
   await page.goto("/");

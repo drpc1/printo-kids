@@ -1,7 +1,9 @@
 import { sudokuShapePath } from "../sudoku/shapes.ts";
 
-export type SequenceShape = "kolo" | "kwadrat" | "trojkat" | "gwiazdka" | "serce" | "krzyzyk" | "strzalka";
+export type SequenceShape =
+  "kolo" | "kwadrat" | "trojkat" | "gwiazdka" | "serce" | "krzyzyk" | "strzalka" | "romb" | "ksiezyc" | "kropla";
 
+/** The catalog order decides the game palette and the crayon assignment, so new shapes go at the end. */
 export const SEQUENCE_SHAPES: readonly SequenceShape[] = [
   "kolo",
   "kwadrat",
@@ -10,6 +12,9 @@ export const SEQUENCE_SHAPES: readonly SequenceShape[] = [
   "serce",
   "krzyzyk",
   "strzalka",
+  "romb",
+  "ksiezyc",
+  "kropla",
 ];
 
 export type SequenceShapeOutline =
@@ -67,6 +72,12 @@ export function sequenceShapeOutline(shape: SequenceShape, cx: number, cy: numbe
       return { kind: "path", d: sudokuShapePath("cross", cx, cy, size) };
     case "strzalka":
       return { kind: "path", d: arrowPath(cx, cy, size) };
+    case "romb":
+      return { kind: "path", d: sudokuShapePath("diamond", cx, cy, size) };
+    case "ksiezyc":
+      return { kind: "path", d: sudokuShapePath("moon", cx, cy, size) };
+    case "kropla":
+      return { kind: "path", d: sudokuShapePath("drop", cx, cy, size) };
   }
 }
 

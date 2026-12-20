@@ -5,6 +5,7 @@ import { CardExhausted, CardInvariantError, VerifiedCard } from "../card-contrac
 import type { SudokuCardSettings } from "../card-settings.ts";
 import { sudokuEngine, sudokuSpec } from "./engine.ts";
 import { SUDOKU_LEVELS, SUDOKU_SIZES, sudokuHasLevels, sudokuHasSymbolChoice } from "./levels.ts";
+import { cpuClock } from "../cpu-clock.ts";
 
 function mulberry32(seed: number): () => number {
   let state = seed >>> 0;
@@ -57,9 +58,9 @@ void describe("sudokuEngine", () => {
 
   void test("the hardest 9x9 card comes out in time", () => {
     const settings: SudokuCardSettings = { size: 9, level: "trudny", symbols: "digits", colors: false };
-    const start = performance.now();
+    const start = cpuClock();
     sudokuEngine.generate(settings, mulberry32(21), null);
-    assert.ok(performance.now() - start < 5000);
+    assert.ok(cpuClock() - start < 5000);
   });
 });
 

@@ -21,6 +21,8 @@ export const SIZE_ORDER_SHEET = {
    * the bubble); the child writes a digit or draws dots (no key, decision 2026-11-18).
    */
   instruction: "Ponumeruj od najmniejszego. Cyfrą albo kropkami.",
+  /** What the speaker of the game view reads (GitHub 683): on screen the child drags the pictures instead of numbering. */
+  screenInstruction: "Ułóż obrazki od najmniejszego. Przeciągnij je palcem.",
   /** Answer box under every picture: wide enough for a digit or up to five dots. */
   answerBox: { height: 13, maxWidth: 30, slotMargin: 6 },
   /** Line width and corner radius of an answer box. */

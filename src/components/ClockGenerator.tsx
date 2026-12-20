@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { CardPage } from "@/components/CardPage";
 import { CharacterChoiceControl } from "@/components/CharacterChoiceControl";
+import { ClockPlay } from "@/components/ClockPlay";
 import { ClockModeChoice } from "@/components/ClockModeChoice";
 import { ClockSheet } from "@/components/ClockSheet";
 import { LevelChoice } from "@/components/LevelChoice";
@@ -26,12 +27,14 @@ import {
  * `useCardSettings` and every change is remembered at once. Each of them changes the times or how many dials there
  * are, so with a card shown every change draws a new card (as the currency does on "Kto ma więcej"); so does a
  * profile switch that changed one of them. The card has no answer on it and no "Pokaż rozwiązanie", colors or category.
+ * In the Połącz mode "Rozwiąż na ekranie" opens the game view on the card shown (PRD US-49); the other modes have no game.
  */
 export default function ClockGenerator() {
   const { visit, bar, favorite } = useCardPage();
   const { profiles, activeId, ask, waitingForChild } = visit;
   const [levelOpen, setLevelOpen] = useState(false);
   const [modeOpen, setModeOpen] = useState(false);
+  const [playing, setPlaying] = useState(false);
   const [sheet, setSheet] = useState<SheetState<ClockCard>>({ kind: "idle", failure: null });
   const memory = useCardSettings("zegar", visit, handleProfileSwitch);
   const { level: levelId, mode: modeId, h24 } = memory.settings;
@@ -102,45 +105,65 @@ export default function ClockGenerator() {
   );
 
   return (
-    <CardPage
-      profiles={profiles}
-      activeId={activeId}
-      ask={ask}
-      waitingForChild={waitingForChild}
-      barCharacter={bar.character}
-      corner={memory.corner}
-      newProfileCards={memory.newProfileCards}
-      note={memory.note ?? favorite.note}
-      sheetShown={view.kind !== "idle"}
-      generateFailed={view.failure !== null}
-      failedText={
-        view.failure === null ? undefined : failureReason(view.failure, { levelLabel: clockLevelById(levelId).label })
-      }
-      onGenerate={handleGenerate}
-      printDisabled={view.kind !== "showing"}
-      printedBefore={view.printed}
-      onRegenerate={handleGenerate}
-      onPrinted={() => {
-        setSheet(markPrinted);
-      }}
-      controls={
-        <>
-          {characterControl}
-          {levelControl}
-          {modeControl}
-          {h24Control}
-        </>
-      }
-      sheet={
-        view.verified !== null ? (
-          <ClockSheet
-            card={view.verified.card}
-            cardKey={view.verified.key}
-            characterId={bar.character}
-            characterSrc={bar.characterSrc}
-          />
-        ) : null
-      }
-    />
+    <>
+      <CardPage
+        profiles={profiles}
+        activeId={activeId}
+        ask={ask}
+        waitingForChild={waitingForChild}
+        barCharacter={bar.character}
+        corner={memory.corner}
+        newProfileCards={memory.newProfileCards}
+        note={memory.note ?? favorite.note}
+        sheetShown={view.kind !== "idle"}
+        generateFailed={view.failure !== null}
+        failedText={
+          view.failure === null ? undefined : failureReason(view.failure, { levelLabel: clockLevelById(levelId).label })
+        }
+        onGenerate={handleGenerate}
+        printDisabled={view.kind !== "showing"}
+        printedBefore={view.printed}
+        onRegenerate={handleGenerate}
+        onPrinted={() => {
+          setSheet(markPrinted);
+        }}
+        onPlay={
+          modeId === "polacz"
+            ? () => {
+                setPlaying(true);
+              }
+            : undefined
+        }
+        playDisabled={view.kind !== "showing" || waitingForChild}
+        controls={
+          <>
+            {characterControl}
+            {levelControl}
+            {modeControl}
+            {h24Control}
+          </>
+        }
+        sheet={
+          view.verified !== null ? (
+            <ClockSheet
+              card={view.verified.card}
+              cardKey={view.verified.key}
+              characterId={bar.character}
+              characterSrc={bar.characterSrc}
+            />
+          ) : null
+        }
+      />
+      {playing ? (
+        <ClockPlay
+          card={view.kind === "showing" && view.verified !== null ? view.verified.card : null}
+          characterSrc={bar.characterSrc}
+          onNewCard={handleGenerate}
+          onClose={() => {
+            setPlaying(false);
+          }}
+        />
+      ) : null}
+    </>
   );
 }

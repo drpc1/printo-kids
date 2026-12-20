@@ -1,0 +1,16 @@
+kandydat  nazwa                   losowań  skrzyżowania  problemy kropek  poza wierszem
+line      linia prosta            400      0             0                0
+wave      fala                    400      0             0                0
+zigzag    zygzak                  400      0             0                0
+arcs      górki                   400      0             0                0
+cups      miseczki                400      0             0                0
+arcFlat   górka i kreska          400      0             0                0
+waveFlat  fala i kreska           400      0             0                0
+zigFlat   ząbek i kreska          400      0             0                0
+trapez    kopce (trapezy)         400      0             0                0
+saw       zęby smoka (piłka)      400      0             0                0
+pointed   czubki (ostrołuki)      400      0             0                0
+fin       płetwy                  400      0             0                0
+lean      pochylone górki         400      0             0                0
+bell      dzwonki                 400      0             0                0
+skewZig   skośne ząbki            400      0             0                0

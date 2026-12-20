@@ -4,9 +4,10 @@ import { generateOddOneOutCard, type OddItem, type OddOneOutCard } from "./gener
 import { iconById } from "./icons.ts";
 import { pictureCategoryOf } from "./pictures.ts";
 import { ODD_ONE_OUT_LEVELS, rulesFor, type OddOneOutLevel } from "./levels.ts";
-import { oddOneOutCardProblems } from "./rules.ts";
+import { CONFUSABLE_SHAPES, ODD_SHAPES, oddOneOutCardProblems } from "./rules.ts";
+import { cpuClock } from "../cpu-clock.ts";
 
-// Mutation runs (stryker) instrument the code and run several times slower, so the wall-clock budget is skipped there.
+// Mutation runs (stryker) instrument the code and run several times slower, so the time budget is skipped there.
 const MUTATION_RUN = process.env.MUTATION_RUN === "1";
 
 function mulberry32(seed: number): () => number {
@@ -120,9 +121,9 @@ for (const level of ODD_ONE_OUT_LEVELS) {
       });
 
       void test("200 cards take well under 2 seconds", () => {
-        const start = performance.now();
+        const start = cpuClock();
         cards(level, colors);
-        assert.ok(MUTATION_RUN || performance.now() - start < 2000);
+        assert.ok(MUTATION_RUN || cpuClock() - start < 2000);
       });
     });
   }
@@ -187,6 +188,22 @@ void describe("generateOddOneOutCard: what each level shows", () => {
     assert.ok(seen >= SEEDS.length);
   });
 
+  void test("shape rows draw from all nine shapes, and no row holds a diamond with a square", () => {
+    const seen = new Set<string>();
+    for (const level of ODD_ONE_OUT_LEVELS) {
+      for (const card of cards(level, true)) {
+        for (const row of card.rows) {
+          const shapes = new Set(row.items.map((item) => item.shape).filter((id) => id !== null));
+          for (const shape of shapes) seen.add(shape);
+          for (const [left, right] of CONFUSABLE_SHAPES) {
+            assert.ok(!(shapes.has(left) && shapes.has(right)), card.key);
+          }
+        }
+      }
+    }
+    assert.deepEqual([...seen].sort(), [...ODD_SHAPES].sort());
+  });
+
   void test("200 seeds give many different cards on every level", () => {
     for (const level of ODD_ONE_OUT_LEVELS) {
       assert.ok(new Set(cards(level, true).map((card) => card.key)).size > 190, level.id);
@@ -196,11 +213,11 @@ void describe("generateOddOneOutCard: what each level shows", () => {
   void test("returns null when no card can meet the rules", () => {
     // A count rule needs group sizes to draw from.
     const impossible: OddOneOutLevel = { ...ODD_ONE_OUT_LEVELS[1], counts: [] };
-    const start = performance.now();
+    const start = cpuClock();
     assert.equal(generateOddOneOutCard(mulberry32(1), null, impossible, false), null);
     // Giving up stays well inside the 5 s the PRD allows for Generuj (mutation runs are slower and skip the budget).
     if (process.env.MUTATION_RUN !== "1") {
-      assert.ok(performance.now() - start < 2000, `gave up after ${Math.round(performance.now() - start)} ms`);
+      assert.ok(cpuClock() - start < 2000, `gave up after ${Math.round(cpuClock() - start)} ms`);
     }
   });
 });

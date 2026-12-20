@@ -125,11 +125,79 @@ const FAMILY_SHEETS = [
   { family: "sport", label: "sprzęt sportowy", file: "p10.jpg", drop: [], cuts: [], grow: 4, floor: 0.025 },
   { family: "szkola", label: "przybory szkolne", file: "p11.jpg", drop: [], cuts: [], grow: 4, floor: 0.025 },
   { family: "meble", label: "meble", file: "p16.jpg", drop: [], cuts: [], grow: 4, floor: 0.025 },
+  { family: "ogrod", label: "ogród", file: "ogrod.jpg", drop: [], cuts: [], grow: 4, whiten: true, floor: 0.025 },
+  { family: "bajka", label: "bajka", file: "bajka.jpg", drop: [], cuts: [], whiten: true, floor: 0.025 },
+  { family: "podroz", label: "podróż", file: "podroz.jpg", drop: [], cuts: [], whiten: true, floor: 0.025 },
+  { family: "lisy", label: "lisy", file: "lisy.jpg", drop: [7], cuts: [], whiten: true, floor: 0.025 },
+  { family: "zaby", label: "żaby", file: "zaby.jpg", drop: [], cuts: [], whiten: true, floor: 0.025 },
+  {
+    family: "wiosenne-kwiaty",
+    label: "wiosenne kwiaty",
+    file: "wiosna-kwiaty.jpg",
+    drop: [],
+    cuts: [],
+    whiten: true,
+    floor: 0.025,
+  },
+  {
+    family: "wianki",
+    label: "wianki",
+    file: "wiosna-wianki.jpg",
+    drop: [],
+    cuts: [],
+    whiten: true,
+    holes: true,
+    floor: 0.025,
+  },
+  {
+    family: "bociany",
+    label: "bociany",
+    file: "wiosna-bociany.jpg",
+    drop: [],
+    cuts: [],
+    whiten: true,
+    sticker: true,
+    floor: 0.025,
+  },
+  {
+    family: "wiosna-polska",
+    label: "wiosna",
+    file: "wiosna-polska.jpg",
+    drop: [2, 3],
+    cuts: [],
+    whiten: true,
+    floor: 0.025,
+  },
+  // lato (GitHub 563, zmiana gh563-cienie): arkusze Gemini 4×2, context/archive/2026-12-13-gh563-cienie/arkusze/
+  {
+    family: "lato-plaza",
+    label: "lato na plaży",
+    file: "lato-L1.jpg",
+    drop: [3],
+    cuts: [],
+    whiten: true,
+    floor: 0.025,
+  },
+  { family: "owoce-lata", label: "owoce lata", file: "lato-L2.jpg", drop: [], cuts: [], whiten: true, floor: 0.025 },
+  {
+    family: "letnie-rzeczy",
+    label: "letnie rzeczy",
+    file: "lato-L3.jpg",
+    drop: [],
+    cuts: [],
+    whiten: true,
+    floor: 0.025,
+  },
+  { family: "kapelusze", label: "kapelusze", file: "lato-L4.jpg", drop: [], cuts: [], whiten: true, floor: 0.025 },
+  { family: "kraby", label: "kraby", file: "lato-L5.jpg", drop: [], cuts: [], whiten: true, floor: 0.025 },
 ];
-const SHEETS = GROUP === "pozy" ? POSE_SHEETS : FAMILY_SHEETS;
+const ONLY = process.env.ONLY?.split(","); // tylko te rodziny; dane idą wtedy do pliku OUT (do wklejenia do pliku danych)
+const SHEETS = (GROUP === "pozy" ? POSE_SHEETS : FAMILY_SHEETS).filter(
+  (sheet) => ONLY === undefined || ONLY.includes(sheet.family),
+);
 const DATA_FILE = GROUP === "pozy" ? "pozy-z-arkuszy.data.ts" : "rodziny-z-arkuszy.data.ts";
 const DATA_NAME = GROUP === "pozy" ? "SHEET_POSE_DATA" : "SHEET_FAMILY_DATA";
-const CHANGE = GROUP === "pozy" ? "shadows-poses-families" : "shadows-level2-families";
+const CHANGE = process.env.CHANGE ?? (GROUP === "pozy" ? "shadows-poses-families" : "shadows-level2-families");
 const sourceDir = process.argv[2];
 if (!sourceDir) {
   console.error("Podaj katalog z arkuszami.");
@@ -156,6 +224,75 @@ async function cutSheet(page, bytes, config) {
       cv.height = H;
       const cx = cv.getContext("2d", { willReadFrequently: true });
       cx.drawImage(img, 0, 0);
+      // `whiten`: arkusze z ramkami siatki (Gemini) — długie ciemne linie (ponad 40% wysokości albo szerokości) są bielone
+      if (config.whiten) {
+        const idt = cx.getImageData(0, 0, W, H);
+        const d = idt.data;
+        const dark = (x, y) => {
+          const p = (y * W + x) * 4;
+          return d[p] < 110 && d[p + 1] < 110 && d[p + 2] < 110;
+        };
+        const colsL = [];
+        const rowsL = [];
+        for (let x = 0; x < W; x++) {
+          let n = 0;
+          for (let y = 0; y < H; y++) if (dark(x, y)) n++;
+          if (n > 0.4 * H) colsL.push(x);
+        }
+        for (let y = 0; y < H; y++) {
+          let n = 0;
+          for (let x = 0; x < W; x++) if (dark(x, y)) n++;
+          if (n > 0.4 * W) rowsL.push(y);
+        }
+        const paint = (x, y) => {
+          if (x < 0 || y < 0 || x >= W || y >= H) return;
+          const p = (y * W + x) * 4;
+          d[p] = d[p + 1] = d[p + 2] = 255;
+        };
+        for (const x of colsL) for (let y = 0; y < H; y++) for (let k = -5; k <= 5; k++) paint(x + k, y);
+        for (const y of rowsL) for (let x = 0; x < W; x++) for (let k = -5; k <= 5; k++) paint(x, y + k);
+        cx.putImageData(idt, 0, 0);
+      }
+      // `sticker`: rysunki z naklejkową obwódką (biały pas i cienka ciemna linia dookoła). Zewnętrzna linia jest wybielana
+      // (ciemne piksele do 8 px od tła połączonego z brzegiem), więc biały pas staje się tłem, a cień ma kształt rysunku
+      if (config.sticker) {
+        const idt = cx.getImageData(0, 0, W, H);
+        const d = idt.data;
+        const white = (k) => d[k * 4] >= 238 && d[k * 4 + 1] >= 238 && d[k * 4 + 2] >= 238;
+        const out = new Uint8Array(W * H);
+        let frontier = [];
+        for (let x = 0; x < W; x++) frontier.push(x, (H - 1) * W + x);
+        for (let y = 0; y < H; y++) frontier.push(y * W, y * W + W - 1);
+        frontier = frontier.filter((k) => white(k));
+        for (const k of frontier) out[k] = 1;
+        for (const k of frontier) {
+          const x = k % W;
+          for (const n of [x > 0 ? k - 1 : -1, x < W - 1 ? k + 1 : -1, k - W, k + W]) {
+            if (n < 0 || n >= W * H || out[n] || !white(n)) continue;
+            out[n] = 1;
+            frontier.push(n);
+          }
+        }
+        for (let round = 0; round < 8; round++) {
+          const add = [];
+          for (let k = 0; k < W * H; k++) {
+            if (out[k] || white(k)) continue;
+            const x = k % W;
+            if (
+              (x > 0 && out[k - 1]) ||
+              (x < W - 1 && out[k + 1]) ||
+              (k >= W && out[k - W]) ||
+              (k + W < W * H && out[k + W])
+            )
+              add.push(k);
+          }
+          for (const k of add) {
+            out[k] = 1;
+            d[k * 4] = d[k * 4 + 1] = d[k * 4 + 2] = 255;
+          }
+        }
+        cx.putImageData(idt, 0, 0);
+      }
       // poprawki rysunku arkusza: dorysowany czubek (nos) tam, gdzie oryginał ma płaski szczyt
       for (const n of config.noses ?? []) {
         const [lx, ly] = n.left;
@@ -325,6 +462,55 @@ async function cutSheet(page, bytes, config) {
           if (x < w - 1) push(x + 1, y);
           if (y > 0) push(x, y - 1);
           if (y < h - 1) push(x, y + 1);
+        }
+        // `holes`: białe wnętrza otoczone rysunkiem, większe niż 3% wycinka (dziura wianka), też są tłem, więc cień ma dziurę
+        if (config.holes) {
+          const seen = new Uint8Array(w * h);
+          const white = (k) => crop[k * 4] >= 238 && crop[k * 4 + 1] >= 238 && crop[k * 4 + 2] >= 238;
+          for (let s0 = 0; s0 < w * h; s0++) {
+            if (bg[s0] || seen[s0] || !white(s0)) continue;
+            const comp = [s0];
+            seen[s0] = 1;
+            for (const k of comp) {
+              const x = k % w;
+              for (const n of [x > 0 ? k - 1 : -1, x < w - 1 ? k + 1 : -1, k - w, k + w]) {
+                if (n < 0 || n >= w * h || bg[n] || seen[n] || !white(n)) continue;
+                seen[n] = 1;
+                comp.push(n);
+              }
+            }
+            if (comp.length > 0.03 * w * h) for (const k of comp) bg[k] = 1;
+          }
+        }
+        // `sticker`: resztki naklejkowej linii (drobne kropki obok rysunku) są tłem, a biała szczelina między nogami też, żeby cień miał przerwę między nogami
+        if (config.sticker) {
+          const seen = new Uint8Array(w * h);
+          const comps = [];
+          for (let s0 = 0; s0 < w * h; s0++) {
+            if (bg[s0] || seen[s0]) continue;
+            const comp = [s0];
+            seen[s0] = 1;
+            for (const k of comp) {
+              const x = k % w;
+              for (const n of [x > 0 ? k - 1 : -1, x < w - 1 ? k + 1 : -1, k - w, k + w]) {
+                if (n < 0 || n >= w * h || bg[n] || seen[n]) continue;
+                seen[n] = 1;
+                comp.push(n);
+              }
+            }
+            comps.push(comp);
+          }
+          const biggest = Math.max(...comps.map((c) => c.length));
+          const whiteAt = (k) => crop[k * 4] >= 238 && crop[k * 4 + 1] >= 238 && crop[k * 4 + 2] >= 238;
+          for (const comp of comps) {
+            if (comp.length === biggest) continue;
+            const meanY = comp.reduce((sum, k) => sum + Math.floor(k / w), 0) / comp.length;
+            const allWhite = comp.every(whiteAt);
+            if (comp.length < 0.01 * w * h && (!allWhite || meanY > 0.6 * h)) for (const k of comp) bg[k] = 1;
+          }
+          // biel poniżej 68% wysokości (szczelina między nogami) jest tłem; nogi są czerwone, więc nic z rysunku nie ginie
+          for (let y = Math.floor(0.68 * h); y < h; y++)
+            for (let x = 0; x < w; x++) if (whiteAt(y * w + x)) bg[y * w + x] = 1;
         }
         // alfa z wygładzonym brzegiem (średnia 3×3)
         const alpha = new Float32Array(w * h);
@@ -566,7 +752,7 @@ for (const family of families) {
   lines.push(`    ],`, `  },`);
 }
 lines.push("] as const;", "");
-writeFileSync(resolve(ROOT, "src/lib/shadows/pictures", DATA_FILE), lines.join("\n"));
+writeFileSync(process.env.OUT ?? resolve(ROOT, "src/lib/shadows/pictures", DATA_FILE), lines.join("\n"));
 
 // arkusz kontrolny: obrazek nad cieniem
 const cell = 150;

@@ -10,14 +10,15 @@ import {
   type SequenceRow,
 } from "./generate.ts";
 import { sequenceLevelById, SEQUENCE_LEVELS, type SequenceLevel } from "./levels.ts";
-import type { SequenceItem } from "./rules.ts";
+import { rowFromRule, type SequenceItem } from "./rules.ts";
 import { SEQUENCE_SHAPES, type SequenceShape } from "./shapes.ts";
+import { cpuClock } from "../cpu-clock.ts";
 
 const LAT4 = sequenceLevelById("lat4");
 const LAT5 = sequenceLevelById("lat5");
 const LAT6 = sequenceLevelById("lat6");
 const LAT7 = sequenceLevelById("lat7");
-// Mutation runs (stryker/*.config.json) set MUTATION_RUN=1: instrumented code is several times slower, so a wall-clock
+// Mutation runs (stryker/*.config.json) set MUTATION_RUN=1: instrumented code is several times slower, so a time
 // budget would kill mutants for the wrong reason. npm test keeps every time budget.
 const MUTATION_RUN = process.env.MUTATION_RUN === "1";
 // The brute-force oracle (about 45 s) and the 300-seed generation loops dominate the run time, and instrumented code
@@ -327,11 +328,11 @@ void describe("generateSequenceCard", () => {
 
   void test("a hundred cards of the hardest level take far less than the 5 seconds a Generuj may take", () => {
     const random = mulberry32(11);
-    const started = performance.now();
+    const started = cpuClock();
     for (let step = 0; step < 100; step += 1) {
       assert.ok(generateSequenceCard(random, null, LAT7));
     }
-    assert.ok(MUTATION_RUN || performance.now() - started < 5000);
+    assert.ok(MUTATION_RUN || cpuClock() - started < 5000);
   });
 
   void test("serce, krzyzyk and strzalka appear on lat4, lat5 and lat6 and in ABB or mixed on lat7", () => {
@@ -371,6 +372,34 @@ void describe("generateSequenceCard", () => {
       assert.ok(seen.lat6.has(shape), `lat6 ${shape}`);
       assert.ok(seen.lat7.has(shape), `lat7 ${shape}`);
     }
+  });
+
+  void test("romb, ksiezyc and kropla appear on Poziom 1, and its rows keep one answer", () => {
+    const seen = new Set<string>();
+    for (let seed = 0; seed < SEEDS; seed += 1) {
+      const card = generateSequenceCard(mulberry32(seed), null, LAT4);
+      assert.ok(card, `lat4 seed ${seed}`);
+      assert.deepEqual(sequenceCardProblems(card, LAT4), [], `lat4 seed ${seed}`);
+      for (const item of card.rows.flatMap((row) => row.values)) {
+        if (typeof item === "string") {
+          seen.add(item);
+        }
+      }
+    }
+    for (const shape of ["romb", "ksiezyc", "kropla"]) {
+      assert.ok(seen.has(shape), `lat4 ${shape}`);
+    }
+  });
+
+  void test("Poziom 1 rows reach all 90 ordered pairs of two different shapes", () => {
+    const pairs = new Set<string>();
+    for (let seed = 1; seed <= 3000; seed += 1) {
+      const row = rowFromRule("AB", LAT4.fieldsPerRow, mulberry32(seed));
+      pairs.add(`${row[0]},${row[1]}`);
+    }
+
+    assert.equal(SEQUENCE_SHAPES.length * (SEQUENCE_SHAPES.length - 1), 90);
+    assert.equal(pairs.size, 90);
   });
 });
 
@@ -495,8 +524,8 @@ void describe("sequenceRowProblems", () => {
   });
 
   void test("an unknown shape and a number outside 1 to 20 are reported", () => {
-    const values = good.values.map((item) => (item === KOLO ? ("romb" as SequenceItem) : item));
-    assert.ok(!(SEQUENCE_SHAPES as readonly string[]).includes("romb"));
+    const values = good.values.map((item) => (item === KOLO ? ("pieciokat" as SequenceItem) : item));
+    assert.ok(!(SEQUENCE_SHAPES as readonly string[]).includes("pieciokat"));
     const tooBig: SequenceRow = { rule: "up1", values: [15, 16, 17, 18, 19, 20, 21, 22], gaps: [3, 5] };
 
     assert.ok(sequenceRowProblems({ ...good, values }, LAT5).includes("unknown-item"));

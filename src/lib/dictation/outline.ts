@@ -43,6 +43,21 @@ const CLOCKWISE: readonly DictationDirection[] = ["right", "down", "left", "up"]
  * draws the outer line. Normalized to the bounding box. Throws on a missing variant, like a broken template.
  */
 export function dictationSilhouette(template: SymmetryTemplate, variants: readonly number[]): DictationSilhouette {
+  return dictationSilhouetteDraft(template, variants).silhouette();
+}
+
+/**
+ * A silhouette not yet built: its `signature` is the same for two drafts exactly when they give the same silhouette
+ * (the same frame and the same cells after the holes are filled), and `silhouette()` builds it. A catalog that meets
+ * one silhouette many times, through variants that differ only in holes, builds each once.
+ */
+export interface SilhouetteDraft {
+  signature: string;
+  silhouette: () => DictationSilhouette;
+}
+
+/** The draft of `dictationSilhouette`: the same checks and the same result once built. */
+export function dictationSilhouetteDraft(template: SymmetryTemplate, variants: readonly number[]): SilhouetteDraft {
   const half: SymmetryCell[] = [...template.base];
   template.parts.forEach((part, index) => {
     const variant = part.variants[variants[index]] as readonly SymmetryCell[] | undefined;
@@ -52,7 +67,7 @@ export function dictationSilhouette(template: SymmetryTemplate, variants: readon
     half.push(...variant);
   });
   const width = template.width * 2;
-  return silhouetteOfCells(
+  return silhouetteDraftOfCells(
     half.flatMap((cell) => [
       { col: cell.col, row: cell.row },
       { col: width - 1 - cell.col, row: cell.row },
@@ -68,40 +83,61 @@ export function dictationSilhouette(template: SymmetryTemplate, variants: readon
  * hand-drawn shapes.
  */
 export function silhouetteOfCells(cells: readonly DictationCell[], width: number, height: number): DictationSilhouette {
-  const filled = new Set<number>();
+  return silhouetteDraftOfCells(cells, width, height).silhouette();
+}
+
+/** The draft of `silhouetteOfCells`: the flood fill runs now, the cell list and the bounding box when built. */
+export function silhouetteDraftOfCells(
+  cells: readonly DictationCell[],
+  width: number,
+  height: number,
+): SilhouetteDraft {
   // The frame is padded by one empty ring, so the flood starts at its corner and reaches every open edge.
   const padded = width + 2;
+  const paddedRows = height + 2;
+  const filled = new Uint8Array(padded * paddedRows);
   for (const cell of cells) {
-    filled.add((cell.row + 1) * padded + cell.col + 1);
+    filled[(cell.row + 1) * padded + cell.col + 1] = 1;
   }
-  const reached = new Set<number>([0]);
-  const queue = [0];
-  for (let index = queue.pop(); index !== undefined; index = queue.pop()) {
+  const reached = new Uint8Array(padded * paddedRows);
+  reached[0] = 1;
+  const stack = [0];
+  for (let index = stack.pop(); index !== undefined; index = stack.pop()) {
     const col = index % padded;
-    const row = Math.floor(index / padded);
-    for (const [nextCol, nextRow] of [
-      [col - 1, row],
-      [col + 1, row],
-      [col, row - 1],
-      [col, row + 1],
-    ]) {
-      const next = nextRow * padded + nextCol;
-      const inPaddedFrame = nextCol >= 0 && nextCol < padded && nextRow >= 0 && nextRow < height + 2;
-      if (inPaddedFrame && !filled.has(next) && !reached.has(next)) {
-        reached.add(next);
-        queue.push(next);
-      }
+    const row = (index - col) / padded;
+    if (col > 0) {
+      flood(index - 1);
+    }
+    if (col < padded - 1) {
+      flood(index + 1);
+    }
+    if (row > 0) {
+      flood(index - padded);
+    }
+    if (row < paddedRows - 1) {
+      flood(index + padded);
     }
   }
-  const solid: DictationCell[] = [];
-  for (let row = 0; row < height; row += 1) {
-    for (let col = 0; col < width; col += 1) {
-      if (!reached.has((row + 1) * padded + col + 1)) {
-        solid.push({ col, row });
-      }
+  function flood(next: number): void {
+    if (filled[next] === 0 && reached[next] === 0) {
+      reached[next] = 1;
+      stack.push(next);
     }
   }
-  return normalize(solid);
+  return {
+    signature: `${width}x${height}:${String.fromCharCode(...reached)}`,
+    silhouette: () => {
+      const solid: DictationCell[] = [];
+      for (let row = 0; row < height; row += 1) {
+        for (let col = 0; col < width; col += 1) {
+          if (reached[(row + 1) * padded + col + 1] === 0) {
+            solid.push({ col, row });
+          }
+        }
+      }
+      return normalize(solid);
+    },
+  };
 }
 
 function normalize(cells: readonly DictationCell[]): DictationSilhouette {
@@ -119,11 +155,12 @@ function normalize(cells: readonly DictationCell[]): DictationSilhouette {
   };
 }
 
-function cellKey(col: number, row: number): string {
-  return `${col},${row}`;
+/** One number per cell, cheaper than a text key; columns and rows from -1 (the ring around the object) up to 4094. */
+function cellKey(col: number, row: number): number {
+  return (row + 1) * 4096 + col + 1;
 }
 
-function cellSet(silhouette: DictationSilhouette): Set<string> {
+function cellSet(silhouette: DictationSilhouette): Set<number> {
   return new Set(silhouette.cells.map((cell) => cellKey(cell.col, cell.row)));
 }
 
@@ -154,9 +191,9 @@ export function outlineProblems(silhouette: DictationSilhouette): readonly Outli
   return problems;
 }
 
-function isConnected(silhouette: DictationSilhouette, filled: ReadonlySet<string>): boolean {
+function isConnected(silhouette: DictationSilhouette, filled: ReadonlySet<number>): boolean {
   const first = silhouette.cells[0];
-  const seen = new Set<string>([cellKey(first.col, first.row)]);
+  const seen = new Set<number>([cellKey(first.col, first.row)]);
   const queue = [first];
   for (let cell = queue.pop(); cell !== undefined; cell = queue.pop()) {
     for (const [col, row] of [

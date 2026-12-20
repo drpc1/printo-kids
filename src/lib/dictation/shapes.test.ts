@@ -1,6 +1,11 @@
 import assert from "node:assert/strict";
 import { describe, test } from "node:test";
-import { dictationCardFromSilhouette, dictationCardProblems, generateDictationCard } from "./generate.ts";
+import {
+  dictationCardFromSilhouette,
+  dictationCardProblems,
+  dictationVariantCount,
+  generateDictationCard,
+} from "./generate.ts";
 import { DICTATION_LEVELS, type DictationLevelId } from "./levels.ts";
 import { symmetryColorOfLetter } from "../symmetry/template-format.ts";
 import { outlineProblems, silhouetteOfCells } from "./outline.ts";
@@ -222,6 +227,59 @@ void describe("the approved shapes", () => {
     }
   });
 
+  void test("Lato has the summer shapes on their approved levels, the bucket from the medium level, all on the Skopiuj obrazek card", () => {
+    const drawn: Record<string, readonly string[]> = {
+      zaglowka: ["lato", "kosmos"],
+      wiaderko: ["lato"],
+      flaming: ["lato", "zwierzeta"],
+      krab: ["lato", "zwierzeta"],
+    };
+    const joined = ["parasol", "arbuz", "rozek-z-lodami", "lodka-z-masztem"];
+
+    for (const level of DICTATION_LEVELS) {
+      const summer = dictationShapesFor(level.id, "lato").map((shape) => shape.id);
+      for (const id of [...Object.keys(drawn), ...joined]) {
+        assert.equal(summer.includes(id), !(level.id === "lat5" && id === "wiaderko"), `${id} at ${level.id}`);
+      }
+      assert.ok(!summer.includes("muszla") && !summer.includes("rower"), level.id);
+    }
+    for (const [id, categories] of Object.entries(drawn)) {
+      const shape = DICTATION_SHAPES.find((candidate) => candidate.id === id);
+      assert.ok(shape, id);
+      assert.deepEqual(shape.categories, categories, id);
+      assert.equal(shape.onCopyDrawing, true, id);
+    }
+    assert.ok(dictationShapesFor("lat5", "zwierzeta").some((shape) => shape.id === "krab"));
+    assert.ok(dictationShapesFor("lat7", "kosmos").some((shape) => shape.id === "zaglowka"));
+  });
+
+  void test("Jedzenie and Kształty have the approved shapes on the levels they are drawn for; the croissant is a symmetry template, not a dictation shape", () => {
+    const food = ["banan", "pizza", "hot-dog", "kukurydza", "arbuz", "rozek-z-lodami"];
+    const figures = ["blyskawica", "strzalka", "puzzel", "bumerang", "dymek", "lisc"];
+    const withoutEasy = new Set(["kukurydza", "puzzel"]);
+    const alsoSummer = new Set(["arbuz", "rozek-z-lodami"]);
+
+    for (const [category, wanted] of [
+      ["jedzenie", food],
+      ["ksztalty", figures],
+    ] as const) {
+      for (const level of DICTATION_LEVELS) {
+        const present = dictationShapesFor(level.id, category).map((shape) => shape.id);
+        for (const id of wanted) {
+          assert.equal(present.includes(id), !(level.id === "lat5" && withoutEasy.has(id)), `${id} at ${level.id}`);
+        }
+        assert.ok(present.length >= (level.id === "lat5" ? 5 : 6), `${category} at ${level.id}`);
+      }
+      for (const id of wanted) {
+        const shape = DICTATION_SHAPES.find((candidate) => candidate.id === id);
+        assert.ok(shape, id);
+        assert.deepEqual(shape.categories, alsoSummer.has(id) ? [category, "lato"] : [category], id);
+        assert.equal(shape.onCopyDrawing, true, id);
+      }
+    }
+    assert.ok(!DICTATION_SHAPES.some((shape) => shape.id === "rogalik"));
+  });
+
   void test("each shape sits in the approved category", () => {
     const categoryOf = (id: string): readonly string[] | undefined =>
       DICTATION_SHAPES.find((shape) => shape.id === id)?.categories;
@@ -229,10 +287,11 @@ void describe("the approved shapes", () => {
     assert.deepEqual(categoryOf("ryba"), ["zwierzeta"]);
     assert.deepEqual(categoryOf("kaczka"), ["zwierzeta"]);
     assert.deepEqual(categoryOf("dinozaur"), ["zwierzeta"]);
-    for (const id of ["lokomotywa", "helikopter", "ciezarowka", "statek", "lodka-z-masztem"]) {
+    for (const id of ["lokomotywa", "helikopter", "ciezarowka", "statek"]) {
       assert.deepEqual(categoryOf(id), ["kosmos"], id);
     }
-    assert.deepEqual(categoryOf("parasol"), ["przyroda"]);
+    assert.deepEqual(categoryOf("lodka-z-masztem"), ["kosmos", "lato"]);
+    assert.deepEqual(categoryOf("parasol"), ["przyroda", "lato"]);
     assert.deepEqual(categoryOf("klucz-pionowy"), ["budowle"]);
     assert.deepEqual(categoryOf("klucz-poziomy"), ["budowle"]);
   });
@@ -252,10 +311,12 @@ void describe("dictation cards from shapes", () => {
             return card.key;
           }),
         );
+        // Ten draws per outline of the category, so a big category (Lato has about 100 at lat7) still reaches every shape.
+        const draws = 10 * dictationVariantCount(level, shape.categories[0]).distinctOutlines;
         const random = seeded(17);
         const seen = new Set<string>();
         let previous: string | null = null;
-        for (let draw = 0; draw < 300; draw += 1) {
+        for (let draw = 0; draw < draws; draw += 1) {
           const card = generateDictationCard(random, previous, level, shape.categories[0]);
           assert.ok(card);
           seen.add(card.key);

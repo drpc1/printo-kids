@@ -1,0 +1,761 @@
+{
+ "banan": {
+  "name": "banan",
+  "categories": [
+   "jedzenie"
+  ],
+  "levels": {
+   "lat5": {
+    "rows": [
+     ".......n",
+     "......yy",
+     "......yy",
+     "......yy",
+     ".....yyy",
+     ".....yyy",
+     "....yyyy",
+     "...yyyy.",
+     "nyyyyyy.",
+     "nyyyyy..",
+     "..yy...."
+    ]
+   },
+   "lat6": {
+    "rows": [
+     "..........nn",
+     "..........nn",
+     "..........yy",
+     ".........yyy",
+     "........yyyy",
+     "........yyyy",
+     ".......yyyy.",
+     ".......yyyy.",
+     "......yyyyy.",
+     ".....yyyyy..",
+     "nnyyyyyyyy..",
+     "nnyyyyyyy...",
+     ".nyyyyyy....",
+     "..yyyyy....."
+    ]
+   },
+   "lat7": {
+    "rows": [
+     "................nn",
+     "................nn",
+     "...............nnn",
+     "...............yyy",
+     "..............yyyy",
+     ".............yyyyy",
+     ".............yyyyy",
+     "............yyyyy.",
+     "............yyyyy.",
+     "...........yyyyyy.",
+     "...........yyyyyy.",
+     "..........yyyyyy..",
+     ".........yyyyyyy..",
+     "........yyyyyyyy..",
+     ".......yyyyyyyy...",
+     "nnnyyyyyyyyyyyy...",
+     ".nnyyyyyyyyyyy....",
+     ".nnyyyyyyyyyy.....",
+     "..nyyyyyyyyy......",
+     "...yyyyyyyy.......",
+     ".....yyyy........."
+    ]
+   }
+  }
+ },
+ "pizza": {
+  "name": "kawałek pizzy",
+  "categories": [
+   "jedzenie"
+  ],
+  "levels": {
+   "lat5": {
+    "rows": [
+     "n.......",
+     "nn......",
+     "ynnn....",
+     "yyynn...",
+     "yyrynnn.",
+     "yyyyrynn",
+     "yryyy...",
+     "yyg.....",
+     "y......."
+    ]
+   },
+   "lat6": {
+    "rows": [
+     "n...........",
+     "nn..........",
+     "ynnn........",
+     "yynnnn......",
+     "yyyynnn.....",
+     "yyryygnnn...",
+     "yyyryyynnn..",
+     "yyyyyyyrynnn",
+     "yyygyyygy...",
+     "yyryyr......",
+     "yyyy........",
+     "y..........."
+    ]
+   },
+   "lat7": {
+    "rows": [
+     "n................",
+     "nn...............",
+     "nnnn.............",
+     "ynnnnn...........",
+     "yyynnnn..........",
+     "yyyyynnnn........",
+     "yyyyyynnnnn......",
+     "yyrryyyynnnn.....",
+     "yyrryyyyynnnnn...",
+     "yyyyyyyrrygnnnn..",
+     "yyyyyyyrryyyynnnn",
+     "yygyyyyyyyyrrynnn",
+     "yyyyyyyyyyyyyg...",
+     "yyyrryygyyy......",
+     "yyyrryyyk........",
+     "yyyyyy...........",
+     "yyyy.............",
+     "y................"
+    ]
+   }
+  }
+ },
+ "rogalik": {
+  "name": "rogalik",
+  "categories": [
+   "jedzenie"
+  ],
+  "levels": {
+   "lat5": {
+    "rows": [
+     "..oooo..",
+     ".oooooo.",
+     "oooooooo",
+     "oooooooo",
+     "ooo..ooo",
+     "oo....oo",
+     "ooo..ooo",
+     ".o....o."
+    ]
+   },
+   "lat6": {
+    "rows": [
+     "....onno....",
+     "..noooooon..",
+     ".onnoooonno.",
+     ".oonoooonoo.",
+     "nooonoonooon",
+     "nnooo..ooonn",
+     "ooon....nooo",
+     "oooo....oooo",
+     "ooo......ooo",
+     ".ooo....ooo.",
+     ".oo......oo."
+    ]
+   },
+   "lat7": {
+    "rows": [
+     ".....noonnoon.....",
+     "....nnoonnoonn....",
+     "..ooonoonnoonooo..",
+     "..ooonnoooonnooo..",
+     ".nnooonoooonooonn.",
+     "oonnoonoooonoonnoo",
+     "oooonoonoonoonoooo",
+     "ooooononoononooooo",
+     "nnnooon....nooonnn",
+     "oonnno......onnnoo",
+     "oooooo......oooooo",
+     "ooooo........ooooo",
+     "ooooo........ooooo",
+     ".oooo........oooo.",
+     ".oooo........oooo.",
+     "..ooo........ooo..",
+     "...oo........oo..."
+    ]
+   }
+  }
+ },
+ "hot-dog": {
+  "name": "hot dog",
+  "categories": [
+   "jedzenie"
+  ],
+  "levels": {
+   "lat5": {
+    "rows": [
+     ".....rr.",
+     "....rrr.",
+     "....ryro",
+     "...ryroo",
+     "..ryroo.",
+     ".ryroo..",
+     "rrroo...",
+     "rroo....",
+     ".oo....."
+    ]
+   },
+   "lat6": {
+    "rows": [
+     "........rrr.",
+     ".......rrrr.",
+     "......rryroo",
+     ".....rryrooo",
+     "....rryrooo.",
+     "...rryrooo..",
+     "..rryrooo...",
+     ".rryrooo....",
+     "rryrooo.....",
+     "rrrooo......",
+     "rrooo.......",
+     ".ooo........"
+    ]
+   },
+   "lat7": {
+    "rows": [
+     "............rrrr.",
+     "...........rrrrr.",
+     "...........rrrrro",
+     "..........ryrrrro",
+     ".........rrryrroo",
+     "........rrryrrooo",
+     ".......rrryrroooo",
+     "......rrryrroooo.",
+     ".....rrryrroooo..",
+     "....rrryrroooo...",
+     "...rrryrroooo....",
+     "..rrryrrooooo....",
+     "..rryrrooooo.....",
+     ".rryrrroooo......",
+     "rrrrrroooo.......",
+     "rrrrroooo........",
+     "rrrroooo.........",
+     "rrroooo..........",
+     ".ooooo...........",
+     "..ooo............"
+    ]
+   }
+  }
+ },
+ "kukurydza": {
+  "name": "kukurydza",
+  "categories": [
+   "jedzenie"
+  ],
+  "levels": {
+   "lat6": {
+    "rows": [
+     "....yy.....",
+     "...oyoy....",
+     "..yyyyyy...",
+     "..yoyoyo...",
+     "..yyyyyy...",
+     "..yoyoyo...",
+     "..yyyyyy...",
+     "gyyoyoyo...",
+     "gg.yyyy..gg",
+     "ggggyog.gg.",
+     ".ggggggggg.",
+     ".gggggggg..",
+     ".gggggggg..",
+     "...gggg....",
+     "....gg....."
+    ]
+   },
+   "lat7": {
+    "rows": [
+     "........yy.......",
+     "......oyoyoy.....",
+     "......yyyyyy.....",
+     ".....yoyoyoyo....",
+     ".....yyyyyyyy....",
+     ".....yoyoyoyo....",
+     ".....yyyyyyyy....",
+     ".....yoyoyoyo....",
+     ".....yyyyyyyy....",
+     ".....yoyoyoyo....",
+     "gg...yyyyyyyy....",
+     ".g...yoyoyoyo....",
+     ".ggg..yyyyyy.....",
+     "..ggg.oyoyoy....g",
+     "..gggggyyyyg..ggg",
+     "..gggggggggggggg.",
+     "...ggggggggggggg.",
+     "...gggggggggggg..",
+     "...gggggggggggg..",
+     "....gggggggggg...",
+     ".....gggggggg....",
+     ".......gggg......",
+     "........gg......."
+    ]
+   }
+  }
+ },
+ "arbuz": {
+  "name": "kawałek arbuza",
+  "categories": [
+   "jedzenie"
+  ],
+  "levels": {
+   "lat5": {
+    "rows": [
+     "grrrrrrg",
+     "grrrrrrg",
+     "grrrrkrg",
+     ".grkrrgg",
+     ".grrrrg.",
+     "..gggg.."
+    ]
+   },
+   "lat6": {
+    "rows": [
+     "ggrrrrrrrrgg",
+     "ggrrrrrrrrgg",
+     "ggrkrrkrrrgg",
+     ".grrrrrrkrgg",
+     ".ggrkrrrrgg.",
+     ".ggrrrrrrgg.",
+     "..ggrrrrgg..",
+     "...gggggg...",
+     ".....gg....."
+    ]
+   },
+   "lat7": {
+    "rows": [
+     "ggrrrrrrrrrrrrrrgg",
+     "ggrrrrrrrrrrrrrrgg",
+     "ggrrrrrrrrrrrrrrgg",
+     "gggrrrrrkrrrrrrggg",
+     ".ggrkrrrrrrrkrrggg",
+     ".ggrrrrrrrrrrrrgg.",
+     ".gggrrrrrrrrrrggg.",
+     "..ggrrkrrrkrrrgg..",
+     "..gggrrrrrrrrggg..",
+     "...gggrrrrrrggg...",
+     "....ggggkrgggg....",
+     ".....gggggggg.....",
+     ".......gggg......."
+    ]
+   }
+  }
+ },
+ "rozek-z-lodami": {
+  "name": "rożek z lodami",
+  "categories": [
+   "jedzenie"
+  ],
+  "levels": {
+   "lat5": {
+    "rows": [
+     "yyyy..",
+     "yyrrr.",
+     "yyrrrr",
+     "yyyrr.",
+     "ooooo.",
+     ".onoo.",
+     ".oon..",
+     "..oo..",
+     "..o..."
+    ]
+   },
+   "lat6": {
+    "rows": [
+     "..yy.....",
+     ".yyyyyr..",
+     "yyyyrrrrr",
+     "yyyyrrrrr",
+     "yyyyrrrrr",
+     "oyyyyrrr.",
+     ".ooooooo.",
+     "..nonoo..",
+     "..ooooo..",
+     "...non...",
+     "...ooo...",
+     "....n....",
+     "....o...."
+    ]
+   },
+   "lat7": {
+    "rows": [
+     "......gr......",
+     "......rrr.....",
+     "......rrr.....",
+     "....yyrr......",
+     ".yyyyyyy......",
+     "yyyyyyyrrrrr..",
+     "yyyyyyrrrrrrr.",
+     "yyyyyyrrrrrrr.",
+     "yyyyyyrrrrrrrr",
+     "yyyyyyrrrrrrr.",
+     ".yyyyyrrrrrrr.",
+     "ooyyyyyrrrrr..",
+     ".ononononoo...",
+     ".oooooooooo...",
+     "..onononoo....",
+     "..oooooooo....",
+     "...ononoo.....",
+     "...oooooo.....",
+     "....onoo......",
+     "....oooo......",
+     ".....on.......",
+     ".....oo......."
+    ]
+   }
+  }
+ },
+ "blyskawica": {
+  "name": "błyskawica",
+  "categories": [
+   "ksztalty"
+  ],
+  "levels": {
+   "lat5": {
+    "rows": [
+     "...yyy",
+     "...yy.",
+     "..yyy.",
+     "..yy..",
+     ".yyy..",
+     ".yyyyy",
+     "yyyyy.",
+     "..yy..",
+     "..yy..",
+     "..o..."
+    ]
+   },
+   "lat6": {
+    "rows": [
+     ".....yyyy",
+     ".....yyy.",
+     "....yyyy.",
+     "...yyyy..",
+     "...yyyy..",
+     "..yyyy...",
+     "..yyyyyyy",
+     ".yyyyyyyy",
+     "yyyyyyyy.",
+     "....yyy..",
+     "....yy...",
+     "...oo....",
+     "...oo....",
+     "...o....."
+    ]
+   },
+   "lat7": {
+    "rows": [
+     "........yyyyy.",
+     ".......yyyyyy.",
+     "......yyyyyy..",
+     "......yyyyy...",
+     ".....yyyyyy...",
+     ".....yyyyy....",
+     "....yyyyyy....",
+     "...yyyyyy.....",
+     "...yyyyyy.....",
+     "..yyyyyyyyyyyy",
+     "..yyyyyyyyyyy.",
+     ".yyyyyyyyyyy..",
+     "yyyyyyyyyyyy..",
+     "......yyyyy...",
+     ".....yyyyy....",
+     ".....yyyy.....",
+     ".....yyy......",
+     ".....ooo......",
+     "....ooo.......",
+     "....oo........",
+     "....o.........",
+     "....o........."
+    ]
+   }
+  }
+ },
+ "strzalka": {
+  "name": "strzałka",
+  "categories": [
+   "ksztalty"
+  ],
+  "levels": {
+   "lat5": {
+    "rows": [
+     "....rr..",
+     "....rrr.",
+     "bbbbrrrr",
+     "....rrr.",
+     "....rr.."
+    ]
+   },
+   "lat6": {
+    "rows": [
+     ".......r....",
+     ".......rr...",
+     ".......rrr..",
+     "bbbbbbbrrrrr",
+     "bbbbbbbrrrr.",
+     ".......rrr..",
+     ".......rr...",
+     ".......r...."
+    ]
+   },
+   "lat7": {
+    "rows": [
+     "...........r......",
+     "...........rr.....",
+     "...........rrr....",
+     "...........rrrr...",
+     "bbbbbbbbbbbrrrrr..",
+     "bbbbbbbbbbbrrrrrr.",
+     "bbbbbbbbbbbrrrrrrr",
+     "bbbbbbbbbbbrrrrr..",
+     "...........rrrr...",
+     "...........rrr....",
+     "...........rr.....",
+     "...........r......"
+    ]
+   }
+  }
+ },
+ "puzzel": {
+  "name": "element puzzla",
+  "categories": [
+   "ksztalty"
+  ],
+  "levels": {
+   "lat6": {
+    "rows": [
+     "..gg........",
+     ".gggg.......",
+     ".gggg.......",
+     "..gg........",
+     "gggggggg....",
+     "g..ggggg..gg",
+     "....gggggggg",
+     "g..ggggggggg",
+     "gggg...g..gg",
+     "gggg...g....",
+     "ggggg.gg....",
+     "ggggg.gg...."
+    ]
+   },
+   "lat7": {
+    "rows": [
+     "....ggg...........",
+     "...ggggg..........",
+     "...ggggg..........",
+     "...ggggg..........",
+     "....ggg...........",
+     "....ggg...........",
+     "....ggg...........",
+     "gggggggggggg......",
+     "gggggggggggg......",
+     "gg...ggggggg...gg.",
+     "......gggggg..gggg",
+     "......gggggggggggg",
+     "......gggggggggggg",
+     "gg...ggggggg..gggg",
+     "ggggggg...gg...gg.",
+     "gggggg.....g......",
+     "gggggg.....g......",
+     "ggggggg...gg......",
+     "ggggggg...gg......"
+    ]
+   }
+  }
+ },
+ "bumerang": {
+  "name": "bumerang",
+  "categories": [
+   "ksztalty"
+  ],
+  "levels": {
+   "lat5": {
+    "rows": [
+     ".....rr",
+     "..ooorr",
+     ".oooo..",
+     "oooo...",
+     "ooo....",
+     "ooo....",
+     "ooo....",
+     "ooo....",
+     ".ooo...",
+     "..oor..",
+     "....rr."
+    ]
+   },
+   "lat6": {
+    "rows": [
+     "........rrr",
+     "......oorrr",
+     "....oooorr.",
+     "...ooooo...",
+     "..ooooo....",
+     ".ooooo.....",
+     "ooooo......",
+     "ooooo......",
+     "ooooo......",
+     ".oooo......",
+     ".ooooo.....",
+     "..ooooo....",
+     "...oooor...",
+     ".....oorrr.",
+     "......rrrr."
+    ]
+   },
+   "lat7": {
+    "rows": [
+     "............rrrr",
+     "..........oorrrr",
+     "........oooorrrr",
+     "......ooooooorr.",
+     "....ooooooooo...",
+     "...oooooooo.....",
+     "..oooooooo......",
+     ".oooooooo.......",
+     "oooooooo........",
+     "ooooooo.........",
+     "oooooo..........",
+     "oooooo..........",
+     "oooooo..........",
+     "oooooo..........",
+     "ooooooo.........",
+     ".ooooooo........",
+     ".ooooooo........",
+     "..ooooooo.......",
+     "...oooooooo.....",
+     ".....ooooorr....",
+     "......oooorrrr..",
+     "........orrrrr..",
+     "..........rrrr.."
+    ]
+   }
+  }
+ },
+ "dymek": {
+  "name": "dymek mowy",
+  "categories": [
+   "ksztalty"
+  ],
+  "levels": {
+   "lat5": {
+    "rows": [
+     "...bb...",
+     ".bbbbbb.",
+     "bbbbbbb.",
+     "bbbbbbbb",
+     "bbbbbbb.",
+     ".bbbbbb.",
+     ".bb.....",
+     "bb......",
+     "b......."
+    ]
+   },
+   "lat6": {
+    "rows": [
+     "....bbbb....",
+     "..bbbbbbbb..",
+     ".bbbbbbbbbb.",
+     "bbbbbbbbbbbb",
+     "bbb.bb.bb.bb",
+     "bbbbbbbbbbbb",
+     ".bbbbbbbbbb.",
+     "..bbbbbbbb..",
+     "..bbbbbb....",
+     ".bbb........",
+     ".bb.........",
+     ".b.........."
+    ]
+   },
+   "lat7": {
+    "rows": [
+     "......bbbbbb......",
+     "....bbbbbbbbbb....",
+     "..bbbbbbbbbbbbbb..",
+     ".bbbbbbbbbbbbbbbb.",
+     ".bbbbbbbbbbbbbbbb.",
+     "bbbbbbbbbbbbbbbbbb",
+     "bbbbb..b..b..bbbbb",
+     "bbbbb..b..b..bbbbb",
+     ".bbbbbbbbbbbbbbbb.",
+     ".bbbbbbbbbbbbbbbb.",
+     "..bbbbbbbbbbbbbb..",
+     "..bbbbbbbbbbbbb...",
+     "..bbbbbbbbbb......",
+     "..bbbbb...........",
+     "..bbbb............",
+     "..bbb.............",
+     "..bb..............",
+     ".bb...............",
+     ".b................"
+    ]
+   }
+  }
+ },
+ "lisc": {
+  "name": "liść",
+  "categories": [
+   "ksztalty"
+  ],
+  "levels": {
+   "lat5": {
+    "rows": [
+     ".....gg.",
+     "....gggg",
+     "...ggygg",
+     "..ggyygg",
+     "..ggyggg",
+     "..gyggg.",
+     "..yyggg.",
+     ".yygg...",
+     "nn......",
+     "n......."
+    ]
+   },
+   "lat6": {
+    "rows": [
+     "........gg.",
+     "......gggg.",
+     "....ggggggg",
+     "...ggggyggg",
+     "...gggygggg",
+     "..gggyygggg",
+     "..gggygggg.",
+     ".gggyggggg.",
+     ".ggygggggg.",
+     ".gyyggggg..",
+     ".gygggg....",
+     "nnggg......",
+     "n.........."
+    ]
+   },
+   "lat7": {
+    "rows": [
+     "..............gg.",
+     "...........ggggg.",
+     ".........gggggggg",
+     "........ggggggggg",
+     ".......gggggygggg",
+     "......gggggyggggg",
+     ".....gggggggggggg",
+     "....ggggggygggggg",
+     "....ggggggygggggg",
+     "...ggggggyggggggg",
+     "...gggggygggggggg",
+     "...ggggygggggggg.",
+     "...gggyggggggggg.",
+     "..ggggygggggggg..",
+     "..gggygggggggg...",
+     "..ggygggggggg....",
+     "..gygggggggg.....",
+     "..yggggggg.......",
+     ".nnggg...........",
+     "nn...............",
+     "n................"
+    ]
+   }
+  }
+ }
+}

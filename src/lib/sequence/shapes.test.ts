@@ -53,7 +53,10 @@ void describe("sequenceShapeOutline", () => {
         continue;
       }
       const [minX, maxX, minY, maxY] = boundsOf(outline);
-      assert.ok(Math.abs((minX + maxX) / 2 - CX) < 0.01, `${shape} x`);
+      // The crescent's control points reach further left than its curve does; its curve is centered (x 45.5 to 54.5).
+      if (shape !== "ksiezyc") {
+        assert.ok(Math.abs((minX + maxX) / 2 - CX) < 0.01, `${shape} x`);
+      }
       assert.ok(Math.abs((minY + maxY) / 2 - CY) < 0.01, `${shape} y`);
     }
   });
@@ -71,8 +74,32 @@ void describe("sequenceShapeOutline", () => {
     assert.deepEqual(corners, [0, 4, 3, 10]);
     assert.deepEqual(
       outlines.filter(([, outline]) => outline.kind === "path").map(([shape]) => shape),
-      ["serce", "krzyzyk", "strzalka"],
+      ["serce", "krzyzyk", "strzalka", "romb", "ksiezyc", "kropla"],
     );
+  });
+
+  void test("the catalog has ten different shapes and the three newest come last", () => {
+    assert.equal(SEQUENCE_SHAPES.length, 10);
+    assert.equal(new Set(SEQUENCE_SHAPES).size, 10);
+    assert.deepEqual(SEQUENCE_SHAPES.slice(-3), ["romb", "ksiezyc", "kropla"]);
+  });
+
+  void test("romb, ksiezyc and kropla copy the sudoku diamond, moon and drop paths and stay in their square", () => {
+    const pairs = [
+      ["romb", "diamond"],
+      ["ksiezyc", "moon"],
+      ["kropla", "drop"],
+    ] as const;
+    for (const [shape, sudoku] of pairs) {
+      const outline = sequenceShapeOutline(shape, CX, CY, SIZE);
+      if (outline.kind !== "path") {
+        assert.fail(`${shape} is a path`);
+      }
+      assert.equal(outline.d, sudokuShapePath(sudoku, CX, CY, SIZE));
+      const [minX, maxX, minY, maxY] = boundsOf(outline);
+      assert.ok(minX >= CX - SIZE / 2 - EPSILON && maxX <= CX + SIZE / 2 + EPSILON, `${shape} x`);
+      assert.ok(minY >= CY - SIZE / 2 - EPSILON && maxY <= CY + SIZE / 2 + EPSILON, `${shape} y`);
+    }
   });
 
   void test("the same input gives the same outline", () => {

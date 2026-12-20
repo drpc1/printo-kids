@@ -1,5 +1,4 @@
 import { pick, shuffle } from "../sequence/random.ts";
-import { SUDOKU_SHAPES_4 } from "../sudoku/shapes.ts";
 import { ICON_CATEGORIES, iconsOfCategory, type Icon } from "./icons.ts";
 import {
   MIN_PICTURE_SHADOW_DIFFERENCE,
@@ -13,6 +12,7 @@ import {
   MAX_COUNT,
   MIN_COUNT,
   ODD_CRAYONS,
+  ODD_SHAPES,
   oddOneOutCardProblems,
   oddOneOutRowProblems,
   rowContentKey,
@@ -99,7 +99,7 @@ function categoryRow(random: () => number, level: OddOneOutLevel, odd: number): 
   const many = shuffle(random, [...iconsOfCategory(major)]).slice(0, level.itemCount - 1);
   const one: Icon = iconsOfCategory(minor)[pick(random, iconsOfCategory(minor).length)];
   let next = 0;
-  // Icons stay black, so size is the only feature that can vary in pairs.
+  // An icon has its own fixed crayons (black without colors), so size is the only feature that can vary in pairs.
   const sizes = level.distractors > 0 ? inPairs(random, SIZES, level.itemCount) : null;
   return Array.from({ length: level.itemCount }, (_, index) => ({
     shape: null,
@@ -112,7 +112,7 @@ function categoryRow(random: () => number, level: OddOneOutLevel, odd: number): 
 
 function shapeRow(random: () => number, level: OddOneOutLevel, rule: OddRule, colors: boolean, odd: number): OddItem[] {
   const n = level.itemCount;
-  const [common, other] = shuffle(random, [...SUDOKU_SHAPES_4]);
+  const [common, other] = shuffle(random, [...ODD_SHAPES]);
   const crayon: OddCrayon | null = colors ? ODD_CRAYONS[pick(random, ODD_CRAYONS.length)] : null;
   let items: OddItem[] = Array.from({ length: n }, () => ({ ...plainItem(), shape: common, crayon }));
 
@@ -143,7 +143,7 @@ function shapeRow(random: () => number, level: OddOneOutLevel, rule: OddRule, co
       const spread = inPairs(random, ODD_CRAYONS, n);
       items = items.map((item, index) => ({ ...item, crayon: spread[index] }));
     } else if (feature === "shape") {
-      const spread = inPairs(random, SUDOKU_SHAPES_4, n);
+      const spread = inPairs(random, ODD_SHAPES, n);
       items = items.map((item, index) => ({ ...item, shape: spread[index] }));
     } else {
       const spread = inPairs(random, SIZES, n);

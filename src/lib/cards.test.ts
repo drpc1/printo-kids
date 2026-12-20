@@ -1,6 +1,16 @@
 import assert from "node:assert/strict";
 import { describe, test } from "node:test";
-import { CARD_KINDS, CARD_SKILLS, cardPageTitle, cardSkillLabels, cardTitle, cardsInCatalogOrder } from "./cards.ts";
+import {
+  CARD_KINDS,
+  CARD_SKILLS,
+  ON_SCREEN_SWITCH,
+  ON_SCREEN_TAG,
+  cardPageTitle,
+  cardSkillLabels,
+  cardTitle,
+  cardsInCatalogOrder,
+  cardsOnScreen,
+} from "./cards.ts";
 
 void describe("cardsInCatalogOrder", () => {
   void test("keeps CARD_KINDS in Polish alphabetical order and returns a sorted copy", () => {
@@ -110,5 +120,46 @@ void describe("cardPageTitle", () => {
   void test("prefixes the card title with the product name", () => {
     assert.equal(cardPageTitle("labirynt"), "PrintoKids - Labirynt");
     assert.equal(cardPageTitle("dyktando"), "PrintoKids - Dyktando graficzne");
+  });
+});
+
+void describe("cards on screen", () => {
+  void test("exactly the cards with a game view carry the on-screen mark, in catalog order", () => {
+    assert.deepEqual(
+      cardsOnScreen().map((kind) => kind.title),
+      [
+        "Cienie",
+        "Kodowanie",
+        "Krzyżówka matematyczna",
+        "Kto ma więcej",
+        "Który nie pasuje",
+        "Labirynt liczbowy",
+        "Od najmniejszego",
+        "Sekwencje",
+        "Sudoku",
+        "Zegar",
+      ],
+    );
+  });
+
+  void test("every on-screen card says in its description that it can be solved on the screen", () => {
+    for (const kind of cardsOnScreen()) {
+      assert.match(kind.description, /Rozwiąż na ekranie/, `${kind.id} does not mention the screen`);
+    }
+  });
+
+  void test("the on-screen mark is not a skill", () => {
+    const ids: string[] = CARD_SKILLS.map((skill) => skill.id);
+    const labels = [ON_SCREEN_TAG, ON_SCREEN_SWITCH];
+    for (const label of labels) {
+      assert.ok(!ids.includes(label.toLowerCase()));
+    }
+    for (const kind of CARD_KINDS) {
+      for (const label of labels) {
+        assert.ok(!(kind.skills as readonly string[]).includes(label.toLowerCase()));
+      }
+    }
+    assert.equal(ON_SCREEN_TAG, "Interaktywna");
+    assert.equal(ON_SCREEN_SWITCH, "Interaktywne karty");
   });
 });

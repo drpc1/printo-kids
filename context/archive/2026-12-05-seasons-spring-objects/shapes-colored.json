@@ -1,0 +1,130 @@
+{
+  "bocian": {
+    "name": "bocian",
+    "categories": ["wiosna", "zwierzeta"],
+    "levels": {
+      "lat5": {
+        "rows": [
+          ".....ssr",
+          ".....s..",
+          ".....s..",
+          "..sssss.",
+          "kkssss..",
+          "kkssss..",
+          "....r...",
+          "....r...",
+          "....r...",
+          "....r...",
+          "...rrr.."
+        ]
+      },
+      "lat6": {
+        "rows": [
+          ".......ssrrr",
+          ".......ss...",
+          ".......ss...",
+          ".......ss...",
+          "....ssssss..",
+          "..sssssssss.",
+          "kkssssssss..",
+          ".kkkssssss..",
+          "....ssss....",
+          "......r.....",
+          "......r.....",
+          "......r.....",
+          "......r.....",
+          "......r.....",
+          ".....rrrr..."
+        ]
+      },
+      "lat7": {
+        "rows": [
+          "............ssrrrr",
+          "...........ssss...",
+          "............ss....",
+          "............ss....",
+          "............ss....",
+          "............ss....",
+          "............ss....",
+          "........ssssssss..",
+          "....sssssssssssss.",
+          "..ssssssssssssss..",
+          "kkkkkssssssss.....",
+          ".kkkkkksssssss....",
+          "..kkkkkssssss.....",
+          "......sssssss.....",
+          ".........rr.......",
+          ".........rr.......",
+          ".........rr.......",
+          ".........rr.......",
+          ".........rr.......",
+          ".........rr.......",
+          ".......rrrrr......"
+        ]
+      }
+    }
+  },
+  "konewka": {
+    "name": "konewka",
+    "categories": ["wiosna"],
+    "levels": {
+      "lat5": {
+        "rows": [
+          "....ssss",
+          ".....bb.",
+          "bbbb.bb.",
+          "b..b.bb.",
+          "bbbb.bb.",
+          "bbbbbbb.",
+          "bbbbbbb.",
+          "bbbb....",
+          "bbbb....",
+          "oooo...."
+        ]
+      },
+      "lat6": {
+        "rows": [
+          "........ssss",
+          ".........bb.",
+          ".........bb.",
+          "...bbbb..bb.",
+          "..bb..bb.bb.",
+          "..bb..bb.bb.",
+          "..bbbbbb.bb.",
+          "..bbbbbbbb..",
+          "..bbbbbbbb..",
+          "..bbbbbb....",
+          "..bbbbbb....",
+          "..bbbbbb....",
+          "..bbbbbb....",
+          "..oooooo...."
+        ]
+      },
+      "lat7": {
+        "rows": [
+          "..............ssss",
+          "..............ssss",
+          "...............bb.",
+          "...............bb.",
+          ".....bbbb......bb.",
+          "....bb..bb.....bb.",
+          "....bb..bb.....bb.",
+          "....bb..bb.....bb.",
+          "...bbbbbbbb....bb.",
+          "...bbbbbbbb...bb..",
+          "...bbbbbbbb...bb..",
+          "...bbbbbbbb..bb...",
+          "...bbbbbbbb..bb...",
+          "...bbbbbbbb.bb....",
+          "...bbbbbbbb.bb....",
+          "...bbbbbbbbbb.....",
+          "...bbbbbbbbbb.....",
+          "...bbbbbbbb.......",
+          "...bbbbbbbb.......",
+          "...oooooooo.......",
+          "...oooooooo......."
+        ]
+      }
+    }
+  }
+}

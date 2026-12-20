@@ -1,0 +1,71 @@
+# Stryker: Kodowanie na ekranie (S-68)
+
+## Reguły gry (`coding/play.ts`)
+
+Powtórzenie: `npm run mutate:on-screen-coding` (config `stryker/on-screen-coding.config.json`, test `src/lib/coding/play.test.ts`; ok. 5 min na przebieg, komputer ma w tym czasie nie zasnąć). Oba przebiegi pełne, na całym `play.ts` (486 mutantów). Zawężenie: `npm run mutate:on-screen-coding -- --mutate "src/lib/coding/play.ts:250-275"`.
+
+| Przebieg                | Wynik  | Ubite | Limit czasu | Ocalałe |
+| ----------------------- | ------ | ----- | ----------- | ------- |
+| 1 (2026-12-18)          | 85,39% | 414   | 1           | 71      |
+| 2 (po 6 nowych testach) | 89,09% | 432   | 1           | 53      |
+
+Wynik liczy limit czasu jako ubity (w tabeli Strykera osobna kolumna `timeout`). Bez mutantów bez pokrycia i bez błędów. Mutant z limitem czasu to zapętlenie wywołane mutacją, czyli też wykryte przez testy.
+
+`codingCommands` w `card.ts` (dwie linie, kluczowa dla odpowiedzi) nie jest w tym zakresie: przebiega przez każdy test `play.test.ts`, a jej mutanty są w istniejącym zakresie `coding` (`npm run mutate:coding`, testy `card.test.ts`).
+
+Przebieg 1 pokazał jeden obszar słabo pilnowany: klawiatura w Wykonaj, przełączanie pędzla w palecie i Backspace.
+
+### Dopisane testy (`src/lib/coding/play.test.ts`)
+
+- „a palette tap on the stamp's own entry turns it off, on any other entry moves the stamp there” (`sameTool`: ten sam wpis palety wyłącza pędzel, inny przenosi go; wszystkie pary strzałka, liczba i gumka. Bez tego drugie stuknięcie tej samej liczby nie wyłączało pędzla, a stuknięcie gumki przy włączonej strzałce wyłączało pędzel zamiast włączyć gumkę).
+- „the largest number, 9, is on the palette: a stamp, and a key” (`toolFits`: 9 to największy przebieg na siatce 10 × 10; mutant `<` odrzucałby 9, a taką drogę karta ma).
+- „Backspace clears the selected field, not the last one holding something” (zaznaczone pole wcześniejsze niż ostatnie wypełnione: Backspace czyści zaznaczone, a nie ostatnie).
+- „the first arrow of any direction picks the first picture, whichever way it points” (Wykonaj, pierwszy klawisz strzałki z lewej, góry, prawej i dołu wybiera pierwszy obrazek; mutant przy prawej strzałce zaczynał od drugiego).
+- „right and down move on, left and up move back, one picture at a time” (Wykonaj, strzałki z wybranego środkowego obrazka, każda w osobnej asercji; w starym teście góra i lewo szły jedna po drugiej, więc nie było widać, że góra nie działa).
+- „a key that is not an arrow leaves the pick where it is, picked or not” (Wykonaj, inny klawisz nie wybiera pierwszego obrazka ani nie przesuwa wyboru; stary test sprawdzał to tylko przy wyborze na pierwszym obrazku, gdzie ruch o −1 jest przycięty).
+
+### Ocalałe 53 (w przebiegu 2), przejrzane pojedynczo, bez asercji
+
+Żaden z nich nie daje błędu widocznego dla dziecka ani rodzica. Mutanty pogrupowane po miejscu w kodzie.
+
+| Linia                                     | Mutanty | Decyzja                                                                                                                                                                                                                                                                                                                                                                          |
+| ----------------------------------------- | ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `play.ts:101` (`isChildField`)            | 8       | Dwa mutanty (`index >= 0` na `> 0` i na `true`) są równoważne: pole 0 i indeks ujemny są w Zapisz zawsze polami przykładu (`exampleCells` ≥ 1), a w Wykonaj wszystkie pola są podane. Pozostałe 6 (liczba całkowita, `< length`, spójniki) nie są równoważne, ale chronią przed indeksem, którego widok nigdy nie wysyła (stuknięcie w pole spoza listy albo ułamek). Bez testu. |
+| `play.ts:105-106` (`sameTool` z `null`)   | 2       | `sameTool` jest wołane z `(state.tool, tool)`, gdzie `tool` nigdy nie jest `null`; gałąź dwóch `null` i `null` po prawej nie jest używana (równoważne).                                                                                                                                                                                                                          |
+| `play.ts:110`, `:112` (`b.kind === …`)    | 2       | Gdy `b` jest innego rodzaju, porównanie `a.dir === b.dir` albo `a.count === b.count` porównuje wartość z `undefined`, więc wynik ten sam (równoważne).                                                                                                                                                                                                                           |
+| `play.ts:142-143` (`setField`)            | 3       | `state.solved` i istnienie pola odcinają wcześniej wszyscy wołający (`tapField`, `tapTool`, `pressKey`) i `isChildField` (równoważne, obrona w głąb).                                                                                                                                                                                                                            |
+| `play.ts:175` (`from === null ? 0 : …`)   | 1       | Start od pola 1 zamiast 0: pole 0 jest zawsze przykładem, więc nigdy nie jest szukanym pustym polem (równoważny).                                                                                                                                                                                                                                                                |
+| `play.ts:176` (`offset <= count`)         | 1       | Dodatkowy obieg wraca do pola już sprawdzonego, które nie było puste (równoważny).                                                                                                                                                                                                                                                                                               |
+| `play.ts:193` (`writeInto`)               | 4       | Skrót „nic się nie zmieniło” zwraca ten sam obiekt; bez niego powstaje nowy obiekt o tych samych wartościach (równoważne co do wartości, różni się tylko tożsamością obiektu).                                                                                                                                                                                                   |
+| `play.ts:222` (`tapTool`)                 | 5       | Pędzel i zaznaczone pole nigdy nie są włączone naraz (niezmiennik opisany w komentarzu `writeInto`), a `isChildField(null)` jest fałszem, więc trzy warunki dublują się (równoważne).                                                                                                                                                                                            |
+| `play.ts:231-234` (`tapPicture`)          | 8       | `solved` odcina `setPick`, a karta Zapisz ma pustą listę obrazków, więc `mode` i `solved` są równoważne. `Number.isInteger` i `index < 0` chronią przed indeksem, którego widok nie wysyła (ujemny, ułamek); górna granica jest pilnowana testem „no such picture”. Bez testu.                                                                                                   |
+| `play.ts:250` (regex klawisza cyfry)      | 2       | Bez `^`: klawisz kończący się cyfrą (np. `F1`) daje `Number("F1")` = `NaN`, który `toolFits` odrzuca. Bez `$`: klawisz zaczynający się cyfrą i dłuższy niż jeden znak nie istnieje (a `"10"` odrzuca `toolFits`). Oba równoważne.                                                                                                                                                |
+| `play.ts:266`                             | 2       | Cel to zaznaczone pole (zawsze pole dziecka) albo pierwsze puste pole dziecka, więc `isChildField` nigdy nie odrzuca celu (równoważne).                                                                                                                                                                                                                                          |
+| `play.ts:271:21` (`targets.length === 0`) | 1       | Karta Wykonaj zawsze ma trzy obrazki (równoważny).                                                                                                                                                                                                                                                                                                                               |
+| `play.ts:311` (`walkFields`)              | 5       | Pole bez strzałki albo bez liczby nie dochodzi do sprawdzenia, bo ✓ jest wyłączone, dopóki wszystkie pola nie są pełne (`canCheck`) (równoważne).                                                                                                                                                                                                                                |
+| `play.ts:329`, `:331`, `:334`             | 5       | Pól jest tyle, ile poleceń karty (`startPlay` je z nich buduje), a krok poza końcem drogi karty ma `path[made] === undefined`, który różni się od każdego kierunku (równoważne).                                                                                                                                                                                                 |
+| `play.ts:368` (wybór sprawdzenia)         | 3       | Tryb i `pick` są zgodne: Zapisz ma `pick` zawsze `null`, a Wykonaj ma go przy włączonym ✓ zawsze ustawionego (równoważne).                                                                                                                                                                                                                                                       |
+| `play.ts:372` (`dirty: false` po dobrym)  | 1       | Po rozwiązaniu ✓ jest wyłączone przez `state.solved`, więc `dirty` nie ma wpływu na widok (równoważny; inaczej niż w krzyżówce, gdzie `dirty` zdejmuje przybliżenie planszy).                                                                                                                                                                                                    |
+
+Suma: 8 + 2 + 2 + 3 + 1 + 1 + 4 + 5 + 8 + 2 + 2 + 1 + 5 + 5 + 3 + 1 = 53. Nie wykryto żadnego błędu w kodzie produkcyjnym: wszystkie ocalałe mutanty to kod równoważny albo obrona przed wejściem, którego widok nie wysyła.
+
+## Sprawdzenie w Zapisz (GitHub 659 i 657): przebieg 3 na zakresie zmian
+
+Powtórzenie: `npm run mutate:on-screen-coding -- --mutate "src/lib/coding/play.ts:248-290" --mutate "src/lib/coding/play.ts:440-520"` (2026-12-20, ok. 3 minuty). Zakres to `nextWrongField`, `writeInto`, `checkWrite`, `walkFields` i `checkPlay`, czyli kod, który zmienił GitHub 659 (wszystkie błędne pola po ✓, zaznaczenie pierwszego i przejście na następne błędne). Test: `src/lib/coding/play.test.ts`.
+
+| Przebieg  | Wynik  | Ubite | Limit czasu | Ocalałe |
+| --------- | ------ | ----- | ----------- | ------- |
+| 3 (wąski) | 87,13% | 88    | 0           | 13      |
+
+101 mutantów, bez mutantów bez pokrycia i bez błędów. Bez nowych testów: wszystkie 13 ocalałych jest równoważnych albo niedostępnych (przejrzane pojedynczo).
+
+| Linia                                        | Mutanty | Decyzja                                                                                                                                                                                                                                        |
+| -------------------------------------------- | ------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `play.ts:446` (`commands[index]?.`)          | 2       | Pól jest tyle, ile poleceń karty (`startPlay` buduje je z poleceń), więc `commands[index]` nigdy nie jest `undefined` (równoważne).                                                                                                            |
+| `play.ts:448` (`fields.length === …`)        | 1       | Z tego samego powodu warunek jest zawsze prawdziwy (równoważny).                                                                                                                                                                               |
+| `play.ts:460` (`walkFields`, pole niepełne)  | 5       | ✓ jest wyłączone, dopóki wszystkie pola nie są pełne (`canCheck`), więc pole bez liczby albo strzałki nie dochodzi do sprawdzenia (równoważne; to samo co wiersz `play.ts:311` w przebiegu 2).                                                 |
+| `play.ts:498` (`wrong` po dobrym Wykonaj)    | 1       | Wykonaj nigdy nie ustawia `wrong` (zawsze `[]`), więc mutant wstawiający element do pustej listy nie zmienia stanu, który widok czyta po rozwiązaniu (niedostępny).                                                                            |
+| `play.ts:503` (`dirty` po dobrym Zapisz)     | 1       | Po rozwiązaniu ✓ jest wyłączone przez `state.solved`, więc `dirty` nie ma wpływu na widok (równoważny, jak `play.ts:372` w przebiegu 2).                                                                                                       |
+| `play.ts:505-506` (`wrong.length === 0 ? …`) | 3       | Gałąź „bez błędnych pól” po nierozwiązanej karcie jest niedostępna: skoro pól jest tyle co poleceń, brak błędnych pól oznacza rozwiązaną kartę, którą obsługuje wcześniejszy `return` (martwa gałąź; jej usunięcie byłoby uproszczeniem kodu). |
+
+Suma: 2 + 1 + 5 + 1 + 1 + 3 = 13. Nie wykryto błędu w kodzie produkcyjnym. Zachowanie z GitHub 659 (wszystkie błędne pola, zaznaczenie pierwszego, przejście zaznaczenia po poprawieniu) pilnują istniejące testy `a wrong Zapisz check` i `correcting after a wrong check`.

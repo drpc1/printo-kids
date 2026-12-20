@@ -194,3 +194,56 @@ test("Generuj, Drukuj and the Profil corner do not cover each other and stay on 
   expect(boxes.generuj.height).toBeGreaterThanOrEqual(44);
   expect(boxes.drukuj.height).toBeGreaterThanOrEqual(44);
 });
+
+// Provenance: odd-one-out-kolorowe-ikony (GitHub 557). With Kolory on, an icon of a category row is never drawn in the
+// plain foreground ink (a black object); with Kolory off it is. The source of a category row is random, so the test
+// draws cards on the hardest level until one has an icon row.
+async function iconFills(sheet: Locator): Promise<string[][]> {
+  return sheet
+    .locator("g[data-icon]")
+    .evaluateAll((groups) =>
+      groups.map((group) =>
+        Array.from(group.children).map((figure) => figure.getAttribute("fill") ?? figure.getAttribute("stroke") ?? ""),
+      ),
+    );
+}
+
+async function drawUntilIcons(page: Page, sheet: Locator): Promise<string[][]> {
+  for (let attempt = 0; attempt < 40; attempt += 1) {
+    const icons = await iconFills(sheet);
+    if (icons.length > 0) {
+      return icons;
+    }
+    await page.getByRole("button", { name: "Generuj" }).click();
+    await expect(sheet.locator("g[data-row]")).toHaveCount(6);
+  }
+  throw new Error("no category row of icons in 40 cards");
+}
+
+test("with Kolory on no icon is black, with Kolory off icons are black", async ({ page }) => {
+  const sheet = await generate(page);
+  await chooseLevel(page, "trudny");
+  const colors = page.getByRole("switch", { name: "Kolory" });
+
+  await colors.click();
+  await expect(colors).toBeChecked();
+  await expect(sheet.locator("g[data-row]")).toHaveCount(6);
+  for (const fills of await drawUntilIcons(page, sheet)) {
+    expect(fills, "colored icon").not.toContain("var(--foreground)");
+    expect(
+      fills.some((fill) => fill.startsWith("var(--symmetry-")),
+      "colored icon has a crayon",
+    ).toBe(true);
+  }
+
+  await colors.click();
+  await expect(colors).not.toBeChecked();
+  await expect(sheet.locator("g[data-row]")).toHaveCount(6);
+  for (const fills of await drawUntilIcons(page, sheet)) {
+    expect(
+      fills.some((fill) => fill.startsWith("var(--symmetry-")),
+      "plain icon has no crayon",
+    ).toBe(false);
+    expect(fills, "plain icon is black").toContain("var(--foreground)");
+  }
+});

@@ -1,0 +1,28 @@
+Mockup: context/changes/seasons-spring-more-objects/mockup-drawings.json
+Objects: sets = part combinations; clean = one piece without a corner touch; nonogram = sets with one solution
+without guessing (easy: chip rules); dictation = distinct outlines within the command limit.
+
+== half4 (symmetry lat4), nonogram latwy, dictation lat5
+kurczak-w-skorupce sets  48 clean  36 | nonogram latwy 48/48 | dictation outlines lat5:3 (max 24 commands)
+zajaczek  sets  36 clean  24 | nonogram latwy 36/36 | dictation outlines lat5:3 (max 24 commands)
+zonkil    sets   9 clean   9 | nonogram latwy 9/9 | dictation outlines lat5:3 (max 36 commands)
+motyl     sets  40 clean  16 | nonogram latwy 40/40 | dictation outlines lat5:2 (max 36 commands)
+
+== half6 (symmetry lat5), nonogram sredni, dictation lat6
+kurczak-w-skorupce sets  48 clean  36 | nonogram sredni 48/48 | dictation outlines lat6:6 (max 40 commands)
+zajaczek  sets  36 clean  36 | nonogram sredni 36/36 | dictation outlines lat6:3 (max 36 commands)
+zonkil    sets   9 clean   9 | nonogram sredni 9/9 | dictation outlines lat6:3 (max 48 commands)
+motyl     sets  50 clean  50 | nonogram sredni 50/50 | dictation outlines lat6:2 (max 40 commands)
+
+== half9 (symmetry lat7), nonogram trudny, dictation lat7
+kurczak-w-skorupce sets  48 clean  48 | nonogram trudny 48/48 | dictation outlines lat7:6 (max 48 commands)
+zajaczek  sets  36 clean  36 | nonogram trudny 36/36 | dictation outlines lat7:3 (max 36 commands)
+zonkil    sets  12 clean  12 | nonogram trudny 12/12 | dictation outlines lat7:3 (max 68 commands)
+motyl     sets  60 clean  60 | nonogram trudny 18/60 | dictation outlines lat7:3 (max 84 commands)
+
+== dictation shapes: commands plain / mirrored at every drawn level (limit per level in brackets)
+jaskolka         wiosna+zwierzeta           lat5 8x11: 26/26 [55] | lat6 12x15: 34/34 [55] | lat7 18x22: 54/54 [84]
+zaba             wiosna+zwierzeta           lat5 8x10: 22/22 [55] | lat6 12x15: 42/42 [55] | lat7 18x21: 46/46 [84]
+kurczak          wiosna+zwierzeta           lat5 8x10: 34/34 [55] | lat6 12x14: 40/40 [55] | lat7 18x21: 56/56 [84]
+
+RESULT: 0 errors

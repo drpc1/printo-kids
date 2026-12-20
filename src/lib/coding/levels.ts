@@ -123,6 +123,11 @@ export interface CodingMode {
   instruction: string;
   /** Zapisz on a level that writes "n →": the instruction names the number of cells. */
   instructionGrouped: string;
+  /**
+   * What the speaker of the game view reads (GitHub 683) when the game differs from the paper; `null` reads the card's
+   * instruction. Wykonaj on screen leads the character instead of circling a picture.
+   */
+  screenInstruction: string | null;
 }
 
 export const DEFAULT_CODING_MODE_ID: CodingModeId = "zapisz";
@@ -134,6 +139,7 @@ export const CODING_MODES: readonly CodingMode[] = [
     description: "dziecko zapisuje drogę",
     instruction: "Zapisz strzałkami najkrótszą drogę do mety. Jedna strzałka to jeden krok.",
     instructionGrouped: "Zapisz najkrótszą drogę do mety. Liczba kratek i strzałka.",
+    screenInstruction: null,
   },
   {
     id: "wykonaj",
@@ -141,6 +147,7 @@ export const CODING_MODES: readonly CodingMode[] = [
     description: "dziecko idzie za strzałkami",
     instruction: "Idź za strzałkami. Zakreśl, dokąd dojdziesz.",
     instructionGrouped: "Idź za strzałkami. Zakreśl, dokąd dojdziesz.",
+    screenInstruction: "Poprowadź drogę zgodnie ze strzałkami.",
   },
 ];
 
@@ -157,4 +164,9 @@ export function codingModeById(id: CodingModeId): CodingMode {
 /** The sentence at the top of the card for a level and a mode. */
 export function codingInstruction(level: CodingLevel, mode: CodingMode): string {
   return level.grouped ? mode.instructionGrouped : mode.instruction;
+}
+
+/** The sentence the speaker of the game view reads (GitHub 683): the mode's screen sentence, else the card's own. */
+export function codingScreenInstruction(level: CodingLevel, mode: CodingMode): string {
+  return mode.screenInstruction ?? codingInstruction(level, mode);
 }

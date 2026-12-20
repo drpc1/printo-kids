@@ -5,6 +5,7 @@ import { OBJECT_CATEGORY_CHOICES, symmetryTemplatesFor } from "../symmetry/templ
 import { copyDrawingProblems } from "./card.ts";
 import { composeCopyDrawingCard, generateCopyDrawingCard } from "./generate.ts";
 import { COPY_DRAWING_LEVELS } from "./levels.ts";
+import { cpuClock } from "../cpu-clock.ts";
 
 function mulberry32(seed: number): () => number {
   let state = seed >>> 0;
@@ -84,6 +85,31 @@ void describe("generateCopyDrawingCard", () => {
     assert.ok(!houses.has("klucz-poziomy"));
   });
 
+  void test("Lato draws only its shapes, the summer ones among them, and the bucket not on the easy level", () => {
+    for (const level of COPY_DRAWING_LEVELS) {
+      const random = mulberry32(9);
+      const shapeIds = new Set<string>();
+      let previous: string | null = null;
+      for (let count = 0; count < 600; count += 1) {
+        const card = generateCopyDrawingCard(random, previous, level, "lato");
+        assert.ok(card !== null);
+        if (card.picture.kind === "shape") {
+          shapeIds.add(card.picture.shapeId);
+        }
+        previous = card.key;
+      }
+      const allowed = new Set(dictationShapesFor(level.dictationLevel, "lato").map((shape) => shape.id));
+      assert.ok(
+        [...shapeIds].every((id) => allowed.has(id)),
+        level.id,
+      );
+      for (const id of ["zaglowka", "flaming", "krab"]) {
+        assert.ok(shapeIds.has(id), `${id} at ${level.id}`);
+      }
+      assert.equal(shapeIds.has("wiaderko"), level.dictationLevel !== "lat5", `wiaderko at ${level.id}`);
+    }
+  });
+
   void test("every object has the same chance: the i-th of the pool is drawn when random falls in its i-th share", () => {
     for (const level of COPY_DRAWING_LEVELS) {
       const templates = symmetryTemplatesFor(level.size.templateLevel, "wszystkie");
@@ -147,13 +173,13 @@ void describe("generateCopyDrawingCard", () => {
   void test("200 cards come out in under 2 seconds", () => {
     const random = mulberry32(11);
     let previous: string | null = null;
-    const start = performance.now();
+    const start = cpuClock();
     for (let count = 0; count < 200; count += 1) {
       const level = COPY_DRAWING_LEVELS[count % COPY_DRAWING_LEVELS.length];
       const card = generateCopyDrawingCard(random, previous, level, "wszystkie");
       assert.ok(card !== null);
       previous = card.key;
     }
-    assert.ok(performance.now() - start < 2000);
+    assert.ok(cpuClock() - start < 2000);
   });
 });

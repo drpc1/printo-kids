@@ -73,6 +73,51 @@ void describe("PATTERN_LINES_LEVELS", () => {
     }
   });
 
+  void test("level 1 pool: the original five plus fin, bell, pointed, waveFlat, arcFlat and saw", () => {
+    const pool = patternLinesLevelById("poziom1").pool;
+    assert.equal(pool.length, 11);
+    assert.deepEqual([...pool].sort(), [
+      "arcFlat",
+      "arcs",
+      "bell",
+      "cups",
+      "fin",
+      "line",
+      "pointed",
+      "saw",
+      "wave",
+      "waveFlat",
+      "zigzag",
+    ]);
+    for (const id of ["line", "wave", "zigzag", "arcs", "cups"] as const) {
+      assert.ok(pool.includes(id), id);
+    }
+  });
+
+  void test("level 1 pool has no loops, spirals or stair-type patterns (saw is a deliberate exception, chosen by the user)", () => {
+    // `saw` has a vertical drop, i.e. a right angle, yet it is in the level 1 pool on purpose.
+    const absent = [
+      "loops",
+      "snails",
+      "loopsDown",
+      "upDown",
+      "loopArc",
+      "waveLoop",
+      "tallShort",
+      "spell",
+      "stairs",
+      "stairsArc",
+      "bricks",
+      "pipes",
+      "house",
+      "tunnel",
+    ];
+    const pool: readonly string[] = patternLinesLevelById("poziom1").pool;
+    for (const id of absent) {
+      assert.ok(!pool.includes(id), id);
+    }
+  });
+
   void test("the instruction of each level is the sentence of its mode", () => {
     assert.equal(patternLinesLevelById("poziom1").instruction, PATTERN_LINES_SHEET.instructions.dots);
     assert.equal(patternLinesLevelById("poziom2").instruction, PATTERN_LINES_SHEET.instructions.dots);

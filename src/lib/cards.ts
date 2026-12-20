@@ -20,6 +20,12 @@ export interface CardKind {
   thumbnail: string;
   /** One or two skills, in the order of `CARD_SKILLS`. */
   skills: readonly CardSkillId[];
+  /**
+   * The child can also solve this card on the screen ("Rozwiąż na ekranie"). Shown as the "Interaktywna" tag and kept by
+   * the "Interaktywne karty" switch. Not a skill: it does not count toward the one or two skills of a card.
+   * A card gets it in the same change that deploys its game view.
+   */
+  onScreen?: true;
   /** Two or three sentences for the "Jak to działa" page: what the child does and what is on the sheet. */
   description: string;
 }
@@ -32,8 +38,9 @@ export const CARD_KINDS = [
     href: "/shadows",
     thumbnail: "/thumbnails/cienie.svg",
     skills: ["spostrzegawczosc"],
+    onScreen: true,
     description:
-      "Dziecko łączy kreską kolorowy obrazek z jego czarnym cieniem. Na kartce są dwie kolumny: po lewej obrazki, po prawej ich cienie w innej kolejności, przy każdym kropka, a żaden cień nie stoi w rzędzie swojego obrazka. Poziom zmienia liczbę par i to, jak bardzo obrazki są do siebie podobne: od zupełnie różnych rzeczy po warianty jednej rzeczy i jedną rzecz w różnych pozach.",
+      "Dziecko łączy kreską kolorowy obrazek z jego czarnym cieniem. Na kartce są dwie kolumny: po lewej obrazki, po prawej ich cienie w innej kolejności, przy każdym kropka, a żaden cień nie stoi w rzędzie swojego obrazka. Poziom zmienia liczbę par i to, jak bardzo obrazki są do siebie podobne: od zupełnie różnych rzeczy po warianty jednej rzeczy i jedną rzecz w różnych pozach. Kartę możesz wydrukować albo stuknąć „Rozwiąż na ekranie” i podać dziecku telefon, tablet lub komputer. Dziecko stuka wtedy obrazek, potem jego cień, a między nimi pojawia się kreska; sprawdza kartę przyciskiem ✓, a za dobre rozwiązanie chwali je postać.",
   },
   {
     id: "dyktando",
@@ -50,8 +57,9 @@ export const CARD_KINDS = [
     href: "/coding",
     thumbnail: "/thumbnails/kodowanie.svg",
     skills: ["logika"],
+    onScreen: true,
     description:
-      "Dziecko zapisuje strzałkami najkrótszą drogę postaci do mety albo idzie za podanymi strzałkami i zakreśla obrazek, na którym kończy się droga, zależnie od trybu. Na kartce jest kratka z szarymi przeszkodami, postać w polu startu, flaga mety i pola na strzałki albo trzy obrazki. Poziom zmienia wielkość kratki, długość drogi i zakręty, a na najwyższym zapis „3 →”.",
+      "Dziecko zapisuje strzałkami najkrótszą drogę postaci do mety albo idzie za podanymi strzałkami i zakreśla obrazek, na którym kończy się droga, zależnie od trybu. Na kartce jest kratka z szarymi przeszkodami, postać w polu startu, flaga mety i pola na strzałki albo trzy obrazki. Poziom zmienia wielkość kratki, długość drogi i zakręty, a na najwyższym zapis „3 →”. Kartę możesz wydrukować albo stuknąć „Rozwiąż na ekranie” i podać dziecku telefon, tablet lub komputer. Dziecko wstawia wtedy stuknięciem strzałki drogi w pola pod kratką albo stuka obrazek, do którego prowadzą strzałki, sprawdza kartę przyciskiem ✓, a postać idzie po kratce i za dobre rozwiązanie chwali dziecko.",
   },
   {
     id: "krzyzowka",
@@ -59,8 +67,9 @@ export const CARD_KINDS = [
     href: "/math-crossword",
     thumbnail: "/thumbnails/krzyzowka.svg",
     skills: ["liczby"],
+    onScreen: true,
     description:
-      "Dziecko uzupełnia puste pola krzyżówki, w której działania takie jak „3 + 4 = 7” biegną w prawo albo w dół i krzyżują się we wspólnych liczbach. Na kartce każde pole jest osobną kratką, część liczb jest wpisana, a resztę da się wyliczyć bez zgadywania. Poziom zmienia rodzaj działań, największą liczbę i wielkość krzyżówki.",
+      "Dziecko uzupełnia puste pola krzyżówki, w której działania takie jak „3 + 4 = 7” biegną w prawo albo w dół i krzyżują się we wspólnych liczbach. Na kartce każde pole jest osobną kratką, część liczb jest wpisana, a resztę da się wyliczyć bez zgadywania. Poziom zmienia rodzaj działań, największą liczbę i wielkość krzyżówki. Kartę możesz wydrukować albo stuknąć „Rozwiąż na ekranie” i podać dziecku telefon, tablet lub komputer. Dziecko stuka wtedy puste pole, wpisuje liczbę klawiaturą cyfr, sprawdza kartę przyciskiem ✓, a za dobre rozwiązanie chwali je postać. Na telefonie stuknięcie małego pola przybliża planszę.",
   },
   {
     id: "pieniadze",
@@ -68,8 +77,9 @@ export const CARD_KINDS = [
     href: "/money",
     thumbnail: "/thumbnails/pieniadze.svg",
     skills: ["czas-pieniadze", "liczby"],
+    onScreen: true,
     description:
-      "Dziecko porównuje, w której z dwóch kupek monet i banknotów jest więcej pieniędzy, i wpisuje między nimi „<”, „>” albo „=”. Na kartce jest pięć rzędów po dwie kupki z pustym polem pośrodku, a nominał to liczba na każdej monecie i banknocie. Waluta to złote, euro albo dolary, a poziom zmienia nominały, wielkość sum i to, czy liczba sztuk myli.",
+      "Dziecko porównuje, w której z dwóch kupek monet i banknotów jest więcej pieniędzy, i wpisuje między nimi „<”, „>” albo „=”. Na kartce jest pięć rzędów po dwie kupki z pustym polem pośrodku, a nominał to liczba na każdej monecie i banknocie. Waluta to złote, euro albo dolary, a poziom zmienia nominały, wielkość sum i to, czy liczba sztuk myli. Kartę możesz wydrukować albo stuknąć „Rozwiąż na ekranie” i podać dziecku telefon, tablet lub komputer. Dziecko stuka wtedy w każdym rzędzie „<”, „>” albo „=”, sprawdza kartę przyciskiem ✓, a za dobre rozwiązanie chwali je postać.",
   },
   {
     id: "niepasuje",
@@ -77,8 +87,9 @@ export const CARD_KINDS = [
     href: "/odd-one-out",
     thumbnail: "/thumbnails/niepasuje.svg",
     skills: ["logika", "spostrzegawczosc"],
+    onScreen: true,
     description:
-      "Dziecko zakreśla w każdym rzędzie obrazek, który łamie regułę rzędu: ma inny kształt, rozmiar, liczbę, kolor albo rodzaj obiektu niż reszta. Na kartce jest pięć albo sześć rzędów obrazków w ramkach i w każdym jest jedna odpowiedź. Poziom zmienia liczbę obrazków, rodzaje reguł i to, ile cech mąci; kolory włączasz osobno.",
+      "Dziecko zakreśla w każdym rzędzie obrazek, który łamie regułę rzędu: ma inny kształt, rozmiar, liczbę, kolor albo rodzaj obiektu niż reszta. Na kartce jest pięć albo sześć rzędów obrazków w ramkach i w każdym jest jedna odpowiedź. Poziom zmienia liczbę obrazków, rodzaje reguł i to, ile cech mąci; kolory włączasz osobno. Kartę możesz wydrukować albo stuknąć „Rozwiąż na ekranie” i podać dziecku telefon, tablet lub komputer. Dziecko stuka wtedy w każdym rzędzie obrazek, który nie pasuje, sprawdza kartę przyciskiem ✓, a za dobre rozwiązanie chwali je postać.",
   },
   {
     id: "labirynt",
@@ -95,8 +106,9 @@ export const CARD_KINDS = [
     href: "/number-maze",
     thumbnail: "/thumbnails/liczby.svg",
     skills: ["liczby"],
+    onScreen: true,
     description:
-      "Dziecko rysuje drogę od startu do mety po sąsiednich kratkach z kolejnymi liczbami, w prawo, w lewo, w górę albo w dół, bez skosów, i omija liczby-pułapki. Na kartce jest kratka cała wypełniona liczbami: start w lewym górnym rogu, meta w prawym dolnym, obie w grubej ramce, a droga jest jedna. Poziom zmienia wielkość kratki, zakres liczb i to, czy liczy się co 1, co 2, czy co 5.",
+      "Dziecko rysuje drogę od startu do mety po sąsiednich kratkach z kolejnymi liczbami, w prawo, w lewo, w górę albo w dół, bez skosów, i omija liczby-pułapki. Na kartce jest kratka cała wypełniona liczbami: start w lewym górnym rogu, meta w prawym dolnym, obie w grubej ramce, a droga jest jedna. Poziom zmienia wielkość kratki, zakres liczb i to, czy liczy się co 1, co 2, czy co 5. Kartę możesz wydrukować albo stuknąć „Rozwiąż na ekranie” i podać dziecku telefon, tablet lub komputer. Dziecko stuka wtedy kolejne kratki od startu albo prowadzi po nich palcem, sprawdza drogę przyciskiem ✓, a za dobre rozwiązanie chwali je postać.",
   },
   {
     id: "nonogram",
@@ -113,8 +125,9 @@ export const CARD_KINDS = [
     href: "/size-order",
     thumbnail: "/thumbnails/odnajmniejszego.svg",
     skills: ["spostrzegawczosc"],
+    onScreen: true,
     description:
-      "Dziecko numeruje obrazki w rzędzie od najmniejszego do największego: wpisuje 1, 2, 3… w pustym polu pod obrazkiem albo rysuje tyle kropek. Na kartce jest kilka rzędów, w każdym ten sam obrazek (ikona, kształt albo rysunek) w trzech, czterech albo pięciu wielkościach w pomieszanej kolejności, stojąca na wspólnej linii. Poziom zmienia liczbę obrazków i rzędów oraz to, jak mało różnią się wielkości; po włączeniu kolorów każdy rząd ma jedną kredkę.",
+      "Dziecko numeruje obrazki w rzędzie od najmniejszego do największego: wpisuje 1, 2, 3… w pustym polu pod obrazkiem albo rysuje tyle kropek. Na kartce jest kilka rzędów, w każdym ten sam obrazek (ikona, kształt albo rysunek) w trzech, czterech albo pięciu wielkościach w pomieszanej kolejności, stojąca na wspólnej linii. Poziom zmienia liczbę obrazków i rzędów oraz to, jak mało różnią się wielkości; po włączeniu kolorów każdy rząd ma jedną kredkę. Kartę możesz wydrukować albo stuknąć „Rozwiąż na ekranie” i podać dziecku telefon, tablet lub komputer. Dziecko przeciąga wtedy obrazki w rzędzie i wstawia je między inne, aż stoją od najmniejszego, sprawdza kartę przyciskiem ✓, a za dobre rozwiązanie chwali je postać.",
   },
   {
     id: "sekwencje",
@@ -122,8 +135,9 @@ export const CARD_KINDS = [
     href: "/sequences",
     thumbnail: "/thumbnails/sekwencje.svg",
     skills: ["logika"],
+    onScreen: true,
     description:
-      "Dziecko dopisuje albo dorysowuje brakujące elementy w kilku ciągach kształtów i liczb. Na kartce jest kilka rzędów pól, w których część jest pusta, a każdy ciąg ma jedną prawidłową odpowiedź. Poziom zmienia długość ciągów i rodzaj reguł.",
+      "Dziecko dopisuje albo dorysowuje brakujące elementy w kilku ciągach kształtów i liczb. Na kartce jest kilka rzędów pól, w których część jest pusta, a każdy ciąg ma jedną prawidłową odpowiedź. Poziom zmienia długość ciągów i rodzaj reguł. Kartę możesz wydrukować albo stuknąć „Rozwiąż na ekranie” i podać dziecku telefon, tablet lub komputer. Dziecko wstawia wtedy stuknięciem kształty i liczby w puste pola, sprawdza kartę przyciskiem ✓, a za dobre rozwiązanie chwali je postać.",
   },
   {
     id: "kopiuj",
@@ -140,8 +154,9 @@ export const CARD_KINDS = [
     href: "/sudoku",
     thumbnail: "/thumbnails/sudoku.svg",
     skills: ["logika"],
+    onScreen: true,
     description:
-      "Dziecko uzupełnia puste pola planszy tak, by żaden kształt albo cyfra nie powtórzyły się w wierszu, kolumnie i bloku. Na kartce jest plansza 4×4, 6×6 albo 9×9, a przy kształtach pod planszą lista figur do użycia. Rozmiar i poziom wybierasz osobno.",
+      "Dziecko uzupełnia puste pola planszy 4×4, 6×6 albo 9×9 tak, by żaden kształt albo cyfra nie powtórzyły się w wierszu, kolumnie i bloku; przy kształtach pod planszą jest lista figur do użycia, a rozmiar i poziom wybierasz osobno. Kartę możesz wydrukować albo stuknąć „Rozwiąż na ekranie” i podać dziecku telefon, tablet lub komputer. Dziecko wstawia wtedy kształty albo cyfry stuknięciem, sprawdza planszę przyciskiem ✓, a za dobre rozwiązanie chwali je postać.",
   },
   {
     id: "symetria",
@@ -167,8 +182,9 @@ export const CARD_KINDS = [
     href: "/clock",
     thumbnail: "/thumbnails/zegar.svg",
     skills: ["czas-pieniadze"],
+    onScreen: true,
     description:
-      "Dziecko odczytuje godzinę z tarczy ze wskazówkami i wpisuje ją pod zegarem, dorysowuje wskazówki do godziny podanej pod pustą tarczą albo łączy kreską tarczę z zegarem cyfrowym, zależnie od trybu. Na kartce są tarcze z liczbami 1–12: sześć przy odczytywaniu i dorysowywaniu, pięć przy łączeniu. Poziom zmienia minuty, od pełnych godzin po co minutę, a po włączeniu „24 h” pod tarczą stoi pora dnia.",
+      "Dziecko odczytuje godzinę z tarczy ze wskazówkami i wpisuje ją pod zegarem, dorysowuje wskazówki do godziny podanej pod pustą tarczą albo łączy kreską tarczę z zegarem cyfrowym, zależnie od trybu. Na kartce są tarcze z liczbami 1–12: sześć przy odczytywaniu i dorysowywaniu, pięć przy łączeniu. Poziom zmienia minuty, od pełnych godzin po co minutę, a po włączeniu „24 h” pod tarczą stoi pora dnia. W trybie łączenia możesz stuknąć „Rozwiąż na ekranie” i podać dziecku telefon, tablet lub komputer: dziecko stuka tarczę, potem jej zegar cyfrowy, między nimi pojawia się kreska, a sprawdza kartę przyciskiem ✓ i za dobre rozwiązanie chwali je postać.",
   },
 ] as const satisfies readonly CardKind[];
 
@@ -194,4 +210,13 @@ export function cardPageTitle(id: CardKind["id"]): string {
 /** Labels of the skills of a card, in the order of `CARD_SKILLS`. */
 export function cardSkillLabels(kind: Pick<CardKind, "skills">): string[] {
   return CARD_SKILLS.filter((skill) => kind.skills.includes(skill.id)).map((skill) => skill.label);
+}
+
+/** Labels of the on-screen mark: the tag on a thumbnail and the switch above the catalog. Neither is a skill. */
+export const ON_SCREEN_TAG = "Interaktywna";
+export const ON_SCREEN_SWITCH = "Interaktywne karty";
+
+/** The cards the child can solve on the screen, in catalog order. */
+export function cardsOnScreen(): (typeof CARD_KINDS)[number][] {
+  return cardsInCatalogOrder().filter((kind) => "onScreen" in kind);
 }

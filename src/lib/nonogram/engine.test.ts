@@ -5,6 +5,7 @@ import { CardExhausted, CardInvariantError, VerifiedCard } from "../card-contrac
 import type { NonogramSettings } from "../card-settings.ts";
 import { nonogramEngine, nonogramSpec } from "./engine.ts";
 import { NONOGRAM_SIZES } from "./sizes.ts";
+import { cpuClock } from "../cpu-clock.ts";
 
 function mulberry32(seed: number): () => number {
   let state = seed >>> 0;
@@ -49,11 +50,11 @@ void describe("nonogramEngine", () => {
 
   void test("the hardest card comes out in time", () => {
     const settings: NonogramSettings = { level: "trudny", category: "wszystkie" };
-    const start = performance.now();
+    const start = cpuClock();
     for (let seed = 1; seed <= 5; seed += 1) {
       nonogramEngine.generate(settings, mulberry32(seed), null);
     }
-    assert.ok((performance.now() - start) / 5 < 5000);
+    assert.ok((cpuClock() - start) / 5 < 5000);
   });
 });
 

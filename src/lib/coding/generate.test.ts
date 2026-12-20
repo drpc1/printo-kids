@@ -3,6 +3,7 @@ import { describe, test } from "node:test";
 import { codingKey, codingProblems, turnCount } from "./card.ts";
 import { generateCodingCard } from "./generate.ts";
 import { CODING_LEVELS, CODING_MODES } from "./levels.ts";
+import { cpuClock } from "../cpu-clock.ts";
 
 function mulberry32(seed: number): () => number {
   let state = seed >>> 0;
@@ -78,12 +79,12 @@ void describe("generateCodingCard", () => {
 
   void test("20 cards of level 4 in both modes take under 5 s (NFR)", () => {
     const level = CODING_LEVELS[3];
-    const started = performance.now();
+    const started = cpuClock();
     for (const mode of CODING_MODES) {
       const random = mulberry32(21);
       for (let i = 0; i < 20; i += 1) assert.ok(generateCodingCard(random, null, level, mode));
     }
-    const elapsed = performance.now() - started;
+    const elapsed = cpuClock() - started;
     assert.ok(elapsed < 5000, `${elapsed.toFixed(0)} ms`);
   });
 

@@ -8,6 +8,7 @@ import type { DictationLevel, DictationLevelId } from "./levels.ts";
 import { dictationShapesFor, shapeSilhouette } from "./shapes.ts";
 import {
   dictationSilhouette,
+  dictationSilhouetteDraft,
   outlineProblems,
   traceOutline,
   walkCommands,
@@ -42,7 +43,7 @@ export type DictationProblem =
   | "outside-margin"
   | "not-the-outline";
 
-interface DictationCatalog {
+export interface DictationCatalog {
   total: number;
   passing: number;
   cards: readonly DictationCard[];
@@ -96,33 +97,51 @@ function catalogFor(level: DictationLevel, category: ObjectCategoryChoiceId): Di
   if (cached !== undefined) {
     return cached;
   }
+  const catalog = buildDictationCatalog(level, category);
+  catalogs.set(cacheKey, catalog);
+  return catalog;
+}
+
+/** The catalog of a level and category built from scratch, without the cache of `catalogFor`. Exported for the time budget in tests. */
+export function buildDictationCatalog(level: DictationLevel, category: ObjectCategoryChoiceId): DictationCatalog {
   const byKey = new Map<string, DictationCard>();
+  // Variants that differ only in holes give one silhouette, and the card of a silhouette does not depend on how it was
+  // reached, so each silhouette is traced and checked once. The value is the card when it passes, null when it does not.
+  const verdicts = new Map<string, DictationCard | null>();
   let total = 0;
   let passing = 0;
-  const keep = (card: DictationCard | null): void => {
+  const keep = (signature: string, silhouette: () => DictationSilhouette): void => {
     total += 1;
-    if (card === null || card.commands.length > level.maxCommands || dictationCardProblems(card).length > 0) {
+    let verdict = verdicts.get(signature);
+    if (verdict === undefined) {
+      const card = dictationCardFromSilhouette(silhouette(), level);
+      verdict =
+        card === null || card.commands.length > level.maxCommands || dictationCardProblems(card).length > 0
+          ? null
+          : card;
+      verdicts.set(signature, verdict);
+    }
+    if (verdict === null) {
       return;
     }
     passing += 1;
-    if (!byKey.has(card.key)) {
-      byKey.set(card.key, card);
+    if (!byKey.has(verdict.key)) {
+      byKey.set(verdict.key, verdict);
     }
   };
   for (const template of symmetryTemplatesFor(level.templateLevel, category)) {
     for (const variants of variantCombinations(template.parts.map((part) => part.variants.length))) {
-      keep(dictationCardFor(template, variants, level));
+      const draft = dictationSilhouetteDraft(template, variants);
+      keep(draft.signature, draft.silhouette);
     }
   }
   // A shape and its mirror image are two cards: the child draws another outline.
   for (const shape of dictationShapesFor(level.id, category)) {
     for (const mirrored of [false, true]) {
-      keep(dictationCardFromSilhouette(shapeSilhouette(shape, level.id, mirrored), level));
+      keep(`${shape.id}:${String(mirrored)}`, () => shapeSilhouette(shape, level.id, mirrored));
     }
   }
-  const catalog = { total, passing, cards: [...byKey.values()] };
-  catalogs.set(cacheKey, catalog);
-  return catalog;
+  return { total, passing, cards: [...byKey.values()] };
 }
 
 /**
@@ -238,21 +257,26 @@ function directedEdges(vertices: readonly { x: number; y: number }[]): readonly 
   return vertices.slice(1).map((vertex, index) => `${vertices[index].x},${vertices[index].y}>${vertex.x},${vertex.y}`);
 }
 
+/** One number per cell (column and row from -1 up to 4094), cheaper than a text key. */
+function cellId(col: number, row: number): number {
+  return (row + 1) * 4096 + col + 1;
+}
+
 /** The clockwise unit edges around the cells, only where the neighbor is empty: the object is on the right of each. */
 function silhouetteEdges(cells: readonly DictationCell[]): Set<string> {
-  const filled = new Set(cells.map((cell) => `${cell.col},${cell.row}`));
+  const filled = new Set(cells.map((cell) => cellId(cell.col, cell.row)));
   const edges = new Set<string>();
   for (const { col, row } of cells) {
-    if (!filled.has(`${col},${row - 1}`)) {
+    if (!filled.has(cellId(col, row - 1))) {
       edges.add(`${col},${row}>${col + 1},${row}`);
     }
-    if (!filled.has(`${col + 1},${row}`)) {
+    if (!filled.has(cellId(col + 1, row))) {
       edges.add(`${col + 1},${row}>${col + 1},${row + 1}`);
     }
-    if (!filled.has(`${col},${row + 1}`)) {
+    if (!filled.has(cellId(col, row + 1))) {
       edges.add(`${col + 1},${row + 1}>${col},${row + 1}`);
     }
-    if (!filled.has(`${col - 1},${row}`)) {
+    if (!filled.has(cellId(col - 1, row))) {
       edges.add(`${col},${row + 1}>${col},${row}`);
     }
   }

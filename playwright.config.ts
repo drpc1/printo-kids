@@ -25,7 +25,8 @@ export default defineConfig({
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 2 : 0,
-  workers: process.env.CI ? 1 : undefined,
+  // ubuntu-latest has 4 vCPUs; one worker ran 1832 tests in a row (~21 min).
+  workers: process.env.CI ? 4 : undefined,
   reporter: "html",
   use: {
     baseURL,

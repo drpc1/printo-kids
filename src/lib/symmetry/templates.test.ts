@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { describe, test } from "node:test";
 import type { SymmetryLevelId } from "./levels.ts";
 import { drawing } from "./template-format.ts";
-import { OBJECT_CATEGORIES, symmetryTemplatesFor, type SymmetryTemplate } from "./templates.ts";
+import { OBJECT_CATEGORIES, symmetryTemplatesFor, type ObjectCategoryId, type SymmetryTemplate } from "./templates.ts";
 
 /** One level per half size: 4 by 12, 6 by 15 (shared by 5 and 6 lat), 9 by 24. */
 const SIZES: readonly { levelId: SymmetryLevelId; width: number }[] = [
@@ -78,6 +78,66 @@ void describe("template catalog", () => {
     }
   });
 
+  void test("Wiosna has the approved spring objects in every size; the tulip and the ladybird also in their old categories", () => {
+    for (const { levelId } of SIZES) {
+      const wiosna = symmetryTemplatesFor(levelId, "wiosna").map((template) => template.id);
+      const przyroda = symmetryTemplatesFor(levelId, "przyroda").map((template) => template.id);
+      const zwierzeta = symmetryTemplatesFor(levelId, "zwierzeta").map((template) => template.id);
+
+      for (const id of ["pisanka", "krokus", "stokrotka", "ul", "zonkil", "tulipan", "biedronka"]) {
+        assert.ok(wiosna.includes(id), `${levelId} ${id}`);
+      }
+      assert.ok(przyroda.includes("tulipan"), `${levelId} tulipan in Przyroda`);
+      assert.ok(zwierzeta.includes("biedronka"), `${levelId} biedronka in Zwierzęta`);
+    }
+  });
+
+  void test("Lato has the approved summer objects and the existing summer ones in every size, these also in their old categories", () => {
+    const alsoIn: readonly [string, ObjectCategoryId][] = [
+      ["arbuz", "jedzenie"],
+      ["rozgwiazda", "przyroda"],
+      ["krab", "zwierzeta"],
+      ["truskawka", "jedzenie"],
+      ["ananas", "jedzenie"],
+      ["kaktus", "przyroda"],
+      ["slonecznik", "przyroda"],
+      ["latarnia", "budowle"],
+      ["biedronka", "zwierzeta"],
+    ];
+    for (const { levelId } of SIZES) {
+      const lato = symmetryTemplatesFor(levelId, "lato").map((template) => template.id);
+
+      assert.deepEqual(
+        [...lato].sort(),
+        [
+          "ananas",
+          "arbuz",
+          "biedronka",
+          "kaktus",
+          "krab",
+          "latarnia",
+          "namiot",
+          "parasol-plazowy",
+          "rozgwiazda",
+          "slonce",
+          "slonecznik",
+          "truskawka",
+        ],
+        levelId,
+      );
+      for (const [id, category] of alsoIn) {
+        assert.ok(
+          symmetryTemplatesFor(levelId, category).some((template) => template.id === id),
+          `${levelId} ${id} in ${category}`,
+        );
+      }
+      assert.ok(
+        symmetryTemplatesFor(levelId, "wiosna").some((template) => template.id === "biedronka"),
+        `${levelId} biedronka stays in Wiosna`,
+      );
+    }
+  });
+
   void test("the car and the bus are in Kosmos i maszyny in every size", () => {
     for (const { levelId } of SIZES) {
       const kosmos = symmetryTemplatesFor(levelId, "kosmos").map((template) => template.id);
@@ -96,6 +156,15 @@ void describe("template catalog", () => {
       assert.ok(
         symmetryTemplatesFor(levelId, "jedzenie").some((template) => template.id === "lizak"),
         `${levelId} lizak`,
+      );
+    }
+  });
+
+  void test("the croissant is in Jedzenie in every size", () => {
+    for (const { levelId } of SIZES) {
+      assert.ok(
+        symmetryTemplatesFor(levelId, "jedzenie").some((template) => template.id === "rogalik"),
+        `${levelId} rogalik`,
       );
     }
   });

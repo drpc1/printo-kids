@@ -6,6 +6,7 @@ import { MONEY_CURRENCY_IDS } from "./currencies.ts";
 import { moneyLevelById, moneyLevels, type MoneyLevel } from "./levels.ts";
 import { moneyCardProblems } from "./rules.ts";
 import { MONEY_SHEET } from "./sheet.ts";
+import { cpuClock } from "../cpu-clock.ts";
 
 function mulberry32(seed: number): () => number {
   let a = seed;
@@ -120,9 +121,9 @@ void describe("generateMoneyCard", () => {
       });
 
       void test("one card takes well under 5 seconds", () => {
-        const start = performance.now();
+        const start = cpuClock();
         generateMoneyCard(mulberry32(7), null, level);
-        assert.ok(performance.now() - start < 5000);
+        assert.ok(cpuClock() - start < 5000);
       });
     });
   }

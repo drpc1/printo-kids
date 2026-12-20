@@ -2,6 +2,7 @@ import { useState } from "react";
 import { CardPage } from "@/components/CardPage";
 import { CharacterChoiceControl } from "@/components/CharacterChoiceControl";
 import { LevelChoice } from "@/components/LevelChoice";
+import { MathCrosswordPlay } from "@/components/MathCrosswordPlay";
 import { MathCrosswordSheet } from "@/components/MathCrosswordSheet";
 import { SettingToggle } from "@/components/SettingToggle";
 import { useCardPage } from "@/hooks/useCardPage";
@@ -25,12 +26,14 @@ import {
  * `useCardSettings` and every change is remembered at once; a level change with a card shown draws a new card (so does a
  * profile switch that changed it). The solution switch is not a setting: it is tied to the card it was turned on for,
  * so every new card starts with it off, and it is not shown while there is no card. There are no colors on this card.
+ * "Rozwiąż na ekranie" opens the game view (US-52) with the card shown; the solution switch does not reach it.
  */
 export default function MathCrosswordGenerator() {
   const { visit, bar, favorite } = useCardPage();
   const { profiles, activeId, ask, waitingForChild } = visit;
   const [solutionFor, setSolutionFor] = useState<string | null>(null);
   const [levelOpen, setLevelOpen] = useState(false);
+  const [playing, setPlaying] = useState(false);
   const [sheet, setSheet] = useState<SheetState<MathCrosswordCard>>({ kind: "idle", failure: null });
   const memory = useCardSettings("krzyzowka", visit, handleProfileSwitch);
   const levelId = memory.settings.level;
@@ -90,47 +93,64 @@ export default function MathCrosswordGenerator() {
   );
 
   return (
-    <CardPage
-      profiles={profiles}
-      activeId={activeId}
-      ask={ask}
-      waitingForChild={waitingForChild}
-      barCharacter={bar.character}
-      corner={memory.corner}
-      newProfileCards={memory.newProfileCards}
-      note={memory.note ?? favorite.note}
-      sheetShown={view.kind !== "idle"}
-      generateFailed={view.failure !== null}
-      failedText={
-        view.failure === null
-          ? undefined
-          : failureReason(view.failure, { levelLabel: mathCrosswordLevelById(levelId).label })
-      }
-      onGenerate={handleGenerate}
-      printDisabled={view.kind !== "showing"}
-      printedBefore={view.printed}
-      onRegenerate={handleGenerate}
-      onPrinted={() => {
-        setSheet(markPrinted);
-      }}
-      controls={
-        <>
-          {characterControl}
-          {levelControl}
-          {cardKey !== null ? solutionControl : null}
-        </>
-      }
-      sheet={
-        view.verified !== null ? (
-          <MathCrosswordSheet
-            card={view.verified.card}
-            cardKey={view.verified.key}
-            showSolution={showSolution}
-            characterId={bar.character}
-            characterSrc={bar.characterSrc}
-          />
-        ) : null
-      }
-    />
+    <>
+      <CardPage
+        profiles={profiles}
+        activeId={activeId}
+        ask={ask}
+        waitingForChild={waitingForChild}
+        barCharacter={bar.character}
+        corner={memory.corner}
+        newProfileCards={memory.newProfileCards}
+        note={memory.note ?? favorite.note}
+        sheetShown={view.kind !== "idle"}
+        generateFailed={view.failure !== null}
+        failedText={
+          view.failure === null
+            ? undefined
+            : failureReason(view.failure, { levelLabel: mathCrosswordLevelById(levelId).label })
+        }
+        onGenerate={handleGenerate}
+        printDisabled={view.kind !== "showing"}
+        printedBefore={view.printed}
+        onRegenerate={handleGenerate}
+        onPrinted={() => {
+          setSheet(markPrinted);
+        }}
+        onPlay={() => {
+          setPlaying(true);
+        }}
+        playDisabled={view.kind !== "showing" || waitingForChild}
+        controls={
+          <>
+            {characterControl}
+            {levelControl}
+            {cardKey !== null ? solutionControl : null}
+          </>
+        }
+        sheet={
+          view.verified !== null ? (
+            <MathCrosswordSheet
+              card={view.verified.card}
+              cardKey={view.verified.key}
+              showSolution={showSolution}
+              characterId={bar.character}
+              characterSrc={bar.characterSrc}
+            />
+          ) : null
+        }
+      />
+      {playing ? (
+        <MathCrosswordPlay
+          card={view.kind === "showing" && view.verified !== null ? view.verified.card : null}
+          cardKey={view.kind === "showing" && view.verified !== null ? view.verified.key : null}
+          characterSrc={bar.characterSrc}
+          onNewCard={handleGenerate}
+          onClose={() => {
+            setPlaying(false);
+          }}
+        />
+      ) : null}
+    </>
   );
 }

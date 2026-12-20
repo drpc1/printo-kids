@@ -5,6 +5,8 @@ import { PlainInstruction } from "@/components/PlainInstruction";
 import { CharacterInstruction } from "@/components/SpeechBand";
 import { CardPage } from "@/components/CardPage";
 import { SettingToggle } from "@/components/SettingToggle";
+import { SequencePlay } from "@/components/SequencePlay";
+import { SequenceShapeGlyph } from "@/components/SequenceShapeGlyph";
 import { useCardPage } from "@/hooks/useCardPage";
 import { useCardSettings } from "@/hooks/useCardSettings";
 import type { SequenceSettings } from "@/lib/card-settings";
@@ -22,7 +24,6 @@ import type { SequenceCard } from "@/lib/sequence/generate";
 import { layoutSequenceSheet } from "@/lib/sequence/layout";
 import { SEQUENCE_LEVELS, sequenceLevelById, type SequenceLevelId } from "@/lib/sequence/levels";
 import { SEQUENCE_SHEET } from "@/lib/sequence/sheet";
-import { sequenceShapeOutline } from "@/lib/sequence/shapes";
 import { sequencePlainInstruction } from "@/lib/sheet/card-instructions";
 import { layoutPlainInstruction } from "@/lib/sheet/plain-instruction";
 import { instructionBoxHeight } from "@/lib/sheet/speech";
@@ -41,6 +42,7 @@ export default function SequenceGenerator() {
   const { visit, bar, favorite } = useCardPage();
   const { profiles, activeId, ask, waitingForChild } = visit;
   const [levelOpen, setLevelOpen] = useState(false);
+  const [playing, setPlaying] = useState(false);
   const [sheet, setSheet] = useState<SheetState<SequenceCard>>({ kind: "idle", failure: null });
   const memory = useCardSettings("sekwencje", visit, handleProfileSwitch);
   const { level: levelId, colors } = memory.settings;
@@ -93,49 +95,66 @@ export default function SequenceGenerator() {
     />
   );
   return (
-    <CardPage
-      profiles={profiles}
-      activeId={activeId}
-      ask={ask}
-      waitingForChild={waitingForChild}
-      barCharacter={bar.character}
-      corner={memory.corner}
-      newProfileCards={memory.newProfileCards}
-      note={memory.note ?? favorite.note}
-      sheetShown={view.kind !== "idle"}
-      generateFailed={view.failure !== null}
-      failedText={
-        view.failure === null
-          ? undefined
-          : failureReason(view.failure, { levelLabel: sequenceLevelById(levelId).label })
-      }
-      onGenerate={handleGenerate}
-      printDisabled={view.kind !== "showing"}
-      printedBefore={view.printed}
-      onRegenerate={handleGenerate}
-      onPrinted={() => {
-        setSheet(markPrinted);
-      }}
-      controls={
-        <>
-          {characterControl}
-          {levelControl}
-          {colorsControl}
-        </>
-      }
-      sheet={
-        <>
-          {view.verified !== null ? (
-            <SequenceSheet
-              card={view.verified.card}
-              colors={colors}
-              characterId={bar.character}
-              characterSrc={bar.characterSrc}
-            />
-          ) : null}
-        </>
-      }
-    />
+    <>
+      <CardPage
+        profiles={profiles}
+        activeId={activeId}
+        ask={ask}
+        waitingForChild={waitingForChild}
+        barCharacter={bar.character}
+        corner={memory.corner}
+        newProfileCards={memory.newProfileCards}
+        note={memory.note ?? favorite.note}
+        sheetShown={view.kind !== "idle"}
+        generateFailed={view.failure !== null}
+        failedText={
+          view.failure === null
+            ? undefined
+            : failureReason(view.failure, { levelLabel: sequenceLevelById(levelId).label })
+        }
+        onGenerate={handleGenerate}
+        printDisabled={view.kind !== "showing"}
+        printedBefore={view.printed}
+        onRegenerate={handleGenerate}
+        onPrinted={() => {
+          setSheet(markPrinted);
+        }}
+        onPlay={() => {
+          setPlaying(true);
+        }}
+        playDisabled={view.kind !== "showing" || waitingForChild}
+        controls={
+          <>
+            {characterControl}
+            {levelControl}
+            {colorsControl}
+          </>
+        }
+        sheet={
+          <>
+            {view.verified !== null ? (
+              <SequenceSheet
+                card={view.verified.card}
+                colors={colors}
+                characterId={bar.character}
+                characterSrc={bar.characterSrc}
+              />
+            ) : null}
+          </>
+        }
+      />
+      {playing ? (
+        <SequencePlay
+          card={view.kind === "showing" && view.verified !== null ? view.verified.card : null}
+          colors={colors}
+          characterSrc={bar.characterSrc}
+          onNewCard={handleGenerate}
+          onClose={() => {
+            setPlaying(false);
+          }}
+        />
+      ) : null}
+    </>
   );
 }
 
@@ -194,14 +213,7 @@ function SequenceSheet({
           const empty = row.gaps.includes(fieldIndex);
           const item = row.values[fieldIndex];
           const shape = empty || typeof item === "number" ? null : item;
-          const outline =
-            shape === null
-              ? null
-              : sequenceShapeOutline(shape, field.x + fieldSize / 2, field.y + fieldSize / 2, shapeSize);
           const number = !empty && typeof item === "number" ? item : null;
-          const shapeInk = shape === null ? null : sequenceShapeInk(shape, colors, card.shapeColors);
-          const shapeFill = colors && shapeInk !== null ? shapeInk : "none";
-          const shapeStroke = colors && shapeInk !== null ? shapeInk : "var(--foreground)";
           return (
             <g key={`${rowIndex},${fieldIndex}`}>
               <rect
@@ -241,32 +253,15 @@ function SequenceSheet({
                   {number}
                 </text>
               ) : null}
-              {outline?.kind === "circle" ? (
-                <circle
-                  cx={outline.cx}
-                  cy={outline.cy}
-                  r={outline.r}
-                  fill={shapeFill}
-                  stroke={shapeStroke}
+              {shape !== null ? (
+                <SequenceShapeGlyph
+                  shape={shape}
+                  cx={field.x + fieldSize / 2}
+                  cy={field.y + fieldSize / 2}
+                  size={shapeSize}
+                  ink={sequenceShapeInk(shape, colors, card.shapeColors)}
+                  filled={colors}
                   strokeWidth={SEQUENCE_SHEET.shapeStroke}
-                />
-              ) : null}
-              {outline?.kind === "polygon" ? (
-                <polygon
-                  points={outline.points}
-                  fill={shapeFill}
-                  stroke={shapeStroke}
-                  strokeWidth={SEQUENCE_SHEET.shapeStroke}
-                  strokeLinejoin="round"
-                />
-              ) : null}
-              {outline?.kind === "path" ? (
-                <path
-                  d={outline.d}
-                  fill={shapeFill}
-                  stroke={shapeStroke}
-                  strokeWidth={SEQUENCE_SHEET.shapeStroke}
-                  strokeLinejoin="round"
                 />
               ) : null}
             </g>

@@ -4,7 +4,9 @@ import { describe, test } from "node:test";
 import { CardInvariantError, VerifiedCard } from "../card-contract.ts";
 import type { DictationSettings } from "../card-settings.ts";
 import { dictationSpec, dictationEngine } from "./engine.ts";
+import { buildDictationCatalog } from "./generate.ts";
 import { DICTATION_LEVELS } from "./levels.ts";
+import { cpuClock } from "../cpu-clock.ts";
 
 function mulberry32(seed: number): () => number {
   let state = seed >>> 0;
@@ -19,7 +21,7 @@ function mulberry32(seed: number): () => number {
 
 void describe("dictationEngine", () => {
   void test("a card for every level is verified, frozen and keyed", () => {
-    const start = performance.now();
+    const start = cpuClock();
     for (const level of DICTATION_LEVELS) {
       const settings: DictationSettings = { level: level.id, category: "wszystkie" };
       const verified = dictationEngine.generate(settings, mulberry32(3), null);
@@ -29,8 +31,28 @@ void describe("dictationEngine", () => {
       assert.ok(Object.isFrozen(verified.card), level.id);
     }
     // The cold call builds the catalog of each level.
-    assert.ok(performance.now() - start < 15000);
+    assert.ok(cpuClock() - start < 15000);
   });
+
+  // The first Generuj of a level builds its whole catalog. PRD: a card in under 5 s. A slow phone is about 5 times slower
+  // than this machine, so one cold build of "Wszystkie" must stay under 5000 / 5 = 1000 ms of CPU here. The mean of 3 builds
+  // hides the cold first one (JIT), so the budget is 750 ms: it also leaves room for the next season's shapes and for a full `npm test` running next to it (542 ms seen).
+  // A mean, not one build: Windows counts CPU time in ~16 ms steps. Measured 2026-12-14: 130-230 ms (before the change 1005 ms).
+  const BUILD_BUDGET_MS = 750;
+  const BUILD_RUNS = 3;
+  for (const level of DICTATION_LEVELS) {
+    void test(`the first Generuj of ${level.id} (all categories) builds its catalog within the CPU budget`, () => {
+      const start = cpuClock();
+      for (let run = 0; run < BUILD_RUNS; run += 1) {
+        assert.ok(buildDictationCatalog(level, "wszystkie").cards.length > 0);
+      }
+      const mean = (cpuClock() - start) / BUILD_RUNS;
+      assert.ok(
+        mean < BUILD_BUDGET_MS,
+        `${level.id}: ${mean.toFixed(0)} ms per cold build, budget ${BUILD_BUDGET_MS} ms`,
+      );
+    });
+  }
 
   void test("the next card differs from the previous one", () => {
     const settings: DictationSettings = { level: "lat6", category: "wszystkie" };

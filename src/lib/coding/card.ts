@@ -64,6 +64,14 @@ export function groupSteps(path: readonly Dir[]): [number, Dir][] {
   return out;
 }
 
+/**
+ * The commands of the answer boxes, one per box: "n →" on a grouped level (Poziom 4), one step per box otherwise. The
+ * sheet and the on-screen game lay out the same boxes from it.
+ */
+export function codingCommands(card: Pick<CodingCard, "level" | "path">): [number, Dir][] {
+  return codingLevelById(card.level).grouped ? groupSteps(card.path) : card.path.map((dir) => [1, dir]);
+}
+
 /** How many times the path changes direction. */
 export function turnCount(path: readonly Dir[]): number {
   return path.filter((dir, i) => i > 0 && dir !== path[i - 1]).length;

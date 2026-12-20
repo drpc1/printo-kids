@@ -1,3 +1,5 @@
+const INSTRUCTION_LINES = ["Uzupełnij puste pola.", "Nic się nie powtarza w rzędzie, kolumnie i bloku."] as const;
+
 /**
  * How the sudoku card is drawn, in page units (mm on an A4 sheet). The page component, the mockup script and the
  * catalog thumbnail script all read these, so none of them can drift from the printed card.
@@ -9,7 +11,9 @@ export const SUDOKU_SHEET = {
   /** Side of a cell by board size: big enough for a child to draw a shape or write a digit with a crayon. */
   cellSize: { 4: 40, 6: 28, 9: 20 } as Record<4 | 6 | 9, number>,
   /** The instruction split into lines: at this size the whole sentence is wider than the page. */
-  instructionLines: ["Uzupełnij puste pola.", "Nic się nie powtarza w rzędzie, kolumnie i bloku."],
+  instructionLines: INSTRUCTION_LINES,
+  /** The instruction as one sentence: what the character says in the speech bubble and the game's speaker reads. */
+  instructionText: INSTRUCTION_LINES.join(" "),
   instructionSize: 6.5,
   instructionLineGap: 3,
   instructionGap: 9,

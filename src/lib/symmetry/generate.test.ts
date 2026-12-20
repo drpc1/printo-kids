@@ -22,9 +22,22 @@ const LEVELS_WITH_TEMPLATES: readonly SymmetryLevel[] = SYMMETRY_LEVELS;
  * the bauble and the gift keep one silhouette and change color (a gift is one colored part, so it has a single part),
  * and the gingerbread man has a fixed mouth. They are exempt from the part-count and distinct-silhouette checks below;
  * their variant sets must still draw different colored cells. The approved Zima mockup (seasons-objects-characters,
- * 2026-11-23) adds the hat (stripes and cuff colors), the igloo (a blue door frame) and the scarf (stripes).
+ * 2026-11-23) adds the hat (stripes and cuff colors), the igloo (a blue door frame) and the scarf (stripes). The
+ * approved Wiosna mockup (seasons-spring-objects, 2026-12-05) adds the Easter egg: one silhouette part with 40 patterns, and (2026-12-06, seasons-spring-more-objects) the daffodil: two parts whose variants differ mostly in cup color and leaves. The croissant (gh555-dyktando-ksztalty, 2026-12-08) has two parts (top and tip), too few for the 7 lat rule of three.
  */
-const COLOR_VARIANT_OBJECTS = new Set(["bombka", "prezent", "czapka", "iglo", "szalik"]);
+const COLOR_VARIANT_OBJECTS = new Set([
+  "bombka",
+  "prezent",
+  "czapka",
+  "iglo",
+  "szalik",
+  "pisanka",
+  "krokus",
+  "stokrotka",
+  "ul",
+  "zonkil",
+  "rogalik",
+]);
 const FIXED_PART_OBJECTS = new Set(["piernik"]);
 
 void describe("mirrorAnswer", () => {

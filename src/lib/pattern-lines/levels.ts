@@ -46,7 +46,7 @@ export const PATTERN_LINES_LEVELS: readonly PatternLinesLevel[] = [
     barLabel: "1",
     description: "po kropkach, proste wzory, 4 rzędy",
     mode: "dots",
-    pool: ["line", "wave", "zigzag", "arcs", "cups"],
+    pool: ["line", "wave", "zigzag", "arcs", "cups", "fin", "bell", "pointed", "waveFlat", "arcFlat", "saw"],
     rows: 4,
     period: [40, 52],
     ratio: [0.2, 0.42],

@@ -1,0 +1,42 @@
+shape            level  size   commands plain/mirrored [limit]  result
+banan            lat5  8x11   22/22    [55]  PASS
+banan            lat6  12x14  30/30    [55]  PASS
+banan            lat7  18x21  48/48    [84]  PASS
+pizza            lat5  8x9    20/20    [55]  PASS
+pizza            lat6  12x12  26/26    [55]  PASS
+pizza            lat7  17x18  36/36    [84]  PASS
+rogalik          lat5  8x8    32/32    [55]  PASS
+rogalik          lat6  12x11  40/40    [55]  PASS
+rogalik          lat7  18x17  44/44    [84]  PASS
+hot-dog          lat5  8x9    28/28    [55]  PASS
+hot-dog          lat6  12x12  40/40    [55]  PASS
+hot-dog          lat7  17x20  58/58    [84]  PASS
+kukurydza        lat5  not drawn
+kukurydza        lat6  11x15  36/36    [55]  PASS
+kukurydza        lat7  17x23  56/56    [84]  PASS
+arbuz            lat5  8x6    12/12    [55]  PASS
+arbuz            lat6  12x9   20/20    [55]  PASS
+arbuz            lat7  18x13  28/28    [84]  PASS
+rozek-z-lodami   lat5  6x9    18/18    [55]  PASS
+rozek-z-lodami   lat6  9x13   28/28    [55]  PASS
+rozek-z-lodami   lat7  14x22  48/48    [84]  PASS
+blyskawica       lat5  6x10   24/24    [55]  PASS
+blyskawica       lat6  9x14   36/36    [55]  PASS
+blyskawica       lat7  14x22  54/54    [84]  PASS
+strzalka         lat5  8x5    16/16    [55]  PASS
+strzalka         lat6  12x8   22/22    [55]  PASS
+strzalka         lat7  18x12  30/30    [84]  PASS
+puzzel           lat5  not drawn
+puzzel           lat6  12x12  44/44    [55]  PASS
+puzzel           lat7  18x19  56/56    [84]  PASS
+bumerang         lat5  7x11   28/28    [55]  PASS
+bumerang         lat6  11x15  44/44    [55]  PASS
+bumerang         lat7  16x23  62/62    [84]  PASS
+dymek            lat5  8x9    24/24    [55]  PASS
+dymek            lat6  12x12  34/34    [55]  PASS
+dymek            lat7  18x19  46/46    [84]  PASS
+lisc             lat5  8x10   24/24    [55]  PASS
+lisc             lat6  11x13  28/28    [55]  PASS
+lisc             lat7  17x21  46/46    [84]  PASS
+
+RESULT: all drawn levels PASS
