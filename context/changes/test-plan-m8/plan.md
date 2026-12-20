@@ -234,11 +234,11 @@ Brak nowego kodu, więc brak nowych testów. Weryfikacja jest dokumentowa: Prett
 
 #### Automated
 
-- [x] 3.1 PR #654 jest zmergowany: `gh pr view 654 --json state`
-- [x] 3.2 Prettier przechodzi: `npx prettier --check context/foundation/test-plan.md context/foundation/roadmap.md`
-- [x] 3.3 `git diff --name-only origin/main` zawiera tylko pliki pod `context/`
+- [x] 3.1 PR #654 jest zmergowany: `gh pr view 654 --json state` — db96a771
+- [x] 3.2 Prettier przechodzi: `npx prettier --check context/foundation/test-plan.md context/foundation/roadmap.md` — db96a771
+- [x] 3.3 `git diff --name-only origin/main` zawiera tylko pliki pod `context/` — db96a771
 
 #### Manual
 
 - [x] 3.4 Liczby wiersza `on-screen-coding` zgadzają się z plikiem wyników Strykera
-- [x] 3.5 Raport `/10x-impl-review` ma werdykt APPROVED
+- [x] 3.5 Raport `/10x-impl-review` ma werdykt APPROVED — db96a771
