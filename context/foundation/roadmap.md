@@ -3,7 +3,7 @@ project: PrintoKids
 version: 1
 status: draft
 created: 2026-09-27
-updated: 2026-12-18
+updated: 2026-12-20
 prd_version: 9
 main_goal: quality
 top_blocker: decisions
@@ -248,7 +248,7 @@ Brak. Strona sudoku, generator z jedynym rozwiązaniem, kształty i postacie ju�
 - **Parallel with:** S-67, S-70
 - **Blockers:** —
 - **Unknowns:**
-  - ~~Co pokazuje złe sprawdzenie w Zapisz (złe pola, pierwsze złe pole albo postać idąca po strzałkach dziecka) i jak wpisać „n →” na Poziomie 4 (PRD Open Questions 30).~~ Rozstrzygnięte 2026-12-15 po makiecie: postać idzie po strzałkach dziecka i staje przed przeszkodą, ramka na polu, na którym stanęła; na Poziomie 4 dwie palety (liczby 1–9 i strzałki); zaznaczenie przechodzi na następne puste pole (`context/changes/coding-on-screen/mockup-decisions.md`).
+  - ~~Co pokazuje złe sprawdzenie w Zapisz (złe pola, pierwsze złe pole albo postać idąca po strzałkach dziecka) i jak wpisać „n →” na Poziomie 4 (PRD Open Questions 30).~~ Rozstrzygnięte 2026-12-15 po makiecie: postać idzie po strzałkach dziecka i staje przed przeszkodą, ramka na polu, na którym stanęła; na Poziomie 4 dwie palety (liczby 1–9 i strzałki); zaznaczenie przechodzi na następne puste pole (`context/archive/2026-12-15-coding-on-screen/mockup-decisions.md`).
 - **Risk:** Poziom 4 (kratka 10×10, 5–13 pól odpowiedzi) z dwiema paletami: na telefonie 360 px w pionie mieści się (kratka 32–34 px, pole 53–56 px), w poziomie przy 9 i więcej polach panel trzeba przewinąć w makiecie; układ w poziomie rozwiązuje plan. Chodzenie postaci po strzałkach to nowa animacja z blokadą pól na czas chodzenia. Sprawdzenie jest proste: pól jest tyle, ile kroków jedynej najkrótszej drogi, więc każda dobra droga w polach to ta droga.
 - **Status:** done
 
@@ -308,7 +308,7 @@ Issues na GitHubie z etykietą `roadmap-slice` idą za „At a glance” i „Do
 | S-65       | shadows-on-screen            | „Cienie” na ekranie                  | no                    | Po S-61                                                                                                              |
 | S-66       | interactive-tag              | Tag „Interaktywna” i „Jak to działa” | yes                   | Run `/10x-new interactive-tag`; PRD FR-059 gotowe                                                                    |
 | S-67       | clock-connect-on-screen      | Zegar na ekranie: tryb Połącz        | no                    | Zrobione; zarchiwizowane 2026-12-15; GitHub 620                                                                      |
-| S-68       | coding-on-screen             | Kodowanie na ekranie                 | no                    | Zrobione; `/10x-archive coding-on-screen` po sprawdzeniu na stagingu; GitHub 621                                     |
+| S-68       | coding-on-screen             | Kodowanie na ekranie                 | no                    | Zrobione; zarchiwizowane 2026-12-20 (`context/archive/2026-12-15-coding-on-screen/`); GitHub 621                     |
 | S-69       | number-maze-on-screen        | Labirynt liczbowy na ekranie         | no                    | Zrobione; `/10x-archive number-maze-on-screen` po sprawdzeniu na stagingu; GitHub 622                                |
 | S-70       | math-crossword-on-screen     | Krzyżówka matematyczna na ekranie    | yes                   | Makieta rozstrzygnięta 2026-12-14 (US-52); `/10x-research math-crossword-on-screen`; GitHub 623                      |
 | S-71       | stryker-m8-on-screen-2       | Stryker dla gry na ekranie, część 2  | no                    | Po S-67–S-70; GitHub 625; wzór S-59: `context/archive/2026-12-07-stryker-m8-on-screen/`                              |
@@ -437,3 +437,4 @@ Kolorowanki oraz działania na liczbach z dopiskiem waluty zostają poza tą lis
 - **S-70: Dziecko stuka puste pole krzyżówki matematycznej, wpisuje liczbę klawiaturą cyfr i sprawdza ✓, a na telefonie stuknięcie małego pola przybliża planszę.** — Archived 2026-12-15 → `context/archive/2026-12-14-math-crossword-on-screen/`. Lesson: —.
 - **S-69: Rodzic otwiera „Rozwiąż na ekranie” na stronie „Labirynt liczbowy”; dziecko prowadzi drogę od startu, stukając kolejne sąsiednie kratki (stuknięcie wcześniejszej kratki drogi ucina drogę do niej), sprawdza ✓, gdy droga doszła do mety, a po dobrym rozwiązaniu chwali je postać. W trakcie gry droga może wejść na pułapkę, jak ołówek na papierze.** — Archived 2026-12-15 → `context/archive/2026-12-14-number-maze-on-screen/`. Lesson: —.
 - **S-67: Rodzic otwiera „Rozwiąż na ekranie” na stronie „Zegar” w trybie Połącz; dziecko łączy dwoma stuknięciami każdą tarczę z zegarem cyfrowym tej samej godziny, sprawdza ✓, a po dobrym rozwiązaniu chwali je postać. Kreska, gumka i zła kreska jak w „Cieniach”; tryby Odczytaj i Dorysuj nie mają gry na ekranie.** — Archived 2026-12-15 → `context/archive/2026-12-14-clock-connect-on-screen/`. Lesson: —.
+- **S-68: Rodzic otwiera „Rozwiąż na ekranie” na stronie kodowania; w trybie Zapisz dziecko wstawia strzałki z palety (Poziom 4: polecenia „n →”) w pola pod kratką, w trybie Wykonaj stuka obrazek, do którego doszło. Sprawdza ✓, a po dobrym rozwiązaniu chwali je postać. Pola przykładu są polami podanymi.** — Archived 2026-12-20 → `context/archive/2026-12-15-coding-on-screen/`. Lesson: —.

@@ -539,4 +539,4 @@ Kratka i przeszkody rysują się raz na kartę (`useMemo`). Droga i postać prze
 #### Manual
 
 - [x] 4.3 `/10x-impl-review` fazy 4 bez otwartych uwag przed PR — 8d0fcefd
-- [ ] 4.4 Użytkowniczka sprawdza grę na stagingu na telefonie (Poziomy 3 i 4, oba tryby, pion i poziom)
+- [x] 4.4 Użytkowniczka sprawdza grę na stagingu na telefonie (Poziomy 3 i 4, oba tryby, pion i poziom)
