@@ -320,7 +320,7 @@ Issues na GitHubie z etykietą `roadmap-slice` idą za „At a glance” i „Do
 2. ~~Co dziecko widzi po złym sprawdzeniu sudoku na ekranie?~~ — Rozstrzygnięte 2026-12-06 (PRD Open Questions 23): złe pola w ciągłej bordowej ramce, bez dobrej odpowiedzi.
 3. **Czy na 4×4 ekran daje coś ponad papier?** — Owner: user. Block: no; może zmienić S-56 albo S-57 (PRD Open Questions 24).
 4. **„Jak poszło” dla rodzica i zapis gry** — Owner: user. Block: S-58 (PRD Open Questions 25).
-5. **Głos postaci czytający polecenie** — Owner: user (kierunek), team (prywatność). Block: no; poza M-8 (PRD Open Questions 26).
+5. ~~Głos postaci czytający polecenie~~ — Rozstrzygnięte 2026-12-20 (PRD Open Questions 26, GitHub 683): polecenie czyta głośnik obok strzałki wyjścia, tylko po stuknięciu i polskim głosem przeglądarki, a nie postać.
 6. ~~Która karta jako druga na ekranie?~~ — Rozstrzygnięte 2026-12-02: do M-8 wchodzą „Kto ma więcej”, „Który nie pasuje”, „Od najmniejszego”, Sekwencje i „Cienie” (S-61–S-65), w tej kolejności. PRD v8 uzupełnione (US-44–US-48, FR-054–FR-059).
 7. **Czy poziomy „Kto ma więcej” i „Który nie pasuje” pasują dziecku, a wygląd monety i banknotu jest czytelny bez kopiowania wzorów NBP?** — Owner: user. Block: no (PRD Open Questions 14).
 
@@ -328,7 +328,7 @@ Issues na GitHubie z etykietą `roadmap-slice` idą za „At a glance” i „Do
 
 - **Nonogram i Zegar w trybie Odczytaj na ekranie** — Why parked: PRD §Non-Goals; kandydaci w „Po tym kamieniu”.
 - **Tryb gry na stronie głównej, w którym dziecko samo wybiera kartę** — Why parked: PRD §Non-Goals i Business Logic „Karty na ekranie”; widok gry otwiera rodzic.
-- **Głos postaci, podpowiedzi w trakcie gry (np. powtórki w rzędzie)** — Why parked: PRD §Non-Goals (M-8).
+- **Podpowiedzi w trakcie gry (np. powtórki w rzędzie)** — Why parked: PRD §Non-Goals (M-8).
 - **Licznik rozwiązanych kart, czas, punkty, rankingi** — Why parked: PRD §Non-Goals (M-8); użytkowniczka chce wiedzieć, jak poszło, a nie ile kart (S-58).
 - **„Zacznij od nowa” w oknie profilu (FR-032)** — Why parked: nice-to-have; to samo da się zrobić paskiem każdej karty.
 - **Pieniądze: grosze, banknoty powyżej 20 zł, ceny, reszta i „Ułóż dokładnie tę kwotę”** — Why parked: PRD §Non-Goals (2026-11-01); ostatnie czeka na regułę z jednym układem.

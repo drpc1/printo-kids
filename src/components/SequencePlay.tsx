@@ -1,4 +1,4 @@
-import { useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
+import { useState, type CSSProperties, type KeyboardEvent } from "react";
 import { Check, Eraser } from "lucide-react";
 import { PaletteButton, RoundButton } from "@/components/PlayControls";
 import { GAME_KEYS, PlayShell } from "@/components/PlayShell";
@@ -59,9 +59,10 @@ export function SequencePlay({
   );
   const [shownKey, setShownKey] = useState(card?.key ?? null);
   // Sideways the palette stands in rows, as many buttons in a row as it takes to fit the panel's height.
-  const paletteRef = useRef<HTMLDivElement>(null);
+  // The panel is kept in state (a callback ref), so the columns are measured once the dialog has mounted it.
+  const [paletteElement, setPaletteElement] = useState<HTMLDivElement | null>(null);
   const paletteColumnCount = usePaletteColumns(
-    paletteRef,
+    paletteElement,
     card === null || state === null ? 0 : sequencePalette(card).length + state.numbers.length,
   );
 
@@ -190,7 +191,7 @@ export function SequencePlay({
           {/* The palette stands on its own panel, so the answers are told apart from the board (decision 2026-12-19);
               sideways it stands in rows that fit the height, the last one short, with the eraser and ✓ under it. */}
           <div
-            ref={paletteRef}
+            ref={setPaletteElement}
             data-palette=""
             style={{ "--columns": paletteColumnCount } as CSSProperties}
             className={cn(

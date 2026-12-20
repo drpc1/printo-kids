@@ -4,7 +4,7 @@ PrintoKids is an Astro 7 SSR app (React 19 islands, TypeScript, Tailwind 4, Clou
 
 ## Hard rules
 
-- MVP has no accounts, payments, AI, or backend jobs. Keep maze and optional child-profile data on-device: profiles and card settings are never sent anywhere. The one third party is Cloudflare Web Analytics, a page-view counter loaded on production only (@src/lib/analytics.ts); the browser sends it page-view data such as the page URL and IP, and the app passes it no profile or settings data. Do not add other third-party scripts.
+- MVP has no accounts, payments, AI, or backend jobs. Keep maze and optional child-profile data on-device: profiles and card settings are never sent anywhere, except the speaker sentence in the next rule, which can reveal a card's level and mode. The one third-party script is Cloudflare Web Analytics, a page-view counter loaded on production only (@src/lib/analytics.ts); the browser sends it page-view data such as the page URL and IP, and the app passes it no profile or settings data. Do not add other third-party scripts.
 - The speaker of the game view (GitHub 683) reads the card's fixed instruction with the browser's own speech synthesis (`speechSynthesis`). With a network voice (when the device has no local Polish one) the browser sends that sentence to its voice service, and the sentence can reveal the card's level and mode; the app passes it no profile, name or other settings.
 - Never commit `.env` or `.dev.vars`.
 - Merge Tailwind classes with `cn()` from `@/lib/utils` (@src/lib/utils.ts). Do not concatenate class strings.

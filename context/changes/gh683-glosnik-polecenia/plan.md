@@ -344,8 +344,8 @@ Brak danych do migracji: głośnik niczego nie zapisuje.
 
 #### Automated
 
-- [ ] 3.1 Formatowanie dokumentów
+- [x] 3.1 Formatowanie dokumentów — 114de251
 
 #### Manual
 
-- [ ] 3.2 Brzmienie przepisanych zasad potwierdzone przed merge
+- [x] 3.2 Brzmienie przepisanych zasad potwierdzone przed merge
