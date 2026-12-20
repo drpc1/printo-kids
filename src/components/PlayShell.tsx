@@ -74,8 +74,8 @@ export function PlayShell({
    */
   boardAspect: number;
   /**
-   * Landscape only: the controls column stands at the right edge, as wide as it is, and the board takes all the rest of
-   * the screen (clear of the exit arrow), drawn as large as fits and centered there (`boardAspect` is not used). For a
+   * Landscape only: the board is as tall as the screen (narrower when the screen lacks width) and the controls column,
+   * as wide as it is, stands in the middle of the space between the board and the screen's right edge. For a
    * view whose controls need more than half of what a centered board leaves. The board must fill its box itself (an
    * SVG with a `viewBox` keeps its shape).
    */
@@ -171,6 +171,7 @@ export function PlayShell({
           aria-describedby={undefined}
           tabIndex={-1}
           {...contentProps}
+          style={{ "--board-aspect": boardAspect } as CSSProperties}
           onEscapeKeyDown={(event) => {
             event.preventDefault();
           }}
@@ -188,7 +189,10 @@ export function PlayShell({
             "pt-[max(6px,env(safe-area-inset-top))] pr-[max(6px,env(safe-area-inset-right))] pb-[max(6px,env(safe-area-inset-bottom))] pl-[max(6px,env(safe-area-inset-left))]",
             "grid-cols-[minmax(0,1fr)] grid-rows-[auto_minmax(0,1fr)_auto]",
             controlsBeside
-              ? "play-wide:grid-cols-[minmax(0,1fr)_auto] play-wide:grid-rows-[minmax(0,1fr)] play-wide:gap-3"
+              ? // Free space, the board (as wide as its height allows, less when the screen is narrow), free space, the
+                // controls, free space: the free spaces share what is left, so the controls stand in the middle between
+                // the board and the screen's edge. The first one keeps the exit arrow clear of the board.
+                "play-wide:grid-cols-[minmax(48px,1fr)_minmax(0,calc((100dvh_-_12px)*var(--board-aspect)))_minmax(0,1fr)_auto_minmax(0,1fr)] play-wide:grid-rows-[minmax(0,1fr)]"
               : "play-wide:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] play-wide:grid-rows-[minmax(0,1fr)]",
           )}
         >
@@ -206,7 +210,7 @@ export function PlayShell({
             className={cn(
               "[container-type:size] relative min-h-0 min-w-0",
               controlsBeside
-                ? "play-wide:col-start-1 play-wide:row-start-1 play-wide:ml-12 play-wide:h-full"
+                ? "play-wide:col-start-2 play-wide:row-start-1 play-wide:h-full"
                 : "play-wide:aspect-(--board-aspect) play-wide:col-start-2 play-wide:h-full",
             )}
           >
@@ -218,7 +222,7 @@ export function PlayShell({
           <div
             className={cn(
               "play-wide:max-w-full play-wide:self-center play-wide:justify-self-center flex flex-col items-center justify-center gap-3",
-              controlsBeside ? "play-wide:col-start-2 play-wide:row-start-1" : "play-wide:col-start-3",
+              controlsBeside ? "play-wide:col-start-4 play-wide:row-start-1" : "play-wide:col-start-3",
             )}
           >
             {controls}
