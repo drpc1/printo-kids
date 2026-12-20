@@ -219,7 +219,7 @@ export function PlayShell({
           <DialogPrimitive.Title className={cn("sr-only")}>{title}</DialogPrimitive.Title>
           <div
             className={cn(
-              "flex items-center gap-1 self-start justify-self-start",
+              "flex items-center gap-4 self-start justify-self-start",
               "play-wide:absolute play-wide:flex-col play-wide:items-start play-wide:top-[max(6px,env(safe-area-inset-top))] play-wide:left-[max(6px,env(safe-area-inset-left))]",
             )}
           >
