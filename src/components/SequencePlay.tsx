@@ -1,4 +1,4 @@
-import { useState, type CSSProperties, type KeyboardEvent } from "react";
+import { useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
 import { Check, Eraser } from "lucide-react";
 import { PaletteButton, RoundButton } from "@/components/PlayControls";
 import { GAME_KEYS, PlayShell } from "@/components/PlayShell";
@@ -11,6 +11,7 @@ import {
   sequenceFieldPerBoardWidth,
 } from "@/components/SequencePlayBoard";
 import { SequenceShapeGlyph } from "@/components/SequenceShapeGlyph";
+import { usePaletteColumns } from "@/hooks/usePaletteColumns";
 import { sequenceShapeInk } from "@/lib/sequence/colors";
 import type { SequenceCard } from "@/lib/sequence/generate";
 import {
@@ -57,6 +58,12 @@ export function SequencePlay({
     card === null ? null : startPlay(card, Math.random),
   );
   const [shownKey, setShownKey] = useState(card?.key ?? null);
+  // Sideways the palette stands in rows, as many buttons in a row as it takes to fit the panel's height.
+  const paletteRef = useRef<HTMLDivElement>(null);
+  const paletteColumnCount = usePaletteColumns(
+    paletteRef,
+    card === null || state === null ? 0 : sequencePalette(card).length + state.numbers.length,
+  );
 
   // A new card (Nowa karta, or the page's card changed) starts a new game.
   if ((card?.key ?? null) !== shownKey) {
@@ -91,7 +98,7 @@ export function SequencePlay({
   // A palette button is about as large as a field of the board (but 44 px at least), so answers and fields look alike
   // and both can be tapped. The sizes are CSS of the window, so they always agree with the layout: in portrait a field
   // is its share of the screen's width (the buttons at most 56 px and as many as fit in a row up to eight); sideways the
-  // board is as tall as the screen, a field is its share of that height, and the palette fills columns from the top.
+  // board is as tall as the screen, a field is its share of that height, and the palette stands in rows that fit the height.
   const fieldW = sequenceFieldPerBoardWidth(playCard.fieldsPerRow);
   const fieldH = sequenceFieldPerBoardHeight(playCard.rows.length);
   const tools = Math.min(palette.length + numbers.length + 1, 8);
@@ -181,12 +188,14 @@ export function SequencePlay({
       controls={
         <div style={sizes} className={cn("flex max-h-full flex-col items-center gap-2")}>
           {/* The palette stands on its own panel, so the answers are told apart from the board (decision 2026-12-19);
-              sideways it fills columns from the top, as many rows as the height takes, and ✓ stands under it. */}
+              sideways it stands in rows that fit the height, the last one short, with the eraser and ✓ under it. */}
           <div
+            ref={paletteRef}
             data-palette=""
+            style={{ "--columns": paletteColumnCount } as CSSProperties}
             className={cn(
               "bg-muted flex max-w-full flex-wrap justify-center gap-2 rounded-3xl p-3",
-              "play-wide:grid play-wide:grid-flow-col play-wide:auto-cols-max play-wide:grid-rows-[repeat(auto-fill,var(--wide-button))] play-wide:max-h-[calc(100dvh_-_24px_-_max(80px,var(--wide-button)))]",
+              "play-wide:grid play-wide:grid-cols-[repeat(var(--columns),auto)] play-wide:max-h-[calc(100dvh_-_24px_-_max(80px,var(--wide-button)))]",
             )}
           >
             {palette.map((shape, index) => (
@@ -249,7 +258,7 @@ export function SequencePlay({
         </div>
       }
       action={
-        // Sideways the palette fills columns from the top; the eraser is a tool, not an answer, so it stands next to ✓ (and
+        // Sideways the palette stands in rows next to the board; the eraser is a tool, not an answer, so it stands next to ✓ (and
         // leaves with it when the card is solved). The palette leaves room under it for this row (a button, or 80 px for "Nowa karta").
         <div style={sizes} className={cn("flex items-center gap-3")}>
           {eraserButton(cn("play-wide:flex hidden"))}
