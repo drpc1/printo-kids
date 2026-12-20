@@ -1,10 +1,10 @@
 ---
 change_id: coding-on-screen
 title: Kodowanie na ekranie (S-68)
-status: implemented
+status: archived
 created: 2026-12-15
 updated: 2026-12-20
-archived_at: null
+archived_at: 2026-12-20T00:14:57Z
 ---
 
 ## Notes
