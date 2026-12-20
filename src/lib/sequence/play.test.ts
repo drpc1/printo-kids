@@ -72,8 +72,9 @@ const ANSWERS: readonly SequenceItem[] = ["serce", "kolo", "trojkat", "kolo", 15
 /** `random` that always returns `value`. */
 const fixed = (value: number) => () => value;
 
+/** A game with nothing selected (`startPlay` selects the first empty field; most tests start from a clean slate). */
 function start(): SequencePlayState {
-  return startPlay(CARD, fixed(0));
+  return { ...startPlay(CARD, fixed(0)), selected: null };
 }
 
 /** A state with every empty field holding `entries`, not yet checked. */
@@ -82,7 +83,8 @@ function filled(entries: readonly (SequenceItem | null)[] = ANSWERS): SequencePl
 }
 
 void describe("startPlay", () => {
-  void test("lists the empty fields in reading order, all empty, nothing selected, no stamp", () => {
+  void test("lists the empty fields in reading order, all empty, the first one selected, no stamp", () => {
+    assert.deepEqual(startPlay(CARD, fixed(0)).selected, F.r0g6);
     const state = start();
     assert.deepEqual(state.fields, Object.values(F));
     assert.deepEqual(state.entries, Array<null>(9).fill(null));
