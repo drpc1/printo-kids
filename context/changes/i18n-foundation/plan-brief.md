@@ -30,21 +30,21 @@ Nie ma żadnego mechanizmu języka. Polski jest wpisany w ok. 144–170 plikach,
 
 ## Key Decisions Made
 
-| Decision              | Choice                                                                                | Why (1 sentence)                                                                | Source                     |
-| --------------------- | ------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- | -------------------------- |
-| Adresy                | prefiks dla każdego języka (`/pl/`, `/en/`), część karty wspólna                      | wersje są równe i każda ma swój adres dla `hreflang`                            | Plan (użytkowniczka)       |
-| Adres bez prefiksu    | polski alias (canonical → `/pl/…`), skrypt w `<head>` przenosi na zapamiętany język   | stare linki, smoke i e2e zostają zielone, nic nie idzie na serwer               | Plan (użytkowniczka)       |
-| Pierwszy wybór        | z adresu, potem przełącznik rodzica; bez języka przeglądarki                          | przewidywalnie i bez automatycznych przekierowań (Playwright działa jako en-US) | Plan (użytkowniczka)       |
-| Widoczność do S-72    | język w przygotowaniu działa poza hostem produkcji; na produkcji 404                  | wydanie `main` → `prod` nie pokaże półangielskiej strony                        | Plan (użytkowniczka)       |
-| Języki w F-04         | `pl` i `en` (`en-GB`)                                                                 | bez nieprzejrzanych tłumaczeń; DE/ES/PT/FR dopisują swoje slice'y               | Plan (użytkowniczka)       |
-| Skąd wiadomo o języku | z adresu (middleware + `locals`), nie z `localStorage` ani ciasteczka                 | tekst Astro powstaje na serwerze, a ciasteczko wysyłałoby wybór                 | Research                   |
-| Struktura tłumaczeń   | własne pliki `src/i18n/` (polski = źródło kluczy), `Intl.PluralRules`, bez biblioteki | brak klucza psuje build i test, bez nowej zależności                            | Plan (użytkowniczka)       |
-| Przełącznik           | obok rogu profilu, rodzime nazwy                                                      | widoczny od razu; ryzyko nachodzenia na telefonie sprawdza e2e                  | Plan (użytkowniczka)       |
-| Nazwy postaci         | tłumaczone, id bez zmian                                                              | rodzic z zagranicy rozumie listę, profile działają w każdym języku              | Plan (użytkowniczka)       |
-| Waluta                | domyślna wg języka: PLN / EUR / GBP dla `en` (GBP w S-72)                             | dziecko z UK liczy funty                                                        | Plan (użytkowniczka)       |
-| Zegar                 | jedna reguła, przetłumaczone słowa pory dnia, bez am/pm                               | jeden układ karty                                                               | Plan (użytkowniczka)       |
-| Głos                  | dla języka zdania polecenia; bez takiego głosu przycisku nie ma                       | do S-72 polskie zdanie na `/en/` czyta polski głos, nie angielski akcent        | Plan (użytkowniczka + kod) |
-| Długie teksty na A4   | odłożone; w S-72 pokazujemy konkretne teksty i decydujemy                             | użytkowniczka chce decydować na przykładach                                     | Plan (użytkowniczka)       |
+| Decision              | Choice                                                                                | Why (1 sentence)                                                                | Source                            |
+| --------------------- | ------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- | --------------------------------- |
+| Adresy                | prefiks dla każdego języka (`/pl/`, `/en/`), część karty wspólna                      | wersje są równe i każda ma swój adres dla `hreflang`                            | Plan (użytkowniczka)              |
+| Adres bez prefiksu    | polski alias (canonical → `/pl/…`), skrypt w `<head>` przenosi na zapamiętany język   | stare linki, smoke i e2e zostają zielone, nic nie idzie na serwer               | Plan (użytkowniczka)              |
+| Pierwszy wybór        | z adresu, potem przełącznik rodzica; bez języka przeglądarki                          | przewidywalnie i bez automatycznych przekierowań (Playwright działa jako en-US) | Plan (użytkowniczka)              |
+| Widoczność do S-72    | język w przygotowaniu działa poza hostem produkcji; na produkcji 404                  | wydanie `main` → `prod` nie pokaże półangielskiej strony                        | Plan (użytkowniczka)              |
+| Języki w F-04         | `pl` i `en` (`en-GB`)                                                                 | bez nieprzejrzanych tłumaczeń; DE/ES/PT/FR dopisują swoje slice'y               | Plan (użytkowniczka)              |
+| Skąd wiadomo o języku | z adresu (middleware + `locals`), nie z `localStorage` ani ciasteczka                 | tekst Astro powstaje na serwerze, a ciasteczko wysyłałoby wybór                 | Research                          |
+| Struktura tłumaczeń   | własne pliki `src/i18n/` (polski = źródło kluczy), `Intl.PluralRules`, bez biblioteki | brak klucza psuje build i test, bez nowej zależności                            | Plan (użytkowniczka)              |
+| Przełącznik           | jeden przycisk 44 px obok rogu profilu z kodem drugiego języka („EN” / „PL”)          | mieści się obok rogu na telefonie 360 px bez nachodzenia na „Wszystkie karty”   | Plan (użytkowniczka, przegląd F3) |
+| Nazwy postaci         | tłumaczone, id bez zmian                                                              | rodzic z zagranicy rozumie listę, profile działają w każdym języku              | Plan (użytkowniczka)              |
+| Waluta                | domyślna wg języka: PLN / EUR / GBP dla `en` (GBP w S-72)                             | dziecko z UK liczy funty                                                        | Plan (użytkowniczka)              |
+| Zegar                 | jedna reguła, przetłumaczone słowa pory dnia, bez am/pm                               | jeden układ karty                                                               | Plan (użytkowniczka)              |
+| Głos                  | dla języka zdania polecenia; bez takiego głosu przycisku nie ma                       | do S-72 polskie zdanie na `/en/` czyta polski głos, nie angielski akcent        | Plan (użytkowniczka + kod)        |
+| Długie teksty na A4   | odłożone; w S-72 pokazujemy konkretne teksty i decydujemy                             | użytkowniczka chce decydować na przykładach                                     | Plan (użytkowniczka)              |
 
 ## Scope
 
@@ -93,7 +93,8 @@ Middleware rozbiera `/<język>/<reszta>`, ustawia `locals.language` i robi rewri
 ## Open Risks & Assumptions
 
 - `next(rewritePayload)` jest w typach Astro 7.3.2, ale działanie na adapterze Cloudflare sprawdza dopiero smoke fazy 2.
-- Skrypt przeniesienia działa po załadowaniu HTML, więc na wolnym łączu może mignąć polska strona przed `/en/`. To zaakceptowany koszt braku ciasteczka.
+- Skrypt przeniesienia działa w `<head>`, zanim przeglądarka pokaże stronę, więc polska strona nie mignie. Kosztem braku ciasteczka jest jedno dodatkowe ładowanie strony na adresie bez prefiksu.
+- Na produkcji `/en/…` daje domyślną stronę 404 Astro (nie ma własnej `404.astro`).
 - Host produkcji jest jedną stałą (`printo-kids.printokids.workers.dev`). Własna domena w przyszłości wymaga zmiany tej stałej w jednym miejscu.
 
 ## Success Criteria (Summary)

@@ -56,6 +56,7 @@ Decyzje z rozmowy są w `decisions.md`, a stan kodu w `research.md`.
 - Żadnej zmiany układu druku ani rozmiaru czcionki. Reguła dla długich tłumaczeń jest odłożona do S-72 (`decisions.md`, „Odłożone”).
 - Wykrywania języka przeglądarki, banera z propozycją języka i ciasteczka.
 - Przetłumaczonych ścieżek (`/de/labyrinth`). Część karty w adresie jest wspólna.
+- Starych polskich adresów z prefiksem (`/en/labirynt`): takich linków nigdy nie było, więc dają 404. `/labirynt` → `/maze` działa jak dziś (przekierowanie z `astro.config.mjs` działa przed middleware, a po rewrite już nie: `core/pages/handler.js:50-51`).
 - Mapy strony i `site` w `astro.config.mjs`. Absolutne adresy `hreflang` biorą `Astro.url.origin`.
 - Nagranych poleceń (S-77) i tablicy kobiecych imion głosów angielskich poza minimum potrzebnym w teście.
 
@@ -71,7 +72,7 @@ Linki budują się jedną funkcją `localizedPath(language, path)`. `CARD_KINDS[
 
 ## Critical Implementation Details
 
-- **Kolejność w middleware.** Najpierw język i rewrite (`next("/maze")`), potem nagłówek `X-Robots-Tag` na odpowiedzi zwróconej przez `next`. Język niedostępny na tym hoście (np. `en` na produkcji) i nieznany prefiks nie mogą przejść do rewrite; mają dać zwykłe 404 aplikacji. `/pl`, `/pl/`, `/en` i `/en/` to strona główna.
+- **Kolejność w middleware.** Najpierw język i rewrite (`next("/maze")`), potem nagłówek `X-Robots-Tag` na odpowiedzi zwróconej przez `next`. Język niedostępny na tym hoście (np. `en` na produkcji) nie przechodzi do rewrite: middleware woła samo `next()`, a Astro renderuje swoją stronę 404 z treścią, bo strony `/en/…` nie ma (`fetch-state.js:744-748`). Nie zwracaj `new Response(null, { status: 404 })`: Astro uruchamia wtedy middleware drugi raz na ścieżce błędu (`core/errors/default-handler.js:65-76`) i zostaje pusta odpowiedź. Middleware musi więc dać ten sam wynik przy ponownym uruchomieniu. Nieznany pierwszy segment (`/xx/maze`) to zwykła ścieżka bez strony, więc też 404. `/pl`, `/pl/`, `/en` i `/en/` to strona główna.
 - **Skrypt przeniesienia w `<head>`** działa tylko na adresie bez prefiksu i przed pierwszym malowaniem (inline, bez `defer`). Czyta klucz w try/catch, akceptuje tylko języki dostępne na tym hoście (lista wpisana przez serwer) i robi `location.replace` z zachowaniem ścieżki, zapytania i `#`. Przy `pl`, braku wpisu albo zablokowanej pamięci nie robi nic, więc e2e z pustą pamięcią zostaje na `/maze`. To nie jest skrypt zewnętrzny: jest `is:inline` jak beacon w `Layout.astro:30`.
 - **Jedno źródło listy dostępnych języków.** Middleware, `<head>`, skrypt przeniesienia i przełącznik biorą ją z tej samej funkcji `availableLanguages(hostname)`, żeby produkcja nie miała `hreflang` ani przełącznika do 404.
 
@@ -92,7 +93,7 @@ Struktura tłumaczeń z testem kompletności i moduł pamięci wyboru. Nic jeszc
 **Contract**: `LANGUAGES` z `id` (`"pl" | "en"`, typ `LanguageId`), `tag` (`"pl"`, `"en-GB"`), `hreflang` (`"pl"`, `"en"`), `nativeName` („Polski”, „English”) i `inProduction` (`pl: true`, `en: false`). `DEFAULT_LANGUAGE = "pl"`. Funkcje:
 
 - `isLanguageId(value)`;
-- `availableLanguages(hostname)`: na hoście produkcji tylko `inProduction`, gdzie indziej wszystkie. Host produkcji z tej samej stałej co `analytics.ts` (wyciągniętej do wspólnego miejsca, bez kopii napisu).
+- `availableLanguages(hostname)`: na hoście produkcji tylko `inProduction`, gdzie indziej wszystkie. Host produkcji z nowego `src/lib/production-host.ts` (`PRODUCTION_HOSTNAME`), który importuje też `analytics.ts` zamiast własnej stałej.
 
 #### 2. Słowniki i `t()`
 
@@ -118,7 +119,7 @@ Struktura tłumaczeń z testem kompletności i moduł pamięci wyboru. Nic jeszc
 
 **Intent**: Czerwony test, gdy któryś język z `LANGUAGES` nie ma klucza, ma klucz nadmiarowy, ma pusty napis, gubi parametr `{x}` albo nie ma formy liczby mnogiej wymaganej przez `Intl.PluralRules` swojego tagu. Ten test jest zabezpieczeniem także dla plików, których nie pilnuje typ (np. gdy ktoś doda język do rejestru, a nie doda słownika).
 
-**Contract**: Pętla po `LANGUAGES`, porównanie z `pl`. Jeden przypadek celowo psuje kopię słownika i sprawdza, że funkcja porównująca zwraca brakujący klucz (żywotność testu).
+**Contract**: Pętla po `LANGUAGES`, porównanie z `pl`. Jeden przypadek celowo psuje kopię słownika i sprawdza, że funkcja porównująca zwraca brakujący klucz (żywotność testu). Wycinek nie ma tekstu z liczbą mnogą, więc formy liczby mnogiej i ich wybór w `t()` sprawdza słownik-próbka istniejący tylko w teście (np. `pl`: „1 pole”, „2 pola”, „5 pól”, `en`: „1 field”, „2 fields”), bez dodawania klucza do aplikacji.
 
 #### 4. Pamięć wyboru języka
 
@@ -171,7 +172,7 @@ Prefiks języka w adresie, polski alias bez prefiksu z przeniesieniem, `lang`, `
 
 - `parseLanguagePath(pathname, available)` zwraca `{ language, rest, prefixed }` albo `{ notFound: true }` dla prefiksu języka znanego, ale niedostępnego. Nieznany pierwszy segment to zwykła ścieżka.
 - Middleware ustawia `context.locals.language` i `context.locals.languagePrefixed`, a przy prefiksie woła `next(rest)`. Potem jak dziś dokłada `X-Robots-Tag`.
-- `App.Locals` dostaje typy w `src/cloudflare-workers.d.ts` albo nowym `src/env.d.ts`.
+- `App.Locals` dostaje typy w nowym `src/env.d.ts`. `locals` się tylko zmienia, nie podmienia (Astro rzuca `LocalsReassigned`); `locals` przechodzą przez rewrite, a `next(ścieżka)` nie uruchamia middleware drugi raz (`core/middleware/astro-middleware.js:22-33`).
 
 #### 2. Layout: `lang`, `hreflang`, canonical, skrypt przeniesienia
 
@@ -182,6 +183,7 @@ Prefiks języka w adresie, polski alias bez prefiksu z przeniesieniem, `lang`, `
 **Contract**:
 
 - Prop `lang` znika z `Layout`. Język bierze się z `Astro.locals.language`, a `<html lang>` dostaje `tag` języka.
+- `rest` to `Astro.url.pathname`: po rewrite Astro pokazuje już ścieżkę bez prefiksu (`core/rewrites/handler.js:25-33`), a na aliasie to ta sama ścieżka. Oryginalny adres jest w `Astro.originPathname`, ale nie jest potrzebny, bo język i to, czy był prefiks, są w `locals`.
 - `languageHead(language, rest, origin, available)` zwraca canonical (`origin + /<język> + rest`) i listę `alternate` (każdy dostępny język oraz `x-default` → `/pl…`).
 - Na adresie bez prefiksu Layout wstawia skrypt `is:inline` z listą dostępnych języków (bez danych użytkownika).
 - 18 stron przestaje podawać `lang="pl"`.
@@ -194,9 +196,10 @@ Prefiks języka w adresie, polski alias bez prefiksu z przeniesieniem, `lang`, `
 
 **Contract**:
 
-- `localizedPath(language, path)`: `("pl", "/maze") → "/pl/maze"`, `("en", "/") → "/en/"`.
+- `localizedPath(language, path)`: `("pl", "/maze") → "/pl/maze"`, `("pl", "/") → "/pl/"`, `("en", "/") → "/en/"`. Strona główna zawsze ze slashem na końcu: siedem asercji `toHaveURL(/\/$/)` (`catalog.spec.ts:68,90,106,229,267,612`, `how-it-works.spec.ts:41`) przechodzi tylko z `/pl/`.
 - `CARD_KINDS[].href` zostaje bez prefiksu.
 - `card-summary` dostaje język parametrem, a `card-summary.test.ts` oczekuje `/pl/maze` i podobnych.
+- Jedyna oczekiwana zmiana e2e: `how-it-works.spec.ts:163` (`toHaveAttribute("href", /^\/[a-z-]+$/)`) przechodzi na `/^\/pl\/[a-z-]+$/`. `catalog.spec.ts:474-483` otwiera adresy z katalogu, więc `/pl/<karta>` musi dać prawdziwą stronę.
 - W Astro język pochodzi z `Astro.locals`, w React z `useLanguage()` (faza 3) albo z propsa. W tej fazie React dostaje `pl` stałą `DEFAULT_LANGUAGE` i przechodzi na hook w fazie 3.
 
 #### 4. Smoke
@@ -209,7 +212,7 @@ Prefiks języka w adresie, polski alias bez prefiksu z przeniesieniem, `lang`, `
 
 - `/pl/` i `/pl/maze` dają 200 z polskim zdaniem i `lang="pl"`;
 - `/en/maze` daje 200 z `lang="en-GB"`, bo smoke nie biegnie na hoście produkcji;
-- `/xx/maze` daje 404;
+- `/xx/maze` daje 404 ze stroną z treścią (nie pustą odpowiedź);
 - `/maze` ma `rel="canonical"` na `/pl/maze`.
 
 Linki katalogu (`a[data-card-title]`) prowadzą teraz do `/pl/…` i dalej muszą dać „i wydrukuj”.
@@ -221,7 +224,7 @@ Linki katalogu (`a[data-card-title]`) prowadzą teraz do `/pl/…` i dalej musz�
 - `npm test` przechodzi z testami `language-route`, `language-head`, `paths` i zaktualizowanym `card-summary.test.ts`
 - `npx astro check`, `npm run lint`, `npm run depcruise` i `npm run build` przechodzą
 - `npm run smoke` przechodzi na lokalnym `npm run preview` (nowe i stare przypadki)
-- Pełne e2e Chromium przechodzi bez zmian oczekiwanych adresów i tekstów
+- Pełne e2e Chromium przechodzi z jedną wymienioną zmianą (`how-it-works.spec.ts:163`), bez innych zmian oczekiwanych adresów i tekstów
 
 #### Manual Verification:
 
@@ -256,9 +259,11 @@ Rodzic przełącza język obok rogu profilu, a stopka, „Wszystkie karty” i n
 
 **Contract**:
 
-- Grupa linków (`<nav aria-label>` z `language.switchLabel`). Bieżący język ma `aria-current="true"`. Kliknięcie robi `writeLanguageChoice`, potem idzie pod `localizedPath(nowy, ścieżka bez prefiksu)` z zachowaniem zapytania.
-- Lista z `availableLanguages(location.hostname)`. Przy jednym dostępnym języku (produkcja) przełącznika nie ma.
-- Stoi w tym samym wierszu co przycisk rogu profilu (dziś `absolute top-4 right-4`, `ProfileCorner.tsx:332`), `print:hidden`, cel dotyku co najmniej 44 px.
+- Jeden przycisk-link 44 × 44 px z kodem drugiego języka („EN” na `/pl/…`, „PL” na `/en/…`) i nazwą dostępną w tamtym języku („English”, „Polski”, `lang` na elemencie). Przy trzecim języku (S-73) staje się małą listą; to nie jest zakres F-04.
+- Kliknięcie robi `writeLanguageChoice`, potem idzie pod `localizedPath(drugi, ścieżka bez prefiksu)` z zachowaniem zapytania.
+- Drugi język z `availableLanguages(location.hostname)`. Przy jednym dostępnym języku (produkcja) przycisku nie ma.
+- Stoi na lewo od przycisku rogu profilu w jednym wierszu. Dziś róg to goły przycisk `absolute top-4 right-4 … sm:pointer-fine:fixed` (`ProfileCorner.tsx:325-337`) w kolumnie flex `CardPage.tsx:164-177`. Klasy pozycji (`absolute`, `top-4`, `right-4`, `z-40`, `sm:pointer-fine:fixed`, `print:hidden`) przechodzą na wspólny wiersz z `items-start`, żeby róg nie rozciągał się w pionie. Róg z najdłuższym imieniem (`max-w-48`) przesuwa się wtedy o 52 px w lewo i na 360 px nie wchodzi na „Wszystkie karty” (x 16–72).
+- Muszą zostać zielone bez zmian: `phone-layout.spec.ts` (nachodzenie na Generuj i Drukuj, :362-374 nagłówek, :376-391 „Wszystkie karty”, :336-351 wysokość rogu 44–48 px na dotyku) oraz `catalog.spec.ts:441-451` i `:636-649`.
 - Na „Jak to działa” (bez rogu) stoi w tym samym miejscu jako wyspa.
 - Klasy przez `cn()`, kolory tylko z tokenów ról.
 
@@ -286,7 +291,7 @@ Rodzic przełącza język obok rogu profilu, a stopka, „Wszystkie karty” i n
 - przełącznik z `/pl/maze` przenosi na `/en/maze` i stopka jest po angielsku;
 - po powrocie na `/maze` strona przenosi na `/en/maze`, a po wyborze „Polski” `/maze` zostaje;
 - zablokowany `localStorage` nie psuje strony;
-- przełącznik i róg profilu nie nachodzą na siebie ani na przycisk „Wszystkie karty” na `phone-360` i `pixel-7`;
+- przycisk języka i róg profilu z najdłuższym imieniem nie nachodzą na siebie ani na przycisk „Wszystkie karty” na `phone-360` i `pixel-7`;
 - przełącznik nie drukuje się (`emulateMedia print`).
 
 ### Success Criteria:
@@ -499,7 +504,7 @@ Rewrite w middleware to jedno dodatkowe dopasowanie ścieżki na żądanie. Skry
 - [ ] 2.1 `npm test` przechodzi z testami `language-route`, `language-head`, `paths` i zaktualizowanym `card-summary.test.ts`
 - [ ] 2.2 `npx astro check`, `npm run lint`, `npm run depcruise` i `npm run build` przechodzą
 - [ ] 2.3 `npm run smoke` przechodzi na lokalnym `npm run preview` (nowe i stare przypadki)
-- [ ] 2.4 Pełne e2e Chromium przechodzi bez zmian oczekiwanych adresów i tekstów
+- [ ] 2.4 Pełne e2e Chromium przechodzi z jedną wymienioną zmianą (`how-it-works.spec.ts:163`), bez innych zmian oczekiwanych adresów i tekstów
 
 #### Manual
 
