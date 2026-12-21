@@ -360,7 +360,7 @@ Rodzic przełącza język obok rogu profilu, a stopka, „Wszystkie karty” i n
 #### Automated Verification:
 
 - `npm test` przechodzi, w tym `speech-voice.test.ts` z przypadkami `pl` i `en`
-- `play-speaker.spec.ts` przechodzi na projektach Chromium, z nowym przypadkiem językowym
+- `play-speaker.spec.ts` przechodzi na projekcie `chromium` (spec pomija pozostałe), z nowym przypadkiem językowym
 - `npx astro check`, `npm run lint` i `npm run depcruise` przechodzą
 
 #### Manual Verification:
@@ -411,9 +411,17 @@ Reguła „polski głos” staje się regułą języka polecenia, zasady wersji 
 
 **Intent**: Wiersz „Głośnik” mówi o głosie języka polecenia i `pickVoice`. Pojęcia F-04 dodane w planowaniu dostają nazwy z kodu, jakie faktycznie powstały.
 
-**Contract**: Wiersz „Głośnik” i sekcja „Wersje językowe” zgodne z kodem.
+**Contract**: Wiersz „Głośnik” i sekcja „Wersje językowe” zgodne z kodem. „Głośnik”: głos języka polecenia przez `pickVoice`, kolejność: najpierw z urządzenia, potem w puli region tagu (en-GB przed innymi en-*), potem kobiecy, potem pierwszy z listy (decyzja 2026-12-21); nazwa dostępna przycisku idzie za językiem strony.
 
-#### 4. Regresja
+#### 4. Pozostałe dokumenty z regułą polskiego głosu
+
+**File**: `context/foundation/test-plan.md` (ryzyko 25, ok. :63), `context/foundation/roadmap.md` (ok. :77), `.github/PULL_REQUEST_TEMPLATE/release.md` (linia głośnika)
+
+**Intent**: Żaden dokument w mocy nie opisuje starej reguły „tylko polski głos” ani `pickPolishVoice`.
+
+**Contract**: Test-plan i roadmapa mówią o głosie języka polecenia i `pickVoice`. Lista wydania sprawdza głośnik także na `/en/sudoku` (polski głos czyta polskie polecenie).
+
+#### 5. Regresja
 
 **Intent**: Dowód, że polski działa bez zmian.
 
@@ -423,7 +431,7 @@ Reguła „polski głos” staje się regułą języka polecenia, zasady wersji 
 
 #### Automated Verification:
 
-- Grep `polsk` w `AGENTS.md`, `prd-index.md` i wierszu „Głośnik” słownika nie znajduje reguły „polskiego głosu”
+- Grep `polsk` i `pickPolishVoice` w `AGENTS.md`, `prd-index.md`, `prd.md`, `test-plan.md`, `roadmap.md` i wierszu „Głośnik” słownika nie znajduje reguły „polskiego głosu”
 - Pełny job `ci` lokalnie: `npm run lint`, `npm run depcruise`, `npm test`, `npx astro check`, `npm run build`
 - `npm run smoke` i pełne e2e Chromium przechodzą
 
@@ -530,9 +538,9 @@ Rewrite w middleware to jedno dodatkowe dopasowanie ścieżki na żądanie. Skry
 
 #### Automated
 
-- [x] 4.1 `npm test` przechodzi, w tym `speech-voice.test.ts` z przypadkami `pl` i `en`
-- [x] 4.2 `play-speaker.spec.ts` przechodzi na projektach Chromium, z nowym przypadkiem językowym
-- [x] 4.3 `npx astro check`, `npm run lint` i `npm run depcruise` przechodzą
+- [x] 4.1 `npm test` przechodzi, w tym `speech-voice.test.ts` z przypadkami `pl` i `en` — 37d21528
+- [x] 4.2 `play-speaker.spec.ts` przechodzi na projekcie `chromium` (spec pomija pozostałe), z nowym przypadkiem językowym — 37d21528
+- [x] 4.3 `npx astro check`, `npm run lint` i `npm run depcruise` przechodzą — 37d21528
 
 #### Manual
 
@@ -542,7 +550,7 @@ Rewrite w middleware to jedno dodatkowe dopasowanie ścieżki na żądanie. Skry
 
 #### Automated
 
-- [ ] 5.1 Grep `polsk` w `AGENTS.md`, `prd-index.md` i wierszu „Głośnik” słownika nie znajduje reguły „polskiego głosu”
+- [ ] 5.1 Grep `polsk` i `pickPolishVoice` w `AGENTS.md`, `prd-index.md`, `prd.md`, `test-plan.md`, `roadmap.md` i wierszu „Głośnik” słownika nie znajduje reguły „polskiego głosu”
 - [ ] 5.2 Pełny job `ci` lokalnie: `npm run lint`, `npm run depcruise`, `npm test`, `npx astro check`, `npm run build`
 - [ ] 5.3 `npm run smoke` i pełne e2e Chromium przechodzą
 

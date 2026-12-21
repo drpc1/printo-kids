@@ -33,6 +33,12 @@ void describe("pickVoice for Polish", () => {
     assert.equal(pickVoice([paulina, zosia], "pl"), paulina);
   });
 
+  void test("Polish has no region, so a voice tagged only pl does not beat a pl-PL woman's voice", () => {
+    const adam = voice("Adam", "pl", true);
+    const paulina = voice("Microsoft Paulina - Polish (Poland)", "pl-PL", true);
+    assert.equal(pickVoice([adam, paulina], "pl"), paulina);
+  });
+
   void test("a woman's voice wins: Paulina over Adam, who comes first on Windows", () => {
     const adam = voice("Microsoft Adam - Polish (Poland)", "pl-PL", true);
     const paulina = voice("Microsoft Paulina - Polish (Poland)", "pl-PL", true);

@@ -15,3 +15,10 @@
 - **F4, faza 4:** dopisane do kontraktu fazy 4: na `/en/…` e2e szuka głośnika po `t("en", "play.readInstruction")`.
 - **F4, faza 5:** w słowniku, w wierszu „Głośnik”: nazwa dostępna przycisku idzie za językiem strony, a głos za językiem polecenia.
 - **F5, faza 5:** w słowniku, w wierszu „Przełącznik języka”: to przycisk-link (`<a>`), a nazwa dostępna zaczyna się od kodu („EN English”).
+
+## Z przeglądu fazy 4 (`reviews/impl-review-phase-4.md`)
+
+- **F1, faza 5:** kolejność głosu zapisać w słowniku („Głośnik”) i w BL PRD: urządzenie, potem region tagu (en-GB przed innymi en-*), potem kobiecy, potem pierwszy z listy.
+- **F2, faza 5:** dopisane do planu: `test-plan.md` (ryzyko 25), `roadmap.md`, wiersze `prd.md`, linia głośnika w liście wydania (`/en/sudoku`); sprawdzenie 5.1 rozszerzone.
+- **F4, S-72:** `speech-mock.ts` rozpoznaje głośnik tylko po polskiej nazwie (`TOOL_SELECTOR`, `expectSpeakerClear`). Przed specami układu na `/en/` dodać `data-speaker` w `PlaySpeakButton` i selektor po nim.
+- **F6, S-72:** `language: "pl"` stoi obok polskiej stałej w 10 komponentach `*Play.tsx`. Przy tłumaczeniu poleceń jedno źródło `{ text, language }`. Przy okazji: `?? language` w `pickVoice` nigdy nie działa i powtarza `tagOf` z `t.ts`; tag „en-Latn-GB” przegrałby z „en-GB”.
