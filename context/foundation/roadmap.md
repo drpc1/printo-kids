@@ -47,7 +47,7 @@ Rodzic przedszkolaka wyczerpał darmowe karty o właściwej skali trudności, a 
 
 | ID   | Change ID                    | Outcome (user can …)                                                                                                                    | Prerequisites | PRD refs     | Status   |
 | ---- | ---------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- | ------------- | ------------ | -------- |
-| F-04 | i18n-foundation              | (foundation) Aplikacja ma wybór języka, osobne adresy, strukturę tłumaczeń z czerwonym testem kompletności i zapisane decyzje o języku  | —             | MS-01        | ready    |
+| F-04 | i18n-foundation              | (foundation) Aplikacja ma wybór języka, osobne adresy, strukturę tłumaczeń z czerwonym testem kompletności i zapisane decyzje o języku  | —             | MS-01        | planning |
 | S-72 | english-version              | Rodzic przełącza aplikację na angielski i drukuje każdy rodzaj karty po angielsku; głośnik czyta po angielsku                           | F-04          | MS-02        | proposed |
 | S-73 | german-version               | Rodzic używa aplikacji i drukuje karty po niemiecku                                                                                     | S-72          | MS-02        | proposed |
 | S-74 | spanish-version              | Rodzic używa aplikacji i drukuje karty po hiszpańsku                                                                                    | S-72          | MS-02        | blocked  |
@@ -96,7 +96,7 @@ Foundations below assume these are present and do NOT re-scaffold them.
   - Adresy: osobne ścieżki per język (np. `/en/`) czy jeden adres z przełączaniem; skąd pierwszy wybór (język przeglądarki czy rodzic). — Owner: user. Block: no (rozstrzyga plan zmiany).
   - Czy nazwy postaci się tłumaczy. — Owner: user. Block: no.
 - **Risk:** Najwięcej ukrytej pracy w kamieniu: wyciągnięcie polskich tekstów z całej aplikacji do struktury tłumaczeń. Plan musi ograniczyć fundament do mechanizmu, testu kompletności i jednego wycinka aplikacji; reszta tekstów przechodzi razem z pierwszym językiem, który ich potrzebuje (S-72), żeby fundament nie stał się „warstwą skończoną z góry”. Jakość: druk A4 i testy e2e polskiej wersji muszą zostać zielone.
-- **Status:** ready
+- **Status:** planning
 
 ## Slices
 
