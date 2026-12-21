@@ -119,4 +119,15 @@ void describe("generateMathCrosswordCard", () => {
     }
     assert.deepEqual([...seen].sort(), ["+", ":", "·", "−"].sort());
   });
+
+  void test("level 5 gives a card where every attempt's best layout cannot be filled", () => {
+    // Most times-table layouts (factors 2-10, results up to 30) have no filling. These seeds ran out of attempts
+    // (null, so no card on the page) while the generator filled only the best layout of each attempt.
+    const level = MATH_CROSSWORD_LEVELS[4];
+    for (const seed of [53, 69, 109, 166, 174]) {
+      const card = generateMathCrosswordCard(mulberry32(seed), null, level);
+      assert.ok(card, `poziom5 seed ${seed}`);
+      assert.deepEqual(mathCrosswordProblems(card, level), []);
+    }
+  });
 });

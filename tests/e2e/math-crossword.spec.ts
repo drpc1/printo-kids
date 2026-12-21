@@ -83,6 +83,8 @@ test("every level draws a crossword inside the 10 mm margin of the A4 page", asy
 
   for (const level of LEVELS) {
     await choose(page, level);
+    // A level that runs out of attempts takes the sheet away (`CardExhausted`): say so instead of counting 0 frames.
+    await expect(sheet, `${level.option}: no card drawn`).toBeVisible();
     const frames = await sheet.locator("g[data-frames] > rect").evaluateAll((rects) =>
       rects.map((rect) => ({
         x: Number(rect.getAttribute("x")),

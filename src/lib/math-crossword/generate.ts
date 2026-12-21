@@ -20,6 +20,12 @@ export const MAX_ATTEMPTS = 20;
 const LAYOUT_TRIES = 60;
 /** How many times the numbers are drawn for one shape before the shape is given up. */
 const FILL_TRIES = 5;
+/**
+ * How many of an attempt's shapes, best first, are filled before the attempt is given up. Most shapes of the times-table
+ * level (Poziom 5: factors 2-10, results up to 30) cannot be filled at all, so the next best shape is tried instead of
+ * drawing all of them again.
+ */
+const LAYOUT_FILLS = 10;
 /** Steps of the backtracking that writes the numbers; past it the shape is given up. */
 const FILL_BUDGET = 800;
 /** How many shuffles of the numbers are tried when choosing the empty ones; the one with the most empty wins. */
@@ -339,19 +345,13 @@ function fillRatio(layout: Layout, level: MathCrosswordLevel): number {
   return Math.min(layout.cols / level.cols, layout.rows / level.rows);
 }
 
-/** The best of several layouts: most equations first, then the fullest frame. */
-function bestLayout(level: MathCrosswordLevel, random: () => number): Layout {
-  let best = layOut(level, random);
-  for (let i = 1; i < LAYOUT_TRIES; i += 1) {
-    const layout = layOut(level, random);
-    if (
-      layout.equations.length > best.equations.length ||
-      (layout.equations.length === best.equations.length && fillRatio(layout, level) > fillRatio(best, level))
-    ) {
-      best = layout;
-    }
-  }
-  return best;
+/**
+ * Several layouts, best first: most equations, then the fullest frame. Ties keep the order they were drawn in, so the
+ * first one is the layout a single pick of the best would take.
+ */
+function rankedLayouts(level: MathCrosswordLevel, random: () => number): Layout[] {
+  const layouts = Array.from({ length: LAYOUT_TRIES }, () => layOut(level, random));
+  return layouts.sort((x, y) => y.equations.length - x.equations.length || fillRatio(y, level) - fillRatio(x, level));
 }
 
 /** A valid card of the level whose key differs from `previousKey`, or null after MAX_ATTEMPTS draws. */
@@ -361,10 +361,14 @@ export function generateMathCrosswordCard(
   level: MathCrosswordLevel,
 ): MathCrosswordCard | null {
   for (let attempt = 0; attempt < MAX_ATTEMPTS; attempt += 1) {
-    const layout = bestLayout(level, random);
-    if (layout.equations.length < level.equations - EQUATION_TOLERANCE) continue;
-    for (let tries = 0; tries < FILL_TRIES; tries += 1) {
-      const filling = fill(layout, level, random);
+    const layouts = rankedLayouts(level, random)
+      .filter((layout) => layout.equations.length >= level.equations - EQUATION_TOLERANCE)
+      .slice(0, LAYOUT_FILLS);
+    for (const layout of layouts) {
+      let filling: Filling | null = null;
+      for (let tries = 0; tries < FILL_TRIES && filling === null; tries += 1) {
+        filling = fill(layout, level, random);
+      }
       if (filling === null) continue;
       const { values, ops } = filling;
       const equations = layout.equations.map((equation, i) => ({ ...equation, op: ops[i] }));
