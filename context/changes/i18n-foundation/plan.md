@@ -277,6 +277,7 @@ Rodzic przełącza język obok rogu profilu, a stopka, „Wszystkie karty” i n
 
 - Stopka i `title`/`aria-label` przycisku „Wszystkie karty” biorą `t(Astro.locals.language, …)`.
 - `PlaySpeakButton` bierze `t(useLanguage(), "play.readInstruction")`.
+- `ProfileCorner` podaje `profileCardGroups` język z `useLanguage()` zamiast `DEFAULT_LANGUAGE` (faza 2), żeby linki podsumowania profilu na `/en/…` prowadziły na `/en/…`.
 - Nagłówek strony „Jak to działa” zostaje polski do S-72; współdzieli napis ze stopką, więc w S-72 przejdzie na ten sam klucz.
 
 #### 4. E2E wersji językowych
@@ -291,6 +292,7 @@ Rodzic przełącza język obok rogu profilu, a stopka, „Wszystkie karty” i n
 - przełącznik z `/pl/maze` przenosi na `/en/maze` i stopka jest po angielsku;
 - po powrocie na `/maze` strona przenosi na `/en/maze`, a po wyborze „Polski” `/maze` zostaje;
 - zablokowany `localStorage` nie psuje strony;
+- link podsumowania profilu na `/en/` zaczyna się od `/en/`;
 - przycisk języka i róg profilu z najdłuższym imieniem nie nachodzą na siebie ani na przycisk „Wszystkie karty” na `phone-360` i `pixel-7`;
 - przełącznik nie drukuje się (`emulateMedia print`).
 
@@ -501,15 +503,15 @@ Rewrite w middleware to jedno dodatkowe dopasowanie ścieżki na żądanie. Skry
 
 #### Automated
 
-- [x] 2.1 `npm test` przechodzi z testami `language-route`, `language-head`, `paths` i zaktualizowanym `card-summary.test.ts`
-- [x] 2.2 `npx astro check`, `npm run lint`, `npm run depcruise` i `npm run build` przechodzą
-- [x] 2.3 `npm run smoke` przechodzi na lokalnym `npm run preview` (nowe i stare przypadki)
-- [x] 2.4 Pełne e2e Chromium przechodzi z jedną wymienioną zmianą (`how-it-works.spec.ts:163`), bez innych zmian oczekiwanych adresów i tekstów
+- [x] 2.1 `npm test` przechodzi z testami `language-route`, `language-head`, `paths` i zaktualizowanym `card-summary.test.ts` — 28c7e586
+- [x] 2.2 `npx astro check`, `npm run lint`, `npm run depcruise` i `npm run build` przechodzą — 28c7e586
+- [x] 2.3 `npm run smoke` przechodzi na lokalnym `npm run preview` (nowe i stare przypadki) — 28c7e586
+- [x] 2.4 Pełne e2e Chromium przechodzi z jedną wymienioną zmianą (`how-it-works.spec.ts:163`), bez innych zmian oczekiwanych adresów i tekstów — 28c7e586
 
 #### Manual
 
-- [x] 2.5 Na lokalnym podglądzie `/en/maze` pokazuje kartę z `lang="en-GB"`, a w źródle strony są `hreflang` `pl`, `en` i `x-default`
-- [x] 2.6 Po wpisaniu `en` do `printo-kids:language` adres `/maze` od razu przenosi na `/en/maze`, a `/pl/maze` zostaje po polsku
+- [x] 2.5 Na lokalnym podglądzie `/en/maze` pokazuje kartę z `lang="en-GB"`, a w źródle strony są `hreflang` `pl`, `en` i `x-default` — 28c7e586
+- [x] 2.6 Po wpisaniu `en` do `printo-kids:language` adres `/maze` od razu przenosi na `/en/maze`, a `/pl/maze` zostaje po polsku — 28c7e586
 
 ### Phase 3: Przełącznik i wycinek dowodowy
 
