@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, test } from "node:test";
 import { PRODUCTION_HOSTNAME } from "../lib/production-host.ts";
-import { availableLanguages, DEFAULT_LANGUAGE, isLanguageId, LANGUAGES } from "./languages.ts";
+import { availableLanguages, DEFAULT_LANGUAGE, isLanguageId, languageOfTag, LANGUAGES } from "./languages.ts";
 
 void describe("LANGUAGES", () => {
   void test("ids, tags and hreflang values are unique", () => {
@@ -57,6 +57,24 @@ void describe("availableLanguages", () => {
         ["pl", "en"],
         hostname,
       );
+    }
+  });
+});
+
+void describe("languageOfTag", () => {
+  void test("the tag of every language of the registry reads as its id", () => {
+    for (const language of LANGUAGES) assert.equal(languageOfTag(language.tag), language.id, language.tag);
+    assert.equal(languageOfTag("en-GB"), "en");
+  });
+
+  void test("a tag in another case reads as the same language", () => {
+    assert.equal(languageOfTag("EN-gb"), "en");
+    assert.equal(languageOfTag("PL"), "pl");
+  });
+
+  void test("an unknown tag, another English tag and no tag read as the default language", () => {
+    for (const tag of ["de", "en", "en-US", "", "x"]) {
+      assert.equal(languageOfTag(tag), DEFAULT_LANGUAGE, tag);
     }
   });
 });

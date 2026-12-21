@@ -30,3 +30,10 @@ export function availableLanguages(hostname: string): readonly Language[] {
   if (hostname !== PRODUCTION_HOSTNAME) return LANGUAGES;
   return LANGUAGES.filter((language) => language.inProduction);
 }
+
+// The language of a `<html lang>` tag ("en-GB" → "en"); tags compare without case, as BCP 47 says. An unknown tag
+// (or none) is the default language.
+export function languageOfTag(tag: string): LanguageId {
+  const wanted = tag.toLowerCase();
+  return LANGUAGES.find((language) => language.tag.toLowerCase() === wanted)?.id ?? DEFAULT_LANGUAGE;
+}

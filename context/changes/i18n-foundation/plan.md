@@ -517,14 +517,14 @@ Rewrite w middleware to jedno dodatkowe dopasowanie ścieżki na żądanie. Skry
 
 #### Automated
 
-- [ ] 3.1 `npm test`, `npx astro check`, `npm run lint`, `npm run depcruise` i `npm run build` przechodzą
-- [ ] 3.2 Nowy `language.spec.ts` przechodzi na wszystkich projektach Chromium
-- [ ] 3.3 Pełne e2e Chromium przechodzi; spec telefonów bez zmian oczekiwań
+- [x] 3.1 `npm test`, `npx astro check`, `npm run lint`, `npm run depcruise` i `npm run build` przechodzą
+- [x] 3.2 Nowy `language.spec.ts` przechodzi na wszystkich projektach Chromium
+- [x] 3.3 Pełne e2e Chromium przechodzi; spec telefonów bez zmian oczekiwań
 
 #### Manual
 
-- [ ] 3.4 Na telefonie (360 px) przełącznik obok rogu profilu da się stuknąć i nie zasłania Generuj ani Drukuj
-- [ ] 3.5 Na `/en/maze` stopka i podpowiedź „Wszystkie karty” są po angielsku, a reszta po polsku zgodnie z zakresem F-04
+- [x] 3.4 Na telefonie (360 px) przełącznik obok rogu profilu da się stuknąć i nie zasłania Generuj ani Drukuj
+- [x] 3.5 Na `/en/maze` stopka i podpowiedź „Wszystkie karty” są po angielsku, a reszta po polsku zgodnie z zakresem F-04
 
 ### Phase 4: Język głosu głośnika
 

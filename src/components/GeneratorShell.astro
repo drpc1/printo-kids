@@ -1,6 +1,7 @@
 ---
 import SiteFooter from "@/components/SiteFooter.astro";
 import { localizedPath } from "@/i18n/paths";
+import { t } from "@/i18n/t";
 
 interface Props {
   heading: string;
@@ -9,6 +10,7 @@ interface Props {
 
 const { heading, description } = Astro.props;
 const { language } = Astro.locals;
+const allCards = t(language, "nav.allCards");
 ---
 
 <main
@@ -17,8 +19,8 @@ const { language } = Astro.locals;
 >
   <a
     href={localizedPath(language, "/")}
-    title="Wszystkie karty"
-    aria-label="Wszystkie karty"
+    title={allCards}
+    aria-label={allCards}
     class="text-muted-foreground hover:bg-accent hover:text-accent-foreground focus-visible:border-ring focus-visible:ring-ring/50 absolute top-4 left-4 z-40 inline-flex size-14 items-center justify-center rounded-md outline-none focus-visible:ring-[3px] print:hidden sm:pointer-fine:fixed"
   >
     <svg

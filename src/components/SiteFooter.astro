@@ -1,5 +1,6 @@
 ---
 import { localizedPath } from "@/i18n/paths";
+import { t } from "@/i18n/t";
 
 // Anonymous Google Form outside the app: the parent fills it in voluntarily, nothing from the device is sent (GitHub 292).
 const FEEDBACK_FORM_URL = "https://forms.gle/cgw7HiNhspN73CPV8";
@@ -10,9 +11,10 @@ const { language } = Astro.locals;
 
 <footer class="flex w-full flex-wrap justify-center gap-x-2 pt-4 print:hidden">
   <a href={localizedPath(language, "/how-it-works")} class:list={linkClass}>
-    Jak to działa
+    {t(language, "footer.howItWorks")}
   </a>
   <a href={FEEDBACK_FORM_URL} target="_blank" rel="noopener noreferrer" class:list={linkClass}>
-    Podziel się opinią<span class="sr-only"> (otwiera się w nowej karcie)</span>
+    {t(language, "footer.feedback")}
+    <span class="sr-only">{` ${t(language, "footer.opensInNewTab")}`}</span>
   </a>
 </footer>

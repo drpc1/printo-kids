@@ -2,6 +2,7 @@
 import Layout from "@/layouts/Layout.astro";
 import { localizedPath } from "@/i18n/paths";
 import HowItWorksRow from "@/components/HowItWorksRow.astro";
+import { LanguageSwitch } from "@/components/LanguageSwitch";
 import { ON_SCREEN_SWITCH, ON_SCREEN_TAG, cardsInCatalogOrder, cardsOnScreen } from "@/lib/cards";
 import { cardLevelGroups } from "@/lib/card-levels";
 
@@ -62,6 +63,10 @@ const goodToKnowRows = [
 
 <Layout title="PrintoKids - Jak to działa">
   <main class="min-h-dvh bg-background px-6 py-12 text-foreground">
+    {/* The page has no profile corner: the language switch stands alone where the corner row stands. */}
+    <div class="absolute top-4 right-4 z-40 print:hidden sm:pointer-fine:fixed">
+      <LanguageSwitch client:only="react" />
+    </div>
     <div class="mx-auto flex w-full max-w-2xl flex-col gap-8">
       <a
         href={localizedPath(language, "/")}
