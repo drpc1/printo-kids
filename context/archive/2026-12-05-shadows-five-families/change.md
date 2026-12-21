@@ -1,10 +1,10 @@
 ---
 change_id: shadows-five-families
 title: Cienie: pięć nowych rodzin z arkuszy Gemini
-status: impl_reviewed
+status: archived
 created: 2026-12-05
-updated: 2026-12-05
-archived_at: null
+updated: 2026-12-21
+archived_at: 2026-12-21T08:12:03Z
 ---
 
 ## Notes
