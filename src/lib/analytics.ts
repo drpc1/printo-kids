@@ -1,4 +1,4 @@
-const PRODUCTION_HOSTNAME = "printo-kids.printokids.workers.dev";
+import { PRODUCTION_HOSTNAME } from "./production-host.ts";
 
 // Public by design: Cloudflare Web Analytics embeds this token in every page it counts.
 const BEACON_TOKEN = "7699341d37474a38b7d4585e3fb50ab8";

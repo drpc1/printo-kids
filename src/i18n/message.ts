@@ -1,0 +1,49 @@
+// One text of a dictionary: a plain string, or plural forms chosen by Intl.PluralRules of the language tag.
+// "other" is required because every language has it; the test of completeness requires the rest per tag.
+export type PluralForms = Readonly<Partial<Record<Intl.LDMLPluralRule, string>>> & { readonly other: string };
+
+export type Message = string | PluralForms;
+
+export type Dictionary = Readonly<Record<string, Message>>;
+
+// A plural message picks its form by the parameter "count".
+export type MessageParams = Readonly<Record<string, string | number>>;
+
+const PARAM = /\{(\w+)\}/g;
+
+const pluralRules = new Map<string, Intl.PluralRules>();
+
+function pluralRulesFor(tag: string): Intl.PluralRules {
+  let rules = pluralRules.get(tag);
+  if (rules === undefined) {
+    rules = new Intl.PluralRules(tag);
+    pluralRules.set(tag, rules);
+  }
+  return rules;
+}
+
+export function pluralCategories(tag: string): readonly Intl.LDMLPluralRule[] {
+  return pluralRulesFor(tag).resolvedOptions().pluralCategories;
+}
+
+export function messageForms(message: Message): readonly string[] {
+  return typeof message === "string" ? [message] : Object.values(message);
+}
+
+export function messageParams(text: string): ReadonlySet<string> {
+  return new Set(Array.from(text.matchAll(PARAM), (match) => match[1]));
+}
+
+export function formatMessage(tag: string, message: Message, params: MessageParams = {}): string {
+  const text = typeof message === "string" ? message : pluralForm(tag, message, params);
+  return text.replace(PARAM, (_placeholder, name: string) => {
+    if (!Object.hasOwn(params, name)) throw new Error(`Missing message parameter {${name}}`);
+    return String(params[name]);
+  });
+}
+
+function pluralForm(tag: string, forms: PluralForms, params: MessageParams): string {
+  const count = params.count;
+  if (typeof count !== "number") throw new Error("A plural message needs a numeric parameter {count}");
+  return forms[pluralRulesFor(tag).select(count)] ?? forms.other;
+}
