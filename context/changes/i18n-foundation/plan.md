@@ -530,9 +530,9 @@ Rewrite w middleware to jedno dodatkowe dopasowanie ścieżki na żądanie. Skry
 
 #### Automated
 
-- [ ] 4.1 `npm test` przechodzi, w tym `speech-voice.test.ts` z przypadkami `pl` i `en`
-- [ ] 4.2 `play-speaker.spec.ts` przechodzi na projektach Chromium, z nowym przypadkiem językowym
-- [ ] 4.3 `npx astro check`, `npm run lint` i `npm run depcruise` przechodzą
+- [x] 4.1 `npm test` przechodzi, w tym `speech-voice.test.ts` z przypadkami `pl` i `en`
+- [x] 4.2 `play-speaker.spec.ts` przechodzi na projektach Chromium, z nowym przypadkiem językowym
+- [x] 4.3 `npx astro check`, `npm run lint` i `npm run depcruise` przechodzą
 
 #### Manual
 

@@ -282,7 +282,11 @@ export function CodingPlay({
       }
       controls={palette}
       action={checkButton(cn(grouped && "play-wide:hidden"))}
-      speech={{ text: codingScreenInstruction(level, codingModeById(playCard.mode)), key: codingKey(playCard) }}
+      speech={{
+        text: codingScreenInstruction(level, codingModeById(playCard.mode)),
+        language: "pl",
+        key: codingKey(playCard),
+      }}
     />
   );
 }

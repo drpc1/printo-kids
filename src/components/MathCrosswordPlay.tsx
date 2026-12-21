@@ -152,7 +152,7 @@ export function MathCrosswordPlay({
           <Check aria-hidden className={cn("size-1/2")} />
         </RoundButton>
       }
-      speech={{ text: MATH_CROSSWORD_SHEET.instruction, key: cardKey }}
+      speech={{ text: MATH_CROSSWORD_SHEET.instruction, language: "pl", key: cardKey }}
     />
   );
 }

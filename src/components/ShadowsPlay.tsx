@@ -139,7 +139,7 @@ export function ShadowsPlay({
           <Check aria-hidden className={cn("size-1/2")} />
         </RoundButton>
       }
-      speech={{ text: SHADOWS_SHEET.instruction, key: shadowsCardKey(playCard) }}
+      speech={{ text: SHADOWS_SHEET.instruction, language: "pl", key: shadowsCardKey(playCard) }}
     />
   );
 }

@@ -122,7 +122,7 @@ export function OddOneOutPlay({
           <Check aria-hidden className={cn("size-1/2")} />
         </RoundButton>
       }
-      speech={{ text: ODD_ONE_OUT_SHEET.screenInstruction, key: playCard.key }}
+      speech={{ text: ODD_ONE_OUT_SHEET.screenInstruction, language: "pl", key: playCard.key }}
     />
   );
 }

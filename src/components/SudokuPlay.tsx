@@ -184,7 +184,7 @@ export function SudokuPlay({
           <Check aria-hidden className={cn("size-1/2")} />
         </RoundButton>
       }
-      speech={{ text: SUDOKU_SHEET.instructionText, key: playCard.key }}
+      speech={{ text: SUDOKU_SHEET.instructionText, language: "pl", key: playCard.key }}
     />
   );
 }

@@ -7,6 +7,7 @@ import { LeaveDialog } from "@/components/PlayLeaveDialog";
 import { Praise } from "@/components/PlayPraise";
 import { PlaySpeakButton } from "@/components/PlaySpeakButton";
 import { useInstructionSpeech } from "@/hooks/useInstructionSpeech";
+import { DEFAULT_LANGUAGE, type LanguageId } from "@/i18n/languages";
 import { cn } from "@/lib/utils";
 
 /** Keys the game handles itself; their browser default (scrolling, a button's click on Enter) never runs. */
@@ -89,11 +90,13 @@ export function PlayShell({
   action: ReactNode;
   /**
    * The card's instruction for the speaker (GitHub 683): a button beside the exit arrow reads `text` aloud on a tap and
-   * stops on a second one. It is there only while the browser has a Polish voice, and reads nothing by itself. The
-   * reading also stops when the leave dialog opens, on leaving, and when `key` (the card's key) or `text` changes, so a
-   * new card never goes on reading the old one; playing does not stop it. A card without `speech` has no button.
+   * stops on a second one. `language` is the language of `text`, not of the page: the voice is picked for it (until S-72
+   * every card passes "pl", so a Polish sentence on /en/… is read by a Polish voice). The button is there only while
+   * the browser has a voice of that language, and reads nothing by itself. The reading also stops when the leave dialog
+   * opens, on leaving, and when `key` (the card's key) or `text` changes, so a new card never goes on reading the old
+   * one; playing does not stop it. A card without `speech` has no button.
    */
-  speech?: { text: string; key: string };
+  speech?: { text: string; language: LanguageId; key: string };
 }) {
   const [confirmOpen, setConfirmOpen] = useState(false);
   const contentRef = useRef<HTMLDivElement>(null);
@@ -101,7 +104,7 @@ export function PlayShell({
   const tokenRef = useRef<string | null>(null);
   const inProgressRef = useRef(false);
   const onCloseRef = useRef(onClose);
-  const voice = useInstructionSpeech();
+  const voice = useInstructionSpeech(speech?.language ?? DEFAULT_LANGUAGE);
   const stopSpeaking = voice.stop;
   const speechText = speech?.text;
   const speechKey = speech?.key;

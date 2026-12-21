@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { pickPolishVoice } from "@/lib/play/speech-voice";
+import type { LanguageId } from "@/i18n/languages";
+import { pickVoice } from "@/lib/play/speech-voice";
 
 /** When the hook rereads the voice list after mounting: Chrome returns `[]` at first and Safari may never say it changed. */
 const VOICE_POLL_MS = [250, 500, 1000, 2000, 3000];
@@ -14,10 +15,10 @@ function synthesis(): SpeechSynthesis | null {
     : null;
 }
 
-/** The voice to read with; a browser whose voice list fails counts as one without a Polish voice. */
-function polishVoice(synth: SpeechSynthesis | null): SpeechSynthesisVoice | null {
+/** The voice to read `language` with; a browser whose voice list fails counts as one without a voice of it. */
+function voiceFor(synth: SpeechSynthesis | null, language: LanguageId): SpeechSynthesisVoice | null {
   try {
-    return pickPolishVoice(synth?.getVoices() ?? []);
+    return pickVoice(synth?.getVoices() ?? [], language);
   } catch {
     return null;
   }
@@ -38,28 +39,27 @@ function subscribeVoices(onChange: () => void): () => void {
   };
 }
 
-function hasPolishVoice(): boolean {
-  return polishVoice(synthesis()) !== null;
-}
-
 export interface InstructionSpeech {
-  /** The browser has a Polish voice; the speaker is only shown then. */
+  /** The browser has a voice of the instruction's language; the speaker is only shown then. */
   available: boolean;
   /** An instruction is being read. */
   speaking: boolean;
-  /** Reads `text` in the Polish voice. Call it straight from a tap handler: iOS drops speech started later. */
+  /** Reads `text` in that voice. Call it straight from a tap handler: iOS drops speech started later. */
   speak: (text: string) => void;
   /** Stops reading; does nothing when nothing is read. */
   stop: () => void;
 }
 
 /**
- * The speaker of a game view (GitHub 683): wraps `window.speechSynthesis`. It prefers a Polish voice on the device and
- * falls back to a Polish voice of the browser's service (`pickPolishVoice`); with none, `available` is false. It reads
- * only on `speak`, stops on `stop` and on unmount, and saves nothing.
+ * The speaker of a game view (GitHub 683): wraps `window.speechSynthesis`. `language` is the language of the instruction
+ * sentence, not of the page (until S-72 every instruction is Polish, also on /en/…). It prefers a voice of that language
+ * on the device and falls back to one of the browser's service (`pickVoice`); with none, `available` is false. It
+ * reads only on `speak`, stops on `stop` and on unmount, and saves nothing.
  */
-export function useInstructionSpeech(): InstructionSpeech {
-  const available = useSyncExternalStore(subscribeVoices, hasPolishVoice, () => false);
+export function useInstructionSpeech(language: LanguageId): InstructionSpeech {
+  // The snapshot asks for a voice of this language; a new one only when the language changes.
+  const hasVoice = useCallback((): boolean => voiceFor(synthesis(), language) !== null, [language]);
+  const available = useSyncExternalStore(subscribeVoices, hasVoice, () => false);
   const [speaking, setSpeaking] = useState(false);
   // The reference keeps the browser from collecting the utterance (and losing its `end`) while it is read.
   const utteranceRef = useRef<SpeechSynthesisUtterance | null>(null);
@@ -86,7 +86,7 @@ export function useInstructionSpeech(): InstructionSpeech {
   const speak = useCallback(
     (text: string): void => {
       const synth = synthesis();
-      const voice = polishVoice(synth);
+      const voice = voiceFor(synth, language);
       if (synth === null || voice === null) {
         return;
       }
@@ -113,7 +113,7 @@ export function useInstructionSpeech(): InstructionSpeech {
       setSpeaking(true);
       synth.speak(utterance);
     },
-    [finish],
+    [finish, language],
   );
 
   useEffect(() => stop, [stop]);

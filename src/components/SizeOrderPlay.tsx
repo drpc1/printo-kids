@@ -135,7 +135,7 @@ export function SizeOrderPlay({
           <Check aria-hidden className={cn("size-1/2")} />
         </RoundButton>
       }
-      speech={{ text: SIZE_ORDER_SHEET.screenInstruction, key: cardKey }}
+      speech={{ text: SIZE_ORDER_SHEET.screenInstruction, language: "pl", key: cardKey }}
     />
   );
 }
