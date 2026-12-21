@@ -64,7 +64,7 @@ const goodToKnowRows = [
 <Layout title="PrintoKids - Jak to działa">
   <main class="min-h-dvh bg-background px-6 py-12 text-foreground">
     {/* The page has no profile corner: the language switch stands alone where the corner row stands. */}
-    <div class="absolute top-4 right-4 z-40 print:hidden sm:pointer-fine:fixed">
+    <div class="absolute top-4 right-4 z-40 flex h-14 items-center print:hidden sm:pointer-fine:fixed">
       <LanguageSwitch client:only="react" />
     </div>
     <div class="mx-auto flex w-full max-w-2xl flex-col gap-8">
