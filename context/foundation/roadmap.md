@@ -7,310 +7,247 @@ updated: 2026-12-21
 prd_version: 9
 main_goal: quality
 top_blocker: decisions
-milestone_id: first-card-on-screen
-milestone_seq: 8
-milestone_status: closed
+milestone_id: languages-recordings-and-cards
+milestone_seq: 9
+milestone_status: open
 ---
 
 # Roadmap: PrintoKids
 
-> Derived from `context/foundation/prd.md` (v7: US-43, FR-053, Business Logic „Karty na ekranie”, Open Questions 23–26; v8: US-44–US-48, FR-054–FR-059; v9: US-49–US-52, FR-060–FR-063, Open Questions 29–32) + framing i makieta `context/changes/interactive-cards-sudoku/` + codebase baseline.
+> Derived from opis użytkowniczki i kamień M-9 na GitHubie (issues #697–#705) + codebase baseline; PRD v9 bez zmian, nowe US i FR powstają w zmianach.
 > Edit-in-place; the next milestone continues this file. Archive only when an independent roadmap replaces it.
 > Slices below are listed in dependency order. The "At a glance" table is the index.
 
 ## Milestone
 
-**M-8: Pierwsza karta rozwiązywana na ekranie (sudoku)** — Status: closed
+**M-9: Wersje językowe, nagrane polecenia, „Jak poszło” i dwie karty** — Status: open
 
-- **Intent:** Przedszkolak, który nie czyta, rozwiązuje sam sudoku na telefonie, tablecie albo komputerze rodzica: wstawia kształty stuknięciem zamiast rysowania, sprawdza planszę przyciskiem ✓, a karta bez słów przejmuje sprawdzanie, które dziś robi rodzic. Druk zostaje bez zmian. Kamień sprawdza zasady wspólne dla kolejnych kart na ekranie, zanim wejdzie druga karta.
-- **Source materials:** `context/foundation/prd.md` (v7); framing `context/changes/interactive-cards-sudoku/frame.md` i makieta `/mockup-sudoku.html` (strona tymczasowa, usunięta 2026-12-15; skrypt `mockup.mts` zostaje w folderze zmiany).
-- **Done when:** every S-NN below is `done`. Sekcje „Po tym kamieniu” i „Parked” nie wliczają się.
-- **Scope anchors:** US-43–US-52, FR-053–FR-063; Business Logic „Karty na ekranie”; PRD Open Questions 23–25 (rozstrzyga test makiety z dzieckiem). Dziedziczone bez zmian: US-12, US-13, US-14, US-21, US-22, FR-021–FR-023.
+- **Intent:** Rodzic używa PrintoKids w pięciu językach (PL, EN, DE, ES, PT; francuski w tym samym kamieniu): interfejs, karty z tym, co drukuje się na kartce, i głośnik z nagranymi poleceniami zamiast syntezy mowy. Obok tego rodzic po grze na ekranie widzi, jak poszło, bez zapisu, a katalog dostaje dwie karty: Zegar w trybie Odczytaj na ekranie i „Policz” do druku. Druk A4 z marginesem 10 mm zostaje bez zmian w każdym języku.
+- **Source materials:** opis użytkowniczki (2026-12-21) i kamień M-9 na GitHubie (issues #698–#705), plus #697 i dwie karty dodane w rozmowie; bez nowego PRD (nowe US i FR powstają w zmianach, zgodnie z AGENTS.md).
+- **Done when:** every F-NN and S-NN below is `done`. Sekcje „Po tym kamieniu” i „Parked” nie wliczają się. GitHub M-10 (#706–#708) i M-11 (#709–#714) to następne kamienie.
+- **Scope anchors:**
+  - MS-01: Wielojęzyczność, fundament: wybór języka zapamiętany na urządzeniu, adresy i `lang`/`hreflang`, struktura tłumaczeń z testem kompletności, reguły zależne od języka (liczby i waluty, zegar 12/24 h, dyktando, odmiana, długość tekstu na A4), język głosu głośnika (GitHub 699).
+  - MS-02: Pełne wersje językowe: angielska, niemiecka, hiszpańska, portugalska, francuska; interfejs, karty, druk, głośnik (GitHub 700–704).
+  - MS-03: Głośnik czyta nagrane polecenia z własnej domeny zamiast syntezy mowy; zdejmuje wyjątek o głosie sieciowym z AGENTS.md i PRD (GitHub 698).
+  - MS-04: „Jak poszło”: podsumowanie dla rodzica po grze na ekranie, bez zapisu (GitHub 705, dawne S-58; PRD Open Questions 25).
+  - MS-05: Zegar w trybie Odczytaj na ekranie z klawiaturą cyfr (GitHub 697).
+  - MS-06: Nowa karta do druku „Policz” (prośba użytkowniczki 2026-12-21; kandydat rozważony 2026-11-18, bez issue i bez US w PRD).
 
 ## Vision recap
 
-Rodzic przedszkolaka wyczerpał darmowe karty o właściwej skali trudności, a dziecko wciąż chce kolejną. Brakuje sposobu, żeby wygenerować nową kartę na właściwym poziomie, gdy skończy się dopasowana gotowa biblioteka. Po siedmiu kamieniach jest szesnaście rodzajów kart do druku; M-8 dokłada drugi sposób rozwiązania tej samej karty, na ekranie, zaczynając od sudoku, w którym rysowanie kształtów jest kosztem, a nie ćwiczeniem.
+Rodzic przedszkolaka wyczerpał darmowe karty o właściwej skali trudności, a dziecko wciąż chce kolejną. Brakuje sposobu, żeby wygenerować nową kartę na właściwym poziomie, gdy skończy się dopasowana gotowa biblioteka. Po ośmiu kamieniach jest szesnaście rodzajów kart do druku, a dziesięć z nich dziecko rozwiązuje też na ekranie; M-9 otwiera produkt na rodziców mówiących innymi językami i domyka to, czego brakowało rodzicowi po grze na ekranie.
 
 ## North star
 
-**S-56: Dziecko rozwiązuje sudoku na ekranie** — najmniejszy kompletny kawałek, który pokazuje, czy przedszkolak sam rozwiąże kartę na ekranie; cel to jakość, więc ten kawałek od razu sprawdza dotyk i układ na telefonach i tabletach.
+**S-72: Rodzic przełącza aplikację na angielski i drukuje każdy rodzaj karty po angielsku** — najmniejszy kompletny kawałek, który pokazuje, że wielojęzyczność działa od interfejsu po kartkę A4 i głośnik; cel to jakość, więc ten kawałek od razu sprawdza dłuższe teksty w dymku i na kartce.
 
-> Gwiazda przewodnia (north star) — tu: najmniejszy kompletny kawałek, którego dowiezienie pokazuje, że kamień ma sens; stoi możliwie wcześnie, bo reszta ma sens tylko wtedy, gdy ten działa.
+> Gwiazda przewodnia (north star) — tu: najmniejszy kompletny kawałek, którego dowiezienie pokazuje, że kamień ma sens; stoi możliwie wcześnie, bo pozostałe języki powtarzają jego wzorzec.
 
 ## At a glance
 
-| ID   | Change ID                    | Outcome (user can …)                                                                                                                 | Prerequisites                 | PRD refs                       | Status |
-| ---- | ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------- | ------------------------------ | ------ |
-| S-56 | sudoku-on-screen             | Rodzic otwiera „Rozwiąż na ekranie” na stronie sudoku, a dziecko wstawia kształty stuknięciem, sprawdza ✓ i dostaje pochwałę postaci | —                             | US-43, FR-053                  | done   |
-| S-57 | sudoku-on-screen-wrong-check | Dziecko po złym sprawdzeniu widzi to, co wybrano po teście z dzieckiem (wskazane złe pola albo sam znak, że coś nie gra)             | S-56                          | US-43, FR-053                  | done   |
-| S-61 | compare-on-screen            | Dziecko stuka `<`, `>` albo `=` w rzędach karty „Kto ma więcej” na ekranie i sprawdza ✓                                              | S-56                          | US-44, FR-054                  | done   |
-| S-62 | odd-one-out-on-screen        | Dziecko stuka w każdym rzędzie obrazek, który nie pasuje, na ekranie i sprawdza ✓                                                    | S-61                          | US-45, FR-055                  | done   |
-| S-63 | size-order-on-screen         | Dziecko przeciąga obrazki w rzędzie i wstawia je między inne, aż stoją od najmniejszego, i sprawdza ✓, bez pisania cyfr              | S-62                          | US-46, FR-056                  | done   |
-| S-64 | sequences-on-screen          | Dziecko wstawia kształty z palety i liczby z paska liczb w puste pola ciągów i sprawdza ✓                                            | S-61                          | US-47, FR-057                  | done   |
-| S-65 | shadows-on-screen            | Dziecko łączy stuknięciem obrazek z jego cieniem i sprawdza ✓                                                                        | S-61                          | US-48, FR-058                  | done   |
-| S-66 | interactive-tag              | Rodzic widzi w katalogu tag „Interaktywna” i chip „Interaktywne” oraz czyta o grze na ekranie w „Jak to działa”                      | S-56                          | FR-059                         | done   |
-| S-67 | clock-connect-on-screen      | Dziecko łączy dwoma stuknięciami tarczę zegara z zegarem cyfrowym tej samej godziny (tryb Połącz) i sprawdza ✓                       | S-65                          | US-49, FR-060                  | done   |
-| S-68 | coding-on-screen             | Dziecko wstawia strzałki drogi w pola (Zapisz) albo stuka obrazek, do którego doszło (Wykonaj), i sprawdza ✓                         | S-62, S-64                    | US-50, FR-061                  | done   |
-| S-69 | number-maze-on-screen        | Dziecko prowadzi drogę stuknięciami kolejnych sąsiednich kratek od startu do mety i sprawdza ✓                                       | S-65                          | US-51, FR-062                  | done   |
-| S-70 | math-crossword-on-screen     | Dziecko wpisuje liczby w puste pola krzyżówki klawiaturą cyfr i sprawdza ✓                                                           | S-56                          | US-52, FR-063                  | done   |
-| S-59 | stryker-m8-on-screen         | Zespół ma logikę gry na ekranie (sudoku i pięć kart) sprawdzoną mutacjami Strykera na zakresie z ryzykiem                            | S-56, S-57, S-61 … S-65       | FR-053 … FR-058                | done   |
-| S-71 | stryker-m8-on-screen-2       | Zespół ma logikę gry na ekranie czterech kolejnych kart sprawdzoną mutacjami Strykera na zakresie z ryzykiem                         | S-67 … S-70                   | FR-060 … FR-063                | done   |
-| S-60 | test-plan-m8                 | Zespół ma test-plan.md zgodny ze stanem po M-8                                                                                       | S-56, S-57, S-59, S-61 … S-71 | US-43 … US-52, FR-053 … FR-063 | done   |
+| ID   | Change ID                    | Outcome (user can …)                                                                                                                    | Prerequisites | PRD refs     | Status   |
+| ---- | ---------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- | ------------- | ------------ | -------- |
+| F-04 | i18n-foundation              | (foundation) Aplikacja ma wybór języka, osobne adresy, strukturę tłumaczeń z czerwonym testem kompletności i zapisane decyzje o języku  | —             | MS-01        | ready    |
+| S-72 | english-version              | Rodzic przełącza aplikację na angielski i drukuje każdy rodzaj karty po angielsku; głośnik czyta po angielsku                           | F-04          | MS-02        | proposed |
+| S-73 | german-version               | Rodzic używa aplikacji i drukuje karty po niemiecku                                                                                     | S-72          | MS-02        | proposed |
+| S-74 | spanish-version              | Rodzic używa aplikacji i drukuje karty po hiszpańsku                                                                                    | S-72          | MS-02        | blocked  |
+| S-75 | portuguese-version           | Rodzic używa aplikacji i drukuje karty po portugalsku                                                                                   | S-72          | MS-02        | blocked  |
+| S-76 | french-version               | Rodzic używa aplikacji i drukuje karty po francusku                                                                                     | S-72          | MS-02        | proposed |
+| S-77 | recorded-instructions        | Dziecko stuka głośnik w widoku gry i słyszy nagrane polecenie karty zamiast syntezy mowy                                                | F-04          | MS-03        | proposed |
+| S-58 | sudoku-on-screen-parent-view | Rodzic po wyjściu z gry na ekranie widzi na stronie karty, jak poszło (kiedy rozwiązane, gdzie dziecko się myliło), bez zapisu          | —             | MS-04, US-43 | blocked  |
+| S-78 | clock-read-on-screen         | Dziecko wpisuje godzinę klawiaturą cyfr przy tarczy zegara (tryb Odczytaj) na ekranie i sprawdza ✓                                      | —             | MS-05        | ready    |
+| S-79 | count-card                   | Rodzic generuje i drukuje kartę „Policz” (jedna strona A4, jedna sprawdzalna odpowiedź) z poziomami, profilem i postacią przy poleceniu | —             | MS-06        | blocked  |
 
 ## Streams
 
 Navigation aid — groups items that share a Prerequisites chain. Canonical ordering still lives in the dependency graph below.
 
-| Stream | Theme              | Chain                                      | Note                                                                                                                                                                                          |
-| ------ | ------------------ | ------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| A      | Gra i jakość       | `S-56` → `S-57` → `S-59` → `S-60`          | Najpierw gra w rękach dziecka, potem błąd po teście, Stryker i test-plan.                                                                                                                     |
-| D      | Katalog i pomoc    | `S-66`                                     | Tag „Interaktywna” i „Jak to działa”; po S-56, niezależnie od reszty; dołącza w S-60.                                                                                                         |
-| C      | Kolejne karty      | `S-61` → `S-62` → `S-63` → `S-64` → `S-65` | Od najprostszej odpowiedzi (stuknięcie) do nowej mechaniki (linia w Cieniach); każda po S-56, S-65 dopiero po makiecie; dołączają do S-60.                                                    |
-| E      | Karty liczb i kodu | `S-67` → `S-68` → `S-69` → `S-70` → `S-71` | Dodane 2026-12-14 (GitHub 620–623): od mechaniki z „Cieni” (S-67) do nowych (droga z kratek, klawiatura cyfr); S-68–S-70 po makiecie; Stryker S-71 po wszystkich czterech; dołączają do S-60. |
+| Stream | Theme               | Chain                                               | Note                                                                                                                                    |
+| ------ | ------------------- | --------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| A      | Języki              | `F-04` → `S-72` → `S-73` → `S-74` → `S-75` → `S-76` | Najpierw fundament i angielski (jakość), potem pozostałe języki tym samym wzorcem; S-73–S-76 mogą iść równolegle po S-72.               |
+| B      | Głośnik             | `S-77`                                              | Dołącza do strumienia A w F-04 (język głosu i struktura zdań); nagrania per język dochodzą po tłumaczeniach.                            |
+| C      | Gra na ekranie      | `S-58` → `S-78`                                     | Podsumowanie dla rodzica i Zegar Odczytaj dotykają widoku gry; niezależne od języków, ich teksty idą przez F-04, gdy wejdzie wcześniej. |
+| D      | Nowa karta do druku | `S-79`                                              | Samodzielna karta, bez zależności od języków; zaczyna się od PRD i makiety.                                                             |
 
 ## Baseline
 
-What's already in place in the codebase as of `2026-11-29` (po M-7; z kodu na `main`, wydanie `v2026.11.29`).
+What's already in place in the codebase as of `2026-12-21` (po M-8; z kodu na `main`, wydanie `v2026.12.20`).
 Foundations below assume these are present and do NOT re-scaffold them.
 
-- **Frontend:** present — katalog 16 kart z chipami umiejętności (`CARD_KINDS` w `src/lib/cards.ts`), wspólna strona generatora `CardPage.tsx` z `useCardPage`, karta sudoku rysowana w SVG pod A4 (`src/components/SudokuGenerator.tsx`, `src/lib/sudoku/`), postacie z oknami pór roku i wydarzeń. Widoku gry na ekranie nie ma; jest tylko makieta `public/mockup-sudoku.html`.
+- **Frontend:** present — katalog 16 kart (`CARD_KINDS`), wspólna strona generatora `CardPage.tsx`, widok gry `PlayShell` na dziesięciu kartach, klawiatura cyfr `DigitKeypad`, głośnik `useInstructionSpeech` z wyborem polskiego głosu (`pickPolishVoice`). Teksty są w kodzie po polsku, strony mają sztywne `lang="pl"`; mechanizmu wielu języków nie ma.
 - **Backend / API:** absent by design — generowanie działa w przeglądarce.
-- **Data:** present — tylko na urządzeniu (`card-settings.ts`, `child-profiles.ts`, `last-used.ts`); `SudokuCard` ma `givens` i jedyne `solution`, więc sprawdzenie to porównanie.
-- **Auth:** absent by design — PRD: jeden lokalny rodzic; dziecko korzysta tylko z widoku gry (US-43).
-- **Deploy / infra:** present — CI (`ci`, `smoke`, `e2e` na projektach Chromium, w tym telefony i tablet), staging z `main`, produkcja z `prod`.
+- **Data:** present — tylko na urządzeniu (`card-settings.ts`, `child-profiles.ts`, `last-used.ts`); gra na ekranie niczego nie zapisuje.
+- **Auth:** absent by design — jeden lokalny rodzic; konta to M-11.
+- **Deploy / infra:** present — CI (`ci`, `smoke`, `e2e` na projektach Chromium), staging z `main` (`noindex`), produkcja z `prod`.
 - **Observability:** partial — dzienniki platformy, bez śledzenia błędów aplikacji.
 
 ## Foundations
 
-Brak. Strona sudoku, generator z jedynym rozwiązaniem, kształty i postacie już istnieją (Baseline); widok gry powstaje w S-56, pierwszym kawałku, który go potrzebuje.
+### F-04: Fundament wielojęzyczności
+
+- **Outcome:** (foundation) Aplikacja ma wybór języka zapamiętany tylko na urządzeniu, osobne adresy per język z `lang` i `hreflang`, strukturę tłumaczeń z testem kompletności (brak klucza w którymś języku to czerwony test) i zapisane decyzje o adresach oraz regułach zależnych od języka; polski działa bez zmian.
+- **Change ID:** i18n-foundation
+- **PRD refs:** MS-01
+- **Unlocks:** S-72 (angielski jako pierwszy język przez ten mechanizm), S-73–S-76 (kolejne języki), S-77 (język głosu i nagrań); redukuje niewiadomą o układ druku przy dłuższych tekstach.
+- **Prerequisites:** —
+- **Parallel with:** S-58, S-78, S-79
+- **Blockers:** —
+- **Unknowns:**
+  - Adresy: osobne ścieżki per język (np. `/en/`) czy jeden adres z przełączaniem; skąd pierwszy wybór (język przeglądarki czy rodzic). — Owner: user. Block: no (rozstrzyga plan zmiany).
+  - Czy nazwy postaci się tłumaczy. — Owner: user. Block: no.
+- **Risk:** Najwięcej ukrytej pracy w kamieniu: wyciągnięcie polskich tekstów z całej aplikacji do struktury tłumaczeń. Plan musi ograniczyć fundament do mechanizmu, testu kompletności i jednego wycinka aplikacji; reszta tekstów przechodzi razem z pierwszym językiem, który ich potrzebuje (S-72), żeby fundament nie stał się „warstwą skończoną z góry”. Jakość: druk A4 i testy e2e polskiej wersji muszą zostać zielone.
+- **Status:** ready
 
 ## Slices
 
-### S-56: Sudoku na ekranie
+### S-72: Wersja angielska
 
-- **Outcome:** Rodzic generuje kartę sudoku i stuka „Rozwiąż na ekranie” obok Drukuj; dziecko widzi tę samą planszę na całym ekranie bez tekstu, wstawia symbole na dwa sposoby naraz (symbol, potem pola, albo pole, potem symbol), gumka czyści, wykorzystane symbole szarzeją, ✓ jest aktywny przy pełnej planszy, po złym sprawdzeniu widać startowy wariant (ramka na złych polach, bez dobrej odpowiedzi), po dobrym postać wskakuje na planszę, a potem jest nowa plansza. Rodzic wychodzi strzałką w rogu albo Wstecz, a gdy gra trwa, okienko pyta, czy wyjść; gra niczego nie zapisuje, a druk się nie zmienia. „Jak to działa” wspomina o tym w wierszu sudoku.
-- **Change ID:** sudoku-on-screen
-- **PRD refs:** US-43, FR-053
+- **Outcome:** Rodzic przełącza aplikację na angielski i widzi cały interfejs po angielsku (katalog, paski i poziomy, „Jak to działa”, profil, okna, komunikaty); każdy rodzaj karty drukuje się po angielsku na jednej stronie A4 z marginesem 10 mm, z poleceniami w dymku, ramkami i podpisami; widok gry i głośnik czytają po angielsku, a bez angielskiego głosu głośnik zachowuje się zgodnie z fundamentem.
+- **Change ID:** english-version
+- **PRD refs:** MS-02
+- **Prerequisites:** F-04
+- **Parallel with:** S-77, S-58, S-78, S-79
+- **Blockers:** Tłumaczenie sprawdza osoba znająca język, nie tylko tłumaczenie automatyczne (GitHub 700).
+- **Unknowns:**
+  - Reguły zależne od języka: waluta na karcie „Kto ma więcej”, zegar 12/24 h i pora dnia, dyktando, odmiana. — Owner: user. Block: no.
+- **Risk:** Pierwszy pełny język sprawdza wzorzec dla pozostałych; dłuższe angielskie teksty mogą się nie mieścić w dymku i na kartce, co wychodzi dopiero w druku każdego rodzaju karty.
+- **Status:** proposed
+
+### S-73: Wersja niemiecka
+
+- **Outcome:** Rodzic używa aplikacji po niemiecku i drukuje wszystkie rodzaje kart po niemiecku; głośnik czyta po niemiecku.
+- **Change ID:** german-version
+- **PRD refs:** MS-02
+- **Prerequisites:** S-72
+- **Parallel with:** S-74, S-75, S-76, S-77, S-58, S-78, S-79
+- **Blockers:** Tłumaczenie sprawdza osoba znająca język (GitHub 701).
+- **Unknowns:** —
+- **Risk:** Niemieckie złożenia są długie i najłatwiej wypadają poza dymek i kratki; lepiej po S-72, który ustali wzorzec skracania.
+- **Status:** proposed
+
+### S-74: Wersja hiszpańska
+
+- **Outcome:** Rodzic używa aplikacji po hiszpańsku i drukuje wszystkie rodzaje kart po hiszpańsku; głośnik czyta po hiszpańsku.
+- **Change ID:** spanish-version
+- **PRD refs:** MS-02
+- **Prerequisites:** S-72
+- **Parallel with:** S-73, S-75, S-76, S-77, S-58, S-78, S-79
+- **Blockers:** Tłumaczenie sprawdza osoba znająca język (GitHub 702).
+- **Unknowns:**
+  - Wariant hiszpański: Hiszpania czy Ameryka Łacińska (słownictwo, waluta, głos). — Owner: user. Block: yes.
+- **Risk:** Wariant zmienia słownictwo i głos głośnika; wybór po fakcie oznacza przepisanie tłumaczenia.
+- **Status:** blocked
+
+### S-75: Wersja portugalska
+
+- **Outcome:** Rodzic używa aplikacji po portugalsku i drukuje wszystkie rodzaje kart po portugalsku; głośnik czyta po portugalsku.
+- **Change ID:** portuguese-version
+- **PRD refs:** MS-02
+- **Prerequisites:** S-72
+- **Parallel with:** S-73, S-74, S-76, S-77, S-58, S-78, S-79
+- **Blockers:** Tłumaczenie sprawdza osoba znająca język (GitHub 703).
+- **Unknowns:**
+  - Wariant portugalski: europejski czy brazylijski (słownictwo, głos). — Owner: user. Block: yes.
+- **Risk:** Jak w S-74: wariant zmienia słownictwo i głos, a rozpoznanie błędu przychodzi dopiero po tłumaczeniu.
+- **Status:** blocked
+
+### S-76: Wersja francuska
+
+- **Outcome:** Rodzic używa aplikacji po francusku i drukuje wszystkie rodzaje kart po francusku; głośnik czyta po francusku.
+- **Change ID:** french-version
+- **PRD refs:** MS-02
+- **Prerequisites:** S-72
+- **Parallel with:** S-73, S-74, S-75, S-77, S-58, S-78, S-79
+- **Blockers:** Tłumaczenie sprawdza osoba znająca język (GitHub 704).
+- **Unknowns:** —
+- **Risk:** Fundament (GitHub 699) wymienia w zakresie cztery języki, a issue francuski doszedł później; wariant (Francja) wystarczy zapisać w zmianie.
+- **Status:** proposed
+
+### S-77: Nagrane polecenia w głośniku
+
+- **Outcome:** Dziecko stuka głośnik w widoku gry i słyszy nagranie polecenia bieżącej karty, poziomu i trybu, odtwarzane z własnej domeny; drugie stuknięcie przerywa, tak samo okienko „Gra trwa. Wyjść?”, wyjście i nowa karta; brak nagrania ma jawny zapas; AGENTS.md i PRD nie mówią już o głosie sieciowym.
+- **Change ID:** recorded-instructions
+- **PRD refs:** MS-03
+- **Prerequisites:** F-04
+- **Parallel with:** S-72, S-73, S-74, S-75, S-76, S-58, S-78, S-79
+- **Blockers:** Nagrania przygotowuje właścicielka produktu; slice dowozi tyle języków, ile nagrań jest gotowych.
+- **Unknowns:**
+  - Format, rozmiar i miejsce plików (`public/` czy osobno), ładowanie na żądanie; co robi głośnik bez pliku (synteza jako zapas czy ukryty przycisk). — Owner: user. Block: no.
+- **Risk:** Lista zdań rośnie z każdym nowym trybem i językiem (zdania ekranowe `screenInstruction`, polecenia z kartki); autoodtwarzanie po stuknięciu i wyciszony iPhone trzeba sprawdzić na prawdziwych urządzeniach.
+- **Status:** proposed
+
+### S-58: „Jak poszło” dla rodzica po grze na ekranie
+
+- **Outcome:** Po wyjściu z widoku gry rodzic widzi na stronie karty krótkie podsumowanie: za którym ✓ dziecko rozwiązało kartę (albo że wyszło w trakcie) i gdzie się myliło, w języku reguły karty; podsumowanie niczego nie zapisuje, znika po nowej karcie i przeładowaniu, bez czasu, punktów i oceny dziecka.
+- **Change ID:** sudoku-on-screen-parent-view
+- **PRD refs:** MS-04, US-43
 - **Prerequisites:** —
-- **Parallel with:** —
+- **Parallel with:** F-04, S-72, S-77, S-78, S-79
+- **Blockers:** Test makiety z dzieckiem i rodzicem (GitHub 705).
+- **Unknowns:**
+  - Gdzie dokładnie stoi podsumowanie na stronie karty i kiedy znika; czy pokazać wyjście w trakcie. — Owner: user. Block: yes (test makiety z dzieckiem).
+- **Risk:** Dziesięć kart ma dziesięć rodzajów błędów; ich typy muszą wynikać z jawnych reguł generatora, bez AI, a teksty podsumowania przejść przez strukturę tłumaczeń, jeśli F-04 wejdzie wcześniej.
+- **Status:** blocked
+
+### S-78: Zegar w trybie Odczytaj na ekranie
+
+- **Outcome:** Dziecko widzi na ekranie tarczę ze wskazówkami, wpisuje godzinę i minuty klawiaturą cyfr w dwa pola i sprawdza ✓; złe tarcze są wskazane bez dobrej odpowiedzi, po dobrym sprawdzeniu chwali postać, potem nowa plansza z tymi samymi ustawieniami (poziom, „24 h”); bez tekstu do czytania, głośnik czyta zdanie polecenia, gra niczego nie zapisuje; tryb Dorysuj zostaje do druku.
+- **Change ID:** clock-read-on-screen
+- **PRD refs:** MS-05
+- **Prerequisites:** —
+- **Parallel with:** F-04, S-72, S-77, S-58, S-79
 - **Blockers:** —
 - **Unknowns:**
-  - Czy na 4×4 przycisk ma być w ogóle (PRD Open Questions 24)? Startowo jest na każdym rozmiarze; test z dzieckiem może to zmienić. — Owner: user. Block: no.
-  - Nazwy nowych pojęć (widok gry, paleta, stempel, szarzenie) w `context/domain/glossary.md` przed kodem (AGENTS.md). — Owner: team. Block: no.
-- **Risk:** Pierwszy kawałek, bo wszystko inne zależy od tego, czy dziecko samo gra na ekranie; jakość wymaga sprawdzenia dotyku na iPhonie (Safari, Chrome, Brave) i tablecie z Androidem, nie tylko w emulacji.
-- **Status:** done
+  - Czy zdanie ekranowe głośnika różni się od kartkowego; czy pora dnia przy „24 h” zostaje w widoku gry bez tekstu; czy tag „Interaktywna” nie myli przy karcie z dwoma trybami (dawne pytanie 29, zamknięte 2026-12-14). — Owner: user. Block: no.
+- **Risk:** Pierwsza karta ekranowa z klawiaturą cyfr przy tarczy; układ pionowy i poziomy na telefonie wymaga makiety przed kodem, żeby klawiatura nie zasłaniała tarczy.
+- **Status:** ready
 
-### S-57: Co dziecko widzi po złym sprawdzeniu
+### S-79: Karta „Policz”
 
-- **Outcome:** Dziecko po złym sprawdzeniu widzi wariant wybrany po teście z dzieckiem: wskazane złe pola albo sam znak, że coś nie gra; karta nadal nie zdradza dobrej odpowiedzi.
-- **Change ID:** sudoku-on-screen-wrong-check
-- **PRD refs:** US-43, FR-053
-- **Prerequisites:** S-56
-- **Parallel with:** —
-- **Blockers:** —
-- **Unknowns:** —
-- **Risk:** Osobny kawałek, bo S-56 może wejść z wariantem startowym, a wynik testu zmienia tylko to jedno zachowanie; jeśli test potwierdzi wariant startowy, kawałek zamyka się bez kodu.
-- **Status:** done
-
-### S-66: Tag „Interaktywna” i „Jak to działa”
-
-- **Outcome:** Rodzic widzi na miniaturach kart z wersją na ekranie tag „Interaktywna” (obok tagów umiejętności), może zawęzić katalog chipem „Interaktywne” i czyta o grze na ekranie w „Jak to działa” (wiersz „Karty na ekranie” w grupie „Ustawienia i zasady”). Mechanizm to cecha karty (np. `onScreen`); startowo ma ją sudoku, a każdy slice S-61–S-65 przestawia ją swojej karcie i dodaje zdanie w jej wierszu.
-- **Change ID:** interactive-tag
-- **PRD refs:** FR-059, US-05, US-22
-- **Prerequisites:** S-56
-- **Parallel with:** S-57, S-61
+- **Outcome:** Rodzic otwiera z katalogu kartę „Policz”, wybiera poziom, generuje i drukuje ją jako jedną stronę A4 z jedną sprawdzalną odpowiedzią; profil pamięta pasek, postać stoi przy poleceniu, karta ma miniaturę i opis w „Jak to działa”.
+- **Change ID:** count-card
+- **PRD refs:** MS-06
+- **Prerequisites:** —
+- **Parallel with:** F-04, S-72, S-77, S-58, S-78
 - **Blockers:** —
 - **Unknowns:**
-  - Nazwy („tag interaktywna”, chip „Interaktywne”, cecha `onScreen`) w `context/domain/glossary.md` przed kodem (AGENTS.md). — Owner: team. Block: no.
-- **Risk:** Wchodzi wcześnie, bo dotyczy tylko katalogu i dokumentacji; chip nie może zasłonić nagłówka ani rogu profilu na telefonie (US-05).
-- **Status:** done
-
-### S-59: Stryker dla gry na ekranie
-
-- **Outcome:** Zespół uruchamia Strykera na zakresie z ryzykiem gry na ekranie: sprawdzenie planszy, szarzenie symboli, wstawianie na dwa sposoby w sudoku oraz porównanie odpowiedzi i warunek ✓ w pięciu nowych kartach (znak w rzędzie, wybór obrazka, kolejność, element w polu ciągu, para obrazek–cień); przegląda ocalałe mutanty pojedynczo (AGENTS.md, „Mutation testing”).
-- **Change ID:** stryker-m8-on-screen
-- **PRD refs:** FR-053 … FR-058
-- **Prerequisites:** S-56, S-57, S-61 … S-65
-- **Parallel with:** S-66
-- **Blockers:** —
-- **Unknowns:**
-  - Który zakres dostaje Strykera? Rozstrzyga się po S-56, według ryzyk z test-plan.md; zakres wąski, bez ścigania 100%. — Owner: team. Block: no.
-- **Risk:** Po S-57, żeby objąć ostateczne zachowanie po złym sprawdzeniu; cel „jakość” trzyma go w kamieniu, a nie w „Po tym kamieniu”.
-- **Status:** done
-
-### S-60: Test plan po M-8
-
-- **Outcome:** Zespół ma `context/foundation/test-plan.md` zgodny ze stanem po M-8: gra na ekranie dziesięciu kart w mapie ryzyk §2 (dotyk na telefonach i małych planszach, sprawdzenie, brak zapisu, a od S-67–S-70 także kreska tarcza–zegar cyfrowy, porównanie drogi kodowania i labiryntu liczbowego, ucinanie drogi przy cofaniu, wpisywanie liczb klawiaturą cyfr), §5 (testy i e2e nowych kart) i §5a (zakresy Strykera z S-59 i S-71).
-- **Change ID:** test-plan-m8
-- **PRD refs:** US-43 … US-52, FR-053 … FR-063
-- **Prerequisites:** S-56, S-57, S-59, S-61 … S-71
-- **Parallel with:** —
-- **Blockers:** —
-- **Unknowns:** —
-- **Risk:** Ostatni kawałek kamienia: opisuje to, co zbudowały i sprawdziły poprzednie.
-- **Status:** done
-
-### S-61: „Kto ma więcej” na ekranie
-
-- **Outcome:** Rodzic otwiera „Rozwiąż na ekranie” na stronie „Kto ma więcej”; dziecko stuka `<`, `>` albo `=` między kupkami w każdym rzędzie i sprawdza ✓, a po dobrym rozwiązaniu chwali je postać. Zasady wspólne z S-56 (bez tekstu, brak oceny w trakcie, brak zapisu); karta i ustawienia (poziom, waluta, kolory) z paska.
-- **Change ID:** compare-on-screen
-- **PRD refs:** US-44, FR-054
-- **Prerequisites:** S-56
-- **Parallel with:** S-57, S-66
-- **Blockers:** —
-- **Unknowns:**
-  - Jak karta wielorzędowa pokazuje zły wynik: które rzędy są złe czy sam znak (jak S-57)? — Owner: user. Block: no.
-- **Risk:** Pierwsza karta z wieloma niezależnymi odpowiedziami zamiast jednej planszy; sprawdza, czy wspólne zasady z S-56 trzymają się poza gridem.
-- **Status:** done
-
-### S-62: „Który nie pasuje” na ekranie
-
-- **Outcome:** Dziecko stuka w każdym rzędzie jeden obrazek, który nie pasuje, i sprawdza ✓; kolory i poziom z paska.
-- **Change ID:** odd-one-out-on-screen
-- **PRD refs:** US-45, FR-055
-- **Prerequisites:** S-61
-- **Parallel with:** —
-- **Blockers:** —
-- **Unknowns:** Czy zakreślenie na papierze ma na ekranie postać obwódki wokół obrazka. — Owner: team. Block: no.
-- **Risk:** Zmiana koloru układa tu nową kartę (US-26), więc widok gry musi to uwzględnić.
-- **Status:** done
-
-### S-63: „Od najmniejszego” na ekranie
-
-- **Outcome:** Dziecko przeciąga obrazki w rzędzie i wstawia je między inne (pozostałe się przesuwają), aż stoją od najmniejszego (zamiast wpisywać cyfry albo kropki), i sprawdza ✓. Zmiana kierunku 2026-12-05: pierwsza wersja (stuknięcie nadaje miejsce, kropki pod obrazkiem) nie pozwalała poprawić obrazka w środku rzędu, więc od faz 4–6 jest przeciąganie ze wstawianiem; bez kropek i pól odpowiedzi.
-- **Change ID:** size-order-on-screen
-- **PRD refs:** US-46, FR-056
-- **Prerequisites:** S-62
-- **Parallel with:** —
-- **Blockers:** —
-- **Unknowns:** Czy przeciąganie palcem jest płynne i nie wywołuje gestów systemu na telefonie (5.3, 6.3 w planie). — Owner: user. Block: no.
-- **Risk:** Odpowiedź to kolejność, nie wybór pól; przeciąganie wymaga zdarzeń wskaźnika i `touch-action: none`, a pozostałe obrazki muszą przesuwać się na żywo.
-- **Status:** done
-
-### S-64: Sekwencje na ekranie
-
-- **Outcome:** Dziecko wstawia kształt z palety albo liczbę z paska liczb w puste pola ciągów (kształt: symbol, potem pola, albo pole, potem symbol, jak w sudoku; liczba: pole, potem liczba) i sprawdza ✓.
-- **Change ID:** sequences-on-screen
-- **PRD refs:** US-47, FR-057
-- **Prerequisites:** S-61 (powłoka widoku gry; z S-63 nic nie bierze, decyzja 2026-12-04)
-- **Parallel with:** —
-- **Blockers:** —
-- **Unknowns:** Rozstrzygnięte 2026-12-04 (PRD Open Questions 28): paleta to kształty karty i gumka, liczby wstawia się z paska 5 kolejnych liczb po zaznaczeniu pola z liczbą.
-- **Risk:** Najbliższa sudoku, więc wspólny kod palety i stempla z S-56 do wydzielenia.
-- **Status:** done
-
-### S-65: „Cienie” na ekranie
-
-- **Outcome:** Dziecko łączy stuknięciem kropkę obrazka z kropką jego cienia i sprawdza ✓.
-- **Change ID:** shadows-on-screen
-- **PRD refs:** US-48, FR-058
-- **Prerequisites:** S-61 (powłoka widoku gry; z S-64 nic nie bierze, decyzja 2026-12-04)
-- **Parallel with:** —
-- **Blockers:** —
-- **Unknowns:** Rozstrzygnięte 2026-12-06 (PRD Open Questions 27): stuknięcie połączonej kropki zdejmuje kreskę, kreska gruba w kolorze akcentu, zła kreska po sprawdzeniu bordowa, pole stuknięcia to obrazek albo kropka.
-- **Risk:** Pierwsza nowa mechanika (linia zamiast wstawienia symbolu); stoi ostatnia, żeby wcześniejsze karty ustaliły wspólne zasady.
-- **Status:** done
-
-### S-67: Zegar na ekranie (Połącz)
-
-- **Outcome:** Rodzic otwiera „Rozwiąż na ekranie” na stronie „Zegar” w trybie Połącz; dziecko łączy dwoma stuknięciami każdą tarczę z zegarem cyfrowym tej samej godziny, sprawdza ✓, a po dobrym rozwiązaniu chwali je postać. Kreska, gumka i zła kreska jak w „Cieniach”; karta i ustawienia (poziom, tryb, „24 h”) z paska. Tryby Odczytaj i Dorysuj nie mają gry na ekranie.
-- **Change ID:** clock-connect-on-screen
-- **PRD refs:** US-49, FR-060
-- **Prerequisites:** S-65 (kreska z dwóch stuknięć)
-- **Parallel with:** S-68, S-70
-- **Blockers:** —
-- **Unknowns:**
-  - Co widzi rodzic w trybach Odczytaj i Dorysuj (brak przycisku czy przycisk, który przełącza na Połącz) i czy tag „Interaktywna” na karcie z jednym trybem gry nie myli (PRD Open Questions 29). — Owner: user. Block: no.
-- **Risk:** Pięć rzędów tarcz bez przewijania na telefonie 360 px: tarcza ok. 100–120 px, a Poziomy 4–5 mają kreski minut; sprawdzić czytelność na iPhonie i Androidzie. Logikę kreski z `src/lib/shadows/play.ts` lepiej wydzielić niż skopiować.
-- **Status:** done
-
-### S-68: Kodowanie na ekranie
-
-- **Outcome:** Rodzic otwiera „Rozwiąż na ekranie” na stronie kodowania; w trybie Zapisz dziecko wstawia strzałki z palety (Poziom 4: polecenia „n →”) w pola pod kratką, w trybie Wykonaj stuka obrazek, do którego doszło. Sprawdza ✓, a po dobrym rozwiązaniu chwali je postać. Pola przykładu są polami podanymi.
-- **Change ID:** coding-on-screen
-- **PRD refs:** US-50, FR-061
-- **Prerequisites:** S-62 (obwódka wybranego obrazka), S-64 (paleta i pasek liczb)
-- **Parallel with:** S-67, S-70
-- **Blockers:** —
-- **Unknowns:**
-  - ~~Co pokazuje złe sprawdzenie w Zapisz (złe pola, pierwsze złe pole albo postać idąca po strzałkach dziecka) i jak wpisać „n →” na Poziomie 4 (PRD Open Questions 30).~~ Rozstrzygnięte 2026-12-15 po makiecie: postać idzie po strzałkach dziecka i staje przed przeszkodą, ramka na polu, na którym stanęła; na Poziomie 4 dwie palety (liczby 1–9 i strzałki); zaznaczenie przechodzi na następne puste pole (`context/archive/2026-12-15-coding-on-screen/mockup-decisions.md`).
-- **Risk:** Poziom 4 (kratka 10×10, 5–13 pól odpowiedzi) z dwiema paletami: na telefonie 360 px w pionie mieści się (kratka 32–34 px, pole 53–56 px), w poziomie przy 9 i więcej polach panel trzeba przewinąć w makiecie; układ w poziomie rozwiązuje plan. Chodzenie postaci po strzałkach to nowa animacja z blokadą pól na czas chodzenia. Sprawdzenie jest proste: pól jest tyle, ile kroków jedynej najkrótszej drogi, więc każda dobra droga w polach to ta droga.
-- **Status:** done
-
-### S-69: „Labirynt liczbowy” na ekranie
-
-- **Outcome:** Rodzic otwiera „Rozwiąż na ekranie” na stronie „Labirynt liczbowy”; dziecko prowadzi drogę od startu, stukając kolejne sąsiednie kratki (stuknięcie wcześniejszej kratki drogi ucina drogę do niej), sprawdza ✓, gdy droga doszła do mety, a po dobrym rozwiązaniu chwali je postać. W trakcie gry droga może wejść na pułapkę, jak ołówek na papierze.
-- **Change ID:** number-maze-on-screen
-- **PRD refs:** US-51, FR-062
-- **Prerequisites:** S-65 (linia w kolorze akcentu)
-- **Parallel with:** S-70
-- **Blockers:** —
-- **Unknowns:**
-  - ~~Co pokazuje złe sprawdzenie i czy prowadzenie palcem ma być drugim sposobem obok stuknięć (PRD Open Questions 31).~~ Rozstrzygnięte 2026-12-14 po makiecie: pierwsza zła kratka i bordowa droga za nią, stuknięcia i palec, stuknięcie z zapasem przy końcu drogi (`context/changes/number-maze-on-screen/mockup-decisions.md`).
-- **Risk:** Poziom 4 (8×9) i 6 (7×8) dają na telefonie 360 px kratkę ok. 42–50 px, poniżej startowych 56 px; sprawdzić na prawdziwym telefonie. Makieta: Poziom 4 42 px w pionie i 38 px w poziomie, Poziom 6 48 px; wyrównują to stuknięcie z zapasem i prowadzenie palcem.
-- **Status:** done
-
-### S-70: Krzyżówka matematyczna na ekranie
-
-- **Outcome:** Rodzic otwiera „Rozwiąż na ekranie” na stronie krzyżówki matematycznej; dziecko stuka puste pole i wpisuje liczbę klawiaturą cyfr (cyfry 0–9 i cofnięcie), sprawdza ✓, a po dobrym rozwiązaniu chwali je postać. Klawiatura cyfr to wspólna część widoku gry, z której potem skorzysta Zegar w trybie Odczytaj.
-- **Change ID:** math-crossword-on-screen
-- **PRD refs:** US-52, FR-063
-- **Prerequisites:** S-56 (pole, potem symbol; złe pole)
-- **Parallel with:** S-67, S-68, S-69
-- **Blockers:** —
-- **Unknowns:**
-  - ~~Które poziomy mieszczą się na telefonie (Poziom 7: pole ok. 25–30 px) i co z pozostałymi (PRD Open Questions 32).~~ Rozstrzygnięte 2026-12-14 po makiecie: każdy poziom na każdym urządzeniu, mała kratka przybliża planszę (US-52, `context/changes/math-crossword-on-screen/mockup-decisions.md`).
-- **Risk:** Największa nowa mechanika z czterech (wpisywanie liczb wielocyfrowych, przybliżanie i przesuwanie planszy na telefonie).
-- **Status:** done
-
-### S-71: Stryker dla gry na ekranie, część druga
-
-- **Outcome:** Zespół uruchamia Strykera na zakresie z ryzykiem gry na ekranie czterech kart z S-67–S-70, w nowych zakresach `on-screen-clock`, `on-screen-coding`, `on-screen-number-maze` i `on-screen-math-crossword` (plik w `stryker/` i skrypt `npm run mutate:<zakres>` dla każdego, na `src/lib/<karta>/play.ts`): kreska tarcza–zegar cyfrowy i jej zdejmowanie, strzałki i polecenia „n →” w polach oraz wybór obrazka-celu, przedłużanie i ucinanie drogi oraz jej porównanie z drogą karty, wpisywanie i cofanie cyfr w polu oraz warunek ✓ i sprawdzenie w każdej karcie; przegląda ocalałe mutanty pojedynczo (AGENTS.md, „Mutation testing”), a wyniki zapisuje w `reviews/stryker-results.md` zmiany.
-- **Change ID:** stryker-m8-on-screen-2
-- **PRD refs:** FR-060 … FR-063
-- **Prerequisites:** S-67, S-68, S-69, S-70
-- **Parallel with:** —
-- **Blockers:** —
-- **Unknowns:**
-  - Czy wspólna logika kreski (wydzielona z „Cieni” w S-67) i klawiatury cyfr (S-70) dostaje osobny zakres, czy wchodzi do zakresu karty. Rozstrzyga plan S-71 według tego, gdzie leży kod. — Owner: team. Block: no.
-- **Risk:** Ostatni przed S-60, żeby objąć ostateczne zachowanie po złym sprawdzeniu z makiet S-68–S-70; zakresy wąskie, bez ścigania 100%. Jeśli któraś karta się przeciągnie, S-71 może ruszyć na gotowych kartach i dołożyć resztę osobno.
-- **Status:** done
+  - Czym jest „Policz”: co dziecko liczy (obrazki, kropki, przedmioty), zakres liczb na poziomach, jak wygląda jedna sprawdzalna odpowiedź (nie ma jej w PRD ani issue). — Owner: user. Block: yes.
+- **Risk:** Karta bez US ani FR w PRD: najpierw framing i makieta (jak „Od najmniejszego”), potem plan; ryzyko dwuznaczności odpowiedzi, którą pilnuje `CardSpec.problems`.
+- **Status:** blocked
 
 ## Backlog Handoff
 
-Issues na GitHubie z etykietą `roadmap-slice` idą za „At a glance” i „Done”. Sekcje „Po tym kamieniu” i „Parked” nie dostają issue, dopóki ich kamień nie jest otwarty.
+Issues na GitHubie kamienia M-9: #698–#705 i #697. #697 i #705 leżą poza dawnym zestawem „roadmap-slice”; slice'y bez issue (S-79) dostają je przy planowaniu.
 
-| Roadmap ID | Change ID                    | Suggested issue title                | Ready for `/10x-plan` | Notes                                                                                                                |
-| ---------- | ---------------------------- | ------------------------------------ | --------------------- | -------------------------------------------------------------------------------------------------------------------- |
-| S-56       | sudoku-on-screen             | Sudoku na ekranie                    | yes                   | Run `/10x-new sudoku-on-screen`, potem `/10x-research` i `/10x-plan`; framing i makieta w `interactive-cards-sudoku` |
-| S-57       | sudoku-on-screen-wrong-check | Co dziecko widzi po złym sprawdzeniu | no                    | Zamknięte bez kodu: PRD Open Questions 23 rozstrzygnięte                                                             |
-| S-59       | stryker-m8-on-screen         | Stryker dla gry na ekranie           | no                    | Po S-56 i S-57                                                                                                       |
-| S-61       | compare-on-screen            | „Kto ma więcej” na ekranie           | yes                   | Run `/10x-new compare-on-screen`; PRD US-44, FR-054 gotowe                                                           |
-| S-62       | odd-one-out-on-screen        | „Który nie pasuje” na ekranie        | no                    | Po S-61                                                                                                              |
-| S-63       | size-order-on-screen         | „Od najmniejszego” na ekranie        | no                    | Po S-62                                                                                                              |
-| S-64       | sequences-on-screen          | Sekwencje na ekranie                 | no                    | Po S-61                                                                                                              |
-| S-65       | shadows-on-screen            | „Cienie” na ekranie                  | no                    | Po S-61                                                                                                              |
-| S-66       | interactive-tag              | Tag „Interaktywna” i „Jak to działa” | yes                   | Run `/10x-new interactive-tag`; PRD FR-059 gotowe                                                                    |
-| S-67       | clock-connect-on-screen      | Zegar na ekranie: tryb Połącz        | no                    | Zrobione; zarchiwizowane 2026-12-15; GitHub 620                                                                      |
-| S-68       | coding-on-screen             | Kodowanie na ekranie                 | no                    | Zrobione; zarchiwizowane 2026-12-20 (`context/archive/2026-12-15-coding-on-screen/`); GitHub 621                     |
-| S-69       | number-maze-on-screen        | Labirynt liczbowy na ekranie         | no                    | Zrobione; `/10x-archive number-maze-on-screen` po sprawdzeniu na stagingu; GitHub 622                                |
-| S-70       | math-crossword-on-screen     | Krzyżówka matematyczna na ekranie    | yes                   | Makieta rozstrzygnięta 2026-12-14 (US-52); `/10x-research math-crossword-on-screen`; GitHub 623                      |
-| S-71       | stryker-m8-on-screen-2       | Stryker dla gry na ekranie, część 2  | no                    | Po S-67–S-70; GitHub 625; wzór S-59: `context/archive/2026-12-07-stryker-m8-on-screen/`                              |
-| S-60       | test-plan-m8                 | Test plan po M-8                     | no                    | Zrobione; ostatni kawałek kamienia                                                                                   |
+| Roadmap ID | Change ID                    | Suggested issue title           | Ready for `/10x-plan` | Notes                                                                       |
+| ---------- | ---------------------------- | ------------------------------- | --------------------- | --------------------------------------------------------------------------- |
+| F-04       | i18n-foundation              | Wielojęzyczność: fundament      | yes                   | GitHub 699; `/10x-new i18n-foundation`, potem `/10x-research` i `/10x-plan` |
+| S-72       | english-version              | Wersja językowa: angielska      | no                    | GitHub 700; po F-04                                                         |
+| S-73       | german-version               | Wersja językowa: niemiecka      | no                    | GitHub 701; po S-72                                                         |
+| S-74       | spanish-version              | Wersja językowa: hiszpańska     | no                    | GitHub 702; po S-72; najpierw wariant                                       |
+| S-75       | portuguese-version           | Wersja językowa: portugalska    | no                    | GitHub 703; po S-72; najpierw wariant                                       |
+| S-76       | french-version               | Wersja językowa: francuska      | no                    | GitHub 704; po S-72                                                         |
+| S-77       | recorded-instructions        | Głośnik: nagrane polecenia      | no                    | GitHub 698; po F-04                                                         |
+| S-58       | sudoku-on-screen-parent-view | „Jak poszło” po grze na ekranie | no                    | GitHub 705; blokuje test makiety z dzieckiem                                |
+| S-78       | clock-read-on-screen         | Zegar: tryb Odczytaj na ekranie | yes                   | GitHub 697; `/10x-new clock-read-on-screen`; nowa US i FR, makieta          |
+| S-79       | count-card                   | Karta „Policz”                  | no                    | Brak issue; najpierw framing (`/10x-frame`) i makieta, potem PRD            |
 
 ## Open Roadmap Questions
 
 1. **Insight — czemu gotowe paczki PDF nie rozwiązują tego poza skończoną biblioteką?** — Owner: user. Block: no (PRD Open Questions 1).
 2. ~~Co dziecko widzi po złym sprawdzeniu sudoku na ekranie?~~ — Rozstrzygnięte 2026-12-06 (PRD Open Questions 23): złe pola w ciągłej bordowej ramce, bez dobrej odpowiedzi.
 3. **Czy na 4×4 ekran daje coś ponad papier?** — Owner: user. Block: no; może zmienić S-56 albo S-57 (PRD Open Questions 24).
-4. **„Jak poszło” dla rodzica i zapis gry** — Owner: user. Block: S-58 w następnym kamieniu, nie w M-8 (PRD Open Questions 25).
+4. **Zapis gry w profilu** — Owner: user. Block: no; podsumowanie bez zapisu to S-58 w M-9, zapis, historia i album to GitHub 706–708 (M-10, PRD Open Questions 25).
 5. ~~Głos postaci czytający polecenie~~ — Rozstrzygnięte 2026-12-20 (PRD Open Questions 26, GitHub 683): polecenie czyta głośnik obok strzałki wyjścia, tylko po stuknięciu i polskim głosem przeglądarki, a nie postać.
 6. ~~Która karta jako druga na ekranie?~~ — Rozstrzygnięte 2026-12-02: do M-8 wchodzą „Kto ma więcej”, „Który nie pasuje”, „Od najmniejszego”, Sekwencje i „Cienie” (S-61–S-65), w tej kolejności. PRD v8 uzupełnione (US-44–US-48, FR-054–FR-059).
 7. **Czy poziomy „Kto ma więcej” i „Który nie pasuje” pasują dziecku, a wygląd monety i banknotu jest czytelny bez kopiowania wzorów NBP?** — Owner: user. Block: no (PRD Open Questions 14).
 
+8. **Czy M-9 ma na końcu Stryker i test-plan jak M-7 i M-8?** — Owner: user. Block: no; slice'y S-59/S-60/S-71 były w tamtych kamieniach, tu nie ma ich w opisie, więc nie dodano ich bez zgody.
+9. **Czy kamień zamyka się z zablokowanymi S-58 i S-79 (test makiety z dzieckiem, reguła „Policz”)?** — Owner: user. Block: no; „Done when” wymaga wszystkich pozycji.
+
 ## Parked
 
-- **Nonogram i Zegar w trybie Odczytaj na ekranie** — Why parked: PRD §Non-Goals; kandydaci w „Po tym kamieniu”.
+- **Nonogram na ekranie** — Why parked: PRD §Non-Goals; kandydat w „Po tym kamieniu” (Zegar w trybie Odczytaj wszedł do M-9 jako S-78).
 - **Tryb gry na stronie głównej, w którym dziecko samo wybiera kartę** — Why parked: PRD §Non-Goals i Business Logic „Karty na ekranie”; widok gry otwiera rodzic.
 - **Podpowiedzi w trakcie gry (np. powtórki w rzędzie)** — Why parked: PRD §Non-Goals (M-8).
 - **Licznik rozwiązanych kart, czas, punkty, rankingi** — Why parked: PRD §Non-Goals (M-8); użytkowniczka chce wiedzieć, jak poszło, a nie ile kart (S-58).
@@ -326,16 +263,14 @@ Issues na GitHubie z etykietą `roadmap-slice` idą za „At a glance” i „Do
 
 ## Po tym kamieniu
 
-Nie wlicza się do „Done when” M-8.
+Nie wlicza się do „Done when” M-9.
 
-- **S-58: „Jak poszło” dla rodzica** (change `sudoku-on-screen-parent-view`, US-43) — przeniesiony z M-8 2026-12-20, status `blocked`. Rodzic po grze widzi, jak poszło (błędy, gdzie dziecko się myliło), w kształcie wybranym po teście z dzieckiem: na ekranie po grze albo zapisane w profilu. Prerequisites: S-56. Blokuje test makiety z dzieckiem i decyzja w PRD (Open Questions 25): zapis wymaga zmiany NFR o nieprzechowywaniu kart i dotyka profilu (US-08).
-
-- **Kolejne karty na ekranie** (PRD „Po MVP”, Business Logic „Karty na ekranie”) — docelowo więcej kart, ale nie wszystkie. Już w M-8: „Kto ma więcej”, „Który nie pasuje”, „Od najmniejszego”, Sekwencje, „Cienie” (S-61–S-65) oraz Zegar w trybie Połącz, Kodowanie, Labirynt liczbowy i Krzyżówka matematyczna (S-67–S-70). Pozostali kandydaci (karty bez umiejętności „Rysowanie”): Zegar w trybie Odczytaj (po klawiaturze cyfr z S-70) i Nonogram; każdy z makietą, gdy wstawia się inaczej niż stuknięciem w pole.
+- **Kolejne karty na ekranie** (PRD „Po MVP”, Business Logic „Karty na ekranie”) — docelowo więcej kart, ale nie wszystkie. Już w M-8: „Kto ma więcej”, „Który nie pasuje”, „Od najmniejszego”, Sekwencje, „Cienie” (S-61–S-65) oraz Zegar w trybie Połącz, Kodowanie, Labirynt liczbowy i Krzyżówka matematyczna (S-67–S-70). Pozostali kandydaci (karty bez umiejętności „Rysowanie”): Nonogram (Zegar w trybie Odczytaj jest w M-9 jako S-78); każdy z makietą, gdy wstawia się inaczej niż stuknięciem w pole.
 - **Przeciąganie symboli we wszystkich kartach na ekranie** — drugi sposób wstawiania obok stuknięć, po teście z dzieckiem (decyzja 2026-12-04); w M-8 zostaje poza zakresem (PRD §Non-Goals).
 - **Obrysy postaci na kratce** — warunek dla „Połącz kropki” i „Nonogram i dyktando postaci”.
 - **Rysunki wektorowe do kart obrazkowych** — warunek dla „Połącz kropki” i „Znajdź różnice”.
 - **Połącz kropki**, **Znajdź różnice**, **Nonogram i dyktando postaci**, **Pieniądze, ciąg dalszy** — nowe karty do druku z PRD „Po MVP”.
-- **Policz**, **Piramidy liczbowe**, **Futoshiki** (rozważone 2026-11-18) — kandydaci na karty do druku.
+- **Piramidy liczbowe**, **Futoshiki** (rozważone 2026-11-18) — kandydaci na karty do druku; „Policz” wszedł do M-9 jako S-79.
 
 Kolorowanki oraz działania na liczbach z dopiskiem waluty zostają poza tą listą.
 
