@@ -74,7 +74,7 @@ Navigation aid — groups items that share a Prerequisites chain. Canonical orde
 What's already in place in the codebase as of `2026-12-21` (po M-8; z kodu na `main`, wydanie `v2026.12.20`).
 Foundations below assume these are present and do NOT re-scaffold them.
 
-- **Frontend:** present — katalog 16 kart (`CARD_KINDS`), wspólna strona generatora `CardPage.tsx`, widok gry `PlayShell` na dziesięciu kartach, klawiatura cyfr `DigitKeypad`, głośnik `useInstructionSpeech` z wyborem polskiego głosu (`pickPolishVoice`). Teksty są w kodzie po polsku, strony mają sztywne `lang="pl"`; mechanizmu wielu języków nie ma.
+- **Frontend:** present — katalog 16 kart (`CARD_KINDS`), wspólna strona generatora `CardPage.tsx`, widok gry `PlayShell` na dziesięciu kartach, klawiatura cyfr `DigitKeypad`, głośnik `useInstructionSpeech` z wyborem głosu języka polecenia (`pickVoice`). Adresy z prefiksem języka (`/pl/…`, `/en/…`), rejestr języków `src/i18n/languages.ts`, słownik z testem kompletności i `t()`, przełącznik `LanguageSwitch`; przez `t()` idzie na razie tylko wycinek (stopka, „Wszystkie karty”, głośnik), reszta tekstów jest w kodzie po polsku.
 - **Backend / API:** absent by design — generowanie działa w przeglądarce.
 - **Data:** present — tylko na urządzeniu (`card-settings.ts`, `child-profiles.ts`, `last-used.ts`); gra na ekranie niczego nie zapisuje.
 - **Auth:** absent by design — jeden lokalny rodzic; konta to M-11.

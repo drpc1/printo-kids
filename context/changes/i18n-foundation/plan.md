@@ -550,9 +550,9 @@ Rewrite w middleware to jedno dodatkowe dopasowanie ścieżki na żądanie. Skry
 
 #### Automated
 
-- [ ] 5.1 Grep `polsk` i `pickPolishVoice` w `AGENTS.md`, `prd-index.md`, `prd.md`, `test-plan.md`, `roadmap.md` i wierszu „Głośnik” słownika nie znajduje reguły „polskiego głosu”
-- [ ] 5.2 Pełny job `ci` lokalnie: `npm run lint`, `npm run depcruise`, `npm test`, `npx astro check`, `npm run build`
-- [ ] 5.3 `npm run smoke` i pełne e2e Chromium przechodzą
+- [x] 5.1 Grep `polsk` i `pickPolishVoice` w `AGENTS.md`, `prd-index.md`, `prd.md`, `test-plan.md`, `roadmap.md` i wierszu „Głośnik” słownika nie znajduje reguły „polskiego głosu”
+- [x] 5.2 Pełny job `ci` lokalnie: `npm run lint`, `npm run depcruise`, `npm test`, `npx astro check`, `npm run build`
+- [x] 5.3 `npm run smoke` i pełne e2e Chromium przechodzą
 
 #### Manual
 
