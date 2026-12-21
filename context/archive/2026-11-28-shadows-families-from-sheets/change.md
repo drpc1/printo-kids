@@ -1,10 +1,10 @@
 ---
 change_id: shadows-families-from-sheets
 title: Rodziny Cieni z arkuszy użytkowniczki dla Poziomów 1–3
-status: impl_reviewed
+status: archived
 created: 2026-11-28
-updated: 2026-11-28
-archived_at: null
+updated: 2026-12-21
+archived_at: 2026-12-21T08:12:03Z
 ---
 
 ## Notes
