@@ -493,9 +493,9 @@ Rewrite w middleware to jedno dodatkowe dopasowanie ścieżki na żądanie. Skry
 
 #### Automated
 
-- [x] 1.1 `npm test` przechodzi, w tym nowe testy kompletności, rejestru i pamięci wyboru
-- [x] 1.2 Usunięcie jednego klucza z `en.ts` daje błąd `npx astro check` i czerwony `messages.test.ts` (sprawdzone i cofnięte)
-- [x] 1.3 `npm run lint` i `npm run depcruise` przechodzą
+- [x] 1.1 `npm test` przechodzi, w tym nowe testy kompletności, rejestru i pamięci wyboru — 916ee57d
+- [x] 1.2 Usunięcie jednego klucza z `en.ts` daje błąd `npx astro check` i czerwony `messages.test.ts` (sprawdzone i cofnięte) — 916ee57d
+- [x] 1.3 `npm run lint` i `npm run depcruise` przechodzą — 916ee57d
 
 ### Phase 2: Adresy i `<head>`
 

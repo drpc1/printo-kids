@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, test } from "node:test";
 import { LANGUAGES } from "./languages.ts";
-import { formatMessage, type Dictionary } from "./message.ts";
+import { formatMessage, type Dictionary, type MessageArgs } from "./message.ts";
 import { dictionaryProblems } from "./messages-check.ts";
 import { MESSAGES, t } from "./t.ts";
 
@@ -104,6 +104,24 @@ void describe("formatMessage", () => {
     assert.throws(() => formatMessage("pl", SAMPLE_PL["sample.fields"], { count: "2" }), /\{count\}/);
   });
 });
+
+// Type checks on the sample, run by `npx astro check` (never called): a forgotten parameter must not compile.
+function sampleText<K extends keyof typeof SAMPLE_PL>(key: K, ...args: MessageArgs<(typeof SAMPLE_PL)[K]>): string {
+  return formatMessage("pl", SAMPLE_PL[key], args[0]);
+}
+
+export function parameterTypeChecks(): void {
+  sampleText("sample.greeting", { name: "Ola" });
+  sampleText("sample.fields", { count: 2 });
+  // @ts-expect-error A text with {name} needs its parameter.
+  sampleText("sample.greeting");
+  // @ts-expect-error The parameter has to be the one the text names.
+  sampleText("sample.greeting", { nam: "Ola" });
+  // @ts-expect-error A plural text needs a numeric count.
+  sampleText("sample.fields", { count: "2" });
+  // @ts-expect-error A text without parameters takes none.
+  t("pl", "nav.allCards", { name: "Ola" });
+}
 
 void describe("t", () => {
   void test("returns the text of the key in the given language", () => {

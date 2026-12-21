@@ -9,6 +9,17 @@ export type Dictionary = Readonly<Record<string, Message>>;
 // A plural message picks its form by the parameter "count".
 export type MessageParams = Readonly<Record<string, string | number>>;
 
+// Names of the {name} parameters in a literal text, or in every form of a literal plural text.
+type ParamNames<Text> = Text extends `${string}{${infer Name}}${infer Rest}` ? Name | ParamNames<Rest> : never;
+
+type TextsOf<M> = M extends string ? M : M[keyof M];
+
+// The parameters a caller must pass for message M: none for a text without parameters, otherwise each name
+// (count as a number), so a forgotten parameter is a type error and never a page that fails to render.
+export type MessageArgs<M> = [ParamNames<TextsOf<M>>] extends [never]
+  ? [params?: undefined]
+  : [params: { readonly [Name in ParamNames<TextsOf<M>>]: Name extends "count" ? number : string | number }];
+
 const PARAM = /\{(\w+)\}/g;
 
 const pluralRules = new Map<string, Intl.PluralRules>();
