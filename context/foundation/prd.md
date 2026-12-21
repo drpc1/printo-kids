@@ -1692,16 +1692,16 @@ Zdanie, które czyta głośnik (decyzja 2026-12-20, GitHub 683). Karta, na któr
 Aplikacja ma wersję polską i angielską (brytyjską, `en-GB`). Polski jest językiem domyślnym.
 
 - Adresy: każda strona ma adres z prefiksem języka, `/pl/…` i `/en/…`. Część karty w adresie jest wspólna dla języków (`/pl/maze`, `/en/maze`); przetłumaczonych ścieżek nie ma. Strona ma `lang` swojego języka (`pl`, `en-GB`), `hreflang` każdego dostępnego języka (`pl`, `en`) i `x-default` oraz canonical na adres z prefiksem.
-- Polski alias: adres bez prefiksu (`/`, `/maze`, stare linki, także `/labirynt`, który przenosi na `/maze`) pokazuje polską stronę z canonical na `/pl/…`, bez przekierowania. Stare polskie adresy z prefiksem (`/en/labirynt`) nie istnieją.
+- Polski alias: adres bez prefiksu (`/`, `/maze`, stare linki, także `/labirynt`, który przenosi na `/maze`) pokazuje polską stronę z canonical na `/pl/…`, bez przekierowania. Stare polskie ścieżki z prefiksem (`/pl/labirynt`, `/en/labirynt`) dają 404.
 - Wybór języka: język wynika z adresu. Rodzic zmienia go przełącznikiem obok rogu profilu (na stronie „Jak to działa” w tym samym miejscu): jeden przycisk 44 px z kodem drugiego języka („EN” na polskiej stronie, „PL” na angielskiej), z nazwą dostępną w tamtym języku i ukryty w druku. Przełącznik przenosi na tę samą stronę w drugim języku i zapamiętuje wybór na urządzeniu. Wybór nie idzie na serwer i nie ma ciasteczka. Zapisuje go tylko przełącznik; sama wizyta pod `/en/…` go nie zmienia, a języka przeglądarki aplikacja nie sprawdza. Gdy urządzenie pamięta inny język niż polski, polski alias od razu przenosi na `/<język>/…` z tą samą ścieżką. Linki w aplikacji prowadzą do adresów w języku strony.
 - Język w przygotowaniu działa lokalnie, w testach i na stagingu. Na produkcji jego adresy dają 404, przełącznik go nie pokazuje, a `hreflang` go nie wymienia. Może mieć część tekstów po polsku. Dziś w przygotowaniu jest angielski.
-- Teksty interfejsu są w słowniku każdego języka. Brak tekstu albo formy liczby mnogiej w którymś języku zatrzymuje wdrożenie (test kompletności).
-- Postacie i ich nazwy tłumaczy się jak tekst interfejsu. Id postaci się nie zmienia, więc profile i zapamiętane ustawienia działają w każdym języku.
-- Dyktando i kodowanie: treść karty (strzałki i cyfry, `3 →`) nie zależy od języka. Tłumaczy się polecenie i opisy poziomów.
-- Waluta „Kto ma więcej”: domyślna waluta zależy od języka: polski złote, angielski funty, niemiecki, hiszpański, portugalski i francuski euro. Waluta zapisana w profilu albo w ostatnich parametrach zawsze wygrywa. Funty wchodzą do walut karty z angielską wersją kart.
-- Zegar: jedna reguła we wszystkich językach. Przełącznik 24 h i słowo pory dnia pod tarczą działają jak po polsku, w języku strony („in the morning”, „in the afternoon”, „in the evening”, „at night”). Zegar cyfrowy pokazuje `7:30` i `19:05`, bez am/pm.
-- Odmiana: formę liczby mnogiej wybiera reguła języka (`Intl.PluralRules`), a tłumaczenie ma formę dla każdej kategorii tego języka (`one`, `few`, `many`, `other`).
-- Kolejność: katalog, kategorie, podsumowanie profilu i wiersze „Jak to działa” idą alfabetycznie w języku strony.
+- Teksty interfejsu są w słowniku każdego języka. Dziś przez słownik idzie wycinek: stopka, „Wszystkie karty”, nazwa głośnika i przełącznik; pozostałe teksty, także kartki A4, przechodzą do słownika od S-72. Brak tekstu albo formy liczby mnogiej w którymś języku zatrzymuje wdrożenie (test kompletności).
+- Postacie i ich nazwy tłumaczy się jak tekst interfejsu (od S-72). Id postaci się nie zmienia, więc profile i zapamiętane ustawienia działają w każdym języku.
+- Dyktando i kodowanie: treść karty (strzałki i cyfry, `3 →`) nie zależy od języka. Tłumaczy się polecenie i opisy poziomów (od S-72).
+- Waluta „Kto ma więcej” (od S-72): domyślna waluta zależy od języka: polski złote, angielski funty, niemiecki, hiszpański, portugalski i francuski euro. Waluta zapisana w profilu albo w ostatnich parametrach zawsze wygrywa. Funty wchodzą do walut karty z angielską wersją kart.
+- Zegar (od S-72): jedna reguła we wszystkich językach. Przełącznik 24 h i słowo pory dnia pod tarczą działają jak po polsku, w języku strony („in the morning”, „in the afternoon”, „in the evening”, „at night”). Zegar cyfrowy pokazuje `7:30` i `19:05`, bez am/pm.
+- Odmiana (od S-72): formę liczby mnogiej wybiera reguła języka (`Intl.PluralRules`), a tłumaczenie ma formę dla każdej kategorii tego języka (`one`, `few`, `many`, `other`).
+- Kolejność (od S-72): katalog, kategorie, podsumowanie profilu i wiersze „Jak to działa” idą alfabetycznie w języku strony; do tego czasu po polsku, także na `/en/…`.
 - Głośnik: głos wybiera się dla języka zdania polecenia, nie strony (zasady wyżej, „Karty na ekranie”), a nazwa dostępna przycisku jest w języku strony.
 
 (decyzja 2026-12-21, GitHub 699)
