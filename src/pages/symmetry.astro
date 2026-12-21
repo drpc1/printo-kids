@@ -5,7 +5,7 @@ import Layout from "@/layouts/Layout.astro";
 import { cardPageTitle, cardTitle } from "@/lib/cards";
 ---
 
-<Layout title={cardPageTitle("symetria")} lang="pl">
+<Layout title={cardPageTitle("symetria")}>
   <GeneratorShell heading={cardTitle("symetria")} description="Wygeneruj kartę symetrii i wydrukuj ją na kartce A4.">
     <SymmetryGenerator client:only="react" />
   </GeneratorShell>

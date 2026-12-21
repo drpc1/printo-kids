@@ -18,7 +18,9 @@ import {
 import type { CardSettingsMap } from "@/lib/card-settings";
 import { readActiveProfile } from "@/lib/active-profile";
 import { Separator } from "@/components/ui/separator";
+import { useLanguage } from "@/hooks/useLanguage";
 import { useToday } from "@/hooks/useToday";
+import { LanguageSwitch } from "@/components/LanguageSwitch";
 import { profileCardGroups } from "@/lib/card-summary";
 import { readLastUsed } from "@/lib/last-used";
 import {
@@ -323,19 +325,24 @@ export function ProfileCorner({
 
   return (
     <Dialog open={profileOpen} onOpenChange={handleProfileOpenChange}>
-      <DialogTrigger asChild>
-        <Button
-          type="button"
-          variant="ghost"
-          aria-label={cornerLabel}
-          className={cn(
-            "text-muted-foreground hover:text-foreground absolute top-4 right-4 z-40 h-auto max-w-48 px-2 py-1 text-base font-normal print:hidden sm:pointer-fine:fixed",
-            "pointer-coarse:min-h-11",
-          )}
-        >
-          <span className={cn("min-w-0 truncate")}>{cornerLabel}</span>
-        </Button>
-      </DialogTrigger>
+      {/* The language switch and the corner share one row in the top right corner; the row keeps the corner at its own
+          height. */}
+      <div className={cn("absolute top-4 right-4 z-40 flex items-start gap-2 print:hidden sm:pointer-fine:fixed")}>
+        <LanguageSwitch />
+        <DialogTrigger asChild>
+          <Button
+            type="button"
+            variant="ghost"
+            aria-label={cornerLabel}
+            className={cn(
+              "text-muted-foreground hover:text-foreground h-auto max-w-48 px-2 py-1 text-base font-normal",
+              "pointer-coarse:min-h-11",
+            )}
+          >
+            <span className={cn("min-w-0 truncate")}>{cornerLabel}</span>
+          </Button>
+        </DialogTrigger>
+      </div>
       <DialogContent
         className={cn("max-h-[calc(100dvh-2rem)]")}
         header={
@@ -580,7 +587,8 @@ const SUMMARY_LINK_CLASS =
  */
 function ProfileSummary({ profile }: { profile: ChildProfile }) {
   const today = useToday();
-  const { used, defaults } = profileCardGroups(profile, today);
+  const language = useLanguage();
+  const { used, defaults } = profileCardGroups(language, profile, today);
   return (
     <div className={cn("flex flex-col gap-2")}>
       <p className={cn("text-muted-foreground text-sm")}>

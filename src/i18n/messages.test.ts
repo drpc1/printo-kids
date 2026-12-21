@@ -1,0 +1,133 @@
+import assert from "node:assert/strict";
+import { describe, test } from "node:test";
+import { LANGUAGES } from "./languages.ts";
+import { formatMessage, type Dictionary, type MessageArgs } from "./message.ts";
+import { dictionaryProblems } from "./messages-check.ts";
+import { MESSAGES, t } from "./t.ts";
+
+// The app has no plural text yet, so plural forms are checked on a sample that exists only here.
+const SAMPLE_PL = {
+  "sample.fields": { one: "{count} pole", few: "{count} pola", many: "{count} pól", other: "{count} pola" },
+  "sample.greeting": "Cześć, {name}!",
+} as const satisfies Dictionary;
+
+const SAMPLE_EN = {
+  "sample.fields": { one: "{count} field", other: "{count} fields" },
+  "sample.greeting": "Hi, {name}!",
+} as const satisfies Dictionary;
+
+void describe("dictionary of every language in the registry", () => {
+  for (const language of LANGUAGES) {
+    void test(`${language.id} has exactly the keys of pl, no empty text, the same parameters and every plural form of ${language.tag}`, () => {
+      assert.deepEqual(dictionaryProblems(MESSAGES.pl, MESSAGES[language.id], language.tag), []);
+    });
+  }
+});
+
+void describe("dictionaryProblems", () => {
+  void test("a dictionary missing a key reports that key (the test above can go red)", () => {
+    const broken: Record<string, string> = { ...MESSAGES.en };
+    delete broken["footer.feedback"];
+
+    assert.deepEqual(dictionaryProblems(MESSAGES.pl, broken, "en-GB"), [{ key: "footer.feedback", kind: "missing" }]);
+  });
+
+  void test("an extra key and an empty text are reported", () => {
+    const broken = { ...MESSAGES.en, "nav.allCards": " ", "footer.extra": "Extra" };
+
+    assert.deepEqual(dictionaryProblems(MESSAGES.pl, broken, "en-GB"), [
+      { key: "nav.allCards", kind: "empty" },
+      { key: "footer.extra", kind: "extra" },
+    ]);
+  });
+
+  void test("the sample dictionaries are complete for their own plural rules", () => {
+    assert.deepEqual(dictionaryProblems(SAMPLE_PL, SAMPLE_PL, "pl"), []);
+    assert.deepEqual(dictionaryProblems(SAMPLE_PL, SAMPLE_EN, "en-GB"), []);
+  });
+
+  void test("a lost parameter is reported", () => {
+    const broken = { ...SAMPLE_EN, "sample.greeting": "Hi!" };
+
+    assert.deepEqual(dictionaryProblems(SAMPLE_PL, broken, "en-GB"), [
+      { key: "sample.greeting", kind: "params", detail: "Hi! has {}, expected {name}" },
+    ]);
+  });
+
+  void test("a plural form the language needs is reported, and so is one it never picks", () => {
+    const { few: _few, ...withoutFew } = SAMPLE_PL["sample.fields"];
+
+    assert.deepEqual(dictionaryProblems(SAMPLE_PL, { ...SAMPLE_PL, "sample.fields": withoutFew }, "pl"), [
+      { key: "sample.fields", kind: "plural-form-missing", detail: "few" },
+    ]);
+    assert.deepEqual(
+      dictionaryProblems(SAMPLE_PL, { ...SAMPLE_EN, "sample.fields": SAMPLE_PL["sample.fields"] }, "en-GB"),
+      [
+        { key: "sample.fields", kind: "plural-form-extra", detail: "few" },
+        { key: "sample.fields", kind: "plural-form-extra", detail: "many" },
+      ],
+    );
+  });
+
+  void test("plain text where the source has plural forms is reported", () => {
+    const broken = { ...SAMPLE_EN, "sample.fields": "{count} fields" };
+
+    assert.deepEqual(dictionaryProblems(SAMPLE_PL, broken, "en-GB"), [
+      { key: "sample.fields", kind: "shape", detail: "plain text" },
+    ]);
+  });
+});
+
+void describe("formatMessage", () => {
+  void test("picks the Polish plural form by count", () => {
+    const fields = SAMPLE_PL["sample.fields"];
+    assert.deepEqual(
+      [1, 2, 4, 5, 12, 22, 25].map((count) => formatMessage("pl", fields, { count })),
+      ["1 pole", "2 pola", "4 pola", "5 pól", "12 pól", "22 pola", "25 pól"],
+    );
+  });
+
+  void test("picks the English plural form by count", () => {
+    const fields = SAMPLE_EN["sample.fields"];
+    assert.deepEqual(
+      [1, 2, 5].map((count) => formatMessage("en-GB", fields, { count })),
+      ["1 field", "2 fields", "5 fields"],
+    );
+  });
+
+  void test("fills named parameters", () => {
+    assert.equal(formatMessage("pl", SAMPLE_PL["sample.greeting"], { name: "Ola" }), "Cześć, Ola!");
+  });
+
+  void test("a missing parameter or a plural text without a numeric count throws", () => {
+    assert.throws(() => formatMessage("pl", SAMPLE_PL["sample.greeting"]), /\{name\}/);
+    assert.throws(() => formatMessage("pl", SAMPLE_PL["sample.fields"], { count: "2" }), /\{count\}/);
+  });
+});
+
+// Type checks on the sample, run by `npx astro check` (never called): a forgotten parameter must not compile.
+function sampleText<K extends keyof typeof SAMPLE_PL>(key: K, ...args: MessageArgs<(typeof SAMPLE_PL)[K]>): string {
+  return formatMessage("pl", SAMPLE_PL[key], args[0]);
+}
+
+export function parameterTypeChecks(): void {
+  sampleText("sample.greeting", { name: "Ola" });
+  sampleText("sample.fields", { count: 2 });
+  // @ts-expect-error A text with {name} needs its parameter.
+  sampleText("sample.greeting");
+  // @ts-expect-error The parameter has to be the one the text names.
+  sampleText("sample.greeting", { nam: "Ola" });
+  // @ts-expect-error A plural text needs a numeric count.
+  sampleText("sample.fields", { count: "2" });
+  // @ts-expect-error A text without parameters takes none.
+  t("pl", "nav.allCards", { name: "Ola" });
+}
+
+void describe("t", () => {
+  void test("returns the text of the key in the given language", () => {
+    assert.equal(t("pl", "nav.allCards"), "Wszystkie karty");
+    assert.equal(t("en", "nav.allCards"), "All cards");
+    assert.equal(t("pl", "play.readInstruction"), "Przeczytaj polecenie");
+    assert.equal(t("en", "footer.opensInNewTab"), "(opens in a new tab)");
+  });
+});

@@ -1,4 +1,4 @@
-// Smoke test: the product pages (/ card catalog, /maze maze generator, /symmetry symmetry generator, /sequences sequence generator, /sudoku sudoku generator, /nonogram nonogram generator, /dictation graphic dictation generator, /how-it-works how it works page) are served, the old Polish card paths redirect, and the starter account routes are gone.
+// Smoke test: the product pages (/ card catalog, /maze maze generator, /symmetry symmetry generator, /sequences sequence generator, /sudoku sudoku generator, /nonogram nonogram generator, /dictation graphic dictation generator, /how-it-works how it works page) are served, the old Polish card paths redirect, the pages answer under /pl/ and /en/ with lang and canonical, and the starter account routes are gone.
 // Zero dependencies on purpose. Run against a live server: BASE_URL=http://localhost:4321 node scripts/smoke.mjs
 
 const BASE_URL = process.env.BASE_URL ?? "http://localhost:4321";
@@ -72,6 +72,44 @@ const steps = [
     () => request("/how-it-works"),
     (actual) => actual.status === 200 && actual.body.includes("Jak to działa"),
     "200 and Jak to działa",
+  ],
+  [
+    "/pl/ renders the Polish card catalog",
+    () => request("/pl/"),
+    (actual) =>
+      actual.status === 200 && actual.body.includes(CATALOG_SENTENCE) && actual.body.includes('<html lang="pl"'),
+    `200, ${CATALOG_SENTENCE} and lang="pl"`,
+  ],
+  [
+    "/pl/maze renders the Polish worksheet sentence",
+    () => request("/pl/maze"),
+    (actual) => actual.status === 200 && actual.body.includes(HOME_SENTENCE) && actual.body.includes('<html lang="pl"'),
+    `200, ${HOME_SENTENCE} and lang="pl"`,
+  ],
+  // Smoke runs on a local preview: on the production host a language in preparation gives 404 and this step fails.
+  [
+    "/en/maze is served in English off the production host",
+    () => request("/en/maze"),
+    (actual) => actual.status === 200 && actual.body.includes('<html lang="en-GB"'),
+    '200 and lang="en-GB"',
+  ],
+  [
+    "/xx/maze is a 404 page with content",
+    () => request("/xx/maze"),
+    (actual) => actual.status === 404 && actual.body.trim().length > 0,
+    "404 with a non-empty body",
+  ],
+  [
+    "/pl/100%25 is a 404 page, not a server error",
+    () => request("/pl/100%25"),
+    (actual) => actual.status === 404 && actual.body.trim().length > 0,
+    "404 with a non-empty body",
+  ],
+  [
+    "/maze points its canonical at /pl/maze",
+    () => request("/maze"),
+    (actual) => actual.status === 200 && /<link[^>]*rel="canonical"[^>]*href="[^"]*\/pl\/maze"/.test(actual.body),
+    'rel="canonical" on /pl/maze',
   ],
   [
     "labirynt redirects to /maze",

@@ -126,7 +126,7 @@ export function NumberMazePlay({
           <Check aria-hidden className={cn("size-1/2")} />
         </RoundButton>
       }
-      speech={{ text: level.screenInstruction, key: numberMazeCardKey(playCard) }}
+      speech={{ text: level.screenInstruction, language: "pl", key: numberMazeCardKey(playCard) }}
     />
   );
 }

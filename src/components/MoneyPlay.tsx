@@ -161,7 +161,7 @@ export function MoneyPlay({
           <Check aria-hidden className={cn("size-1/2")} />
         </RoundButton>
       }
-      speech={{ text: MONEY_SHEET.screenInstruction, key: playCard.key }}
+      speech={{ text: MONEY_SHEET.screenInstruction, language: "pl", key: playCard.key }}
     />
   );
 }

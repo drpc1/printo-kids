@@ -1,4 +1,6 @@
 import { Volume2 } from "lucide-react";
+import { useLanguage } from "@/hooks/useLanguage";
+import { t } from "@/i18n/t";
 import { cn } from "@/lib/utils";
 
 /**
@@ -8,10 +10,11 @@ import { cn } from "@/lib/utils";
  * board.
  */
 export function PlaySpeakButton({ speaking, onToggle }: { speaking: boolean; onToggle: () => void }) {
+  const language = useLanguage();
   return (
     <button
       type="button"
-      aria-label="Przeczytaj polecenie"
+      aria-label={t(language, "play.readInstruction")}
       aria-pressed={speaking}
       onClick={onToggle}
       onPointerDown={(event) => {

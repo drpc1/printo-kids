@@ -29,8 +29,13 @@ export interface SpeechLog {
 export const LOCAL_POLISH: MockVoice = { name: "Paulina", lang: "pl-PL", localService: true };
 export const NETWORK_POLISH: MockVoice = { name: "Google polski", lang: "pl-PL", localService: false };
 export const LOCAL_ENGLISH: MockVoice = { name: "Alex", lang: "en-US", localService: true };
+export const LOCAL_BRITISH: MockVoice = {
+  name: "Microsoft Hazel - English (United Kingdom)",
+  lang: "en-GB",
+  localService: true,
+};
 
-/** The speaker's accessible name. */
+/** The speaker's accessible name on a Polish page; on /en/… it is `t("en", "play.readInstruction")`. */
 export const SPEAKER = "Przeczytaj polecenie";
 
 /** A palette button or other toggle of a game view, never the speaker (which also has `aria-pressed`). */

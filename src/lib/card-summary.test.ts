@@ -20,7 +20,7 @@ function byId(summaries: ReturnType<typeof cardSummaries>, id: string) {
 void describe("cardSummaries", () => {
   void test("a remembered Boże Narodzenie reads as Wszystkie outside its window and stays with the right date", () => {
     const saved = { symetria: { level: "lat5", colors: false, category: "boze-narodzenie" } } as const;
-    const detail = (today?: Date) => byId(cardSummaries(profile("lat5", saved), today), "symetria").detail;
+    const detail = (today?: Date) => byId(cardSummaries("pl", profile("lat5", saved), today), "symetria").detail;
     assert.match(detail(), /Boże Narodzenie/);
     assert.match(detail(new Date(2026, 11, 10)), /Boże Narodzenie/);
     assert.match(detail(new Date(2027, 1, 10)), /Wszystkie/);
@@ -28,19 +28,24 @@ void describe("cardSummaries", () => {
   });
 
   void test("lists every card in catalog order with their pages", () => {
-    const summaries = cardSummaries(profile("lat5"));
+    const summaries = cardSummaries("pl", profile("lat5"));
     assert.deepEqual(
       summaries.map((summary) => [summary.id, summary.href]),
-      cardsInCatalogOrder().map((kind) => [kind.id, kind.href]),
+      cardsInCatalogOrder().map((kind) => [kind.id, `/pl${kind.href}`]),
     );
   });
 
+  void test("the links lead to the card in the given language", () => {
+    assert.equal(byId(cardSummaries("en", profile("lat5")), "labirynt").href, "/en/maze");
+    assert.equal(byId(profileCardGroups("en", profile("lat5")).defaults, "sudoku").href, "/en/sudoku");
+  });
+
   void test("a profile with only a maze level shows it and the rest as defaults", () => {
-    const summaries = cardSummaries(profile("lat6"));
+    const summaries = cardSummaries("pl", profile("lat6"));
     assert.deepEqual(byId(summaries, "labirynt"), {
       id: "labirynt",
       title: "Labirynt",
-      href: "/maze",
+      href: "/pl/maze",
       used: true,
       badge: "poz. 4",
       detail: "Poziom 4",
@@ -53,7 +58,7 @@ void describe("cardSummaries", () => {
   });
 
   void test("a profile without a maze entry still counts the maze as used, at the default level", () => {
-    const maze = byId(cardSummaries(profile(null)), "labirynt");
+    const maze = byId(cardSummaries("pl", profile(null)), "labirynt");
     assert.equal(maze.used, true);
     assert.equal(maze.badge, "poz. 3");
     assert.equal(maze.detail, "Poziom 3");
@@ -61,6 +66,7 @@ void describe("cardSummaries", () => {
 
   void test("a profile that used cards shows the level on the badge and every setting in the detail", () => {
     const summaries = cardSummaries(
+      "pl",
       profile("lat6", {
         symetria: { level: "lat6", colors: true, category: "wszystkie" },
         nonogram: { level: "sredni", category: "zwierzeta" },
@@ -81,36 +87,39 @@ void describe("cardSummaries", () => {
   });
 
   void test("the Kształty category shows its label in the detail", () => {
-    const summaries = cardSummaries(profile("lat6", { nonogram: { level: "trudny", category: "ksztalty" } }));
+    const summaries = cardSummaries("pl", profile("lat6", { nonogram: { level: "trudny", category: "ksztalty" } }));
     assert.equal(byId(summaries, "nonogram").detail, "trudny · Kształty");
   });
 
   void test("the symmetry colors appear only when they are on", () => {
     const off = byId(
-      cardSummaries(profile("lat5", { symetria: { level: "lat5", colors: false, category: "wszystkie" } })),
+      cardSummaries("pl", profile("lat5", { symetria: { level: "lat5", colors: false, category: "wszystkie" } })),
       "symetria",
     );
     assert.equal(off.detail, "Poziom 2 · Wszystkie");
   });
 
   void test("the sequence colors appear only when they are on", () => {
-    const off = byId(cardSummaries(profile("lat5", { sekwencje: { level: "lat5", colors: false } })), "sekwencje");
+    const off = byId(
+      cardSummaries("pl", profile("lat5", { sekwencje: { level: "lat5", colors: false } })),
+      "sekwencje",
+    );
     assert.equal(off.badge, "poz. 2");
     assert.equal(off.detail, "Poziom 2");
-    const on = byId(cardSummaries(profile("lat5", { sekwencje: { level: "lat5", colors: true } })), "sekwencje");
+    const on = byId(cardSummaries("pl", profile("lat5", { sekwencje: { level: "lat5", colors: true } })), "sekwencje");
     assert.equal(on.badge, "poz. 2");
     assert.equal(on.detail, "Poziom 2 · kolory");
   });
 
   void test("the money card shows its named level and is unused until the profile chose one", () => {
-    const fresh = cardSummaries(profile("lat5"));
+    const fresh = cardSummaries("pl", profile("lat5"));
     assert.equal(byId(fresh, "pieniadze").used, false);
     assert.equal(byId(fresh, "pieniadze").badge, null);
     assert.equal(byId(fresh, "pieniadze").title, "Kto ma więcej");
-    assert.equal(byId(fresh, "pieniadze").href, "/money");
+    assert.equal(byId(fresh, "pieniadze").href, "/pl/money");
 
     const chosen = byId(
-      cardSummaries(profile("lat5", { pieniadze: { level: "latwy", currency: "pln", colors: false } })),
+      cardSummaries("pl", profile("lat5", { pieniadze: { level: "latwy", currency: "pln", colors: false } })),
       "pieniadze",
     );
     assert.equal(chosen.used, true);
@@ -118,48 +127,54 @@ void describe("cardSummaries", () => {
     assert.equal(chosen.detail, "łatwy");
 
     const colored = byId(
-      cardSummaries(profile("lat5", { pieniadze: { level: "latwy", currency: "pln", colors: true } })),
+      cardSummaries("pl", profile("lat5", { pieniadze: { level: "latwy", currency: "pln", colors: true } })),
       "pieniadze",
     );
     assert.equal(colored.detail, "łatwy · kolory");
 
     const euro = byId(
-      cardSummaries(profile("lat5", { pieniadze: { level: "sredni", currency: "eur", colors: true } })),
+      cardSummaries("pl", profile("lat5", { pieniadze: { level: "sredni", currency: "eur", colors: true } })),
       "pieniadze",
     );
     assert.equal(euro.detail, "średni · € · kolory");
     const dollars = byId(
-      cardSummaries(profile("lat5", { pieniadze: { level: "sredni", currency: "usd", colors: false } })),
+      cardSummaries("pl", profile("lat5", { pieniadze: { level: "sredni", currency: "usd", colors: false } })),
       "pieniadze",
     );
     assert.equal(dollars.detail, "średni · $");
   });
 
   void test("the odd-one-out card shows its named level and colors, and is unused until the profile chose one", () => {
-    const fresh = cardSummaries(profile("lat5"));
+    const fresh = cardSummaries("pl", profile("lat5"));
     assert.equal(byId(fresh, "niepasuje").used, false);
     assert.equal(byId(fresh, "niepasuje").badge, null);
     assert.equal(byId(fresh, "niepasuje").title, "Który nie pasuje");
-    assert.equal(byId(fresh, "niepasuje").href, "/odd-one-out");
+    assert.equal(byId(fresh, "niepasuje").href, "/pl/odd-one-out");
 
-    const chosen = byId(cardSummaries(profile("lat5", { niepasuje: { level: "trudny", colors: false } })), "niepasuje");
+    const chosen = byId(
+      cardSummaries("pl", profile("lat5", { niepasuje: { level: "trudny", colors: false } })),
+      "niepasuje",
+    );
     assert.equal(chosen.used, true);
     assert.equal(chosen.badge, "trudny");
     assert.equal(chosen.detail, "trudny");
 
-    const colored = byId(cardSummaries(profile("lat5", { niepasuje: { level: "latwy", colors: true } })), "niepasuje");
+    const colored = byId(
+      cardSummaries("pl", profile("lat5", { niepasuje: { level: "latwy", colors: true } })),
+      "niepasuje",
+    );
     assert.equal(colored.detail, "łatwy · kolory");
   });
 
   void test("the copy-drawing card shows its named level and category, and is unused until the profile chose one", () => {
-    const fresh = cardSummaries(profile("lat5"));
+    const fresh = cardSummaries("pl", profile("lat5"));
     assert.equal(byId(fresh, "kopiuj").used, false);
     assert.equal(byId(fresh, "kopiuj").badge, null);
     assert.equal(byId(fresh, "kopiuj").title, "Skopiuj obrazek");
-    assert.equal(byId(fresh, "kopiuj").href, "/copy-drawing");
+    assert.equal(byId(fresh, "kopiuj").href, "/pl/copy-drawing");
 
     const chosen = byId(
-      cardSummaries(profile("lat5", { kopiuj: { level: "trudny", category: "zwierzeta", colors: false } })),
+      cardSummaries("pl", profile("lat5", { kopiuj: { level: "trudny", category: "zwierzeta", colors: false } })),
       "kopiuj",
     );
     assert.equal(chosen.used, true);
@@ -167,57 +182,66 @@ void describe("cardSummaries", () => {
     assert.equal(chosen.detail, "trudny · Zwierzęta");
 
     const colored = byId(
-      cardSummaries(profile("lat5", { kopiuj: { level: "trudny", category: "zwierzeta", colors: true } })),
+      cardSummaries("pl", profile("lat5", { kopiuj: { level: "trudny", category: "zwierzeta", colors: true } })),
       "kopiuj",
     );
     assert.equal(colored.detail, "trudny · kolory · Zwierzęta");
   });
 
   void test("the pattern-lines card shows its numbered level and says 'bez linii' only where the switch exists", () => {
-    const fresh = cardSummaries(profile("lat5"));
+    const fresh = cardSummaries("pl", profile("lat5"));
     assert.equal(byId(fresh, "szlaczki").used, false);
     assert.equal(byId(fresh, "szlaczki").badge, null);
     assert.equal(byId(fresh, "szlaczki").title, "Szlaczki");
-    assert.equal(byId(fresh, "szlaczki").href, "/patterns");
+    assert.equal(byId(fresh, "szlaczki").href, "/pl/patterns");
 
-    const lined = byId(cardSummaries(profile("lat5", { szlaczki: { level: "poziom3", lines: true } })), "szlaczki");
+    const lined = byId(
+      cardSummaries("pl", profile("lat5", { szlaczki: { level: "poziom3", lines: true } })),
+      "szlaczki",
+    );
     assert.equal(lined.badge, "poz. 3");
     assert.equal(lined.detail, "Poziom 3");
-    const bare = byId(cardSummaries(profile("lat5", { szlaczki: { level: "poziom4", lines: false } })), "szlaczki");
+    const bare = byId(
+      cardSummaries("pl", profile("lat5", { szlaczki: { level: "poziom4", lines: false } })),
+      "szlaczki",
+    );
     assert.equal(bare.detail, "Poziom 4 · bez linii");
-    const hidden = byId(cardSummaries(profile("lat5", { szlaczki: { level: "poziom2", lines: false } })), "szlaczki");
+    const hidden = byId(
+      cardSummaries("pl", profile("lat5", { szlaczki: { level: "poziom2", lines: false } })),
+      "szlaczki",
+    );
     assert.equal(hidden.badge, "poz. 2");
     assert.equal(hidden.detail, "Poziom 2");
   });
 
   void test("the math-crossword card shows its numbered level and nothing else", () => {
-    const fresh = byId(cardSummaries(profile("lat5")), "krzyzowka");
+    const fresh = byId(cardSummaries("pl", profile("lat5")), "krzyzowka");
     assert.equal(fresh.used, false);
     assert.equal(fresh.badge, null);
     assert.equal(fresh.title, "Krzyżówka matematyczna");
-    assert.equal(fresh.href, "/math-crossword");
+    assert.equal(fresh.href, "/pl/math-crossword");
 
-    const used = byId(cardSummaries(profile("lat5", { krzyzowka: { level: "poziom6" } })), "krzyzowka");
+    const used = byId(cardSummaries("pl", profile("lat5", { krzyzowka: { level: "poziom6" } })), "krzyzowka");
     assert.equal(used.badge, "poz. 6");
     assert.equal(used.detail, "Poziom 6");
   });
 
   void test("the clock card shows its numbered level, always the mode, and 24 h only when it is on", () => {
-    const fresh = byId(cardSummaries(profile("lat5")), "zegar");
+    const fresh = byId(cardSummaries("pl", profile("lat5")), "zegar");
     assert.equal(fresh.used, false);
     assert.equal(fresh.badge, null);
     assert.equal(fresh.title, "Zegar");
-    assert.equal(fresh.href, "/clock");
+    assert.equal(fresh.href, "/pl/clock");
 
     const plain = byId(
-      cardSummaries(profile("lat5", { zegar: { level: "poziom1", mode: "odczytaj", h24: false } })),
+      cardSummaries("pl", profile("lat5", { zegar: { level: "poziom1", mode: "odczytaj", h24: false } })),
       "zegar",
     );
     assert.equal(plain.badge, "poz. 1");
     assert.equal(plain.detail, "Poziom 1 · Odczytaj");
 
     const day = byId(
-      cardSummaries(profile("lat5", { zegar: { level: "poziom4", mode: "polacz", h24: true } })),
+      cardSummaries("pl", profile("lat5", { zegar: { level: "poziom4", mode: "polacz", h24: true } })),
       "zegar",
     );
     assert.equal(day.badge, "poz. 4");
@@ -225,21 +249,21 @@ void describe("cardSummaries", () => {
   });
 
   void test("the coding card shows its numbered level and always the mode", () => {
-    const fresh = byId(cardSummaries(profile("lat5")), "kodowanie");
+    const fresh = byId(cardSummaries("pl", profile("lat5")), "kodowanie");
     assert.equal(fresh.used, false);
     assert.equal(fresh.badge, null);
     assert.equal(fresh.title, "Kodowanie");
-    assert.equal(fresh.href, "/coding");
+    assert.equal(fresh.href, "/pl/coding");
 
     const plain = byId(
-      cardSummaries(profile("lat5", { kodowanie: { level: "poziom1", mode: "zapisz" } })),
+      cardSummaries("pl", profile("lat5", { kodowanie: { level: "poziom1", mode: "zapisz" } })),
       "kodowanie",
     );
     assert.equal(plain.badge, "poz. 1");
     assert.equal(plain.detail, "Poziom 1 · Zapisz");
 
     const follow = byId(
-      cardSummaries(profile("lat5", { kodowanie: { level: "poziom4", mode: "wykonaj" } })),
+      cardSummaries("pl", profile("lat5", { kodowanie: { level: "poziom4", mode: "wykonaj" } })),
       "kodowanie",
     );
     assert.equal(follow.badge, "poz. 4");
@@ -247,52 +271,52 @@ void describe("cardSummaries", () => {
   });
 
   void test("the size-order card shows its named level and colors, and is unused until the profile chose one", () => {
-    const fresh = byId(cardSummaries(profile("lat5")), "odnajmniejszego");
+    const fresh = byId(cardSummaries("pl", profile("lat5")), "odnajmniejszego");
     assert.equal(fresh.used, false);
     assert.equal(fresh.badge, null);
     assert.equal(fresh.title, "Od najmniejszego");
-    assert.equal(fresh.href, "/size-order");
+    assert.equal(fresh.href, "/pl/size-order");
 
     const plain = byId(
-      cardSummaries(profile("lat5", { odnajmniejszego: { level: "sredni", colors: false } })),
+      cardSummaries("pl", profile("lat5", { odnajmniejszego: { level: "sredni", colors: false } })),
       "odnajmniejszego",
     );
     assert.equal(plain.badge, "średni");
     assert.equal(plain.detail, "średni");
     const colored = byId(
-      cardSummaries(profile("lat5", { odnajmniejszego: { level: "trudny", colors: true } })),
+      cardSummaries("pl", profile("lat5", { odnajmniejszego: { level: "trudny", colors: true } })),
       "odnajmniejszego",
     );
     assert.equal(colored.detail, "trudny · kolory");
   });
 
   void test("the number-maze card shows its numbered level and nothing else, and is unused until the profile chose one", () => {
-    const fresh = byId(cardSummaries(profile("lat5")), "liczby");
+    const fresh = byId(cardSummaries("pl", profile("lat5")), "liczby");
     assert.equal(fresh.used, false);
     assert.equal(fresh.badge, null);
     assert.equal(fresh.title, "Labirynt liczbowy");
-    assert.equal(fresh.href, "/number-maze");
+    assert.equal(fresh.href, "/pl/number-maze");
 
-    const used = byId(cardSummaries(profile("lat5", { liczby: { level: "poziom4" } })), "liczby");
+    const used = byId(cardSummaries("pl", profile("lat5", { liczby: { level: "poziom4" } })), "liczby");
     assert.equal(used.badge, "poz. 4");
     assert.equal(used.detail, "Poziom 4");
   });
 
   void test("the shadows card shows its level and nothing else, and is unused until the profile chose one", () => {
-    const fresh = byId(cardSummaries(profile("lat5")), "cienie");
+    const fresh = byId(cardSummaries("pl", profile("lat5")), "cienie");
     assert.equal(fresh.used, false);
     assert.equal(fresh.badge, null);
     assert.equal(fresh.title, "Cienie");
-    assert.equal(fresh.href, "/shadows");
+    assert.equal(fresh.href, "/pl/shadows");
 
-    const used = byId(cardSummaries(profile("lat5", { cienie: { level: "trudny" } })), "cienie");
+    const used = byId(cardSummaries("pl", profile("lat5", { cienie: { level: "trudny" } })), "cienie");
     assert.equal(used.badge, "poz. 3");
     assert.equal(used.detail, "Poziom 3");
   });
 
   void test("sudoku 4×4 has no level and no symbol choice", () => {
     const four = byId(
-      cardSummaries(profile("lat5", { sudoku: { size: 4, level: "trudny", symbols: "digits", colors: true } })),
+      cardSummaries("pl", profile("lat5", { sudoku: { size: 4, level: "trudny", symbols: "digits", colors: true } })),
       "sudoku",
     );
     assert.equal(four.badge, "4×4");
@@ -301,13 +325,13 @@ void describe("cardSummaries", () => {
 
   void test("sudoku with digits has no colors; with shapes the colors show", () => {
     const digits = byId(
-      cardSummaries(profile("lat5", { sudoku: { size: 9, level: "trudny", symbols: "digits", colors: true } })),
+      cardSummaries("pl", profile("lat5", { sudoku: { size: 9, level: "trudny", symbols: "digits", colors: true } })),
       "sudoku",
     );
     assert.equal(digits.badge, "9×9 · trudny");
     assert.equal(digits.detail, "9×9 · trudny · cyfry");
     const shapes = byId(
-      cardSummaries(profile("lat5", { sudoku: { size: 9, level: "latwy", symbols: "shapes", colors: true } })),
+      cardSummaries("pl", profile("lat5", { sudoku: { size: 9, level: "latwy", symbols: "shapes", colors: true } })),
       "sudoku",
     );
     assert.equal(shapes.detail, "9×9 · łatwy · kształty · kolory");
@@ -339,7 +363,7 @@ void describe("the card registry and summaryParts", () => {
     for (const kind of CARD_KINDS) {
       const saved = SAVED_SETTINGS[kind.id];
       assert.ok(saved, `add fixture settings for "${kind.id}" to SAVED_SETTINGS`);
-      const summary = byId(cardSummaries(profile(null, saved)), kind.id);
+      const summary = byId(cardSummaries("pl", profile(null, saved)), kind.id);
       assert.equal(summary.used, true, `summaryParts has no branch for "${kind.id}"`);
     }
   });
@@ -347,7 +371,7 @@ void describe("the card registry and summaryParts", () => {
 
 void describe("splitCardSummaries", () => {
   void test("a profile with nothing saved uses only the maze and keeps the rest as defaults in catalog order", () => {
-    const all = cardSummaries(profile(null));
+    const all = cardSummaries("pl", profile(null));
     const { used, defaults } = splitCardSummaries(all);
     assert.deepEqual(
       used.map((summary) => summary.id),
@@ -360,7 +384,7 @@ void describe("splitCardSummaries", () => {
   });
 
   void test("a card the profile saved moves to used and every card lands in exactly one group", () => {
-    const all = cardSummaries(profile("lat5", { nonogram: { level: "trudny", category: "ksztalty" } }));
+    const all = cardSummaries("pl", profile("lat5", { nonogram: { level: "trudny", category: "ksztalty" } }));
     const { used, defaults } = splitCardSummaries(all);
     assert.ok(used.some((summary) => summary.id === "nonogram"));
     assert.ok(!defaults.some((summary) => summary.id === "nonogram"));
@@ -369,20 +393,20 @@ void describe("splitCardSummaries", () => {
 
   void test("a profile that used every card has no defaults", () => {
     const every = Object.assign({}, ...Object.values(SAVED_SETTINGS)) as Parameters<typeof profile>[1];
-    assert.deepEqual(splitCardSummaries(cardSummaries(profile(null, every))).defaults, []);
+    assert.deepEqual(splitCardSummaries(cardSummaries("pl", profile(null, every))).defaults, []);
   });
 });
 
 void describe("profileCardGroups", () => {
   void test("a new profile has no used card, the maze included, until it stores a level", () => {
-    const fresh = profileCardGroups(profile(null));
+    const fresh = profileCardGroups("pl", profile(null));
     assert.deepEqual(fresh.used, []);
-    assert.equal(fresh.defaults.length, cardSummaries(profile(null)).length);
+    assert.equal(fresh.defaults.length, cardSummaries("pl", profile(null)).length);
     assert.ok(fresh.defaults.some((summary) => summary.id === "labirynt"));
   });
 
   void test("the maze moves to used once its level is stored", () => {
-    const chosen = profileCardGroups(profile(null, { labirynt: { level: "lat6" } }));
+    const chosen = profileCardGroups("pl", profile(null, { labirynt: { level: "lat6" } }));
     assert.deepEqual(
       chosen.used.map((summary) => summary.id),
       ["labirynt"],

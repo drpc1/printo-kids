@@ -1,28 +1,49 @@
 ---
 import { env } from "cloudflare:workers";
+import { availableLanguages, DEFAULT_LANGUAGE } from "@/i18n/languages";
 import { webAnalyticsBeacon } from "@/lib/analytics";
+import { LANGUAGE_CHOICE_KEY } from "@/lib/language-choice";
+import { languageHead } from "@/lib/language-head";
 import "../styles/global.css";
 
 interface Props {
   title?: string;
-  lang?: string;
 }
 
-const { title = "PrintoKids", lang = "en" } = Astro.props;
+const { title = "PrintoKids" } = Astro.props;
 const beacon = webAnalyticsBeacon(
   Astro.url.hostname,
   typeof env.ENVIRONMENT === "string" ? env.ENVIRONMENT : undefined,
 );
+const available = availableLanguages(Astro.url.hostname);
+// After a rewrite of /<language>/… the URL is already the address without its prefix.
+const head = languageHead(Astro.locals.language, Astro.url.pathname, Astro.url.origin, available);
+// Only the Polish alias moves to a remembered language, and only to one this host serves.
+const moveTo = Astro.locals.languagePrefixed
+  ? []
+  : available.filter((language) => language.id !== DEFAULT_LANGUAGE).map((language) => language.id);
 ---
 
 <!doctype html>
-<html lang={lang}>
+<html lang={head.lang}>
   <head>
     <meta charset="UTF-8" />
+    {moveTo.length > 0 && <script is:inline define:vars={{ key: LANGUAGE_CHOICE_KEY, moveTo }}>
+      try {
+        var stored = localStorage.getItem(key);
+        if (moveTo.indexOf(stored) !== -1) {
+          location.replace("/" + stored + location.pathname + location.search + location.hash);
+        }
+      } catch {}
+    </script>}
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
+    <link rel="canonical" href={head.canonical} />
+    {head.alternates.map((alternate) => (
+      <link rel="alternate" hreflang={alternate.hreflang} href={alternate.href} />
+    ))}
     <title>{title}</title>
   </head>
   <body>

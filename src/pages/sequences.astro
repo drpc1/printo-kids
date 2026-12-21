@@ -5,7 +5,7 @@ import Layout from "@/layouts/Layout.astro";
 import { cardPageTitle, cardTitle } from "@/lib/cards";
 ---
 
-<Layout title={cardPageTitle("sekwencje")} lang="pl">
+<Layout title={cardPageTitle("sekwencje")}>
   <GeneratorShell heading={cardTitle("sekwencje")} description="Wygeneruj kartę sekwencji i wydrukuj ją na kartce A4.">
     <SequenceGenerator client:only="react" />
   </GeneratorShell>

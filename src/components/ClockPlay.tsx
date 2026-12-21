@@ -142,7 +142,7 @@ export function ClockPlay({
           <Check aria-hidden className={cn("size-1/2")} />
         </RoundButton>
       }
-      speech={{ text: clockModeById(playCard.mode).instruction, key: clockKey(playCard) }}
+      speech={{ text: clockModeById(playCard.mode).instruction, language: "pl", key: clockKey(playCard) }}
     />
   );
 }

@@ -1,3 +1,5 @@
+import type { LanguageId } from "../i18n/languages.ts";
+import { localizedPath } from "../i18n/paths.ts";
 import { cardSettingsOf, type CardSettingsId, type CardSettingsMap } from "./card-settings.ts";
 import { cardsInCatalogOrder } from "./cards.ts";
 import type { ChildProfile } from "./child-profiles.ts";
@@ -37,18 +39,19 @@ const UNUSED_DETAIL = "domyślne";
 
 /**
  * Every card of a profile, in catalog order. With `today` a remembered category outside its window reads as
- * "Wszystkie", as on the bar; without it the remembered one is shown.
+ * "Wszystkie", as on the bar; without it the remembered one is shown. The links lead to the card in `language`.
  */
-export function cardSummaries(profile: ChildProfile, today?: Date): CardSummary[] {
+export function cardSummaries(language: LanguageId, profile: ChildProfile, today?: Date): CardSummary[] {
   return cardsInCatalogOrder().map((kind) => {
+    const href = localizedPath(language, kind.href);
     const parts = summaryParts(kind.id, profile, today);
     if (parts === null) {
-      return { id: kind.id, title: kind.title, href: kind.href, used: false, badge: null, detail: UNUSED_DETAIL };
+      return { id: kind.id, title: kind.title, href, used: false, badge: null, detail: UNUSED_DETAIL };
     }
     return {
       id: kind.id,
       title: kind.title,
-      href: kind.href,
+      href,
       used: true,
       badge: parts.badge,
       detail: [parts.level, ...parts.extras].join(" · "),
@@ -241,12 +244,13 @@ export function splitCardSummaries(summaries: CardSummary[]): { used: CardSummar
  * just starts at the default), so a fresh profile has no rows yet, like every other card.
  */
 export function profileCardGroups(
+  language: LanguageId,
   profile: ChildProfile,
   today?: Date,
 ): { used: CardSummary[]; defaults: CardSummary[] } {
   const mazeChosen = profile.cards?.labirynt !== undefined;
   return splitCardSummaries(
-    cardSummaries(profile, today).map((summary) =>
+    cardSummaries(language, profile, today).map((summary) =>
       summary.id === "labirynt" && !mazeChosen
         ? { ...summary, used: false, badge: null, detail: UNUSED_DETAIL }
         : summary,

@@ -7,9 +7,13 @@
 // after a tap on it, and the game saves nothing. Phase 1 covers "Kodowanie" (Zapisz and Wykonaj) in depth; phase 2
 // checks the other nine game views: the speaker is there with a Polish voice, reads the card's sentence (the table of
 // the plan, decision 2026-12-20) and is gone without voices. The layout with the speaker is in the
-// *-on-screen-layout.spec.ts files.
+// *-on-screen-layout.spec.ts files. i18n-foundation (phase 4; F-04, GitHub 699): the voice is picked for the language
+// of the instruction, not of the page, so on /en/sudoku the Polish sentence is read by a Polish voice, and an English
+// voice alone gives no speaker; there the speaker has its English name.
 import { expect, test, type Locator, type Page } from "@playwright/test";
+import { t } from "../../src/i18n/t.ts";
 import {
+  LOCAL_BRITISH,
   LOCAL_ENGLISH,
   LOCAL_POLISH,
   mockSpeech,
@@ -203,6 +207,27 @@ for (const card of OTHER_CARDS) {
     await expect(view.getByRole("button", { name: SPEAKER })).toHaveCount(0);
   });
 }
+
+const SUDOKU = OTHER_CARDS[0];
+const EN_SUDOKU: OtherCard = { ...SUDOKU, name: "Sudoku on /en/", path: "/en/sudoku" };
+/** The speaker's accessible name on /en/… (phase 3): the page's language, while the voice follows the sentence's. */
+const SPEAKER_EN = t("en", "play.readInstruction");
+
+test("/en/sudoku with a Polish voice: the speaker is there and reads the Polish sentence in it", async ({ page }) => {
+  const view = await openOther(page, EN_SUDOKU, [LOCAL_BRITISH, LOCAL_POLISH]);
+  const button = view.getByRole("button", { name: SPEAKER_EN });
+  await expect(button).toBeVisible();
+  await button.click();
+  await expect(button).toHaveAttribute("aria-pressed", "true");
+  expect((await speechLog(page)).spoken).toEqual([{ text: SUDOKU.sentence, voice: LOCAL_POLISH.name, lang: "pl-PL" }]);
+});
+
+test("/en/sudoku with English voices only: there is no speaker", async ({ page }) => {
+  const view = await openOther(page, EN_SUDOKU, [LOCAL_BRITISH, LOCAL_ENGLISH]);
+  await expect(view.getByRole("button", { name: "Wyjdź" })).toBeVisible();
+  await expect(view.getByRole("button", { name: SPEAKER_EN })).toHaveCount(0);
+  await expect(view.getByRole("button", { name: SPEAKER })).toHaveCount(0);
+});
 
 test("a local Polish voice: a tap reads the Zapisz instruction, a second tap stops it", async ({ page }) => {
   await openCoding(page, [NETWORK_POLISH, LOCAL_ENGLISH, LOCAL_POLISH]);

@@ -18,7 +18,8 @@ Strona: printo-kids-staging (adres Workera na workers.dev).
 - [ ] Postacie wydarzeń (Babcia, Dziadek, Miś, Amorek, Zajączek i pozostałe) pokazują się tylko w swoich oknach dat; wydruk karty z kilkoma nowymi postaciami (np. Babcia, Amorek, Bocian) jest czytelny
 - [ ] Zapamiętana postać sezonowa albo wydarzeniowa zostaje na liście i na karcie także poza oknem (sprawdź po przejściu jesień → zima)
 - [ ] „Cienie” na kilku poziomach układają się po usunięciu wektorowej świnki, a Poziom 2 (farma, plaża, plac zabaw, safari) ma kompletne obrazki
-- [ ] Głośnik czyta polecenie na iPhonie i Androidzie: w widoku gry stuknięcie czyta polecenie karty po polsku, drugie przerywa, wyjście przerywa; zanotuj, czy wyciszony iPhone milczy
+- [ ] Głośnik czyta polecenie na iPhonie i Androidzie: w widoku gry stuknięcie czyta polecenie karty po polsku, drugie przerywa, wyjście przerywa; na `/en/sudoku` głośnik też jest i czyta polskie polecenie polskim głosem, nie angielskim (telefon z polskim głosem; bez niego przycisku nie ma); zanotuj, czy wyciszony iPhone milczy
+- [ ] Wersja angielska: `/en/maze` się otwiera, przełącznik „EN” / „PL” przenosi na tę samą stronę w drugim języku i zapamiętuje wybór, a potem `/maze` od razu przenosi na `/en/maze`
 - [ ] Profil dziecka i zapamiętane ustawienia działają
 - [ ] Staging zwraca `X-Robots-Tag: noindex`, produkcja go nie ma
 
@@ -26,4 +27,5 @@ Strona: printo-kids-staging (adres Workera na workers.dev).
 
 - [ ] Tag `vRRRR.MM.DD` (`.2` przy drugim wydaniu tego dnia)
 - [ ] Produkcja otwiera `/` i `/maze`
+- [ ] Produkcja: `/en/maze` daje 404, przełącznika języka nie ma, a w `<head>` jest tylko `hreflang` `pl` i `x-default`
 - [ ] Po pilnej poprawce: merge `prod` → `main`
