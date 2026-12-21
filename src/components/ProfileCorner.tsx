@@ -327,7 +327,7 @@ export function ProfileCorner({
     <Dialog open={profileOpen} onOpenChange={handleProfileOpenChange}>
       {/* The language switch and the corner share one row in the top right corner; the row keeps the corner at its own
           height. */}
-      <div className={cn("absolute top-4 right-4 z-40 flex items-center gap-2 print:hidden sm:pointer-fine:fixed")}>
+      <div className={cn("absolute top-4 right-4 z-40 flex items-start gap-2 print:hidden sm:pointer-fine:fixed")}>
         <LanguageSwitch />
         <DialogTrigger asChild>
           <Button

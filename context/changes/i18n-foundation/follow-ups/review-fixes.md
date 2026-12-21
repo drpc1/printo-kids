@@ -9,3 +9,9 @@
 
 - **F3, faza 3:** dopisane do planu (Changes Required 3 i e2e): `ProfileCorner` bierze język z `useLanguage()`, a link podsumowania profilu na `/en/` zaczyna się od `/en/`.
 - **F6, faza 3:** w `language.spec.ts` i na telefonie sprawdzić, czy przed przeniesieniem z `/maze` na `/en/maze` nie miga polska strona. Jeśli miga, po `location.replace` ukryć `documentElement`.
+
+## Z przeglądu fazy 3 (`reviews/impl-review-phase-3.md`)
+
+- **F4, faza 4:** dopisane do kontraktu fazy 4: na `/en/…` e2e szuka głośnika po `t("en", "play.readInstruction")`.
+- **F4, faza 5:** w słowniku, w wierszu „Głośnik”: nazwa dostępna przycisku idzie za językiem strony, a głos za językiem polecenia.
+- **F5, faza 5:** w słowniku, w wierszu „Przełącznik języka”: to przycisk-link (`<a>`), a nazwa dostępna zaczyna się od kodu („EN English”).

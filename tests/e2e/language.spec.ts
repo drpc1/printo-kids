@@ -33,11 +33,11 @@ function overlaps(a: Box, b: Box): boolean {
 }
 
 function englishSwitch(page: Page): Locator {
-  return page.getByRole("link", { name: "English", exact: true });
+  return page.getByRole("link", { name: "EN English", exact: true });
 }
 
 function polishSwitch(page: Page): Locator {
-  return page.getByRole("link", { name: "Polski", exact: true });
+  return page.getByRole("link", { name: "PL Polski", exact: true });
 }
 
 async function seedProfile(page: Page, name: string): Promise<void> {

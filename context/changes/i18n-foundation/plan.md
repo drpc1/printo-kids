@@ -255,7 +255,7 @@ Rodzic przełącza język obok rogu profilu, a stopka, „Wszystkie karty” i n
 
 **File**: `src/components/LanguageSwitch.tsx`, `src/components/ProfileCorner.tsx`, `src/components/CatalogProfileCorner.tsx`, `src/pages/how-it-works.astro`
 
-**Intent**: Rodzic widzi dostępne języki w rodzimych nazwach obok rogu profilu. Wybór przenosi na tę samą stronę w innym języku i zapisuje się na urządzeniu.
+**Intent**: Rodzic widzi obok rogu profilu przycisk drugiego języka. Wybór przenosi na tę samą stronę w innym języku i zapisuje się na urządzeniu.
 
 **Contract**:
 
@@ -353,7 +353,7 @@ Rodzic przełącza język obok rogu profilu, a stopka, „Wszystkie karty” i n
 
 **Intent**: Dzisiejsze przypadki zostają, a dochodzi jeden językowy.
 
-**Contract**: Mock przyjmuje listę głosów z językami. Nowy przypadek: na `/en/sudoku` z samym polskim głosem głośnik jest i czyta `lang: "pl-PL"`, a z samym angielskim głosem go nie ma.
+**Contract**: Mock przyjmuje listę głosów z językami. Nowy przypadek: na `/en/sudoku` z samym polskim głosem głośnik jest i czyta `lang: "pl-PL"`, a z samym angielskim głosem go nie ma. Na `/en/…` głośnik nazywa się „Read the instruction” (faza 3), więc test szuka go po `t("en", "play.readInstruction")`, a nie po `SPEAKER` z `speech-mock.ts`.
 
 ### Success Criteria:
 
@@ -517,14 +517,14 @@ Rewrite w middleware to jedno dodatkowe dopasowanie ścieżki na żądanie. Skry
 
 #### Automated
 
-- [x] 3.1 `npm test`, `npx astro check`, `npm run lint`, `npm run depcruise` i `npm run build` przechodzą
-- [x] 3.2 Nowy `language.spec.ts` przechodzi na wszystkich projektach Chromium
-- [x] 3.3 Pełne e2e Chromium przechodzi; spec telefonów bez zmian oczekiwań
+- [x] 3.1 `npm test`, `npx astro check`, `npm run lint`, `npm run depcruise` i `npm run build` przechodzą — 4f7833f4
+- [x] 3.2 Nowy `language.spec.ts` przechodzi na wszystkich projektach Chromium — 4f7833f4
+- [x] 3.3 Pełne e2e Chromium przechodzi; spec telefonów bez zmian oczekiwań — 4f7833f4
 
 #### Manual
 
-- [x] 3.4 Na telefonie (360 px) przełącznik obok rogu profilu da się stuknąć i nie zasłania Generuj ani Drukuj
-- [x] 3.5 Na `/en/maze` stopka i podpowiedź „Wszystkie karty” są po angielsku, a reszta po polsku zgodnie z zakresem F-04
+- [x] 3.4 Na telefonie (360 px) przełącznik obok rogu profilu da się stuknąć i nie zasłania Generuj ani Drukuj — 4f7833f4
+- [x] 3.5 Na `/en/maze` stopka i podpowiedź „Wszystkie karty” są po angielsku, a reszta po polsku zgodnie z zakresem F-04 — 4f7833f4
 
 ### Phase 4: Język głosu głośnika
 
