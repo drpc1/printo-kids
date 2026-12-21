@@ -1,9 +1,11 @@
 ---
 import Layout from "@/layouts/Layout.astro";
+import { localizedPath } from "@/i18n/paths";
 import HowItWorksRow from "@/components/HowItWorksRow.astro";
 import { ON_SCREEN_SWITCH, ON_SCREEN_TAG, cardsInCatalogOrder, cardsOnScreen } from "@/lib/cards";
 import { cardLevelGroups } from "@/lib/card-levels";
 
+const { language } = Astro.locals;
 const cards = cardsInCatalogOrder();
 // Rows inside a group are in Polish alphabetical order; the groups themselves are in a fixed, non-alphabetical order.
 const onScreenTitles = cardsOnScreen().map((card) => card.title);
@@ -58,11 +60,11 @@ const goodToKnowRows = [
 ];
 ---
 
-<Layout title="PrintoKids - Jak to działa" lang="pl">
+<Layout title="PrintoKids - Jak to działa">
   <main class="min-h-dvh bg-background px-6 py-12 text-foreground">
     <div class="mx-auto flex w-full max-w-2xl flex-col gap-8">
       <a
-        href="/"
+        href={localizedPath(language, "/")}
         class="focus-visible:border-ring focus-visible:ring-ring/50 inline-flex min-h-11 w-fit items-center rounded-md text-base font-medium text-foreground underline underline-offset-4 outline-none focus-visible:ring-[3px]"
       >
         Wszystkie karty
@@ -101,7 +103,7 @@ const goodToKnowRows = [
                 </div>
               ))}
               <a
-                href={card.href}
+                href={localizedPath(language, card.href)}
                 class="focus-visible:border-ring focus-visible:ring-ring/50 inline-flex min-h-11 w-fit items-center rounded-md text-base font-medium text-foreground underline underline-offset-4 outline-none focus-visible:ring-[3px]"
               >
                 Otwórz {card.title}

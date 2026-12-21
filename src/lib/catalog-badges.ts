@@ -1,3 +1,4 @@
+import { DEFAULT_LANGUAGE } from "../i18n/languages.ts";
 import { readActiveProfile } from "./active-profile.ts";
 import { cardSummaries } from "./card-summary.ts";
 import { openingVisit, readChildProfiles, type ChildProfileStorage } from "./child-profiles.ts";
@@ -30,7 +31,8 @@ export function catalogBadges(storage: ChildProfileStorage): CatalogBadges {
   }
 
   const badges: Record<string, string> = {};
-  for (const summary of cardSummaries(active)) {
+  // Only the badge text is read here, so the language of the links does not matter.
+  for (const summary of cardSummaries(DEFAULT_LANGUAGE, active)) {
     if (summary.used && summary.badge !== null) {
       badges[summary.id] = summary.badge;
     }

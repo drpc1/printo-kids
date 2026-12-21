@@ -5,7 +5,7 @@ import Layout from "@/layouts/Layout.astro";
 import { cardPageTitle, cardTitle } from "@/lib/cards";
 ---
 
-<Layout title={cardPageTitle("labirynt")} lang="pl">
+<Layout title={cardPageTitle("labirynt")}>
   <GeneratorShell heading={cardTitle("labirynt")} description="Wygeneruj labirynt i wydrukuj go na kartce A4.">
     <WorksheetGenerator client:only="react" />
   </GeneratorShell>

@@ -501,15 +501,15 @@ Rewrite w middleware to jedno dodatkowe dopasowanie ścieżki na żądanie. Skry
 
 #### Automated
 
-- [ ] 2.1 `npm test` przechodzi z testami `language-route`, `language-head`, `paths` i zaktualizowanym `card-summary.test.ts`
-- [ ] 2.2 `npx astro check`, `npm run lint`, `npm run depcruise` i `npm run build` przechodzą
-- [ ] 2.3 `npm run smoke` przechodzi na lokalnym `npm run preview` (nowe i stare przypadki)
-- [ ] 2.4 Pełne e2e Chromium przechodzi z jedną wymienioną zmianą (`how-it-works.spec.ts:163`), bez innych zmian oczekiwanych adresów i tekstów
+- [x] 2.1 `npm test` przechodzi z testami `language-route`, `language-head`, `paths` i zaktualizowanym `card-summary.test.ts`
+- [x] 2.2 `npx astro check`, `npm run lint`, `npm run depcruise` i `npm run build` przechodzą
+- [x] 2.3 `npm run smoke` przechodzi na lokalnym `npm run preview` (nowe i stare przypadki)
+- [x] 2.4 Pełne e2e Chromium przechodzi z jedną wymienioną zmianą (`how-it-works.spec.ts:163`), bez innych zmian oczekiwanych adresów i tekstów
 
 #### Manual
 
-- [ ] 2.5 Na lokalnym podglądzie `/en/maze` pokazuje kartę z `lang="en-GB"`, a w źródle strony są `hreflang` `pl`, `en` i `x-default`
-- [ ] 2.6 Po wpisaniu `en` do `printo-kids:language` adres `/maze` od razu przenosi na `/en/maze`, a `/pl/maze` zostaje po polsku
+- [x] 2.5 Na lokalnym podglądzie `/en/maze` pokazuje kartę z `lang="en-GB"`, a w źródle strony są `hreflang` `pl`, `en` i `x-default`
+- [x] 2.6 Po wpisaniu `en` do `printo-kids:language` adres `/maze` od razu przenosi na `/en/maze`, a `/pl/maze` zostaje po polsku
 
 ### Phase 3: Przełącznik i wycinek dowodowy
 

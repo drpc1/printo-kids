@@ -20,6 +20,7 @@ import { readActiveProfile } from "@/lib/active-profile";
 import { Separator } from "@/components/ui/separator";
 import { useToday } from "@/hooks/useToday";
 import { profileCardGroups } from "@/lib/card-summary";
+import { DEFAULT_LANGUAGE } from "@/i18n/languages";
 import { readLastUsed } from "@/lib/last-used";
 import {
   ALLOWED_CHARACTER_IDS,
@@ -580,7 +581,8 @@ const SUMMARY_LINK_CLASS =
  */
 function ProfileSummary({ profile }: { profile: ChildProfile }) {
   const today = useToday();
-  const { used, defaults } = profileCardGroups(profile, today);
+  // Polish links until the language comes from useLanguage() (phase 3).
+  const { used, defaults } = profileCardGroups(DEFAULT_LANGUAGE, profile, today);
   return (
     <div className={cn("flex flex-col gap-2")}>
       <p className={cn("text-muted-foreground text-sm")}>

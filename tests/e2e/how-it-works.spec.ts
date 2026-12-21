@@ -160,7 +160,7 @@ test("the page describes every card kind in catalog order", async ({ page }, tes
     await expect(row.locator("li").first()).toBeVisible();
     const link = row.getByRole("link", { name: `Otwórz ${title}`, exact: true });
     await expect(link).toBeVisible();
-    await expect(link).toHaveAttribute("href", /^\/[a-z-]+$/);
+    await expect(link).toHaveAttribute("href", /^\/pl\/[a-z-]+$/);
   }
 });
 

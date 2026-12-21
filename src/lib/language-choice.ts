@@ -1,7 +1,7 @@
 import { isLanguageId, type LanguageId } from "../i18n/languages.ts";
 
 // Written only by the language switch; a visit to /en/… alone does not change it.
-const LANGUAGE_CHOICE_KEY = "printo-kids:language";
+export const LANGUAGE_CHOICE_KEY = "printo-kids:language";
 
 export interface LanguageChoiceStorage {
   getItem(key: string): string | null;

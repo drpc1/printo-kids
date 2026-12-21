@@ -5,7 +5,7 @@ import Layout from "@/layouts/Layout.astro";
 import { cardPageTitle, cardTitle } from "@/lib/cards";
 ---
 
-<Layout title={cardPageTitle("cienie")} lang="pl">
+<Layout title={cardPageTitle("cienie")}>
   <GeneratorShell heading={cardTitle("cienie")} description="Wygeneruj kartę „Cienie” i wydrukuj ją na kartce A4.">
     <ShadowsGenerator client:only="react" />
   </GeneratorShell>

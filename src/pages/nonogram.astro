@@ -5,7 +5,7 @@ import Layout from "@/layouts/Layout.astro";
 import { cardPageTitle, cardTitle } from "@/lib/cards";
 ---
 
-<Layout title={cardPageTitle("nonogram")} lang="pl">
+<Layout title={cardPageTitle("nonogram")}>
   <GeneratorShell heading={cardTitle("nonogram")} description="Wygeneruj nonogram i wydrukuj go na kartce A4.">
     <NonogramGenerator client:only="react" />
   </GeneratorShell>

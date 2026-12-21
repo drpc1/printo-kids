@@ -1,6 +1,9 @@
 ---
 import { buttonVariants } from "@/components/ui/button";
+import { localizedPath } from "@/i18n/paths";
 import { CARD_SKILLS, ON_SCREEN_SWITCH, ON_SCREEN_TAG, cardSkillLabels, cardsInCatalogOrder } from "@/lib/cards";
+
+const { language } = Astro.locals;
 ---
 
 <div class="flex w-full flex-col gap-4">
@@ -49,7 +52,7 @@ import { CARD_SKILLS, ON_SCREEN_SWITCH, ON_SCREEN_TAG, cardSkillLabels, cardsInC
     {cardsInCatalogOrder().map((kind) => (
       <li data-skills={kind.skills.join(" ")} data-on-screen={"onScreen" in kind ? "" : undefined}>
         <a
-          href={kind.href}
+          href={localizedPath(language, kind.href)}
           data-card-title={kind.title}
           class="focus-visible:border-ring focus-visible:ring-ring/50 flex min-h-11 flex-col gap-4 rounded-md text-foreground outline-none focus-visible:ring-[3px]"
         >
