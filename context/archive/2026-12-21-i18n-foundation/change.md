@@ -1,10 +1,10 @@
 ---
 change_id: i18n-foundation
 title: Wielojęzyczność - fundament (F-04, GitHub 699)
-status: implemented
+status: archived
 created: 2026-12-21
 updated: 2026-12-21
-archived_at: null
+archived_at: 2026-12-21T21:55:02Z
 ---
 
 ## Notes

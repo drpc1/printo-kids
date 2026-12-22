@@ -47,7 +47,7 @@ Rodzic przedszkolaka wyczerpał darmowe karty o właściwej skali trudności, a 
 
 | ID   | Change ID                    | Outcome (user can …)                                                                                                                    | Prerequisites | PRD refs     | Status      |
 | ---- | ---------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- | ------------- | ------------ | ----------- |
-| F-04 | i18n-foundation              | (foundation) Aplikacja ma wybór języka, osobne adresy, strukturę tłumaczeń z czerwonym testem kompletności i zapisane decyzje o języku  | —             | MS-01        | in-progress |
+| F-04 | i18n-foundation              | (foundation) Aplikacja ma wybór języka, osobne adresy, strukturę tłumaczeń z czerwonym testem kompletności i zapisane decyzje o języku  | —             | MS-01        | done        |
 | S-72 | english-version              | Rodzic przełącza aplikację na angielski i drukuje każdy rodzaj karty po angielsku; głośnik czyta po angielsku                           | F-04          | MS-02        | in-progress |
 | S-73 | german-version               | Rodzic używa aplikacji i drukuje karty po niemiecku                                                                                     | S-72          | MS-02        | proposed    |
 | S-74 | spanish-version              | Rodzic używa aplikacji i drukuje karty po hiszpańsku                                                                                    | S-72          | MS-02        | blocked     |
@@ -96,7 +96,7 @@ Foundations below assume these are present and do NOT re-scaffold them.
   - Adresy: osobne ścieżki per język (np. `/en/`) czy jeden adres z przełączaniem; skąd pierwszy wybór (język przeglądarki czy rodzic). — Owner: user. Block: no (rozstrzyga plan zmiany).
   - Czy nazwy postaci się tłumaczy. — Owner: user. Block: no.
 - **Risk:** Najwięcej ukrytej pracy w kamieniu: wyciągnięcie polskich tekstów z całej aplikacji do struktury tłumaczeń. Plan musi ograniczyć fundament do mechanizmu, testu kompletności i jednego wycinka aplikacji; reszta tekstów przechodzi razem z pierwszym językiem, który ich potrzebuje (S-72), żeby fundament nie stał się „warstwą skończoną z góry”. Jakość: druk A4 i testy e2e polskiej wersji muszą zostać zielone.
-- **Status:** in-progress
+- **Status:** done
 
 ## Slices
 
@@ -287,6 +287,7 @@ Kolorowanki oraz działania na liczbach z dopiskiem waluty zostają poza tą lis
 
 ## Done
 
+- **F-04: (foundation) Aplikacja ma wybór języka zapamiętany tylko na urządzeniu, osobne adresy per język z `lang` i `hreflang`, strukturę tłumaczeń z testem kompletności (brak klucza w którymś języku to czerwony test) i zapisane decyzje o adresach oraz regułach zależnych od języka; polski działa bez zmian.** — Archived 2026-12-21 → `context/archive/2026-12-21-i18n-foundation/`. Lesson: —.
 - **S-59: Zespół ma logikę gry na ekranie (sudoku i pięć kart) sprawdzoną mutacjami Strykera na wąskich zakresach, z ocalałymi mutantami przejrzanymi pojedynczo.** — Archived 2026-12-10 → `context/archive/2026-12-07-stryker-m8-on-screen/`. Lesson: —.
 - **S-65: Dziecko łączy stuknięciem kropkę obrazka z kropką jego cienia i sprawdza ✓.** — Archived 2026-12-07 → `context/archive/2026-12-04-shadows-on-screen/`. Lesson: —.
 - **S-66: Rodzic widzi w katalogu tag „Interaktywna”, zawęża katalog przełącznikiem „Interaktywne karty” (zastąpił chip) i czyta o grze na ekranie w „Jak to działa”.** — Archived 2026-12-07 → `context/archive/2026-12-04-interactive-tag/`. Lesson: —.

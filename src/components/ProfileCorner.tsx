@@ -325,9 +325,11 @@ export function ProfileCorner({
 
   return (
     <Dialog open={profileOpen} onOpenChange={handleProfileOpenChange}>
-      {/* The language switch and the corner share one row in the top right corner; the row keeps the corner at its own
-          height. */}
-      <div className={cn("absolute top-4 right-4 z-40 flex items-start gap-2 print:hidden sm:pointer-fine:fixed")}>
+      {/* The language switch and the corner share one row in the top right corner. The row is as tall as the home link on
+          the left (56 px), and both stand in its middle, so they line up with each other and with the home icon. */}
+      <div
+        className={cn("absolute top-4 right-4 z-40 flex h-14 items-center gap-2 print:hidden sm:pointer-fine:fixed")}
+      >
         <LanguageSwitch />
         <DialogTrigger asChild>
           <Button
@@ -335,7 +337,7 @@ export function ProfileCorner({
             variant="ghost"
             aria-label={cornerLabel}
             className={cn(
-              "text-muted-foreground hover:text-foreground h-auto max-w-48 px-2 py-1 text-base font-normal",
+              "text-muted-foreground hover:text-foreground h-auto max-w-48 px-2 py-1 text-xl font-normal sm:max-w-56",
               "pointer-coarse:min-h-11",
             )}
           >

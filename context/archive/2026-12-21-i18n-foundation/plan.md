@@ -544,7 +544,7 @@ Rewrite w middleware to jedno dodatkowe dopasowanie ścieżki na żądanie. Skry
 
 #### Manual
 
-- [ ] 4.4 Na prawdziwym telefonie głośnik na `/pl/sudoku` i `/en/sudoku` czyta polecenie polskim głosem, drugie stuknięcie przerywa
+- [x] 4.4 Na prawdziwym telefonie głośnik na `/pl/sudoku` i `/en/sudoku` czyta polecenie polskim głosem, drugie stuknięcie przerywa
 
 ### Phase 5: Dokumenty i regresja
 
@@ -557,5 +557,5 @@ Rewrite w middleware to jedno dodatkowe dopasowanie ścieżki na żądanie. Skry
 #### Manual
 
 - [ ] 5.4 Druk z `/pl/maze`, `/pl/sudoku` i `/pl/shadows` (Chrome i Safari): jedna strona A4, margines 10 mm, bez przełącznika na kartce
-- [ ] 5.5 Staging po wdrożeniu: `/en/maze` działa i zwraca `X-Robots-Tag: noindex`
+- [x] 5.5 Staging po wdrożeniu: `/en/maze` działa i zwraca `X-Robots-Tag: noindex`
 - [ ] 5.6 Produkcja po wydaniu: `/en/maze` daje 404, przełącznika nie ma, a w `<head>` jest tylko `hreflang` `pl` i `x-default`

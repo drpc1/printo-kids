@@ -42,7 +42,7 @@ export function LanguageSwitch({ className }: { className?: string }) {
       title={t(other.id, "language.switchLabel")}
       onClick={remember}
       className={cn(
-        "text-muted-foreground hover:bg-accent hover:text-accent-foreground focus-visible:ring-ring/50 inline-flex size-11 shrink-0 items-center justify-center rounded-md text-base outline-none focus-visible:ring-[3px] print:hidden",
+        "text-muted-foreground hover:bg-accent hover:text-accent-foreground focus-visible:ring-ring/50 inline-flex size-11 shrink-0 items-center justify-center rounded-md text-xl outline-none focus-visible:ring-[3px] print:hidden",
         className,
       )}
     >
