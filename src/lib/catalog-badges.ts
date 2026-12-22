@@ -1,4 +1,4 @@
-import { DEFAULT_LANGUAGE } from "../i18n/languages.ts";
+import type { LanguageId } from "../i18n/languages.ts";
 import { readActiveProfile } from "./active-profile.ts";
 import { cardSummaries } from "./card-summary.ts";
 import { openingVisit, readChildProfiles, type ChildProfileStorage } from "./child-profiles.ts";
@@ -20,8 +20,9 @@ const NO_BADGES: CatalogBadges = { profileName: null, badges: {} };
 /**
  * What the catalog shows for the device's profile. The profile is the one a card page would open with (the stored
  * choice, or the only profile); with several profiles and none chosen, or "Bez profilu", the catalog stays plain.
+ * The badge texts are in `language`, the language of the catalog page.
  */
-export function catalogBadges(storage: ChildProfileStorage): CatalogBadges {
+export function catalogBadges(language: LanguageId, storage: ChildProfileStorage): CatalogBadges {
   const profiles = readChildProfiles(storage, ALLOWED_CHARACTER_IDS);
   const lastUsed = readLastUsed(storage, ALLOWED_CHARACTER_IDS);
   const opening = openingVisit(profiles, lastUsed, readActiveProfile(storage));
@@ -31,8 +32,7 @@ export function catalogBadges(storage: ChildProfileStorage): CatalogBadges {
   }
 
   const badges: Record<string, string> = {};
-  // Only the badge text is read here, so the language of the links does not matter.
-  for (const summary of cardSummaries(DEFAULT_LANGUAGE, active)) {
+  for (const summary of cardSummaries(language, active)) {
     if (summary.used && summary.badge !== null) {
       badges[summary.id] = summary.badge;
     }

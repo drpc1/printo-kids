@@ -2,7 +2,10 @@
 import CardCatalog from "@/components/CardCatalog.astro";
 import CatalogProfileCorner from "@/components/CatalogProfileCorner";
 import SiteFooter from "@/components/SiteFooter.astro";
+import { pageText } from "@/i18n/page-text";
 import Layout from "@/layouts/Layout.astro";
+
+const { language } = Astro.locals;
 ---
 
 <Layout title="PrintoKids">
@@ -12,7 +15,7 @@ import Layout from "@/layouts/Layout.astro";
       <div class="flex flex-col gap-4 text-center">
         <h1 class="text-4xl font-semibold tracking-tight sm:text-5xl">PrintoKids</h1>
         <p class="text-lg leading-relaxed text-muted-foreground sm:text-xl">
-          Wybierz rodzaj karty i wydrukuj ją na kartce A4.
+          {pageText(language, "page.home.subtitle")}
         </p>
       </div>
       <CardCatalog />

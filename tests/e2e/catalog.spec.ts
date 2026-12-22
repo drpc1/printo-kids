@@ -4,6 +4,7 @@
 // chosen across the round trip catalog -> generator -> catalog -> generator on both pages.
 // The flow is the same on every screen size, so it runs on desktop Chromium only.
 import { expect, test, type Page } from "@playwright/test";
+import { thumbnailTagProblems } from "./thumbnail-tags";
 
 const PROFILES_KEY = "printo-kids:child-profiles";
 
@@ -532,6 +533,13 @@ const ON_SCREEN_CARDS = [
   "Zegar",
 ];
 
+test("on every screen size the tags of a thumbnail stand in one column in the top right corner, Interaktywna first", async ({
+  page,
+}) => {
+  await page.goto("/");
+  expect(await thumbnailTagProblems(page)).toEqual([]);
+});
+
 test("the Interaktywna tag marks the cards with a game view and the Interaktywne karty switch keeps only them", async ({
   page,
 }, testInfo) => {
@@ -548,7 +556,7 @@ test("the Interaktywna tag marks the cards with a game view and the Interaktywne
       .locator("a[data-card-title]:visible")
       .evaluateAll((anchors) => anchors.map((anchor) => anchor.getAttribute("data-card-title") ?? ""));
 
-  // The tag sits on the thumbnail of exactly these cards, outside the skill tags.
+  // The tag sits on the thumbnail of exactly these cards, first in the column of tags.
   const tagged = await page
     .locator("li[data-on-screen]")
     .evaluateAll((items) => items.map((item) => item.querySelector("a")?.getAttribute("data-card-title") ?? ""));
@@ -560,8 +568,8 @@ test("the Interaktywna tag marks the cards with a game view and the Interaktywne
     await page
       .locator("[data-on-screen-tag]")
       .first()
-      .evaluate((tag) => tag.parentElement?.className),
-  ).not.toMatch(/flex-col/);
+      .evaluate((tag) => tag.parentElement?.firstElementChild === tag),
+  ).toBe(true);
 
   // No chip for it any more: the chips are the skills.
   expect(await group.getByRole("button").allTextContents()).not.toContain("Interaktywne");

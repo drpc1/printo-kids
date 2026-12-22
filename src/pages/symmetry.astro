@@ -2,11 +2,13 @@
 import GeneratorShell from "@/components/GeneratorShell.astro";
 import SymmetryGenerator from "@/components/SymmetryGenerator";
 import Layout from "@/layouts/Layout.astro";
-import { cardPageTitle, cardTitle } from "@/lib/cards";
+import { cardPageTitle } from "@/lib/cards";
+
+const { language } = Astro.locals;
 ---
 
-<Layout title={cardPageTitle("symetria")}>
-  <GeneratorShell heading={cardTitle("symetria")} description="Wygeneruj kartę symetrii i wydrukuj ją na kartce A4.">
+<Layout title={cardPageTitle(language, "symetria")}>
+  <GeneratorShell card="symetria">
     <SymmetryGenerator client:only="react" />
   </GeneratorShell>
 </Layout>

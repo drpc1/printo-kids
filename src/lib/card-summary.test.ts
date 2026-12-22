@@ -31,13 +31,23 @@ void describe("cardSummaries", () => {
     const summaries = cardSummaries("pl", profile("lat5"));
     assert.deepEqual(
       summaries.map((summary) => [summary.id, summary.href]),
-      cardsInCatalogOrder().map((kind) => [kind.id, `/pl${kind.href}`]),
+      cardsInCatalogOrder("pl").map((kind) => [kind.id, `/pl${kind.href}`]),
     );
   });
 
   void test("the links lead to the card in the given language", () => {
     assert.equal(byId(cardSummaries("en", profile("lat5")), "labirynt").href, "/en/maze");
     assert.equal(byId(profileCardGroups("en", profile("lat5")).defaults, "sudoku").href, "/en/sudoku");
+  });
+
+  void test("the titles and their order follow the given language", () => {
+    const summaries = cardSummaries("en", profile("lat5"));
+    assert.deepEqual(
+      summaries.map((summary) => summary.id),
+      cardsInCatalogOrder("en").map((kind) => kind.id),
+    );
+    assert.equal(byId(summaries, "labirynt").title, "Maze");
+    assert.equal(summaries[0]?.title, "Clock");
   });
 
   void test("a profile with only a maze level shows it and the rest as defaults", () => {

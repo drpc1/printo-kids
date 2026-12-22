@@ -2,14 +2,13 @@
 import CodingGenerator from "@/components/CodingGenerator";
 import GeneratorShell from "@/components/GeneratorShell.astro";
 import Layout from "@/layouts/Layout.astro";
-import { cardPageTitle, cardTitle } from "@/lib/cards";
+import { cardPageTitle } from "@/lib/cards";
+
+const { language } = Astro.locals;
 ---
 
-<Layout title={cardPageTitle("kodowanie")}>
-  <GeneratorShell
-    heading={cardTitle("kodowanie")}
-    description="Wygeneruj kartę z kodowaniem drogi strzałkami i wydrukuj ją na kartce A4."
-  >
+<Layout title={cardPageTitle(language, "kodowanie")}>
+  <GeneratorShell card="kodowanie">
     <CodingGenerator client:only="react" />
   </GeneratorShell>
 </Layout>

@@ -6,6 +6,12 @@ export type Message = string | PluralForms;
 
 export type Dictionary = Readonly<Record<string, Message>>;
 
+// The shape another language must give a source dictionary (or one of its area modules): the same keys, a plain
+// text where the source has one and plural forms where it has them.
+export type Translation<Source extends Dictionary> = {
+  readonly [K in keyof Source]: Source[K] extends string ? string : PluralForms;
+};
+
 // A plural message picks its form by the parameter "count".
 export type MessageParams = Readonly<Record<string, string | number>>;
 
@@ -43,6 +49,12 @@ export function messageForms(message: Message): readonly string[] {
 
 export function messageParams(text: string): ReadonlySet<string> {
   return new Set(Array.from(text.matchAll(PARAM), (match) => match[1]));
+}
+
+// The message under `key`; a key the dictionary does not have (one built from an id at run time) throws naming it.
+export function messageOf(dictionary: Dictionary, key: string): Message {
+  if (!Object.hasOwn(dictionary, key)) throw new Error(`Unknown message key: ${key}`);
+  return dictionary[key];
 }
 
 export function formatMessage(tag: string, message: Message, params: MessageParams = {}): string {

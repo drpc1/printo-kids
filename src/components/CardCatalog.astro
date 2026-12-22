@@ -1,9 +1,19 @@
 ---
 import { buttonVariants } from "@/components/ui/button";
 import { localizedPath } from "@/i18n/paths";
-import { CARD_SKILLS, ON_SCREEN_SWITCH, ON_SCREEN_TAG, cardSkillLabels, cardsInCatalogOrder } from "@/lib/cards";
+import { t } from "@/i18n/t";
+import {
+  ON_SCREEN_SWITCH,
+  ON_SCREEN_TAG,
+  cardSkillLabels,
+  cardSkills,
+  cardTitle,
+  cardsInCatalogOrder,
+} from "@/lib/cards";
 
 const { language } = Astro.locals;
+// Cards and chips in the alphabet of the page language; "wszystkie" stays first.
+const chips = [{ id: "wszystkie", label: t(language, "catalog.allSkills") }, ...cardSkills(language)];
 ---
 
 <div class="flex w-full flex-col gap-4">
@@ -16,9 +26,9 @@ const { language } = Astro.locals;
     class="flex flex-wrap items-center justify-center gap-2"
   >
     <span id="skill-filter-label" class="w-full text-center text-sm font-medium text-muted-foreground">
-      Co dziś ćwiczymy?
+      {t(language, "catalog.skillFilter")}
     </span>
-    {[{ id: "wszystkie", label: "Wszystkie" }, ...CARD_SKILLS].map((skill) => (
+    {chips.map((skill) => (
       <button
         type="button"
         data-skill={skill.id}
@@ -45,15 +55,15 @@ const { language } = Astro.locals;
       >
         <span class="absolute top-0.5 left-0.5 size-4.5 rounded-full bg-background shadow transition-transform group-aria-checked:translate-x-5"></span>
       </span>
-      {ON_SCREEN_SWITCH}
+      {t(language, ON_SCREEN_SWITCH)}
     </button>
   </div>
   <ul class="grid w-full grid-cols-2 gap-4 sm:grid-cols-3 sm:gap-6 lg:grid-cols-4">
-    {cardsInCatalogOrder().map((kind) => (
+    {cardsInCatalogOrder(language).map((kind) => (
       <li data-skills={kind.skills.join(" ")} data-on-screen={"onScreen" in kind ? "" : undefined}>
         <a
           href={localizedPath(language, kind.href)}
-          data-card-title={kind.title}
+          data-card-title={cardTitle(language, kind.id)}
           class="focus-visible:border-ring focus-visible:ring-ring/50 flex min-h-11 flex-col gap-4 rounded-md text-foreground outline-none focus-visible:ring-[3px]"
         >
           <div class="relative">
@@ -64,43 +74,42 @@ const { language } = Astro.locals;
               height="297"
               class="aspect-[210/297] h-auto w-full rounded-md border border-border bg-card object-contain"
             />
-            <!-- Skills sit on the thumbnail as small tags: no extra row under the title, same names as the chips. -->
+            <!-- One column of small tags in the top right corner: first the on-screen tag (accent colour, screen icon,
+                 not a skill), then the skills with the names of the chips. No extra row under the title. -->
             <span
+              data-thumbnail-tags
               aria-hidden="true"
-              class:list={[
-                "absolute left-1.5 flex max-w-[calc(100%-0.75rem)] flex-col items-start gap-1",
-                // On a narrow thumbnail the on-screen tag takes the first row, so the skill tags start below it.
-                "onScreen" in kind ? "top-1.5 max-sm:top-9" : "top-1.5",
-              ]}
+              class="absolute top-1.5 right-1.5 flex max-w-[calc(100%-0.75rem)] flex-col items-end gap-1"
             >
-              {cardSkillLabels(kind).map((label) => (
-                <span class="rounded-full border border-border bg-background/90 px-2 py-0.5 text-xs leading-tight font-medium text-muted-foreground">
+              {"onScreen" in kind && (
+                <span
+                  data-on-screen-tag
+                  class="flex items-center gap-1 rounded-full bg-secondary px-2 py-0.5 text-xs leading-tight font-medium text-secondary-foreground"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    class="size-3.5"
+                  >
+                    <rect x="3" y="4" width="18" height="12" rx="2"></rect>
+                    <path d="M8 20h8M12 16v4"></path>
+                  </svg>
+                  {t(language, ON_SCREEN_TAG)}
+                </span>
+              )}
+              {cardSkillLabels(language, kind).map((label) => (
+                <span
+                  data-skill-tag
+                  class="rounded-full border border-border bg-background/90 px-2 py-0.5 text-xs leading-tight font-medium text-muted-foreground"
+                >
                   {label}
                 </span>
               ))}
             </span>
-            <!-- Not a skill: top right, in the accent colour, with a screen icon, so it does not read as a skill tag. -->
-            {"onScreen" in kind && (
-              <span
-                data-on-screen-tag
-                aria-hidden="true"
-                class="absolute top-1.5 right-1.5 flex items-center gap-1 rounded-full bg-secondary px-2 py-0.5 text-xs leading-tight font-medium text-secondary-foreground"
-              >
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  class="size-3.5"
-                >
-                  <rect x="3" y="4" width="18" height="12" rx="2"></rect>
-                  <path d="M8 20h8M12 16v4"></path>
-                </svg>
-                {ON_SCREEN_TAG}
-              </span>
-            )}
             <span
               data-badge-for={kind.id}
               aria-hidden="true"
@@ -108,7 +117,7 @@ const { language } = Astro.locals;
               class="absolute -bottom-3 right-2 rounded-full bg-primary px-2.5 py-0.5 text-sm font-medium whitespace-nowrap text-primary-foreground ring-2 ring-background"
             />
           </div>
-          <span class="text-center text-base font-medium sm:text-lg">{kind.title}</span>
+          <span class="text-center text-base font-medium sm:text-lg">{cardTitle(language, kind.id)}</span>
         </a>
       </li>
     ))}
@@ -116,13 +125,18 @@ const { language } = Astro.locals;
 </div>
 
 <script>
+  import { languageOfTag } from "@/i18n/languages";
+  import { t } from "@/i18n/t";
   import { catalogBadges, PROFILE_CHANGED_EVENT } from "@/lib/catalog-badges";
+
+  // The script has no Astro.locals: the page language comes from <html lang>.
+  const language = languageOfTag(document.documentElement.lang);
 
   // The catalog is rendered on the server and the profile lives in the browser, so the badges arrive after load.
   function showBadges(): void {
     let shown;
     try {
-      shown = catalogBadges(localStorage);
+      shown = catalogBadges(language, localStorage);
     } catch {
       return;
     }
@@ -138,7 +152,7 @@ const { language } = Astro.locals;
         if (text === undefined) {
           link.removeAttribute("aria-label");
         } else {
-          link.setAttribute("aria-label", `${title}, ${text}`);
+          link.setAttribute("aria-label", t(language, "catalog.cardWithBadge", { title, badge: text }));
         }
       }
     }

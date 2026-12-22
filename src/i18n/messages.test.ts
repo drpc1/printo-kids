@@ -3,6 +3,11 @@ import { describe, test } from "node:test";
 import { LANGUAGES } from "./languages.ts";
 import { formatMessage, type Dictionary, type MessageArgs } from "./message.ts";
 import { dictionaryProblems } from "./messages-check.ts";
+import { EN_PAGE_MODULES } from "./messages/en-pages.ts";
+import { EN_MODULES } from "./messages/en.ts";
+import { PL_PAGE_MODULES } from "./messages/pl-pages.ts";
+import { PL_MODULES } from "./messages/pl.ts";
+import { PAGE_MESSAGES, pageText } from "./page-text.ts";
 import { MESSAGES, t } from "./t.ts";
 
 // The app has no plural text yet, so plural forms are checked on a sample that exists only here.
@@ -21,7 +26,47 @@ void describe("dictionary of every language in the registry", () => {
     void test(`${language.id} has exactly the keys of pl, no empty text, the same parameters and every plural form of ${language.tag}`, () => {
       assert.deepEqual(dictionaryProblems(MESSAGES.pl, MESSAGES[language.id], language.tag), []);
     });
+
+    void test(`the page dictionary of ${language.id} has exactly the keys of pl, with the same checks`, () => {
+      assert.deepEqual(dictionaryProblems(PAGE_MESSAGES.pl, PAGE_MESSAGES[language.id], language.tag), []);
+    });
   }
+});
+
+void describe("area modules of the dictionaries", () => {
+  const dictionaries: readonly (readonly [string, Readonly<Record<string, Dictionary>>, Dictionary])[] = [
+    ["pl", PL_MODULES, MESSAGES.pl],
+    ["en", EN_MODULES, MESSAGES.en],
+    ["pl pages", PL_PAGE_MODULES, PAGE_MESSAGES.pl],
+    ["en pages", EN_PAGE_MODULES, PAGE_MESSAGES.en],
+  ];
+  for (const [id, modules, composed] of dictionaries) {
+    void test(`every key of ${id} lives in exactly one module, so composing them loses none`, () => {
+      const keys = Object.values(modules).flatMap((module) => Object.keys(module));
+      assert.equal(new Set(keys).size, keys.length);
+      assert.deepEqual([...keys].sort(), Object.keys(composed).sort());
+    });
+  }
+
+  void test("English has the same modules as Polish", () => {
+    assert.deepEqual(Object.keys(EN_MODULES), Object.keys(PL_MODULES));
+    assert.deepEqual(Object.keys(EN_PAGE_MODULES), Object.keys(PL_PAGE_MODULES));
+  });
+
+  void test("a key is in the dictionary or in the page dictionary, never in both", () => {
+    assert.deepEqual(
+      Object.keys(PAGE_MESSAGES.pl).filter((key) => Object.hasOwn(MESSAGES.pl, key)),
+      [],
+    );
+  });
+});
+
+void describe("feedback form", () => {
+  void test("every language links to a form of its own address", () => {
+    for (const language of LANGUAGES) {
+      assert.match(t(language.id, "footer.feedbackUrl"), /^https:\/\/forms\.gle\//);
+    }
+  });
 });
 
 void describe("dictionaryProblems", () => {
@@ -129,5 +174,25 @@ void describe("t", () => {
     assert.equal(t("en", "nav.allCards"), "All cards");
     assert.equal(t("pl", "play.readInstruction"), "Przeczytaj polecenie");
     assert.equal(t("en", "footer.opensInNewTab"), "(opens in a new tab)");
+  });
+});
+
+void describe("pageText", () => {
+  void test("returns the text of a page key in the given language, with its parameters", () => {
+    assert.equal(pageText("pl", "page.labirynt.description"), "Wygeneruj labirynt i wydrukuj go na kartce A4.");
+    assert.equal(pageText("en", "page.labirynt.description"), "Generate a maze and print it on A4 paper.");
+    assert.equal(pageText("en", "howItWorks.openCard", { title: "Maze" }), "Open Maze");
+  });
+});
+
+void describe("an unknown key at run time", () => {
+  void test("t and pageText throw naming the key, not a parameter error", () => {
+    const key = "page.nie-ma.description";
+    assert.throws(() => t("en", key as "nav.allCards"), /Unknown message key: page\.nie-ma\.description/);
+    assert.throws(() => pageText("pl", key as "page.home.subtitle"), /Unknown message key: page\.nie-ma\.description/);
+  });
+
+  void test("a key inherited from Object.prototype is unknown too", () => {
+    assert.throws(() => t("pl", "toString" as "nav.allCards"), /Unknown message key: toString/);
   });
 });

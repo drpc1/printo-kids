@@ -26,6 +26,11 @@ export function isLanguageId(value: unknown): value is LanguageId {
   return LANGUAGES.some((language) => language.id === value);
 }
 
+// The BCP 47 tag of a language of the registry, for Intl (sorting, lists, plural rules).
+export function languageTag(language: LanguageId): string {
+  return LANGUAGES.find((entry) => entry.id === language)?.tag ?? language;
+}
+
 export function availableLanguages(hostname: string): readonly Language[] {
   if (hostname !== PRODUCTION_HOSTNAME) return LANGUAGES;
   return LANGUAGES.filter((language) => language.inProduction);

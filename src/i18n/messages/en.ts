@@ -1,10 +1,8 @@
+import { catalog } from "./en/catalog.ts";
+import { common } from "./en/common.ts";
 import type { Messages } from "./pl.ts";
 
-export const en = {
-  "footer.howItWorks": "How it works",
-  "footer.feedback": "Share feedback",
-  "footer.opensInNewTab": "(opens in a new tab)",
-  "nav.allCards": "All cards",
-  "play.readInstruction": "Read the instruction",
-  "language.switchLabel": "Language",
-} satisfies Messages;
+// British English (en-GB): the same area modules as pl.ts.
+export const EN_MODULES = { common, catalog } as const;
+
+export const en = { ...common, ...catalog } satisfies Messages;

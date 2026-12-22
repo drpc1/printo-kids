@@ -1,7 +1,14 @@
 import assert from "node:assert/strict";
 import { describe, test } from "node:test";
 import { PRODUCTION_HOSTNAME } from "../lib/production-host.ts";
-import { availableLanguages, DEFAULT_LANGUAGE, isLanguageId, languageOfTag, LANGUAGES } from "./languages.ts";
+import {
+  availableLanguages,
+  DEFAULT_LANGUAGE,
+  isLanguageId,
+  languageOfTag,
+  languageTag,
+  LANGUAGES,
+} from "./languages.ts";
 
 void describe("LANGUAGES", () => {
   void test("ids, tags and hreflang values are unique", () => {
@@ -58,6 +65,14 @@ void describe("availableLanguages", () => {
         hostname,
       );
     }
+  });
+});
+
+void describe("languageTag", () => {
+  void test("gives the tag of the registry, the inverse of languageOfTag", () => {
+    assert.equal(languageTag("pl"), "pl");
+    assert.equal(languageTag("en"), "en-GB");
+    for (const language of LANGUAGES) assert.equal(languageOfTag(languageTag(language.id)), language.id);
   });
 });
 

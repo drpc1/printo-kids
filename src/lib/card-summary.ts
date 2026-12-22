@@ -1,7 +1,7 @@
 import type { LanguageId } from "../i18n/languages.ts";
 import { localizedPath } from "../i18n/paths.ts";
 import { cardSettingsOf, type CardSettingsId, type CardSettingsMap } from "./card-settings.ts";
-import { cardsInCatalogOrder } from "./cards.ts";
+import { cardTitle, cardsInCatalogOrder } from "./cards.ts";
 import type { ChildProfile } from "./child-profiles.ts";
 import { clockLevelById, clockModeById } from "./clock/levels.ts";
 import { codingLevelById, codingModeById } from "./coding/levels.ts";
@@ -42,15 +42,16 @@ const UNUSED_DETAIL = "domyślne";
  * "Wszystkie", as on the bar; without it the remembered one is shown. The links lead to the card in `language`.
  */
 export function cardSummaries(language: LanguageId, profile: ChildProfile, today?: Date): CardSummary[] {
-  return cardsInCatalogOrder().map((kind) => {
+  return cardsInCatalogOrder(language).map((kind) => {
     const href = localizedPath(language, kind.href);
+    const title = cardTitle(language, kind.id);
     const parts = summaryParts(kind.id, profile, today);
     if (parts === null) {
-      return { id: kind.id, title: kind.title, href, used: false, badge: null, detail: UNUSED_DETAIL };
+      return { id: kind.id, title, href, used: false, badge: null, detail: UNUSED_DETAIL };
     }
     return {
       id: kind.id,
-      title: kind.title,
+      title,
       href,
       used: true,
       badge: parts.badge,

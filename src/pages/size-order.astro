@@ -2,14 +2,13 @@
 import GeneratorShell from "@/components/GeneratorShell.astro";
 import SizeOrderGenerator from "@/components/SizeOrderGenerator";
 import Layout from "@/layouts/Layout.astro";
-import { cardPageTitle, cardTitle } from "@/lib/cards";
+import { cardPageTitle } from "@/lib/cards";
+
+const { language } = Astro.locals;
 ---
 
-<Layout title={cardPageTitle("odnajmniejszego")}>
-  <GeneratorShell
-    heading={cardTitle("odnajmniejszego")}
-    description="Wygeneruj kartę „Od najmniejszego” i wydrukuj ją na kartce A4."
-  >
+<Layout title={cardPageTitle(language, "odnajmniejszego")}>
+  <GeneratorShell card="odnajmniejszego">
     <SizeOrderGenerator client:only="react" />
   </GeneratorShell>
 </Layout>
