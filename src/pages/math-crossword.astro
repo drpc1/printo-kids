@@ -2,14 +2,13 @@
 import GeneratorShell from "@/components/GeneratorShell.astro";
 import MathCrosswordGenerator from "@/components/MathCrosswordGenerator";
 import Layout from "@/layouts/Layout.astro";
-import { cardPageTitle, cardTitle } from "@/lib/cards";
+import { cardPageTitle } from "@/lib/cards";
+
+const { language } = Astro.locals;
 ---
 
-<Layout title={cardPageTitle("krzyzowka")}>
-  <GeneratorShell
-    heading={cardTitle("krzyzowka")}
-    description="Wygeneruj krzyżówkę matematyczną i wydrukuj ją na kartce A4."
-  >
+<Layout title={cardPageTitle(language, "krzyzowka")}>
+  <GeneratorShell card="krzyzowka">
     <MathCrosswordGenerator client:only="react" />
   </GeneratorShell>
 </Layout>

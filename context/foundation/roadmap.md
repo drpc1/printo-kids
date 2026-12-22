@@ -3,7 +3,7 @@ project: PrintoKids
 version: 1
 status: draft
 created: 2026-09-27
-updated: 2026-12-21
+updated: 2026-12-22
 prd_version: 9
 main_goal: quality
 top_blocker: decisions
@@ -48,7 +48,7 @@ Rodzic przedszkolaka wyczerpał darmowe karty o właściwej skali trudności, a 
 | ID   | Change ID                    | Outcome (user can …)                                                                                                                    | Prerequisites | PRD refs     | Status      |
 | ---- | ---------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- | ------------- | ------------ | ----------- |
 | F-04 | i18n-foundation              | (foundation) Aplikacja ma wybór języka, osobne adresy, strukturę tłumaczeń z czerwonym testem kompletności i zapisane decyzje o języku  | —             | MS-01        | in-progress |
-| S-72 | english-version              | Rodzic przełącza aplikację na angielski i drukuje każdy rodzaj karty po angielsku; głośnik czyta po angielsku                           | F-04          | MS-02        | proposed    |
+| S-72 | english-version              | Rodzic przełącza aplikację na angielski i drukuje każdy rodzaj karty po angielsku; głośnik czyta po angielsku                           | F-04          | MS-02        | in-progress |
 | S-73 | german-version               | Rodzic używa aplikacji i drukuje karty po niemiecku                                                                                     | S-72          | MS-02        | proposed    |
 | S-74 | spanish-version              | Rodzic używa aplikacji i drukuje karty po hiszpańsku                                                                                    | S-72          | MS-02        | blocked     |
 | S-75 | portuguese-version           | Rodzic używa aplikacji i drukuje karty po portugalsku                                                                                   | S-72          | MS-02        | blocked     |
@@ -111,7 +111,7 @@ Foundations below assume these are present and do NOT re-scaffold them.
 - **Unknowns:**
   - Reguły zależne od języka: waluta na karcie „Kto ma więcej”, zegar 12/24 h i pora dnia, dyktando, odmiana. — Owner: user. Block: no.
 - **Risk:** Pierwszy pełny język sprawdza wzorzec dla pozostałych; dłuższe angielskie teksty mogą się nie mieścić w dymku i na kartce, co wychodzi dopiero w druku każdego rodzaju karty.
-- **Status:** proposed
+- **Status:** in-progress
 
 ### S-73: Wersja niemiecka
 

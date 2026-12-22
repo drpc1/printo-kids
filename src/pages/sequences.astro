@@ -2,11 +2,13 @@
 import GeneratorShell from "@/components/GeneratorShell.astro";
 import SequenceGenerator from "@/components/SequenceGenerator";
 import Layout from "@/layouts/Layout.astro";
-import { cardPageTitle, cardTitle } from "@/lib/cards";
+import { cardPageTitle } from "@/lib/cards";
+
+const { language } = Astro.locals;
 ---
 
-<Layout title={cardPageTitle("sekwencje")}>
-  <GeneratorShell heading={cardTitle("sekwencje")} description="Wygeneruj kartę sekwencji i wydrukuj ją na kartce A4.">
+<Layout title={cardPageTitle(language, "sekwencje")}>
+  <GeneratorShell card="sekwencje">
     <SequenceGenerator client:only="react" />
   </GeneratorShell>
 </Layout>

@@ -3,65 +3,62 @@ import Layout from "@/layouts/Layout.astro";
 import { localizedPath } from "@/i18n/paths";
 import HowItWorksRow from "@/components/HowItWorksRow.astro";
 import { LanguageSwitch } from "@/components/LanguageSwitch";
-import { ON_SCREEN_SWITCH, ON_SCREEN_TAG, cardsInCatalogOrder, cardsOnScreen } from "@/lib/cards";
+import { t } from "@/i18n/t";
+import { ON_SCREEN_SWITCH, ON_SCREEN_TAG, cardTitle, cardsInCatalogOrder, cardsOnScreen } from "@/lib/cards";
 import { cardLevelGroups } from "@/lib/card-levels";
 
 const { language } = Astro.locals;
-const cards = cardsInCatalogOrder();
-// Rows inside a group are in Polish alphabetical order; the groups themselves are in a fixed, non-alphabetical order.
-const onScreenTitles = cardsOnScreen().map((card) => card.title);
+// Card rows are in the alphabet of the page language; the groups and the rule rows keep a fixed, non-alphabetical order.
+const cards = cardsInCatalogOrder(language).map((card) => ({ ...card, title: cardTitle(language, card.id) }));
+// Joined with a comma in every language, as the Polish page has always listed them.
+const onScreenTitles = cardsOnScreen(language)
+  .map((card) => cardTitle(language, card.id))
+  .join(", ");
 const settingsRows = [
   {
-    title: "Karty na ekranie",
+    title: t(language, "howItWorks.onScreen.title"),
     paragraphs: [
-      "Niektóre karty dziecko może rozwiązać na ekranie telefonu, tabletu albo komputera, bez drukowania. Ty wybierasz kartę, poziom i ustawienia, generujesz kartę i stukasz „Rozwiąż na ekranie”, a potem podajesz urządzenie dziecku. Widok gry zajmuje cały ekran i nie ma tekstu do czytania. Wyjdziesz z niego strzałką w lewym górnym rogu albo przyciskiem Wstecz; gdy gra trwa, najpierw zapyta, czy na pewno.",
-      "Dziecko stuka odpowiedzi, sprawdza kartę przyciskiem ✓, a za dobre rozwiązanie chwali je wybrana postać. Gra niczego nie zapisuje: ani w profilu, ani na urządzeniu, a wydruk karty działa jak zawsze.",
-      "Jeśli przeglądarka ma polski głos, obok strzałki wyjścia jest przycisk z głośnikiem: stuknięcie czyta na głos polecenie karty, drugie stuknięcie przerywa. Na ekranie nadal nie ma tekstu do czytania, a bez polskiego głosu przycisku nie ma.",
-      `Takie karty mają w katalogu tag „${ON_SCREEN_TAG}” na miniaturze, a przełącznik „${ON_SCREEN_SWITCH}” pod chipami nad katalogiem zostawia tylko je; działa razem z wybraną umiejętnością. Dziś to: ${onScreenTitles.join(", ")}.`,
+      t(language, "howItWorks.onScreen.intro"),
+      t(language, "howItWorks.onScreen.play"),
+      t(language, "howItWorks.onScreen.speaker"),
+      t(language, "howItWorks.onScreen.cards", {
+        tag: t(language, ON_SCREEN_TAG),
+        switch: t(language, ON_SCREEN_SWITCH),
+        titles: onScreenTitles,
+      }),
     ],
   },
   {
-    title: "Postać i własny obrazek",
-    paragraphs: [
-      "Na labiryncie postać stoi przy starcie. Na pozostałych kartach stoi przy zdaniu polecenia i „mówi” je w dymku. Postać jest ozdobą: nie zmienia zadania, odpowiedzi ani trudności i drukuje się w kolorze.",
-      "Zamiast postaci z katalogu możesz wybrać „Własny obrazek” na liście postaci: przy pasku „Postać” na karcie, przy tworzeniu profilu i przy ulubionej postaci. Wskaż plik z urządzenia, np. zdjęcie dziecka albo jego rysunek (JPEG, PNG, WebP albo HEIC, do 8 MB). Obrazek zostaje w przeglądarce i nie jest wysyłany na serwer. Może być też ulubioną postacią profilu.",
-    ],
+    title: t(language, "howItWorks.character.title"),
+    paragraphs: [t(language, "howItWorks.character.onCards"), t(language, "howItWorks.character.ownImage")],
   },
   {
-    title: "Poziomy",
-    paragraphs: [
-      "Poziom wybierasz na pasku każdej karty. Karta ma albo poziomy łatwy, średni i trudny, albo numery (Poziom 1, 2, 3…). Przy każdym poziomie jest krótki opis tego, co się zmienia. Poziomy nie oceniają dziecka, a numery i nazwy nie są porównywalne między kartami. Tylko przy labiryncie, symetrii, sekwencjach i dyktandzie widać typowy wiek jako wskazówkę na pierwszy wybór. Poziomy każdej karty są w jej wierszu poniżej, w grupie „Karty”.",
-    ],
+    title: t(language, "howItWorks.levels.title"),
+    paragraphs: [t(language, "howItWorks.levels.rules")],
   },
   {
-    title: "Profil dziecka i ulubiona postać",
-    paragraphs: [
-      "Profil to imię i ulubiona postać. Profil sam zapamiętuje ustawienia każdej karty z paska (poziom, kolory, kategorię i inne), więc przy następnej wizycie pasek jest taki, jak dziecko ostatnio go zostawiło. Każda zmiana zapisuje się od razu, bez przycisku „Zapisz”. Bez profilu urządzenie pamięta ostatnie ustawienia osobno dla każdej karty. Drukowanie nie wymaga profilu.",
-      "Ulubiona postać zmienia się tylko wtedy, gdy zrobisz to jawnie: w oknie profilu albo wyborem „Ustaw jako ulubioną” pod listą postaci na pasku. Inna postać wybrana na pasku działa tylko do końca wizyty na tej stronie, a przy następnym wejściu wraca ulubiona.",
-    ],
+    title: t(language, "howItWorks.profile.title"),
+    paragraphs: [t(language, "howItWorks.profile.remembers"), t(language, "howItWorks.profile.favorite")],
   },
 ];
 
 const goodToKnowRows = [
   {
-    title: "Pory roku i wydarzenia specjalne",
+    title: t(language, "howItWorks.seasons.title"),
     paragraphs: [
-      "Część postaci i kategorii obiektów jest na listach tylko w swoich dniach, według daty na urządzeniu. Wiosną (od 1 marca do 31 maja) lista postaci ma Bociana, Motyla i Pszczółkę, latem (od 1 czerwca do 31 sierpnia) Biedronkę i Kraba, jesienią (od 1 września do 30 listopada) Jeża, Lisa i Wiewiórkę. Od 1 grudnia do 6 stycznia dochodzą Mikołaj i Renifer, a pasek kategorii na symetrii, nonogramie, dyktandzie i „Skopiuj obrazek” ma kategorię „Boże Narodzenie”. Od 1 grudnia do końca lutego lista ma też Bałwanka, Pingwina i Niedźwiedzia polarnego, a pasek kategorię „Zima”. Od 1 marca do 31 maja pasek ma też kategorię „Wiosna” (pisanka, krokus, stokrotka, ul, tulipan, biedronka, bocian, konewka), a od 1 czerwca do 31 sierpnia kategorię „Lato” (słońce, arbuz, parasol plażowy, rozgwiazda, namiot, krab, żaglówka, wiaderko z łopatką, flaming, a także truskawka, ananas, latarnia morska i rożek z lodami).",
-      "Wokół wydarzeń specjalnych lista postaci ma jeszcze postacie okazji, od dwóch tygodni przed dniem do dnia po nim: Babcię i Dziadka (Dzień Babci i Dziadka, od 7 do 23 stycznia), Misia i Amorka (Walentynki, od 31 stycznia do 15 lutego), Zajączka i Kurczaczka (Wielkanoc, od 8 marca do 30 kwietnia), Mamę (od 12 do 27 maja), Misia z balonem (Dzień Dziecka, od 18 maja do 2 czerwca), Tatę (od 9 do 24 czerwca), Sowę oraz Dziecko i Dziewczynkę z plecakiem (Pierwszy dzwonek, od 15 sierpnia do 7 września), Duszka, Nietoperza i Pająka na nitce (Dynioween, od 17 października do 1 listopada). Miś jest też na liście od 11 do 26 listopada, na Dzień Pluszowego Misia.",
-      "Poza swoimi dniami postać nie jest na liście, ale zapisana ulubiona albo ostatnio użyta zostaje, a „Wszystkie” przez cały rok losuje z pełnego katalogu obiektów.",
+      t(language, "howItWorks.seasons.windows"),
+      t(language, "howItWorks.seasons.events"),
+      t(language, "howItWorks.seasons.outside"),
     ],
   },
   {
-    title: "Twoje dane",
-    paragraphs: [
-      "Profile, ustawienia kart i własny obrazek zostają w przeglądarce na tym urządzeniu. Aplikacja nie ma kont i nie wysyła ich na serwer.",
-      "Głośnik czyta stałe zdanie polecenia głosem przeglądarki. Gdy urządzenie nie ma lokalnego polskiego głosu, przeglądarka może wysłać to zdanie do swojej usługi głosu, a zdanie może zdradzić poziom i tryb karty. Aplikacja nie przekazuje jej profilu, imienia ani innych ustawień.",
-    ],
+    title: t(language, "howItWorks.data.title"),
+    paragraphs: [t(language, "howItWorks.data.onDevice"), t(language, "howItWorks.data.speaker")],
   },
 ];
 ---
 
-<Layout title="PrintoKids - Jak to działa">
+<Layout title={t(language, "howItWorks.pageTitle")}>
   <main class="min-h-dvh bg-background px-6 py-12 text-foreground">
     {/* The page has no profile corner: the language switch stands alone where the corner row stands. */}
     <div class="absolute top-4 right-4 z-40 print:hidden sm:pointer-fine:fixed">
@@ -72,11 +69,11 @@ const goodToKnowRows = [
         href={localizedPath(language, "/")}
         class="focus-visible:border-ring focus-visible:ring-ring/50 inline-flex min-h-11 w-fit items-center rounded-md text-base font-medium text-foreground underline underline-offset-4 outline-none focus-visible:ring-[3px]"
       >
-        Wszystkie karty
+        {t(language, "nav.allCards")}
       </a>
-      <h1 class="text-4xl font-semibold tracking-tight sm:text-5xl">Jak to działa</h1>
+      <h1 class="text-4xl font-semibold tracking-tight sm:text-5xl">{t(language, "howItWorks.heading")}</h1>
       <section class="flex flex-col gap-2">
-        <h2 class="text-2xl font-semibold tracking-tight">Ustawienia i zasady</h2>
+        <h2 class="text-2xl font-semibold tracking-tight">{t(language, "howItWorks.group.settings")}</h2>
         <div class="flex flex-col border-t border-border">
           {settingsRows.map((row) => (
             <HowItWorksRow title={row.title}>
@@ -88,11 +85,11 @@ const goodToKnowRows = [
         </div>
       </section>
       <section class="flex flex-col gap-2">
-        <h2 class="text-2xl font-semibold tracking-tight">Karty</h2>
+        <h2 class="text-2xl font-semibold tracking-tight">{t(language, "howItWorks.group.cards")}</h2>
         <div class="flex flex-col border-t border-border">
           {cards.map((card) => (
             <HowItWorksRow title={card.title}>
-              <p class="text-lg leading-relaxed text-muted-foreground">{card.description}</p>
+              <p class="text-lg leading-relaxed text-muted-foreground">{t(language, card.descriptionKey)}</p>
               {cardLevelGroups(card.id).map((group) => (
                 <div class="flex flex-col gap-2">
                   {group.heading && <h4 class="text-base font-semibold">{group.heading}</h4>}
@@ -111,14 +108,14 @@ const goodToKnowRows = [
                 href={localizedPath(language, card.href)}
                 class="focus-visible:border-ring focus-visible:ring-ring/50 inline-flex min-h-11 w-fit items-center rounded-md text-base font-medium text-foreground underline underline-offset-4 outline-none focus-visible:ring-[3px]"
               >
-                Otwórz {card.title}
+                {t(language, "howItWorks.openCard", { title: card.title })}
               </a>
             </HowItWorksRow>
           ))}
         </div>
       </section>
       <section class="flex flex-col gap-2">
-        <h2 class="text-2xl font-semibold tracking-tight">Dobrze wiedzieć</h2>
+        <h2 class="text-2xl font-semibold tracking-tight">{t(language, "howItWorks.group.goodToKnow")}</h2>
         <div class="flex flex-col border-t border-border">
           {goodToKnowRows.map((row) => (
             <HowItWorksRow title={row.title}>

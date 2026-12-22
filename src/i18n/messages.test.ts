@@ -3,6 +3,8 @@ import { describe, test } from "node:test";
 import { LANGUAGES } from "./languages.ts";
 import { formatMessage, type Dictionary, type MessageArgs } from "./message.ts";
 import { dictionaryProblems } from "./messages-check.ts";
+import { EN_MODULES } from "./messages/en.ts";
+import { PL_MODULES } from "./messages/pl.ts";
 import { MESSAGES, t } from "./t.ts";
 
 // The app has no plural text yet, so plural forms are checked on a sample that exists only here.
@@ -22,6 +24,31 @@ void describe("dictionary of every language in the registry", () => {
       assert.deepEqual(dictionaryProblems(MESSAGES.pl, MESSAGES[language.id], language.tag), []);
     });
   }
+});
+
+void describe("area modules of the dictionaries", () => {
+  for (const [id, modules, composed] of [
+    ["pl", PL_MODULES, MESSAGES.pl],
+    ["en", EN_MODULES, MESSAGES.en],
+  ] as const) {
+    void test(`every key of ${id} lives in exactly one module, so composing them loses none`, () => {
+      const keys = Object.values(modules).flatMap((module) => Object.keys(module));
+      assert.equal(new Set(keys).size, keys.length);
+      assert.deepEqual([...keys].sort(), Object.keys(composed).sort());
+    });
+  }
+
+  void test("English has the same modules as Polish", () => {
+    assert.deepEqual(Object.keys(EN_MODULES), Object.keys(PL_MODULES));
+  });
+});
+
+void describe("feedback form", () => {
+  void test("every language links to a form of its own address", () => {
+    for (const language of LANGUAGES) {
+      assert.match(t(language.id, "footer.feedbackUrl"), /^https:\/\/forms\.gle\//);
+    }
+  });
 });
 
 void describe("dictionaryProblems", () => {

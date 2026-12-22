@@ -2,11 +2,13 @@
 import GeneratorShell from "@/components/GeneratorShell.astro";
 import NumberMazeGenerator from "@/components/NumberMazeGenerator";
 import Layout from "@/layouts/Layout.astro";
-import { cardPageTitle, cardTitle } from "@/lib/cards";
+import { cardPageTitle } from "@/lib/cards";
+
+const { language } = Astro.locals;
 ---
 
-<Layout title={cardPageTitle("liczby")}>
-  <GeneratorShell heading={cardTitle("liczby")} description="Wygeneruj „Labirynt liczbowy” i wydrukuj go na kartce A4.">
+<Layout title={cardPageTitle(language, "liczby")}>
+  <GeneratorShell card="liczby">
     <NumberMazeGenerator client:only="react" />
   </GeneratorShell>
 </Layout>

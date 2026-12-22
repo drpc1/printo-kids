@@ -2,11 +2,13 @@
 import GeneratorShell from "@/components/GeneratorShell.astro";
 import WorksheetGenerator from "@/components/WorksheetGenerator";
 import Layout from "@/layouts/Layout.astro";
-import { cardPageTitle, cardTitle } from "@/lib/cards";
+import { cardPageTitle } from "@/lib/cards";
+
+const { language } = Astro.locals;
 ---
 
-<Layout title={cardPageTitle("labirynt")}>
-  <GeneratorShell heading={cardTitle("labirynt")} description="Wygeneruj labirynt i wydrukuj go na kartce A4.">
+<Layout title={cardPageTitle(language, "labirynt")}>
+  <GeneratorShell card="labirynt">
     <WorksheetGenerator client:only="react" />
   </GeneratorShell>
 </Layout>

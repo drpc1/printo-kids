@@ -1,12 +1,16 @@
 import assert from "node:assert/strict";
 import { describe, test } from "node:test";
+import { LANGUAGES } from "../i18n/languages.ts";
+import { t } from "../i18n/t.ts";
 import {
   CARD_KINDS,
   CARD_SKILLS,
   ON_SCREEN_SWITCH,
   ON_SCREEN_TAG,
+  cardPageDescription,
   cardPageTitle,
   cardSkillLabels,
+  cardSkills,
   cardTitle,
   cardsInCatalogOrder,
   cardsOnScreen,
@@ -14,44 +18,92 @@ import {
 
 void describe("cardsInCatalogOrder", () => {
   void test("keeps CARD_KINDS in Polish alphabetical order and returns a sorted copy", () => {
-    const titles = CARD_KINDS.map((kind) => kind.title);
-    const ordered = cardsInCatalogOrder();
+    const titles = CARD_KINDS.map((kind) => t("pl", kind.titleKey));
+    const ordered = cardsInCatalogOrder("pl");
 
     assert.deepEqual(
       titles,
       [...titles].sort((a, b) => a.localeCompare(b, "pl")),
     );
     assert.deepEqual(
-      ordered.map((kind) => kind.title),
+      ordered.map((kind) => cardTitle("pl", kind.id)),
       titles,
     );
     assert.notEqual(ordered, CARD_KINDS);
+  });
+
+  void test("follows the English alphabet on an English page", () => {
+    assert.deepEqual(
+      cardsInCatalogOrder("en").map((kind) => cardTitle("en", kind.id)),
+      [
+        "Clock",
+        "Coding",
+        "Copy the picture",
+        "Graphic dictation",
+        "Maths crossword",
+        "Maze",
+        "Nonogram",
+        "Number maze",
+        "Odd one out",
+        "Pencil patterns",
+        "Sequences",
+        "Shadows",
+        "Smallest to largest",
+        "Sudoku",
+        "Symmetry",
+        "Who has more",
+      ],
+    );
+  });
+
+  void test("every language sorts every card by its own alphabet", () => {
+    for (const language of LANGUAGES) {
+      const titles = cardsInCatalogOrder(language.id).map((kind) => cardTitle(language.id, kind.id));
+      assert.equal(titles.length, CARD_KINDS.length);
+      assert.deepEqual(
+        titles,
+        [...titles].sort((a, b) => a.localeCompare(b, language.tag)),
+      );
+    }
   });
 });
 
 void describe("cardTitle", () => {
   void test("returns the catalog title for every card kind", () => {
     for (const kind of CARD_KINDS) {
-      assert.equal(cardTitle(kind.id), kind.title);
+      assert.equal(cardTitle("pl", kind.id), t("pl", kind.titleKey));
     }
+    assert.equal(cardTitle("pl", "pieniadze"), "Kto ma więcej");
+    assert.equal(cardTitle("en", "pieniadze"), "Who has more");
   });
 
   void test("throws for an unknown id", () => {
-    assert.throws(() => cardTitle("nie-ma"), /Unknown card kind/);
+    assert.throws(() => cardTitle("pl", "nie-ma"), /Unknown card kind/);
+  });
+
+  void test("every card uses its own keys", () => {
+    for (const kind of CARD_KINDS) {
+      assert.equal(kind.titleKey, `card.${kind.id}.title`);
+      assert.equal(kind.descriptionKey, `card.${kind.id}.description`);
+    }
   });
 });
 
 void describe("card descriptions", () => {
-  void test("every card kind has a non-empty description for the how-it-works page", () => {
-    for (const kind of CARD_KINDS) {
-      assert.ok(kind.description.trim().length > 0, `${kind.id} has no description`);
+  void test("every card kind has a non-empty description for the how-it-works page in every language", () => {
+    for (const language of LANGUAGES) {
+      for (const kind of CARD_KINDS) {
+        assert.ok(t(language.id, kind.descriptionKey).trim().length > 0, `${kind.id} has no description`);
+      }
     }
   });
 });
 
 void describe("card skills", () => {
   const titlesWith = (skillId: string) =>
-    CARD_KINDS.filter((kind) => (kind.skills as readonly string[]).includes(skillId)).map((kind) => kind.title);
+    CARD_KINDS.filter((kind) => (kind.skills as readonly string[]).includes(skillId)).map((kind) =>
+      t("pl", kind.titleKey),
+    );
 
   void test("assigns the skills decided on 2026-11-22", () => {
     assert.deepEqual(titlesWith("liczby"), ["Krzyżówka matematyczna", "Kto ma więcej", "Labirynt liczbowy"]);
@@ -102,7 +154,7 @@ void describe("card skills", () => {
   });
 
   void test("CARD_SKILLS has unique ids and Polish alphabetical labels", () => {
-    const labels = CARD_SKILLS.map((skill) => skill.label);
+    const labels = CARD_SKILLS.map((skill) => t("pl", skill.labelKey));
     assert.equal(new Set(CARD_SKILLS.map((skill) => skill.id)).size, CARD_SKILLS.length);
     assert.deepEqual(
       labels,
@@ -110,23 +162,45 @@ void describe("card skills", () => {
     );
   });
 
-  void test("cardSkillLabels returns labels in the order of the list", () => {
-    assert.deepEqual(cardSkillLabels({ skills: ["spostrzegawczosc", "logika"] }), ["Logika", "Spostrzegawczość"]);
-    assert.deepEqual(cardSkillLabels({ skills: ["czas-pieniadze", "liczby"] }), ["Czas i pieniądze", "Liczby"]);
+  void test("the chips follow the alphabet of the page's language", () => {
+    assert.deepEqual(cardSkills("pl"), [
+      { id: "czas-pieniadze", label: "Czas i pieniądze" },
+      { id: "liczby", label: "Liczby" },
+      { id: "logika", label: "Logika" },
+      { id: "rysowanie", label: "Rysowanie" },
+      { id: "spostrzegawczosc", label: "Spostrzegawczość" },
+    ]);
+    assert.deepEqual(
+      cardSkills("en").map((skill) => skill.label),
+      ["Drawing", "Logic", "Numbers", "Observation", "Time and money"],
+    );
+  });
+
+  void test("cardSkillLabels returns labels in the order of the chips", () => {
+    assert.deepEqual(cardSkillLabels("pl", { skills: ["spostrzegawczosc", "logika"] }), ["Logika", "Spostrzegawczość"]);
+    assert.deepEqual(cardSkillLabels("pl", { skills: ["czas-pieniadze", "liczby"] }), ["Czas i pieniądze", "Liczby"]);
+    assert.deepEqual(cardSkillLabels("en", { skills: ["czas-pieniadze", "liczby"] }), ["Numbers", "Time and money"]);
   });
 });
 
-void describe("cardPageTitle", () => {
+void describe("cardPageTitle and cardPageDescription", () => {
   void test("prefixes the card title with the product name", () => {
-    assert.equal(cardPageTitle("labirynt"), "PrintoKids - Labirynt");
-    assert.equal(cardPageTitle("dyktando"), "PrintoKids - Dyktando graficzne");
+    assert.equal(cardPageTitle("pl", "labirynt"), "PrintoKids - Labirynt");
+    assert.equal(cardPageTitle("pl", "dyktando"), "PrintoKids - Dyktando graficzne");
+    assert.equal(cardPageTitle("en", "labirynt"), "PrintoKids - Maze");
+    assert.equal(cardPageTitle("en", "krzyzowka"), "PrintoKids - Maths crossword");
+  });
+
+  void test("the sentence under the heading is in the page's language", () => {
+    assert.equal(cardPageDescription("pl", "labirynt"), "Wygeneruj labirynt i wydrukuj go na kartce A4.");
+    assert.equal(cardPageDescription("en", "labirynt"), "Generate a maze and print it on A4 paper.");
   });
 });
 
 void describe("cards on screen", () => {
   void test("exactly the cards with a game view carry the on-screen mark, in catalog order", () => {
     assert.deepEqual(
-      cardsOnScreen().map((kind) => kind.title),
+      cardsOnScreen("pl").map((kind) => cardTitle("pl", kind.id)),
       [
         "Cienie",
         "Kodowanie",
@@ -140,17 +214,24 @@ void describe("cards on screen", () => {
         "Zegar",
       ],
     );
+    assert.deepEqual(
+      cardsOnScreen("en").map((kind) => kind.id),
+      cardsInCatalogOrder("en")
+        .filter((kind) => "onScreen" in kind)
+        .map((kind) => kind.id),
+    );
   });
 
   void test("every on-screen card says in its description that it can be solved on the screen", () => {
-    for (const kind of cardsOnScreen()) {
-      assert.match(kind.description, /Rozwiąż na ekranie/, `${kind.id} does not mention the screen`);
+    for (const kind of cardsOnScreen("pl")) {
+      assert.match(t("pl", kind.descriptionKey), /Rozwiąż na ekranie/, `${kind.id} does not mention the screen`);
+      assert.match(t("en", kind.descriptionKey), /Solve on screen/, `${kind.id} does not mention the screen`);
     }
   });
 
   void test("the on-screen mark is not a skill", () => {
     const ids: string[] = CARD_SKILLS.map((skill) => skill.id);
-    const labels = [ON_SCREEN_TAG, ON_SCREEN_SWITCH];
+    const labels = [t("pl", ON_SCREEN_TAG), t("pl", ON_SCREEN_SWITCH)];
     for (const label of labels) {
       assert.ok(!ids.includes(label.toLowerCase()));
     }
@@ -159,7 +240,9 @@ void describe("cards on screen", () => {
         assert.ok(!(kind.skills as readonly string[]).includes(label.toLowerCase()));
       }
     }
-    assert.equal(ON_SCREEN_TAG, "Interaktywna");
-    assert.equal(ON_SCREEN_SWITCH, "Interaktywne karty");
+    assert.equal(t("pl", ON_SCREEN_TAG), "Interaktywna");
+    assert.equal(t("pl", ON_SCREEN_SWITCH), "Interaktywne karty");
+    assert.equal(t("en", ON_SCREEN_TAG), "Interactive");
+    assert.equal(t("en", ON_SCREEN_SWITCH), "Interactive cards");
   });
 });

@@ -6,6 +6,12 @@ export type Message = string | PluralForms;
 
 export type Dictionary = Readonly<Record<string, Message>>;
 
+// The shape another language must give a source dictionary (or one of its area modules): the same keys, a plain
+// text where the source has one and plural forms where it has them.
+export type Translation<Source extends Dictionary> = {
+  readonly [K in keyof Source]: Source[K] extends string ? string : PluralForms;
+};
+
 // A plural message picks its form by the parameter "count".
 export type MessageParams = Readonly<Record<string, string | number>>;
 
