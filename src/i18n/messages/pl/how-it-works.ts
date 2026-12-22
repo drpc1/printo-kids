@@ -1,6 +1,6 @@
 import type { Dictionary } from "../../message.ts";
 
-// The "Jak to działa" page: headings, rule rows and their paragraphs. The card rows come from the catalog module.
+// The "Jak to działa" page: headings, rule rows and their paragraphs. The card rows come from the pages module.
 export const howItWorks = {
   "howItWorks.pageTitle": "PrintoKids - Jak to działa",
   "howItWorks.heading": "Jak to działa",

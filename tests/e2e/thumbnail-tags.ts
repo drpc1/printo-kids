@@ -1,3 +1,4 @@
+// Provenance: english-version (phase 1; S-72, GitHub 700)
 import type { Page } from "@playwright/test";
 
 /**

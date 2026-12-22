@@ -51,6 +51,12 @@ export function messageParams(text: string): ReadonlySet<string> {
   return new Set(Array.from(text.matchAll(PARAM), (match) => match[1]));
 }
 
+// The message under `key`; a key the dictionary does not have (one built from an id at run time) throws naming it.
+export function messageOf(dictionary: Dictionary, key: string): Message {
+  if (!Object.hasOwn(dictionary, key)) throw new Error(`Unknown message key: ${key}`);
+  return dictionary[key];
+}
+
 export function formatMessage(tag: string, message: Message, params: MessageParams = {}): string {
   const text = typeof message === "string" ? message : pluralForm(tag, message, params);
   return text.replace(PARAM, (_placeholder, name: string) => {

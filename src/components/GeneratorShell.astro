@@ -1,8 +1,9 @@
 ---
 import SiteFooter from "@/components/SiteFooter.astro";
 import { localizedPath } from "@/i18n/paths";
+import { pageText } from "@/i18n/page-text";
 import { t } from "@/i18n/t";
-import { cardPageDescription, cardTitle, type CardKindId } from "@/lib/cards";
+import { cardTitle, type CardKindId } from "@/lib/cards";
 
 interface Props {
   /** The card of the page: the heading is its title and the sentence under it its page description. */
@@ -12,7 +13,7 @@ interface Props {
 const { card } = Astro.props;
 const { language } = Astro.locals;
 const heading = cardTitle(language, card);
-const description = cardPageDescription(language, card);
+const description = pageText(language, `page.${card}.description`);
 const allCards = t(language, "nav.allCards");
 ---
 

@@ -1,5 +1,6 @@
 import { languageTag, type LanguageId } from "../i18n/languages.ts";
 import type { MessageKey } from "../i18n/messages/pl.ts";
+import type { PageMessageKey } from "../i18n/messages/pl-pages.ts";
 import { t } from "../i18n/t.ts";
 
 /**
@@ -32,8 +33,9 @@ export interface CardKind {
    * A card gets it in the same change that deploys its game view.
    */
   onScreen?: true;
-  /** Two or three sentences for the "Jak to działa" page, `card.<id>.description`: what the child does and what is on the sheet. */
-  descriptionKey: MessageKey;
+  /** Two or three sentences for the "Jak to działa" page, `card.<id>.description`: what the child does and what is on the sheet.
+   * A key of the page dictionary, read with `pageText` in `.astro` only. */
+  descriptionKey: PageMessageKey;
 }
 
 /** Kept in Polish title order for reading; the catalog sorts by the title in the page's language (`cardsInCatalogOrder`). */
@@ -205,11 +207,6 @@ export function cardTitle(language: LanguageId, id: CardKind["id"]): string {
 
 export function cardPageTitle(language: LanguageId, id: CardKind["id"]): string {
   return t(language, "page.cardTitle", { title: cardTitle(language, id) });
-}
-
-/** The sentence under the heading of a card page ("Wygeneruj labirynt i wydrukuj go na kartce A4."). */
-export function cardPageDescription(language: LanguageId, id: CardKindId): string {
-  return t(language, `page.${id}.description`);
 }
 
 /** The skills with their labels in `language`, in the order of the catalog chips: alphabetical in that language. */

@@ -1,7 +1,7 @@
 ---
 change_id: english-version
 title: English version
-status: implementing
+status: impl_reviewed
 created: 2026-12-21
 updated: 2026-12-22
 archived_at: null

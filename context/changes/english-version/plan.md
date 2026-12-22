@@ -134,7 +134,7 @@ Wszystko, co renderuje Astro na serwerze: strona główna z katalogiem, 16 stron
 
 **Contract**:
 
-- `:20` to jeden klucz z parametrami `{tag}`, `{switch}` i `{titles}`. Lista tytułów łączy się przez `Intl.ListFormat(tag, { type: "conjunction" })`.
+- `:20` to jeden klucz z parametrami `{tag}`, `{switch}` i `{titles}`. Lista tytułów łączy się przecinkami w obu językach (odstępstwo z fazy 1, przegląd F3): polski e2e `how-it-works.spec.ts` pinuje listę bez „i”, a polski tekst się nie zmienia. „and” / „i” przed ostatnim tytułem (`Intl.ListFormat(tag, { type: "conjunction" })`) to decyzja z przeglądu tłumaczenia w fazie 7, razem z testem.
 - `:19` o polskim głosie przechodzi na „głos języka strony”.
 - `:49-50` (odmienione nazwy postaci i świąt) to osobny akapit w każdym języku. Nie składa się go z etykiet.
 - `:75` „Wszystkie karty” bierze `t(language, "nav.allCards")`.
@@ -246,7 +246,7 @@ Wyspy React strony generatora: Generuj i Drukuj, ponowny druk, komunikaty, kontr
 
 **File**: `tests/e2e/english-card-page.spec.ts` (nowy)
 
-**Intent**: Na `/en/maze`, `/en/money` i `/en/clock` są „Generate” i „Print”, angielskie etykiety paska i opisy poziomów, okno ponownego druku i komunikat o zapamiętaniu. Róg profilu tworzy profil po angielsku. Na telefonie 360 px pasek się nie nakłada.
+**Intent**: Na `/en/maze`, `/en/money` i `/en/clock` są „Generate” i „Print”, angielskie etykiety paska i opisy poziomów, okno ponownego druku i komunikat o zapamiętaniu. Róg profilu tworzy profil po angielsku. Na katalogu `/en/` z profilem, który pamięta ustawienia, plakietka miniatury i jej nazwa dostępna (`${title}, ${badge}`) są całe po angielsku, także „domyślne” (`UNUSED_DETAIL` w `card-summary.ts`; przegląd fazy 1, F6). Na telefonie 360 px pasek się nie nakłada.
 
 **Contract**: `language.spec.ts:115` („Generuj” po polsku na `/en/maze`) zmienia się w tej fazie na „Generate”, bo to już nie jest stan docelowy.
 
@@ -599,7 +599,7 @@ Przegląd całego tłumaczenia przez użytkowniczkę, ostatnia warstwa testów i
 
 **File**: `src/i18n/languages.ts`, `src/i18n/languages.test.ts`, `src/lib/language-route.test.ts`, `src/lib/language-switch.test.ts`, `src/lib/language-head.test.ts`, `tests/e2e/language.spec.ts`
 
-**Intent**: `en.inProduction: true`, czyli angielski na produkcji. Testy stanu „w przygotowaniu” sprawdzają mechanizm na sztucznym języku testowym albo przechodzą na stan „oba języki na produkcji”.
+**Intent**: `en.inProduction: true`, czyli angielski na produkcji. Testy stanu „w przygotowaniu” sprawdzają mechanizm na sztucznym języku testowym albo przechodzą na stan „oba języki na produkcji”. Przed zmianą flagi faza 6 jest zmergowana: angielskie akapity o głośniku na „How it works” (`howItWorks.onScreen.speaker`, `howItWorks.data.speaker`) opisują angielski głos i angielskie polecenie, a do fazy 6 na `/en/` czyta polski głos (przegląd fazy 1, F2).
 
 **Contract**: Mechanizm `inProduction` zostaje dla S-73–S-76, więc test bramki nie znika, tylko przestaje używać `en` jako przykładu.
 
@@ -666,6 +666,8 @@ Przegląd całego tłumaczenia przez użytkowniczkę, ostatnia warstwa testów i
 
 Słownik rośnie do kilkuset kluczy w obu językach i trafia do paczek wysp, które go importują. Każda wyspa importuje dziś `t.ts` z oboma słownikami. Jeśli build pokaże wyraźny wzrost paczki strony karty (porównanie `npm run build` przed i po fazie 2), plan dopuszcza ładowanie tylko słownika języka strony. Ocena na liczbach z buildu, nie z góry.
 
+Teksty, które czyta tylko markup `.astro` (zdanie pod nagłówkiem, opisy kart, „Jak to działa”), są od fazy 1 w słowniku stron (`src/i18n/messages/pl-pages.ts`, `pageText()`), który nie trafia do przeglądarki (reguła depcruise `page-texts-only-on-server`). Nowy tekst bez użycia w wyspie idzie tam (przegląd fazy 1, F1). Punkt odniesienia fazy 2: wspólny fragment `paths.*.js` 3 656 B, gzip 1 532 B.
+
 ## Migration Notes
 
 - Profile i ostatnie parametry się nie zmieniają: id zostają polskie, a domyślna waluta uzupełnia tylko brakujące pole.
@@ -688,17 +690,17 @@ Słownik rośnie do kilkuset kluczy w obu językach i trafia do paczek wysp, kt�
 
 #### Automated
 
-- [x] 1.1 Test kompletności i testy katalogu przechodzą: `npm test`
-- [x] 1.2 Typy i Astro: `npx astro check`
-- [x] 1.3 Lint i reguły zależności: `npm run lint` i `npm run depcruise`
-- [x] 1.4 Build: `npm run build`
-- [x] 1.5 Polskie e2e katalogu i „Jak to działa” oraz nowy `english-catalog.spec.ts` przechodzą
-- [x] 1.6 Smoke zielony
+- [x] 1.1 Test kompletności i testy katalogu przechodzą: `npm test` — 6288991a
+- [x] 1.2 Typy i Astro: `npx astro check` — 6288991a
+- [x] 1.3 Lint i reguły zależności: `npm run lint` i `npm run depcruise` — 6288991a
+- [x] 1.4 Build: `npm run build` — 6288991a
+- [x] 1.5 Polskie e2e katalogu i „Jak to działa” oraz nowy `english-catalog.spec.ts` przechodzą — 6288991a
+- [x] 1.6 Smoke zielony — 6288991a
 
 #### Manual
 
-- [x] 1.7 `/en/` i `/en/how-it-works` czytają się naturalnie na telefonie 360 px i komputerze, nazwy kart mieszczą się pod miniaturami
-- [x] 1.8 Polski katalog wygląda jak przed zmianą
+- [x] 1.7 `/en/` i `/en/how-it-works` czytają się naturalnie na telefonie 360 px i komputerze, nazwy kart mieszczą się pod miniaturami — 6288991a
+- [x] 1.8 Polski katalog wygląda jak przed zmianą — 6288991a
 
 ### Phase 2: Strona karty, pasek, poziomy i profil
 

@@ -1,13 +1,13 @@
 import assert from "node:assert/strict";
 import { describe, test } from "node:test";
 import { LANGUAGES } from "../i18n/languages.ts";
+import { pageText } from "../i18n/page-text.ts";
 import { t } from "../i18n/t.ts";
 import {
   CARD_KINDS,
   CARD_SKILLS,
   ON_SCREEN_SWITCH,
   ON_SCREEN_TAG,
-  cardPageDescription,
   cardPageTitle,
   cardSkillLabels,
   cardSkills,
@@ -93,7 +93,7 @@ void describe("card descriptions", () => {
   void test("every card kind has a non-empty description for the how-it-works page in every language", () => {
     for (const language of LANGUAGES) {
       for (const kind of CARD_KINDS) {
-        assert.ok(t(language.id, kind.descriptionKey).trim().length > 0, `${kind.id} has no description`);
+        assert.ok(pageText(language.id, kind.descriptionKey).trim().length > 0, `${kind.id} has no description`);
       }
     }
   });
@@ -183,17 +183,12 @@ void describe("card skills", () => {
   });
 });
 
-void describe("cardPageTitle and cardPageDescription", () => {
+void describe("cardPageTitle", () => {
   void test("prefixes the card title with the product name", () => {
     assert.equal(cardPageTitle("pl", "labirynt"), "PrintoKids - Labirynt");
     assert.equal(cardPageTitle("pl", "dyktando"), "PrintoKids - Dyktando graficzne");
     assert.equal(cardPageTitle("en", "labirynt"), "PrintoKids - Maze");
     assert.equal(cardPageTitle("en", "krzyzowka"), "PrintoKids - Maths crossword");
-  });
-
-  void test("the sentence under the heading is in the page's language", () => {
-    assert.equal(cardPageDescription("pl", "labirynt"), "Wygeneruj labirynt i wydrukuj go na kartce A4.");
-    assert.equal(cardPageDescription("en", "labirynt"), "Generate a maze and print it on A4 paper.");
   });
 });
 
@@ -224,8 +219,8 @@ void describe("cards on screen", () => {
 
   void test("every on-screen card says in its description that it can be solved on the screen", () => {
     for (const kind of cardsOnScreen("pl")) {
-      assert.match(t("pl", kind.descriptionKey), /Rozwiąż na ekranie/, `${kind.id} does not mention the screen`);
-      assert.match(t("en", kind.descriptionKey), /Solve on screen/, `${kind.id} does not mention the screen`);
+      assert.match(pageText("pl", kind.descriptionKey), /Rozwiąż na ekranie/, `${kind.id} does not mention the screen`);
+      assert.match(pageText("en", kind.descriptionKey), /Solve on screen/, `${kind.id} does not mention the screen`);
     }
   });
 

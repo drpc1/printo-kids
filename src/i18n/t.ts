@@ -1,5 +1,5 @@
 import { languageTag, type LanguageId } from "./languages.ts";
-import { formatMessage, type MessageArgs, type MessageParams } from "./message.ts";
+import { formatMessage, messageOf, type MessageArgs, type MessageParams } from "./message.ts";
 import { en } from "./messages/en.ts";
 import { pl, type MessageKey, type Messages } from "./messages/pl.ts";
 
@@ -11,5 +11,5 @@ export const MESSAGES = { pl, en } satisfies Record<LanguageId, Messages>;
 export function t<K extends MessageKey>(language: LanguageId, key: K, ...args: MessageArgs<(typeof pl)[K]>): string {
   const messages: Messages = MESSAGES[language];
   const params: MessageParams | undefined = args[0];
-  return formatMessage(languageTag(language), messages[key], params);
+  return formatMessage(languageTag(language), messageOf(messages, key), params);
 }

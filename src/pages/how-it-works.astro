@@ -3,6 +3,7 @@ import Layout from "@/layouts/Layout.astro";
 import { localizedPath } from "@/i18n/paths";
 import HowItWorksRow from "@/components/HowItWorksRow.astro";
 import { LanguageSwitch } from "@/components/LanguageSwitch";
+import { pageText } from "@/i18n/page-text";
 import { t } from "@/i18n/t";
 import { ON_SCREEN_SWITCH, ON_SCREEN_TAG, cardTitle, cardsInCatalogOrder, cardsOnScreen } from "@/lib/cards";
 import { cardLevelGroups } from "@/lib/card-levels";
@@ -16,12 +17,12 @@ const onScreenTitles = cardsOnScreen(language)
   .join(", ");
 const settingsRows = [
   {
-    title: t(language, "howItWorks.onScreen.title"),
+    title: pageText(language, "howItWorks.onScreen.title"),
     paragraphs: [
-      t(language, "howItWorks.onScreen.intro"),
-      t(language, "howItWorks.onScreen.play"),
-      t(language, "howItWorks.onScreen.speaker"),
-      t(language, "howItWorks.onScreen.cards", {
+      pageText(language, "howItWorks.onScreen.intro"),
+      pageText(language, "howItWorks.onScreen.play"),
+      pageText(language, "howItWorks.onScreen.speaker"),
+      pageText(language, "howItWorks.onScreen.cards", {
         tag: t(language, ON_SCREEN_TAG),
         switch: t(language, ON_SCREEN_SWITCH),
         titles: onScreenTitles,
@@ -29,36 +30,39 @@ const settingsRows = [
     ],
   },
   {
-    title: t(language, "howItWorks.character.title"),
-    paragraphs: [t(language, "howItWorks.character.onCards"), t(language, "howItWorks.character.ownImage")],
+    title: pageText(language, "howItWorks.character.title"),
+    paragraphs: [
+      pageText(language, "howItWorks.character.onCards"),
+      pageText(language, "howItWorks.character.ownImage"),
+    ],
   },
   {
-    title: t(language, "howItWorks.levels.title"),
-    paragraphs: [t(language, "howItWorks.levels.rules")],
+    title: pageText(language, "howItWorks.levels.title"),
+    paragraphs: [pageText(language, "howItWorks.levels.rules")],
   },
   {
-    title: t(language, "howItWorks.profile.title"),
-    paragraphs: [t(language, "howItWorks.profile.remembers"), t(language, "howItWorks.profile.favorite")],
+    title: pageText(language, "howItWorks.profile.title"),
+    paragraphs: [pageText(language, "howItWorks.profile.remembers"), pageText(language, "howItWorks.profile.favorite")],
   },
 ];
 
 const goodToKnowRows = [
   {
-    title: t(language, "howItWorks.seasons.title"),
+    title: pageText(language, "howItWorks.seasons.title"),
     paragraphs: [
-      t(language, "howItWorks.seasons.windows"),
-      t(language, "howItWorks.seasons.events"),
-      t(language, "howItWorks.seasons.outside"),
+      pageText(language, "howItWorks.seasons.windows"),
+      pageText(language, "howItWorks.seasons.events"),
+      pageText(language, "howItWorks.seasons.outside"),
     ],
   },
   {
-    title: t(language, "howItWorks.data.title"),
-    paragraphs: [t(language, "howItWorks.data.onDevice"), t(language, "howItWorks.data.speaker")],
+    title: pageText(language, "howItWorks.data.title"),
+    paragraphs: [pageText(language, "howItWorks.data.onDevice"), pageText(language, "howItWorks.data.speaker")],
   },
 ];
 ---
 
-<Layout title={t(language, "howItWorks.pageTitle")}>
+<Layout title={pageText(language, "howItWorks.pageTitle")}>
   <main class="min-h-dvh bg-background px-6 py-12 text-foreground">
     {/* The page has no profile corner: the language switch stands alone where the corner row stands. */}
     <div class="absolute top-4 right-4 z-40 print:hidden sm:pointer-fine:fixed">
@@ -71,9 +75,9 @@ const goodToKnowRows = [
       >
         {t(language, "nav.allCards")}
       </a>
-      <h1 class="text-4xl font-semibold tracking-tight sm:text-5xl">{t(language, "howItWorks.heading")}</h1>
+      <h1 class="text-4xl font-semibold tracking-tight sm:text-5xl">{pageText(language, "howItWorks.heading")}</h1>
       <section class="flex flex-col gap-2">
-        <h2 class="text-2xl font-semibold tracking-tight">{t(language, "howItWorks.group.settings")}</h2>
+        <h2 class="text-2xl font-semibold tracking-tight">{pageText(language, "howItWorks.group.settings")}</h2>
         <div class="flex flex-col border-t border-border">
           {settingsRows.map((row) => (
             <HowItWorksRow title={row.title}>
@@ -85,11 +89,11 @@ const goodToKnowRows = [
         </div>
       </section>
       <section class="flex flex-col gap-2">
-        <h2 class="text-2xl font-semibold tracking-tight">{t(language, "howItWorks.group.cards")}</h2>
+        <h2 class="text-2xl font-semibold tracking-tight">{pageText(language, "howItWorks.group.cards")}</h2>
         <div class="flex flex-col border-t border-border">
           {cards.map((card) => (
             <HowItWorksRow title={card.title}>
-              <p class="text-lg leading-relaxed text-muted-foreground">{t(language, card.descriptionKey)}</p>
+              <p class="text-lg leading-relaxed text-muted-foreground">{pageText(language, card.descriptionKey)}</p>
               {cardLevelGroups(card.id).map((group) => (
                 <div class="flex flex-col gap-2">
                   {group.heading && <h4 class="text-base font-semibold">{group.heading}</h4>}
@@ -108,14 +112,14 @@ const goodToKnowRows = [
                 href={localizedPath(language, card.href)}
                 class="focus-visible:border-ring focus-visible:ring-ring/50 inline-flex min-h-11 w-fit items-center rounded-md text-base font-medium text-foreground underline underline-offset-4 outline-none focus-visible:ring-[3px]"
               >
-                {t(language, "howItWorks.openCard", { title: card.title })}
+                {pageText(language, "howItWorks.openCard", { title: card.title })}
               </a>
             </HowItWorksRow>
           ))}
         </div>
       </section>
       <section class="flex flex-col gap-2">
-        <h2 class="text-2xl font-semibold tracking-tight">{t(language, "howItWorks.group.goodToKnow")}</h2>
+        <h2 class="text-2xl font-semibold tracking-tight">{pageText(language, "howItWorks.group.goodToKnow")}</h2>
         <div class="flex flex-col border-t border-border">
           {goodToKnowRows.map((row) => (
             <HowItWorksRow title={row.title}>

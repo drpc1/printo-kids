@@ -141,6 +141,23 @@ module.exports = {
       }
     },
 
+    {
+      name: 'page-texts-only-on-server',
+      comment:
+        "S-72: the page dictionary (descriptions, \"Jak to działa\") is read only by .astro markup on the server " +
+        "through pageText(). A TypeScript module that imports it can end up in an island and ship every language's " +
+        "page texts to the browser. Its own files and tests may; importing the key type is fine.",
+      severity: 'error',
+      from: {
+        path: '^src/',
+        pathNot: ['[.]astro$', '[.]test[.]ts$', '^src/i18n/page-text[.]ts$', '^src/i18n/messages/']
+      },
+      to: {
+        path: '^src/i18n/(page-text[.]ts$|messages/[a-z]+-pages[.]ts$|messages/[a-z]+/(pages|how-it-works)[.]ts$)',
+        dependencyTypesNot: ['type-only']
+      }
+    },
+
     // rules you might want to tweak for your specific situation:
     {
       name: 'not-to-test',
