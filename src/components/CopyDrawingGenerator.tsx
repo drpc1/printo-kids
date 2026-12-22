@@ -7,6 +7,8 @@ import { SettingToggle } from "@/components/SettingToggle";
 import { SudokuChoice } from "@/components/SudokuChoice";
 import { useCardPage } from "@/hooks/useCardPage";
 import { useCardSettings } from "@/hooks/useCardSettings";
+import { useLanguage } from "@/hooks/useLanguage";
+import { t } from "@/i18n/t";
 import type { CopyDrawingSettings } from "@/lib/card-settings";
 import type { CopyDrawingCard } from "@/lib/copy-drawing/card";
 import { copyDrawingEngine, copyDrawingSpec } from "@/lib/copy-drawing/engine";
@@ -19,7 +21,8 @@ import {
   sheetView,
   type SheetState,
 } from "@/lib/sheet-state";
-import { OBJECT_CATEGORY_CHOICES } from "@/lib/symmetry/templates";
+import { levelLabel, levelOptions } from "@/lib/level-text";
+import { objectCategoryName } from "@/lib/symmetry/templates";
 
 /**
  * The "Skopiuj obrazek" page: Generuj, the card, Drukuj, the character, level and category choices, and the
@@ -29,6 +32,7 @@ import { OBJECT_CATEGORY_CHOICES } from "@/lib/symmetry/templates";
  * so does a profile switch that changed them. The page never shows the name of the object.
  */
 export default function CopyDrawingGenerator() {
+  const language = useLanguage();
   const { visit, bar, favorite } = useCardPage();
   const { profiles, activeId, ask, waitingForChild } = visit;
   const [categoryOpen, setCategoryOpen] = useState(false);
@@ -68,9 +72,9 @@ export default function CopyDrawingGenerator() {
   );
   const levelControl = (
     <SudokuChoice
-      label="Poziom"
-      dialogTitle="Poziom karty „Skopiuj obrazek”"
-      options={COPY_DRAWING_LEVELS}
+      label={t(language, "bar.level")}
+      dialogTitle={t(language, "bar.copyDrawingLevel")}
+      options={levelOptions(language, COPY_DRAWING_LEVELS)}
       value={levelId}
       open={levelOpen}
       onOpenChange={setLevelOpen}
@@ -94,7 +98,7 @@ export default function CopyDrawingGenerator() {
 
   const colorsControl = (
     <SettingToggle
-      label="Kolory"
+      label={t(language, "bar.colors")}
       checked={colors}
       onCheckedChange={(next) => {
         memory.remember({ colors: next });
@@ -117,9 +121,9 @@ export default function CopyDrawingGenerator() {
       failedText={
         view.failure === null
           ? undefined
-          : failureReason(view.failure, {
-              levelLabel: copyDrawingLevelById(levelId).label,
-              categoryLabel: OBJECT_CATEGORY_CHOICES.find((choice) => choice.id === categoryId)?.label,
+          : failureReason(language, view.failure, {
+              levelLabel: levelLabel(language, copyDrawingLevelById(levelId).name),
+              categoryLabel: objectCategoryName(language, categoryId),
             })
       }
       onGenerate={handleGenerate}

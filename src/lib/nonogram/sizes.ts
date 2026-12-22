@@ -1,3 +1,4 @@
+import type { LevelTextSource } from "../level-text.ts";
 import type { SymmetryLevelId } from "../symmetry/levels.ts";
 
 /** The nonogram levels. The ids name the old sizes: easy is the 8 by 12 grid, hard the 18 by 24 grid. */
@@ -9,13 +10,8 @@ export type NonogramSizeId = "latwy" | "sredni" | "trudny";
  */
 export type NonogramKind = "znaczki" | "liczby";
 
-export interface NonogramSize {
+export interface NonogramSize extends LevelTextSource {
   id: NonogramSizeId;
-  /** Name in the level list. */
-  label: string;
-  /** Text after "Poziom:" on the bar. */
-  barLabel: string;
-  description: string;
   kind: NonogramKind;
   columns: number;
   rows: number;
@@ -32,9 +28,8 @@ export const DEFAULT_NONOGRAM_SIZE_ID: NonogramSizeId = "sredni";
 export const NONOGRAM_SIZES: readonly NonogramSize[] = [
   {
     id: "latwy",
-    label: "łatwy",
-    barLabel: "łatwy",
-    description: "znaczki przy wierszach, duża kratka",
+    name: "level.easy",
+    descriptionKey: "levels.nonogram.latwy",
     kind: "znaczki",
     columns: 8,
     rows: 12,
@@ -44,9 +39,8 @@ export const NONOGRAM_SIZES: readonly NonogramSize[] = [
   },
   {
     id: "sredni",
-    label: "średni",
-    barLabel: "średni",
-    description: "liczby przy wierszach i kolumnach",
+    name: "level.medium",
+    descriptionKey: "levels.nonogram.sredni",
     kind: "liczby",
     columns: 12,
     rows: 15,
@@ -56,9 +50,8 @@ export const NONOGRAM_SIZES: readonly NonogramSize[] = [
   },
   {
     id: "trudny",
-    label: "trudny",
-    barLabel: "trudny",
-    description: "liczby, gęsta kratka, bogatszy obrazek",
+    name: "level.hard",
+    descriptionKey: "levels.nonogram.trudny",
     kind: "liczby",
     columns: 18,
     rows: 24,

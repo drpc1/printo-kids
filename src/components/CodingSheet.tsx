@@ -9,6 +9,8 @@ import { codingPlainInstruction } from "@/lib/sheet/card-instructions";
 import { layoutPlainInstruction } from "@/lib/sheet/plain-instruction";
 import { instructionBoxHeight } from "@/lib/sheet/speech";
 import { cn } from "@/lib/utils";
+import { useLanguage } from "@/hooks/useLanguage";
+import { cardTitle } from "@/lib/cards";
 
 const INK = CODING_SHEET.colors.ink;
 const PAPER = CODING_SHEET.colors.paper;
@@ -31,6 +33,7 @@ export function CodingSheet({
   characterId: string;
   characterSrc: string | null;
 }) {
+  const language = useLanguage();
   const sheet = CODING_SHEET;
   const level = codingLevelById(card.level);
   const mode = codingModeById(card.mode);
@@ -49,7 +52,7 @@ export function CodingSheet({
       )}
       style={{ printColorAdjust: "exact", WebkitPrintColorAdjust: "exact" }}
       role="img"
-      aria-label="Kodowanie"
+      aria-label={cardTitle(language, "kodowanie")}
       data-card-key={cardKey}
     >
       <rect width={layout.page.width} height={layout.page.height} fill={PAPER} />

@@ -9,6 +9,8 @@
 import { writeFileSync } from "node:fs";
 import { dirname } from "node:path";
 import { fileURLToPath } from "node:url";
+import { t } from "../../../src/i18n/t.ts";
+import { levelLabel } from "../../../src/lib/level-text.ts";
 import { formatClockTime, partOfDay, type ClockCard } from "../../../src/lib/clock/card.ts";
 import { generateClockCard } from "../../../src/lib/clock/generate.ts";
 import { drawDial, layoutClockSheet, type ClockLine, type ClockRect } from "../../../src/lib/clock/layout.ts";
@@ -140,9 +142,9 @@ for (const [i, spec] of specs.entries()) {
     .join(", ");
   const info = `tarcza ⌀ ${(radius * 2).toFixed(1)} mm, liczby ${(radius * SHEET.numberSize).toFixed(1)} mm; odpowiedzi: ${answers}`;
   console.log(file, "|", info);
-  const title = `${mode.label} · ${level.label}${spec.h24 ? " · 24 h" : ""}`;
+  const title = `${t("pl", mode.labelKey)} · ${levelLabel("pl", level.name)}${spec.h24 ? " · 24 h" : ""}`;
   blocks.push(
-    `<figure><figcaption><b>${title}</b> (${level.description})<br><small>${info}</small></figcaption>${svg.replace(/width="210mm" height="297mm"/, "")}</figure>`,
+    `<figure><figcaption><b>${title}</b> (${t("pl", level.descriptionKey)})<br><small>${info}</small></figcaption>${svg.replace(/width="210mm" height="297mm"/, "")}</figure>`,
   );
 }
 writeFileSync(

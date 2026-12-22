@@ -1,15 +1,13 @@
+import type { PlainMessageKey } from "../../i18n/t.ts";
+import type { LevelTextSource } from "../level-text.ts";
+
 export const DEFAULT_SYMMETRY_LEVEL_ID = "lat5";
 
 export type SymmetryLevelId = "lat4" | "lat5" | "lat6" | "lat7";
 
-export interface SymmetryLevel {
+export interface SymmetryLevel extends LevelTextSource {
+  typicalAgeKey: PlainMessageKey;
   id: SymmetryLevelId;
-  /** Name in the level list. */
-  label: string;
-  /** Text after "Poziom:" on the bar. */
-  barLabel: string;
-  description: string;
-  typicalAge: string;
   /** Whole grid; the axis splits it into two halves of `columns / 2` columns. */
   columns: number;
   rows: number;
@@ -22,10 +20,9 @@ export interface SymmetryLevel {
 export const SYMMETRY_LEVELS: readonly SymmetryLevel[] = [
   {
     id: "lat4",
-    label: "Poziom 1",
-    barLabel: "1",
-    description: "duża kratka, podpowiedź przy osi",
-    typicalAge: "zwykle ok. 4 lata",
+    name: 1,
+    descriptionKey: "levels.symetria.lat4",
+    typicalAgeKey: "age.about4",
     columns: 8,
     rows: 12,
     cellSize: 20,
@@ -33,10 +30,9 @@ export const SYMMETRY_LEVELS: readonly SymmetryLevel[] = [
   },
   {
     id: "lat5",
-    label: "Poziom 2",
-    barLabel: "2",
-    description: "średnia kratka, bez podpowiedzi",
-    typicalAge: "zwykle ok. 5 lat",
+    name: 2,
+    descriptionKey: "levels.symetria.lat5",
+    typicalAgeKey: "age.about5",
     columns: 12,
     rows: 16,
     cellSize: 15,
@@ -44,10 +40,9 @@ export const SYMMETRY_LEVELS: readonly SymmetryLevel[] = [
   },
   {
     id: "lat6",
-    label: "Poziom 3",
-    barLabel: "3",
-    description: "mniejsza kratka, bez podpowiedzi",
-    typicalAge: "zwykle ok. 6 lat",
+    name: 3,
+    descriptionKey: "levels.symetria.lat6",
+    typicalAgeKey: "age.about6",
     columns: 14,
     rows: 20,
     cellSize: 12,
@@ -55,10 +50,9 @@ export const SYMMETRY_LEVELS: readonly SymmetryLevel[] = [
   },
   {
     id: "lat7",
-    label: "Poziom 4",
-    barLabel: "4",
-    description: "mała kratka, bogatsze obiekty",
-    typicalAge: "zwykle ok. 7 lat",
+    name: 4,
+    descriptionKey: "levels.symetria.lat7",
+    typicalAgeKey: "age.about7",
     columns: 18,
     rows: 24,
     cellSize: 10,

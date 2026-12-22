@@ -7,12 +7,12 @@ import { RememberedNote } from "@/components/RememberedNote";
 import { Button } from "@/components/ui/button";
 import type { RememberNote } from "@/hooks/useCardSettings";
 import type { ProfileCornerHandlers } from "@/hooks/useChildProfileVisit";
+import { useLanguage } from "@/hooks/useLanguage";
+import { t } from "@/i18n/t";
 import type { CardSettingsMap } from "@/lib/card-settings";
 import type { ChildProfile } from "@/lib/child-profiles";
 import type { SheetCharacterId } from "@/lib/sheet/character";
 import { cn } from "@/lib/utils";
-
-const DEFAULT_FAILED_TEXT = "Nie udało się ułożyć karty.";
 
 /**
  * The page shell of a card generator: the profile corner, the settings row, "Zapamiętane dla …", Generuj and Drukuj,
@@ -35,7 +35,7 @@ export function CardPage({
   sheet,
   onGenerate,
   generateFailed,
-  failedText = DEFAULT_FAILED_TEXT,
+  failedText,
   printDisabled = false,
   printedBefore = false,
   onRegenerate,
@@ -74,6 +74,8 @@ export function CardPage({
   /** True while the shown bar has no card to play. */
   playDisabled?: boolean;
 }) {
+  const language = useLanguage();
+  const failed = failedText ?? t(language, "cardPage.failed");
   const [reprintOpen, setReprintOpen] = useState(false);
   const onPrintedRef = useRef(onPrinted);
   useEffect(() => {
@@ -158,7 +160,7 @@ export function CardPage({
       )}
     >
       {controls}
-      {sheetShown && generateFailed ? <FailedNote text={failedText} /> : null}
+      {sheetShown && generateFailed ? <FailedNote text={failed} /> : null}
     </div>
   );
 
@@ -214,7 +216,7 @@ export function CardPage({
               className={cn(ACTION_BUTTON_CLASS, "flex-1 sm:ml-auto sm:flex-none")}
             >
               <Printer aria-hidden />
-              Drukuj
+              {t(language, "cardPage.print")}
             </Button>
           </div>
         </div>
@@ -223,7 +225,7 @@ export function CardPage({
           {settingsRow}
           <RememberedNote note={note} profileActive={activeId !== null} />
           <GenerateButton onClick={handleGenerate} tone="hero" disabled={waitingForChild} />
-          {generateFailed ? <FailedNote text={failedText} /> : null}
+          {generateFailed ? <FailedNote text={failed} /> : null}
         </div>
       )}
       {sheet}

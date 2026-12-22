@@ -8,6 +8,8 @@ import { PRZYRODA } from "./objects/przyroda.ts";
 import { WIOSNA } from "./objects/wiosna.ts";
 import { ZIMA } from "./objects/zima.ts";
 import { ZWIERZETA } from "./objects/zwierzeta.ts";
+import { languageTag, type LanguageId } from "../../i18n/languages.ts";
+import { t } from "../../i18n/t.ts";
 import { inWindow } from "../date-window.ts";
 import type { SymmetryLevelId } from "./levels.ts";
 import { OBJECT_CATEGORIES } from "./template-format.ts";
@@ -67,19 +69,39 @@ function windowOf(category: ObjectCategory): CategoryWindow | undefined {
   return category.window;
 }
 
-/**
- * Every choice of the "Kategoria" bar: all objects first, then the categories with a window, then the always-on
- * ones, alphabetically by Polish label. The bar itself shows `objectCategoryChoicesOn(today)`.
- */
-export const OBJECT_CATEGORY_CHOICES: readonly { id: ObjectCategoryChoiceId; label: string }[] = [
-  { id: "wszystkie", label: "Wszystkie" },
-  ...[...OBJECT_CATEGORIES]
-    .sort(
-      (a, b) =>
-        Number(windowOf(b) !== undefined) - Number(windowOf(a) !== undefined) || a.label.localeCompare(b.label, "pl"),
-    )
-    .map(({ id, label }) => ({ id, label })),
+/** Every id the "Kategoria" bar may hold; which of them it shows on a day is `objectCategoryChoicesOn`. */
+export const OBJECT_CATEGORY_CHOICE_IDS: readonly ObjectCategoryChoiceId[] = [
+  "wszystkie",
+  ...OBJECT_CATEGORIES.map((category) => category.id),
 ];
+
+export interface ObjectCategoryChoice {
+  id: ObjectCategoryChoiceId;
+  label: string;
+}
+
+/**
+ * Every choice of the "Kategoria" bar in `language`: all objects first, then the categories with a window, then the
+ * always-on ones, alphabetically in that language. The bar itself shows `objectCategoryChoicesOn(language, today)`.
+ */
+export function objectCategoryChoices(language: LanguageId): readonly ObjectCategoryChoice[] {
+  const tag = languageTag(language);
+  return [
+    { id: "wszystkie", label: t(language, "category.wszystkie") },
+    ...OBJECT_CATEGORIES.map((category) => ({
+      id: category.id,
+      label: t(language, category.labelKey),
+      seasonal: windowOf(category) !== undefined,
+    }))
+      .sort((a, b) => Number(b.seasonal) - Number(a.seasonal) || a.label.localeCompare(b.label, tag))
+      .map(({ id, label }) => ({ id, label })),
+  ];
+}
+
+/** The name of one choice, whether or not the bar shows it today. */
+export function objectCategoryName(language: LanguageId, id: ObjectCategoryChoiceId): string {
+  return objectCategoryChoices(language).find((choice) => choice.id === id)?.label ?? id;
+}
 
 function categoryOpenOn(id: ObjectCategoryId, today: Date): boolean {
   const category: ObjectCategory | undefined = OBJECT_CATEGORIES.find((candidate) => candidate.id === id);
@@ -88,16 +110,18 @@ function categoryOpenOn(id: ObjectCategoryId, today: Date): boolean {
 }
 
 /** The choices of the bar on `today`: every category except those whose window does not include the day. */
-export function objectCategoryChoicesOn(today: Date): readonly { id: ObjectCategoryChoiceId; label: string }[] {
-  return OBJECT_CATEGORY_CHOICES.filter((choice) => choice.id === "wszystkie" || categoryOpenOn(choice.id, today));
+export function objectCategoryChoicesOn(language: LanguageId, today: Date): readonly ObjectCategoryChoice[] {
+  return objectCategoryChoices(language).filter(
+    (choice) => choice.id === "wszystkie" || categoryOpenOn(choice.id, today),
+  );
 }
 
 /**
  * The id of the last seasonal category (one with a date window) on the bar of `today`, where the list draws a line
  * under it, or null when no seasonal category is shown. Like `separatorAfter` of the character list.
  */
-export function objectCategorySeparatorAfterOn(today: Date): ObjectCategoryChoiceId | null {
-  const seasonal = objectCategoryChoicesOn(today).filter((choice) =>
+export function objectCategorySeparatorAfterOn(language: LanguageId, today: Date): ObjectCategoryChoiceId | null {
+  const seasonal = objectCategoryChoicesOn(language, today).filter((choice) =>
     OBJECT_CATEGORIES.some((category) => category.id === choice.id && windowOf(category) !== undefined),
   );
   return seasonal.length === 0 ? null : seasonal[seasonal.length - 1].id;

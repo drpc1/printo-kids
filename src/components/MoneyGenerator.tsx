@@ -10,13 +10,17 @@ import { MoneyPile } from "@/components/MoneyPile";
 import { MoneyPlay } from "@/components/MoneyPlay";
 import { useCardPage } from "@/hooks/useCardPage";
 import { useCardSettings } from "@/hooks/useCardSettings";
+import { useLanguage } from "@/hooks/useLanguage";
+import { t } from "@/i18n/t";
 import type { MoneySettings } from "@/lib/card-settings";
+import { cardTitle } from "@/lib/cards";
+import { levelLabel } from "@/lib/level-text";
 import { moneyImagePaths } from "@/lib/money/colors";
 import { MONEY_CURRENCIES, type MoneyCurrencyId } from "@/lib/money/currencies";
 import { moneyEngine, moneySpec } from "@/lib/money/engine";
 import type { MoneyCard } from "@/lib/money/generate";
 import { layoutMoneySheet } from "@/lib/money/layout";
-import { moneyLevelById, moneyLevels, type MoneyLevelId } from "@/lib/money/levels";
+import { moneyLevelById, moneyLevelOption, moneyLevels, type MoneyLevelId } from "@/lib/money/levels";
 import { MONEY_SHEET } from "@/lib/money/sheet";
 import { moneyPlainInstruction } from "@/lib/sheet/card-instructions";
 import { layoutPlainInstruction } from "@/lib/sheet/plain-instruction";
@@ -41,6 +45,7 @@ import { cn } from "@/lib/utils";
  * draw switches the card off with its reason, and Drukuj on a card that was already printed asks first.
  */
 export default function MoneyGenerator() {
+  const language = useLanguage();
   const { visit, bar, favorite } = useCardPage();
   const { profiles, activeId, ask, waitingForChild } = visit;
   const [levelOpen, setLevelOpen] = useState(false);
@@ -97,8 +102,8 @@ export default function MoneyGenerator() {
   );
   const levelControl = (
     <LevelChoice
-      level={moneyLevelById(levelId, currency)}
-      levels={moneyLevels(currency)}
+      level={moneyLevelOption(language, moneyLevelById(levelId, currency))}
+      levels={moneyLevels(currency).map((level) => moneyLevelOption(language, level))}
       open={levelOpen}
       onOpenChange={setLevelOpen}
       onSelect={handleLevelSelect}
@@ -108,9 +113,14 @@ export default function MoneyGenerator() {
 
   const currencyControl = (
     <SudokuChoice
-      label="Waluta"
-      dialogTitle="Waluta"
-      options={MONEY_CURRENCIES}
+      label={t(language, "bar.currency")}
+      dialogTitle={t(language, "bar.currency")}
+      options={MONEY_CURRENCIES.map((option) => ({
+        id: option.id,
+        label: t(language, option.labelKey),
+        barLabel: option.barLabel,
+        description: t(language, option.descriptionKey),
+      }))}
       value={currency}
       open={currencyOpen}
       onOpenChange={setCurrencyOpen}
@@ -121,7 +131,7 @@ export default function MoneyGenerator() {
 
   const colorsControl = (
     <SettingToggle
-      label="Kolory"
+      label={t(language, "bar.colors")}
       checked={colors}
       onCheckedChange={(next) => {
         memory.remember({ colors: next });
@@ -145,7 +155,9 @@ export default function MoneyGenerator() {
         failedText={
           view.failure === null
             ? undefined
-            : failureReason(view.failure, { levelLabel: moneyLevelById(levelId, currency).label })
+            : failureReason(language, view.failure, {
+                levelLabel: levelLabel(language, moneyLevelById(levelId, currency).name),
+              })
         }
         onGenerate={handleGenerate}
         printDisabled={view.kind !== "showing"}
@@ -205,6 +217,7 @@ function MoneySheet({
   characterSrc: string | null;
   colors: boolean;
 }) {
+  const language = useLanguage();
   const sheet = layoutMoneySheet({
     pageWidth: MONEY_SHEET.pageWidth,
     pageHeight: MONEY_SHEET.pageHeight,
@@ -228,7 +241,7 @@ function MoneySheet({
       )}
       style={{ printColorAdjust: "exact", WebkitPrintColorAdjust: "exact" }}
       role="img"
-      aria-label="Kto ma więcej"
+      aria-label={cardTitle(language, "pieniadze")}
       data-card-key={card.key}
     >
       <rect width={sheet.page.width} height={sheet.page.height} fill="var(--card)" />

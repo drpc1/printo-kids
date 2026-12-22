@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, test } from "node:test";
 import { DICTATION_LEVELS } from "./levels.ts";
+import { levelOptions } from "../level-text.ts";
 
 void describe("DICTATION_LEVELS", () => {
   void test("keep their ids", () => {
@@ -12,7 +13,7 @@ void describe("DICTATION_LEVELS", () => {
 
   void test("names, bar labels, descriptions and typical ages are the approved wording", () => {
     assert.deepEqual(
-      DICTATION_LEVELS.map(({ label, barLabel, description, typicalAge }) => [
+      levelOptions("pl", DICTATION_LEVELS).map(({ label, barLabel, description, typicalAge }) => [
         label,
         barLabel,
         description,
@@ -24,7 +25,7 @@ void describe("DICTATION_LEVELS", () => {
         ["trudny", "trudny", "mała kratka, bogaty obiekt, najwięcej poleceń", "zwykle ok. 7 lat"],
       ],
     );
-    for (const level of DICTATION_LEVELS) {
+    for (const level of levelOptions("pl", DICTATION_LEVELS)) {
       assert.doesNotMatch(level.label + level.barLabel, /lat|nastolat/, level.id);
     }
   });

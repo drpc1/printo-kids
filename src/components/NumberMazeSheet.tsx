@@ -8,6 +8,8 @@ import { numberMazePlainInstruction } from "@/lib/sheet/card-instructions";
 import { layoutPlainInstruction } from "@/lib/sheet/plain-instruction";
 import { instructionBoxHeight } from "@/lib/sheet/speech";
 import { cn } from "@/lib/utils";
+import { useLanguage } from "@/hooks/useLanguage";
+import { cardTitle } from "@/lib/cards";
 
 const FONT = "ui-sans-serif, system-ui, sans-serif";
 
@@ -28,6 +30,7 @@ export function NumberMazeSheet({
   characterId: string;
   characterSrc: string | null;
 }) {
+  const language = useLanguage();
   const sheet = NUMBER_MAZE_SHEET;
   const instruction = numberMazeLevelById(card.levelId).instruction;
   const plain = layoutPlainInstruction(numberMazePlainInstruction(instruction));
@@ -41,7 +44,7 @@ export function NumberMazeSheet({
       )}
       style={{ printColorAdjust: "exact", WebkitPrintColorAdjust: "exact" }}
       role="img"
-      aria-label="Labirynt liczbowy"
+      aria-label={cardTitle(language, "liczby")}
       data-card-key={cardKey}
     >
       <rect width={layout.page.width} height={layout.page.height} fill="var(--card)" />

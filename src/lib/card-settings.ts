@@ -48,7 +48,7 @@ import {
 import { DEFAULT_SYMMETRY_LEVEL_ID, SYMMETRY_LEVELS, type SymmetryLevelId } from "./symmetry/levels.ts";
 import {
   DEFAULT_OBJECT_CATEGORY_ID,
-  OBJECT_CATEGORY_CHOICES,
+  OBJECT_CATEGORY_CHOICE_IDS,
   type ObjectCategoryChoiceId,
 } from "./symmetry/templates.ts";
 
@@ -285,7 +285,7 @@ function fieldValue(cardId: CardSettingsId, field: string, value: unknown, fallb
     return typeof value === "boolean" ? value : fallback;
   }
   if (field === "category") {
-    return OBJECT_CATEGORY_CHOICES.some((choice) => choice.id === value) ? value : fallback;
+    return OBJECT_CATEGORY_CHOICE_IDS.some((id) => id === value) ? value : fallback;
   }
   if (field === "currency") {
     return MONEY_CURRENCY_IDS.includes(value as MoneyCurrencyId) ? value : fallback;

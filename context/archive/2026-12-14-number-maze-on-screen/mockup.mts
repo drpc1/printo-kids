@@ -6,6 +6,8 @@
 // Uruchom z katalogu repo:
 //   node --experimental-strip-types context/changes/number-maze-on-screen/mockup.mts
 import { readFileSync, writeFileSync } from "node:fs";
+import { t } from "../../../src/i18n/t.ts";
+import { levelLabel } from "../../../src/lib/level-text.ts";
 import { generateNumberMazeCard } from "../../../src/lib/number-maze/generate.ts";
 import { NUMBER_MAZE_LEVELS } from "../../../src/lib/number-maze/levels.ts";
 
@@ -56,7 +58,7 @@ function cardsFor(levelIndex: number): Compact[] {
 const data = {
   levels: NUMBER_MAZE_LEVELS.map((level, index) => ({
     id: level.id,
-    label: `${level.label} (${level.cols}×${level.rows}, ${level.description})`,
+    label: `${levelLabel("pl", level.name)} (${level.cols}×${level.rows}, ${t("pl", level.descriptionKey)})`,
     cols: level.cols,
     rows: level.rows,
     step: level.step,

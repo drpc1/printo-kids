@@ -7,6 +7,7 @@
 import { writeFileSync } from "node:fs";
 import { dirname } from "node:path";
 import { fileURLToPath } from "node:url";
+import { levelLabel } from "../../../src/lib/level-text.ts";
 import { generatePatternLinesCard } from "../../../src/lib/pattern-lines/generate.ts";
 import { layoutPatternLinesSheet } from "../../../src/lib/pattern-lines/layout.ts";
 import {
@@ -79,7 +80,7 @@ function card(level: PatternLinesLevel, seed: number, lines: boolean): string {
     out.push(`</g>`);
   });
   out.push(
-    `<text x="200" y="293" text-anchor="end" ${FONT} font-size="2.4" fill="#999">podgląd S-36 · ${level.label} · ziarno ${seed}${lines ? "" : " · linie wyłączone"} · ${generated.rows.map((r) => r.patternId).join(", ")}</text>`,
+    `<text x="200" y="293" text-anchor="end" ${FONT} font-size="2.4" fill="#999">podgląd S-36 · ${levelLabel("pl", level.name)} · ziarno ${seed}${lines ? "" : " · linie wyłączone"} · ${generated.rows.map((r) => r.patternId).join(", ")}</text>`,
   );
   out.push(`</svg>`);
   return out.join("\n");
@@ -91,7 +92,7 @@ for (const level of PATTERN_LINES_LEVELS) {
     const svg = card(level, 11, lines);
     const file = `preview-${level.id}${lines ? "" : "-bez-linii"}.svg`;
     writeFileSync(`${OUT}/${file}`, svg);
-    pages.push({ label: `${level.label}${lines ? "" : " · linie wyłączone"}`, svg });
+    pages.push({ label: `${levelLabel("pl", level.name)}${lines ? "" : " · linie wyłączone"}`, svg });
   }
 }
 writeFileSync(

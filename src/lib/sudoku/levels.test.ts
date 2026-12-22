@@ -9,6 +9,7 @@ import {
   sudokuHasSymbolChoice,
   sudokuLevelDescription,
 } from "./levels.ts";
+import { levelBarLabel, levelLabel } from "../level-text.ts";
 
 void describe("sudokuBlankCount", () => {
   void test("4×4 has four blanks at every level", () => {
@@ -37,28 +38,28 @@ void describe("sudoku settings", () => {
       ["4×4", "6×6", "9×9"],
     );
     assert.deepEqual(
-      SUDOKU_LEVELS.map(({ label }) => label),
+      SUDOKU_LEVELS.map(({ name }) => levelLabel("pl", name)),
       ["łatwy", "średni", "trudny"],
     );
   });
 
   void test("level bar labels carry no age", () => {
     assert.deepEqual(
-      SUDOKU_LEVELS.map(({ barLabel }) => barLabel),
+      SUDOKU_LEVELS.map(({ name }) => levelBarLabel("pl", name)),
       ["łatwy", "średni", "trudny"],
     );
     for (const level of SUDOKU_LEVELS) {
-      assert.doesNotMatch(level.label + level.barLabel, /lat|nastolat/, level.id);
+      assert.doesNotMatch(levelLabel("pl", level.name) + levelBarLabel("pl", level.name), /lat|nastolat/, level.id);
     }
   });
 
   void test("level descriptions count the blanks with Polish plural forms", () => {
     assert.deepEqual(
-      SUDOKU_LEVELS.map(({ id }) => sudokuLevelDescription(6, id)),
+      SUDOKU_LEVELS.map(({ id }) => sudokuLevelDescription("pl", 6, id)),
       ["12 pustych pól z 36", "18 pustych pól z 36", "22 puste pola z 36"],
     );
     assert.deepEqual(
-      SUDOKU_LEVELS.map(({ id }) => sudokuLevelDescription(9, id)),
+      SUDOKU_LEVELS.map(({ id }) => sudokuLevelDescription("pl", 9, id)),
       ["35 pustych pól z 81", "45 pustych pól z 81", "52 puste pola z 81"],
     );
   });

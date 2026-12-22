@@ -7,6 +7,7 @@ import { CodingSheet } from "@/components/CodingSheet";
 import { LevelChoice } from "@/components/LevelChoice";
 import { useCardPage } from "@/hooks/useCardPage";
 import { useCardSettings } from "@/hooks/useCardSettings";
+import { useLanguage } from "@/hooks/useLanguage";
 import type { CodingSettings } from "@/lib/card-settings";
 import type { CodingCard } from "@/lib/coding/card";
 import { codingEngine, codingSpec } from "@/lib/coding/engine";
@@ -19,6 +20,7 @@ import {
   sheetView,
   type SheetState,
 } from "@/lib/sheet-state";
+import { levelLabel, levelOption, levelOptions } from "@/lib/level-text";
 
 /**
  * The "Kodowanie" page: Generuj, the card, Drukuj, the character, level and mode buttons and the shared profile
@@ -29,6 +31,7 @@ import {
  * "Rozwiąż na ekranie" opens the game view on the card shown (PRD US-50).
  */
 export default function CodingGenerator() {
+  const language = useLanguage();
   const { visit, bar, favorite } = useCardPage();
   const { profiles, activeId, ask, waitingForChild } = visit;
   const [levelOpen, setLevelOpen] = useState(false);
@@ -78,8 +81,8 @@ export default function CodingGenerator() {
   );
   const levelControl = (
     <LevelChoice
-      level={codingLevelById(levelId)}
-      levels={CODING_LEVELS}
+      level={levelOption(language, codingLevelById(levelId))}
+      levels={levelOptions(language, CODING_LEVELS)}
       open={levelOpen}
       onOpenChange={setLevelOpen}
       onSelect={handleLevelSelect}
@@ -112,7 +115,7 @@ export default function CodingGenerator() {
         failedText={
           view.failure === null
             ? undefined
-            : failureReason(view.failure, { levelLabel: codingLevelById(levelId).label })
+            : failureReason(language, view.failure, { levelLabel: levelLabel(language, codingLevelById(levelId).name) })
         }
         onGenerate={handleGenerate}
         printDisabled={view.kind !== "showing"}

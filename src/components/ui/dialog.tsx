@@ -4,6 +4,8 @@ import { Dialog as DialogPrimitive } from "radix-ui";
 
 import { Button } from "@/components/ui/button";
 import { useScrollIndicator } from "@/hooks/useScrollIndicator";
+import { DEFAULT_LANGUAGE } from "@/i18n/languages";
+import { t } from "@/i18n/t";
 import { cn } from "@/lib/utils";
 
 function Dialog({ ...props }: React.ComponentProps<typeof DialogPrimitive.Root>) {
@@ -39,10 +41,13 @@ function DialogContent({
   className,
   children,
   showCloseButton = true,
+  closeLabel = t(DEFAULT_LANGUAGE, "dialog.close"),
   header,
   ...props
 }: React.ComponentProps<typeof DialogPrimitive.Content> & {
   showCloseButton?: boolean;
+  /** Accessible name of the close control; a page in another language passes its own. */
+  closeLabel?: string;
   /** Sits in the top band, on the same line as the close control, above the scrolling body. */
   header?: React.ReactNode;
 }) {
@@ -110,7 +115,7 @@ function DialogContent({
             >
               <XIcon aria-hidden />
             </span>
-            <span className={cn("sr-only")}>Zamknij</span>
+            <span className={cn("sr-only")}>{closeLabel}</span>
           </DialogPrimitive.Close>
         )}
       </DialogPrimitive.Content>
@@ -131,10 +136,12 @@ function DialogHeader({ className, ...props }: React.ComponentProps<"div">) {
 function DialogFooter({
   className,
   showCloseButton = false,
+  closeLabel = t(DEFAULT_LANGUAGE, "dialog.close"),
   children,
   ...props
 }: React.ComponentProps<"div"> & {
   showCloseButton?: boolean;
+  closeLabel?: string;
 }) {
   return (
     <div
@@ -145,7 +152,7 @@ function DialogFooter({
       {children}
       {showCloseButton && (
         <DialogPrimitive.Close asChild>
-          <Button variant="outline">Zamknij</Button>
+          <Button variant="outline">{closeLabel}</Button>
         </DialogPrimitive.Close>
       )}
     </div>

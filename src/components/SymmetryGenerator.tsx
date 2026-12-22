@@ -8,6 +8,8 @@ import { CardPage } from "@/components/CardPage";
 import { SettingToggle } from "@/components/SettingToggle";
 import { useCardPage } from "@/hooks/useCardPage";
 import { useCardSettings } from "@/hooks/useCardSettings";
+import { useLanguage } from "@/hooks/useLanguage";
+import { t } from "@/i18n/t";
 import type { SymmetrySettings } from "@/lib/card-settings";
 import {
   applySettings,
@@ -17,10 +19,12 @@ import {
   sheetView,
   type SheetState,
 } from "@/lib/sheet-state";
+import { cardTitle } from "@/lib/cards";
+import { levelLabel, levelOption, levelOptions } from "@/lib/level-text";
 import { symmetryDrawnCells } from "@/lib/symmetry/colors";
 import { symmetryEngine, symmetrySpec } from "@/lib/symmetry/engine";
 import type { SymmetryCard } from "@/lib/symmetry/generate";
-import { OBJECT_CATEGORY_CHOICES, type ObjectCategoryChoiceId } from "@/lib/symmetry/templates";
+import { objectCategoryName, type ObjectCategoryChoiceId } from "@/lib/symmetry/templates";
 import { SYMMETRY_LEVELS, symmetryLevelById, type SymmetryLevelId } from "@/lib/symmetry/levels";
 import { layoutSymmetrySheet } from "@/lib/symmetry/layout";
 import { SYMMETRY_SHEET } from "@/lib/symmetry/sheet";
@@ -39,6 +43,7 @@ import { cn } from "@/lib/utils";
  * that was already printed asks first.
  */
 export default function SymmetryGenerator() {
+  const language = useLanguage();
   const { visit, bar, favorite } = useCardPage();
   const { profiles, activeId, ask, waitingForChild } = visit;
   const [levelOpen, setLevelOpen] = useState(false);
@@ -84,8 +89,8 @@ export default function SymmetryGenerator() {
   );
   const levelControl = (
     <LevelChoice
-      level={symmetryLevelById(levelId)}
-      levels={SYMMETRY_LEVELS}
+      level={levelOption(language, symmetryLevelById(levelId))}
+      levels={levelOptions(language, SYMMETRY_LEVELS)}
       open={levelOpen}
       onOpenChange={setLevelOpen}
       onSelect={handleLevelSelect}
@@ -103,7 +108,7 @@ export default function SymmetryGenerator() {
   );
   const colorsControl = (
     <SettingToggle
-      label="Kolory"
+      label={t(language, "bar.colors")}
       checked={colors}
       onCheckedChange={(next) => {
         memory.remember({ colors: next });
@@ -125,9 +130,9 @@ export default function SymmetryGenerator() {
       failedText={
         view.failure === null
           ? undefined
-          : failureReason(view.failure, {
-              levelLabel: symmetryLevelById(levelId).label,
-              categoryLabel: OBJECT_CATEGORY_CHOICES.find((choice) => choice.id === categoryId)?.label,
+          : failureReason(language, view.failure, {
+              levelLabel: levelLabel(language, symmetryLevelById(levelId).name),
+              categoryLabel: objectCategoryName(language, categoryId),
             })
       }
       onGenerate={handleGenerate}
@@ -172,6 +177,7 @@ function SymmetrySheet({
   characterId: string;
   characterSrc: string | null;
 }) {
+  const language = useLanguage();
   const plain = layoutPlainInstruction(symmetryPlainInstruction());
   const instructionHeight = instructionBoxHeight(characterSrc !== null, plain.height);
   const sheet = layoutSymmetrySheet({
@@ -197,7 +203,7 @@ function SymmetrySheet({
       )}
       style={{ printColorAdjust: "exact", WebkitPrintColorAdjust: "exact" }}
       role="img"
-      aria-label="Symetria"
+      aria-label={cardTitle(language, "symetria")}
       data-card-key={card.key}
     >
       <rect width={sheet.page.width} height={sheet.page.height} fill="var(--card)" />

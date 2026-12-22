@@ -9,6 +9,8 @@ import { shadowsPlainInstruction } from "@/lib/sheet/card-instructions";
 import { layoutPlainInstruction } from "@/lib/sheet/plain-instruction";
 import { instructionBoxHeight } from "@/lib/sheet/speech";
 import { cn } from "@/lib/utils";
+import { useLanguage } from "@/hooks/useLanguage";
+import { cardTitle } from "@/lib/cards";
 
 /**
  * The printed "Cienie" card: the instruction (the chosen character says it, or the plain line), then the pairs:
@@ -27,6 +29,7 @@ export function ShadowsSheet({
   characterId: string;
   characterSrc: string | null;
 }) {
+  const language = useLanguage();
   const sheet = SHADOWS_SHEET;
   const plain = layoutPlainInstruction(shadowsPlainInstruction());
   const layout = layoutShadowsSheet(card, instructionBoxHeight(characterSrc !== null, plain.height));
@@ -39,7 +42,7 @@ export function ShadowsSheet({
       )}
       style={{ printColorAdjust: "exact", WebkitPrintColorAdjust: "exact" }}
       role="img"
-      aria-label="Cienie"
+      aria-label={cardTitle(language, "cienie")}
       data-card-key={cardKey}
     >
       <rect width={layout.page.width} height={layout.page.height} fill="var(--card)" />

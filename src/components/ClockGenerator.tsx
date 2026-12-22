@@ -8,6 +8,8 @@ import { LevelChoice } from "@/components/LevelChoice";
 import { SettingToggle } from "@/components/SettingToggle";
 import { useCardPage } from "@/hooks/useCardPage";
 import { useCardSettings } from "@/hooks/useCardSettings";
+import { useLanguage } from "@/hooks/useLanguage";
+import { t } from "@/i18n/t";
 import type { ClockSettings } from "@/lib/card-settings";
 import type { ClockCard } from "@/lib/clock/card";
 import { clockEngine, clockSpec } from "@/lib/clock/engine";
@@ -20,6 +22,7 @@ import {
   sheetView,
   type SheetState,
 } from "@/lib/sheet-state";
+import { levelLabel, levelOption, levelOptions } from "@/lib/level-text";
 
 /**
  * The "Zegar" page: Generuj, the card, Drukuj, the character, level and mode buttons, the "24 h" switch and the shared
@@ -30,6 +33,7 @@ import {
  * In the Połącz mode "Rozwiąż na ekranie" opens the game view on the card shown (PRD US-49); the other modes have no game.
  */
 export default function ClockGenerator() {
+  const language = useLanguage();
   const { visit, bar, favorite } = useCardPage();
   const { profiles, activeId, ask, waitingForChild } = visit;
   const [levelOpen, setLevelOpen] = useState(false);
@@ -83,8 +87,8 @@ export default function ClockGenerator() {
   );
   const levelControl = (
     <LevelChoice
-      level={clockLevelById(levelId)}
-      levels={CLOCK_LEVELS}
+      level={levelOption(language, clockLevelById(levelId))}
+      levels={levelOptions(language, CLOCK_LEVELS)}
       open={levelOpen}
       onOpenChange={setLevelOpen}
       onSelect={handleLevelSelect}
@@ -101,7 +105,12 @@ export default function ClockGenerator() {
     />
   );
   const h24Control = (
-    <SettingToggle label="24 h" checked={h24} onCheckedChange={handleH24Change} disabled={waitingForChild} />
+    <SettingToggle
+      label={t(language, "bar.h24")}
+      checked={h24}
+      onCheckedChange={handleH24Change}
+      disabled={waitingForChild}
+    />
   );
 
   return (
@@ -118,7 +127,9 @@ export default function ClockGenerator() {
         sheetShown={view.kind !== "idle"}
         generateFailed={view.failure !== null}
         failedText={
-          view.failure === null ? undefined : failureReason(view.failure, { levelLabel: clockLevelById(levelId).label })
+          view.failure === null
+            ? undefined
+            : failureReason(language, view.failure, { levelLabel: levelLabel(language, clockLevelById(levelId).name) })
         }
         onGenerate={handleGenerate}
         printDisabled={view.kind !== "showing"}

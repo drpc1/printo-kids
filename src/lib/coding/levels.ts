@@ -2,16 +2,13 @@
 // tests. The tables follow the plan (context/changes/coding-card/plan.md) and the PRD (US-35, US-36, Business Logic
 // "Karta kodowania").
 
+import type { PlainMessageKey } from "../../i18n/t.ts";
+import type { LevelTextSource } from "../level-text.ts";
+
 export type CodingLevelId = "poziom1" | "poziom2" | "poziom3" | "poziom4";
 
-export interface CodingLevel {
+export interface CodingLevel extends LevelTextSource {
   id: CodingLevelId;
-  /** Name in the level list. */
-  label: string;
-  /** Text after "Poziom:" on the bar. */
-  barLabel: string;
-  /** Half a sentence about what changes; it names no age. */
-  description: string;
   /** Grid size in cells. */
   cols: number;
   rows: number;
@@ -37,9 +34,8 @@ export const DEFAULT_CODING_LEVEL_ID: CodingLevelId = "poziom1";
 export const CODING_LEVELS: readonly CodingLevel[] = [
   {
     id: "poziom1",
-    label: "Poziom 1",
-    barLabel: "1",
-    description: "kratka 5×5, krótka droga",
+    name: 1,
+    descriptionKey: "levels.kodowanie.poziom1",
     cols: 5,
     rows: 5,
     cell: 34,
@@ -53,9 +49,8 @@ export const CODING_LEVELS: readonly CodingLevel[] = [
   },
   {
     id: "poziom2",
-    label: "Poziom 2",
-    barLabel: "2",
-    description: "kratka 6×6, dłuższa droga",
+    name: 2,
+    descriptionKey: "levels.kodowanie.poziom2",
     cols: 6,
     rows: 6,
     cell: 29,
@@ -69,9 +64,8 @@ export const CODING_LEVELS: readonly CodingLevel[] = [
   },
   {
     id: "poziom3",
-    label: "Poziom 3",
-    barLabel: "3",
-    description: "kratka 8×8, więcej zakrętów",
+    name: 3,
+    descriptionKey: "levels.kodowanie.poziom3",
     cols: 8,
     rows: 8,
     cell: 22,
@@ -85,9 +79,8 @@ export const CODING_LEVELS: readonly CodingLevel[] = [
   },
   {
     id: "poziom4",
-    label: "Poziom 4",
-    barLabel: "4",
-    description: "kratka 10×10, zapis „3 →”",
+    name: 4,
+    descriptionKey: "levels.kodowanie.poziom4",
     cols: 10,
     rows: 10,
     cell: 18,
@@ -116,9 +109,9 @@ export type CodingModeId = "zapisz" | "wykonaj";
 export interface CodingMode {
   id: CodingModeId;
   /** Name in the mode list and after "Tryb:" on the bar. */
-  label: string;
+  labelKey: PlainMessageKey;
   /** Half a sentence about what the child does. */
-  description: string;
+  descriptionKey: PlainMessageKey;
   /** The one instruction of the card in this mode. */
   instruction: string;
   /** Zapisz on a level that writes "n →": the instruction names the number of cells. */
@@ -135,16 +128,16 @@ export const DEFAULT_CODING_MODE_ID: CodingModeId = "zapisz";
 export const CODING_MODES: readonly CodingMode[] = [
   {
     id: "zapisz",
-    label: "Zapisz",
-    description: "dziecko zapisuje drogę",
+    labelKey: "mode.kodowanie.zapisz.name",
+    descriptionKey: "mode.kodowanie.zapisz.description",
     instruction: "Zapisz strzałkami najkrótszą drogę do mety. Jedna strzałka to jeden krok.",
     instructionGrouped: "Zapisz najkrótszą drogę do mety. Liczba kratek i strzałka.",
     screenInstruction: null,
   },
   {
     id: "wykonaj",
-    label: "Wykonaj",
-    description: "dziecko idzie za strzałkami",
+    labelKey: "mode.kodowanie.wykonaj.name",
+    descriptionKey: "mode.kodowanie.wykonaj.description",
     instruction: "Idź za strzałkami. Zakreśl, dokąd dojdziesz.",
     instructionGrouped: "Idź za strzałkami. Zakreśl, dokąd dojdziesz.",
     screenInstruction: "Poprowadź drogę zgodnie ze strzałkami.",

@@ -1,18 +1,19 @@
 import assert from "node:assert/strict";
 import { describe, test } from "node:test";
 import { DEFAULT_ODD_ONE_OUT_LEVEL_ID, ODD_ONE_OUT_LEVELS, oddOneOutLevelById, rulesFor } from "./levels.ts";
+import { levelLabel, levelOptions } from "../level-text.ts";
 
 void describe("ODD_ONE_OUT_LEVELS", () => {
   void test("three levels in order, named without an age", () => {
     assert.deepEqual(
-      ODD_ONE_OUT_LEVELS.map((level) => [level.id, level.label, level.barLabel]),
+      levelOptions("pl", ODD_ONE_OUT_LEVELS).map((level) => [level.id, level.label, level.barLabel]),
       [
         ["latwy", "łatwy", "łatwy"],
         ["sredni", "średni", "średni"],
         ["trudny", "trudny", "trudny"],
       ],
     );
-    for (const level of ODD_ONE_OUT_LEVELS) {
+    for (const level of levelOptions("pl", ODD_ONE_OUT_LEVELS)) {
       assert.ok(level.description.length > 0);
       assert.ok(!level.description.includes(" lat"), level.description);
     }
@@ -39,7 +40,7 @@ void describe("ODD_ONE_OUT_LEVELS", () => {
 
   void test("the default is średni and lookups work", () => {
     assert.equal(DEFAULT_ODD_ONE_OUT_LEVEL_ID, "sredni");
-    assert.equal(oddOneOutLevelById("trudny").label, "trudny");
+    assert.equal(levelLabel("pl", oddOneOutLevelById("trudny").name), "trudny");
     assert.throws(() => oddOneOutLevelById("lat5" as never));
   });
 });

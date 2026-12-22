@@ -8,16 +8,20 @@ import { LevelChoiceRows } from "@/components/LevelChoiceRows";
 import { useCardSettings } from "@/hooks/useCardSettings";
 import { useChildProfileVisit, type ProfileBar } from "@/hooks/useChildProfileVisit";
 import { useFavoriteCharacter } from "@/hooks/useFavoriteCharacter";
+import { useLanguage } from "@/hooks/useLanguage";
+import { t } from "@/i18n/t";
 import type { LabiryntSettings } from "@/lib/card-settings";
+import { cardTitle } from "@/lib/cards";
+import { levelBarLabel, levelLabel } from "@/lib/level-text";
 import { mazeEngine, mazeSpec } from "@/lib/maze/engine";
 import type { Maze } from "@/lib/maze/generate";
 import { levelById, type Level, type LevelId } from "@/lib/maze/levels";
 import {
   characterContentLeft,
+  characterName,
   characterRow,
   characterSheetSrc,
   OWN_IMAGE_ID,
-  OWN_IMAGE_LABEL,
   type SheetCharacterId,
 } from "@/lib/sheet/character";
 import { layoutSheet } from "@/lib/sheet/layout";
@@ -40,6 +44,7 @@ const CHARACTER_MARK_SIZE = 30;
 const SHEET_LABEL_SIZE = 7;
 
 export default function WorksheetGenerator() {
+  const language = useLanguage();
   const visit = useChildProfileVisit({ onApply: applyProfileBar });
   const { profiles, activeId, ask, waitingForChild, visitStart } = visit;
   const memory = useCardSettings("labirynt", visit, handleProfileSwitch);
@@ -51,7 +56,7 @@ export default function WorksheetGenerator() {
   const [choiceOpen, setChoiceOpen] = useState(false);
   const [levelOpen, setLevelOpen] = useState(false);
   const catalogChoice = characterRow(character === OWN_IMAGE_ID ? "none" : character);
-  const barLabel = character === OWN_IMAGE_ID ? OWN_IMAGE_LABEL : catalogChoice.label;
+  const barLabel = characterName(language, character);
   const barThumb = character === OWN_IMAGE_ID ? ownImageHref : catalogChoice.src;
 
   function handleGenerate(): void {
@@ -111,7 +116,11 @@ export default function WorksheetGenerator() {
       note={memory.note ?? favorite.note}
       sheetShown={view.kind !== "idle"}
       generateFailed={view.failure !== null}
-      failedText={view.failure === null ? undefined : failureReason(view.failure, { levelLabel: sheetLevel.label })}
+      failedText={
+        view.failure === null
+          ? undefined
+          : failureReason(language, view.failure, { levelLabel: levelLabel(language, sheetLevel.name) })
+      }
       onGenerate={handleGenerate}
       printDisabled={view.kind !== "showing"}
       printedBefore={view.printed}
@@ -154,22 +163,24 @@ function LevelChoiceControl({
   onOpenChange: (open: boolean) => void;
   onSelect: (id: LevelId) => void;
 }) {
+  const language = useLanguage();
+  const value = levelBarLabel(language, level.name);
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogTrigger asChild>
         <Button
           type="button"
           variant="ghost"
-          aria-label={`Poziom: ${level.barLabel}`}
+          aria-label={t(language, "bar.choiceName", { label: t(language, "bar.level"), value })}
           className={cn("text-muted-foreground hover:text-foreground h-auto gap-1.5 px-2 py-1 text-base font-normal")}
         >
-          <span>Poziom:</span>
-          {level.barLabel}
+          <span>{t(language, "bar.level")}:</span>
+          {value}
           <ChevronDown className={cn("size-4")} aria-hidden />
         </Button>
       </DialogTrigger>
-      <DialogContent className={cn("max-h-[calc(100dvh-2rem)] print:hidden")}>
-        <DialogTitle className={cn("sr-only")}>Wybierz poziom</DialogTitle>
+      <DialogContent className={cn("max-h-[calc(100dvh-2rem)] print:hidden")} closeLabel={t(language, "dialog.close")}>
+        <DialogTitle className={cn("sr-only")}>{t(language, "bar.chooseLevel")}</DialogTitle>
         <LevelChoiceRows
           selected={level.id}
           onSelect={(id) => {
@@ -193,6 +204,7 @@ function MazeSheet({
   level: Level;
   ownImageHref: string | null;
 }) {
+  const language = useLanguage();
   const characterSrc = characterId === OWN_IMAGE_ID ? ownImageHref : characterSheetSrc(characterId);
   const sheet = layoutSheet({
     pageWidth: PAGE_WIDTH,
@@ -222,7 +234,7 @@ function MazeSheet({
         "aspect-[210/297] h-auto w-full ring-1 ring-[var(--foreground)] print:block print:h-[297mm] print:max-h-[297mm] print:w-[210mm] print:overflow-hidden print:ring-0",
       )}
       role="img"
-      aria-label="Labirynt"
+      aria-label={cardTitle(language, "labirynt")}
     >
       <rect width={sheet.page.width} height={sheet.page.height} fill="var(--card)" />
       {mark !== null && characterSrc !== null ? (

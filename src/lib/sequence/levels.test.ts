@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, test } from "node:test";
 import { DEFAULT_SEQUENCE_LEVEL_ID, SEQUENCE_LEVELS, sequenceLevelById } from "./levels.ts";
+import { levelOptions } from "../level-text.ts";
 
 void describe("SEQUENCE_LEVELS", () => {
   void test("are the four levels of the PRD table (hand-written oracle)", () => {
@@ -24,7 +25,12 @@ void describe("SEQUENCE_LEVELS", () => {
 
   void test("names, bar labels, descriptions and typical ages are the approved wording", () => {
     assert.deepEqual(
-      SEQUENCE_LEVELS.map(({ label, barLabel, description, typicalAge }) => [label, barLabel, description, typicalAge]),
+      levelOptions("pl", SEQUENCE_LEVELS).map(({ label, barLabel, description, typicalAge }) => [
+        label,
+        barLabel,
+        description,
+        typicalAge,
+      ]),
       [
         ["Poziom 1", "1", "dwa kształty na zmianę, 1 puste pole", "zwykle ok. 4 lata"],
         ["Poziom 2", "2", "wzory z kształtów, 1–2 puste pola", "zwykle ok. 5 lat"],
@@ -32,7 +38,7 @@ void describe("SEQUENCE_LEVELS", () => {
         ["Poziom 4", "4", "kształt z liczbą, liczby w dół, dłuższe wzory; 2–3 puste pola", "zwykle ok. 7 lat"],
       ],
     );
-    for (const level of SEQUENCE_LEVELS) {
+    for (const level of levelOptions("pl", SEQUENCE_LEVELS)) {
       assert.doesNotMatch(level.label + level.barLabel, /lat|nastolat/, level.id);
     }
   });

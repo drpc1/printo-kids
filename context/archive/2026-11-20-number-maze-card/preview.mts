@@ -5,6 +5,7 @@
 import { writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { levelLabel } from "../../../src/lib/level-text.ts";
 import { SPEECH_BAND } from "../../../src/lib/sheet/speech.ts";
 import { generateNumberMazeCard } from "../../../src/lib/number-maze/generate.ts";
 import { layoutNumberMazeSheet } from "../../../src/lib/number-maze/layout.ts";
@@ -53,7 +54,7 @@ for (const [index, level] of NUMBER_MAZE_LEVELS.entries()) {
   for (const label of layout.labels) {
     parts.push(`<text x="${label.x}" y="${label.baseline}" ${FONT} font-size="${S.labelSize}" font-weight="bold" text-anchor="middle" fill="#111">${label.text}</text>`);
   }
-  parts.push(`<text x="${right}" y="${S.pageHeight - 4}" ${FONT} font-size="3" text-anchor="end" fill="#999">podgląd z kodu · ${level.label} · kratka ${layout.cell.toFixed(1)} mm</text>`);
+  parts.push(`<text x="${right}" y="${S.pageHeight - 4}" ${FONT} font-size="3" text-anchor="end" fill="#999">podgląd z kodu · ${levelLabel("pl", level.name)} · kratka ${layout.cell.toFixed(1)} mm</text>`);
   const file = `preview-${level.id}.svg`;
   writeFileSync(resolve(OUT, file), `<svg xmlns="http://www.w3.org/2000/svg" width="210mm" height="297mm" viewBox="0 0 ${S.pageWidth} ${S.pageHeight}"><rect width="${S.pageWidth}" height="${S.pageHeight}" fill="#fff"/>${parts.join("")}</svg>`);
   files.push(file);

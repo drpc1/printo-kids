@@ -10,6 +10,8 @@ import { copyDrawingPlainInstruction } from "@/lib/sheet/card-instructions";
 import { layoutPlainInstruction } from "@/lib/sheet/plain-instruction";
 import { instructionBoxHeight } from "@/lib/sheet/speech";
 import { cn } from "@/lib/utils";
+import { useLanguage } from "@/hooks/useLanguage";
+import { cardTitle } from "@/lib/cards";
 
 /**
  * The "Skopiuj obrazek" card: the instruction (the character's speech band, or the plain line without a
@@ -29,6 +31,7 @@ export function CopyDrawingSheet({
   characterId: string;
   characterSrc: string | null;
 }) {
+  const language = useLanguage();
   const sheet = COPY_DRAWING_SHEET;
   const level = copyDrawingLevelById(card.levelId);
   const plain = layoutPlainInstruction(copyDrawingPlainInstruction());
@@ -43,7 +46,7 @@ export function CopyDrawingSheet({
       )}
       style={{ printColorAdjust: "exact", WebkitPrintColorAdjust: "exact" }}
       role="img"
-      aria-label="Skopiuj obrazek"
+      aria-label={cardTitle(language, "kopiuj")}
       data-card-key={card.key}
     >
       <rect width={layout.page.width} height={layout.page.height} fill="var(--card)" />

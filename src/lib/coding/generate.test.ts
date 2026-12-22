@@ -4,6 +4,8 @@ import { codingKey, codingProblems, turnCount } from "./card.ts";
 import { generateCodingCard } from "./generate.ts";
 import { CODING_LEVELS, CODING_MODES } from "./levels.ts";
 import { cpuClock } from "../cpu-clock.ts";
+import { t } from "../../i18n/t.ts";
+import { levelLabel } from "../level-text.ts";
 
 function mulberry32(seed: number): () => number {
   let state = seed >>> 0;
@@ -21,7 +23,7 @@ const SEEDS = [1, 2, 3, 4, 5, 6, 7, 8];
 void describe("generateCodingCard", () => {
   for (const level of CODING_LEVELS) {
     for (const mode of CODING_MODES) {
-      void test(`${level.label} ${mode.label}: grid size, path, turns and obstacles follow the level`, () => {
+      void test(`${levelLabel("pl", level.name)} ${t("pl", mode.labelKey)}: grid size, path, turns and obstacles follow the level`, () => {
         let obstacles = 0;
         let cells = 0;
         for (const seed of SEEDS) {

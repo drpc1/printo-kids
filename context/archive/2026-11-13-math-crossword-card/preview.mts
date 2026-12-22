@@ -8,6 +8,8 @@
 import { writeFileSync } from "node:fs";
 import { dirname } from "node:path";
 import { fileURLToPath } from "node:url";
+import { t } from "../../../src/i18n/t.ts";
+import { levelLabel } from "../../../src/lib/level-text.ts";
 import type { MathCrosswordCard } from "../../../src/lib/math-crossword/card.ts";
 import { generateMathCrosswordCard } from "../../../src/lib/math-crossword/generate.ts";
 import { layoutMathCrosswordSheet } from "../../../src/lib/math-crossword/layout.ts";
@@ -81,7 +83,7 @@ for (const [i, level] of MATH_CROSSWORD_LEVELS.entries()) {
   const text = `${info(card, level)}, ${ms.toFixed(0)} ms`;
   const inline = (s: string): string => s.replace(/width="210mm" height="297mm"/, "");
   blocks.push(
-    `<figure><figcaption><b>${level.label}</b>: ${level.description}<br><small>${text}</small></figcaption>${inline(svg)}${inline(solved)}</figure>`,
+    `<figure><figcaption><b>${levelLabel("pl", level.name)}</b>: ${t("pl", level.descriptionKey)}<br><small>${text}</small></figcaption>${inline(svg)}${inline(solved)}</figure>`,
   );
   console.log(`preview-${level.id}.svg`, text);
 }

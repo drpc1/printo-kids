@@ -15,6 +15,7 @@ import { SEQUENCE_SHEET } from "../sequence/sheet.ts";
 import { SHADOWS_SHEET } from "../shadows/sheet.ts";
 import { SIZE_ORDER_SHEET } from "../size-order/sheet.ts";
 import { SUDOKU_SHEET } from "../sudoku/sheet.ts";
+import { levelLabel } from "../level-text.ts";
 
 interface Spoken {
   /** The card and its level or mode. */
@@ -92,7 +93,7 @@ const SPOKEN: readonly Spoken[] = [
   },
   ...CODING_LEVELS.flatMap((level) => [
     {
-      name: `Kodowanie ${level.label} Zapisz`,
+      name: `Kodowanie ${levelLabel("pl", level.name)} Zapisz`,
       speaker: codingScreenInstruction(level, zapisz),
       paper: codingInstruction(level, zapisz),
       expected: level.grouped
@@ -101,7 +102,7 @@ const SPOKEN: readonly Spoken[] = [
       screen: false,
     },
     {
-      name: `Kodowanie ${level.label} Wykonaj`,
+      name: `Kodowanie ${levelLabel("pl", level.name)} Wykonaj`,
       speaker: codingScreenInstruction(level, wykonaj),
       paper: codingInstruction(level, wykonaj),
       expected: "Poprowadź drogę zgodnie ze strzałkami.",
@@ -109,7 +110,7 @@ const SPOKEN: readonly Spoken[] = [
     },
   ]),
   ...NUMBER_MAZE_LEVELS.map((level) => ({
-    name: `Labirynt liczbowy ${level.label}`,
+    name: `Labirynt liczbowy ${levelLabel("pl", level.name)}`,
     speaker: level.screenInstruction,
     paper: level.instruction,
     expected:

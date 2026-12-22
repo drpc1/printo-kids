@@ -3,6 +3,7 @@ import { describe, test } from "node:test";
 import { layoutSymmetrySheet } from "./layout.ts";
 import { DEFAULT_SYMMETRY_LEVEL_ID, SYMMETRY_LEVELS, symmetryLevelById } from "./levels.ts";
 import { SYMMETRY_SHEET } from "./sheet.ts";
+import { levelOptions } from "../level-text.ts";
 
 void describe("SYMMETRY_LEVELS", () => {
   void test("are the four levels of the PRD table (hand-written oracle)", () => {
@@ -49,7 +50,12 @@ void describe("SYMMETRY_LEVELS", () => {
 
   void test("names, bar labels, descriptions and typical ages are the approved wording", () => {
     assert.deepEqual(
-      SYMMETRY_LEVELS.map(({ label, barLabel, description, typicalAge }) => [label, barLabel, description, typicalAge]),
+      levelOptions("pl", SYMMETRY_LEVELS).map(({ label, barLabel, description, typicalAge }) => [
+        label,
+        barLabel,
+        description,
+        typicalAge,
+      ]),
       [
         ["Poziom 1", "1", "duża kratka, podpowiedź przy osi", "zwykle ok. 4 lata"],
         ["Poziom 2", "2", "średnia kratka, bez podpowiedzi", "zwykle ok. 5 lat"],
@@ -57,7 +63,7 @@ void describe("SYMMETRY_LEVELS", () => {
         ["Poziom 4", "4", "mała kratka, bogatsze obiekty", "zwykle ok. 7 lat"],
       ],
     );
-    for (const level of SYMMETRY_LEVELS) {
+    for (const level of levelOptions("pl", SYMMETRY_LEVELS)) {
       assert.doesNotMatch(level.label + level.barLabel, /lat|nastolat/, level.id);
     }
   });

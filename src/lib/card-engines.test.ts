@@ -27,7 +27,7 @@ import { NONOGRAM_SIZES } from "./nonogram/sizes.ts";
 import { SEQUENCE_LEVELS } from "./sequence/levels.ts";
 import { SUDOKU_LEVELS, SUDOKU_SIZES, sudokuHasLevels, sudokuHasSymbolChoice } from "./sudoku/levels.ts";
 import { SYMMETRY_LEVELS } from "./symmetry/levels.ts";
-import { OBJECT_CATEGORY_CHOICES, type ObjectCategoryChoiceId } from "./symmetry/templates.ts";
+import { OBJECT_CATEGORY_CHOICE_IDS, type ObjectCategoryChoiceId } from "./symmetry/templates.ts";
 import { cpuClock } from "./cpu-clock.ts";
 
 function mulberry32(seed: number): () => number {
@@ -44,7 +44,7 @@ function mulberry32(seed: number): () => number {
 const SEEDS = [11, 22, 33, 44, 55];
 const CHAIN_LENGTH = 4;
 const TIME_BUDGET_MS = 5000;
-const CATEGORIES: readonly ObjectCategoryChoiceId[] = OBJECT_CATEGORY_CHOICES.map((choice) => choice.id);
+const CATEGORIES: readonly ObjectCategoryChoiceId[] = OBJECT_CATEGORY_CHOICE_IDS;
 
 interface KnownBad<S, C> {
   name: string;

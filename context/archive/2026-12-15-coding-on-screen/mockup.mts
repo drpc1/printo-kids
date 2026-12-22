@@ -6,6 +6,8 @@
 // Uruchom z katalogu repo:
 //   node --experimental-strip-types context/changes/coding-on-screen/mockup.mts
 import { readFileSync, writeFileSync } from "node:fs";
+import { t } from "../../../src/i18n/t.ts";
+import { levelLabel } from "../../../src/lib/level-text.ts";
 import { codingKey, groupSteps, type CodingCard } from "../../../src/lib/coding/card.ts";
 import { generateCodingCard } from "../../../src/lib/coding/generate.ts";
 import { CODING_LEVELS, CODING_MODES, type CodingLevel, type CodingMode } from "../../../src/lib/coding/levels.ts";
@@ -75,7 +77,7 @@ function cardsFor(level: CodingLevel, mode: CodingMode): Compact[] {
 const data = {
   levels: CODING_LEVELS.map((level) => ({
     id: level.id,
-    label: `${level.label} (${level.description})`,
+    label: `${levelLabel("pl", level.name)} (${t("pl", level.descriptionKey)})`,
     cols: level.cols,
     rows: level.rows,
     grouped: level.grouped,

@@ -4,6 +4,8 @@ import { Dialog, DialogContent, DialogTitle, DialogTrigger } from "@/components/
 import { LevelRow, levelRowClass } from "@/components/LevelRow";
 import { DIALOG_ROW_CLASS } from "@/components/ProfileCorner";
 import { Separator } from "@/components/ui/separator";
+import { useLanguage } from "@/hooks/useLanguage";
+import { t } from "@/i18n/t";
 import { cn } from "@/lib/utils";
 
 /** A list row; `barLabel` is the short text on the bar button, `description` and `typicalAge` fill the row. */
@@ -28,8 +30,8 @@ export function LevelChoice<Id extends string>({
   onOpenChange,
   onSelect,
   disabled = false,
-  label = "Poziom",
-  dialogTitle = "Wybierz poziom",
+  label,
+  dialogTitle,
   separatorAfter = null,
 }: {
   level: LevelOption<Id>;
@@ -38,12 +40,15 @@ export function LevelChoice<Id extends string>({
   onOpenChange: (open: boolean) => void;
   onSelect: (id: Id) => void;
   disabled?: boolean;
-  /** Name on the button; "Kategoria" reuses this control for the object category. */
+  /** Name on the button, "Poziom" by default; "Kategoria" reuses this control for the object category. */
   label?: string;
   dialogTitle?: string;
   /** Id of the row under which the list draws a line (the last seasonal category); none by default. */
   separatorAfter?: Id | null;
 }) {
+  const language = useLanguage();
+  const name = label ?? t(language, "bar.level");
+  const value = level.barLabel ?? level.label;
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogTrigger asChild>
@@ -51,16 +56,16 @@ export function LevelChoice<Id extends string>({
           type="button"
           variant="ghost"
           disabled={disabled}
-          aria-label={`${label}: ${level.barLabel ?? level.label}`}
+          aria-label={t(language, "bar.choiceName", { label: name, value })}
           className={cn("text-muted-foreground hover:text-foreground h-auto gap-1.5 px-2 py-1 text-base font-normal")}
         >
-          <span>{label}:</span>
-          {level.barLabel ?? level.label}
+          <span>{name}:</span>
+          {value}
           <ChevronDown className={cn("size-4")} aria-hidden />
         </Button>
       </DialogTrigger>
-      <DialogContent className={cn("max-h-[calc(100dvh-2rem)] print:hidden")}>
-        <DialogTitle className={cn("sr-only")}>{dialogTitle}</DialogTitle>
+      <DialogContent className={cn("max-h-[calc(100dvh-2rem)] print:hidden")} closeLabel={t(language, "dialog.close")}>
+        <DialogTitle className={cn("sr-only")}>{dialogTitle ?? t(language, "bar.chooseLevel")}</DialogTitle>
         <div className={cn("flex flex-col gap-2")}>
           {levels.map((option) => [
             <Button

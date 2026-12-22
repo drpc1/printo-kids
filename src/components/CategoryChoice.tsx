@@ -1,5 +1,7 @@
 import { LevelChoice } from "@/components/LevelChoice";
+import { useLanguage } from "@/hooks/useLanguage";
 import { useToday } from "@/hooks/useToday";
+import { t } from "@/i18n/t";
 import {
   objectCategoryChoicesOn,
   objectCategorySeparatorAfterOn,
@@ -24,20 +26,21 @@ export function CategoryChoice({
   onSelect: (id: ObjectCategoryChoiceId) => void;
   disabled?: boolean;
 }) {
+  const language = useLanguage();
   const today = useToday();
-  const choices = objectCategoryChoicesOn(today);
+  const choices = objectCategoryChoicesOn(language, today);
   const category = choices.find((choice) => choice.id === categoryId) ?? choices[0];
   return (
     <LevelChoice
-      label="Kategoria"
-      dialogTitle="Wybierz kategorię"
+      label={t(language, "bar.category")}
+      dialogTitle={t(language, "bar.chooseCategory")}
       level={category}
       levels={choices}
       open={open}
       onOpenChange={onOpenChange}
       onSelect={onSelect}
       disabled={disabled}
-      separatorAfter={objectCategorySeparatorAfterOn(today)}
+      separatorAfter={objectCategorySeparatorAfterOn(language, today)}
     />
   );
 }

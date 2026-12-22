@@ -1,14 +1,18 @@
+import type { PlainMessageKey } from "../../i18n/t.ts";
+
 /** The currencies of the "Kto ma więcej" card. Coins and notes of a currency are listed in `PIECES`. */
 export type MoneyCurrencyId = "pln" | "eur" | "usd";
 
 export interface MoneyCurrency {
   id: MoneyCurrencyId;
   /** Name in the currency list. */
-  label: string;
-  /** Text after "Waluta:" on the bar. */
+  labelKey: PlainMessageKey;
+  /** Heading of the currency's levels on "Jak to działa". */
+  headingKey: PlainMessageKey;
+  /** Text after "Waluta:" on the bar; the same in every language. */
   barLabel: string;
   /** Half a sentence in the currency list. */
-  description: string;
+  descriptionKey: PlainMessageKey;
   /** The sign written after a value ("5 zł"). */
   symbol: string;
 }
@@ -16,9 +20,30 @@ export interface MoneyCurrency {
 export const DEFAULT_MONEY_CURRENCY_ID: MoneyCurrencyId = "pln";
 
 export const MONEY_CURRENCIES: readonly MoneyCurrency[] = [
-  { id: "pln", label: "złote", barLabel: "zł", description: "monety i banknoty w złotych", symbol: "zł" },
-  { id: "eur", label: "euro", barLabel: "€", description: "monety i banknoty w euro", symbol: "€" },
-  { id: "usd", label: "dolary", barLabel: "$", description: "banknoty w dolarach", symbol: "$" },
+  {
+    id: "pln",
+    labelKey: "currency.pln.name",
+    headingKey: "currency.pln.heading",
+    barLabel: "zł",
+    descriptionKey: "currency.pln.description",
+    symbol: "zł",
+  },
+  {
+    id: "eur",
+    labelKey: "currency.eur.name",
+    headingKey: "currency.eur.heading",
+    barLabel: "€",
+    descriptionKey: "currency.eur.description",
+    symbol: "€",
+  },
+  {
+    id: "usd",
+    labelKey: "currency.usd.name",
+    headingKey: "currency.usd.heading",
+    barLabel: "$",
+    descriptionKey: "currency.usd.description",
+    symbol: "$",
+  },
 ];
 
 export const MONEY_CURRENCY_IDS: readonly MoneyCurrencyId[] = MONEY_CURRENCIES.map((currency) => currency.id);

@@ -5,6 +5,7 @@ import { describe, test } from "node:test";
 import type { CodingCard } from "./card.ts";
 import { generateCodingCard } from "./generate.ts";
 import { CODING_LEVELS, CODING_MODES } from "./levels.ts";
+import { levelLabel } from "../level-text.ts";
 
 function mulberry32(seed: number): () => number {
   let state = seed >>> 0;
@@ -62,7 +63,7 @@ const SEEDS: Record<string, number[]> = {
 
 void describe("oracle: every simple path", () => {
   for (const level of CODING_LEVELS) {
-    void test(`${level.label} Zapisz: the card's path is the only shortest one`, () => {
+    void test(`${levelLabel("pl", level.name)} Zapisz: the card's path is the only shortest one`, () => {
       for (const seed of SEEDS[level.id]) {
         const card = generateCodingCard(mulberry32(seed), null, level, CODING_MODES[0]);
         assert.ok(card);
@@ -75,7 +76,7 @@ void describe("oracle: every simple path", () => {
       }
     });
 
-    void test(`${level.label} Wykonaj: the arrows end on the goal picture, never on an obstacle or twice on a cell`, () => {
+    void test(`${levelLabel("pl", level.name)} Wykonaj: the arrows end on the goal picture, never on an obstacle or twice on a cell`, () => {
       for (const seed of SEEDS[level.id]) {
         const card = generateCodingCard(mulberry32(seed), null, level, CODING_MODES[1]);
         assert.ok(card);

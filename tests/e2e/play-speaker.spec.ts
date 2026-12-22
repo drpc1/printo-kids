@@ -179,7 +179,9 @@ async function openOther(page: Page, card: OtherCard, voices: readonly MockVoice
   if (card.bar !== undefined) {
     await choose(page, ...card.bar);
   }
-  await page.getByRole("button", { name: "Generuj" }).click();
+  // Generuj is in the language of the page; the game button and the view's name are still Polish on /en/.
+  const language = card.path.startsWith("/en/") ? "en" : "pl";
+  await page.getByRole("button", { name: t(language, "cardPage.generate") }).click();
   await expect(page.getByRole("img", { name: card.image })).toBeVisible();
   await page.getByRole("button", { name: "Rozwiąż na ekranie" }).click();
   const view = page.getByRole("dialog", { name: card.view });

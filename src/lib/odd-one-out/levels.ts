@@ -1,17 +1,13 @@
+import type { LevelTextSource } from "../level-text.ts";
+
 /** The rule of a row: the one feature in which a single picture differs from the rest. */
 export type OddRule = "shape" | "size" | "count" | "color" | "category";
 
 /** The levels of the "Który nie pasuje" card. The card does not name its levels after an age. */
 export type OddOneOutLevelId = "latwy" | "sredni" | "trudny";
 
-export interface OddOneOutLevel {
+export interface OddOneOutLevel extends LevelTextSource {
   id: OddOneOutLevelId;
-  /** Name in the level list. */
-  label: string;
-  /** Text after "Poziom:" on the bar. */
-  barLabel: string;
-  /** Half a sentence about what changes. */
-  description: string;
   /** Pictures in a row. */
   itemCount: number;
   rowCount: number;
@@ -33,9 +29,8 @@ export const DEFAULT_ODD_ONE_OUT_LEVEL_ID: OddOneOutLevelId = "sredni";
 export const ODD_ONE_OUT_LEVELS: readonly OddOneOutLevel[] = [
   {
     id: "latwy",
-    label: "łatwy",
-    barLabel: "łatwy",
-    description: "4 obrazki, kształt albo rozmiar, reszta jednakowa",
+    name: "level.easy",
+    descriptionKey: "levels.niepasuje.latwy",
     itemCount: 4,
     rowCount: 5,
     rules: ["shape", "size"],
@@ -45,9 +40,8 @@ export const ODD_ONE_OUT_LEVELS: readonly OddOneOutLevel[] = [
   },
   {
     id: "sredni",
-    label: "średni",
-    barLabel: "średni",
-    description: "5 obrazków, także liczba i kolor, jedna cecha myli",
+    name: "level.medium",
+    descriptionKey: "levels.niepasuje.sredni",
     itemCount: 5,
     rowCount: 5,
     rules: ["shape", "size", "count", "color"],
@@ -57,9 +51,8 @@ export const ODD_ONE_OUT_LEVELS: readonly OddOneOutLevel[] = [
   },
   {
     id: "trudny",
-    label: "trudny",
-    barLabel: "trudny",
-    description: "6 obrazków, także rodzaj obiektu, dwie cechy mylą",
+    name: "level.hard",
+    descriptionKey: "levels.niepasuje.trudny",
     itemCount: 6,
     rowCount: 6,
     rules: ["shape", "size", "count", "color", "category"],

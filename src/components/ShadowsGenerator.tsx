@@ -6,7 +6,9 @@ import { ShadowsPlay } from "@/components/ShadowsPlay";
 import { ShadowsSheet } from "@/components/ShadowsSheet";
 import { useCardPage } from "@/hooks/useCardPage";
 import { useCardSettings } from "@/hooks/useCardSettings";
+import { useLanguage } from "@/hooks/useLanguage";
 import type { ShadowsSettings } from "@/lib/card-settings";
+import { levelLabel, levelOption, levelOptions } from "@/lib/level-text";
 import type { ShadowsCard } from "@/lib/shadows/card";
 import { shadowsEngine, shadowsSpec } from "@/lib/shadows/engine";
 import { shadowPictureById } from "@/lib/shadows/families";
@@ -29,6 +31,7 @@ import {
  * and no "Pokaż rozwiązanie". "Rozwiąż na ekranie" opens the game view on the card shown (PRD US-48).
  */
 export default function ShadowsGenerator() {
+  const language = useLanguage();
   const { visit, bar, favorite } = useCardPage();
   const { profiles, activeId, ask, waitingForChild } = visit;
   const [levelOpen, setLevelOpen] = useState(false);
@@ -80,8 +83,8 @@ export default function ShadowsGenerator() {
   );
   const levelControl = (
     <LevelChoice
-      level={shadowsLevelById(levelId)}
-      levels={SHADOWS_LEVELS}
+      level={levelOption(language, shadowsLevelById(levelId))}
+      levels={levelOptions(language, SHADOWS_LEVELS)}
       open={levelOpen}
       onOpenChange={setLevelOpen}
       onSelect={handleLevelSelect}
@@ -105,7 +108,9 @@ export default function ShadowsGenerator() {
         failedText={
           view.failure === null
             ? undefined
-            : failureReason(view.failure, { levelLabel: shadowsLevelById(levelId).label })
+            : failureReason(language, view.failure, {
+                levelLabel: levelLabel(language, shadowsLevelById(levelId).name),
+              })
         }
         onGenerate={handleGenerate}
         printDisabled={view.kind !== "showing"}

@@ -7,6 +7,8 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import { useLanguage } from "@/hooks/useLanguage";
+import { t } from "@/i18n/t";
 import { cn } from "@/lib/utils";
 
 /**
@@ -24,21 +26,23 @@ export function ReprintDialog({
   onNewCard: () => void;
   onSameCard: () => void;
 }) {
+  const language = useLanguage();
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent
         className={cn("pb-3 print:hidden")}
-        header={<DialogTitle>Ta karta była już drukowana</DialogTitle>}
+        closeLabel={t(language, "dialog.close")}
+        header={<DialogTitle>{t(language, "reprint.title")}</DialogTitle>}
       >
         <DialogHeader>
-          <DialogDescription>Dziecko dostanie to samo zadanie drugi raz. Ułożyć nową kartę?</DialogDescription>
+          <DialogDescription>{t(language, "reprint.description")}</DialogDescription>
         </DialogHeader>
         <DialogFooter className={cn("mt-3 print:hidden")}>
           <Button type="button" variant="outline" onClick={onSameCard} className={cn("print:hidden")}>
-            Drukuj tę samą
+            {t(language, "reprint.same")}
           </Button>
           <Button type="button" onClick={onNewCard} className={cn("print:hidden")}>
-            Nowa karta
+            {t(language, "reprint.new")}
           </Button>
         </DialogFooter>
       </DialogContent>

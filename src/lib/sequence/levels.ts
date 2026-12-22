@@ -1,17 +1,14 @@
+import type { PlainMessageKey } from "../../i18n/t.ts";
+import type { LevelTextSource } from "../level-text.ts";
 import type { SequenceRuleId } from "./rules.ts";
 
 export const DEFAULT_SEQUENCE_LEVEL_ID = "lat5";
 
 export type SequenceLevelId = "lat4" | "lat5" | "lat6" | "lat7";
 
-export interface SequenceLevel {
+export interface SequenceLevel extends LevelTextSource {
+  typicalAgeKey: PlainMessageKey;
   id: SequenceLevelId;
-  /** Name in the level list. */
-  label: string;
-  /** Text after "Poziom:" on the bar. */
-  barLabel: string;
-  description: string;
-  typicalAge: string;
   /** Fields in one row; the fields fill the width of the page. */
   fieldsPerRow: number;
   rowCount: number;
@@ -31,10 +28,9 @@ export interface SequenceLevel {
 export const SEQUENCE_LEVELS: readonly SequenceLevel[] = [
   {
     id: "lat4",
-    label: "Poziom 1",
-    barLabel: "1",
-    description: "dwa kształty na zmianę, 1 puste pole",
-    typicalAge: "zwykle ok. 4 lata",
+    name: 1,
+    descriptionKey: "levels.sekwencje.lat4",
+    typicalAgeKey: "age.about4",
     fieldsPerRow: 5,
     rowCount: 5,
     rules: [{ rule: "AB", minRows: 5 }],
@@ -44,10 +40,9 @@ export const SEQUENCE_LEVELS: readonly SequenceLevel[] = [
   },
   {
     id: "lat5",
-    label: "Poziom 2",
-    barLabel: "2",
-    description: "wzory z kształtów, 1–2 puste pola",
-    typicalAge: "zwykle ok. 5 lat",
+    name: 2,
+    descriptionKey: "levels.sekwencje.lat5",
+    typicalAgeKey: "age.about5",
     fieldsPerRow: 7,
     rowCount: 6,
     rules: [
@@ -61,10 +56,9 @@ export const SEQUENCE_LEVELS: readonly SequenceLevel[] = [
   },
   {
     id: "lat6",
-    label: "Poziom 3",
-    barLabel: "3",
-    description: "dłuższe wzory z kształtów, 2 puste pola",
-    typicalAge: "zwykle ok. 6 lat",
+    name: 3,
+    descriptionKey: "levels.sekwencje.lat6",
+    typicalAgeKey: "age.about6",
     fieldsPerRow: 8,
     rowCount: 7,
     rules: [
@@ -78,10 +72,9 @@ export const SEQUENCE_LEVELS: readonly SequenceLevel[] = [
   },
   {
     id: "lat7",
-    label: "Poziom 4",
-    barLabel: "4",
-    description: "kształt z liczbą, liczby w dół, dłuższe wzory; 2–3 puste pola",
-    typicalAge: "zwykle ok. 7 lat",
+    name: 4,
+    descriptionKey: "levels.sekwencje.lat7",
+    typicalAgeKey: "age.about7",
     fieldsPerRow: 8,
     rowCount: 7,
     rules: [

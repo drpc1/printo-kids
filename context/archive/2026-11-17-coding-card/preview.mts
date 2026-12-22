@@ -9,6 +9,8 @@
 import { writeFileSync } from "node:fs";
 import { dirname } from "node:path";
 import { fileURLToPath } from "node:url";
+import { t } from "../../../src/i18n/t.ts";
+import { levelLabel } from "../../../src/lib/level-text.ts";
 import { type CodingCard, type Dir, type TargetKind } from "../../../src/lib/coding/card.ts";
 import { generateCodingCard } from "../../../src/lib/coding/generate.ts";
 import { layoutCodingSheet } from "../../../src/lib/coding/layout.ts";
@@ -172,9 +174,9 @@ for (const [i, spec] of specs.entries()) {
   writeFileSync(`${OUT}/${file}`, svg);
   const info = `${card.path.length} kroków; odpowiedź: ${card.path.join("")}`;
   console.log(file, "|", info);
-  const title = `${mode.label} · ${level.label}${spec.withCharacter ? "" : " · postać „Brak”"}`;
+  const title = `${t("pl", mode.labelKey)} · ${levelLabel("pl", level.name)}${spec.withCharacter ? "" : " · postać „Brak”"}`;
   blocks.push(
-    `<figure><figcaption><b>${title}</b> (${level.description})<br><small>${info}</small></figcaption>${svg.replace(/width="210mm" height="297mm"/, "")}</figure>`,
+    `<figure><figcaption><b>${title}</b> (${t("pl", level.descriptionKey)})<br><small>${info}</small></figcaption>${svg.replace(/width="210mm" height="297mm"/, "")}</figure>`,
   );
 }
 writeFileSync(

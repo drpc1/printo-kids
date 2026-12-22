@@ -1,14 +1,10 @@
+import type { LevelTextSource } from "../level-text.ts";
+
 /** The levels of the "Od najmniejszego" card. The card does not name its levels after an age. */
 export type SizeOrderLevelId = "latwy" | "sredni" | "trudny";
 
-export interface SizeOrderLevel {
+export interface SizeOrderLevel extends LevelTextSource {
   id: SizeOrderLevelId;
-  /** Name in the level list. */
-  label: string;
-  /** Text after "Poziom:" on the bar. */
-  barLabel: string;
-  /** Half a sentence about what changes. */
-  description: string;
   /** Pictures in a row. */
   itemCount: number;
   rowCount: number;
@@ -23,9 +19,8 @@ export const DEFAULT_SIZE_ORDER_LEVEL_ID: SizeOrderLevelId = "latwy";
 export const SIZE_ORDER_LEVELS: readonly SizeOrderLevel[] = [
   {
     id: "latwy",
-    label: "łatwy",
-    barLabel: "łatwy",
-    description: "3 obrazki, wyraźne różnice",
+    name: "level.easy",
+    descriptionKey: "levels.odnajmniejszego.latwy",
     itemCount: 3,
     rowCount: 4,
     heights: [0.48, 0.74, 1],
@@ -33,9 +28,8 @@ export const SIZE_ORDER_LEVELS: readonly SizeOrderLevel[] = [
   },
   {
     id: "sredni",
-    label: "średni",
-    barLabel: "średni",
-    description: "4 obrazki, mniejsze różnice",
+    name: "level.medium",
+    descriptionKey: "levels.odnajmniejszego.sredni",
     itemCount: 4,
     rowCount: 4,
     heights: [0.5, 0.63, 0.79, 1],
@@ -43,9 +37,8 @@ export const SIZE_ORDER_LEVELS: readonly SizeOrderLevel[] = [
   },
   {
     id: "trudny",
-    label: "trudny",
-    barLabel: "trudny",
-    description: "5 obrazków, małe różnice",
+    name: "level.hard",
+    descriptionKey: "levels.odnajmniejszego.trudny",
     itemCount: 5,
     rowCount: 5,
     heights: [0.55, 0.65, 0.76, 0.87, 1],

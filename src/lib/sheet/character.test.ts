@@ -12,8 +12,9 @@ import {
   characterPickRowsOn,
   characterRow,
   characterSheetSrc,
-  OWN_IMAGE_LABEL,
+  OWN_IMAGE_LABEL_KEY,
 } from "./character.ts";
+import { t } from "../../i18n/t.ts";
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../..");
 
@@ -63,7 +64,7 @@ const catalog = [
 void describe("character catalog", () => {
   void test("lists Brak, the thirteen seasonal characters, the fifteen event characters, then eleven characters in Polish alphabetical order", () => {
     assert.deepEqual(
-      CHARACTER_CHOICES.map((row) => ({ id: row.id, label: row.label, src: row.src })),
+      CHARACTER_CHOICES.map((row) => ({ id: row.id, label: t("pl", row.labelKey), src: row.src })),
       [...catalog],
     );
   });
@@ -85,7 +86,7 @@ void describe("character catalog", () => {
     const row = characterRow("poza-katalogiem");
 
     assert.equal(row.id, "none");
-    assert.equal(row.label, "Brak");
+    assert.equal(t("pl", row.labelKey), "Brak");
     assert.equal(row.src, null);
   });
 
@@ -122,12 +123,12 @@ function readRepoFile(relativePath: string): string {
 void describe("the label the bar shows", () => {
   void test("every catalog id has its own row, so the bar names the chosen character", () => {
     for (const entry of catalog) {
-      assert.equal(characterRow(entry.id).label, entry.label, entry.id);
+      assert.equal(t("pl", characterRow(entry.id).labelKey), entry.label, entry.id);
     }
   });
 
   void test("a parent photo is labelled Własny obrazek", () => {
-    assert.equal(OWN_IMAGE_LABEL, "Własny obrazek");
+    assert.equal(t("pl", OWN_IMAGE_LABEL_KEY), "Własny obrazek");
   });
 });
 

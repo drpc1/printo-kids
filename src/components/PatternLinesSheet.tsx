@@ -10,6 +10,8 @@ import { patternLinesPlainInstruction } from "@/lib/sheet/card-instructions";
 import { layoutPlainInstruction } from "@/lib/sheet/plain-instruction";
 import { instructionBoxHeight } from "@/lib/sheet/speech";
 import { cn } from "@/lib/utils";
+import { useLanguage } from "@/hooks/useLanguage";
+import { cardTitle } from "@/lib/cards";
 
 function pathD(points: readonly Pt[]): string {
   return points.map((p, index) => `${index === 0 ? "M" : "L"}${p.x.toFixed(2)} ${p.y.toFixed(2)}`).join(" ");
@@ -37,6 +39,7 @@ export function PatternLinesSheet({
   characterId: string;
   characterSrc: string | null;
 }) {
+  const language = useLanguage();
   const sheet = PATTERN_LINES_SHEET;
   const level = patternLinesLevelById(card.levelId);
   const plain = layoutPlainInstruction(patternLinesPlainInstruction(level.instruction));
@@ -51,7 +54,7 @@ export function PatternLinesSheet({
       )}
       style={{ printColorAdjust: "exact", WebkitPrintColorAdjust: "exact" }}
       role="img"
-      aria-label="Szlaczki"
+      aria-label={cardTitle(language, "szlaczki")}
       data-card-key={card.key}
     >
       <rect width={layout.page.width} height={layout.page.height} fill="var(--card)" />

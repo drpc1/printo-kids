@@ -6,7 +6,10 @@ import { PatternLinesSheet } from "@/components/PatternLinesSheet";
 import { SettingToggle } from "@/components/SettingToggle";
 import { useCardPage } from "@/hooks/useCardPage";
 import { useCardSettings } from "@/hooks/useCardSettings";
+import { useLanguage } from "@/hooks/useLanguage";
+import { t } from "@/i18n/t";
 import type { PatternLinesSettings } from "@/lib/card-settings";
+import { levelLabel, levelOption, levelOptions } from "@/lib/level-text";
 import type { PatternLinesCard } from "@/lib/pattern-lines/card";
 import { patternLinesEngine, patternLinesSpec } from "@/lib/pattern-lines/engine";
 import {
@@ -32,6 +35,7 @@ import {
  * card. There are no colors and no solution on this card.
  */
 export default function PatternLinesGenerator() {
+  const language = useLanguage();
   const { visit, bar, favorite } = useCardPage();
   const { profiles, activeId, ask, waitingForChild } = visit;
   const [levelOpen, setLevelOpen] = useState(false);
@@ -70,8 +74,8 @@ export default function PatternLinesGenerator() {
   );
   const levelControl = (
     <LevelChoice
-      level={patternLinesLevelById(levelId)}
-      levels={PATTERN_LINES_LEVELS}
+      level={levelOption(language, patternLinesLevelById(levelId))}
+      levels={levelOptions(language, PATTERN_LINES_LEVELS)}
       open={levelOpen}
       onOpenChange={setLevelOpen}
       onSelect={handleLevelSelect}
@@ -80,7 +84,7 @@ export default function PatternLinesGenerator() {
   );
   const linesControl = patternLinesHasGuides(levelId) ? (
     <SettingToggle
-      label="Linie"
+      label={t(language, "bar.lines")}
       checked={lines}
       onCheckedChange={(next) => {
         if (!waitingForChild) {
@@ -105,7 +109,9 @@ export default function PatternLinesGenerator() {
       failedText={
         view.failure === null
           ? undefined
-          : failureReason(view.failure, { levelLabel: patternLinesLevelById(levelId).label })
+          : failureReason(language, view.failure, {
+              levelLabel: levelLabel(language, patternLinesLevelById(levelId).name),
+            })
       }
       onGenerate={handleGenerate}
       printDisabled={view.kind !== "showing"}

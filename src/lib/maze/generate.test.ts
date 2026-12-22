@@ -3,6 +3,7 @@ import { describe, mock, test } from "node:test";
 import { countPaths, generateCandidate, generateMaze, scoreMaze, type Maze } from "./generate.ts";
 import { DEFAULT_LEVEL_ID, LEVELS, levelById, type LevelId, type MazePoint } from "./levels.ts";
 import { cpuClock } from "../cpu-clock.ts";
+import { levelOption, levelOptions } from "../level-text.ts";
 
 // Mutation runs (stryker/*.config.json) set MUTATION_RUN=1: instrumented code is several times slower, so a time
 // budget would kill mutants for the wrong reason. npm test keeps every time budget.
@@ -11,16 +12,12 @@ const MUTATION_RUN = process.env.MUTATION_RUN === "1";
 void describe("LEVELS", () => {
   void test("lists six levels with the sheet grid, entrance, exit columns, and algorithm", () => {
     assert.equal(DEFAULT_LEVEL_ID, "lat5");
-    for (const level of LEVELS) {
+    for (const level of levelOptions("pl", LEVELS)) {
       assert.doesNotMatch(level.label + level.barLabel, /lat|nastolat/, level.id);
     }
     assert.deepEqual(
       LEVELS.map((level) => ({
-        id: level.id,
-        label: level.label,
-        barLabel: level.barLabel,
-        description: level.description,
-        typicalAge: level.typicalAge,
+        ...levelOption("pl", level),
         columns: level.columns,
         rows: level.rows,
         entrance: level.entrance,

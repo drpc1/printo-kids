@@ -9,7 +9,11 @@ import { CardPage } from "@/components/CardPage";
 import { SettingToggle } from "@/components/SettingToggle";
 import { useCardPage } from "@/hooks/useCardPage";
 import { useCardSettings } from "@/hooks/useCardSettings";
+import { useLanguage } from "@/hooks/useLanguage";
+import { t } from "@/i18n/t";
 import type { NonogramSettings } from "@/lib/card-settings";
+import { cardTitle } from "@/lib/cards";
+import { levelLabel, levelOptions } from "@/lib/level-text";
 import { nonogramEngine, nonogramSpec } from "@/lib/nonogram/engine";
 import type { NonogramCard } from "@/lib/nonogram/generate";
 import { blockLines, layoutNonogramSheet, longestClues } from "@/lib/nonogram/layout";
@@ -24,7 +28,7 @@ import {
   type SheetState,
 } from "@/lib/sheet-state";
 import type { SimpleNonogramCard } from "@/lib/nonogram/simple";
-import { OBJECT_CATEGORY_CHOICES } from "@/lib/symmetry/templates";
+import { objectCategoryName } from "@/lib/symmetry/templates";
 import { nonogramPlainInstruction } from "@/lib/sheet/card-instructions";
 import { layoutPlainInstruction } from "@/lib/sheet/plain-instruction";
 import { instructionBoxHeight } from "@/lib/sheet/speech";
@@ -40,6 +44,7 @@ import { cn } from "@/lib/utils";
  * it on redraws the same card, and the page never shows the name of the hidden object.
  */
 export default function NonogramGenerator() {
+  const language = useLanguage();
   const { visit, bar, favorite } = useCardPage();
   const { profiles, activeId, ask, waitingForChild } = visit;
   const [solutionFor, setSolutionFor] = useState<string | null>(null);
@@ -83,9 +88,9 @@ export default function NonogramGenerator() {
   );
   const sizeControl = (
     <SudokuChoice
-      label="Poziom"
-      dialogTitle="Poziom nonogramu"
-      options={NONOGRAM_SIZES}
+      label={t(language, "bar.level")}
+      dialogTitle={t(language, "bar.nonogramLevel")}
+      options={levelOptions(language, NONOGRAM_SIZES)}
       value={sizeId}
       open={sizeOpen}
       onOpenChange={setSizeOpen}
@@ -108,7 +113,7 @@ export default function NonogramGenerator() {
   );
   const solutionControl = (
     <SettingToggle
-      label="Pokaż rozwiązanie"
+      label={t(language, "cardPage.showSolution")}
       checked={showSolution}
       onCheckedChange={(next) => {
         setSolutionFor(next && card !== null ? card.key : null);
@@ -130,9 +135,9 @@ export default function NonogramGenerator() {
       failedText={
         view.failure === null
           ? undefined
-          : failureReason(view.failure, {
-              levelLabel: nonogramSizeById(sizeId).label,
-              categoryLabel: OBJECT_CATEGORY_CHOICES.find((choice) => choice.id === categoryId)?.label,
+          : failureReason(language, view.failure, {
+              levelLabel: levelLabel(language, nonogramSizeById(sizeId).name),
+              categoryLabel: objectCategoryName(language, categoryId),
             })
       }
       onGenerate={handleGenerate}
@@ -185,6 +190,7 @@ function NonogramSheet({
   characterId: string;
   characterSrc: string | null;
 }) {
+  const language = useLanguage();
   const plain = layoutPlainInstruction(nonogramPlainInstruction(NONOGRAM_SHEET.instructionText));
   const instructionHeight = instructionBoxHeight(characterSrc !== null, plain.height);
   const size = nonogramSizeById(card.sizeId);
@@ -217,7 +223,7 @@ function NonogramSheet({
       )}
       style={{ printColorAdjust: "exact", WebkitPrintColorAdjust: "exact" }}
       role="img"
-      aria-label="Nonogram"
+      aria-label={cardTitle(language, "nonogram")}
       data-card-key={card.key}
     >
       <rect width={sheet.page.width} height={sheet.page.height} fill="var(--card)" />
