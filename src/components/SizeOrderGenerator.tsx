@@ -7,6 +7,8 @@ import { SizeOrderPlay } from "@/components/SizeOrderPlay";
 import { SizeOrderSheet } from "@/components/SizeOrderSheet";
 import { useCardPage } from "@/hooks/useCardPage";
 import { useCardSettings } from "@/hooks/useCardSettings";
+import { useLanguage } from "@/hooks/useLanguage";
+import { t } from "@/i18n/t";
 import type { SizeOrderSettings } from "@/lib/card-settings";
 import {
   applySettings,
@@ -16,6 +18,7 @@ import {
   sheetView,
   type SheetState,
 } from "@/lib/sheet-state";
+import { levelLabel, levelOption, levelOptions } from "@/lib/level-text";
 import { shadowPictureById } from "@/lib/shadows/families";
 import type { SizeOrderCard } from "@/lib/size-order/card";
 import { sizeOrderEngine, sizeOrderSpec } from "@/lib/size-order/engine";
@@ -29,6 +32,7 @@ import { SIZE_ORDER_LEVELS, sizeOrderLevelById, type SizeOrderLevelId } from "@/
  * no answer on it and no "Pokaż rozwiązanie": the child numbers the pictures from the smallest.
  */
 export default function SizeOrderGenerator() {
+  const language = useLanguage();
   const { visit, bar, favorite } = useCardPage();
   const { profiles, activeId, ask, waitingForChild } = visit;
   const [levelOpen, setLevelOpen] = useState(false);
@@ -85,15 +89,17 @@ export default function SizeOrderGenerator() {
   );
   const levelControl = (
     <LevelChoice
-      level={sizeOrderLevelById(levelId)}
-      levels={SIZE_ORDER_LEVELS}
+      level={levelOption(language, sizeOrderLevelById(levelId))}
+      levels={levelOptions(language, SIZE_ORDER_LEVELS)}
       open={levelOpen}
       onOpenChange={setLevelOpen}
       onSelect={handleLevelSelect}
       disabled={waitingForChild}
     />
   );
-  const colorsControl = <SettingToggle label="Kolory" checked={colors} onCheckedChange={handleColorsChange} />;
+  const colorsControl = (
+    <SettingToggle label={t(language, "bar.colors")} checked={colors} onCheckedChange={handleColorsChange} />
+  );
 
   return (
     <>
@@ -111,7 +117,9 @@ export default function SizeOrderGenerator() {
         failedText={
           view.failure === null
             ? undefined
-            : failureReason(view.failure, { levelLabel: sizeOrderLevelById(levelId).label })
+            : failureReason(language, view.failure, {
+                levelLabel: levelLabel(language, sizeOrderLevelById(levelId).name),
+              })
         }
         onGenerate={handleGenerate}
         printDisabled={view.kind !== "showing"}

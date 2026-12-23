@@ -1,15 +1,27 @@
 import assert from "node:assert/strict";
 import { describe, test } from "node:test";
 import { MONEY_CURRENCY_IDS, PIECES, pieceKind } from "./currencies.ts";
-import { DEFAULT_MONEY_LEVEL_ID, MONEY_LEVEL_IDS, moneyLevelById, moneyLevels } from "./levels.ts";
+import {
+  DEFAULT_MONEY_LEVEL_ID,
+  MONEY_LEVEL_IDS,
+  moneyLevelById,
+  moneyLevelDescription,
+  moneyLevels,
+} from "./levels.ts";
 import { MAX_NOTES, MAX_NOTES_WITHOUT_COINS } from "./sheet.ts";
+import { levelBarLabel, levelLabel } from "../level-text.ts";
 
 void describe("moneyLevels", () => {
   void test("three levels in order, named without an age, in every currency", () => {
     for (const currency of MONEY_CURRENCY_IDS) {
       const levels = moneyLevels(currency);
       assert.deepEqual(
-        levels.map((level) => [level.id, level.label, level.barLabel, level.currency]),
+        levels.map((level) => [
+          level.id,
+          levelLabel("pl", level.name),
+          levelBarLabel("pl", level.name),
+          level.currency,
+        ]),
         [
           ["latwy", "łatwy", "łatwy", currency],
           ["sredni", "średni", "średni", currency],
@@ -17,8 +29,9 @@ void describe("moneyLevels", () => {
         ],
       );
       for (const level of levels) {
-        assert.ok(level.description.length > 0);
-        assert.ok(!level.description.includes(" lat"), level.description);
+        const description = moneyLevelDescription("pl", level);
+        assert.ok(description.length > 0);
+        assert.ok(!description.includes(" lat"), description);
       }
     }
   });
@@ -86,17 +99,43 @@ void describe("moneyLevels", () => {
   });
 
   void test("the descriptions name the currency sign", () => {
-    assert.equal(moneyLevelById("latwy", "pln").description, "monety 1, 2 i 5 zł, małe kupki, liczba sztuk nie myli");
-    assert.equal(moneyLevelById("sredni", "eur").description, "monety 1 i 2 €, banknot 5 €, liczba sztuk czasem myli");
-    assert.equal(moneyLevelById("latwy", "usd").description, "banknoty 1 i 5 $, małe kupki, liczba sztuk nie myli");
-    assert.equal(moneyLevelById("trudny", "usd").description, "banknoty do 100 $, liczba sztuk często myli");
-    assert.equal(moneyLevelById("trudny", "pln").description, "monety i banknoty do 100 zł, liczba sztuk często myli");
+    assert.equal(
+      moneyLevelDescription("pl", moneyLevelById("latwy", "pln")),
+      "monety 1, 2 i 5 zł, małe kupki, liczba sztuk nie myli",
+    );
+    assert.equal(
+      moneyLevelDescription("pl", moneyLevelById("sredni", "eur")),
+      "monety 1 i 2 €, banknot 5 €, liczba sztuk czasem myli",
+    );
+    assert.equal(
+      moneyLevelDescription("pl", moneyLevelById("latwy", "usd")),
+      "banknoty 1 i 5 $, małe kupki, liczba sztuk nie myli",
+    );
+    assert.equal(
+      moneyLevelDescription("pl", moneyLevelById("trudny", "usd")),
+      "banknoty do 100 $, liczba sztuk często myli",
+    );
+    assert.equal(
+      moneyLevelDescription("pl", moneyLevelById("trudny", "pln")),
+      "monety i banknoty do 100 zł, liczba sztuk często myli",
+    );
+  });
+
+  void test("the English descriptions write the sign where English puts it", () => {
+    const english = (id: "latwy" | "sredni" | "trudny", currency: "pln" | "eur" | "usd"): string =>
+      moneyLevelDescription("en", moneyLevelById(id, currency));
+    assert.equal(english("latwy", "pln"), "1, 2 and 5 zł coins, small piles, the number of pieces does not mislead");
+    assert.equal(english("sredni", "eur"), "€1 and €2 coins, €5 note, the number of pieces sometimes misleads");
+    assert.equal(english("latwy", "usd"), "$1 and $5 notes, small piles, the number of pieces does not mislead");
+    assert.equal(english("trudny", "usd"), "notes up to $100, the number of pieces often misleads");
+    assert.equal(english("trudny", "eur"), "coins and notes up to €100, the number of pieces often misleads");
+    assert.equal(english("trudny", "pln"), "coins and notes up to 100 zł, the number of pieces often misleads");
   });
 
   void test("the default is średni and lookups work", () => {
     assert.equal(DEFAULT_MONEY_LEVEL_ID, "sredni");
     assert.deepEqual(MONEY_LEVEL_IDS, ["latwy", "sredni", "trudny"]);
-    assert.equal(moneyLevelById("trudny", "pln").label, "trudny");
+    assert.equal(levelLabel("pl", moneyLevelById("trudny", "pln").name), "trudny");
     assert.throws(() => moneyLevelById("lat5" as never, "pln"));
   });
 });

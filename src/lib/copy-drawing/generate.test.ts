@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, test } from "node:test";
 import { dictationShapesFor } from "../dictation/shapes.ts";
-import { OBJECT_CATEGORY_CHOICES, symmetryTemplatesFor } from "../symmetry/templates.ts";
+import { objectCategoryChoices, symmetryTemplatesFor } from "../symmetry/templates.ts";
 import { copyDrawingProblems } from "./card.ts";
 import { composeCopyDrawingCard, generateCopyDrawingCard } from "./generate.ts";
 import { COPY_DRAWING_LEVELS } from "./levels.ts";
@@ -20,7 +20,7 @@ function mulberry32(seed: number): () => number {
 
 void describe("generateCopyDrawingCard", () => {
   for (const level of COPY_DRAWING_LEVELS) {
-    for (const choice of OBJECT_CATEGORY_CHOICES) {
+    for (const choice of objectCategoryChoices("pl")) {
       void test(`${level.id}, ${choice.id}: at least two different legal cards, the next one differs`, () => {
         const random = mulberry32(7);
         const first = generateCopyDrawingCard(random, null, level, choice.id);

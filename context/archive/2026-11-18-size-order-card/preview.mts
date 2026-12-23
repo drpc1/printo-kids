@@ -9,6 +9,7 @@
 import { writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { levelLabel } from "../../../src/lib/level-text.ts";
 import { iconById, type IconFigure } from "../../../src/lib/odd-one-out/icons.ts";
 import type { OddCrayon } from "../../../src/lib/odd-one-out/rules.ts";
 import { SPEECH_BAND } from "../../../src/lib/sheet/speech.ts";
@@ -133,7 +134,7 @@ SIZE_ORDER_LEVELS.forEach((level, index) => {
     const withCharacter = index !== 1 || !colors; // jeden podgląd bez postaci: średni z kolorami
     const file = `preview-${level.id}${colors ? "-kolory" : ""}${withCharacter ? "" : "-brak"}.svg`;
     writeFileSync(resolve(OUT, file), sheetSvg(index, colors, withCharacter));
-    files.push({ file, title: `${level.label}${colors ? ", kolory" : ""}${withCharacter ? "" : ", bez postaci"}` });
+    files.push({ file, title: `${levelLabel("pl", level.name)}${colors ? ", kolory" : ""}${withCharacter ? "" : ", bez postaci"}` });
   }
 });
 const html = `<!doctype html><meta charset="utf-8"><title>S-48 podgląd</title>

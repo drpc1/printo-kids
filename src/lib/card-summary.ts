@@ -1,5 +1,6 @@
 import type { LanguageId } from "../i18n/languages.ts";
 import { localizedPath } from "../i18n/paths.ts";
+import { t } from "../i18n/t.ts";
 import { cardSettingsOf, type CardSettingsId, type CardSettingsMap } from "./card-settings.ts";
 import { cardTitle, cardsInCatalogOrder } from "./cards.ts";
 import type { ChildProfile } from "./child-profiles.ts";
@@ -7,6 +8,7 @@ import { clockLevelById, clockModeById } from "./clock/levels.ts";
 import { codingLevelById, codingModeById } from "./coding/levels.ts";
 import { copyDrawingLevelById } from "./copy-drawing/levels.ts";
 import { dictationLevelById } from "./dictation/levels.ts";
+import { levelLabel, type LevelName } from "./level-text.ts";
 import { mathCrosswordLevelById } from "./math-crossword/levels.ts";
 import { levelById } from "./maze/levels.ts";
 import { moneyCurrencyById } from "./money/currencies.ts";
@@ -20,7 +22,7 @@ import { patternLinesHasGuides, patternLinesLevelById } from "./pattern-lines/le
 import { sequenceLevelById } from "./sequence/levels.ts";
 import { SUDOKU_LEVELS, SUDOKU_SIZES, sudokuHasLevels, sudokuHasSymbolChoice } from "./sudoku/levels.ts";
 import { symmetryLevelById } from "./symmetry/levels.ts";
-import { OBJECT_CATEGORY_CHOICES, visibleCategoryOn, type ObjectCategoryChoiceId } from "./symmetry/templates.ts";
+import { objectCategoryName, visibleCategoryOn, type ObjectCategoryChoiceId } from "./symmetry/templates.ts";
 
 /** What the profile window and the catalog show about one card of a profile. */
 export interface CardSummary {
@@ -45,7 +47,7 @@ export function cardSummaries(language: LanguageId, profile: ChildProfile, today
   return cardsInCatalogOrder(language).map((kind) => {
     const href = localizedPath(language, kind.href);
     const title = cardTitle(language, kind.id);
-    const parts = summaryParts(kind.id, profile, today);
+    const parts = summaryParts(language, kind.id, profile, today);
     if (parts === null) {
       return { id: kind.id, title, href, used: false, badge: null, detail: UNUSED_DETAIL };
     }
@@ -66,12 +68,12 @@ interface SummaryParts {
   extras: string[];
 }
 
-function summaryParts(cardId: string, profile: ChildProfile, today?: Date): SummaryParts | null {
+function summaryParts(language: LanguageId, cardId: string, profile: ChildProfile, today?: Date): SummaryParts | null {
   const cards: CardSettingsMap = profile.cards ?? {};
   switch (cardId as CardSettingsId) {
     case "labirynt": {
       const level = levelById(cardSettingsOf(cards, "labirynt").level);
-      return { badge: badgeOf(level), level: level.label, extras: [] };
+      return { badge: badgeOf(language, level), level: levelLabel(language, level.name), extras: [] };
     }
     case "symetria": {
       const settings = cards.symetria;
@@ -80,9 +82,9 @@ function summaryParts(cardId: string, profile: ChildProfile, today?: Date): Summ
       }
       const level = symmetryLevelById(settings.level);
       return {
-        badge: badgeOf(level),
-        level: level.label,
-        extras: [...(settings.colors ? ["kolory"] : []), categoryLabel(settings.category, today)],
+        badge: badgeOf(language, level),
+        level: levelLabel(language, level.name),
+        extras: [...(settings.colors ? ["kolory"] : []), categoryLabel(language, settings.category, today)],
       };
     }
     case "sekwencje": {
@@ -91,17 +93,25 @@ function summaryParts(cardId: string, profile: ChildProfile, today?: Date): Summ
         return null;
       }
       const level = sequenceLevelById(settings.level);
-      return { badge: badgeOf(level), level: level.label, extras: settings.colors ? ["kolory"] : [] };
+      return {
+        badge: badgeOf(language, level),
+        level: levelLabel(language, level.name),
+        extras: settings.colors ? ["kolory"] : [],
+      };
     }
     case "sudoku":
-      return sudokuParts(cards.sudoku);
+      return sudokuParts(language, cards.sudoku);
     case "nonogram": {
       const settings = cards.nonogram;
       if (settings === undefined) {
         return null;
       }
       const level = nonogramSizeById(settings.level);
-      return { badge: badgeOf(level), level: level.label, extras: [categoryLabel(settings.category, today)] };
+      return {
+        badge: badgeOf(language, level),
+        level: levelLabel(language, level.name),
+        extras: [categoryLabel(language, settings.category, today)],
+      };
     }
     case "dyktando": {
       const settings = cards.dyktando;
@@ -109,7 +119,11 @@ function summaryParts(cardId: string, profile: ChildProfile, today?: Date): Summ
         return null;
       }
       const level = dictationLevelById(settings.level);
-      return { badge: badgeOf(level), level: level.label, extras: [categoryLabel(settings.category, today)] };
+      return {
+        badge: badgeOf(language, level),
+        level: levelLabel(language, level.name),
+        extras: [categoryLabel(language, settings.category, today)],
+      };
     }
     case "pieniadze": {
       const settings = cards.pieniadze;
@@ -119,8 +133,8 @@ function summaryParts(cardId: string, profile: ChildProfile, today?: Date): Summ
       const level = moneyLevelById(settings.level, settings.currency);
       const currency = settings.currency === "pln" ? [] : [moneyCurrencyById(settings.currency).symbol];
       return {
-        badge: badgeOf(level),
-        level: level.label,
+        badge: badgeOf(language, level),
+        level: levelLabel(language, level.name),
         extras: [...currency, ...(settings.colors ? ["kolory"] : [])],
       };
     }
@@ -130,7 +144,11 @@ function summaryParts(cardId: string, profile: ChildProfile, today?: Date): Summ
         return null;
       }
       const level = oddOneOutLevelById(settings.level);
-      return { badge: badgeOf(level), level: level.label, extras: settings.colors ? ["kolory"] : [] };
+      return {
+        badge: badgeOf(language, level),
+        level: levelLabel(language, level.name),
+        extras: settings.colors ? ["kolory"] : [],
+      };
     }
     case "kopiuj": {
       const settings = cards.kopiuj;
@@ -139,9 +157,9 @@ function summaryParts(cardId: string, profile: ChildProfile, today?: Date): Summ
       }
       const level = copyDrawingLevelById(settings.level);
       return {
-        badge: badgeOf(level),
-        level: level.label,
-        extras: [...(settings.colors ? ["kolory"] : []), categoryLabel(settings.category, today)],
+        badge: badgeOf(language, level),
+        level: levelLabel(language, level.name),
+        extras: [...(settings.colors ? ["kolory"] : []), categoryLabel(language, settings.category, today)],
       };
     }
     case "szlaczki": {
@@ -151,7 +169,11 @@ function summaryParts(cardId: string, profile: ChildProfile, today?: Date): Summ
       }
       const level = patternLinesLevelById(settings.level);
       const noLines = patternLinesHasGuides(settings.level) && !settings.lines;
-      return { badge: badgeOf(level), level: level.label, extras: noLines ? ["bez linii"] : [] };
+      return {
+        badge: badgeOf(language, level),
+        level: levelLabel(language, level.name),
+        extras: noLines ? ["bez linii"] : [],
+      };
     }
     case "krzyzowka": {
       const settings = cards.krzyzowka;
@@ -159,7 +181,7 @@ function summaryParts(cardId: string, profile: ChildProfile, today?: Date): Summ
         return null;
       }
       const level = mathCrosswordLevelById(settings.level);
-      return { badge: badgeOf(level), level: level.label, extras: [] };
+      return { badge: badgeOf(language, level), level: levelLabel(language, level.name), extras: [] };
     }
     case "zegar": {
       const settings = cards.zegar;
@@ -169,7 +191,11 @@ function summaryParts(cardId: string, profile: ChildProfile, today?: Date): Summ
       const level = clockLevelById(settings.level);
       // The mode is always shown, also the default one; "24 h" only when it is on.
       const mode = clockModeById(settings.mode);
-      return { badge: badgeOf(level), level: level.label, extras: [mode.label, ...(settings.h24 ? ["24 h"] : [])] };
+      return {
+        badge: badgeOf(language, level),
+        level: levelLabel(language, level.name),
+        extras: [t(language, mode.labelKey), ...(settings.h24 ? ["24 h"] : [])],
+      };
     }
     case "kodowanie": {
       const settings = cards.kodowanie;
@@ -178,7 +204,11 @@ function summaryParts(cardId: string, profile: ChildProfile, today?: Date): Summ
       }
       const level = codingLevelById(settings.level);
       // The mode is always shown, also the default one.
-      return { badge: badgeOf(level), level: level.label, extras: [codingModeById(settings.mode).label] };
+      return {
+        badge: badgeOf(language, level),
+        level: levelLabel(language, level.name),
+        extras: [t(language, codingModeById(settings.mode).labelKey)],
+      };
     }
     case "odnajmniejszego": {
       const settings = cards.odnajmniejszego;
@@ -186,7 +216,11 @@ function summaryParts(cardId: string, profile: ChildProfile, today?: Date): Summ
         return null;
       }
       const level = sizeOrderLevelById(settings.level);
-      return { badge: badgeOf(level), level: level.label, extras: settings.colors ? ["kolory"] : [] };
+      return {
+        badge: badgeOf(language, level),
+        level: levelLabel(language, level.name),
+        extras: settings.colors ? ["kolory"] : [],
+      };
     }
     case "liczby": {
       const settings = cards.liczby;
@@ -194,7 +228,7 @@ function summaryParts(cardId: string, profile: ChildProfile, today?: Date): Summ
         return null;
       }
       const level = numberMazeLevelById(settings.level);
-      return { badge: badgeOf(level), level: level.label, extras: [] };
+      return { badge: badgeOf(language, level), level: levelLabel(language, level.name), extras: [] };
     }
     case "cienie": {
       const settings = cards.cienie;
@@ -202,20 +236,21 @@ function summaryParts(cardId: string, profile: ChildProfile, today?: Date): Summ
         return null;
       }
       const level = shadowsLevelById(settings.level);
-      return { badge: badgeOf(level), level: level.label, extras: [] };
+      return { badge: badgeOf(language, level), level: levelLabel(language, level.name), extras: [] };
     }
     default:
       return null;
   }
 }
 
-function sudokuParts(settings: CardSettingsMap["sudoku"]): SummaryParts | null {
+function sudokuParts(language: LanguageId, settings: CardSettingsMap["sudoku"]): SummaryParts | null {
   if (settings === undefined) {
     return null;
   }
   const size =
     SUDOKU_SIZES.find((candidate) => candidate.id === settings.size)?.label ?? `${settings.size}×${settings.size}`;
-  const level = SUDOKU_LEVELS.find((candidate) => candidate.id === settings.level)?.label ?? settings.level;
+  const option = SUDOKU_LEVELS.find((candidate) => candidate.id === settings.level);
+  const level = option === undefined ? settings.level : levelLabel(language, option.name);
   const head = sudokuHasLevels(settings.size) ? `${size} · ${level}` : size;
   const symbols = sudokuHasSymbolChoice(settings.size) ? [settings.symbols === "digits" ? "cyfry" : "kształty"] : [];
   const colors = settings.symbols === "shapes" && settings.colors ? ["kolory"] : [];
@@ -223,13 +258,12 @@ function sudokuParts(settings: CardSettingsMap["sudoku"]): SummaryParts | null {
 }
 
 /** "poz. 4" for a numbered level, the level's own name ("średni") for a named one. */
-function badgeOf(level: { label: string; barLabel: string }): string {
-  return /^\d+$/.test(level.barLabel) ? `poz. ${level.barLabel}` : level.label;
+function badgeOf(language: LanguageId, { name }: { name: LevelName }): string {
+  return typeof name === "number" ? `poz. ${name}` : levelLabel(language, name);
 }
 
-function categoryLabel(category: ObjectCategoryChoiceId, today?: Date): string {
-  const shown = today === undefined ? category : visibleCategoryOn(category, today);
-  return OBJECT_CATEGORY_CHOICES.find((choice) => choice.id === shown)?.label ?? shown;
+function categoryLabel(language: LanguageId, category: ObjectCategoryChoiceId, today?: Date): string {
+  return objectCategoryName(language, today === undefined ? category : visibleCategoryOn(category, today));
 }
 
 /** The cards the profile has chosen something on, and the rest, both in catalog order. */

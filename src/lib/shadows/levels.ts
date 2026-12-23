@@ -1,3 +1,4 @@
+import type { LevelTextSource } from "../level-text.ts";
 import { MIN_SHADOW_DIFFERENCE } from "./raster.ts";
 
 /** The levels of the shadows card ("Cienie"): the pictures get more alike, not smaller (PRD US-42). Named by numbers; ids keep the old names so saved profiles load. */
@@ -6,14 +7,8 @@ export type ShadowsLevelId = "latwy" | "sredni" | "trudny" | "pozy";
 /** Which families a level draws from: one picture from each of several different families, or several pictures of one family whose level is this one. */
 export type ShadowsFamilyRule = "dowolne" | "poziom";
 
-export interface ShadowsLevel {
+export interface ShadowsLevel extends LevelTextSource {
   id: ShadowsLevelId;
-  /** Name in the level list. */
-  label: string;
-  /** Text after "Poziom:" on the bar. */
-  barLabel: string;
-  /** Half a sentence about what changes. */
-  description: string;
   pairCount: number;
   familyRule: ShadowsFamilyRule;
   /** Largest side of a picture field, mm; a row too low for it shrinks the field. */
@@ -69,9 +64,8 @@ export const DEFAULT_SHADOWS_LEVEL_ID: ShadowsLevelId = "latwy";
 export const SHADOWS_LEVELS: readonly ShadowsLevel[] = [
   {
     id: "latwy",
-    label: "Poziom 1",
-    barLabel: "1",
-    description: "4 pary, różne rzeczy",
+    name: 1,
+    descriptionKey: "levels.cienie.latwy",
     pairCount: 4,
     familyRule: "dowolne",
     pictureSize: 52,
@@ -79,9 +73,8 @@ export const SHADOWS_LEVELS: readonly ShadowsLevel[] = [
   },
   {
     id: "sredni",
-    label: "Poziom 2",
-    barLabel: "2",
-    description: "5 par, wyraźnie różne cienie",
+    name: 2,
+    descriptionKey: "levels.cienie.sredni",
     pairCount: 5,
     familyRule: "poziom",
     pictureSize: 43,
@@ -89,9 +82,8 @@ export const SHADOWS_LEVELS: readonly ShadowsLevel[] = [
   },
   {
     id: "trudny",
-    label: "Poziom 3",
-    barLabel: "3",
-    description: "6 par, podobne cienie",
+    name: 3,
+    descriptionKey: "levels.cienie.trudny",
     pairCount: 6,
     familyRule: "poziom",
     pictureSize: 35,
@@ -99,9 +91,8 @@ export const SHADOWS_LEVELS: readonly ShadowsLevel[] = [
   },
   {
     id: "pozy",
-    label: "Poziom 4",
-    barLabel: "4",
-    description: "6 par, bardzo podobne cienie",
+    name: 4,
+    descriptionKey: "levels.cienie.pozy",
     pairCount: 6,
     familyRule: "poziom",
     pictureSize: 35,

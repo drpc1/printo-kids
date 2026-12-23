@@ -1,16 +1,12 @@
+import type { LevelTextSource } from "../level-text.ts";
+
 export type MathCrosswordLevelId = "poziom1" | "poziom2" | "poziom3" | "poziom4" | "poziom5" | "poziom6" | "poziom7";
 
 /** The signs of an equation: plus, minus (U+2212), times (middle dot) and divided by (colon). */
 export type MathOp = "+" | "−" | "·" | ":";
 
-export interface MathCrosswordLevel {
+export interface MathCrosswordLevel extends LevelTextSource {
   id: MathCrosswordLevelId;
-  /** Name in the level list. */
-  label: string;
-  /** Text after "Poziom:" on the bar. */
-  barLabel: string;
-  /** Half a sentence about what changes; it names no age. */
-  description: string;
   /** The signs a card of this level may use. */
   ops: readonly MathOp[];
   /** The greatest number on the card. */
@@ -42,9 +38,8 @@ export const EQUATION_TOLERANCE = 1;
 export const MATH_CROSSWORD_LEVELS: readonly MathCrosswordLevel[] = [
   {
     id: "poziom1",
-    label: "Poziom 1",
-    barLabel: "1",
-    description: "dodawanie do 10",
+    name: 1,
+    descriptionKey: "levels.krzyzowka.poziom1",
     ops: ["+"],
     max: 10,
     equations: 5,
@@ -57,9 +52,8 @@ export const MATH_CROSSWORD_LEVELS: readonly MathCrosswordLevel[] = [
   },
   {
     id: "poziom2",
-    label: "Poziom 2",
-    barLabel: "2",
-    description: "dodawanie i odejmowanie do 10",
+    name: 2,
+    descriptionKey: "levels.krzyzowka.poziom2",
     ops: ["+", "−"],
     max: 10,
     equations: 9,
@@ -72,9 +66,8 @@ export const MATH_CROSSWORD_LEVELS: readonly MathCrosswordLevel[] = [
   },
   {
     id: "poziom3",
-    label: "Poziom 3",
-    barLabel: "3",
-    description: "dodawanie i odejmowanie do 20",
+    name: 3,
+    descriptionKey: "levels.krzyzowka.poziom3",
     ops: ["+", "−"],
     max: 20,
     equations: 13,
@@ -87,9 +80,8 @@ export const MATH_CROSSWORD_LEVELS: readonly MathCrosswordLevel[] = [
   },
   {
     id: "poziom4",
-    label: "Poziom 4",
-    barLabel: "4",
-    description: "dodawanie i odejmowanie do 100",
+    name: 4,
+    descriptionKey: "levels.krzyzowka.poziom4",
     ops: ["+", "−"],
     max: 100,
     equations: 12,
@@ -102,9 +94,8 @@ export const MATH_CROSSWORD_LEVELS: readonly MathCrosswordLevel[] = [
   },
   {
     id: "poziom5",
-    label: "Poziom 5",
-    barLabel: "5",
-    description: "mnożenie do 30",
+    name: 5,
+    descriptionKey: "levels.krzyzowka.poziom5",
     ops: ["·"],
     max: 30,
     equations: 12,
@@ -117,9 +108,8 @@ export const MATH_CROSSWORD_LEVELS: readonly MathCrosswordLevel[] = [
   },
   {
     id: "poziom6",
-    label: "Poziom 6",
-    barLabel: "6",
-    description: "mnożenie i dzielenie do 50",
+    name: 6,
+    descriptionKey: "levels.krzyzowka.poziom6",
     ops: ["·", ":"],
     max: 50,
     equations: 15,
@@ -132,9 +122,8 @@ export const MATH_CROSSWORD_LEVELS: readonly MathCrosswordLevel[] = [
   },
   {
     id: "poziom7",
-    label: "Poziom 7",
-    barLabel: "7",
-    description: "wszystkie cztery działania do 100",
+    name: 7,
+    descriptionKey: "levels.krzyzowka.poziom7",
     ops: ["+", "−", "·", ":"],
     max: 100,
     equations: 20,

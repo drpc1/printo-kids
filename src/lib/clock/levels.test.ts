@@ -13,11 +13,13 @@ import {
   DEFAULT_CLOCK_MODE_ID,
   freshMinutesNeeded,
 } from "./levels.ts";
+import { t } from "../../i18n/t.ts";
+import { levelOptions } from "../level-text.ts";
 
 void describe("CLOCK_LEVELS", () => {
   void test("five numbered levels in the order of the PRD table, default Poziom 1", () => {
     assert.deepEqual(
-      CLOCK_LEVELS.map((level) => [level.id, level.label, level.barLabel]),
+      levelOptions("pl", CLOCK_LEVELS).map((level) => [level.id, level.label, level.barLabel]),
       [1, 2, 3, 4, 5].map((n) => [`poziom${n}`, `Poziom ${n}`, String(n)]),
     );
     assert.equal(DEFAULT_CLOCK_LEVEL_ID, "poziom1");
@@ -25,10 +27,11 @@ void describe("CLOCK_LEVELS", () => {
 
   void test("descriptions from the PRD, with no age", () => {
     assert.deepEqual(
-      CLOCK_LEVELS.map((level) => level.description),
+      levelOptions("pl", CLOCK_LEVELS).map((level) => level.description),
       ["pełne godziny", "pełne godziny i wpół do", "kwadranse", "co 5 minut", "co minutę"],
     );
-    for (const level of CLOCK_LEVELS) assert.ok(!/lat|rok/.test(level.description), level.description);
+    for (const level of levelOptions("pl", CLOCK_LEVELS))
+      assert.ok(!/lat|rok/.test(level.description), level.description);
   });
 
   void test("minutes, fresh minutes and minute ticks of every level", () => {
@@ -69,7 +72,13 @@ void describe("CLOCK_LEVELS", () => {
 void describe("CLOCK_MODES", () => {
   void test("three modes, default Odczytaj, with the PRD's dials, instructions and descriptions", () => {
     assert.deepEqual(
-      CLOCK_MODES.map((mode) => [mode.id, mode.label, mode.dials, mode.instruction, mode.description]),
+      CLOCK_MODES.map((mode) => [
+        mode.id,
+        t("pl", mode.labelKey),
+        mode.dials,
+        mode.instruction,
+        t("pl", mode.descriptionKey),
+      ]),
       [
         ["odczytaj", "Odczytaj", 6, "Która godzina? Wpisz pod zegarem.", "dziecko wpisuje godzinę"],
         ["dorysuj", "Dorysuj", 6, "Dorysuj wskazówki: krótką i długą.", "dziecko rysuje wskazówki"],

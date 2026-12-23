@@ -1,3 +1,5 @@
+import type { LanguageId } from "../../i18n/languages.ts";
+import { t, type PlainMessageKey } from "../../i18n/t.ts";
 import { inAnyWindow, type DateWindow } from "../date-window.ts";
 
 /** The Christmas characters are offered on the pick list from 1 December to 6 January, like the category of S-38. */
@@ -27,13 +29,13 @@ const FATHERS_DAY_WINDOW: DateWindow = { from: { month: 6, day: 9 }, to: { month
 const SCHOOL_START_WINDOW: DateWindow = { from: { month: 8, day: 15 }, to: { month: 9, day: 7 } }; // 1 Sep
 const HALLOWEEN_WINDOW: DateWindow = { from: { month: 10, day: 17 }, to: { month: 11, day: 1 } }; // 31 Oct
 
-const noneChoice = { id: "none", label: "Brak", src: null } as const;
+const noneChoice = { id: "none", labelKey: "character.none", src: null } as const;
 
 export const CHARACTER_CHOICES = [
   noneChoice,
   {
     id: "balwanek",
-    label: "Bałwanek",
+    labelKey: "character.balwanek",
     src: "/characters/balwanek.webp",
     contentLeft: 298 / 1024,
     contentRight: 296 / 1024,
@@ -41,7 +43,7 @@ export const CHARACTER_CHOICES = [
   },
   {
     id: "mikolaj",
-    label: "Mikołaj",
+    labelKey: "character.mikolaj",
     src: "/characters/mikolaj.webp",
     contentLeft: 376 / 1024,
     contentRight: 376 / 1024,
@@ -49,7 +51,7 @@ export const CHARACTER_CHOICES = [
   },
   {
     id: "renifer",
-    label: "Renifer",
+    labelKey: "character.renifer",
     src: "/characters/renifer.webp",
     contentLeft: 258 / 1024,
     contentRight: 258 / 1024,
@@ -57,7 +59,7 @@ export const CHARACTER_CHOICES = [
   },
   {
     id: "pingwin",
-    label: "Pingwin",
+    labelKey: "character.pingwin",
     src: "/characters/pingwin.webp",
     contentLeft: 298 / 1024,
     contentRight: 298 / 1024,
@@ -65,7 +67,7 @@ export const CHARACTER_CHOICES = [
   },
   {
     id: "niedzwiedz-polarny",
-    label: "Niedźwiedź polarny",
+    labelKey: "character.niedzwiedz-polarny",
     src: "/characters/niedzwiedz-polarny.webp",
     contentLeft: 202 / 1024,
     contentRight: 202 / 1024,
@@ -73,7 +75,7 @@ export const CHARACTER_CHOICES = [
   },
   {
     id: "bocian",
-    label: "Bocian",
+    labelKey: "character.bocian",
     src: "/characters/bocian.webp",
     contentLeft: 274 / 1024,
     contentRight: 274 / 1024,
@@ -81,7 +83,7 @@ export const CHARACTER_CHOICES = [
   },
   {
     id: "motyl",
-    label: "Motyl",
+    labelKey: "character.motyl",
     src: "/characters/motyl.webp",
     contentLeft: 162 / 1024,
     contentRight: 160 / 1024,
@@ -89,7 +91,7 @@ export const CHARACTER_CHOICES = [
   },
   {
     id: "pszczolka",
-    label: "Pszczółka",
+    labelKey: "character.pszczolka",
     src: "/characters/pszczolka.webp",
     contentLeft: 158 / 1024,
     contentRight: 158 / 1024,
@@ -97,7 +99,7 @@ export const CHARACTER_CHOICES = [
   },
   {
     id: "biedronka",
-    label: "Biedronka",
+    labelKey: "character.biedronka",
     src: "/characters/biedronka.webp",
     contentLeft: 170 / 1024,
     contentRight: 170 / 1024,
@@ -105,7 +107,7 @@ export const CHARACTER_CHOICES = [
   },
   {
     id: "krab",
-    label: "Krab",
+    labelKey: "character.krab",
     src: "/characters/krab.webp",
     contentLeft: 136 / 1024,
     contentRight: 136 / 1024,
@@ -113,7 +115,7 @@ export const CHARACTER_CHOICES = [
   },
   {
     id: "jez",
-    label: "Jeż",
+    labelKey: "character.jez",
     src: "/characters/jez.webp",
     contentLeft: 138 / 1024,
     contentRight: 138 / 1024,
@@ -121,7 +123,7 @@ export const CHARACTER_CHOICES = [
   },
   {
     id: "lis",
-    label: "Lis",
+    labelKey: "character.lis",
     src: "/characters/lis.webp",
     contentLeft: 172 / 1024,
     contentRight: 172 / 1024,
@@ -129,7 +131,7 @@ export const CHARACTER_CHOICES = [
   },
   {
     id: "wiewiorka",
-    label: "Wiewiórka",
+    labelKey: "character.wiewiorka",
     src: "/characters/wiewiorka.webp",
     contentLeft: 192 / 1024,
     contentRight: 192 / 1024,
@@ -137,7 +139,7 @@ export const CHARACTER_CHOICES = [
   },
   {
     id: "babcia",
-    label: "Babcia",
+    labelKey: "character.babcia",
     src: "/characters/babcia.webp",
     contentLeft: 370 / 1024,
     contentRight: 368 / 1024,
@@ -145,7 +147,7 @@ export const CHARACTER_CHOICES = [
   },
   {
     id: "dziadek",
-    label: "Dziadek",
+    labelKey: "character.dziadek",
     src: "/characters/dziadek.webp",
     contentLeft: 356 / 1024,
     contentRight: 356 / 1024,
@@ -153,7 +155,7 @@ export const CHARACTER_CHOICES = [
   },
   {
     id: "mis",
-    label: "Miś",
+    labelKey: "character.mis",
     src: "/characters/mis.webp",
     contentLeft: 272 / 1024,
     contentRight: 270 / 1024,
@@ -161,7 +163,7 @@ export const CHARACTER_CHOICES = [
   },
   {
     id: "amorek",
-    label: "Amorek",
+    labelKey: "character.amorek",
     src: "/characters/amorek.webp",
     contentLeft: 292 / 1024,
     contentRight: 290 / 1024,
@@ -169,7 +171,7 @@ export const CHARACTER_CHOICES = [
   },
   {
     id: "zajaczek",
-    label: "Zajączek",
+    labelKey: "character.zajaczek",
     src: "/characters/zajaczek.webp",
     contentLeft: 294 / 1024,
     contentRight: 294 / 1024,
@@ -177,7 +179,7 @@ export const CHARACTER_CHOICES = [
   },
   {
     id: "kurczaczek",
-    label: "Kurczaczek",
+    labelKey: "character.kurczaczek",
     src: "/characters/kurczaczek.webp",
     contentLeft: 244 / 1024,
     contentRight: 244 / 1024,
@@ -185,7 +187,7 @@ export const CHARACTER_CHOICES = [
   },
   {
     id: "mama",
-    label: "Mama",
+    labelKey: "character.mama",
     src: "/characters/mama.webp",
     contentLeft: 346 / 1024,
     contentRight: 344 / 1024,
@@ -193,7 +195,7 @@ export const CHARACTER_CHOICES = [
   },
   {
     id: "mis-z-balonem",
-    label: "Miś z balonem",
+    labelKey: "character.mis-z-balonem",
     src: "/characters/mis-z-balonem.webp",
     contentLeft: 302 / 1024,
     contentRight: 300 / 1024,
@@ -201,7 +203,7 @@ export const CHARACTER_CHOICES = [
   },
   {
     id: "tata",
-    label: "Tata",
+    labelKey: "character.tata",
     src: "/characters/tata.webp",
     contentLeft: 368 / 1024,
     contentRight: 366 / 1024,
@@ -209,7 +211,7 @@ export const CHARACTER_CHOICES = [
   },
   {
     id: "sowa",
-    label: "Sowa",
+    labelKey: "character.sowa",
     src: "/characters/sowa.webp",
     contentLeft: 292 / 1024,
     contentRight: 290 / 1024,
@@ -217,7 +219,7 @@ export const CHARACTER_CHOICES = [
   },
   {
     id: "dziecko",
-    label: "Dziecko z plecakiem",
+    labelKey: "character.dziecko",
     src: "/characters/dziecko.webp",
     contentLeft: 358 / 1024,
     contentRight: 356 / 1024,
@@ -225,7 +227,7 @@ export const CHARACTER_CHOICES = [
   },
   {
     id: "dziewczynka",
-    label: "Dziewczynka z plecakiem",
+    labelKey: "character.dziewczynka",
     src: "/characters/dziewczynka.webp",
     contentLeft: 336 / 1024,
     contentRight: 334 / 1024,
@@ -233,7 +235,7 @@ export const CHARACTER_CHOICES = [
   },
   {
     id: "duszek",
-    label: "Duszek",
+    labelKey: "character.duszek",
     src: "/characters/duszek.webp",
     contentLeft: 246 / 1024,
     contentRight: 244 / 1024,
@@ -241,7 +243,7 @@ export const CHARACTER_CHOICES = [
   },
   {
     id: "nietoperz",
-    label: "Nietoperz",
+    labelKey: "character.nietoperz",
     src: "/characters/nietoperz.webp",
     contentLeft: 140 / 1024,
     contentRight: 140 / 1024,
@@ -249,7 +251,7 @@ export const CHARACTER_CHOICES = [
   },
   {
     id: "pajak",
-    label: "Pająk na nitce",
+    labelKey: "character.pajak",
     src: "/characters/pajak.webp",
     contentLeft: 288 / 1024,
     contentRight: 288 / 1024,
@@ -257,51 +259,81 @@ export const CHARACTER_CHOICES = [
   },
   {
     id: "dinozaur",
-    label: "Dinozaur",
+    labelKey: "character.dinozaur",
     src: "/characters/dinozaur.webp",
     contentLeft: 191 / 1024,
     contentRight: 212 / 1024,
   },
   {
     id: "jednorozec",
-    label: "Jednorożec",
+    labelKey: "character.jednorozec",
     src: "/characters/jednorozec.webp",
     contentLeft: 192 / 1024,
     contentRight: 192 / 1024,
   },
-  { id: "kot", label: "Kot", src: "/characters/kot.webp", contentLeft: 208 / 1024, contentRight: 208 / 1024 },
-  { id: "pies", label: "Pies", src: "/characters/pies.webp", contentLeft: 192 / 1024, contentRight: 192 / 1024 },
+  {
+    id: "kot",
+    labelKey: "character.kot",
+    src: "/characters/kot.webp",
+    contentLeft: 208 / 1024,
+    contentRight: 208 / 1024,
+  },
+  {
+    id: "pies",
+    labelKey: "character.pies",
+    src: "/characters/pies.webp",
+    contentLeft: 192 / 1024,
+    contentRight: 192 / 1024,
+  },
   {
     id: "rakieta",
-    label: "Rakieta",
+    labelKey: "character.rakieta",
     src: "/characters/rakieta.webp",
     contentLeft: 333 / 1024,
     contentRight: 332 / 1024,
   },
-  { id: "robot", label: "Robot", src: "/characters/robot.webp", contentLeft: 307 / 1024, contentRight: 307 / 1024 },
+  {
+    id: "robot",
+    labelKey: "character.robot",
+    src: "/characters/robot.webp",
+    contentLeft: 307 / 1024,
+    contentRight: 307 / 1024,
+  },
   {
     id: "samochodzik",
-    label: "Samochodzik",
+    labelKey: "character.samochodzik",
     src: "/characters/samochodzik.webp",
     contentLeft: 213 / 1024,
     contentRight: 189 / 1024,
   },
-  { id: "smok", label: "Smok", src: "/characters/smok.webp", contentLeft: 192 / 1024, contentRight: 192 / 1024 },
+  {
+    id: "smok",
+    labelKey: "character.smok",
+    src: "/characters/smok.webp",
+    contentLeft: 192 / 1024,
+    contentRight: 192 / 1024,
+  },
   {
     id: "strazak",
-    label: "Strażak",
+    labelKey: "character.strazak",
     src: "/characters/strazak.webp",
     contentLeft: 322 / 1024,
     contentRight: 321 / 1024,
   },
   {
     id: "syrenka",
-    label: "Syrenka",
+    labelKey: "character.syrenka",
     src: "/characters/syrenka.webp",
     contentLeft: 366 / 1024,
     contentRight: 366 / 1024,
   },
-  { id: "wrozka", label: "Wróżka", src: "/characters/wrozka.webp", contentLeft: 266 / 1024, contentRight: 266 / 1024 },
+  {
+    id: "wrozka",
+    labelKey: "character.wrozka",
+    src: "/characters/wrozka.webp",
+    contentLeft: 266 / 1024,
+    contentRight: 266 / 1024,
+  },
 ] as const;
 
 /** Empty margin before the first opaque pixel, as a fraction of the square file. Own images have none. */
@@ -366,9 +398,14 @@ export type CharacterChoice = (typeof CHARACTER_CHOICES)[number]["id"];
 /** A parent photo. It is allowed on a profile and in last-used, and it is not a catalog file. */
 export const OWN_IMAGE_ID = "wlasne" as const;
 
-export const OWN_IMAGE_LABEL = "Własny obrazek";
+export const OWN_IMAGE_LABEL_KEY = "character.wlasne" satisfies PlainMessageKey;
 
 export type SheetCharacterId = CharacterChoice | typeof OWN_IMAGE_ID;
+
+/** The name of a character in the lists, on the bar and for a screen reader. */
+export function characterName(language: LanguageId, id: SheetCharacterId): string {
+  return t(language, id === OWN_IMAGE_ID ? OWN_IMAGE_LABEL_KEY : characterRow(id).labelKey);
+}
 
 export const ALLOWED_CHARACTER_IDS: readonly string[] = [...CHARACTER_CHOICES.map((option) => option.id), OWN_IMAGE_ID];
 

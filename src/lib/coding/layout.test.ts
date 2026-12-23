@@ -7,6 +7,8 @@ import { generateCodingCard } from "./generate.ts";
 import { layoutCodingSheet, type CodingRect } from "./layout.ts";
 import { CODING_LEVELS, CODING_MODES, codingInstruction } from "./levels.ts";
 import { CODING_SHEET } from "./sheet.ts";
+import { t } from "../../i18n/t.ts";
+import { levelLabel } from "../level-text.ts";
 
 const EPSILON = 1e-6;
 const SHEET = CODING_SHEET;
@@ -57,7 +59,7 @@ void describe("layoutCodingSheet", () => {
         ["with a character", WITH_CHARACTER],
         ["without a character (Start circle)", WITHOUT_CHARACTER],
       ] as const) {
-        void test(`${level.label} ${mode.label} ${name} fits the 10 mm margin`, () => {
+        void test(`${levelLabel("pl", level.name)} ${t("pl", mode.labelKey)} ${name} fits the 10 mm margin`, () => {
           for (const seed of [1, 2, 3, 4, 5, 6]) {
             const card = generateCodingCard(mulberry32(seed), null, level, mode);
             assert.ok(card);
@@ -80,7 +82,7 @@ void describe("layoutCodingSheet", () => {
       }
     }
 
-    void test(`${level.label}: answer boxes do not overlap and Zapisz example boxes are the first ${level.exampleCells}`, () => {
+    void test(`${levelLabel("pl", level.name)}: answer boxes do not overlap and Zapisz example boxes are the first ${level.exampleCells}`, () => {
       for (const mode of CODING_MODES) {
         const card: CodingCard | null = generateCodingCard(mulberry32(7), null, level, mode);
         assert.ok(card);

@@ -1,5 +1,7 @@
 import { Shuffle } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { useLanguage } from "@/hooks/useLanguage";
+import { t } from "@/i18n/t";
 import { cn } from "@/lib/utils";
 
 // Button's default size adds has-[>svg]:px-3; the has-[>svg] entries replace it so the icon keeps the full padding.
@@ -18,6 +20,7 @@ export function GenerateButton({
   disabled: boolean;
   className?: string;
 }) {
+  const language = useLanguage();
   return (
     <Button
       type="button"
@@ -27,7 +30,7 @@ export function GenerateButton({
       className={cn(ACTION_BUTTON_CLASS, className)}
     >
       <Shuffle aria-hidden />
-      Generuj
+      {t(language, "cardPage.generate")}
     </Button>
   );
 }

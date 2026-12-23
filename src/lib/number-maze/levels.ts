@@ -1,14 +1,10 @@
+import type { LevelTextSource } from "../level-text.ts";
+
 /** The levels of the "Labirynt liczbowy" card. Numbers, no age (decision 2026-11-20). */
 export type NumberMazeLevelId = "poziom1" | "poziom2" | "poziom3" | "poziom4" | "poziom5" | "poziom6";
 
-export interface NumberMazeLevel {
+export interface NumberMazeLevel extends LevelTextSource {
   id: NumberMazeLevelId;
-  /** Name in the level list. */
-  label: string;
-  /** Text after "Poziom:" on the bar. */
-  barLabel: string;
-  /** Half a sentence about what changes. */
-  description: string;
   /** Grid size: columns across, rows down. */
   cols: number;
   rows: number;
@@ -38,9 +34,8 @@ const BY_ONE_SCREEN = "Prowadź palcem po liczbach: jeden, dwa, trzy i dalej, od
 export const NUMBER_MAZE_LEVELS: readonly NumberMazeLevel[] = [
   {
     id: "poziom1",
-    label: "Poziom 1",
-    barLabel: "1",
-    description: "liczby do 15, duża kratka",
+    name: 1,
+    descriptionKey: "levels.liczby.poziom1",
     cols: 5,
     rows: 5,
     first: 1,
@@ -52,9 +47,8 @@ export const NUMBER_MAZE_LEVELS: readonly NumberMazeLevel[] = [
   },
   {
     id: "poziom2",
-    label: "Poziom 2",
-    barLabel: "2",
-    description: "liczby do 20",
+    name: 2,
+    descriptionKey: "levels.liczby.poziom2",
     cols: 5,
     rows: 6,
     first: 1,
@@ -66,9 +60,8 @@ export const NUMBER_MAZE_LEVELS: readonly NumberMazeLevel[] = [
   },
   {
     id: "poziom3",
-    label: "Poziom 3",
-    barLabel: "3",
-    description: "liczby do 30",
+    name: 3,
+    descriptionKey: "levels.liczby.poziom3",
     cols: 6,
     rows: 7,
     first: 1,
@@ -80,9 +73,8 @@ export const NUMBER_MAZE_LEVELS: readonly NumberMazeLevel[] = [
   },
   {
     id: "poziom4",
-    label: "Poziom 4",
-    barLabel: "4",
-    description: "liczby do 50, mniejsza kratka",
+    name: 4,
+    descriptionKey: "levels.liczby.poziom4",
     cols: 8,
     rows: 9,
     first: 1,
@@ -94,9 +86,8 @@ export const NUMBER_MAZE_LEVELS: readonly NumberMazeLevel[] = [
   },
   {
     id: "poziom5",
-    label: "Poziom 5",
-    barLabel: "5",
-    description: "liczenie co 2 do 60",
+    name: 5,
+    descriptionKey: "levels.liczby.poziom5",
     cols: 6,
     rows: 7,
     first: 2,
@@ -108,9 +99,8 @@ export const NUMBER_MAZE_LEVELS: readonly NumberMazeLevel[] = [
   },
   {
     id: "poziom6",
-    label: "Poziom 6",
-    barLabel: "6",
-    description: "liczenie co 5 do 200",
+    name: 6,
+    descriptionKey: "levels.liczby.poziom6",
     cols: 7,
     rows: 8,
     first: 5,

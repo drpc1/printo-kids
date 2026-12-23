@@ -6,7 +6,9 @@ import { NumberMazePlay } from "@/components/NumberMazePlay";
 import { NumberMazeSheet } from "@/components/NumberMazeSheet";
 import { useCardPage } from "@/hooks/useCardPage";
 import { useCardSettings } from "@/hooks/useCardSettings";
+import { useLanguage } from "@/hooks/useLanguage";
 import type { NumberMazeSettings } from "@/lib/card-settings";
+import { levelLabel, levelOption, levelOptions } from "@/lib/level-text";
 import type { NumberMazeCard } from "@/lib/number-maze/card";
 import { numberMazeEngine, numberMazeSpec } from "@/lib/number-maze/engine";
 import { NUMBER_MAZE_LEVELS, numberMazeLevelById, type NumberMazeLevelId } from "@/lib/number-maze/levels";
@@ -28,6 +30,7 @@ import {
  * rozwiązanie": the path is never on the sheet. "Rozwiąż na ekranie" opens the game view on the card shown (PRD US-51).
  */
 export default function NumberMazeGenerator() {
+  const language = useLanguage();
   const { visit, bar, favorite } = useCardPage();
   const { profiles, activeId, ask, waitingForChild } = visit;
   const [levelOpen, setLevelOpen] = useState(false);
@@ -67,8 +70,8 @@ export default function NumberMazeGenerator() {
   );
   const levelControl = (
     <LevelChoice
-      level={numberMazeLevelById(levelId)}
-      levels={NUMBER_MAZE_LEVELS}
+      level={levelOption(language, numberMazeLevelById(levelId))}
+      levels={levelOptions(language, NUMBER_MAZE_LEVELS)}
       open={levelOpen}
       onOpenChange={setLevelOpen}
       onSelect={handleLevelSelect}
@@ -92,7 +95,9 @@ export default function NumberMazeGenerator() {
         failedText={
           view.failure === null
             ? undefined
-            : failureReason(view.failure, { levelLabel: numberMazeLevelById(levelId).label })
+            : failureReason(language, view.failure, {
+                levelLabel: levelLabel(language, numberMazeLevelById(levelId).name),
+              })
         }
         onGenerate={handleGenerate}
         printDisabled={view.kind !== "showing"}

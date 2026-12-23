@@ -3,6 +3,8 @@ import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { LevelRow, levelRowClass } from "@/components/LevelRow";
 import { DIALOG_ROW_CLASS } from "@/components/ProfileCorner";
+import { useLanguage } from "@/hooks/useLanguage";
+import { t } from "@/i18n/t";
 import { cn } from "@/lib/utils";
 
 /**
@@ -28,6 +30,7 @@ export function SudokuChoice<Id extends string | number>({
   onSelect: (id: Id) => void;
   disabled?: boolean;
 }) {
+  const language = useLanguage();
   const selected = options.find((option) => option.id === value) ?? options[0];
 
   return (
@@ -37,7 +40,7 @@ export function SudokuChoice<Id extends string | number>({
           type="button"
           variant="ghost"
           disabled={disabled}
-          aria-label={`${label}: ${selected.barLabel ?? selected.label}`}
+          aria-label={t(language, "bar.choiceName", { label, value: selected.barLabel ?? selected.label })}
           className={cn("text-muted-foreground hover:text-foreground h-auto gap-1.5 px-2 py-1 text-base font-normal")}
         >
           <span>{label}:</span>
@@ -45,7 +48,7 @@ export function SudokuChoice<Id extends string | number>({
           <ChevronDown className={cn("size-4")} aria-hidden />
         </Button>
       </DialogTrigger>
-      <DialogContent className={cn("max-h-[calc(100dvh-2rem)] print:hidden")}>
+      <DialogContent className={cn("max-h-[calc(100dvh-2rem)] print:hidden")} closeLabel={t(language, "dialog.close")}>
         <DialogTitle className={cn("sr-only")}>{dialogTitle}</DialogTitle>
         <div className={cn("flex flex-col gap-2")}>
           {options.map((option) => (

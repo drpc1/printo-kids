@@ -4,6 +4,8 @@ import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { CharacterChoiceRows, DIALOG_ROW_CLASS } from "@/components/ProfileCorner";
 import type { FavoriteOffer } from "@/hooks/useFavoriteCharacter";
+import { useLanguage } from "@/hooks/useLanguage";
+import { t } from "@/i18n/t";
 import type { SheetCharacterId } from "@/lib/sheet/character";
 import { cn } from "@/lib/utils";
 
@@ -30,6 +32,7 @@ export function CharacterChoiceControl({
   /** With an active profile and a character other than its favorite: the footer that saves it as the favorite. */
   favorite?: FavoriteOffer | null;
 }) {
+  const language = useLanguage();
   const [saveFailed, setSaveFailed] = useState(false);
   const noteId = useId();
 
@@ -55,18 +58,18 @@ export function CharacterChoiceControl({
         <Button
           type="button"
           variant="ghost"
-          aria-label={`Postać: ${label}`}
+          aria-label={t(language, "bar.choiceName", { label: t(language, "bar.character"), value: label })}
           disabled={disabled}
           className={cn("text-muted-foreground hover:text-foreground h-auto gap-1.5 px-2 py-1 text-base font-normal")}
         >
-          <span>Postać:</span>
+          <span>{t(language, "bar.character")}:</span>
           {thumbSrc !== null ? <img src={thumbSrc} alt="" width={24} height={24} className={cn("size-6")} /> : null}
           {label}
           <ChevronDown className={cn("size-4")} aria-hidden />
         </Button>
       </DialogTrigger>
-      <DialogContent className={cn("max-h-[calc(100dvh-2rem)] print:hidden")}>
-        <DialogTitle className={cn("sr-only")}>Wybierz postać</DialogTitle>
+      <DialogContent className={cn("max-h-[calc(100dvh-2rem)] print:hidden")} closeLabel={t(language, "dialog.close")}>
+        <DialogTitle className={cn("sr-only")}>{t(language, "bar.chooseCharacter")}</DialogTitle>
         <CharacterChoiceRows
           selected={character}
           onSelect={(id) => {
@@ -83,11 +86,11 @@ export function CharacterChoiceControl({
             className={cn("border-border bg-background sticky bottom-0 mt-2 flex flex-col gap-2 border-t pt-3 pb-1")}
           >
             <p id={noteId} className={cn("text-muted-foreground text-sm")}>
-              Tylko na tę kartę
+              {t(language, "bar.thisCardOnly")}
             </p>
             {saveFailed ? (
               <p role="alert" className={cn("text-destructive text-sm")}>
-                Nie udało się zapisać profilu
+                {t(language, "bar.saveProfileFailed")}
               </p>
             ) : null}
             <Button
@@ -97,7 +100,7 @@ export function CharacterChoiceControl({
               className={cn(DIALOG_ROW_CLASS, "min-h-11 w-full justify-center break-words whitespace-normal")}
               onClick={handleSetFavorite}
             >
-              {`Ustaw jako ulubioną ${favorite.name}`}
+              {t(language, "bar.setFavorite", { name: favorite.name })}
             </Button>
           </div>
         ) : null}

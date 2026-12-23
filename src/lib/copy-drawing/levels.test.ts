@@ -7,6 +7,7 @@ import {
   copyDrawingLevelById,
   type CopyDrawingLevelId,
 } from "./levels.ts";
+import { levelOptions } from "../level-text.ts";
 
 void describe("COPY_DRAWING_LEVELS", () => {
   void test("easy, middle and hard have the 8x12, 12x15 and 18x24 grids", () => {
@@ -31,7 +32,7 @@ void describe("COPY_DRAWING_LEVELS", () => {
   });
 
   void test("every level has a label, a bar label and a description without an age", () => {
-    for (const level of COPY_DRAWING_LEVELS) {
+    for (const level of levelOptions("pl", COPY_DRAWING_LEVELS)) {
       assert.ok(level.label.length > 0 && level.barLabel.length > 0 && level.description.length > 0);
       assert.ok(!level.description.includes("lat"), level.id);
     }

@@ -14,7 +14,7 @@ import { generateSymmetryCard, type SymmetryCard } from "./symmetry/generate.ts"
 import { SYMMETRY_LEVELS } from "./symmetry/levels.ts";
 import {
   OBJECT_CATEGORIES,
-  OBJECT_CATEGORY_CHOICES,
+  objectCategoryChoices,
   objectCategoryChoicesOn,
   objectCategorySeparatorAfterOn,
   symmetryTemplatesFor,
@@ -23,6 +23,7 @@ import {
 } from "./symmetry/templates.ts";
 
 const DRAWS = 40;
+const OBJECT_CATEGORY_CHOICES = objectCategoryChoices("pl");
 const CATEGORIES = OBJECT_CATEGORIES.map((category) => category.id);
 
 /** The template id inside a card key: symmetry "level:template:...", nonogram "size:template:...". */
@@ -52,6 +53,27 @@ function drawn<Card>(card: Card | null): Card {
 }
 
 void describe("category choices", () => {
+  void test("in English the list is sorted by the English names, windowed categories still first", () => {
+    assert.deepEqual(
+      objectCategoryChoices("en").map((choice) => choice.label),
+      [
+        "All",
+        "Christmas",
+        "Spring",
+        "Summer",
+        "Winter",
+        "Animals",
+        "Food",
+        "Houses and buildings",
+        "Nature",
+        "Shapes",
+        "Space and machines",
+      ],
+    );
+    assert.equal(objectCategorySeparatorAfterOn("en", new Date(2027, 0, 3)), "zima");
+    assert.equal(objectCategorySeparatorAfterOn("en", new Date(2027, 2, 3)), "wiosna");
+  });
+
   void test("the full list has Wszystkie first, then the categories with a window, then the others, alphabetically, each once", () => {
     assert.equal(OBJECT_CATEGORY_CHOICES[0].id, "wszystkie");
     assert.deepEqual(
@@ -93,10 +115,10 @@ void describe("category choices", () => {
       new Date(2027, 6, 10),
     ];
     for (const day of inside) {
-      assert.equal(objectCategoryChoicesOn(day)[1].id, "boze-narodzenie", day.toDateString());
+      assert.equal(objectCategoryChoicesOn("pl", day)[1].id, "boze-narodzenie", day.toDateString());
     }
     for (const day of outside) {
-      const ids = objectCategoryChoicesOn(day).map((choice) => choice.id);
+      const ids = objectCategoryChoicesOn("pl", day).map((choice) => choice.id);
       assert.ok(!ids.includes("boze-narodzenie"), day.toDateString());
       assert.equal(ids[0], "wszystkie");
     }
@@ -112,11 +134,11 @@ void describe("category choices", () => {
     ];
     const outside = [new Date(2026, 10, 30, 23, 59), new Date(2027, 2, 1), new Date(2028, 2, 1), new Date(2027, 6, 10)];
     for (const day of inside) {
-      const ids = objectCategoryChoicesOn(day).map((choice) => choice.id);
+      const ids = objectCategoryChoicesOn("pl", day).map((choice) => choice.id);
       assert.ok(ids.includes("zima"), day.toDateString());
     }
     for (const day of outside) {
-      const ids = objectCategoryChoicesOn(day).map((choice) => choice.id);
+      const ids = objectCategoryChoicesOn("pl", day).map((choice) => choice.id);
       assert.ok(!ids.includes("zima"), day.toDateString());
     }
   });
@@ -131,14 +153,14 @@ void describe("category choices", () => {
     ];
     for (const day of inside) {
       assert.ok(
-        objectCategoryChoicesOn(day).some((choice) => choice.id === "wiosna"),
+        objectCategoryChoicesOn("pl", day).some((choice) => choice.id === "wiosna"),
         day.toDateString(),
       );
     }
     for (const day of outside) {
-      assert.ok(!objectCategoryChoicesOn(day).some((choice) => choice.id === "wiosna"), day.toDateString());
+      assert.ok(!objectCategoryChoicesOn("pl", day).some((choice) => choice.id === "wiosna"), day.toDateString());
     }
-    assert.equal(objectCategorySeparatorAfterOn(new Date(2027, 3, 10)), "wiosna");
+    assert.equal(objectCategorySeparatorAfterOn("pl", new Date(2027, 3, 10)), "wiosna");
   });
 
   void test("Lato is on the bar from 1 June to 31 August, both ends included, and a remembered one reads as Wszystkie outside", () => {
@@ -151,31 +173,31 @@ void describe("category choices", () => {
     ];
     for (const day of inside) {
       assert.ok(
-        objectCategoryChoicesOn(day).some((choice) => choice.id === "lato"),
+        objectCategoryChoicesOn("pl", day).some((choice) => choice.id === "lato"),
         day.toDateString(),
       );
       assert.equal(visibleCategoryOn("lato", day), "lato", day.toDateString());
     }
     for (const day of outside) {
-      assert.ok(!objectCategoryChoicesOn(day).some((choice) => choice.id === "lato"), day.toDateString());
+      assert.ok(!objectCategoryChoicesOn("pl", day).some((choice) => choice.id === "lato"), day.toDateString());
       assert.equal(visibleCategoryOn("lato", day), "wszystkie", day.toDateString());
     }
-    assert.equal(objectCategoryChoicesOn(new Date(2027, 6, 10))[1].id, "lato");
-    assert.equal(objectCategorySeparatorAfterOn(new Date(2027, 6, 10)), "lato");
+    assert.equal(objectCategoryChoicesOn("pl", new Date(2027, 6, 10))[1].id, "lato");
+    assert.equal(objectCategorySeparatorAfterOn("pl", new Date(2027, 6, 10)), "lato");
   });
 
   void test("the line goes under the last seasonal category on the bar and nowhere outside the windows", () => {
-    assert.equal(objectCategorySeparatorAfterOn(new Date(2026, 10, 20)), null);
-    assert.equal(objectCategorySeparatorAfterOn(new Date(2027, 0, 3)), "zima");
-    assert.equal(objectCategorySeparatorAfterOn(new Date(2026, 11, 10)), "zima");
-    assert.equal(objectCategorySeparatorAfterOn(new Date(2027, 1, 10)), "zima");
-    assert.equal(objectCategorySeparatorAfterOn(new Date(2026, 6, 10)), "lato");
-    assert.equal(objectCategorySeparatorAfterOn(new Date(2026, 8, 10)), null);
+    assert.equal(objectCategorySeparatorAfterOn("pl", new Date(2026, 10, 20)), null);
+    assert.equal(objectCategorySeparatorAfterOn("pl", new Date(2027, 0, 3)), "zima");
+    assert.equal(objectCategorySeparatorAfterOn("pl", new Date(2026, 11, 10)), "zima");
+    assert.equal(objectCategorySeparatorAfterOn("pl", new Date(2027, 1, 10)), "zima");
+    assert.equal(objectCategorySeparatorAfterOn("pl", new Date(2026, 6, 10)), "lato");
+    assert.equal(objectCategorySeparatorAfterOn("pl", new Date(2026, 8, 10)), null);
   });
 
   void test("the bar lists both seasonal categories in December, only Zima in February and neither in summer", () => {
     const seasonal = (day: Date): string[] =>
-      objectCategoryChoicesOn(day)
+      objectCategoryChoicesOn("pl", day)
         .map((choice) => choice.id)
         .filter((id) => id === "boze-narodzenie" || id === "zima");
     const fixed = OBJECT_CATEGORY_CHOICES.length - 5;
@@ -183,16 +205,16 @@ void describe("category choices", () => {
     assert.deepEqual(seasonal(new Date(2026, 10, 20)), []);
     assert.deepEqual(seasonal(new Date(2026, 11, 10)), ["boze-narodzenie", "zima"]);
     assert.deepEqual(
-      objectCategoryChoicesOn(new Date(2026, 11, 10))
+      objectCategoryChoicesOn("pl", new Date(2026, 11, 10))
         .slice(0, 3)
         .map((choice) => choice.id),
       ["wszystkie", "boze-narodzenie", "zima"],
     );
     assert.deepEqual(seasonal(new Date(2027, 1, 10)), ["zima"]);
-    assert.equal(objectCategoryChoicesOn(new Date(2027, 1, 10))[1].id, "zima");
+    assert.equal(objectCategoryChoicesOn("pl", new Date(2027, 1, 10))[1].id, "zima");
     assert.deepEqual(seasonal(new Date(2027, 6, 10)), []);
-    assert.equal(objectCategoryChoicesOn(new Date(2027, 6, 10)).length, fixed + 2);
-    assert.equal(objectCategoryChoicesOn(new Date(2027, 8, 10)).length, fixed + 1);
+    assert.equal(objectCategoryChoicesOn("pl", new Date(2027, 6, 10)).length, fixed + 2);
+    assert.equal(objectCategoryChoicesOn("pl", new Date(2027, 8, 10)).length, fixed + 1);
   });
 
   void test("a remembered category reads as Wszystkie only when its window does not include the day", () => {

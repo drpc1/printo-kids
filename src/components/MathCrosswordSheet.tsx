@@ -7,6 +7,8 @@ import { mathCrosswordPlainInstruction } from "@/lib/sheet/card-instructions";
 import { layoutPlainInstruction } from "@/lib/sheet/plain-instruction";
 import { instructionBoxHeight } from "@/lib/sheet/speech";
 import { cn } from "@/lib/utils";
+import { useLanguage } from "@/hooks/useLanguage";
+import { cardTitle } from "@/lib/cards";
 
 const TEXT_PROPS = {
   fontFamily: "ui-sans-serif, system-ui, sans-serif",
@@ -51,6 +53,7 @@ export function MathCrosswordSheet({
   characterId: string;
   characterSrc: string | null;
 }) {
+  const language = useLanguage();
   const sheet = MATH_CROSSWORD_SHEET;
   const plain = layoutPlainInstruction(mathCrosswordPlainInstruction());
   const instructionHeight = instructionBoxHeight(characterSrc !== null, plain.height);
@@ -65,7 +68,7 @@ export function MathCrosswordSheet({
       )}
       style={{ printColorAdjust: "exact", WebkitPrintColorAdjust: "exact" }}
       role="img"
-      aria-label="Krzyżówka matematyczna"
+      aria-label={cardTitle(language, "krzyzowka")}
       data-card-key={cardKey}
     >
       <rect width={layout.page.width} height={layout.page.height} fill="var(--card)" />

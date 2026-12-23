@@ -8,7 +8,10 @@ import { CardPage } from "@/components/CardPage";
 import { SettingToggle } from "@/components/SettingToggle";
 import { useCardPage } from "@/hooks/useCardPage";
 import { useCardSettings } from "@/hooks/useCardSettings";
+import { useLanguage } from "@/hooks/useLanguage";
+import { t } from "@/i18n/t";
 import type { DictationSettings } from "@/lib/card-settings";
+import { cardTitle } from "@/lib/cards";
 import { dictationEngine, dictationSpec } from "@/lib/dictation/engine";
 import type { DictationCard } from "@/lib/dictation/generate";
 import { dictationCellSize, layoutDictationSheet } from "@/lib/dictation/layout";
@@ -23,7 +26,8 @@ import {
   sheetView,
   type SheetState,
 } from "@/lib/sheet-state";
-import { OBJECT_CATEGORY_CHOICES } from "@/lib/symmetry/templates";
+import { levelLabel, levelOption, levelOptions } from "@/lib/level-text";
+import { objectCategoryName } from "@/lib/symmetry/templates";
 import { dictationPlainInstruction } from "@/lib/sheet/card-instructions";
 import { layoutPlainInstruction } from "@/lib/sheet/plain-instruction";
 import { instructionBoxHeight } from "@/lib/sheet/speech";
@@ -37,6 +41,7 @@ import { cn } from "@/lib/utils";
  * level or category change, and a profile switch that changed them, draws a new card for the new bar.
  */
 export default function DictationGenerator() {
+  const language = useLanguage();
   const { visit, bar, favorite } = useCardPage();
   const { profiles, activeId, ask, waitingForChild } = visit;
   const [levelOpen, setLevelOpen] = useState(false);
@@ -80,8 +85,8 @@ export default function DictationGenerator() {
   );
   const levelControl = (
     <LevelChoice
-      level={dictationLevelById(levelId)}
-      levels={DICTATION_LEVELS}
+      level={levelOption(language, dictationLevelById(levelId))}
+      levels={levelOptions(language, DICTATION_LEVELS)}
       open={levelOpen}
       onOpenChange={setLevelOpen}
       onSelect={(level) => {
@@ -103,7 +108,7 @@ export default function DictationGenerator() {
   );
   const solutionControl = (
     <SettingToggle
-      label="Pokaż rozwiązanie"
+      label={t(language, "cardPage.showSolution")}
       checked={showSolution}
       onCheckedChange={(next) => {
         setSolutionFor(next && card !== null ? card.key : null);
@@ -125,9 +130,9 @@ export default function DictationGenerator() {
       failedText={
         view.failure === null
           ? undefined
-          : failureReason(view.failure, {
-              levelLabel: dictationLevelById(levelId).label,
-              categoryLabel: OBJECT_CATEGORY_CHOICES.find((choice) => choice.id === categoryId)?.label,
+          : failureReason(language, view.failure, {
+              levelLabel: levelLabel(language, dictationLevelById(levelId).name),
+              categoryLabel: objectCategoryName(language, categoryId),
             })
       }
       onGenerate={handleGenerate}
@@ -173,6 +178,7 @@ function DictationSheet({
   characterId: string;
   characterSrc: string | null;
 }) {
+  const language = useLanguage();
   const level = dictationLevelById(card.levelId);
   const plain = layoutPlainInstruction(dictationPlainInstruction());
   const instructionHeight = instructionBoxHeight(characterSrc !== null, plain.height);
@@ -222,7 +228,7 @@ function DictationSheet({
       )}
       style={{ printColorAdjust: "exact", WebkitPrintColorAdjust: "exact" }}
       role="img"
-      aria-label="Dyktando graficzne"
+      aria-label={cardTitle(language, "dyktando")}
       data-card-key={card.key}
     >
       <rect width={sheet.page.width} height={sheet.page.height} fill="var(--card)" />

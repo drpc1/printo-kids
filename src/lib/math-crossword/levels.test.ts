@@ -6,11 +6,12 @@ import {
   MATH_CROSSWORD_LEVELS,
   mathCrosswordLevelById,
 } from "./levels.ts";
+import { levelOptions } from "../level-text.ts";
 
 void describe("MATH_CROSSWORD_LEVELS", () => {
   void test("seven numbered levels in the order of the PRD table, default Poziom 2", () => {
     assert.deepEqual(
-      MATH_CROSSWORD_LEVELS.map((level) => [level.id, level.label, level.barLabel]),
+      levelOptions("pl", MATH_CROSSWORD_LEVELS).map((level) => [level.id, level.label, level.barLabel]),
       [1, 2, 3, 4, 5, 6, 7].map((n) => [`poziom${n}`, `Poziom ${n}`, String(n)]),
     );
     assert.equal(DEFAULT_MATH_CROSSWORD_LEVEL_ID, "poziom2");
@@ -40,7 +41,7 @@ void describe("MATH_CROSSWORD_LEVELS", () => {
   });
 
   void test("descriptions name no age and the tolerance is one equation", () => {
-    for (const level of MATH_CROSSWORD_LEVELS) {
+    for (const level of levelOptions("pl", MATH_CROSSWORD_LEVELS)) {
       assert.ok(level.description.length > 0);
       assert.ok(!/lat|rok/.test(level.description), level.description);
     }

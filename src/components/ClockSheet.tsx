@@ -9,6 +9,8 @@ import { clockPlainInstruction } from "@/lib/sheet/card-instructions";
 import { layoutPlainInstruction } from "@/lib/sheet/plain-instruction";
 import { instructionBoxHeight } from "@/lib/sheet/speech";
 import { cn } from "@/lib/utils";
+import { useLanguage } from "@/hooks/useLanguage";
+import { cardTitle } from "@/lib/cards";
 
 function Box({ rect, stroke, radius }: { rect: ClockRect; stroke: number; radius?: number }) {
   return (
@@ -61,6 +63,7 @@ export function ClockSheet({
   characterId: string;
   characterSrc: string | null;
 }) {
+  const language = useLanguage();
   const sheet = CLOCK_SHEET;
   const level = clockLevelById(card.level);
   const mode = clockModeById(card.mode);
@@ -76,7 +79,7 @@ export function ClockSheet({
       )}
       style={{ printColorAdjust: "exact", WebkitPrintColorAdjust: "exact" }}
       role="img"
-      aria-label="Zegar"
+      aria-label={cardTitle(language, "zegar")}
       data-card-key={cardKey}
     >
       <rect width={layout.page.width} height={layout.page.height} fill="var(--card)" />

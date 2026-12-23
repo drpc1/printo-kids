@@ -1,12 +1,15 @@
+import type { LanguageId } from "../i18n/languages.ts";
+import { t } from "../i18n/t.ts";
 import type { CardKindId } from "./cards.ts";
 import { CLOCK_LEVELS } from "./clock/levels.ts";
 import { CODING_LEVELS } from "./coding/levels.ts";
 import { COPY_DRAWING_LEVELS } from "./copy-drawing/levels.ts";
 import { DICTATION_LEVELS } from "./dictation/levels.ts";
 import { LEVELS as MAZE_LEVELS } from "./maze/levels.ts";
+import { levelLabel, levelOption, type LevelOption, type LevelTextSource } from "./level-text.ts";
 import { MATH_CROSSWORD_LEVELS } from "./math-crossword/levels.ts";
 import { MONEY_CURRENCIES } from "./money/currencies.ts";
-import { moneyLevels } from "./money/levels.ts";
+import { moneyLevelOption, moneyLevels } from "./money/levels.ts";
 import { NONOGRAM_SIZES } from "./nonogram/sizes.ts";
 import { NUMBER_MAZE_LEVELS } from "./number-maze/levels.ts";
 import { ODD_ONE_OUT_LEVELS } from "./odd-one-out/levels.ts";
@@ -30,73 +33,70 @@ export interface CardLevelGroup {
   rows: readonly CardLevelRow[];
 }
 
-interface LevelSource {
-  label: string;
-  description: string;
-  typicalAge?: string;
+type LevelSource = LevelTextSource & { id: string };
+
+function rowOf({ label, description, typicalAge }: LevelOption<string>): CardLevelRow {
+  return { label, description, ...(typicalAge === undefined ? {} : { typicalAge }) };
 }
 
-function rowsOf(levels: readonly LevelSource[]): CardLevelRow[] {
-  return levels.map((level) => ({
-    label: level.label,
-    description: level.description,
-    ...(level.typicalAge === undefined ? {} : { typicalAge: level.typicalAge }),
-  }));
-}
-
-function single(levels: readonly LevelSource[]): readonly CardLevelGroup[] {
-  return [{ rows: rowsOf(levels) }];
+function single(levels: readonly LevelSource[]): (language: LanguageId) => readonly CardLevelGroup[] {
+  return (language) => [{ rows: levels.map((level) => rowOf(levelOption(language, level))) }];
 }
 
 /** Sudoku: one group per board size; 4×4 has one level (one blank in every row), 6×6 and 9×9 three. */
-function sudokuGroups(): readonly CardLevelGroup[] {
+function sudokuGroups(language: LanguageId): readonly CardLevelGroup[] {
   return SUDOKU_SIZES.map((size) => {
     if (size.id === 4) {
       return {
         heading: size.label,
-        rows: [{ label: "jeden poziom", description: "w każdym wierszu brakuje jednego pola" }],
+        rows: [
+          {
+            label: t(language, "levels.sudoku.single"),
+            description: t(language, "levels.sudoku.singleDescription"),
+          },
+        ],
       };
     }
     const boardSize = size.id;
     return {
       heading: size.label,
       rows: SUDOKU_LEVELS.map((level) => ({
-        label: level.label,
-        description: sudokuLevelDescription(boardSize, level.id),
+        label: levelLabel(language, level.name),
+        description: sudokuLevelDescription(language, boardSize, level.id),
       })),
     };
   });
 }
 
 /** Money: one group per currency, because the nominals and so the level descriptions differ by currency. */
-function moneyGroups(): readonly CardLevelGroup[] {
+function moneyGroups(language: LanguageId): readonly CardLevelGroup[] {
   return MONEY_CURRENCIES.map((currency) => ({
-    heading: currency.label.charAt(0).toUpperCase() + currency.label.slice(1),
-    rows: rowsOf(moneyLevels(currency.id)),
+    heading: t(language, currency.headingKey),
+    rows: moneyLevels(currency.id).map((level) => rowOf(moneyLevelOption(language, level))),
   }));
 }
 
 /** Level lists of every card kind. A `Record` over `CardKindId`, so a new card must add its entry here. */
-const LEVEL_GROUPS: Record<CardKindId, () => readonly CardLevelGroup[]> = {
-  cienie: () => single(SHADOWS_LEVELS),
-  dyktando: () => single(DICTATION_LEVELS),
-  kodowanie: () => single(CODING_LEVELS),
-  krzyzowka: () => single(MATH_CROSSWORD_LEVELS),
+const LEVEL_GROUPS: Record<CardKindId, (language: LanguageId) => readonly CardLevelGroup[]> = {
+  cienie: single(SHADOWS_LEVELS),
+  dyktando: single(DICTATION_LEVELS),
+  kodowanie: single(CODING_LEVELS),
+  krzyzowka: single(MATH_CROSSWORD_LEVELS),
   pieniadze: moneyGroups,
-  niepasuje: () => single(ODD_ONE_OUT_LEVELS),
-  labirynt: () => single(MAZE_LEVELS),
-  liczby: () => single(NUMBER_MAZE_LEVELS),
-  nonogram: () => single(NONOGRAM_SIZES),
-  odnajmniejszego: () => single(SIZE_ORDER_LEVELS),
-  sekwencje: () => single(SEQUENCE_LEVELS),
-  kopiuj: () => single(COPY_DRAWING_LEVELS),
+  niepasuje: single(ODD_ONE_OUT_LEVELS),
+  labirynt: single(MAZE_LEVELS),
+  liczby: single(NUMBER_MAZE_LEVELS),
+  nonogram: single(NONOGRAM_SIZES),
+  odnajmniejszego: single(SIZE_ORDER_LEVELS),
+  sekwencje: single(SEQUENCE_LEVELS),
+  kopiuj: single(COPY_DRAWING_LEVELS),
   sudoku: sudokuGroups,
-  symetria: () => single(SYMMETRY_LEVELS),
-  szlaczki: () => single(PATTERN_LINES_LEVELS),
-  zegar: () => single(CLOCK_LEVELS),
+  symetria: single(SYMMETRY_LEVELS),
+  szlaczki: single(PATTERN_LINES_LEVELS),
+  zegar: single(CLOCK_LEVELS),
 };
 
 /** The level rows of a card for the "Jak to działa" page, from the same data the level list on the bar uses (except the one-level sudoku 4×4 row, written here). */
-export function cardLevelGroups(id: CardKindId): readonly CardLevelGroup[] {
-  return LEVEL_GROUPS[id]();
+export function cardLevelGroups(language: LanguageId, id: CardKindId): readonly CardLevelGroup[] {
+  return LEVEL_GROUPS[id](language);
 }

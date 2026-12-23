@@ -7,6 +7,7 @@
 import { writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { levelLabel } from "../../../src/lib/level-text.ts";
 import { instructionBoxHeight } from "../../../src/lib/sheet/speech.ts";
 import { shadowPictureById } from "../../../src/lib/shadows/families.ts";
 import { generateShadowsCard } from "../../../src/lib/shadows/generate.ts";
@@ -64,7 +65,7 @@ for (const level of SHADOWS_LEVELS) {
       resolve(OUT, file),
       `<svg xmlns="http://www.w3.org/2000/svg" width="210mm" height="297mm" viewBox="0 0 ${w} ${h}"><rect width="${w}" height="${h}" fill="#fff"/>${parts.join("")}</svg>`,
     );
-    files.push({ file, title: `${level.label}${character ? "" : ", bez postaci"}` });
+    files.push({ file, title: `${levelLabel("pl", level.name)}${character ? "" : ", bez postaci"}` });
   }
 }
 

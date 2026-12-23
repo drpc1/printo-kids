@@ -1,16 +1,13 @@
 // Levels, modes and parts of the day of the "Zegar" card (S-41): one place shared by the generator, the sheet, the
 // thumbnail and the tests. The tables follow the PRD (US-33, US-34, Business Logic "Karta „Zegar”").
 
+import type { PlainMessageKey } from "../../i18n/t.ts";
+import type { LevelTextSource } from "../level-text.ts";
+
 export type ClockLevelId = "poziom1" | "poziom2" | "poziom3" | "poziom4" | "poziom5";
 
-export interface ClockLevel {
+export interface ClockLevel extends LevelTextSource {
   id: ClockLevelId;
-  /** Name in the level list. */
-  label: string;
-  /** Text after "Poziom:" on the bar. */
-  barLabel: string;
-  /** Half a sentence about what changes; it names no age. */
-  description: string;
   /** The minutes a dial of this level may show. */
   minutes: readonly number[];
   /**
@@ -30,45 +27,40 @@ const EVERY_FIVE: readonly number[] = EVERY_MINUTE.filter((minute) => minute % 5
 export const CLOCK_LEVELS: readonly ClockLevel[] = [
   {
     id: "poziom1",
-    label: "Poziom 1",
-    barLabel: "1",
-    description: "pełne godziny",
+    name: 1,
+    descriptionKey: "levels.zegar.poziom1",
     minutes: [0],
     freshMinutes: [],
     minuteTicks: false,
   },
   {
     id: "poziom2",
-    label: "Poziom 2",
-    barLabel: "2",
-    description: "pełne godziny i wpół do",
+    name: 2,
+    descriptionKey: "levels.zegar.poziom2",
     minutes: [0, 30],
     freshMinutes: [30],
     minuteTicks: false,
   },
   {
     id: "poziom3",
-    label: "Poziom 3",
-    barLabel: "3",
-    description: "kwadranse",
+    name: 3,
+    descriptionKey: "levels.zegar.poziom3",
     minutes: [0, 15, 30, 45],
     freshMinutes: [15, 45],
     minuteTicks: false,
   },
   {
     id: "poziom4",
-    label: "Poziom 4",
-    barLabel: "4",
-    description: "co 5 minut",
+    name: 4,
+    descriptionKey: "levels.zegar.poziom4",
     minutes: EVERY_FIVE,
     freshMinutes: EVERY_FIVE.filter((minute) => minute % 15 !== 0),
     minuteTicks: true,
   },
   {
     id: "poziom5",
-    label: "Poziom 5",
-    barLabel: "5",
-    description: "co minutę",
+    name: 5,
+    descriptionKey: "levels.zegar.poziom5",
     minutes: EVERY_MINUTE,
     freshMinutes: EVERY_MINUTE.filter((minute) => minute % 5 !== 0),
     minuteTicks: true,
@@ -94,9 +86,9 @@ export type ClockModeId = "odczytaj" | "dorysuj" | "polacz";
 export interface ClockMode {
   id: ClockModeId;
   /** Name in the mode list and after "Tryb:" on the bar. */
-  label: string;
+  labelKey: PlainMessageKey;
   /** Half a sentence about what the child does. */
-  description: string;
+  descriptionKey: PlainMessageKey;
   /** How many dials the card has. */
   dials: number;
   /** The one instruction of the card in this mode. */
@@ -108,22 +100,22 @@ export const DEFAULT_CLOCK_MODE_ID: ClockModeId = "odczytaj";
 export const CLOCK_MODES: readonly ClockMode[] = [
   {
     id: "odczytaj",
-    label: "Odczytaj",
-    description: "dziecko wpisuje godzinę",
+    labelKey: "mode.zegar.odczytaj.name",
+    descriptionKey: "mode.zegar.odczytaj.description",
     dials: 6,
     instruction: "Która godzina? Wpisz pod zegarem.",
   },
   {
     id: "dorysuj",
-    label: "Dorysuj",
-    description: "dziecko rysuje wskazówki",
+    labelKey: "mode.zegar.dorysuj.name",
+    descriptionKey: "mode.zegar.dorysuj.description",
     dials: 6,
     instruction: "Dorysuj wskazówki: krótką i długą.",
   },
   {
     id: "polacz",
-    label: "Połącz",
-    description: "dziecko łączy zegar z godziną",
+    labelKey: "mode.zegar.polacz.name",
+    descriptionKey: "mode.zegar.polacz.description",
     dials: 5,
     instruction: "Połącz zegar z tą samą godziną.",
   },

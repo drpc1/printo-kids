@@ -3,6 +3,7 @@ import { describe, test } from "node:test";
 import type { SymmetryLevelId } from "./levels.ts";
 import { drawing } from "./template-format.ts";
 import { OBJECT_CATEGORIES, symmetryTemplatesFor, type ObjectCategoryId, type SymmetryTemplate } from "./templates.ts";
+import { t } from "../../i18n/t.ts";
 
 /** One level per half size: 4 by 12, 6 by 15 (shared by 5 and 6 lat), 9 by 24. */
 const SIZES: readonly { levelId: SymmetryLevelId; width: number }[] = [
@@ -49,7 +50,7 @@ void describe("template catalog", () => {
       for (const category of OBJECT_CATEGORIES) {
         const objects = symmetryTemplatesFor(levelId).filter((template) => template.categories.includes(category.id));
 
-        assert.ok(objects.length >= 4, `${levelId} ${category.label}: ${objects.length}`);
+        assert.ok(objects.length >= 4, `${levelId} ${t("pl", category.labelKey)}: ${objects.length}`);
       }
     }
   });

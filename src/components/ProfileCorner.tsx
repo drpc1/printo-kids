@@ -27,9 +27,9 @@ import {
   ALLOWED_CHARACTER_IDS,
   characterPickRowsOn,
   characterChoice,
+  characterName,
   characterRow,
   OWN_IMAGE_ID,
-  OWN_IMAGE_LABEL,
   type SheetCharacterId,
 } from "@/lib/sheet/character";
 import { copyOwnImage } from "@/lib/sheet/own-image";
@@ -559,7 +559,7 @@ function ProfileCharacterControl({
   onOpen: () => void;
 }) {
   const catalog = character === OWN_IMAGE_ID ? null : characterRow(character);
-  const label = catalog === null ? OWN_IMAGE_LABEL : catalog.label;
+  const label = characterName(useLanguage(), character);
   const src = catalog === null ? thumbHref : catalog.src;
   return (
     <div className={cn("flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between")}>
@@ -644,6 +644,7 @@ export function CharacterChoiceRows({
   onSelect: (id: SheetCharacterId) => void;
   onCopied: (href: string) => void;
 }) {
+  const language = useLanguage();
   const pick = characterPickRowsOn(useToday(), selected);
   const inputRef = useRef<HTMLInputElement>(null);
   const request = useRef(0);
@@ -694,7 +695,7 @@ export function CharacterChoiceRows({
           {option.src !== null ? (
             <img src={option.src} alt="" width={40} height={40} className={cn("size-10")} />
           ) : null}
-          {option.label}
+          {characterName(language, option.id)}
         </Button>,
         option.id === pick.separatorAfter ? <Separator key={`${option.id}-line`} /> : null,
       ])}
@@ -715,7 +716,7 @@ export function CharacterChoiceRows({
           {deviceHref !== null ? (
             <img src={deviceHref} alt="" width={40} height={40} className={cn("size-10 object-contain")} />
           ) : null}
-          {OWN_IMAGE_LABEL}
+          {characterName(language, OWN_IMAGE_ID)}
         </Button>
         {deviceHref !== null ? (
           <Button type="button" variant="ghost" className={cn("shrink-0")} onClick={openFile}>

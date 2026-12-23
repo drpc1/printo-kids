@@ -1,4 +1,7 @@
-import { moneyCurrencyById, pieceKind, PIECES, type MoneyCurrencyId } from "./currencies.ts";
+import { languageTag, type LanguageId } from "../../i18n/languages.ts";
+import { t } from "../../i18n/t.ts";
+import { levelBarLabel, levelLabel, type LevelName, type LevelOption } from "../level-text.ts";
+import { pieceKind, PIECES, type MoneyCurrencyId } from "./currencies.ts";
 import { MAX_NOTES, MAX_NOTES_WITHOUT_COINS, MAX_PIECES, MONEY_SHEET } from "./sheet.ts";
 
 /** The levels of the "Kto ma więcej" card. The card does not name its levels after an age. */
@@ -9,12 +12,8 @@ export const MONEY_LEVEL_IDS: readonly MoneyLevelId[] = ["latwy", "sredni", "tru
 export interface MoneyLevel {
   id: MoneyLevelId;
   currency: MoneyCurrencyId;
-  /** Name in the level list. */
-  label: string;
-  /** Text after "Poziom:" on the bar. */
-  barLabel: string;
-  /** Half a sentence about what changes. */
-  description: string;
+  /** The word of the level; see level-text.ts. */
+  name: LevelName;
   /** The values (whole units of the currency) a pile may hold; what is a coin and what a note is in `currencies.ts`. */
   nominals: readonly number[];
   /** Largest value of one pile. */
@@ -53,7 +52,7 @@ const SPECS: Record<MoneyCurrencyId, Record<MoneyLevelId, { nominals: readonly n
   },
 };
 
-const LABELS: Record<MoneyLevelId, string> = { latwy: "łatwy", sredni: "średni", trudny: "trudny" };
+const NAMES: Record<MoneyLevelId, LevelName> = { latwy: "level.easy", sredni: "level.medium", trudny: "level.hard" };
 
 const MISLEADING: Record<MoneyLevelId, { min: number; max: number }> = {
   latwy: { min: 0, max: 0 },
@@ -61,31 +60,42 @@ const MISLEADING: Record<MoneyLevelId, { min: number; max: number }> = {
   trudny: { min: 3, max: 5 },
 };
 
-/** "1", "1 i 2", "1, 2 i 5". */
-function joinValues(values: readonly number[]): string {
-  if (values.length < 2) {
-    return values.join("");
-  }
-  return `${values.slice(0, -1).join(", ")} i ${values[values.length - 1]}`;
+/** Values with the sign of their currency, as the language writes them: "1, 2 i 5 zł", "€1 and €2". */
+function writeValues(language: LanguageId, currency: MoneyCurrencyId, values: readonly number[]): string {
+  const joined = new Intl.ListFormat(languageTag(language), { type: "conjunction" }).format(
+    values.map((value) => t(language, `money.value.${currency}`, { value })),
+  );
+  return t(language, `money.list.${currency}`, { values: joined });
 }
 
-function describe(id: MoneyLevelId, currency: MoneyCurrencyId, nominals: readonly number[]): string {
-  const symbol = moneyCurrencyById(currency).symbol;
+/** Half a sentence about what changes, composed from the nominals of the level. */
+export function moneyLevelDescription(language: LanguageId, level: MoneyLevel): string {
+  const { id, currency, nominals } = level;
   if (id === "trudny") {
-    const pieces = PIECES[currency].some((piece) => piece.kind === "coin") ? "monety i banknoty" : "banknoty";
-    return `${pieces} do ${nominals[nominals.length - 1]} ${symbol}, liczba sztuk często myli`;
+    const amount = writeValues(language, currency, nominals.slice(-1));
+    return PIECES[currency].some((piece) => piece.kind === "coin")
+      ? t(language, "money.level.trudnyCoinsAndNotes", { amount })
+      : t(language, "money.level.trudnyNotes", { amount });
   }
   const parts = (["coin", "note"] as const).flatMap((kind) => {
     const values = nominals.filter((value) => pieceKind(value, currency) === kind);
     if (values.length === 0) {
       return [];
     }
-    const word =
-      kind === "coin" ? (values.length === 1 ? "moneta" : "monety") : values.length === 1 ? "banknot" : "banknoty";
-    return `${word} ${joinValues(values)} ${symbol}`;
+    const form = values.length === 1 ? "one" : "many";
+    return [t(language, `money.${kind}.${form}`, { values: writeValues(language, currency, values) })];
   });
-  const tail = id === "latwy" ? "małe kupki, liczba sztuk nie myli" : "liczba sztuk czasem myli";
-  return `${parts.join(", ")}, ${tail}`;
+  return t(language, `money.level.${id}`, { pieces: parts.join(", ") });
+}
+
+/** The level as the level list and "Jak to działa" show it. */
+export function moneyLevelOption(language: LanguageId, level: MoneyLevel): LevelOption<MoneyLevelId> {
+  return {
+    id: level.id,
+    label: levelLabel(language, level.name),
+    barLabel: levelBarLabel(language, level.name),
+    description: moneyLevelDescription(language, level),
+  };
 }
 
 function buildLevel(id: MoneyLevelId, currency: MoneyCurrencyId): MoneyLevel {
@@ -93,9 +103,7 @@ function buildLevel(id: MoneyLevelId, currency: MoneyCurrencyId): MoneyLevel {
   return {
     id,
     currency,
-    label: LABELS[id],
-    barLabel: LABELS[id],
-    description: describe(id, currency, nominals),
+    name: NAMES[id],
     nominals,
     maxSum,
     maxPieces: MAX_PIECES[id],

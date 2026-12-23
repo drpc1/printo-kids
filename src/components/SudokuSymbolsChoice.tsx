@@ -1,10 +1,12 @@
 import { Button } from "@/components/ui/button";
+import { useLanguage } from "@/hooks/useLanguage";
+import { t, type PlainMessageKey } from "@/i18n/t";
 import type { SudokuSymbols } from "@/lib/sudoku/levels";
 import { cn } from "@/lib/utils";
 
-const OPTIONS: readonly { id: SudokuSymbols; label: string }[] = [
-  { id: "shapes", label: "Kształty" },
-  { id: "digits", label: "Cyfry" },
+const OPTIONS: readonly { id: SudokuSymbols; labelKey: PlainMessageKey }[] = [
+  { id: "shapes", labelKey: "bar.shapes" },
+  { id: "digits", labelKey: "bar.digits" },
 ];
 
 /** The "Kształty" and "Cyfry" buttons of the sudoku page, side by side so both options are always in view. */
@@ -15,8 +17,9 @@ export function SudokuSymbolsChoice({
   symbols: SudokuSymbols;
   onSelect: (symbols: SudokuSymbols) => void;
 }) {
+  const language = useLanguage();
   return (
-    <div role="group" aria-label="Symbole" className={cn("flex items-center gap-1")}>
+    <div role="group" aria-label={t(language, "bar.symbols")} className={cn("flex items-center gap-1")}>
       {OPTIONS.map((option) => (
         <Button
           key={option.id}
@@ -31,7 +34,7 @@ export function SudokuSymbolsChoice({
             symbols === option.id && "bg-muted text-foreground",
           )}
         >
-          {option.label}
+          {t(language, option.labelKey)}
         </Button>
       ))}
     </div>

@@ -1,3 +1,4 @@
+import type { LevelTextSource } from "../level-text.ts";
 import type { PatternId } from "./patterns.ts";
 import { PATTERN_LINES_SHEET } from "./sheet.ts";
 
@@ -6,14 +7,8 @@ export type PatternLinesLevelId = "poziom1" | "poziom2" | "poziom3" | "poziom4";
 /** How a level draws its rows: dots all the way, dots for the first repeats then free, or a drawn line to continue. */
 export type PatternLinesMode = "dots" | "dotsThenFree" | "line";
 
-export interface PatternLinesLevel {
+export interface PatternLinesLevel extends LevelTextSource {
   id: PatternLinesLevelId;
-  /** Name in the level list. */
-  label: string;
-  /** Text after "Poziom:" on the bar. */
-  barLabel: string;
-  /** Half a sentence about what changes; it says the mode and names no age. */
-  description: string;
   mode: PatternLinesMode;
   /** The patterns a row may draw. */
   pool: readonly PatternId[];
@@ -42,9 +37,8 @@ const PAD = PATTERN_LINES_SHEET.bottomPad;
 export const PATTERN_LINES_LEVELS: readonly PatternLinesLevel[] = [
   {
     id: "poziom1",
-    label: "Poziom 1",
-    barLabel: "1",
-    description: "po kropkach, proste wzory, 4 rzędy",
+    name: 1,
+    descriptionKey: "levels.szlaczki.poziom1",
     mode: "dots",
     pool: ["line", "wave", "zigzag", "arcs", "cups", "fin", "bell", "pointed", "waveFlat", "arcFlat", "saw"],
     rows: 4,
@@ -58,9 +52,8 @@ export const PATTERN_LINES_LEVELS: readonly PatternLinesLevel[] = [
   },
   {
     id: "poziom2",
-    label: "Poziom 2",
-    barLabel: "2",
-    description: "po kropkach, więcej wzorów, 5 rzędów",
+    name: 2,
+    descriptionKey: "levels.szlaczki.poziom2",
     mode: "dots",
     pool: [
       "wave",
@@ -87,9 +80,8 @@ export const PATTERN_LINES_LEVELS: readonly PatternLinesLevel[] = [
   },
   {
     id: "poziom3",
-    label: "Poziom 3",
-    barLabel: "3",
-    description: "dwa powtórzenia po kropkach, dalej sam, 6 rzędów",
+    name: 3,
+    descriptionKey: "levels.szlaczki.poziom3",
     mode: "dotsThenFree",
     pool: [
       "zigzag",
@@ -122,9 +114,8 @@ export const PATTERN_LINES_LEVELS: readonly PatternLinesLevel[] = [
   },
   {
     id: "poziom4",
-    label: "Poziom 4",
-    barLabel: "4",
-    description: "dokończ wzór linią w liniaturze, 7 rzędów",
+    name: 4,
+    descriptionKey: "levels.szlaczki.poziom4",
     mode: "line",
     pool: [
       "loops",

@@ -9,7 +9,11 @@ import { CharacterInstruction } from "@/components/SpeechBand";
 import { CardPage } from "@/components/CardPage";
 import { useCardPage } from "@/hooks/useCardPage";
 import { useCardSettings } from "@/hooks/useCardSettings";
+import { useLanguage } from "@/hooks/useLanguage";
+import { t } from "@/i18n/t";
 import type { OddOneOutSettings } from "@/lib/card-settings";
+import { cardTitle } from "@/lib/cards";
+import { levelLabel, levelOption, levelOptions } from "@/lib/level-text";
 import { oddOneOutEngine, oddOneOutSpec } from "@/lib/odd-one-out/engine";
 import { layoutOddOneOutSheet } from "@/lib/odd-one-out/layout";
 import { ODD_ONE_OUT_LEVELS, oddOneOutLevelById, type OddOneOutLevelId } from "@/lib/odd-one-out/levels";
@@ -35,6 +39,7 @@ import { cn } from "@/lib/utils";
  * card has no answer on it: the child circles the picture that does not fit.
  */
 export default function OddOneOutGenerator() {
+  const language = useLanguage();
   const { visit, bar, favorite } = useCardPage();
   const { profiles, activeId, ask, waitingForChild } = visit;
   const [levelOpen, setLevelOpen] = useState(false);
@@ -80,15 +85,17 @@ export default function OddOneOutGenerator() {
   );
   const levelControl = (
     <LevelChoice
-      level={oddOneOutLevelById(levelId)}
-      levels={ODD_ONE_OUT_LEVELS}
+      level={levelOption(language, oddOneOutLevelById(levelId))}
+      levels={levelOptions(language, ODD_ONE_OUT_LEVELS)}
       open={levelOpen}
       onOpenChange={setLevelOpen}
       onSelect={handleLevelSelect}
       disabled={waitingForChild}
     />
   );
-  const colorsControl = <SettingToggle label="Kolory" checked={colors} onCheckedChange={handleColorsChange} />;
+  const colorsControl = (
+    <SettingToggle label={t(language, "bar.colors")} checked={colors} onCheckedChange={handleColorsChange} />
+  );
 
   return (
     <>
@@ -106,7 +113,9 @@ export default function OddOneOutGenerator() {
         failedText={
           view.failure === null
             ? undefined
-            : failureReason(view.failure, { levelLabel: oddOneOutLevelById(levelId).label })
+            : failureReason(language, view.failure, {
+                levelLabel: levelLabel(language, oddOneOutLevelById(levelId).name),
+              })
         }
         onGenerate={handleGenerate}
         printDisabled={view.kind !== "showing"}
@@ -157,6 +166,7 @@ function OddOneOutSheet({
   characterId: string;
   characterSrc: string | null;
 }) {
+  const language = useLanguage();
   const sheet = layoutOddOneOutSheet({
     pageWidth: ODD_ONE_OUT_SHEET.pageWidth,
     pageHeight: ODD_ONE_OUT_SHEET.pageHeight,
@@ -180,7 +190,7 @@ function OddOneOutSheet({
       )}
       style={{ printColorAdjust: "exact", WebkitPrintColorAdjust: "exact" }}
       role="img"
-      aria-label="Który nie pasuje"
+      aria-label={cardTitle(language, "niepasuje")}
       data-card-key={card.key}
     >
       <rect width={sheet.page.width} height={sheet.page.height} fill="var(--card)" />

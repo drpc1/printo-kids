@@ -2,6 +2,7 @@ export const SYMMETRY_COLORS = ["red", "green", "yellow", "blue", "orange", "gra
 
 export type SymmetryColor = (typeof SYMMETRY_COLORS)[number];
 
+import type { PlainMessageKey } from "../../i18n/t.ts";
 import type { DateWindow, MonthDay } from "../date-window.ts";
 
 export type { MonthDay };
@@ -11,38 +12,38 @@ export type CategoryWindow = DateWindow;
 
 export interface ObjectCategory {
   id: string;
-  label: string;
+  labelKey: PlainMessageKey;
   /** Without a window the category is always on the bar. */
   window?: CategoryWindow;
 }
 
 /** The object categories of the template catalog, in the order of the PRD. A template has at least one. */
 export const OBJECT_CATEGORIES = [
-  { id: "zwierzeta", label: "Zwierzęta" },
-  { id: "jedzenie", label: "Jedzenie" },
-  { id: "przyroda", label: "Przyroda" },
-  { id: "kosmos", label: "Kosmos i maszyny" },
-  { id: "budowle", label: "Domy i budowle" },
-  { id: "ksztalty", label: "Kształty" },
+  { id: "zwierzeta", labelKey: "category.zwierzeta" },
+  { id: "jedzenie", labelKey: "category.jedzenie" },
+  { id: "przyroda", labelKey: "category.przyroda" },
+  { id: "kosmos", labelKey: "category.kosmos" },
+  { id: "budowle", labelKey: "category.budowle" },
+  { id: "ksztalty", labelKey: "category.ksztalty" },
   {
     id: "boze-narodzenie",
-    label: "Boże Narodzenie",
+    labelKey: "category.boze-narodzenie",
     window: { from: { month: 12, day: 1 }, to: { month: 1, day: 6 } },
   },
   {
     id: "zima",
-    label: "Zima",
+    labelKey: "category.zima",
     // 29.02 also closes the window in a common year: 28.02 is inside, 1.03 outside.
     window: { from: { month: 12, day: 1 }, to: { month: 2, day: 29 } },
   },
   {
     id: "wiosna",
-    label: "Wiosna",
+    labelKey: "category.wiosna",
     window: { from: { month: 3, day: 1 }, to: { month: 5, day: 31 } },
   },
   {
     id: "lato",
-    label: "Lato",
+    labelKey: "category.lato",
     window: { from: { month: 6, day: 1 }, to: { month: 8, day: 31 } },
   },
 ] as const satisfies readonly ObjectCategory[];

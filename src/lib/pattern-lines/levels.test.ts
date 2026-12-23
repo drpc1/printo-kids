@@ -8,6 +8,7 @@ import {
 } from "./levels.ts";
 import { PATTERNS } from "./patterns.ts";
 import { PATTERN_LINES_SHEET } from "./sheet.ts";
+import { levelOptions } from "../level-text.ts";
 
 void describe("PATTERN_LINES_LEVELS", () => {
   void test("four levels with 4, 5, 6 and 7 rows", () => {
@@ -35,7 +36,7 @@ void describe("PATTERN_LINES_LEVELS", () => {
   });
 
   void test("labels are Poziom N, the bar shows N, and the description names no age", () => {
-    for (const [index, level] of PATTERN_LINES_LEVELS.entries()) {
+    for (const [index, level] of levelOptions("pl", PATTERN_LINES_LEVELS).entries()) {
       assert.equal(level.label, `Poziom ${index + 1}`);
       assert.equal(level.barLabel, String(index + 1));
       assert.doesNotMatch(level.description, /lat/);

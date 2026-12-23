@@ -3,6 +3,8 @@
 // asks the engine through these functions in an event handler (never inside a setState updater: the engine uses
 // randomness) and renders `sheetView`. Two rules live here: a failed Generuj switches the card off with a reason (7.2),
 // and the sheet on screen always matches the content settings on the bar (I-9).
+import type { LanguageId } from "../i18n/languages.ts";
+import { t } from "../i18n/t.ts";
 import { CardExhausted, CardInvariantError, type CardEngine, type VerifiedCard } from "./card-contract.ts";
 
 export type CardFailure = CardExhausted | CardInvariantError;
@@ -98,14 +100,13 @@ export interface FailureContext {
 }
 
 /** What the parent reads in place of the card. An invariant error is an app error and says so, with the first code. */
-export function failureReason(failure: CardFailure, context: FailureContext): string {
+export function failureReason(language: LanguageId, failure: CardFailure, context: FailureContext): string {
   if (failure instanceof CardInvariantError) {
     const code = failure.problems[0]?.code ?? "unknown";
-    return `Karta nie przeszła sprawdzenia (kod: ${code}). To błąd aplikacji.`;
+    return t(language, "failure.invariant", { code });
   }
-  const where =
-    context.categoryLabel === undefined
-      ? `na poziomie „${context.levelLabel}”`
-      : `w kategorii „${context.categoryLabel}” na poziomie „${context.levelLabel}”`;
-  return `Nie ma więcej różnych kart ${where}. Zmień ustawienia i spróbuj jeszcze raz.`;
+  const { levelLabel: level, categoryLabel: category } = context;
+  return category === undefined
+    ? t(language, "failure.exhaustedLevel", { level })
+    : t(language, "failure.exhaustedCategory", { category, level });
 }

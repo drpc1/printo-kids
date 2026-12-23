@@ -9,6 +9,8 @@ import { SequencePlay } from "@/components/SequencePlay";
 import { SequenceShapeGlyph } from "@/components/SequenceShapeGlyph";
 import { useCardPage } from "@/hooks/useCardPage";
 import { useCardSettings } from "@/hooks/useCardSettings";
+import { useLanguage } from "@/hooks/useLanguage";
+import { t } from "@/i18n/t";
 import type { SequenceSettings } from "@/lib/card-settings";
 import {
   applySettings,
@@ -18,6 +20,8 @@ import {
   sheetView,
   type SheetState,
 } from "@/lib/sheet-state";
+import { cardTitle } from "@/lib/cards";
+import { levelLabel, levelOption, levelOptions } from "@/lib/level-text";
 import { sequenceShapeInk } from "@/lib/sequence/colors";
 import { sequenceEngine, sequenceSpec } from "@/lib/sequence/engine";
 import type { SequenceCard } from "@/lib/sequence/generate";
@@ -39,6 +43,7 @@ import { cn } from "@/lib/utils";
  * that was already printed asks first.
  */
 export default function SequenceGenerator() {
+  const language = useLanguage();
   const { visit, bar, favorite } = useCardPage();
   const { profiles, activeId, ask, waitingForChild } = visit;
   const [levelOpen, setLevelOpen] = useState(false);
@@ -77,8 +82,8 @@ export default function SequenceGenerator() {
   );
   const levelControl = (
     <LevelChoice
-      level={sequenceLevelById(levelId)}
-      levels={SEQUENCE_LEVELS}
+      level={levelOption(language, sequenceLevelById(levelId))}
+      levels={levelOptions(language, SEQUENCE_LEVELS)}
       open={levelOpen}
       onOpenChange={setLevelOpen}
       onSelect={handleLevelSelect}
@@ -87,7 +92,7 @@ export default function SequenceGenerator() {
   );
   const colorsControl = (
     <SettingToggle
-      label="Kolory"
+      label={t(language, "bar.colors")}
       checked={colors}
       onCheckedChange={(next) => {
         memory.remember({ colors: next });
@@ -110,7 +115,9 @@ export default function SequenceGenerator() {
         failedText={
           view.failure === null
             ? undefined
-            : failureReason(view.failure, { levelLabel: sequenceLevelById(levelId).label })
+            : failureReason(language, view.failure, {
+                levelLabel: levelLabel(language, sequenceLevelById(levelId).name),
+              })
         }
         onGenerate={handleGenerate}
         printDisabled={view.kind !== "showing"}
@@ -169,6 +176,7 @@ function SequenceSheet({
   characterId: string;
   characterSrc: string | null;
 }) {
+  const language = useLanguage();
   const plain = layoutPlainInstruction(sequencePlainInstruction());
   const instructionHeight = instructionBoxHeight(characterSrc !== null, plain.height);
   const sheet = layoutSequenceSheet({
@@ -192,7 +200,7 @@ function SequenceSheet({
       )}
       style={{ printColorAdjust: "exact", WebkitPrintColorAdjust: "exact" }}
       role="img"
-      aria-label="Sekwencje"
+      aria-label={cardTitle(language, "sekwencje")}
       data-card-key={card.key}
     >
       <rect width={sheet.page.width} height={sheet.page.height} fill="var(--card)" />

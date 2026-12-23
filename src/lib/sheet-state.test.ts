@@ -194,7 +194,7 @@ void describe("applySettings and printed (N17, I-9)", () => {
 
 void describe("failureReason (N15)", () => {
   void test("an invariant error names the code and says it is an app error", () => {
-    const text = failureReason(new CardInvariantError(TOY, [{ code: "entrance-sealed", detail: "x" }]), {
+    const text = failureReason("pl", new CardInvariantError(TOY, [{ code: "entrance-sealed", detail: "x" }]), {
       levelLabel: "Poziom 3",
     });
     assert.match(text, /entrance-sealed/);
@@ -202,13 +202,35 @@ void describe("failureReason (N15)", () => {
   });
 
   void test("an exhausted card names the level, and the category when the kind has one", () => {
-    const plain = failureReason(new CardExhausted(TOY, 3), { levelLabel: "Poziom 3" });
+    const plain = failureReason("pl", new CardExhausted(TOY, 3), { levelLabel: "Poziom 3" });
     assert.match(plain, /Poziom 3/);
-    const withCategory = failureReason(new CardExhausted(TOY, 3), {
+    const withCategory = failureReason("pl", new CardExhausted(TOY, 3), {
       levelLabel: "łatwy",
       categoryLabel: "Zwierzęta",
     });
     assert.match(withCategory, /Zwierzęta/);
     assert.match(withCategory, /łatwy/);
+  });
+
+  void test("the sentences keep their wording and quotes in each language", () => {
+    const invariant = new CardInvariantError(TOY, [{ code: "entrance-sealed", detail: "x" }]);
+    const exhausted = new CardExhausted(TOY, 3);
+    const context = { levelLabel: "łatwy", categoryLabel: "Zwierzęta" };
+    assert.equal(
+      failureReason("pl", invariant, context),
+      "Karta nie przeszła sprawdzenia (kod: entrance-sealed). To błąd aplikacji.",
+    );
+    assert.equal(
+      failureReason("pl", exhausted, { levelLabel: "łatwy" }),
+      "Nie ma więcej różnych kart na poziomie „łatwy”. Zmień ustawienia i spróbuj jeszcze raz.",
+    );
+    assert.equal(
+      failureReason("pl", exhausted, context),
+      "Nie ma więcej różnych kart w kategorii „Zwierzęta” na poziomie „łatwy”. Zmień ustawienia i spróbuj jeszcze raz.",
+    );
+    assert.equal(
+      failureReason("en", exhausted, { levelLabel: "easy", categoryLabel: "Animals" }),
+      "There are no more different cards in the ‘Animals’ category at level ‘easy’. Change the settings and try again.",
+    );
   });
 });

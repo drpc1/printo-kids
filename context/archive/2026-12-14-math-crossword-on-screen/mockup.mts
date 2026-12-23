@@ -6,6 +6,8 @@
 // Uruchom z katalogu repo:
 //   node --experimental-strip-types context/changes/math-crossword-on-screen/mockup.mts
 import { readFileSync, writeFileSync } from "node:fs";
+import { t } from "../../../src/i18n/t.ts";
+import { levelLabel } from "../../../src/lib/level-text.ts";
 import type { MathCrosswordCard } from "../../../src/lib/math-crossword/card.ts";
 import { generateMathCrosswordCard } from "../../../src/lib/math-crossword/generate.ts";
 import { MATH_CROSSWORD_LEVELS } from "../../../src/lib/math-crossword/levels.ts";
@@ -80,7 +82,7 @@ function cardsFor(levelIndex: number): Compact[] {
 const data = {
   levels: MATH_CROSSWORD_LEVELS.map((level, index) => ({
     id: level.id,
-    label: `${level.label}: ${level.description}`,
+    label: `${levelLabel("pl", level.name)}: ${t("pl", level.descriptionKey)}`,
     cards: cardsFor(index),
   })),
 };

@@ -9,6 +9,7 @@ import {
   codingScreenInstruction,
 } from "./levels.ts";
 import { CODING_SHEET } from "./sheet.ts";
+import { t } from "../../i18n/t.ts";
 
 void describe("coding levels and modes", () => {
   void test("four levels with growing grids, paths and turns", () => {
@@ -41,7 +42,7 @@ void describe("coding levels and modes", () => {
 
   void test("lookups return the level and the mode, and throw for an unknown id", () => {
     assert.equal(codingLevelById("poziom3").cell, 22);
-    assert.equal(codingModeById("wykonaj").label, "Wykonaj");
+    assert.equal(t("pl", codingModeById("wykonaj").labelKey), "Wykonaj");
     assert.throws(() => codingLevelById("poziom9" as never));
     assert.throws(() => codingModeById("nic" as never));
   });

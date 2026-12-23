@@ -1,10 +1,11 @@
 import { useState } from "react";
 import type { ProfileBar } from "@/hooks/useChildProfileVisit";
+import { useLanguage } from "@/hooks/useLanguage";
 import {
+  characterName,
   characterRow,
   characterSheetSrc,
   OWN_IMAGE_ID,
-  OWN_IMAGE_LABEL,
   type SheetCharacterId,
 } from "@/lib/sheet/character";
 import { readOwnImage, recordBarCharacter } from "@/lib/sheet/own-image-store";
@@ -32,7 +33,7 @@ export function useBarCharacter(visit: { activeId: string | null; visitStart: Pr
   const [ownImageHref, setOwnImageHref] = useState<string | null>(visit.visitStart.ownImageHref ?? null);
   const [choiceOpen, setChoiceOpen] = useState(false);
   const catalogChoice = characterRow(character === OWN_IMAGE_ID ? "none" : character);
-  const label = character === OWN_IMAGE_ID ? OWN_IMAGE_LABEL : catalogChoice.label;
+  const label = characterName(useLanguage(), character);
   const thumbSrc = character === OWN_IMAGE_ID ? ownImageHref : catalogChoice.src;
   const characterSrc = character === OWN_IMAGE_ID ? ownImageHref : characterSheetSrc(character);
 

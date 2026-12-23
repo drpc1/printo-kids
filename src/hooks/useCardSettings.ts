@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { ProfileCornerHandlers, useChildProfileVisit } from "@/hooks/useChildProfileVisit";
+import { useLanguage } from "@/hooks/useLanguage";
+import { t } from "@/i18n/t";
 import {
   cardSettingsOf,
   withCardSettings,
@@ -25,7 +27,6 @@ function visibleSettings<K extends CardSettingsId>(settings: CardSettingsOf<K>, 
 }
 
 const NOTE_VISIBLE_MS = 2000;
-export const REMEMBER_ERROR_TEXT = "Nie udało się zapamiętać ustawień";
 
 /** The line under the bar: what was remembered for the profile, or that remembering failed. */
 export interface RememberNote {
@@ -39,6 +40,7 @@ export function useRememberNote(): {
   show: (name: string) => void;
   showError: () => void;
 } {
+  const language = useLanguage();
   const [note, setNote] = useState<RememberNote | null>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -62,11 +64,11 @@ export function useRememberNote(): {
   }
 
   function show(name: string): void {
-    display({ text: `Zapamiętane dla ${name}`, tone: "saved" });
+    display({ text: t(language, "remember.saved", { name }), tone: "saved" });
   }
 
   function showError(): void {
-    display({ text: REMEMBER_ERROR_TEXT, tone: "error" });
+    display({ text: t(language, "remember.failed"), tone: "error" });
   }
 
   return { note, show, showError };

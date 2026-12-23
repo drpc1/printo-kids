@@ -7,6 +7,7 @@ import { layoutShadowsSheet } from "./layout.ts";
 import { DEFAULT_SHADOWS_LEVEL_ID, SHADOWS_LEVELS, shadowsLevelById } from "./levels.ts";
 import { shadowDifference, shadowMask } from "./raster.ts";
 import { SHADOWS_SHEET } from "./sheet.ts";
+import { levelLabel } from "../level-text.ts";
 
 function seeded(seed: number): () => number {
   let state = seed >>> 0;
@@ -39,7 +40,7 @@ const CARDS = process.env.MUTATION_RUN === "1" ? 15 : 100;
 
 void describe("shadows card", () => {
   for (const level of SHADOWS_LEVELS) {
-    void test(`${level.label}: 100 cards are valid and follow the family rule (independent oracle)`, () => {
+    void test(`${levelLabel("pl", level.name)}: 100 cards are valid and follow the family rule (independent oracle)`, () => {
       const random = seeded(17);
       let previous: string | null = null;
       for (let n = 0; n < CARDS; n++) {
@@ -141,7 +142,7 @@ void describe("shadows card", () => {
 void describe("shadows layout", () => {
   for (const level of SHADOWS_LEVELS) {
     for (const band of [SHADOWS_SHEET.bandHeight, SHADOWS_SHEET.plainInstructionSize]) {
-      void test(`${level.label}, instruction ${band} mm: fields inside the margin, columns apart, one size`, () => {
+      void test(`${levelLabel("pl", level.name)}, instruction ${band} mm: fields inside the margin, columns apart, one size`, () => {
         const card = generateShadowsCard(seeded(9), level);
         assert.ok(card);
         const layout = layoutShadowsSheet(card, band);

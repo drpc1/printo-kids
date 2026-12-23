@@ -6,6 +6,8 @@ import { CardPage } from "@/components/CardPage";
 import { SettingToggle } from "@/components/SettingToggle";
 import { useCardPage } from "@/hooks/useCardPage";
 import { useCardSettings } from "@/hooks/useCardSettings";
+import { useLanguage } from "@/hooks/useLanguage";
+import { t } from "@/i18n/t";
 import type { SudokuCardSettings } from "@/lib/card-settings";
 import {
   applySettings,
@@ -18,12 +20,14 @@ import {
 import { SudokuChoice } from "@/components/SudokuChoice";
 import { SudokuPlay } from "@/components/SudokuPlay";
 import { SudokuSymbolsChoice } from "@/components/SudokuSymbolsChoice";
+import { cardTitle } from "@/lib/cards";
 import { sudokuShapeInk } from "@/lib/sudoku/colors";
 import { sudokuBlock } from "@/lib/sudoku/block";
 import { sudokuEngine, sudokuSpec } from "@/lib/sudoku/engine";
 import type { SudokuCard } from "@/lib/sudoku/generate";
 import { layoutSudokuSheet, sudokuDigitBaselineY } from "@/lib/sudoku/layout";
 import { layoutSudokuShapeList } from "@/lib/sudoku/shape-list";
+import { levelBarLabel, levelLabel } from "@/lib/level-text";
 import {
   SUDOKU_LEVELS,
   SUDOKU_SIZES,
@@ -50,6 +54,7 @@ import { cn } from "@/lib/utils";
  * card replaces the page's card. When the page has no card to show any more, the game view leaves on its own.
  */
 export default function SudokuGenerator() {
+  const language = useLanguage();
   const { visit, bar, favorite } = useCardPage();
   const { profiles, activeId, ask, waitingForChild } = visit;
   const [sizeOpen, setSizeOpen] = useState(false);
@@ -77,9 +82,11 @@ export default function SudokuGenerator() {
   }
 
   // The level rows say how many cells are empty for the current size.
-  const levelOptions = SUDOKU_LEVELS.map((option) => ({
-    ...option,
-    description: settings.size === 4 ? undefined : sudokuLevelDescription(settings.size, option.id),
+  const levelChoices = SUDOKU_LEVELS.map((option) => ({
+    id: option.id,
+    label: levelLabel(language, option.name),
+    barLabel: levelBarLabel(language, option.name),
+    description: settings.size === 4 ? undefined : sudokuLevelDescription(language, settings.size, option.id),
   }));
   const characterControl = (
     <CharacterChoiceControl
@@ -97,8 +104,8 @@ export default function SudokuGenerator() {
     <>
       {characterControl}
       <SudokuChoice
-        label="Rozmiar"
-        dialogTitle="Wybierz rozmiar"
+        label={t(language, "bar.size")}
+        dialogTitle={t(language, "bar.chooseSize")}
         options={SUDOKU_SIZES}
         value={settings.size}
         open={sizeOpen}
@@ -109,9 +116,9 @@ export default function SudokuGenerator() {
       />
       {sudokuHasLevels(settings.size) ? (
         <SudokuChoice
-          label="Poziom"
-          dialogTitle="Wybierz poziom"
-          options={levelOptions}
+          label={t(language, "bar.level")}
+          dialogTitle={t(language, "bar.chooseLevel")}
+          options={levelChoices}
           value={settings.level}
           open={levelOpen}
           onOpenChange={setLevelOpen}
@@ -130,7 +137,7 @@ export default function SudokuGenerator() {
       ) : null}
       {settings.symbols === "shapes" ? (
         <SettingToggle
-          label="Kolory"
+          label={t(language, "bar.colors")}
           checked={colors}
           onCheckedChange={(next) => {
             memory.remember({ colors: next });
@@ -155,9 +162,9 @@ export default function SudokuGenerator() {
         failedText={
           view.failure === null
             ? undefined
-            : failureReason(view.failure, {
+            : failureReason(language, view.failure, {
                 levelLabel: sudokuHasLevels(settings.size)
-                  ? (SUDOKU_LEVELS.find((option) => option.id === settings.level)?.label ?? settings.level)
+                  ? (levelChoices.find((option) => option.id === settings.level)?.label ?? settings.level)
                   : `${settings.size}×${settings.size}`,
               })
         }
@@ -212,6 +219,7 @@ function SudokuSheet({
   characterId: string;
   characterSrc: string | null;
 }) {
+  const language = useLanguage();
   const block = sudokuBlock(card.size);
   const cellSize = SUDOKU_SHEET.cellSize[card.size];
   const plain = layoutPlainInstruction(sudokuPlainInstruction());
@@ -246,7 +254,7 @@ function SudokuSheet({
       )}
       style={{ printColorAdjust: "exact", WebkitPrintColorAdjust: "exact" }}
       role="img"
-      aria-label="Sudoku"
+      aria-label={cardTitle(language, "sudoku")}
       data-card-key={card.key}
     >
       <rect width={sheet.page.width} height={sheet.page.height} fill="var(--card)" />

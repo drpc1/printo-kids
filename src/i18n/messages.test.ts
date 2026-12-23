@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, test } from "node:test";
 import { LANGUAGES } from "./languages.ts";
-import { formatMessage, type Dictionary, type MessageArgs } from "./message.ts";
+import { formatMessage, type Dictionary, type Message, type MessageArgs } from "./message.ts";
 import { dictionaryProblems } from "./messages-check.ts";
 import { EN_PAGE_MODULES } from "./messages/en-pages.ts";
 import { EN_MODULES } from "./messages/en.ts";
@@ -10,7 +10,7 @@ import { PL_MODULES } from "./messages/pl.ts";
 import { PAGE_MESSAGES, pageText } from "./page-text.ts";
 import { MESSAGES, t } from "./t.ts";
 
-// The app has no plural text yet, so plural forms are checked on a sample that exists only here.
+// Plural rules are checked on a sample that exists only here, and once on a real plural key of the app.
 const SAMPLE_PL = {
   "sample.fields": { one: "{count} pole", few: "{count} pola", many: "{count} pól", other: "{count} pola" },
   "sample.greeting": "Cześć, {name}!",
@@ -71,7 +71,7 @@ void describe("feedback form", () => {
 
 void describe("dictionaryProblems", () => {
   void test("a dictionary missing a key reports that key (the test above can go red)", () => {
-    const broken: Record<string, string> = { ...MESSAGES.en };
+    const broken: Record<string, Message> = { ...MESSAGES.en };
     delete broken["footer.feedback"];
 
     assert.deepEqual(dictionaryProblems(MESSAGES.pl, broken, "en-GB"), [{ key: "footer.feedback", kind: "missing" }]);
@@ -174,6 +174,15 @@ void describe("t", () => {
     assert.equal(t("en", "nav.allCards"), "All cards");
     assert.equal(t("pl", "play.readInstruction"), "Przeczytaj polecenie");
     assert.equal(t("en", "footer.opensInNewTab"), "(opens in a new tab)");
+  });
+});
+
+void describe("a plural text of the app", () => {
+  void test("picks its form by count in both languages", () => {
+    assert.equal(t("pl", "levels.sudoku.blanks", { count: 22, total: 36 }), "22 puste pola z 36");
+    assert.equal(t("pl", "levels.sudoku.blanks", { count: 12, total: 36 }), "12 pustych pól z 36");
+    assert.equal(t("en", "levels.sudoku.blanks", { count: 22, total: 36 }), "22 empty squares out of 36");
+    assert.equal(t("en", "levels.sudoku.blanks", { count: 1, total: 36 }), "1 empty square out of 36");
   });
 });
 

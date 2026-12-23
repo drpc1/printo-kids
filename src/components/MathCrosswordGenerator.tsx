@@ -7,7 +7,10 @@ import { MathCrosswordSheet } from "@/components/MathCrosswordSheet";
 import { SettingToggle } from "@/components/SettingToggle";
 import { useCardPage } from "@/hooks/useCardPage";
 import { useCardSettings } from "@/hooks/useCardSettings";
+import { useLanguage } from "@/hooks/useLanguage";
+import { t } from "@/i18n/t";
 import type { MathCrosswordSettings } from "@/lib/card-settings";
+import { levelLabel, levelOption, levelOptions } from "@/lib/level-text";
 import type { MathCrosswordCard } from "@/lib/math-crossword/card";
 import { mathCrosswordEngine, mathCrosswordSpec } from "@/lib/math-crossword/engine";
 import { MATH_CROSSWORD_LEVELS, mathCrosswordLevelById, type MathCrosswordLevelId } from "@/lib/math-crossword/levels";
@@ -29,6 +32,7 @@ import {
  * "Rozwiąż na ekranie" opens the game view (US-52) with the card shown; the solution switch does not reach it.
  */
 export default function MathCrosswordGenerator() {
+  const language = useLanguage();
   const { visit, bar, favorite } = useCardPage();
   const { profiles, activeId, ask, waitingForChild } = visit;
   const [solutionFor, setSolutionFor] = useState<string | null>(null);
@@ -74,8 +78,8 @@ export default function MathCrosswordGenerator() {
   );
   const levelControl = (
     <LevelChoice
-      level={mathCrosswordLevelById(levelId)}
-      levels={MATH_CROSSWORD_LEVELS}
+      level={levelOption(language, mathCrosswordLevelById(levelId))}
+      levels={levelOptions(language, MATH_CROSSWORD_LEVELS)}
       open={levelOpen}
       onOpenChange={setLevelOpen}
       onSelect={handleLevelSelect}
@@ -84,7 +88,7 @@ export default function MathCrosswordGenerator() {
   );
   const solutionControl = (
     <SettingToggle
-      label="Pokaż rozwiązanie"
+      label={t(language, "cardPage.showSolution")}
       checked={showSolution}
       onCheckedChange={(next) => {
         setSolutionFor(next ? cardKey : null);
@@ -108,7 +112,9 @@ export default function MathCrosswordGenerator() {
         failedText={
           view.failure === null
             ? undefined
-            : failureReason(view.failure, { levelLabel: mathCrosswordLevelById(levelId).label })
+            : failureReason(language, view.failure, {
+                levelLabel: levelLabel(language, mathCrosswordLevelById(levelId).name),
+              })
         }
         onGenerate={handleGenerate}
         printDisabled={view.kind !== "showing"}

@@ -7,6 +7,8 @@ import { nonogramPlainInstruction } from "@/lib/sheet/card-instructions";
 import { layoutPlainInstruction } from "@/lib/sheet/plain-instruction";
 import { instructionBoxHeight } from "@/lib/sheet/speech";
 import { cn } from "@/lib/utils";
+import { useLanguage } from "@/hooks/useLanguage";
+import { t } from "@/i18n/t";
 
 const TONE_FILL: Record<Tone, string> = {
   white: "var(--card)",
@@ -30,6 +32,7 @@ export function NonogramSimpleSheet({
   characterId: string;
   characterSrc: string | null;
 }) {
+  const language = useLanguage();
   const chips = NONOGRAM_SIMPLE_SHEET;
   const plain = layoutPlainInstruction(nonogramPlainInstruction(chips.instructionText));
   const instructionHeight = instructionBoxHeight(characterSrc !== null, plain.height);
@@ -62,7 +65,7 @@ export function NonogramSimpleSheet({
       )}
       style={{ printColorAdjust: "exact", WebkitPrintColorAdjust: "exact" }}
       role="img"
-      aria-label="Nonogram ze znaczkami"
+      aria-label={t(language, "cardPage.nonogramSimpleSheet")}
       data-card-key={card.key}
     >
       <rect width={sheet.page.width} height={sheet.page.height} fill="var(--card)" />

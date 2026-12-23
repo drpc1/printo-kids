@@ -1,3 +1,6 @@
+import type { PlainMessageKey } from "../../i18n/t.ts";
+import type { LevelTextSource } from "../level-text.ts";
+
 export const DEFAULT_LEVEL_ID = "lat5";
 
 export type LevelId = "lat3" | "lat4" | "lat5" | "lat6" | "lat7" | "nastolatek";
@@ -9,14 +12,9 @@ export interface MazePoint {
 
 export type MazeAlgorithm = "kruskal" | "backtracker";
 
-export interface Level {
+export interface Level extends LevelTextSource {
+  typicalAgeKey: PlainMessageKey;
   id: LevelId;
-  /** Name in the level list. */
-  label: string;
-  /** Text after "Poziom:" on the bar. */
-  barLabel: string;
-  description: string;
-  typicalAge: string;
   columns: number;
   rows: number;
   entrance: MazePoint;
@@ -29,10 +27,9 @@ export interface Level {
 export const LEVELS: readonly Level[] = [
   {
     id: "lat3",
-    label: "Poziom 1",
-    barLabel: "1",
-    description: "najszersze alejki, krótka droga",
-    typicalAge: "zwykle ok. 3 lata",
+    name: 1,
+    descriptionKey: "levels.labirynt.lat3",
+    typicalAgeKey: "age.about3",
     columns: 9,
     rows: 11,
     entrance: { row: 0, col: 4 },
@@ -42,10 +39,9 @@ export const LEVELS: readonly Level[] = [
   },
   {
     id: "lat4",
-    label: "Poziom 2",
-    barLabel: "2",
-    description: "szerokie alejki, kręta droga",
-    typicalAge: "zwykle ok. 4 lata",
+    name: 2,
+    descriptionKey: "levels.labirynt.lat4",
+    typicalAgeKey: "age.about4",
     columns: 11,
     rows: 13,
     entrance: { row: 0, col: 5 },
@@ -55,10 +51,9 @@ export const LEVELS: readonly Level[] = [
   },
   {
     id: "lat5",
-    label: "Poziom 3",
-    barLabel: "3",
-    description: "węższe alejki, dłuższa kręta droga",
-    typicalAge: "zwykle ok. 5 lat",
+    name: 3,
+    descriptionKey: "levels.labirynt.lat5",
+    typicalAgeKey: "age.about5",
     columns: 13,
     rows: 16,
     entrance: { row: 0, col: 6 },
@@ -68,10 +63,9 @@ export const LEVELS: readonly Level[] = [
   },
   {
     id: "lat6",
-    label: "Poziom 4",
-    barLabel: "4",
-    description: "wąskie alejki, długa kręta droga",
-    typicalAge: "zwykle ok. 6 lat",
+    name: 4,
+    descriptionKey: "levels.labirynt.lat6",
+    typicalAgeKey: "age.about6",
     columns: 15,
     rows: 18,
     entrance: { row: 0, col: 7 },
@@ -81,10 +75,9 @@ export const LEVELS: readonly Level[] = [
   },
   {
     id: "lat7",
-    label: "Poziom 5",
-    barLabel: "5",
-    description: "bardzo wąskie alejki, bardzo długa droga",
-    typicalAge: "zwykle 7–8 lat",
+    name: 5,
+    descriptionKey: "levels.labirynt.lat7",
+    typicalAgeKey: "age.7to8",
     columns: 19,
     rows: 23,
     entrance: { row: 0, col: 9 },
@@ -94,10 +87,9 @@ export const LEVELS: readonly Level[] = [
   },
   {
     id: "nastolatek",
-    label: "Poziom 6",
-    barLabel: "6",
-    description: "najwęższe alejki, start i meta w rogach",
-    typicalAge: "zwykle nastolatki",
+    name: 6,
+    descriptionKey: "levels.labirynt.nastolatek",
+    typicalAgeKey: "age.teens",
     columns: 29,
     rows: 35,
     entrance: { row: 0, col: 0 },
