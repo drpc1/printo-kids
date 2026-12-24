@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 28" width="210mm" height="28mm">
+<rect x="0" y="0" width="210" height="28" fill="#fff"/>
+<line class="guide" x1="10" y1="0" x2="10" y2="28" stroke="#2563eb" stroke-width="0.25" stroke-dasharray="1.2 1.2"/>
+<line class="guide" x1="200" y1="0" x2="200" y2="28" stroke="#2563eb" stroke-width="0.25" stroke-dasharray="1.2 1.2"/>
+<g data-place="bez postaci">
+<line class="guide" x1="10.5" y1="13.77" x2="199.5" y2="13.77" stroke="#15803d" stroke-width="0.5"/>
+<text x="105" y="12.02" fill="#000" font-family="ui-sans-serif, system-ui, sans-serif" font-size="7" text-anchor="middle" data-room="190">Uzupełnij krzyżówkę. Działania czytaj w prawo i w dół.</text>
+</g>
+</svg>
