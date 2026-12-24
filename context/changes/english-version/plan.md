@@ -721,13 +721,13 @@ Teksty, które czyta tylko markup `.astro` (zdanie pod nagłówkiem, opisy kart,
 
 #### Automated
 
-- [ ] 3.1 `npm test`, `npx astro check`, `npm run lint` (nowe klucze nie łamią kompletności)
-- [ ] 3.2 Raport i podgląd generują się bez błędu
+- [x] 3.1 `npm test`, `npx astro check`, `npm run lint` (nowe klucze nie łamią kompletności)
+- [x] 3.2 Raport i podgląd generują się bez błędu
 
 #### Manual
 
-- [ ] 3.3 Użytkowniczka przejrzała `print-fit/index.html` i wybrała wariant dla każdego przypadku
-- [ ] 3.4 `decisions.md` ma wiersz dla każdego przekroczenia i zapasu poniżej 3 mm
+- [x] 3.3 Użytkowniczka przejrzała `print-fit/index.html` i wybrała wariant dla każdego przypadku
+- [x] 3.4 `decisions.md` ma wiersz dla każdego przekroczenia i zapasu poniżej 3 mm
 
 ### Phase 4: Druk po angielsku i miniatury
 

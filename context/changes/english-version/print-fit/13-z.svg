@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 198 30" width="198mm" height="30mm">
+<svg x="0" y="0" width="62" height="30" viewBox="0 19.211 62 30">
+<rect x="0" y="19.211" width="62" height="30" fill="#fff"/>
+<g stroke="#000" stroke-width="0.65" stroke-linecap="square"><line x1="10" y1="41.134" x2="10" y2="47.685"/><line x1="16.552" y1="41.134" x2="23.103" y2="41.134"/><line x1="16.552" y1="47.685" x2="23.103" y2="47.685"/><line x1="23.103" y1="41.134" x2="29.655" y2="41.134"/><line x1="29.655" y1="41.134" x2="29.655" y2="47.685"/><line x1="29.655" y1="41.134" x2="36.207" y2="41.134"/><line x1="36.207" y1="41.134" x2="42.759" y2="41.134"/><line x1="36.207" y1="47.685" x2="42.759" y2="47.685"/><line x1="42.759" y1="41.134" x2="49.31" y2="41.134"/><line x1="49.31" y1="41.134" x2="55.862" y2="41.134"/><line x1="49.31" y1="47.685" x2="55.862" y2="47.685"/><line x1="55.862" y1="41.134" x2="62.414" y2="41.134"/><line x1="55.862" y1="47.685" x2="62.414" y2="47.685"/><line x1="16.552" y1="47.685" x2="16.552" y2="54.237"/><line x1="10" y1="47.685" x2="10" y2="54.237"/><line x1="23.103" y1="47.685" x2="23.103" y2="54.237"/><line x1="36.207" y1="47.685" x2="36.207" y2="54.237"/><line x1="42.759" y1="47.685" x2="42.759" y2="54.237"/><line x1="49.31" y1="47.685" x2="49.31" y2="54.237"/></g>
+<line class="guide" x1="10" y1="19.211" x2="10" y2="49.211" stroke="#2563eb" stroke-width="0.25" stroke-dasharray="1.2 1.2"/>
+<g data-place="Start, oba języki">
+<line class="guide" x1="4.176" y1="32.711" x2="22.376" y2="32.711" stroke="#b91c1c" stroke-width="0.5"/>
+<text x="13.276" y="29.211" fill="#000" font-family="ui-sans-serif, system-ui, sans-serif" font-size="7" text-anchor="middle" dominant-baseline="middle" data-from="10" data-to="200">Start</text>
+</g>
+</svg>
+<rect x="0" y="0" width="62" height="30" fill="none" stroke="#a1a1aa" stroke-width="0.3"/>
+<svg x="68" y="0" width="62" height="30" viewBox="148 262.366 62 30">
+<rect x="148" y="262.366" width="62" height="30" fill="#fff"/>
+<g stroke="#000" stroke-width="0.65" stroke-linecap="square"><line x1="154.138" y1="257.341" x2="154.138" y2="263.892"/><line x1="147.586" y1="263.892" x2="154.138" y2="263.892"/><line x1="167.241" y1="257.341" x2="167.241" y2="263.892"/><line x1="173.793" y1="257.341" x2="173.793" y2="263.892"/><line x1="167.241" y1="263.892" x2="173.793" y2="263.892"/><line x1="173.793" y1="263.892" x2="180.345" y2="263.892"/><line x1="186.897" y1="257.341" x2="186.897" y2="263.892"/><line x1="180.345" y1="263.892" x2="186.897" y2="263.892"/><line x1="193.448" y1="257.341" x2="193.448" y2="263.892"/><line x1="200" y1="257.341" x2="200" y2="263.892"/><line x1="147.586" y1="270.444" x2="154.138" y2="270.444"/><line x1="160.69" y1="263.892" x2="160.69" y2="270.444"/><line x1="154.138" y1="270.444" x2="160.69" y2="270.444"/><line x1="160.69" y1="270.444" x2="167.241" y2="270.444"/><line x1="167.241" y1="270.444" x2="173.793" y2="270.444"/><line x1="173.793" y1="270.444" x2="180.345" y2="270.444"/><line x1="180.345" y1="270.444" x2="186.897" y2="270.444"/><line x1="186.897" y1="270.444" x2="193.448" y2="270.444"/><line x1="200" y1="263.892" x2="200" y2="270.444"/></g>
+<line class="guide" x1="200" y1="262.366" x2="200" y2="292.366" stroke="#2563eb" stroke-width="0.25" stroke-dasharray="1.2 1.2"/>
+<g data-place="Meta, po polsku">
+<line class="guide" x1="189.444" y1="285.866" x2="204.004" y2="285.866" stroke="#b91c1c" stroke-width="0.5"/>
+<text x="196.724" y="282.366" fill="#000" font-family="ui-sans-serif, system-ui, sans-serif" font-size="7" text-anchor="middle" dominant-baseline="middle" data-from="10" data-to="200">Meta</text>
+</g>
+</svg>
+<rect x="68" y="0" width="62" height="30" fill="none" stroke="#a1a1aa" stroke-width="0.3"/>
+<svg x="136" y="0" width="62" height="30" viewBox="148 262.366 62 30">
+<rect x="148" y="262.366" width="62" height="30" fill="#fff"/>
+<g stroke="#000" stroke-width="0.65" stroke-linecap="square"><line x1="154.138" y1="257.341" x2="154.138" y2="263.892"/><line x1="147.586" y1="263.892" x2="154.138" y2="263.892"/><line x1="167.241" y1="257.341" x2="167.241" y2="263.892"/><line x1="173.793" y1="257.341" x2="173.793" y2="263.892"/><line x1="167.241" y1="263.892" x2="173.793" y2="263.892"/><line x1="173.793" y1="263.892" x2="180.345" y2="263.892"/><line x1="186.897" y1="257.341" x2="186.897" y2="263.892"/><line x1="180.345" y1="263.892" x2="186.897" y2="263.892"/><line x1="193.448" y1="257.341" x2="193.448" y2="263.892"/><line x1="200" y1="257.341" x2="200" y2="263.892"/><line x1="147.586" y1="270.444" x2="154.138" y2="270.444"/><line x1="160.69" y1="263.892" x2="160.69" y2="270.444"/><line x1="154.138" y1="270.444" x2="160.69" y2="270.444"/><line x1="160.69" y1="270.444" x2="167.241" y2="270.444"/><line x1="167.241" y1="270.444" x2="173.793" y2="270.444"/><line x1="173.793" y1="270.444" x2="180.345" y2="270.444"/><line x1="180.345" y1="270.444" x2="186.897" y2="270.444"/><line x1="186.897" y1="270.444" x2="193.448" y2="270.444"/><line x1="200" y1="263.892" x2="200" y2="270.444"/></g>
+<line class="guide" x1="200" y1="262.366" x2="200" y2="292.366" stroke="#2563eb" stroke-width="0.25" stroke-dasharray="1.2 1.2"/>
+<g data-place="Finish, po angielsku">
+<line class="guide" x1="185.804" y1="285.866" x2="207.644" y2="285.866" stroke="#b91c1c" stroke-width="0.5"/>
+<text x="196.724" y="282.366" fill="#000" font-family="ui-sans-serif, system-ui, sans-serif" font-size="7" text-anchor="middle" dominant-baseline="middle" data-from="10" data-to="200">Finish</text>
+</g>
+</svg>
+<rect x="136" y="0" width="62" height="30" fill="none" stroke="#a1a1aa" stroke-width="0.3"/>
+</svg>
