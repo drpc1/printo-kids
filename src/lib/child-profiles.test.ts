@@ -516,7 +516,7 @@ void describe("sortProfiles", () => {
       { id: "a", name: "Antek", character: "none" },
     ];
     const input: ChildProfile[] = profiles.map((profile) => ({ ...profile }));
-    const ordered = sortProfiles(profiles);
+    const ordered = sortProfiles("pl", profiles);
 
     assert.deepEqual(ordered, [
       { id: "a", name: "Antek", character: "none" },
@@ -526,6 +526,18 @@ void describe("sortProfiles", () => {
     ]);
     assert.notEqual(ordered, profiles);
     assert.deepEqual(profiles, input);
+  });
+
+  void test("follows the alphabet of the page language", () => {
+    const profiles: ChildProfile[] = [
+      { id: "z", name: "Luke", character: "none" },
+      { id: "l", name: "Łucja", character: "none" },
+    ];
+    const names = (language: "pl" | "en") => sortProfiles(language, profiles).map((profile) => profile.name);
+
+    // Ł is a letter of its own after L in Polish, and a form of L in English.
+    assert.deepEqual(names("pl"), ["Luke", "Łucja"]);
+    assert.deepEqual(names("en"), ["Łucja", "Luke"]);
   });
 });
 

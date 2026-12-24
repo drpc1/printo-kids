@@ -31,7 +31,7 @@ test.describe("Christmas characters", () => {
     await page.clock.setFixedTime(new Date(2026, 11, 10, 12, 0, 0));
     await openWith(page, "none");
     const labels = await listLabels(page);
-    expect(labels.slice(0, 4)).toEqual(["Brak", "Bałwanek", "Mikołaj", "Renifer"]);
+    expect(labels.slice(0, 6)).toEqual(["Brak", "Bałwanek", "Mikołaj", "Niedźwiedź polarny", "Pingwin", "Renifer"]);
     expect(labels).toContain("Wróżka");
     await expect(page.getByRole("dialog").locator('[data-slot="separator"]')).toHaveCount(1);
 
@@ -49,16 +49,16 @@ test.describe("Christmas characters", () => {
     const labels = await listLabels(page);
     expect(labels).not.toContain("Mikołaj");
     expect(labels).not.toContain("Renifer");
-    expect(labels.slice(0, 4)).toEqual(["Brak", "Bocian", "Motyl", "Pszczółka"]);
+    expect(labels.slice(0, 6)).toEqual(["Brak", "Bocian", "Kurczaczek", "Motyl", "Pszczółka", "Zajączek"]);
     await expect(page.getByRole("dialog").locator('[data-slot="separator"]')).toHaveCount(1);
   });
 
-  test("on 10 March a remembered Mikołaj stays selected, on top of the list and on the card", async ({ page }) => {
+  test("on 10 March a remembered Mikołaj stays selected, on the list and on the card", async ({ page }) => {
     await page.clock.setFixedTime(new Date(2027, 2, 10, 12, 0, 0));
     await openWith(page, "mikolaj");
     await expect(page.getByRole("button", { name: "Postać: Mikołaj" })).toBeVisible();
     const labels = await listLabels(page);
-    expect(labels.slice(0, 2)).toEqual(["Brak", "Mikołaj"]);
+    expect(labels.slice(0, 4)).toEqual(["Brak", "Bocian", "Kurczaczek", "Mikołaj"]);
     await expect(page.getByRole("dialog").getByRole("button", { name: "Mikołaj" })).toHaveAttribute(
       "aria-pressed",
       "true",

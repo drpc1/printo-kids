@@ -20,6 +20,7 @@ import { readActiveProfile } from "@/lib/active-profile";
 import { Separator } from "@/components/ui/separator";
 import { useLanguage } from "@/hooks/useLanguage";
 import { useToday } from "@/hooks/useToday";
+import { t } from "@/i18n/t";
 import { LanguageSwitch } from "@/components/LanguageSwitch";
 import { profileCardGroups } from "@/lib/card-summary";
 import { readLastUsed } from "@/lib/last-used";
@@ -39,20 +40,17 @@ import { cn } from "@/lib/utils";
 // Dialog rows stay at the size of Generuj and Drukuj: 16 px text below sm, 18 px from sm, 44 px tall either way.
 export const DIALOG_ROW_CLASS = "h-auto justify-start px-4 py-2.5 text-base sm:py-2 sm:text-lg";
 
-const NAME_ERROR_TEXT = {
-  empty: "Wpisz imię",
-  "too-long": "Imię może mieć najwyżej 40 znaków",
-  duplicate: "Takie imię już jest",
+const NAME_ERROR_KEY = {
+  empty: "profile.nameEmpty",
+  "too-long": "profile.nameTooLong",
+  duplicate: "profile.nameDuplicate",
 } as const;
-
-const SAVE_ERROR_TEXT = "Nie udało się zapisać profilu";
 const OWN_IMAGE_ACCEPT = "image/jpeg,image/png,image/webp,image/heic,image/heif,.jpg,.jpeg,.png,.webp,.heic,.heif";
-const FILE_ERROR_TEXT = {
-  size: "Plik jest większy niż 8 MB.",
-  type: "Wybierz plik JPEG, PNG albo WebP.",
-  decode: "Nie da się otworzyć tego pliku.",
+const FILE_ERROR_KEY = {
+  size: "ownImage.tooLarge",
+  type: "ownImage.wrongType",
+  decode: "ownImage.unreadable",
 } as const;
-const STORE_ERROR_TEXT = "Nie udało się zachować obrazka.";
 
 type ProfilePanel = "menu" | "form" | "delete" | "edit" | "favorite-list" | "draft-list";
 
@@ -80,8 +78,9 @@ export function ProfileCorner({
   /** Card settings the new profile starts with: the bar of the card page it is created on. */
   newProfileCards?: CardSettingsMap;
 }) {
+  const language = useLanguage();
   const activeProfile = profiles.find((profile) => profile.id === activeId) ?? null;
-  const cornerLabel = activeProfile === null ? "Profil" : activeProfile.name;
+  const cornerLabel = activeProfile === null ? t(language, "profile.corner") : activeProfile.name;
   const [profileOpen, setProfileOpen] = useState(ask);
   const [panel, setPanel] = useState<ProfilePanel>("menu");
   const createLock = useRef(false);
@@ -188,7 +187,7 @@ export function ProfileCorner({
     const saved = updateProfiles(localStorage, ALLOWED_CHARACTER_IDS, (stored) => after(stored).profiles);
     if (!saved.ok) {
       deleteLock.current = false;
-      setDeleteError(SAVE_ERROR_TEXT);
+      setDeleteError(t(language, "bar.saveProfileFailed"));
       return;
     }
     const next = after(saved.before);
@@ -253,7 +252,7 @@ export function ProfileCorner({
       return unchanged(current) ? stored : withFavorite(stored, current.id, id, ALLOWED_CHARACTER_IDS, imageHref);
     });
     if (!saved.ok) {
-      setFavoriteError(SAVE_ERROR_TEXT);
+      setFavoriteError(t(language, "bar.saveProfileFailed"));
       return;
     }
     const current = saved.before.find((profile) => profile.id === activeProfile.id);
@@ -286,7 +285,7 @@ export function ProfileCorner({
       profiles.map((profile) => profile.name),
     );
     if (nameError !== null) {
-      setFormError(NAME_ERROR_TEXT[nameError]);
+      setFormError(t(language, NAME_ERROR_KEY[nameError]));
       return;
     }
 
@@ -298,7 +297,7 @@ export function ProfileCorner({
       newProfileCards,
     );
     if (profile === null) {
-      setFormError(SAVE_ERROR_TEXT);
+      setFormError(t(language, "bar.saveProfileFailed"));
       return;
     }
     createLock.current = true;
@@ -313,7 +312,7 @@ export function ProfileCorner({
     );
     if (!saved.ok) {
       createLock.current = false;
-      setFormError(SAVE_ERROR_TEXT);
+      setFormError(t(language, "bar.saveProfileFailed"));
       return;
     }
 
@@ -347,9 +346,10 @@ export function ProfileCorner({
       </div>
       <DialogContent
         className={cn("max-h-[calc(100dvh-2rem)]")}
+        closeLabel={t(language, "dialog.close")}
         header={
           panel === "favorite-list" || panel === "draft-list" ? (
-            <DialogTitle className={cn("truncate")}>Ulubiona postać</DialogTitle>
+            <DialogTitle className={cn("truncate")}>{t(language, "profile.favoriteTitle")}</DialogTitle>
           ) : undefined
         }
         onEscapeKeyDown={(event) => {
@@ -369,7 +369,9 @@ export function ProfileCorner({
       >
         {panel === "delete" && pendingDelete !== null ? (
           <div className={cn("flex flex-col gap-4")}>
-            <DialogTitle className={cn("break-words")}>{`Usunąć profil ${pendingDelete.name}?`}</DialogTitle>
+            <DialogTitle className={cn("break-words")}>
+              {t(language, "profile.deleteQuestion", { name: pendingDelete.name })}
+            </DialogTitle>
             {deleteError !== null ? (
               <p id="child-profile-delete-error" role="alert" className={cn("text-destructive text-sm")}>
                 {deleteError}
@@ -377,14 +379,14 @@ export function ProfileCorner({
             ) : null}
             <div className={cn("flex flex-col-reverse gap-2 sm:flex-row sm:justify-end")}>
               <Button type="button" variant="outline" onClick={cancelDelete}>
-                Anuluj
+                {t(language, "profile.cancel")}
               </Button>
               <Button
                 type="button"
                 aria-describedby={deleteError !== null ? "child-profile-delete-error" : undefined}
                 onClick={confirmDelete}
               >
-                Usuń
+                {t(language, "profile.delete")}
               </Button>
             </div>
           </div>
@@ -421,9 +423,9 @@ export function ProfileCorner({
           <div className={cn("flex flex-col gap-2")}>
             {profiles.length >= 1 ? (
               <>
-                <DialogTitle className={cn("sr-only")}>Profil</DialogTitle>
+                <DialogTitle className={cn("sr-only")}>{t(language, "profile.corner")}</DialogTitle>
                 <TooltipProvider>
-                  {sortProfiles(profiles).map((profile) => (
+                  {sortProfiles(language, profiles).map((profile) => (
                     <div key={profile.id} className={cn("flex w-full items-start gap-2")}>
                       <Button
                         type="button"
@@ -446,7 +448,7 @@ export function ProfileCorner({
                             type="button"
                             variant="ghost"
                             size="icon"
-                            aria-label={`Edytuj ${profile.name}`}
+                            aria-label={t(language, "profile.editName", { name: profile.name })}
                             className={cn("shrink-0")}
                             onClick={() => {
                               openEdit(profile);
@@ -455,7 +457,7 @@ export function ProfileCorner({
                             <Pencil className={cn("size-4")} aria-hidden />
                           </Button>
                         </TooltipTrigger>
-                        <TooltipContent>Edytuj</TooltipContent>
+                        <TooltipContent>{t(language, "profile.edit")}</TooltipContent>
                       </Tooltip>
                       <Tooltip>
                         <TooltipTrigger asChild>
@@ -463,7 +465,7 @@ export function ProfileCorner({
                             type="button"
                             variant="ghost"
                             size="icon"
-                            aria-label={`Usuń ${profile.name}`}
+                            aria-label={t(language, "profile.deleteName", { name: profile.name })}
                             className={cn("shrink-0")}
                             onClick={() => {
                               openDelete(profile);
@@ -472,7 +474,7 @@ export function ProfileCorner({
                             <Trash2 className={cn("size-4")} aria-hidden />
                           </Button>
                         </TooltipTrigger>
-                        <TooltipContent>Usuń</TooltipContent>
+                        <TooltipContent>{t(language, "profile.delete")}</TooltipContent>
                       </Tooltip>
                     </div>
                   ))}
@@ -484,12 +486,12 @@ export function ProfileCorner({
                     className={cn(DIALOG_ROW_CLASS, "w-full")}
                     onClick={handleClearProfile}
                   >
-                    Bez profilu
+                    {t(language, "profile.none")}
                   </Button>
                 ) : null}
               </>
             ) : (
-              <DialogTitle className={cn("break-words")}>Profil</DialogTitle>
+              <DialogTitle className={cn("break-words")}>{t(language, "profile.corner")}</DialogTitle>
             )}
             <Button
               type="button"
@@ -498,15 +500,15 @@ export function ProfileCorner({
               onClick={openCreateForm}
             >
               <Plus className={cn("size-4")} aria-hidden />
-              Dodaj profil
+              {t(language, "profile.add")}
             </Button>
           </div>
         ) : (
           <form className={cn("flex flex-col gap-4")} onSubmit={handleCreate}>
-            <DialogTitle className={cn("sr-only")}>Imię</DialogTitle>
+            <DialogTitle className={cn("sr-only")}>{t(language, "profile.nameTitle")}</DialogTitle>
             <div className={cn("flex flex-col gap-2")}>
               <label htmlFor="child-profile-name" className={cn("text-sm font-medium")}>
-                Imię:
+                {t(language, "profile.nameLabel")}
               </label>
               <Input
                 id="child-profile-name"
@@ -531,9 +533,9 @@ export function ProfileCorner({
             />
             <div className={cn("flex flex-col-reverse gap-2 sm:flex-row sm:justify-end")}>
               <Button type="button" variant="outline" onClick={handleCancel}>
-                Anuluj
+                {t(language, "profile.cancel")}
               </Button>
-              <Button type="submit">Utwórz</Button>
+              <Button type="submit">{t(language, "profile.create")}</Button>
             </div>
           </form>
         )}
@@ -559,15 +561,16 @@ function ProfileCharacterControl({
   onOpen: () => void;
 }) {
   const catalog = character === OWN_IMAGE_ID ? null : characterRow(character);
-  const label = characterName(useLanguage(), character);
+  const language = useLanguage();
+  const label = characterName(language, character);
   const src = catalog === null ? thumbHref : catalog.src;
   return (
     <div className={cn("flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between")}>
-      <p className={cn("text-sm font-medium")}>Ulubiona postać:</p>
+      <p className={cn("text-sm font-medium")}>{t(language, "profile.favoriteLabel")}</p>
       <Button
         type="button"
         variant="ghost"
-        aria-label={`Postać: ${label}`}
+        aria-label={t(language, "bar.choiceName", { label: t(language, "bar.character"), value: label })}
         className={cn(DIALOG_ROW_CLASS, "w-full sm:w-auto")}
         onClick={onOpen}
       >
@@ -593,12 +596,10 @@ function ProfileSummary({ profile }: { profile: ChildProfile }) {
   const { used, defaults } = profileCardGroups(language, profile, today);
   return (
     <div className={cn("flex flex-col gap-2")}>
-      <p className={cn("text-muted-foreground text-sm")}>
-        Ustawienia każdej karty zapamiętują się same, a ulubiona postać zmienia się tylko jawnie.
-      </p>
+      <p className={cn("text-muted-foreground text-sm")}>{t(language, "summary.intro")}</p>
       <div className={cn("border-border rounded-md border")}>
         {used.length > 0 ? (
-          <ul aria-label="Karty z ustawieniami profilu">
+          <ul aria-label={t(language, "summary.usedList")}>
             {used.map((summary) => (
               <li key={summary.id} className={cn("border-border border-t first:border-t-0")}>
                 <a href={summary.href} className={cn(SUMMARY_LINK_CLASS)}>
@@ -612,13 +613,15 @@ function ProfileSummary({ profile }: { profile: ChildProfile }) {
         {defaults.length > 0 ? (
           <details open={used.length === 0} className={cn("group border-border border-t first:border-t-0")}>
             <summary className={cn(SUMMARY_LINK_CLASS, "cursor-pointer list-none [&::-webkit-details-marker]:hidden")}>
-              <span className={cn("text-muted-foreground")}>Domyślne ({defaults.length})</span>
+              <span className={cn("text-muted-foreground")}>
+                {t(language, "summary.defaultsCount", { count: defaults.length })}
+              </span>
               <ChevronDown
                 className={cn("text-muted-foreground size-4 shrink-0 transition-transform group-open:rotate-180")}
                 aria-hidden
               />
             </summary>
-            <ul aria-label="Karty z ustawieniami domyślnymi">
+            <ul aria-label={t(language, "summary.defaultsList")}>
               {defaults.map((summary) => (
                 <li key={summary.id} className={cn("border-border border-t")}>
                   <a href={summary.href} className={cn(SUMMARY_LINK_CLASS)}>
@@ -645,7 +648,7 @@ export function CharacterChoiceRows({
   onCopied: (href: string) => void;
 }) {
   const language = useLanguage();
-  const pick = characterPickRowsOn(useToday(), selected);
+  const pick = characterPickRowsOn(language, useToday(), selected);
   const inputRef = useRef<HTMLInputElement>(null);
   const request = useRef(0);
   const [deviceHref, setDeviceHref] = useState<string | null>(() => readOwnImage(localStorage));
@@ -663,7 +666,7 @@ export function CharacterChoiceRows({
       return;
     }
     if ("reason" in result) {
-      setFileError(FILE_ERROR_TEXT[result.reason]);
+      setFileError(t(language, FILE_ERROR_KEY[result.reason]));
       return;
     }
     const saved = writeOwnImage(localStorage, result.href);
@@ -671,7 +674,7 @@ export function CharacterChoiceRows({
       return;
     }
     if (!saved) {
-      setFileError(STORE_ERROR_TEXT);
+      setFileError(t(language, "ownImage.notKept"));
       return;
     }
     setDeviceHref(result.href);
@@ -720,7 +723,7 @@ export function CharacterChoiceRows({
         </Button>
         {deviceHref !== null ? (
           <Button type="button" variant="ghost" className={cn("shrink-0")} onClick={openFile}>
-            Zmień
+            {t(language, "ownImage.change")}
           </Button>
         ) : null}
       </div>

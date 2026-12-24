@@ -28,7 +28,11 @@ test.describe("seasons characters", () => {
   test.skip(({ isMobile }) => isMobile, "layout-independent flow");
 
   const seasons = [
-    { name: "spring", date: new Date(2027, 4, 20, 12), labels: ["Brak", "Bocian", "Motyl", "Pszczółka"] },
+    {
+      name: "spring",
+      date: new Date(2027, 4, 20, 12),
+      labels: ["Brak", "Bocian", "Mama", "Miś z balonem", "Motyl", "Pszczółka"],
+    },
     { name: "summer", date: new Date(2027, 6, 10, 12), labels: ["Brak", "Biedronka", "Krab"] },
     { name: "autumn", date: new Date(2026, 9, 10, 12), labels: ["Brak", "Jeż", "Lis", "Wiewiórka"] },
   ];
@@ -65,7 +69,7 @@ test.describe("seasons characters", () => {
     await openWith(page, "pszczolka");
     await expect(page.getByRole("button", { name: "Postać: Pszczółka" })).toBeVisible();
     const labels = await listLabels(page);
-    expect(labels.slice(0, 2)).toEqual(["Brak", "Pszczółka"]);
+    expect(labels.slice(0, 5)).toEqual(["Brak", "Biedronka", "Krab", "Miś z balonem", "Pszczółka"]);
     await expect(page.getByRole("dialog").getByRole("button", { name: "Pszczółka" })).toHaveAttribute(
       "aria-pressed",
       "true",

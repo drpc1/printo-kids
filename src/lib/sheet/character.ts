@@ -1,4 +1,4 @@
-import type { LanguageId } from "../../i18n/languages.ts";
+import { languageTag, type LanguageId } from "../../i18n/languages.ts";
 import { t, type PlainMessageKey } from "../../i18n/t.ts";
 import { inAnyWindow, type DateWindow } from "../date-window.ts";
 
@@ -355,20 +355,30 @@ export function characterContentRight(id: string): number {
 }
 
 /**
- * The rows of the pick list on `today`: a character with a window is offered only inside it, except the one that
- * is `selected` (a saved favourite or last-used one stays on the list). `separatorAfter` is the id of the last
- * seasonal row shown, where the list draws a line, or null when none is shown. The catalog itself does not depend
- * on the date, so a saved seasonal character is never replaced by "Brak".
+ * The rows of the pick list on `today`, in the order of the list: "Brak", then the characters with a window (seasons,
+ * holidays, events), then the permanent ones, each group in the alphabet of `language`. A character with a window is
+ * offered only inside it, except the one that is `selected` (a saved favourite or last-used one stays on the list, in
+ * its place in the group). `separatorAfter` is the id of the last seasonal row shown, where the list draws a line, or
+ * null when none is shown. The catalog itself does not depend on the date, so a saved seasonal character is never
+ * replaced by "Brak".
  */
 export function characterPickRowsOn(
+  language: LanguageId,
   today: Date,
   selected: string,
 ): { rows: readonly (typeof CHARACTER_CHOICES)[number][]; separatorAfter: string | null } {
-  const rows = CHARACTER_CHOICES.filter(
+  const tag = languageTag(language);
+  const byName = (left: (typeof CHARACTER_CHOICES)[number], right: (typeof CHARACTER_CHOICES)[number]) =>
+    t(language, left.labelKey).localeCompare(t(language, right.labelKey), tag);
+  const offered = CHARACTER_CHOICES.filter(
     (row) => !("window" in row) || row.id === selected || inAnyWindow(row.window, today),
   );
-  const seasonal = rows.filter((row) => "window" in row);
-  return { rows, separatorAfter: seasonal.length === 0 ? null : seasonal[seasonal.length - 1].id };
+  const seasonal = offered.filter((row) => "window" in row).sort(byName);
+  const permanent = offered.filter((row) => !("window" in row) && row.id !== noneChoice.id).sort(byName);
+  return {
+    rows: [noneChoice, ...seasonal, ...permanent],
+    separatorAfter: seasonal.length === 0 ? null : seasonal[seasonal.length - 1].id,
+  };
 }
 
 export function characterSheetSrc(id: string): string | null {

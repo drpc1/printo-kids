@@ -62,7 +62,7 @@ const catalog = [
 ] as const;
 
 void describe("character catalog", () => {
-  void test("lists Brak, the thirteen seasonal characters, the fifteen event characters, then eleven characters in Polish alphabetical order", () => {
+  void test("holds Brak, the thirteen seasonal characters, the fifteen event characters and the eleven permanent ones", () => {
     assert.deepEqual(
       CHARACTER_CHOICES.map((row) => ({ id: row.id, label: t("pl", row.labelKey), src: row.src })),
       [...catalog],
@@ -175,7 +175,51 @@ void describe("character drawing margins", () => {
 
 void describe("the pick list and the windows of the seasonal characters", () => {
   const ids = (today: Date, selected = "none"): string[] =>
-    characterPickRowsOn(today, selected).rows.map((row) => row.id);
+    characterPickRowsOn("pl", today, selected).rows.map((row) => row.id);
+  const names = (language: "pl" | "en", today: Date, selected = "none"): string[] =>
+    characterPickRowsOn(language, today, selected).rows.map((row) => t(language, row.labelKey));
+
+  void test("10 December: Brak, the characters with a window and then the permanent ones, each in the alphabet of the page", () => {
+    const day = new Date(2026, 11, 10);
+    assert.deepEqual(names("pl", day), [
+      "Brak",
+      "Bałwanek",
+      "Mikołaj",
+      "Niedźwiedź polarny",
+      "Pingwin",
+      "Renifer",
+      "Dinozaur",
+      "Jednorożec",
+      "Kot",
+      "Pies",
+      "Rakieta",
+      "Robot",
+      "Samochodzik",
+      "Smok",
+      "Strażak",
+      "Syrenka",
+      "Wróżka",
+    ]);
+    assert.deepEqual(names("en", day), [
+      "None",
+      "Father Christmas",
+      "Penguin",
+      "Polar bear",
+      "Reindeer",
+      "Snowman",
+      "Cat",
+      "Dinosaur",
+      "Dog",
+      "Dragon",
+      "Fairy",
+      "Firefighter",
+      "Mermaid",
+      "Robot",
+      "Rocket",
+      "Toy car",
+      "Unicorn",
+    ]);
+  });
   const AUTUMN = ["jez", "lis", "wiewiorka"];
 
   void test("autumn, 1 September - 30 November: the autumn characters (Christmas starts on 1 December), 15 rows, a line after Wiewiórka", () => {
@@ -185,23 +229,23 @@ void describe("the pick list and the windows of the seasonal characters", () => 
       new Date(2026, 10, 10),
       new Date(2026, 10, 30, 23, 59),
     ]) {
-      const pick = characterPickRowsOn(day, "none");
+      const pick = characterPickRowsOn("pl", day, "none");
       assert.equal(pick.rows.length, 15, day.toDateString());
       assert.deepEqual(ids(day).slice(0, 4), ["none", ...AUTUMN], day.toDateString());
       assert.equal(pick.separatorAfter, "wiewiorka", day.toDateString());
     }
   });
 
-  void test("1 December - 6 January: Christmas and winter characters, 17 rows, a line after Niedźwiedź polarny", () => {
+  void test("1 December - 6 January: Christmas and winter characters, 17 rows, a line after Renifer", () => {
     for (const day of [new Date(2026, 11, 1), new Date(2026, 11, 31), new Date(2027, 0, 6)]) {
-      const pick = characterPickRowsOn(day, "none");
+      const pick = characterPickRowsOn("pl", day, "none");
       assert.equal(pick.rows.length, 17, day.toDateString());
       assert.deepEqual(
         ids(day).slice(0, 6),
-        ["none", "balwanek", "mikolaj", "renifer", "pingwin", "niedzwiedz-polarny"],
+        ["none", "balwanek", "mikolaj", "niedzwiedz-polarny", "pingwin", "renifer"],
         day.toDateString(),
       );
-      assert.equal(pick.separatorAfter, "niedzwiedz-polarny", day.toDateString());
+      assert.equal(pick.separatorAfter, "renifer", day.toDateString());
     }
   });
 
@@ -213,16 +257,16 @@ void describe("the pick list and the windows of the seasonal characters", () => 
       new Date(2027, 1, 28),
       new Date(2028, 1, 29),
     ]) {
-      const pick = characterPickRowsOn(day, "none");
+      const pick = characterPickRowsOn("pl", day, "none");
       assert.equal(pick.rows.length, 15, day.toDateString());
-      assert.deepEqual(ids(day).slice(0, 4), ["none", "balwanek", "pingwin", "niedzwiedz-polarny"], day.toDateString());
-      assert.equal(pick.separatorAfter, "niedzwiedz-polarny", day.toDateString());
+      assert.deepEqual(ids(day).slice(0, 4), ["none", "balwanek", "niedzwiedz-polarny", "pingwin"], day.toDateString());
+      assert.equal(pick.separatorAfter, "pingwin", day.toDateString());
     }
   });
 
   void test("spring is 1 March - 31 May: Bocian, Motyl, Pszczółka, 15 rows", () => {
     for (const day of [new Date(2027, 2, 1), new Date(2027, 4, 5), new Date(2027, 4, 11, 23, 59)]) {
-      const pick = characterPickRowsOn(day, "none");
+      const pick = characterPickRowsOn("pl", day, "none");
       assert.equal(pick.rows.length, 15, day.toDateString());
       assert.deepEqual(ids(day).slice(0, 4), ["none", "bocian", "motyl", "pszczolka"], day.toDateString());
       assert.equal(pick.separatorAfter, "pszczolka", day.toDateString());
@@ -236,7 +280,7 @@ void describe("the pick list and the windows of the seasonal characters", () => 
       new Date(2027, 5, 25),
       new Date(2027, 7, 14, 23, 59),
     ]) {
-      const pick = characterPickRowsOn(day, "none");
+      const pick = characterPickRowsOn("pl", day, "none");
       assert.equal(pick.rows.length, 14, day.toDateString());
       assert.deepEqual(ids(day).slice(0, 3), ["none", "biedronka", "krab"], day.toDateString());
       assert.equal(pick.separatorAfter, "krab", day.toDateString());
@@ -245,20 +289,20 @@ void describe("the pick list and the windows of the seasonal characters", () => 
 
   void test("every day of the year has at least one seasonal row, and the windows leave no gap", () => {
     for (let day = new Date(2027, 0, 1); day.getFullYear() === 2027; day.setDate(day.getDate() + 1)) {
-      assert.notEqual(characterPickRowsOn(day, "none").separatorAfter, null, day.toDateString());
+      assert.notEqual(characterPickRowsOn("pl", day, "none").separatorAfter, null, day.toDateString());
     }
   });
 
-  void test("a selected Christmas character keeps its row outside the window, before the summer characters", () => {
+  void test("a selected Christmas character keeps its row outside the window, in its place among the summer ones", () => {
     const summer = new Date(2026, 6, 1);
-    assert.deepEqual(ids(summer, "mikolaj").slice(0, 3), ["none", "mikolaj", "biedronka"]);
-    assert.equal(characterPickRowsOn(summer, "mikolaj").separatorAfter, "krab");
+    assert.deepEqual(ids(summer, "mikolaj").slice(0, 4), ["none", "biedronka", "krab", "mikolaj"]);
+    assert.equal(characterPickRowsOn("pl", summer, "mikolaj").separatorAfter, "mikolaj");
   });
 
-  void test("a selected Pszczółka stays on the list in autumn, after the autumn characters", () => {
+  void test("a selected Pszczółka stays on the list in autumn, among the autumn characters", () => {
     const autumn = new Date(2026, 9, 1);
-    assert.equal(ids(autumn, "pszczolka").includes("pszczolka"), true);
-    assert.equal(characterPickRowsOn(autumn, "pszczolka").separatorAfter, "wiewiorka");
+    assert.deepEqual(ids(autumn, "pszczolka").slice(1, 5), ["jez", "lis", "pszczolka", "wiewiorka"]);
+    assert.equal(characterPickRowsOn("pl", autumn, "pszczolka").separatorAfter, "wiewiorka");
     assert.equal(ids(autumn).includes("pszczolka"), false);
   });
 
@@ -269,25 +313,30 @@ void describe("the pick list and the windows of the seasonal characters", () => 
     assert.equal(characterChoice("pingwin"), "pingwin");
   });
 
-  void test("Dzień Babci i Dziadka, 7-23 January: Babcia and Dziadek after the winter characters", () => {
+  void test("Dzień Babci i Dziadka, 7-23 January: Babcia and Dziadek among the winter characters", () => {
     for (const day of [new Date(2027, 0, 7), new Date(2027, 0, 23, 23, 59)]) {
-      const pick = characterPickRowsOn(day, "none");
+      const pick = characterPickRowsOn("pl", day, "none");
       assert.equal(ids(day).includes("babcia") && ids(day).includes("dziadek"), true, day.toDateString());
-      assert.equal(pick.separatorAfter, "dziadek", day.toDateString());
+      assert.deepEqual(
+        ids(day).slice(1, 6),
+        ["babcia", "balwanek", "dziadek", "niedzwiedz-polarny", "pingwin"],
+        day.toDateString(),
+      );
+      assert.equal(pick.separatorAfter, "pingwin", day.toDateString());
     }
     for (const day of [new Date(2027, 0, 6), new Date(2027, 0, 24)]) {
       assert.equal(ids(day).includes("babcia"), false, day.toDateString());
     }
   });
 
-  void test("Walentynki, 31 January - 15 February: Miś and Amorek, a line after Amorek", () => {
+  void test("Walentynki, 31 January - 15 February: Miś and Amorek among the winter characters", () => {
     for (const day of [new Date(2027, 0, 31), new Date(2027, 1, 14), new Date(2027, 1, 15, 23, 59)]) {
       assert.deepEqual(
         ids(day).slice(1, 6),
-        ["balwanek", "pingwin", "niedzwiedz-polarny", "mis", "amorek"],
+        ["amorek", "balwanek", "mis", "niedzwiedz-polarny", "pingwin"],
         day.toDateString(),
       );
-      assert.equal(characterPickRowsOn(day, "none").separatorAfter, "amorek", day.toDateString());
+      assert.equal(characterPickRowsOn("pl", day, "none").separatorAfter, "pingwin", day.toDateString());
     }
     assert.equal(ids(new Date(2027, 1, 16)).includes("amorek"), false);
   });
@@ -295,8 +344,8 @@ void describe("the pick list and the windows of the seasonal characters", () => 
   void test("Miś has two windows: Walentynki and Dzień Pluszowego Misia (11-26 November)", () => {
     const november = [new Date(2026, 10, 11), new Date(2026, 10, 25), new Date(2026, 10, 26, 23, 59)];
     for (const day of november) {
-      assert.deepEqual(ids(day).slice(1, 5), ["jez", "lis", "wiewiorka", "mis"], day.toDateString());
-      assert.equal(characterPickRowsOn(day, "none").separatorAfter, "mis", day.toDateString());
+      assert.deepEqual(ids(day).slice(1, 5), ["jez", "lis", "mis", "wiewiorka"], day.toDateString());
+      assert.equal(characterPickRowsOn("pl", day, "none").separatorAfter, "wiewiorka", day.toDateString());
     }
     for (const day of [new Date(2026, 10, 10), new Date(2026, 10, 27), new Date(2027, 5, 1)]) {
       assert.equal(ids(day).includes("mis"), false, day.toDateString());
@@ -307,10 +356,10 @@ void describe("the pick list and the windows of the seasonal characters", () => 
     for (const day of [new Date(2027, 2, 8), new Date(2027, 3, 4), new Date(2027, 3, 30, 23, 59)]) {
       assert.deepEqual(
         ids(day).slice(1, 6),
-        ["bocian", "motyl", "pszczolka", "zajaczek", "kurczaczek"],
+        ["bocian", "kurczaczek", "motyl", "pszczolka", "zajaczek"],
         day.toDateString(),
       );
-      assert.equal(characterPickRowsOn(day, "none").separatorAfter, "kurczaczek", day.toDateString());
+      assert.equal(characterPickRowsOn("pl", day, "none").separatorAfter, "zajaczek", day.toDateString());
     }
     for (const day of [new Date(2027, 2, 7), new Date(2027, 4, 1)]) {
       assert.equal(ids(day).includes("zajaczek"), false, day.toDateString());
@@ -344,10 +393,10 @@ void describe("the pick list and the windows of the seasonal characters", () => 
     }
   });
 
-  void test("20 May has Mama and Miś z balonem under spring characters, with a line after Miś z balonem", () => {
+  void test("20 May has Mama and Miś z balonem among the spring characters", () => {
     const day = new Date(2027, 4, 20);
-    assert.deepEqual(ids(day).slice(1, 6), ["bocian", "motyl", "pszczolka", "mama", "mis-z-balonem"]);
-    assert.equal(characterPickRowsOn(day, "none").separatorAfter, "mis-z-balonem");
+    assert.deepEqual(ids(day).slice(1, 6), ["bocian", "mama", "mis-z-balonem", "motyl", "pszczolka"]);
+    assert.equal(characterPickRowsOn("pl", day, "none").separatorAfter, "pszczolka");
   });
 
   void test("Pierwszy dzwonek, 15 August - 7 September: Sowa and both Dziecko rows; Dynioween, 17 October - 1 November: Duszek, Nietoperz, Pająk", () => {
@@ -361,7 +410,7 @@ void describe("the pick list and the windows of the seasonal characters", () => 
     for (const day of [new Date(2026, 9, 17), new Date(2026, 10, 1, 23, 59)]) {
       assert.deepEqual(
         ids(day).slice(1, 7),
-        ["jez", "lis", "wiewiorka", "duszek", "nietoperz", "pajak"],
+        ["duszek", "jez", "lis", "nietoperz", "pajak", "wiewiorka"],
         day.toDateString(),
       );
     }
@@ -370,10 +419,10 @@ void describe("the pick list and the windows of the seasonal characters", () => 
     }
   });
 
-  void test("a selected Zajączek stays on the list outside Easter, after the season characters", () => {
+  void test("a selected Zajączek stays on the list outside Easter, in its place among the season characters", () => {
     const summer = new Date(2027, 6, 1);
-    assert.equal(ids(summer, "zajaczek").includes("zajaczek"), true);
-    assert.equal(characterPickRowsOn(summer, "zajaczek").separatorAfter, "zajaczek");
+    assert.deepEqual(ids(summer, "zajaczek").slice(1, 4), ["biedronka", "krab", "zajaczek"]);
+    assert.equal(characterPickRowsOn("pl", summer, "zajaczek").separatorAfter, "zajaczek");
     assert.equal(ids(summer).includes("zajaczek"), false);
   });
 

@@ -17,7 +17,7 @@ test.describe("winter characters", () => {
     await page.clock.setFixedTime(new Date(2026, 11, 10, 12, 0, 0));
     await page.goto("/symmetry");
     const labels = await listLabels(page);
-    expect(labels.slice(0, 6)).toEqual(["Brak", "Bałwanek", "Mikołaj", "Renifer", "Pingwin", "Niedźwiedź polarny"]);
+    expect(labels.slice(0, 6)).toEqual(["Brak", "Bałwanek", "Mikołaj", "Niedźwiedź polarny", "Pingwin", "Renifer"]);
     await expect(page.getByRole("dialog").locator('[data-slot="separator"]')).toHaveCount(1);
   });
 
@@ -25,7 +25,7 @@ test.describe("winter characters", () => {
     await page.clock.setFixedTime(new Date(2027, 1, 20, 12, 0, 0));
     await page.goto("/symmetry");
     const labels = await listLabels(page);
-    expect(labels.slice(0, 4)).toEqual(["Brak", "Bałwanek", "Pingwin", "Niedźwiedź polarny"]);
+    expect(labels.slice(0, 4)).toEqual(["Brak", "Bałwanek", "Niedźwiedź polarny", "Pingwin"]);
     expect(labels).not.toContain("Mikołaj");
     await expect(page.getByRole("dialog").locator('[data-slot="separator"]')).toHaveCount(1);
 
