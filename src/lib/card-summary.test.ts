@@ -50,6 +50,27 @@ void describe("cardSummaries", () => {
     assert.equal(summaries[0]?.title, "Clock");
   });
 
+  void test("the badges and details follow the given language", () => {
+    const saved = {
+      symetria: { level: "lat5", colors: true, category: "zwierzeta" },
+      sudoku: { size: 9, level: "latwy", symbols: "shapes", colors: true },
+      pieniadze: { level: "sredni", currency: "eur", colors: false },
+      szlaczki: { level: "poziom3", lines: false },
+    } as const;
+    const summaries = cardSummaries("en", profile("lat5", saved));
+    const shown = (id: string) => [byId(summaries, id).badge, byId(summaries, id).detail];
+
+    assert.deepEqual(shown("labirynt"), ["level 3", "Level 3"]);
+    assert.deepEqual(shown("symetria"), ["level 2", "Level 2 · colours · Animals"]);
+    assert.deepEqual(shown("sudoku"), ["9×9 · easy", "9×9 · easy · shapes · colours"]);
+    assert.deepEqual(shown("pieniadze"), ["medium", "medium · €"]);
+    assert.deepEqual(shown("szlaczki"), ["level 3", "Level 3 · no lines"]);
+    assert.deepEqual(shown("zegar"), [null, "default"]);
+
+    const digits = cardSummaries("en", profile(null, { sudoku: { ...saved.sudoku, size: 6, symbols: "digits" } }));
+    assert.equal(byId(digits, "sudoku").detail, "6×6 · easy · digits");
+  });
+
   void test("a profile with only a maze level shows it and the rest as defaults", () => {
     const summaries = cardSummaries("pl", profile("lat6"));
     assert.deepEqual(byId(summaries, "labirynt"), {

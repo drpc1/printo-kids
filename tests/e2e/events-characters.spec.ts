@@ -1,6 +1,6 @@
 // Provenance: events-characters (GitHub 513, US-03, FR-012, FR-030)
 // Protects the windows of the special-event characters: inside the window of an occasion the pick list has its
-// characters after the season ones, under one line, and a pick speaks the instruction on a card; outside it they are
+// characters in the same group as the season ones (alphabetical, under one line), and a pick speaks the instruction on a card; outside it they are
 // not on the list, but a remembered one stays selected and on the card. Miś has two windows. The date is the device
 // clock, fixed here.
 import { expect, test, type Page } from "@playwright/test";
@@ -27,13 +27,13 @@ async function listLabels(page: Page): Promise<string[]> {
 test.describe("Event characters", () => {
   test.skip(({ isMobile }) => isMobile, "layout-independent flow");
 
-  test("on 14 February the list has Miś and Amorek after the winter characters, and a pick speaks the instruction", async ({
+  test("on 14 February the list has Miś and Amorek among the winter characters, and a pick speaks the instruction", async ({
     page,
   }) => {
     await page.clock.setFixedTime(new Date(2027, 1, 14, 12, 0, 0));
     await openWith(page, "none");
     const labels = await listLabels(page);
-    expect(labels.slice(0, 6)).toEqual(["Brak", "Bałwanek", "Pingwin", "Niedźwiedź polarny", "Miś", "Amorek"]);
+    expect(labels.slice(0, 6)).toEqual(["Brak", "Amorek", "Bałwanek", "Miś", "Niedźwiedź polarny", "Pingwin"]);
     await expect(page.getByRole("dialog").locator('[data-slot="separator"]')).toHaveCount(1);
 
     await page.getByRole("dialog").getByRole("button", { name: "Amorek" }).click();
@@ -48,7 +48,7 @@ test.describe("Event characters", () => {
     await page.clock.setFixedTime(new Date(2026, 10, 20, 12, 0, 0));
     await openWith(page, "none");
     const labels = await listLabels(page);
-    expect(labels.slice(0, 5)).toEqual(["Brak", "Jeż", "Lis", "Wiewiórka", "Miś"]);
+    expect(labels.slice(0, 5)).toEqual(["Brak", "Jeż", "Lis", "Miś", "Wiewiórka"]);
     expect(labels).not.toContain("Amorek");
   });
 
@@ -61,11 +61,11 @@ test.describe("Event characters", () => {
     expect(labels).not.toContain("Miś");
   });
 
-  test("on 10 April the list has Zajączek and Kurczaczek after the spring characters", async ({ page }) => {
+  test("on 10 April the list has Zajączek and Kurczaczek among the spring characters", async ({ page }) => {
     await page.clock.setFixedTime(new Date(2027, 3, 10, 12, 0, 0));
     await openWith(page, "none");
     const labels = await listLabels(page);
-    expect(labels.slice(0, 6)).toEqual(["Brak", "Bocian", "Motyl", "Pszczółka", "Zajączek", "Kurczaczek"]);
+    expect(labels.slice(0, 6)).toEqual(["Brak", "Bocian", "Kurczaczek", "Motyl", "Pszczółka", "Zajączek"]);
     await expect(page.getByRole("dialog").locator('[data-slot="separator"]')).toHaveCount(1);
   });
 
@@ -83,11 +83,11 @@ test.describe("Event characters", () => {
     ).toHaveCount(1);
   });
 
-  test("on 20 May the list has Mama and Miś z balonem after the spring characters", async ({ page }) => {
+  test("on 20 May the list has Mama and Miś z balonem among the spring characters", async ({ page }) => {
     await page.clock.setFixedTime(new Date(2027, 4, 20, 12, 0, 0));
     await openWith(page, "none");
     const labels = await listLabels(page);
-    expect(labels.slice(0, 6)).toEqual(["Brak", "Bocian", "Motyl", "Pszczółka", "Mama", "Miś z balonem"]);
+    expect(labels.slice(0, 6)).toEqual(["Brak", "Bocian", "Mama", "Miś z balonem", "Motyl", "Pszczółka"]);
     await expect(page.getByRole("dialog").locator('[data-slot="separator"]')).toHaveCount(1);
   });
 
@@ -97,7 +97,7 @@ test.describe("Event characters", () => {
     await page.clock.setFixedTime(new Date(2026, 9, 25, 12, 0, 0));
     await openWith(page, "none");
     const labels = await listLabels(page);
-    expect(labels.slice(0, 7)).toEqual(["Brak", "Jeż", "Lis", "Wiewiórka", "Duszek", "Nietoperz", "Pająk na nitce"]);
+    expect(labels.slice(0, 7)).toEqual(["Brak", "Duszek", "Jeż", "Lis", "Nietoperz", "Pająk na nitce", "Wiewiórka"]);
     await page.getByRole("dialog").getByRole("button", { name: "Duszek" }).click();
     await page.getByRole("button", { name: "Generuj" }).click();
     await expect(

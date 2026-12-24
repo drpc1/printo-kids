@@ -37,8 +37,6 @@ export interface CardSummary {
   detail: string;
 }
 
-const UNUSED_DETAIL = "domyślne";
-
 /**
  * Every card of a profile, in catalog order. With `today` a remembered category outside its window reads as
  * "Wszystkie", as on the bar; without it the remembered one is shown. The links lead to the card in `language`.
@@ -49,7 +47,7 @@ export function cardSummaries(language: LanguageId, profile: ChildProfile, today
     const title = cardTitle(language, kind.id);
     const parts = summaryParts(language, kind.id, profile, today);
     if (parts === null) {
-      return { id: kind.id, title, href, used: false, badge: null, detail: UNUSED_DETAIL };
+      return { id: kind.id, title, href, used: false, badge: null, detail: t(language, "summary.default") };
     }
     return {
       id: kind.id,
@@ -84,7 +82,7 @@ function summaryParts(language: LanguageId, cardId: string, profile: ChildProfil
       return {
         badge: badgeOf(language, level),
         level: levelLabel(language, level.name),
-        extras: [...(settings.colors ? ["kolory"] : []), categoryLabel(language, settings.category, today)],
+        extras: [...colorsExtra(language, settings.colors), categoryLabel(language, settings.category, today)],
       };
     }
     case "sekwencje": {
@@ -96,7 +94,7 @@ function summaryParts(language: LanguageId, cardId: string, profile: ChildProfil
       return {
         badge: badgeOf(language, level),
         level: levelLabel(language, level.name),
-        extras: settings.colors ? ["kolory"] : [],
+        extras: colorsExtra(language, settings.colors),
       };
     }
     case "sudoku":
@@ -135,7 +133,7 @@ function summaryParts(language: LanguageId, cardId: string, profile: ChildProfil
       return {
         badge: badgeOf(language, level),
         level: levelLabel(language, level.name),
-        extras: [...currency, ...(settings.colors ? ["kolory"] : [])],
+        extras: [...currency, ...colorsExtra(language, settings.colors)],
       };
     }
     case "niepasuje": {
@@ -147,7 +145,7 @@ function summaryParts(language: LanguageId, cardId: string, profile: ChildProfil
       return {
         badge: badgeOf(language, level),
         level: levelLabel(language, level.name),
-        extras: settings.colors ? ["kolory"] : [],
+        extras: colorsExtra(language, settings.colors),
       };
     }
     case "kopiuj": {
@@ -159,7 +157,7 @@ function summaryParts(language: LanguageId, cardId: string, profile: ChildProfil
       return {
         badge: badgeOf(language, level),
         level: levelLabel(language, level.name),
-        extras: [...(settings.colors ? ["kolory"] : []), categoryLabel(language, settings.category, today)],
+        extras: [...colorsExtra(language, settings.colors), categoryLabel(language, settings.category, today)],
       };
     }
     case "szlaczki": {
@@ -172,7 +170,7 @@ function summaryParts(language: LanguageId, cardId: string, profile: ChildProfil
       return {
         badge: badgeOf(language, level),
         level: levelLabel(language, level.name),
-        extras: noLines ? ["bez linii"] : [],
+        extras: noLines ? [t(language, "summary.noLines")] : [],
       };
     }
     case "krzyzowka": {
@@ -194,7 +192,7 @@ function summaryParts(language: LanguageId, cardId: string, profile: ChildProfil
       return {
         badge: badgeOf(language, level),
         level: levelLabel(language, level.name),
-        extras: [t(language, mode.labelKey), ...(settings.h24 ? ["24 h"] : [])],
+        extras: [t(language, mode.labelKey), ...(settings.h24 ? [t(language, "bar.h24")] : [])],
       };
     }
     case "kodowanie": {
@@ -219,7 +217,7 @@ function summaryParts(language: LanguageId, cardId: string, profile: ChildProfil
       return {
         badge: badgeOf(language, level),
         level: levelLabel(language, level.name),
-        extras: settings.colors ? ["kolory"] : [],
+        extras: colorsExtra(language, settings.colors),
       };
     }
     case "liczby": {
@@ -252,14 +250,19 @@ function sudokuParts(language: LanguageId, settings: CardSettingsMap["sudoku"]):
   const option = SUDOKU_LEVELS.find((candidate) => candidate.id === settings.level);
   const level = option === undefined ? settings.level : levelLabel(language, option.name);
   const head = sudokuHasLevels(settings.size) ? `${size} · ${level}` : size;
-  const symbols = sudokuHasSymbolChoice(settings.size) ? [settings.symbols === "digits" ? "cyfry" : "kształty"] : [];
-  const colors = settings.symbols === "shapes" && settings.colors ? ["kolory"] : [];
+  const symbolsKey = settings.symbols === "digits" ? "summary.digits" : "summary.shapes";
+  const symbols = sudokuHasSymbolChoice(settings.size) ? [t(language, symbolsKey)] : [];
+  const colors = colorsExtra(language, settings.symbols === "shapes" && settings.colors);
   return { badge: head, level: head, extras: [...symbols, ...colors] };
+}
+
+function colorsExtra(language: LanguageId, colors: boolean): string[] {
+  return colors ? [t(language, "summary.colors")] : [];
 }
 
 /** "poz. 4" for a numbered level, the level's own name ("średni") for a named one. */
 function badgeOf(language: LanguageId, { name }: { name: LevelName }): string {
-  return typeof name === "number" ? `poz. ${name}` : levelLabel(language, name);
+  return typeof name === "number" ? t(language, "summary.numberedBadge", { level: name }) : levelLabel(language, name);
 }
 
 function categoryLabel(language: LanguageId, category: ObjectCategoryChoiceId, today?: Date): string {
@@ -287,7 +290,7 @@ export function profileCardGroups(
   return splitCardSummaries(
     cardSummaries(language, profile, today).map((summary) =>
       summary.id === "labirynt" && !mazeChosen
-        ? { ...summary, used: false, badge: null, detail: UNUSED_DETAIL }
+        ? { ...summary, used: false, badge: null, detail: t(language, "summary.default") }
         : summary,
     ),
   );

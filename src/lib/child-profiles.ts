@@ -1,3 +1,4 @@
+import { languageTag, type LanguageId } from "../i18n/languages.ts";
 import { NO_PROFILE } from "./active-profile.ts";
 import { parseStoredCards, type CardSettingsMap } from "./card-settings.ts";
 import { OWN_IMAGE_ID } from "./sheet/character.ts";
@@ -247,8 +248,10 @@ export function visitAfterDelete(
   return { profiles: remaining, ...openingVisit(remaining, lastUsed, stored) };
 }
 
-export function sortProfiles(profiles: readonly ChildProfile[]): ChildProfile[] {
-  return [...profiles].sort((left, right) => left.name.localeCompare(right.name, "pl"));
+/** The names in the alphabet of the page language: Ł is a letter after L in Polish and stands among the L in English. */
+export function sortProfiles(language: LanguageId, profiles: readonly ChildProfile[]): ChildProfile[] {
+  const tag = languageTag(language);
+  return [...profiles].sort((left, right) => left.name.localeCompare(right.name, tag));
 }
 
 function parseStored(raw: string): unknown {

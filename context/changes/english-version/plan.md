@@ -706,16 +706,16 @@ Teksty, które czyta tylko markup `.astro` (zdanie pod nagłówkiem, opisy kart,
 
 #### Automated
 
-- [ ] 2.1 `npm test` (w tym test liczby mnogiej `pl` i `en` przez `t()`)
-- [ ] 2.2 `npx astro check`, `npm run lint`, `npm run depcruise`, `npm run build`
-- [ ] 2.3 Pełne polskie e2e na projektach CI
-- [ ] 2.4 `english-card-page.spec.ts` i `language.spec.ts` przechodzą
-- [ ] 2.7 Rozmiar paczki strony karty z `npm run build` przed i po fazie zapisany w PR
+- [x] 2.1 `npm test` (w tym test liczby mnogiej `pl` i `en` przez `t()`)
+- [x] 2.2 `npx astro check`, `npm run lint`, `npm run depcruise`, `npm run build`
+- [x] 2.3 Pełne polskie e2e na projektach CI
+- [x] 2.4 `english-card-page.spec.ts` i `language.spec.ts` przechodzą
+- [x] 2.7 Rozmiar paczki strony karty z `npm run build` przed i po fazie zapisany w PR
 
 #### Manual
 
-- [ ] 2.5 Na `/en/` pasek, opisy poziomów, okna i profil czytają się naturalnie, telefon 360 px bez łamania układu
-- [ ] 2.6 Polska strona karty wygląda jak przed zmianą
+- [x] 2.5 Na `/en/` pasek, opisy poziomów, okna i profil czytają się naturalnie, telefon 360 px bez łamania układu
+- [x] 2.6 Polska strona karty wygląda jak przed zmianą
 
 ### Phase 3: Druk: pomiar i warianty
 

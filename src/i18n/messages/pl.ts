@@ -4,6 +4,7 @@ import { catalog } from "./pl/catalog.ts";
 import { characters } from "./pl/characters.ts";
 import { common } from "./pl/common.ts";
 import { levels } from "./pl/levels.ts";
+import { profile } from "./pl/profile.ts";
 
 // Polish is the source of keys: every other dictionary has exactly these keys (type Messages).
 // Values are the texts the pages show today; e2e tests look for them.
@@ -12,9 +13,16 @@ import { levels } from "./pl/levels.ts";
 // `speech.<card>.<field>` is only spoken, any other prefix is only on the screen.
 // This dictionary reaches the browser with every island that calls t(), so a text only `.astro` markup reads goes
 // into the page dictionary (`pl-pages.ts`, read with pageText()) and stays on the server.
-export const PL_MODULES = { common, catalog, cardPage, levels, characters } as const;
+export const PL_MODULES = { common, catalog, cardPage, levels, characters, profile } as const;
 
-export const pl = { ...common, ...catalog, ...cardPage, ...levels, ...characters } as const satisfies Dictionary;
+export const pl = {
+  ...common,
+  ...catalog,
+  ...cardPage,
+  ...levels,
+  ...characters,
+  ...profile,
+} as const satisfies Dictionary;
 
 export type Messages = Translation<typeof pl>;
 

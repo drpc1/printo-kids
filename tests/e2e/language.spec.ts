@@ -199,10 +199,10 @@ test.describe("on desktop", () => {
     await page.goto("/en/");
     await page.getByRole("button", { name: "Ania", exact: true }).click();
     const dialog = page.getByRole("dialog");
-    await dialog.getByRole("button", { name: "Edytuj Ania" }).click();
-    const used = dialog.getByRole("list", { name: "Karty z ustawieniami profilu" }).getByRole("link");
+    await dialog.getByRole("button", { name: "Edit Ania" }).click();
+    const used = dialog.getByRole("list", { name: "Cards with this profile’s settings" }).getByRole("link");
     await expect(used.first()).toBeVisible();
-    // The folded "Domyślne" row is closed, so its links are read from the DOM, not the accessibility tree.
+    // The folded "Default" row is closed, so its links are read from the DOM, not the accessibility tree.
     const hrefs = await dialog
       .locator("a[href]")
       .evaluateAll((links) => links.map((link) => link.getAttribute("href")));

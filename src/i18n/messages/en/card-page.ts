@@ -9,7 +9,7 @@ export const cardPage = {
   "cardPage.nonogramSimpleSheet": "Nonogram with markers",
 
   "reprint.title": "This card has been printed",
-  "reprint.description": "Your child would get the same task again. Make a new card?",
+  "reprint.description": "The child would get the same task again. Make a new card?",
   "reprint.same": "Print the same one",
   "reprint.new": "New card",
 
