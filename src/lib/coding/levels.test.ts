@@ -6,7 +6,7 @@ import {
   codingInstructionKey,
   codingLevelById,
   codingModeById,
-  codingScreenInstruction,
+  codingScreenInstructionKey,
 } from "./levels.ts";
 import { CODING_SHEET } from "./sheet.ts";
 import { t } from "../../i18n/t.ts";
@@ -64,11 +64,11 @@ void describe("coding levels and modes", () => {
   void test("the speaker reads the card's sentence in Zapisz and its own sentence in Wykonaj", () => {
     const [one, , , four] = CODING_LEVELS;
     const [zapisz, wykonaj] = CODING_MODES;
-    assert.equal(codingScreenInstruction(one, zapisz), t("pl", codingInstructionKey(one, zapisz)));
-    assert.equal(codingScreenInstruction(four, zapisz), t("pl", codingInstructionKey(four, zapisz)));
-    assert.notEqual(codingScreenInstruction(one, zapisz), codingScreenInstruction(four, zapisz));
+    assert.equal(codingScreenInstructionKey(one, zapisz), codingInstructionKey(one, zapisz));
+    assert.equal(codingScreenInstructionKey(four, zapisz), codingInstructionKey(four, zapisz));
+    assert.notEqual(codingScreenInstructionKey(one, zapisz), codingScreenInstructionKey(four, zapisz));
     for (const level of CODING_LEVELS) {
-      assert.equal(codingScreenInstruction(level, wykonaj), "Poprowadź drogę zgodnie ze strzałkami.");
+      assert.equal(codingScreenInstructionKey(level, wykonaj), "speech.kodowanie.wykonaj.instruction");
     }
   });
 });

@@ -4,6 +4,7 @@ import { catalog } from "./pl/catalog.ts";
 import { characters } from "./pl/characters.ts";
 import { common } from "./pl/common.ts";
 import { levels } from "./pl/levels.ts";
+import { play } from "./pl/play.ts";
 import { profile } from "./pl/profile.ts";
 import { sheet } from "./pl/sheet.ts";
 
@@ -14,7 +15,7 @@ import { sheet } from "./pl/sheet.ts";
 // `speech.<card>.<field>` is only spoken, any other prefix is only on the screen.
 // This dictionary reaches the browser with every island that calls t(), so a text only `.astro` markup reads goes
 // into the page dictionary (`pl-pages.ts`, read with pageText()) and stays on the server.
-export const PL_MODULES = { common, catalog, cardPage, levels, characters, profile, sheet } as const;
+export const PL_MODULES = { common, catalog, cardPage, levels, characters, profile, play, sheet } as const;
 
 export const pl = {
   ...common,
@@ -23,6 +24,7 @@ export const pl = {
   ...levels,
   ...characters,
   ...profile,
+  ...play,
   ...sheet,
 } as const satisfies Dictionary;
 

@@ -3,6 +3,7 @@ import { Check, Eraser } from "lucide-react";
 import { ClockPlayBoard, clockBoardAspect } from "@/components/ClockPlayBoard";
 import { PaletteButton, RoundButton } from "@/components/PlayControls";
 import { GAME_KEYS, PlayShell } from "@/components/PlayShell";
+import { useLanguage } from "@/hooks/useLanguage";
 import { t } from "@/i18n/t";
 import { clockKey, type ClockCard } from "@/lib/clock/card";
 import { clockModeById } from "@/lib/clock/levels";
@@ -17,6 +18,7 @@ import {
   tapEraser,
   type ClockPlayState,
 } from "@/lib/clock/play";
+import { instructionSpeech } from "@/lib/play/instruction-speech";
 import { cn } from "@/lib/utils";
 
 /**
@@ -42,6 +44,8 @@ export function ClockPlay({
   /** Called once the view has left its history entry. */
   onClose: () => void;
 }) {
+  const language = useLanguage();
+  const title = t(language, "play.title", { title: t(language, "card.zegar.title") });
   const playable = card !== null && card.mode === "polacz" ? card : null;
   const cardKey = playable === null ? null : clockKey(playable);
   const [state, setState] = useState<ClockPlayState | null>(() => (playable === null ? null : startPlay(playable)));
@@ -57,12 +61,12 @@ export function ClockPlay({
     // The shell stays mounted so it leaves its history entry; it renders nothing.
     return (
       <PlayShell
-        title="Zegar na ekranie"
+        title={title}
         closed
         inProgress={false}
         praise={false}
         characterSrc={characterSrc}
-        nextLabel="Nowa karta"
+        nextLabel={t(language, "play.newCard")}
         onClose={onClose}
         onNext={onNewCard}
         onGameKey={() => undefined}
@@ -97,13 +101,13 @@ export function ClockPlay({
 
   return (
     <PlayShell
-      title="Zegar na ekranie"
+      title={title}
       contentProps={{ "data-clock-play": "" }}
       closed={false}
       inProgress={playInProgress(playState)}
       praise={playState.solved}
       characterSrc={characterSrc}
-      nextLabel="Nowa karta"
+      nextLabel={t(language, "play.newCard")}
       onClose={onClose}
       onNext={onNewCard}
       onGameKey={handleKeyDown}
@@ -120,7 +124,7 @@ export function ClockPlay({
       controls={
         <div style={{ "--tools": 1 } as CSSProperties} className={cn("flex justify-center")}>
           <PaletteButton
-            label="Gumka"
+            label={t(language, "play.eraser")}
             active={playState.eraser}
             used={false}
             disabled={!canErase(playState) && !playState.eraser}
@@ -134,7 +138,7 @@ export function ClockPlay({
       }
       action={
         <RoundButton
-          label="Sprawdź"
+          label={t(language, "play.check")}
           onPress={() => {
             setState((current) => (current === null ? current : checkPlay(current, playCard)));
           }}
@@ -143,7 +147,7 @@ export function ClockPlay({
           <Check aria-hidden className={cn("size-1/2")} />
         </RoundButton>
       }
-      speech={{ text: t("pl", clockModeById(playCard.mode).instructionKey), language: "pl", key: clockKey(playCard) }}
+      speech={instructionSpeech(language, clockModeById(playCard.mode).instructionKey, clockKey(playCard))}
     />
   );
 }

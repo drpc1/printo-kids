@@ -1,9 +1,9 @@
 // Mierzy obwiednie kształtów SUDOKU_SHAPES_4 z sudokuShapePath (jednostka 100, środek 0,0). Z katalogu repo:
 // node --experimental-strip-types context/changes/odd-one-out-shape-size/measure.mts
 import { pathPolylines } from "../../../src/lib/shadows/raster.ts";
-import { SUDOKU_SHAPE_NAMES, sudokuShapePath, type SudokuShapeId } from "../../../src/lib/sudoku/shapes.ts";
+import { SUDOKU_SHAPE_KEYS, sudokuShapePath, type SudokuShapeId } from "../../../src/lib/sudoku/shapes.ts";
 
-for (const id of Object.keys(SUDOKU_SHAPE_NAMES) as SudokuShapeId[]) {
+for (const id of Object.keys(SUDOKU_SHAPE_KEYS) as SudokuShapeId[]) {
   const points = pathPolylines(sudokuShapePath(id, 0, 0, 100)).flat();
   const xs = points.map((p) => p[0]);
   const ys = points.map((p) => p[1]);

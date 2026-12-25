@@ -4,10 +4,12 @@ import { Arrow } from "@/components/CodingDrawings";
 import { CodingPlayBoard } from "@/components/CodingPlayBoard";
 import { PaletteButton, RoundButton } from "@/components/PlayControls";
 import { GAME_KEYS, PlayShell } from "@/components/PlayShell";
+import { useLanguage } from "@/hooks/useLanguage";
 import { useWalkReplay } from "@/hooks/useWalkReplay";
 import { useWideBoardAspect } from "@/hooks/useWideBoardAspect";
+import { t, type PlainMessageKey } from "@/i18n/t";
 import { codingKey, type CodingCard, type Dir } from "@/lib/coding/card";
-import { codingLevelById, codingModeById, codingScreenInstruction } from "@/lib/coding/levels";
+import { codingLevelById, codingModeById, codingScreenInstructionKey } from "@/lib/coding/levels";
 import {
   canCheck,
   checkPlay,
@@ -22,16 +24,15 @@ import {
   type CodingPlayState,
   type CodingTool,
 } from "@/lib/coding/play";
+import { instructionSpeech } from "@/lib/play/instruction-speech";
 import { cn } from "@/lib/utils";
 
-const TITLE = "Kodowanie na ekranie";
-
 /** The arrows of the palette in the order of the PRD (→ ← ↑ ↓), each with its name for assistive technology. */
-const ARROW_TOOLS: readonly { dir: Dir; label: string }[] = [
-  { dir: "R", label: "Strzałka w prawo" },
-  { dir: "L", label: "Strzałka w lewo" },
-  { dir: "U", label: "Strzałka w górę" },
-  { dir: "D", label: "Strzałka w dół" },
+const ARROW_TOOLS: readonly { dir: Dir; labelKey: PlainMessageKey }[] = [
+  { dir: "R", labelKey: "play.arrow.right" },
+  { dir: "L", labelKey: "play.arrow.left" },
+  { dir: "U", labelKey: "play.arrow.up" },
+  { dir: "D", labelKey: "play.arrow.down" },
 ];
 const NUMBERS = Array.from({ length: CODING_MAX_COUNT }, (_, index) => index + 1);
 /** Font size of a palette number in its 100-unit button. */
@@ -73,6 +74,8 @@ export function CodingPlay({
   /** Called once the view has left its history entry. */
   onClose: () => void;
 }) {
+  const language = useLanguage();
+  const title = t(language, "play.title", { title: t(language, "card.kodowanie.title") });
   const cardKey = card === null ? null : codingKey(card);
   const [state, setState] = useState<CodingPlayState | null>(() => (card === null ? null : startPlay(card)));
   const [shownKey, setShownKey] = useState(cardKey);
@@ -93,12 +96,12 @@ export function CodingPlay({
     // The shell stays mounted so it leaves its history entry; it renders nothing.
     return (
       <PlayShell
-        title={TITLE}
+        title={title}
         closed
         inProgress={false}
         praise={false}
         characterSrc={characterSrc}
-        nextLabel="Nowa karta"
+        nextLabel={t(language, "play.newCard")}
         onClose={onClose}
         onNext={onNewCard}
         onGameKey={() => undefined}
@@ -164,7 +167,7 @@ export function CodingPlay({
   function checkButton(className?: string): ReactNode {
     return (
       <RoundButton
-        label="Sprawdź"
+        label={t(language, "play.check")}
         onPress={() => {
           update((current) => checkPlay(current, playCard));
         }}
@@ -201,10 +204,10 @@ export function CodingPlay({
     </div>
   ));
   const arrowTools = [
-    ...ARROW_TOOLS.map(({ dir, label }, index) =>
+    ...ARROW_TOOLS.map(({ dir, labelKey }, index) =>
       toolButton(
         { kind: "dir", dir },
-        label,
+        t(language, labelKey),
         index,
         <svg viewBox="-4 -4 8 8" aria-hidden className={cn("size-3/5")}>
           <Arrow cx={0} cy={0} length={6.4} dir={dir} color="var(--foreground)" strokeWidth={1.3} />
@@ -213,7 +216,7 @@ export function CodingPlay({
     ),
     toolButton(
       { kind: "eraser" },
-      "Gumka",
+      t(language, "play.eraser"),
       ARROW_TOOLS.length,
       <Eraser aria-hidden className={cn("text-foreground size-3/5")} />,
     ),
@@ -249,7 +252,7 @@ export function CodingPlay({
 
   return (
     <PlayShell
-      title={TITLE}
+      title={title}
       contentProps={{
         "data-coding-play": "",
         ...(walking ? { "data-walking": "" } : {}),
@@ -259,7 +262,7 @@ export function CodingPlay({
       inProgress={playInProgress(playState, playCard)}
       praise={playState.solved && done}
       characterSrc={characterSrc}
-      nextLabel="Nowa karta"
+      nextLabel={t(language, "play.newCard")}
       onClose={onClose}
       onNext={onNewCard}
       onGameKey={handleKeyDown}
@@ -282,11 +285,11 @@ export function CodingPlay({
       }
       controls={palette}
       action={checkButton(cn(grouped && "play-wide:hidden"))}
-      speech={{
-        text: codingScreenInstruction(level, codingModeById(playCard.mode)),
-        language: "pl",
-        key: codingKey(playCard),
-      }}
+      speech={instructionSpeech(
+        language,
+        codingScreenInstructionKey(level, codingModeById(playCard.mode)),
+        codingKey(playCard),
+      )}
     />
   );
 }

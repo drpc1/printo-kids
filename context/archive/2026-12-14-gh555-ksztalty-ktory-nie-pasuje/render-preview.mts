@@ -6,7 +6,8 @@ import sharp from "sharp";
 import { groupLayout, layoutOddOneOutSheet, shapeDrawSize } from "../../../src/lib/odd-one-out/layout.ts";
 import { ODD_ONE_OUT_LEVELS } from "../../../src/lib/odd-one-out/levels.ts";
 import { ODD_ONE_OUT_SHEET as S } from "../../../src/lib/odd-one-out/sheet.ts";
-import { SUDOKU_SHAPES, SUDOKU_SHAPE_NAMES, sudokuShapePath, type SudokuShapeId } from "../../../src/lib/sudoku/shapes.ts";
+import { t } from "../../../src/i18n/t.ts";
+import { SUDOKU_SHAPES, SUDOKU_SHAPE_KEYS, sudokuShapePath, type SudokuShapeId } from "../../../src/lib/sudoku/shapes.ts";
 
 const dir = import.meta.dirname;
 const K = 5;
@@ -38,7 +39,7 @@ async function save(name: string, w: number, h: number, body: string) {
     const isNew = i >= 5;
     const x0 = 10 + i * cell * 2 * K * 0.5 + 0;
     const cx = 10 / K + (i * (cell * 1.0)) + cell / 2;
-    body += text(cx * K - 20, 40, `${isNew ? "★ " : ""}${SUDOKU_SHAPE_NAMES[shape]}`);
+    body += text(cx * K - 20, 40, `${isNew ? "★ " : ""}${t("pl", SUDOKU_SHAPE_KEYS[shape])}`);
     body += picture(shape, 1, slot, 1, cx, 40 / K + cell / 2 + 4, CRAYONS[i % 7]);
     body += picture(shape, 1, slot, hard.smallRatio, cx, 40 / K + cell * 1.5 + 6, CRAYONS[(i + 3) % 7]);
     body += picture(shape, 1, slot, 1, cx, 40 / K + cell * 2.5 + 8, null);
@@ -60,7 +61,7 @@ async function save(name: string, w: number, h: number, body: string) {
       [2, 3, 4, 5, 6].forEach((count, i) => {
         body += picture(shape, count, slot, small ? hard.smallRatio : 1, 4 + cell * (i + 0.5), y + cell / 2, colored ? CRAYONS[(i + shapes.indexOf(shape)) % 7] : null);
       });
-      body += text(4 * K + cell * 5 * K + 6, (y + cell / 2) * K, `${SUDOKU_SHAPE_NAMES[shape]} ${small ? "mały" : "duży"} ${colored ? "kolor" : "czarny"}`, 11);
+      body += text(4 * K + cell * 5 * K + 6, (y + cell / 2) * K, `${t("pl", SUDOKU_SHAPE_KEYS[shape])} ${small ? "mały" : "duży"} ${colored ? "kolor" : "czarny"}`, 11);
       y += cell;
     }
   }

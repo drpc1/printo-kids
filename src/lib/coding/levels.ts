@@ -2,7 +2,7 @@
 // tests. The tables follow the plan (context/changes/coding-card/plan.md) and the PRD (US-35, US-36, Business Logic
 // "Karta kodowania").
 
-import { t, type PlainMessageKey } from "../../i18n/t.ts";
+import type { PlainMessageKey } from "../../i18n/t.ts";
 import type { LevelTextSource } from "../level-text.ts";
 
 export type CodingLevelId = "poziom1" | "poziom2" | "poziom3" | "poziom4";
@@ -120,7 +120,7 @@ export interface CodingMode {
    * What the speaker of the game view reads (GitHub 683) when the game differs from the paper; `null` reads the card's
    * instruction. Wykonaj on screen leads the character instead of circling a picture.
    */
-  screenInstruction: string | null;
+  screenInstructionKey: PlainMessageKey | null;
 }
 
 export const DEFAULT_CODING_MODE_ID: CodingModeId = "zapisz";
@@ -132,7 +132,7 @@ export const CODING_MODES: readonly CodingMode[] = [
     descriptionKey: "mode.kodowanie.zapisz.description",
     instructionKey: "sheet.kodowanie.zapisz.instruction",
     instructionGroupedKey: "sheet.kodowanie.zapisz.instructionGrouped",
-    screenInstruction: null,
+    screenInstructionKey: null,
   },
   {
     id: "wykonaj",
@@ -140,7 +140,7 @@ export const CODING_MODES: readonly CodingMode[] = [
     descriptionKey: "mode.kodowanie.wykonaj.description",
     instructionKey: "sheet.kodowanie.wykonaj.instruction",
     instructionGroupedKey: "sheet.kodowanie.wykonaj.instruction",
-    screenInstruction: "Poprowadź drogę zgodnie ze strzałkami.",
+    screenInstructionKey: "speech.kodowanie.wykonaj.instruction",
   },
 ];
 
@@ -160,6 +160,6 @@ export function codingInstructionKey(level: CodingLevel, mode: CodingMode): Plai
 }
 
 /** The sentence the speaker of the game view reads (GitHub 683): the mode's screen sentence, else the card's own. */
-export function codingScreenInstruction(level: CodingLevel, mode: CodingMode): string {
-  return mode.screenInstruction ?? t("pl", codingInstructionKey(level, mode));
+export function codingScreenInstructionKey(level: CodingLevel, mode: CodingMode): PlainMessageKey {
+  return mode.screenInstructionKey ?? codingInstructionKey(level, mode);
 }

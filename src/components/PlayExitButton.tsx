@@ -1,4 +1,6 @@
 import { ArrowLeft } from "lucide-react";
+import { useLanguage } from "@/hooks/useLanguage";
+import { t } from "@/i18n/t";
 import { cn } from "@/lib/utils";
 
 /**
@@ -7,10 +9,11 @@ import { cn } from "@/lib/utils";
  * keyboard (Enter checks the board) never fires from it.
  */
 export function PlayExitButton({ onExit }: { onExit: () => void }) {
+  const language = useLanguage();
   return (
     <button
       type="button"
-      aria-label="Wyjdź"
+      aria-label={t(language, "play.exit")}
       onClick={onExit}
       onKeyDown={(event) => {
         if (event.key === "Enter" || event.key === " ") {

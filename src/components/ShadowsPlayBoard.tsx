@@ -1,5 +1,7 @@
 import { useMemo, type MouseEvent } from "react";
 import { PictureInField } from "@/components/ShadowPicture";
+import { useLanguage } from "@/hooks/useLanguage";
+import { t } from "@/i18n/t";
 import { answerOf, shadowsCardKey, type ShadowsCard } from "@/lib/shadows/card";
 import { shadowPictureById } from "@/lib/shadows/families";
 import { nearestLinkedFrom, type LineHitGeometry, type LineHitPoint } from "@/lib/connect-play/line-hit";
@@ -104,6 +106,7 @@ export function ShadowsPlayBoard({
   state: ShadowsPlayState;
   onTap: (dot: ShadowsDot) => void;
 }) {
+  const language = useLanguage();
   const pairCount = card.pictures.length;
   const height = pairCount * ROW;
   const answer = answerOf(card);
@@ -128,7 +131,7 @@ export function ShadowsPlayBoard({
     <svg
       viewBox={`${-MARGIN} ${-MARGIN} ${WIDTH + 2 * MARGIN} ${height + 2 * MARGIN}`}
       role="group"
-      aria-label="Karta"
+      aria-label={t(language, "play.card")}
       data-card-key={shadowsCardKey(card)}
       className={cn("absolute inset-0 size-full overflow-visible")}
     >
@@ -212,7 +215,7 @@ export function ShadowsPlayBoard({
             <g
               key={`${side}-${row}`}
               role="button"
-              aria-label={`${side === "picture" ? "Obrazek" : "Cień"} ${row + 1}`}
+              aria-label={t(language, side === "picture" ? "play.picture" : "play.shadow", { number: row + 1 })}
               aria-pressed={selected}
               data-dot={`${side}-${row}`}
               data-link={side === "picture" ? (state.links[row] ?? undefined) : undefined}

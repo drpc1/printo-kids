@@ -1,6 +1,9 @@
 import { useMemo } from "react";
 import { WrongCellMark } from "@/components/WrongCellMark";
 import { useGridPathPointer } from "@/hooks/useGridPathPointer";
+import { useLanguage } from "@/hooks/useLanguage";
+import type { LanguageId } from "@/i18n/languages";
+import { t } from "@/i18n/t";
 import { numberMazeCardKey, type NumberMazeCard } from "@/lib/number-maze/card";
 import { numberMazeLevelById, type NumberMazeLevel } from "@/lib/number-maze/levels";
 import { pathEnd, tapCell, tapTarget, wrongTail, type NumberMazePlayState } from "@/lib/number-maze/play";
@@ -57,7 +60,7 @@ function points(cells: readonly number[], cols: number): string {
  * The grid as on paper: the cells, the outer frame, the thick frames of the start and goal, "Start" above the start and
  * "Meta" under the goal. Drawn once per card, under the path.
  */
-function BoardGrid({ level }: { level: NumberMazeLevel }) {
+function BoardGrid({ level, language }: { level: NumberMazeLevel; language: LanguageId }) {
   const { cols, rows } = level;
   const width = cols * CELL;
   const height = rows * CELL;
@@ -96,11 +99,11 @@ function BoardGrid({ level }: { level: NumberMazeLevel }) {
         />
       ))}
       <g fill="var(--foreground)" fontFamily={FONT} fontWeight="bold" textAnchor="middle" fontSize={LABEL_SIZE}>
-        <text x={CELL / 2} y={START_BASELINE} data-label="Start">
-          Start
+        <text x={CELL / 2} y={START_BASELINE} data-label="start">
+          {t(language, "sheet.label.start")}
         </text>
-        <text x={cellX(goal, cols) + CELL / 2} y={height + META_BELOW} data-label="Meta">
-          Meta
+        <text x={cellX(goal, cols) + CELL / 2} y={height + META_BELOW} data-label="goal">
+          {t(language, "sheet.label.finish")}
         </text>
       </g>
     </g>
@@ -159,6 +162,7 @@ export function NumberMazePlayBoard({
   /** A tap on a cell (or a finger leading the path onto it). */
   onCell: (cell: number) => void;
 }) {
+  const language = useLanguage();
   const level = numberMazeLevelById(card.levelId);
   const { cols, rows } = level;
   const goal = cols * rows - 1;
@@ -171,7 +175,7 @@ export function NumberMazePlayBoard({
   // The wrong cell is never the start, so the line up to it keeps at least the start and the tail starts one cell back.
   const goodCells = tailAt > 0 ? state.path.slice(0, tailAt) : state.path;
   const tailCells = tailAt > 0 ? state.path.slice(tailAt - 1) : [];
-  const grid = useMemo(() => <BoardGrid level={level} />, [level]);
+  const grid = useMemo(() => <BoardGrid level={level} language={language} />, [level, language]);
   const numbers = useMemo(() => <BoardNumbers card={card} cols={level.cols} />, [card, level.cols]);
 
   const { svgRef, svgProps, clickCell } = useGridPathPointer({
@@ -189,7 +193,7 @@ export function NumberMazePlayBoard({
       ref={svgRef}
       viewBox={`${-MARGIN} ${-LABEL_BAND} ${width + 2 * MARGIN} ${height + 2 * LABEL_BAND}`}
       role="group"
-      aria-label="Karta"
+      aria-label={t(language, "play.card")}
       data-card-key={numberMazeCardKey(card)}
       data-path={state.path.join(",")}
       data-answer={card.path.join(",")}
@@ -247,7 +251,11 @@ export function NumberMazePlayBoard({
         <g
           key={cell}
           role="button"
-          aria-label={`${value}, rząd ${Math.floor(cell / cols) + 1}, kolumna ${(cell % cols) + 1}`}
+          aria-label={t(language, "play.numberCell", {
+            value,
+            row: Math.floor(cell / cols) + 1,
+            column: (cell % cols) + 1,
+          })}
           aria-pressed={onPath.has(cell)}
           data-cell={cell}
           data-on-path={onPath.has(cell) || undefined}

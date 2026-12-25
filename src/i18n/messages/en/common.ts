@@ -8,6 +8,5 @@ export const common = {
   // The Polish form until the English one is ready.
   "footer.feedbackUrl": "https://forms.gle/cgw7HiNhspN73CPV8",
   "nav.allCards": "All cards",
-  "play.readInstruction": "Read the instruction",
   "language.switchLabel": "Language",
 } satisfies Translation<typeof source>;

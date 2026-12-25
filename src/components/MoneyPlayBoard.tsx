@@ -1,5 +1,7 @@
 import { MoneyPile } from "@/components/MoneyPile";
 import { WrongRowMark } from "@/components/WrongRowMark";
+import { useLanguage } from "@/hooks/useLanguage";
+import { t } from "@/i18n/t";
 import type { MoneyCard } from "@/lib/money/generate";
 import { layoutMoneySheet } from "@/lib/money/layout";
 import type { MoneyPlayState } from "@/lib/money/play";
@@ -67,6 +69,7 @@ export function MoneyPlayBoard({
   colors: boolean;
   onRow: (index: number) => void;
 }) {
+  const language = useLanguage();
   const rowCount = card.rows.length;
   const height = rowCount * ROW_HEIGHT + (rowCount - 1) * ROW_GAP;
   const layout = layoutMoneySheet({
@@ -87,7 +90,7 @@ export function MoneyPlayBoard({
     <svg
       viewBox={`-2 -2 ${BOARD_WIDTH + 4} ${height + 4}`}
       role="group"
-      aria-label="Karta"
+      aria-label={t(language, "play.card")}
       data-card-key={card.key}
       className={cn("absolute inset-0 size-full overflow-visible")}
     >
@@ -110,7 +113,7 @@ export function MoneyPlayBoard({
             <MoneyPile values={row.right} area={rowLayout.right} colors={colors} currency={card.currency} />
             <g
               role="button"
-              aria-label={`Rząd ${index + 1}`}
+              aria-label={t(language, "play.row", { row: index + 1 })}
               aria-current={selected || undefined}
               data-sign-field={index}
               onClick={() => {

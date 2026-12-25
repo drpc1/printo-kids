@@ -49,7 +49,7 @@ export const MONEY_SHEET = {
    * What the speaker of the game view reads (GitHub 683): on screen the child puts a sign from the palette, and the
    * signs are named in words, since a voice reads "<" badly.
    */
-  screenInstruction: "Gdzie jest więcej pieniędzy? Wstaw znak: większe, mniejsze albo równe.",
+  screenInstructionKey: "speech.pieniadze.instruction",
 } as const;
 
 /** Most pieces one pile may have on each level; the generator keeps to it and the layout test draws it. */

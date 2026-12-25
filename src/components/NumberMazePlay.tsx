@@ -3,6 +3,8 @@ import { Check } from "lucide-react";
 import { NumberMazePlayBoard, numberMazeBoardAspect } from "@/components/NumberMazePlayBoard";
 import { RoundButton } from "@/components/PlayControls";
 import { GAME_KEYS, PlayShell } from "@/components/PlayShell";
+import { useLanguage } from "@/hooks/useLanguage";
+import { t } from "@/i18n/t";
 import { numberMazeCardKey, type NumberMazeCard } from "@/lib/number-maze/card";
 import { numberMazeLevelById } from "@/lib/number-maze/levels";
 import {
@@ -14,9 +16,8 @@ import {
   tapCell,
   type NumberMazePlayState,
 } from "@/lib/number-maze/play";
+import { instructionSpeech } from "@/lib/play/instruction-speech";
 import { cn } from "@/lib/utils";
-
-const TITLE = "Labirynt liczbowy na ekranie";
 
 /**
  * The game view of a "Labirynt liczbowy" card (PRD US-51, Business Logic "Karty na ekranie"): the grid of numbers on
@@ -40,6 +41,8 @@ export function NumberMazePlay({
   /** Called once the view has left its history entry. */
   onClose: () => void;
 }) {
+  const language = useLanguage();
+  const title = t(language, "play.title", { title: t(language, "card.liczby.title") });
   const cardKey = card === null ? null : numberMazeCardKey(card);
   const [state, setState] = useState<NumberMazePlayState | null>(() => (card === null ? null : startPlay(card)));
   const [shownKey, setShownKey] = useState(cardKey);
@@ -54,12 +57,12 @@ export function NumberMazePlay({
     // The shell stays mounted so it leaves its history entry; it renders nothing.
     return (
       <PlayShell
-        title={TITLE}
+        title={title}
         closed
         inProgress={false}
         praise={false}
         characterSrc={characterSrc}
-        nextLabel="Nowa karta"
+        nextLabel={t(language, "play.newCard")}
         onClose={onClose}
         onNext={onNewCard}
         onGameKey={() => undefined}
@@ -94,13 +97,13 @@ export function NumberMazePlay({
 
   return (
     <PlayShell
-      title={TITLE}
+      title={title}
       contentProps={{ "data-number-maze-play": "" }}
       closed={false}
       inProgress={playInProgress(playState)}
       praise={playState.solved}
       characterSrc={characterSrc}
-      nextLabel="Nowa karta"
+      nextLabel={t(language, "play.newCard")}
       onClose={onClose}
       onNext={onNewCard}
       onGameKey={handleKeyDown}
@@ -117,7 +120,7 @@ export function NumberMazePlay({
       controls={null}
       action={
         <RoundButton
-          label="Sprawdź"
+          label={t(language, "play.check")}
           onPress={() => {
             setState((current) => (current === null ? current : checkPlay(current, playCard)));
           }}
@@ -126,7 +129,7 @@ export function NumberMazePlay({
           <Check aria-hidden className={cn("size-1/2")} />
         </RoundButton>
       }
-      speech={{ text: level.screenInstruction, language: "pl", key: numberMazeCardKey(playCard) }}
+      speech={instructionSpeech(language, level.screenInstructionKey, numberMazeCardKey(playCard))}
     />
   );
 }

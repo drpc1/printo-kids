@@ -1,5 +1,7 @@
 import { OddOneOutPicture } from "@/components/OddOneOutPicture";
 import { WrongRowMark } from "@/components/WrongRowMark";
+import { useLanguage } from "@/hooks/useLanguage";
+import { t } from "@/i18n/t";
 import { oddOneOutLevelById } from "@/lib/odd-one-out/levels";
 import type { OddOneOutPlayState } from "@/lib/odd-one-out/play";
 import type { OddOneOutCard } from "@/lib/odd-one-out/rules";
@@ -38,6 +40,7 @@ export function OddOneOutPlayBoard({
   state: OddOneOutPlayState;
   onPick: (row: number, col: number) => void;
 }) {
+  const language = useLanguage();
   const rowCount = card.rows.length;
   const itemCount = card.rows[0].items.length;
   const width = itemCount * CELL;
@@ -50,7 +53,7 @@ export function OddOneOutPlayBoard({
     <svg
       viewBox={`${-MARGIN} ${-MARGIN} ${width + 2 * MARGIN} ${height + 2 * MARGIN}`}
       role="group"
-      aria-label="Karta"
+      aria-label={t(language, "play.card")}
       data-card-key={card.key}
       className={cn("absolute inset-0 size-full overflow-visible")}
     >
@@ -82,7 +85,7 @@ export function OddOneOutPlayBoard({
                 <g
                   key={col}
                   role="button"
-                  aria-label={`Obrazek ${rowIndex + 1}.${col + 1}`}
+                  aria-label={t(language, "play.pictureInRow", { row: rowIndex + 1, position: col + 1 })}
                   aria-pressed={picked}
                   data-picture-field={`${rowIndex}-${col}`}
                   onClick={() => {
