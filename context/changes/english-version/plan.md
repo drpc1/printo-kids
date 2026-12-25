@@ -756,7 +756,7 @@ Teksty, które czyta tylko markup `.astro` (zdanie pod nagłówkiem, opisy kart,
 #### Manual
 
 - [ ] 5.4 Próbny wydruk „Kto ma więcej” w funtach na każdym poziomie, w kolorze i bez
-- [ ] 5.5 Użytkowniczka potwierdza w PR, że obrazki banknotów można opublikować
+- [x] 5.5 Użytkowniczka potwierdza w PR, że obrazki banknotów można opublikować — aa5163ac
 
 ### Phase 6: Widok gry i głośnik
 

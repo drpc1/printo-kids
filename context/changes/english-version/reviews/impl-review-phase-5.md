@@ -81,4 +81,4 @@ Przegląd zrobiony w tej samej sesji co kod, bez osobnych recenzentów.
 
 Świadome zepsucie kodu (testy zrobiły się czerwone, kod przywrócony): język strony ważniejszy od zapisanej waluty; złote jako domyślna waluta po angielsku.
 
-Kryteria ręczne 5.4 i 5.5 czekają na użytkowniczkę; 5.5 blokuje merge.
+Kryterium 5.5: użytkowniczka potwierdziła 2026-12-25, że obrazki banknotów można opublikować. Wydruk 5.4 czeka.
