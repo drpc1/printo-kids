@@ -5,8 +5,8 @@ export const common = {
   "footer.howItWorks": "How it works",
   "footer.feedback": "Share feedback",
   "footer.opensInNewTab": "(opens in a new tab)",
-  // The Polish form until the English one is ready.
-  "footer.feedbackUrl": "https://forms.gle/cgw7HiNhspN73CPV8",
+  "footer.feedbackUrl":
+    "https://docs.google.com/forms/d/e/1FAIpQLSfifMp9IpuaUKvhFRsGE2_bLOi8MGqYvVZm7wf5YFKcKsITtg/viewform",
   "nav.allCards": "All cards",
   "language.switchLabel": "Language",
 } satisfies Translation<typeof source>;

@@ -6,39 +6,6 @@ Tekstów: **411** (słownik aplikacji 352, słownik stron 59). Czyta głośnik: 
 
 Strony otwieraj lokalnie albo na stagingu; na produkcji angielskiego jeszcze nie ma. Nawiasy `{…}` to miejsca na imię, liczbę albo nazwę. Formy „one” / „other” to liczba pojedyncza i mnoga.
 
-## Od czego zacząć
-
-To miejsca wątpliwe. Żaden tekst nie jest jeszcze zmieniony: napisz, które zmienić i na co.
-
-1. **Formularz opinii.** „Share feedback” na `/en/` prowadzi nadal do polskiego formularza. Potrzebny adres angielskiego albo zgoda, żeby został polski.
-   Klucze: `footer.feedbackUrl`.
-2. **Kodowanie, Poziom 4 (druk i głośnik).** „Number of squares and an arrow.” to urwane zdanie. Propozycja: „For each step write the number of squares and an arrow.” (dłuższa, wymaga sprawdzenia w dymku).
-   Klucze: `sheet.kodowanie.zapisz.instructionGrouped`.
-3. **„Graphic dictation”.** Kalka z polskiego; rodzic z Wielkiej Brytanii może nie znać tej nazwy. Inne możliwości: „Grid drawing”, „Follow the arrows”.
-   Klucze: `card.dyktando.title`, `page.dyktando.description`.
-4. **Opisy poziomów o „myleniu”.** „the number of pieces does not mislead” i „one feature misleads” brzmią sztucznie. Możliwe: „more coins always means more money”, „one difference is there to trick you”.
-   Klucze: `money.level.latwy`, `money.level.sredni`, `money.level.trudnyNotes`, `levels.niepasuje.sredni`, `levels.niepasuje.trudny`.
-5. **„Rubber” (gumka).** Słowo brytyjskie, zgodne z en-GB; dla Amerykanów ma inne znaczenie. „Eraser” też jest w Wielkiej Brytanii zrozumiałe. Decyzja Twoja.
-   Klucze: `play.eraser`.
-6. **„Who has more”.** Na karcie porównuje się dwie kupki pieniędzy, nie dwie osoby. Możliwe: „Which is more?”.
-   Klucze: `card.pieniadze.title`.
-7. **„markers” (znaczki w łatwym nonogramie).** Po angielsku „marker” to też pisak. Możliwe: „little squares”, „symbols”.
-   Klucze: `cardPage.nonogramSimpleSheet`, `levels.nonogram.latwy`, `sheet.nonogram.latwy.instruction`, `card.nonogram.description`.
-8. **„square”, „box”, „block”.** Puste pole to w sudoku „square”, a w sekwencjach i kodowaniu „box”. W brytyjskim sudoku blok 3×3 to zwykle „box”, a u nas „block”.
-   Klucze: `sheet.sudoku.instruction`, `play.sudokuCell`, `levels.sekwencje.lat4`, `play.sequenceField`.
-9. **„digits”.** Do dziecka i rodzica częściej mówi się „numbers”: „Use numbers or dots.”
-   Klucze: `sheet.odnajmniejszego.instruction`, `bar.digits`.
-10. **Szlaczki.** „dot to dot” to w Wielkiej Brytanii zagadka z łączeniem ponumerowanych kropek; tu chodzi o śledzenie po kropkach („tracing the dots”). Tytuł „Pencil patterns” można zmienić na „Pre-writing patterns”.
-    Klucze: `levels.szlaczki.poziom1`, `levels.szlaczki.poziom2`, `levels.szlaczki.poziom3`, `card.szlaczki.title`.
-11. **Nonogram (druk).** „What is hiding?” jest trochę sztywne. Możliwe: „What’s hidden?”.
-    Klucze: `sheet.nonogram.instruction`.
-12. **„Observation” (spostrzegawczość).** Możliwe: „Spotting details”.
-    Klucze: `skill.spostrzegawczosc`.
-13. **„Child with a school bag” obok „Girl with a school bag”.** W akapicie o wydarzeniach „the Child and the Girl” brzmi dziwnie (po polsku „Dziecko i Dziewczynkę”). Daty świąt w tym akapicie są polskie także po angielsku; daty brytyjskie to osobna pozycja roadmapy.
-    Klucze: `character.dziecko`, `character.dziewczynka`, `howItWorks.seasons.events`.
-14. **Lista tytułów kart na ekranie** kończy się przecinkiem, bez „and” / „i” przed ostatnim. Plan zostawił tę decyzję na ten przegląd (zmiana dotyczy obu języków i testu).
-    Klucze: `howItWorks.onScreen.cards`.
-
 ## Zdania, które czyta głośnik (14)
 
 <!-- prettier-ignore-start -->
@@ -53,12 +20,12 @@ To miejsca wątpliwe. Żaden tekst nie jest jeszcze zmieniony: napisz, które zm
 | `speech.liczby.byFive.instruction` | Licz co pięć: pięć, dziesięć, piętnaście i dalej, od startu do mety. | Count in fives: five, ten, fifteen and so on, from start to finish. | głośnik | `/en/number-maze` → „Solve on screen” |
 | `speech.kodowanie.wykonaj.instruction` | Poprowadź drogę zgodnie ze strzałkami. | Trace the route that the arrows show. | głośnik | `/en/coding` → „Solve on screen” |
 | `sheet.sekwencje.instruction` | Co pasuje w puste pole? Uzupełnij. | What goes in the empty box? Fill it in. | druk, głośnik | `/en/sequences` |
-| `sheet.sudoku.instruction` | Uzupełnij puste pola. Nic się nie powtarza w rzędzie, kolumnie i bloku. | Fill in the empty squares. No repeats in any row, column or block. | druk, głośnik | `/en/sudoku` |
+| `sheet.sudoku.instruction` | Uzupełnij puste pola. Nic się nie powtarza w rzędzie, kolumnie i bloku. | Fill in the empty squares. No repeats in any row, column or box. | druk, głośnik | `/en/sudoku` |
 | `sheet.krzyzowka.instruction` | Uzupełnij krzyżówkę. Działania czytaj w prawo i w dół. | Fill in the crossword. Read the sums across and down. | druk, głośnik | `/en/math-crossword` |
 | `sheet.cienie.instruction` | Połącz każdy obrazek z jego cieniem. | Match each picture to its shadow. | druk, głośnik | `/en/shadows` |
 | `sheet.zegar.polacz.instruction` | Połącz zegar z tą samą godziną. | Match each clock to its time. | druk, głośnik | `/en/clock` |
 | `sheet.kodowanie.zapisz.instruction` | Zapisz strzałkami najkrótszą drogę do mety. Jedna strzałka to jeden krok. | Use arrows to show the shortest way to the finish. One arrow is one step. | druk, głośnik | `/en/coding` |
-| `sheet.kodowanie.zapisz.instructionGrouped` | Zapisz najkrótszą drogę do mety. Liczba kratek i strzałka. | Write the shortest way to the finish. Number of squares and an arrow. | druk, głośnik | `/en/coding` |
+| `sheet.kodowanie.zapisz.instructionGrouped` | Zapisz najkrótszą drogę do mety. Liczba kratek i strzałka. | Write the shortest way to the finish. Write a number and an arrow for each step. | druk, głośnik | `/en/coding` |
 
 <!-- prettier-ignore-end -->
 
@@ -74,16 +41,16 @@ Zdania z „głośnik” w kolumnie „Gdzie widać” są też w tabeli wyżej.
 | `sheet.label.finish` | Meta | Finish | druk, ekran | `/en/maze`, `/en/number-maze`, `/en/coding` |
 | `sheet.symetria.instruction` | Dorysuj drugą połowę tak, jak w lustrze. | Draw the other half, as in a mirror. | druk | `/en/symmetry` |
 | `sheet.sekwencje.instruction` | Co pasuje w puste pole? Uzupełnij. | What goes in the empty box? Fill it in. | druk, głośnik | `/en/sequences` |
-| `sheet.sudoku.instruction` | Uzupełnij puste pola. Nic się nie powtarza w rzędzie, kolumnie i bloku. | Fill in the empty squares. No repeats in any row, column or block. | druk, głośnik | `/en/sudoku` |
+| `sheet.sudoku.instruction` | Uzupełnij puste pola. Nic się nie powtarza w rzędzie, kolumnie i bloku. | Fill in the empty squares. No repeats in any row, column or box. | druk, głośnik | `/en/sudoku` |
 | `sheet.sudoku.use` | Użyj: | Use: | druk | `/en/sudoku` |
-| `sheet.nonogram.instruction` | Zamaluj kratki według liczb. Co się ukryło? | Colour the squares by the numbers. What is hiding? | druk | `/en/nonogram` |
-| `sheet.nonogram.latwy.instruction` | Pokoloruj każdy rząd według znaczków. | Colour each row to match the markers. | druk | `/en/nonogram` |
+| `sheet.nonogram.instruction` | Zamaluj kratki według liczb. Co się ukryło? | Colour the squares by the numbers. What’s hidden? | druk | `/en/nonogram` |
+| `sheet.nonogram.latwy.instruction` | Pokoloruj każdy rząd według znaczków. | Colour each row to match the clues. | druk | `/en/nonogram` |
 | `sheet.dyktando.instruction` | Rysuj po liniach kratki według strzałek. Zacznij od kropki. | Start at the dot. Follow the arrows along the grid lines. | druk | `/en/dictation` |
 | `sheet.pieniadze.instruction` | Gdzie jest więcej pieniędzy? Wskaż &lt;, &gt; lub =. | Where is there more money? Write &lt;, &gt; or =. | druk | `/en/money` |
 | `sheet.niepasuje.instruction` | Który nie pasuje? Zakreśl go. | Which is the odd one out? Circle it. | druk | `/en/odd-one-out` |
 | `sheet.kopiuj.instruction` | Przerysuj obrazek na pustą kratkę. | Copy the picture onto the empty grid. | druk | `/en/copy-drawing` |
 | `sheet.krzyzowka.instruction` | Uzupełnij krzyżówkę. Działania czytaj w prawo i w dół. | Fill in the crossword. Read the sums across and down. | druk, głośnik | `/en/math-crossword` |
-| `sheet.odnajmniejszego.instruction` | Ponumeruj od najmniejszego. Cyfrą albo kropkami. | Number them from the smallest. Use digits or dots. | druk | `/en/size-order` |
+| `sheet.odnajmniejszego.instruction` | Ponumeruj od najmniejszego. Cyfrą albo kropkami. | Number them from the smallest. Use numbers or dots. | druk | `/en/size-order` |
 | `sheet.cienie.instruction` | Połącz każdy obrazek z jego cieniem. | Match each picture to its shadow. | druk, głośnik | `/en/shadows` |
 | `sheet.szlaczki.dots.instruction` | Prowadź ołówek po kropkach. | Trace the dots with a pencil. | druk | `/en/patterns` |
 | `sheet.szlaczki.dotsThenFree.instruction` | Poprowadź po kropkach, potem rysuj dalej sam. | Trace the dots, then carry on by yourself. | druk | `/en/patterns` |
@@ -99,7 +66,7 @@ Zdania z „głośnik” w kolumnie „Gdzie widać” są też w tabeli wyżej.
 | `sheet.zegar.partOfDay.evening` | wieczorem | in the evening | druk, ekran | `/en/clock` |
 | `sheet.zegar.partOfDay.night` | w nocy | at night | druk, ekran | `/en/clock` |
 | `sheet.kodowanie.zapisz.instruction` | Zapisz strzałkami najkrótszą drogę do mety. Jedna strzałka to jeden krok. | Use arrows to show the shortest way to the finish. One arrow is one step. | druk, głośnik | `/en/coding` |
-| `sheet.kodowanie.zapisz.instructionGrouped` | Zapisz najkrótszą drogę do mety. Liczba kratek i strzałka. | Write the shortest way to the finish. Number of squares and an arrow. | druk, głośnik | `/en/coding` |
+| `sheet.kodowanie.zapisz.instructionGrouped` | Zapisz najkrótszą drogę do mety. Liczba kratek i strzałka. | Write the shortest way to the finish. Write a number and an arrow for each step. | druk, głośnik | `/en/coding` |
 | `sheet.kodowanie.wykonaj.instruction` | Idź za strzałkami. Zakreśl, dokąd dojdziesz. | Follow the arrows. Circle where you end up. | druk | `/en/coding` |
 
 <!-- prettier-ignore-end -->
@@ -113,7 +80,7 @@ Zdania z „głośnik” w kolumnie „Gdzie widać” są też w tabeli wyżej.
 | `footer.howItWorks` | Jak to działa | How it works | ekran | każda strona (stopka, nawigacja, przełącznik) |
 | `footer.feedback` | Podziel się opinią | Share feedback | ekran | każda strona (stopka, nawigacja, przełącznik) |
 | `footer.opensInNewTab` | (otwiera się w nowej karcie) | (opens in a new tab) | ekran | każda strona (stopka, nawigacja, przełącznik) |
-| `footer.feedbackUrl` | https://forms.gle/cgw7HiNhspN73CPV8 | https://forms.gle/cgw7HiNhspN73CPV8 | ekran | każda strona (stopka, nawigacja, przełącznik) |
+| `footer.feedbackUrl` | https://forms.gle/cgw7HiNhspN73CPV8 | https://docs.google.com/forms/d/e/1FAIpQLSfifMp9IpuaUKvhFRsGE2_bLOi8MGqYvVZm7wf5YFKcKsITtg/viewform | ekran | każda strona (stopka, nawigacja, przełącznik) |
 | `nav.allCards` | Wszystkie karty | All cards | ekran | każda strona (stopka, nawigacja, przełącznik) |
 | `language.switchLabel` | Język | Language | ekran | każda strona (stopka, nawigacja, przełącznik) |
 
@@ -135,12 +102,12 @@ Zdania z „głośnik” w kolumnie „Gdzie widać” są też w tabeli wyżej.
 | `skill.liczby` | Liczby | Numbers | ekran | `/en/` |
 | `skill.logika` | Logika | Logic | ekran | `/en/` |
 | `skill.rysowanie` | Rysowanie | Drawing | ekran | `/en/` |
-| `skill.spostrzegawczosc` | Spostrzegawczość | Observation | ekran | `/en/` |
+| `skill.spostrzegawczosc` | Spostrzegawczość | Spotting details | ekran | `/en/` |
 | `card.cienie.title` | Cienie | Shadows | ekran | `/en/`, `/en/shadows` |
 | `card.dyktando.title` | Dyktando graficzne | Graphic dictation | ekran | `/en/`, `/en/dictation` |
 | `card.kodowanie.title` | Kodowanie | Coding | ekran | `/en/`, `/en/coding` |
 | `card.krzyzowka.title` | Krzyżówka matematyczna | Maths crossword | ekran | `/en/`, `/en/math-crossword` |
-| `card.pieniadze.title` | Kto ma więcej | Who has more | ekran | `/en/`, `/en/money` |
+| `card.pieniadze.title` | Kto ma więcej | Which has more | ekran | `/en/`, `/en/money` |
 | `card.niepasuje.title` | Który nie pasuje | Odd one out | ekran | `/en/`, `/en/odd-one-out` |
 | `card.labirynt.title` | Labirynt | Maze | ekran | `/en/`, `/en/maze` |
 | `card.liczby.title` | Labirynt liczbowy | Number maze | ekran | `/en/`, `/en/number-maze` |
@@ -150,7 +117,7 @@ Zdania z „głośnik” w kolumnie „Gdzie widać” są też w tabeli wyżej.
 | `card.kopiuj.title` | Skopiuj obrazek | Copy the picture | ekran | `/en/`, `/en/copy-drawing` |
 | `card.sudoku.title` | Sudoku | Sudoku | ekran | `/en/`, `/en/sudoku` |
 | `card.symetria.title` | Symetria | Symmetry | ekran | `/en/`, `/en/symmetry` |
-| `card.szlaczki.title` | Szlaczki | Pencil patterns | ekran | `/en/`, `/en/patterns` |
+| `card.szlaczki.title` | Szlaczki | Pre-writing patterns | ekran | `/en/`, `/en/patterns` |
 | `card.zegar.title` | Zegar | Clock | ekran | `/en/`, `/en/clock` |
 
 <!-- prettier-ignore-end -->
@@ -165,7 +132,7 @@ Zdania z „głośnik” w kolumnie „Gdzie widać” są też w tabeli wyżej.
 | `cardPage.print` | Drukuj | Print | ekran | strony kart |
 | `cardPage.failed` | Nie udało się ułożyć karty. | The card could not be made. | ekran | strony kart |
 | `cardPage.showSolution` | Pokaż rozwiązanie | Show solution | ekran | strony kart |
-| `cardPage.nonogramSimpleSheet` | Nonogram ze znaczkami | Nonogram with markers | ekran | strony kart |
+| `cardPage.nonogramSimpleSheet` | Nonogram ze znaczkami | Nonogram with colour clues | ekran | strony kart |
 | `reprint.title` | Ta karta była już drukowana | This card has been printed | ekran | strony kart |
 | `reprint.description` | Dziecko dostanie to samo zadanie drugi raz. Ułożyć nową kartę? | The child would get the same task again. Make a new card? | ekran | strony kart |
 | `reprint.same` | Drukuj tę samą | Print the same one | ekran | strony kart |
@@ -193,7 +160,7 @@ Zdania z „głośnik” w kolumnie „Gdzie widać” są też w tabeli wyżej.
 | `bar.h24` | 24 h | 24 h | ekran | `/en/clock` |
 | `bar.symbols` | Symbole | Symbols | ekran | `/en/sudoku` |
 | `bar.shapes` | Kształty | Shapes | ekran | `/en/sudoku` |
-| `bar.digits` | Cyfry | Digits | ekran | `/en/sudoku` |
+| `bar.digits` | Cyfry | Numbers | ekran | `/en/sudoku` |
 | `bar.character` | Postać | Character | ekran | pasek na stronach kart |
 | `bar.chooseCharacter` | Wybierz postać | Choose a character | ekran | pasek na stronach kart |
 | `bar.thisCardOnly` | Tylko na tę kartę | Only for this card | ekran | pasek na stronach kart |
@@ -236,7 +203,7 @@ Zdania z „głośnik” w kolumnie „Gdzie widać” są też w tabeli wyżej.
 | `levels.sudoku.single` | jeden poziom | one level | ekran | `/en/sudoku`, `/en/how-it-works` |
 | `levels.sudoku.singleDescription` | w każdym wierszu brakuje jednego pola | one square is missing in every row | ekran | `/en/sudoku`, `/en/how-it-works` |
 | `levels.sudoku.blanks` | one: {count} puste pole z {total} / few: {count} puste pola z {total} / many: {count} pustych pól z {total} / other: {count} pustego pola z {total} | one: {count} empty square out of {total} / other: {count} empty squares out of {total} | ekran | `/en/sudoku`, `/en/how-it-works` |
-| `levels.nonogram.latwy` | znaczki przy wierszach, duża kratka | markers next to the rows, large squares | ekran | `/en/nonogram`, `/en/how-it-works` |
+| `levels.nonogram.latwy` | znaczki przy wierszach, duża kratka | colour clues next to the rows, large squares | ekran | `/en/nonogram`, `/en/how-it-works` |
 | `levels.nonogram.sredni` | liczby przy wierszach i kolumnach | numbers next to the rows and columns | ekran | `/en/nonogram`, `/en/how-it-works` |
 | `levels.nonogram.trudny` | liczby, gęsta kratka, bogatszy obrazek | numbers, dense grid, richer picture | ekran | `/en/nonogram`, `/en/how-it-works` |
 | `levels.dyktando.lat5` | duża kratka, prosty obiekt | large squares, simple object | ekran | `/en/dictation`, `/en/how-it-works` |
@@ -257,10 +224,10 @@ Zdania z „głośnik” w kolumnie „Gdzie widać” są też w tabeli wyżej.
 | `money.coin.many` | monety {values} | {values} coins | ekran | `/en/money`, `/en/how-it-works` |
 | `money.note.one` | banknot {values} | {values} note | ekran | `/en/money`, `/en/how-it-works` |
 | `money.note.many` | banknoty {values} | {values} notes | ekran | `/en/money`, `/en/how-it-works` |
-| `money.level.latwy` | {pieces}, małe kupki, liczba sztuk nie myli | {pieces}, small piles, the number of pieces does not mislead | ekran | `/en/money`, `/en/how-it-works` |
-| `money.level.sredni` | {pieces}, liczba sztuk czasem myli | {pieces}, the number of pieces sometimes misleads | ekran | `/en/money`, `/en/how-it-works` |
-| `money.level.trudnyCoinsAndNotes` | monety i banknoty do {amount}, liczba sztuk często myli | coins and notes up to {amount}, the number of pieces often misleads | ekran | `/en/money`, `/en/how-it-works` |
-| `money.level.trudnyNotes` | banknoty do {amount}, liczba sztuk często myli | notes up to {amount}, the number of pieces often misleads | ekran | `/en/money`, `/en/how-it-works` |
+| `money.level.latwy` | {pieces}, małe kupki, liczba sztuk nie myli | {pieces}, small piles, more pieces never means less money | ekran | `/en/money`, `/en/how-it-works` |
+| `money.level.sredni` | {pieces}, liczba sztuk czasem myli | {pieces}, more pieces sometimes means less money | ekran | `/en/money`, `/en/how-it-works` |
+| `money.level.trudnyCoinsAndNotes` | monety i banknoty do {amount}, liczba sztuk często myli | coins and notes up to {amount}, more pieces often means less money | ekran | `/en/money`, `/en/how-it-works` |
+| `money.level.trudnyNotes` | banknoty do {amount}, liczba sztuk często myli | notes up to {amount}, more pieces often means less money | ekran | `/en/money`, `/en/how-it-works` |
 | `currency.pln.name` | złote | złoty | ekran | `/en/money`, `/en/how-it-works` |
 | `currency.pln.heading` | Złote | Złoty | ekran | `/en/money`, `/en/how-it-works` |
 | `currency.pln.description` | monety i banknoty w złotych | coins and notes in złoty | ekran | `/en/money`, `/en/how-it-works` |
@@ -309,11 +276,11 @@ Zdania z „głośnik” w kolumnie „Gdzie widać” są też w tabeli wyżej.
 | `levels.liczby.poziom5` | liczenie co 2 do 60 | counting in twos up to 60 | ekran | `/en/number-maze`, `/en/how-it-works` |
 | `levels.liczby.poziom6` | liczenie co 5 do 200 | counting in fives up to 200 | ekran | `/en/number-maze`, `/en/how-it-works` |
 | `levels.niepasuje.latwy` | 4 obrazki, kształt albo rozmiar, reszta jednakowa | 4 pictures, shape or size, everything else the same | ekran | `/en/odd-one-out`, `/en/how-it-works` |
-| `levels.niepasuje.sredni` | 5 obrazków, także liczba i kolor, jedna cecha myli | 5 pictures, also number and colour, one feature misleads | ekran | `/en/odd-one-out`, `/en/how-it-works` |
-| `levels.niepasuje.trudny` | 6 obrazków, także rodzaj obiektu, dwie cechy mylą | 6 pictures, also kind of object, two features mislead | ekran | `/en/odd-one-out`, `/en/how-it-works` |
-| `levels.szlaczki.poziom1` | po kropkach, proste wzory, 4 rzędy | dot to dot, simple patterns, 4 rows | ekran | `/en/patterns`, `/en/how-it-works` |
-| `levels.szlaczki.poziom2` | po kropkach, więcej wzorów, 5 rzędów | dot to dot, more patterns, 5 rows | ekran | `/en/patterns`, `/en/how-it-works` |
-| `levels.szlaczki.poziom3` | dwa powtórzenia po kropkach, dalej sam, 6 rzędów | two repeats dot to dot, then on your own, 6 rows | ekran | `/en/patterns`, `/en/how-it-works` |
+| `levels.niepasuje.sredni` | 5 obrazków, także liczba i kolor, jedna cecha myli | 5 pictures, also number and colour, one difference is there to trick you | ekran | `/en/odd-one-out`, `/en/how-it-works` |
+| `levels.niepasuje.trudny` | 6 obrazków, także rodzaj obiektu, dwie cechy mylą | 6 pictures, also kind of object, two differences are there to trick you | ekran | `/en/odd-one-out`, `/en/how-it-works` |
+| `levels.szlaczki.poziom1` | po kropkach, proste wzory, 4 rzędy | tracing the dots, simple patterns, 4 rows | ekran | `/en/patterns`, `/en/how-it-works` |
+| `levels.szlaczki.poziom2` | po kropkach, więcej wzorów, 5 rzędów | tracing the dots, more patterns, 5 rows | ekran | `/en/patterns`, `/en/how-it-works` |
+| `levels.szlaczki.poziom3` | dwa powtórzenia po kropkach, dalej sam, 6 rzędów | two repeats to trace, then on your own, 6 rows | ekran | `/en/patterns`, `/en/how-it-works` |
 | `levels.szlaczki.poziom4` | dokończ wzór linią w liniaturze, 7 rzędów | finish the pattern with a line on ruled lines, 7 rows | ekran | `/en/patterns`, `/en/how-it-works` |
 | `levels.cienie.latwy` | 4 pary, różne rzeczy | 4 pairs, different things | ekran | `/en/shadows`, `/en/how-it-works` |
 | `levels.cienie.sredni` | 5 par, wyraźnie różne cienie | 5 pairs, clearly different shadows | ekran | `/en/shadows`, `/en/how-it-works` |
@@ -363,7 +330,7 @@ Zdania z „głośnik” w kolumnie „Gdzie widać” są też w tabeli wyżej.
 | `character.mis-z-balonem` | Miś z balonem | Teddy bear with a balloon | ekran | lista postaci na pasku i w profilu |
 | `character.tata` | Tata | Dad | ekran | lista postaci na pasku i w profilu |
 | `character.sowa` | Sowa | Owl | ekran | lista postaci na pasku i w profilu |
-| `character.dziecko` | Dziecko z plecakiem | Child with a school bag | ekran | lista postaci na pasku i w profilu |
+| `character.dziecko` | Chłopiec z plecakiem | Boy with a school bag | ekran | lista postaci na pasku i w profilu |
 | `character.dziewczynka` | Dziewczynka z plecakiem | Girl with a school bag | ekran | lista postaci na pasku i w profilu |
 | `character.duszek` | Duszek | Ghost | ekran | lista postaci na pasku i w profilu |
 | `character.nietoperz` | Nietoperz | Bat | ekran | lista postaci na pasku i w profilu |
@@ -413,7 +380,7 @@ Zdania z „głośnik” w kolumnie „Gdzie widać” są też w tabeli wyżej.
 | `summary.default` | domyślne | default | ekran | róg profilu (katalog i strony kart) |
 | `summary.colors` | kolory | colours | ekran | róg profilu (katalog i strony kart) |
 | `summary.noLines` | bez linii | no lines | ekran | róg profilu (katalog i strony kart) |
-| `summary.digits` | cyfry | digits | ekran | róg profilu (katalog i strony kart) |
+| `summary.digits` | cyfry | numbers | ekran | róg profilu (katalog i strony kart) |
 | `summary.shapes` | kształty | shapes | ekran | róg profilu (katalog i strony kart) |
 | `summary.numberedBadge` | poz. {level} | level {level} | ekran | róg profilu (katalog i strony kart) |
 | `ownImage.change` | Zmień | Change | ekran | róg profilu (katalog i strony kart) |
@@ -496,11 +463,11 @@ Zdania z „głośnik” w kolumnie „Gdzie widać” są też w tabeli wyżej.
 | `card.niepasuje.description` | Dziecko zakreśla w każdym rzędzie obrazek, który łamie regułę rzędu: ma inny kształt, rozmiar, liczbę, kolor albo rodzaj obiektu niż reszta. Na kartce jest pięć albo sześć rzędów obrazków w ramkach i w każdym jest jedna odpowiedź. Poziom zmienia liczbę obrazków, rodzaje reguł i to, ile cech mąci; kolory włączasz osobno. Kartę możesz wydrukować albo stuknąć „Rozwiąż na ekranie” i podać dziecku telefon, tablet lub komputer. Dziecko stuka wtedy w każdym rzędzie obrazek, który nie pasuje, sprawdza kartę przyciskiem ✓, a za dobre rozwiązanie chwali je postać. | In each row the child circles the picture that breaks the rule of the row: it has a different shape, size, number, colour or kind of object from the rest. The sheet has five or six rows of pictures in frames, and each row has one answer. The level changes the number of pictures, the kinds of rules and how many features are there to mislead; you switch colours on separately. You can print the card or tap ‘Solve on screen’ and hand the child a phone, tablet or computer. The child then taps the picture that does not fit in each row, checks the card with the ✓ button, and the character praises a correct answer. | ekran | `/en/how-it-works` |
 | `card.labirynt.description` | Dziecko prowadzi palcem albo kredką od startu u góry do mety na dole. Na kartce jest labirynt z jedną prawidłową drogą, a znak wybranej postaci stoi przy starcie. Poziom zmienia szerokość alejki i długość drogi. | The child traces a way with a finger or a crayon from the start at the top to the finish at the bottom. The sheet has a maze with one correct route, and the chosen character stands at the start. The level changes the width of the paths and the length of the route. | ekran | `/en/how-it-works` |
 | `card.liczby.description` | Dziecko rysuje drogę od startu do mety po sąsiednich kratkach z kolejnymi liczbami, w prawo, w lewo, w górę albo w dół, bez skosów, i omija liczby-pułapki. Na kartce jest kratka cała wypełniona liczbami: start w lewym górnym rogu, meta w prawym dolnym, obie w grubej ramce, a droga jest jedna. Poziom zmienia wielkość kratki, zakres liczb i to, czy liczy się co 1, co 2, czy co 5. Kartę możesz wydrukować albo stuknąć „Rozwiąż na ekranie” i podać dziecku telefon, tablet lub komputer. Dziecko stuka wtedy kolejne kratki od startu albo prowadzi po nich palcem, sprawdza drogę przyciskiem ✓, a za dobre rozwiązanie chwali je postać. | The child draws a route from the start to the finish across neighbouring squares with consecutive numbers, right, left, up or down, never diagonally, and avoids the trap numbers. The sheet has a grid full of numbers: the start in the top left corner and the finish in the bottom right, both in a thick frame, and there is only one route. The level changes the size of the grid, the range of numbers and whether you count in ones, twos or fives. You can print the card or tap ‘Solve on screen’ and hand the child a phone, tablet or computer. The child then taps the squares one after another from the start or traces over them with a finger, checks the route with the ✓ button, and the character praises a correct answer. | ekran | `/en/how-it-works` |
-| `card.nonogram.description` | Dziecko zamalowuje kratki według liczb przy wierszach i kolumnach, a po rozwiązaniu odkrywa obrazek. Na kartce jest pusta kratka z liczbami, a na poziomie łatwym znaczki przy wierszach zamiast liczb przy kolumnach. Karta nie zdradza, co się ukryło. | The child colours in squares following the numbers by the rows and columns, and once it is solved discovers a picture. The sheet has an empty grid with numbers, and at the easy level small markers by the rows instead of numbers by the columns. The card does not give away what is hidden. | ekran | `/en/how-it-works` |
+| `card.nonogram.description` | Dziecko zamalowuje kratki według liczb przy wierszach i kolumnach, a po rozwiązaniu odkrywa obrazek. Na kartce jest pusta kratka z liczbami, a na poziomie łatwym znaczki przy wierszach zamiast liczb przy kolumnach. Karta nie zdradza, co się ukryło. | The child colours in squares following the numbers by the rows and columns, and once it is solved discovers a picture. The sheet has an empty grid with numbers, and at the easy level small colour clues by the rows instead of numbers by the columns. The card does not give away what is hidden. | ekran | `/en/how-it-works` |
 | `card.odnajmniejszego.description` | Dziecko numeruje obrazki w rzędzie od najmniejszego do największego: wpisuje 1, 2, 3… w pustym polu pod obrazkiem albo rysuje tyle kropek. Na kartce jest kilka rzędów, w każdym ten sam obrazek (ikona, kształt albo rysunek) w trzech, czterech albo pięciu wielkościach w pomieszanej kolejności, stojąca na wspólnej linii. Poziom zmienia liczbę obrazków i rzędów oraz to, jak mało różnią się wielkości; po włączeniu kolorów każdy rząd ma jedną kredkę. Kartę możesz wydrukować albo stuknąć „Rozwiąż na ekranie” i podać dziecku telefon, tablet lub komputer. Dziecko przeciąga wtedy obrazki w rzędzie i wstawia je między inne, aż stoją od najmniejszego, sprawdza kartę przyciskiem ✓, a za dobre rozwiązanie chwali je postać. | The child numbers the pictures in a row from the smallest to the largest: writes 1, 2, 3… in the empty box under each picture or draws that many dots. The sheet has a few rows, each with the same picture (an icon, a shape or a drawing) in three, four or five sizes in a mixed-up order, standing on a shared line. The level changes the number of pictures and rows and how little the sizes differ; with colours switched on, each row has its own crayon colour. You can print the card or tap ‘Solve on screen’ and hand the child a phone, tablet or computer. The child then drags the pictures in a row and drops them between the others until they stand from the smallest, checks the card with the ✓ button, and the character praises a correct answer. | ekran | `/en/how-it-works` |
 | `card.sekwencje.description` | Dziecko dopisuje albo dorysowuje brakujące elementy w kilku ciągach kształtów i liczb. Na kartce jest kilka rzędów pól, w których część jest pusta, a każdy ciąg ma jedną prawidłową odpowiedź. Poziom zmienia długość ciągów i rodzaj reguł. Kartę możesz wydrukować albo stuknąć „Rozwiąż na ekranie” i podać dziecku telefon, tablet lub komputer. Dziecko wstawia wtedy stuknięciem kształty i liczby w puste pola, sprawdza kartę przyciskiem ✓, a za dobre rozwiązanie chwali je postać. | The child writes or draws the missing items in a few sequences of shapes and numbers. The sheet has a few rows of boxes, some of them empty, and each sequence has one correct answer. The level changes the length of the sequences and the kind of rules. You can print the card or tap ‘Solve on screen’ and hand the child a phone, tablet or computer. The child then taps shapes and numbers into the empty boxes, checks the card with the ✓ button, and the character praises a correct answer. | ekran | `/en/how-it-works` |
 | `card.kopiuj.description` | Dziecko przerysowuje czarny obrazek z jednej kratki do pustej kratki obok, zamalowując te same kratki. Na kartce są dwie kratki tej samej wielkości: w lewej jest gotowy obrazek, a prawa jest pusta. Poziom zmienia wielkość kratki i bogactwo obrazka, a kategorią wybierasz rodzaj obiektów; karta nie zdradza, co to jest. | The child copies a black picture from one grid onto the empty grid next to it by colouring in the same squares. The sheet has two grids of the same size: the left one holds the finished picture and the right one is empty. The level changes the size of the grid and how detailed the picture is, and the category chooses the kind of objects; the card does not give away what the picture is. | ekran | `/en/how-it-works` |
-| `card.sudoku.description` | Dziecko uzupełnia puste pola planszy 4×4, 6×6 albo 9×9 tak, by żaden kształt albo cyfra nie powtórzyły się w wierszu, kolumnie i bloku; przy kształtach pod planszą jest lista figur do użycia, a rozmiar i poziom wybierasz osobno. Kartę możesz wydrukować albo stuknąć „Rozwiąż na ekranie” i podać dziecku telefon, tablet lub komputer. Dziecko wstawia wtedy kształty albo cyfry stuknięciem, sprawdza planszę przyciskiem ✓, a za dobre rozwiązanie chwali je postać. | The child fills in the empty squares of a 4×4, 6×6 or 9×9 board so that no shape or digit repeats in a row, column or block; with shapes, a list of the shapes to use is under the board, and you choose the size and the level separately. You can print the card or tap ‘Solve on screen’ and hand the child a phone, tablet or computer. The child then taps shapes or digits into place, checks the board with the ✓ button, and the character praises a correct answer. | ekran | `/en/how-it-works` |
+| `card.sudoku.description` | Dziecko uzupełnia puste pola planszy 4×4, 6×6 albo 9×9 tak, by żaden kształt albo cyfra nie powtórzyły się w wierszu, kolumnie i bloku; przy kształtach pod planszą jest lista figur do użycia, a rozmiar i poziom wybierasz osobno. Kartę możesz wydrukować albo stuknąć „Rozwiąż na ekranie” i podać dziecku telefon, tablet lub komputer. Dziecko wstawia wtedy kształty albo cyfry stuknięciem, sprawdza planszę przyciskiem ✓, a za dobre rozwiązanie chwali je postać. | The child fills in the empty squares of a 4×4, 6×6 or 9×9 board so that no shape or number repeats in a row, column or box; with shapes, a list of the shapes to use is under the board, and you choose the size and the level separately. You can print the card or tap ‘Solve on screen’ and hand the child a phone, tablet or computer. The child then taps shapes or numbers into place, checks the board with the ✓ button, and the character praises a correct answer. | ekran | `/en/how-it-works` |
 | `card.symetria.description` | Dziecko dorysowuje drugą połowę obiektu jako odbicie pierwszej. Na kartce jest kratka z osią symetrii, a po jednej jej stronie narysowana połowa rakiety, robota, truskawki albo innego obiektu. Kolory włączasz osobno. | The child draws the second half of an object as a mirror image of the first. The sheet has a grid with a line of symmetry, and on one side of it half of a rocket, a robot, a strawberry or another object is drawn. You switch colours on separately. | ekran | `/en/how-it-works` |
 | `card.szlaczki.description` | Dziecko prowadzi ołówek po kropkach albo kontynuuje pokazany wzór. Na kartce są rzędy szlaczków, od czterech do siedmiu zależnie od poziomu. Poziom zmienia tryb, wzory i liczbę rzędów, a na wyższych poziomach włączasz i wyłączasz linie pomocnicze. | The child traces over the dots with a pencil or carries on the pattern shown. The sheet has rows of patterns, from four to seven depending on the level. The level changes the mode, the patterns and the number of rows, and at the higher levels you switch the guide lines on and off. | ekran | `/en/how-it-works` |
 | `card.zegar.description` | Dziecko odczytuje godzinę z tarczy ze wskazówkami i wpisuje ją pod zegarem, dorysowuje wskazówki do godziny podanej pod pustą tarczą albo łączy kreską tarczę z zegarem cyfrowym, zależnie od trybu. Na kartce są tarcze z liczbami 1–12: sześć przy odczytywaniu i dorysowywaniu, pięć przy łączeniu. Poziom zmienia minuty, od pełnych godzin po co minutę, a po włączeniu „24 h” pod tarczą stoi pora dnia. W trybie łączenia możesz stuknąć „Rozwiąż na ekranie” i podać dziecku telefon, tablet lub komputer: dziecko stuka tarczę, potem jej zegar cyfrowy, między nimi pojawia się kreska, a sprawdza kartę przyciskiem ✓ i za dobre rozwiązanie chwali je postać. | Depending on the mode, the child reads the time on a clock face with hands and writes it under the clock, draws the hands for the time given under an empty face, or draws a line from a clock face to a digital clock. The sheet has clock faces with the numbers 1–12: six for reading and drawing, five for matching. The level changes the minutes, from whole hours to every minute, and with ‘24 h’ switched on the time of day stands under the face. In matching mode you can tap ‘Solve on screen’ and hand the child a phone, tablet or computer: the child taps a clock face, then its digital clock, a line appears between them, and they check the card with the ✓ button and the character praises a correct answer. | ekran | `/en/how-it-works` |
@@ -508,7 +475,7 @@ Zdania z „głośnik” w kolumnie „Gdzie widać” są też w tabeli wyżej.
 | `page.dyktando.description` | Wygeneruj kartę dyktanda graficznego i wydrukuj ją na kartce A4. | Generate a graphic dictation card and print it on A4 paper. | ekran | `/en/dictation` |
 | `page.kodowanie.description` | Wygeneruj kartę z kodowaniem drogi strzałkami i wydrukuj ją na kartce A4. | Generate a card for coding a route with arrows and print it on A4 paper. | ekran | `/en/coding` |
 | `page.krzyzowka.description` | Wygeneruj krzyżówkę matematyczną i wydrukuj ją na kartce A4. | Generate a maths crossword and print it on A4 paper. | ekran | `/en/math-crossword` |
-| `page.pieniadze.description` | Wygeneruj kartę „Kto ma więcej” i wydrukuj ją na kartce A4. | Generate a ‘Who has more’ card and print it on A4 paper. | ekran | `/en/money` |
+| `page.pieniadze.description` | Wygeneruj kartę „Kto ma więcej” i wydrukuj ją na kartce A4. | Generate a ‘Which has more’ card and print it on A4 paper. | ekran | `/en/money` |
 | `page.niepasuje.description` | Wygeneruj kartę „Który nie pasuje” i wydrukuj ją na kartce A4. | Generate an ‘Odd one out’ card and print it on A4 paper. | ekran | `/en/odd-one-out` |
 | `page.labirynt.description` | Wygeneruj labirynt i wydrukuj go na kartce A4. | Generate a maze and print it on A4 paper. | ekran | `/en/maze` |
 | `page.liczby.description` | Wygeneruj „Labirynt liczbowy” i wydrukuj go na kartce A4. | Generate a ‘Number maze’ and print it on A4 paper. | ekran | `/en/number-maze` |
@@ -518,7 +485,7 @@ Zdania z „głośnik” w kolumnie „Gdzie widać” są też w tabeli wyżej.
 | `page.kopiuj.description` | Wygeneruj kartę „Skopiuj obrazek” i wydrukuj ją na kartce A4. | Generate a ‘Copy the picture’ card and print it on A4 paper. | ekran | `/en/copy-drawing` |
 | `page.sudoku.description` | Wygeneruj kartę sudoku i wydrukuj ją na kartce A4. | Generate a sudoku card and print it on A4 paper. | ekran | `/en/sudoku` |
 | `page.symetria.description` | Wygeneruj kartę symetrii i wydrukuj ją na kartce A4. | Generate a symmetry card and print it on A4 paper. | ekran | `/en/symmetry` |
-| `page.szlaczki.description` | Wygeneruj kartę „Szlaczki” i wydrukuj ją na kartce A4. | Generate a ‘Pencil patterns’ card and print it on A4 paper. | ekran | `/en/patterns` |
+| `page.szlaczki.description` | Wygeneruj kartę „Szlaczki” i wydrukuj ją na kartce A4. | Generate a ‘Pre-writing patterns’ card and print it on A4 paper. | ekran | `/en/patterns` |
 | `page.zegar.description` | Wygeneruj kartę z zegarami i wydrukuj ją na kartce A4. | Generate a card with clocks and print it on A4 paper. | ekran | `/en/clock` |
 
 <!-- prettier-ignore-end -->
@@ -550,7 +517,7 @@ Zdania z „głośnik” w kolumnie „Gdzie widać” są też w tabeli wyżej.
 | `howItWorks.profile.favorite` | Ulubiona postać zmienia się tylko wtedy, gdy zrobisz to jawnie: w oknie profilu albo wyborem „Ustaw jako ulubioną” pod listą postaci na pasku. Inna postać wybrana na pasku działa tylko do końca wizyty na tej stronie, a przy następnym wejściu wraca ulubiona. | The favourite character only changes when you change it on purpose: in the profile window or with ‘Set as favourite’ under the character list on the bar. A different character chosen on the bar lasts only until the end of your visit to that page, and the favourite comes back next time. | ekran | `/en/how-it-works` |
 | `howItWorks.seasons.title` | Pory roku i wydarzenia specjalne | Seasons and special occasions | ekran | `/en/how-it-works` |
 | `howItWorks.seasons.windows` | Część postaci i kategorii obiektów jest na listach tylko w swoich dniach, według daty na urządzeniu. Wiosną (od 1 marca do 31 maja) lista postaci ma Bociana, Motyla i Pszczółkę, latem (od 1 czerwca do 31 sierpnia) Biedronkę i Kraba, jesienią (od 1 września do 30 listopada) Jeża, Lisa i Wiewiórkę. Od 1 grudnia do 6 stycznia dochodzą Mikołaj i Renifer, a pasek kategorii na symetrii, nonogramie, dyktandzie i „Skopiuj obrazek” ma kategorię „Boże Narodzenie”. Od 1 grudnia do końca lutego lista ma też Bałwanka, Pingwina i Niedźwiedzia polarnego, a pasek kategorię „Zima”. Od 1 marca do 31 maja pasek ma też kategorię „Wiosna” (pisanka, krokus, stokrotka, ul, tulipan, biedronka, bocian, konewka), a od 1 czerwca do 31 sierpnia kategorię „Lato” (słońce, arbuz, parasol plażowy, rozgwiazda, namiot, krab, żaglówka, wiaderko z łopatką, flaming, a także truskawka, ananas, latarnia morska i rożek z lodami). | Some characters and object categories are on the lists only on their own days, going by the date on the device. In spring (1 March to 31 May) the character list has the Stork, the Butterfly and the Bee, in summer (1 June to 31 August) the Ladybird and the Crab, and in autumn (1 September to 30 November) the Hedgehog, the Fox and the Squirrel. From 1 December to 6 January Father Christmas and the Reindeer join them, and the category bar on symmetry, nonogram, graphic dictation and ‘Copy the picture’ has the ‘Christmas’ category. From 1 December to the end of February the list also has the Snowman, the Penguin and the Polar bear, and the bar has the ‘Winter’ category. From 1 March to 31 May the bar also has the ‘Spring’ category (Easter egg, crocus, daisy, beehive, tulip, ladybird, stork, watering can), and from 1 June to 31 August the ‘Summer’ category (sun, watermelon, beach umbrella, starfish, tent, crab, sailing boat, bucket and spade, flamingo, as well as strawberry, pineapple, lighthouse and ice-cream cone). | ekran | `/en/how-it-works` |
-| `howItWorks.seasons.events` | Wokół wydarzeń specjalnych lista postaci ma jeszcze postacie okazji, od dwóch tygodni przed dniem do dnia po nim: Babcię i Dziadka (Dzień Babci i Dziadka, od 7 do 23 stycznia), Misia i Amorka (Walentynki, od 31 stycznia do 15 lutego), Zajączka i Kurczaczka (Wielkanoc, od 8 marca do 30 kwietnia), Mamę (od 12 do 27 maja), Misia z balonem (Dzień Dziecka, od 18 maja do 2 czerwca), Tatę (od 9 do 24 czerwca), Sowę oraz Dziecko i Dziewczynkę z plecakiem (Pierwszy dzwonek, od 15 sierpnia do 7 września), Duszka, Nietoperza i Pająka na nitce (Dynioween, od 17 października do 1 listopada). Miś jest też na liście od 11 do 26 listopada, na Dzień Pluszowego Misia. | Around special occasions the character list also has characters for the occasion, from two weeks before the day until the day after it: Grandma and Grandpa (Grandparents’ Day, 7 to 23 January), the Teddy bear and Cupid (Valentine’s Day, 31 January to 15 February), the Bunny and the Chick (Easter, 8 March to 30 April), Mum (12 to 27 May), the Teddy bear with a balloon (Children’s Day, 18 May to 2 June), Dad (9 to 24 June), the Owl and the Child and the Girl with a school bag (back to school, 15 August to 7 September), and the Ghost, the Bat and the Spider on a thread (Halloween, 17 October to 1 November). The Teddy bear is also on the list from 11 to 26 November, for Teddy Bear Day. | ekran | `/en/how-it-works` |
+| `howItWorks.seasons.events` | Wokół wydarzeń specjalnych lista postaci ma jeszcze postacie okazji, od dwóch tygodni przed dniem do dnia po nim: Babcię i Dziadka (Dzień Babci i Dziadka, od 7 do 23 stycznia), Misia i Amorka (Walentynki, od 31 stycznia do 15 lutego), Zajączka i Kurczaczka (Wielkanoc, od 8 marca do 30 kwietnia), Mamę (od 12 do 27 maja), Misia z balonem (Dzień Dziecka, od 18 maja do 2 czerwca), Tatę (od 9 do 24 czerwca), Sowę oraz Chłopca i Dziewczynkę z plecakiem (Pierwszy dzwonek, od 15 sierpnia do 7 września), Duszka, Nietoperza i Pająka na nitce (Dynioween, od 17 października do 1 listopada). Miś jest też na liście od 11 do 26 listopada, na Dzień Pluszowego Misia. | Around special occasions the character list also has characters for the occasion, from two weeks before the day until the day after it: Grandma and Grandpa (Grandparents’ Day, 7 to 23 January), the Teddy bear and Cupid (Valentine’s Day, 31 January to 15 February), the Bunny and the Chick (Easter, 8 March to 30 April), Mum (12 to 27 May), the Teddy bear with a balloon (Children’s Day, 18 May to 2 June), Dad (9 to 24 June), the Owl and the Boy and the Girl with a school bag (back to school, 15 August to 7 September), and the Ghost, the Bat and the Spider on a thread (Halloween, 17 October to 1 November). The Teddy bear is also on the list from 11 to 26 November, for Teddy Bear Day. | ekran | `/en/how-it-works` |
 | `howItWorks.seasons.outside` | Poza swoimi dniami postać nie jest na liście, ale zapisana ulubiona albo ostatnio użyta zostaje, a „Wszystkie” przez cały rok losuje z pełnego katalogu obiektów. | Outside its days a character is not on the list, but a saved favourite or the last one used stays, and ‘All’ picks from the full catalogue of objects all year round. | ekran | `/en/how-it-works` |
 | `howItWorks.data.title` | Twoje dane | Your data | ekran | `/en/how-it-works` |
 | `howItWorks.data.onDevice` | Profile, ustawienia kart i własny obrazek zostają w przeglądarce na tym urządzeniu. Aplikacja nie ma kont i nie wysyła ich na serwer. | Profiles, card settings and your own picture stay in the browser on this device. The app has no accounts and does not send them to a server. | ekran | `/en/how-it-works` |

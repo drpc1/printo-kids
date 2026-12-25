@@ -9,16 +9,16 @@ export const sheet = {
 
   "sheet.symetria.instruction": "Draw the other half, as in a mirror.",
   "sheet.sekwencje.instruction": "What goes in the empty box? Fill it in.",
-  "sheet.sudoku.instruction": "Fill in the empty squares. No repeats in any row, column or block.",
+  "sheet.sudoku.instruction": "Fill in the empty squares. No repeats in any row, column or box.",
   "sheet.sudoku.use": "Use:",
-  "sheet.nonogram.instruction": "Colour the squares by the numbers. What is hiding?",
-  "sheet.nonogram.latwy.instruction": "Colour each row to match the markers.",
+  "sheet.nonogram.instruction": "Colour the squares by the numbers. What’s hidden?",
+  "sheet.nonogram.latwy.instruction": "Colour each row to match the clues.",
   "sheet.dyktando.instruction": "Start at the dot. Follow the arrows along the grid lines.",
   "sheet.pieniadze.instruction": "Where is there more money? Write <, > or =.",
   "sheet.niepasuje.instruction": "Which is the odd one out? Circle it.",
   "sheet.kopiuj.instruction": "Copy the picture onto the empty grid.",
   "sheet.krzyzowka.instruction": "Fill in the crossword. Read the sums across and down.",
-  "sheet.odnajmniejszego.instruction": "Number them from the smallest. Use digits or dots.",
+  "sheet.odnajmniejszego.instruction": "Number them from the smallest. Use numbers or dots.",
   "sheet.cienie.instruction": "Match each picture to its shadow.",
 
   "sheet.szlaczki.dots.instruction": "Trace the dots with a pencil.",
@@ -38,6 +38,7 @@ export const sheet = {
   "sheet.zegar.partOfDay.night": "at night",
 
   "sheet.kodowanie.zapisz.instruction": "Use arrows to show the shortest way to the finish. One arrow is one step.",
-  "sheet.kodowanie.zapisz.instructionGrouped": "Write the shortest way to the finish. Number of squares and an arrow.",
+  "sheet.kodowanie.zapisz.instructionGrouped":
+    "Write the shortest way to the finish. Write a number and an arrow for each step.",
   "sheet.kodowanie.wykonaj.instruction": "Follow the arrows. Circle where you end up.",
 } satisfies Translation<typeof source>;

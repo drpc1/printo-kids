@@ -43,7 +43,7 @@ const catalog = [
   { id: "mis-z-balonem", label: "Miś z balonem", src: "/characters/mis-z-balonem.webp" },
   { id: "tata", label: "Tata", src: "/characters/tata.webp" },
   { id: "sowa", label: "Sowa", src: "/characters/sowa.webp" },
-  { id: "dziecko", label: "Dziecko z plecakiem", src: "/characters/dziecko.webp" },
+  { id: "dziecko", label: "Chłopiec z plecakiem", src: "/characters/dziecko.webp" },
   { id: "dziewczynka", label: "Dziewczynka z plecakiem", src: "/characters/dziewczynka.webp" },
   { id: "duszek", label: "Duszek", src: "/characters/duszek.webp" },
   { id: "nietoperz", label: "Nietoperz", src: "/characters/nietoperz.webp" },

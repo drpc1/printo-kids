@@ -28,7 +28,7 @@ export const profile = {
   "summary.default": "default",
   "summary.colors": "colours",
   "summary.noLines": "no lines",
-  "summary.digits": "digits",
+  "summary.digits": "numbers",
   "summary.shapes": "shapes",
   "summary.numberedBadge": "level {level}",
 

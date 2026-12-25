@@ -52,7 +52,7 @@ void describe("cardLevelGroups", () => {
   void test("the lists are in the language of the page", () => {
     const [easy] = cardLevelGroups("en", "pieniadze")[0].rows;
     assert.equal(easy.label, "easy");
-    assert.equal(easy.description, "£1 and £2 coins, small piles, the number of pieces does not mislead");
+    assert.equal(easy.description, "£1 and £2 coins, small piles, more pieces never means less money");
     assert.deepEqual(
       cardLevelGroups("en", "pieniadze").map((group) => group.heading),
       ["Pounds", "Złoty", "Euros", "Dollars"],

@@ -21,7 +21,7 @@ export const pages = {
   "card.liczby.description":
     "The child draws a route from the start to the finish across neighbouring squares with consecutive numbers, right, left, up or down, never diagonally, and avoids the trap numbers. The sheet has a grid full of numbers: the start in the top left corner and the finish in the bottom right, both in a thick frame, and there is only one route. The level changes the size of the grid, the range of numbers and whether you count in ones, twos or fives. You can print the card or tap ‘Solve on screen’ and hand the child a phone, tablet or computer. The child then taps the squares one after another from the start or traces over them with a finger, checks the route with the ✓ button, and the character praises a correct answer.",
   "card.nonogram.description":
-    "The child colours in squares following the numbers by the rows and columns, and once it is solved discovers a picture. The sheet has an empty grid with numbers, and at the easy level small markers by the rows instead of numbers by the columns. The card does not give away what is hidden.",
+    "The child colours in squares following the numbers by the rows and columns, and once it is solved discovers a picture. The sheet has an empty grid with numbers, and at the easy level small colour clues by the rows instead of numbers by the columns. The card does not give away what is hidden.",
   "card.odnajmniejszego.description":
     "The child numbers the pictures in a row from the smallest to the largest: writes 1, 2, 3… in the empty box under each picture or draws that many dots. The sheet has a few rows, each with the same picture (an icon, a shape or a drawing) in three, four or five sizes in a mixed-up order, standing on a shared line. The level changes the number of pictures and rows and how little the sizes differ; with colours switched on, each row has its own crayon colour. You can print the card or tap ‘Solve on screen’ and hand the child a phone, tablet or computer. The child then drags the pictures in a row and drops them between the others until they stand from the smallest, checks the card with the ✓ button, and the character praises a correct answer.",
   "card.sekwencje.description":
@@ -29,7 +29,7 @@ export const pages = {
   "card.kopiuj.description":
     "The child copies a black picture from one grid onto the empty grid next to it by colouring in the same squares. The sheet has two grids of the same size: the left one holds the finished picture and the right one is empty. The level changes the size of the grid and how detailed the picture is, and the category chooses the kind of objects; the card does not give away what the picture is.",
   "card.sudoku.description":
-    "The child fills in the empty squares of a 4×4, 6×6 or 9×9 board so that no shape or digit repeats in a row, column or block; with shapes, a list of the shapes to use is under the board, and you choose the size and the level separately. You can print the card or tap ‘Solve on screen’ and hand the child a phone, tablet or computer. The child then taps shapes or digits into place, checks the board with the ✓ button, and the character praises a correct answer.",
+    "The child fills in the empty squares of a 4×4, 6×6 or 9×9 board so that no shape or number repeats in a row, column or box; with shapes, a list of the shapes to use is under the board, and you choose the size and the level separately. You can print the card or tap ‘Solve on screen’ and hand the child a phone, tablet or computer. The child then taps shapes or numbers into place, checks the board with the ✓ button, and the character praises a correct answer.",
   "card.symetria.description":
     "The child draws the second half of an object as a mirror image of the first. The sheet has a grid with a line of symmetry, and on one side of it half of a rocket, a robot, a strawberry or another object is drawn. You switch colours on separately.",
   "card.szlaczki.description":
@@ -41,7 +41,7 @@ export const pages = {
   "page.dyktando.description": "Generate a graphic dictation card and print it on A4 paper.",
   "page.kodowanie.description": "Generate a card for coding a route with arrows and print it on A4 paper.",
   "page.krzyzowka.description": "Generate a maths crossword and print it on A4 paper.",
-  "page.pieniadze.description": "Generate a ‘Who has more’ card and print it on A4 paper.",
+  "page.pieniadze.description": "Generate a ‘Which has more’ card and print it on A4 paper.",
   "page.niepasuje.description": "Generate an ‘Odd one out’ card and print it on A4 paper.",
   "page.labirynt.description": "Generate a maze and print it on A4 paper.",
   "page.liczby.description": "Generate a ‘Number maze’ and print it on A4 paper.",
@@ -51,6 +51,6 @@ export const pages = {
   "page.kopiuj.description": "Generate a ‘Copy the picture’ card and print it on A4 paper.",
   "page.sudoku.description": "Generate a sudoku card and print it on A4 paper.",
   "page.symetria.description": "Generate a symmetry card and print it on A4 paper.",
-  "page.szlaczki.description": "Generate a ‘Pencil patterns’ card and print it on A4 paper.",
+  "page.szlaczki.description": "Generate a ‘Pre-writing patterns’ card and print it on A4 paper.",
   "page.zegar.description": "Generate a card with clocks and print it on A4 paper.",
 } satisfies Translation<typeof source>;

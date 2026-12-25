@@ -111,7 +111,7 @@ test.describe("Event characters", () => {
     await page.clock.setFixedTime(new Date(2026, 8, 1, 12, 0, 0));
     await openWith(page, "none");
     let labels = await listLabels(page);
-    expect(labels).toEqual(expect.arrayContaining(["Sowa", "Dziecko z plecakiem", "Dziewczynka z plecakiem"]));
+    expect(labels).toEqual(expect.arrayContaining(["Sowa", "Chłopiec z plecakiem", "Dziewczynka z plecakiem"]));
     await page.keyboard.press("Escape");
     await page.clock.setFixedTime(new Date(2027, 6, 1, 12, 0, 0));
     await openWith(page, "none");

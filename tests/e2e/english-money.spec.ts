@@ -1,5 +1,5 @@
 // Provenance: english-version (phase 5; S-72, GitHub 700)
-// Protects the pounds of the "Who has more" card: /en/money without a remembered currency starts in pounds (black
+// Protects the pounds of the "Which has more" card: /en/money without a remembered currency starts in pounds (black
 // drawing with the £ sign, pictures with Colours on) and lists them first, while a remembered currency wins over the
 // language of the page, for a profile and for the device, in both directions. An old profile without a currency gets
 // the one of the page's language, and only opening the page does not write it. The Polish defaults are in money.spec.ts.
@@ -25,7 +25,7 @@ async function seedProfile(page: Page, money: Record<string, unknown>): Promise<
 
 async function generate(page: Page): Promise<Locator> {
   await page.getByRole("button", { name: "Generate", exact: true }).click();
-  const sheet = page.getByRole("img", { name: "Who has more", exact: true });
+  const sheet = page.getByRole("img", { name: "Which has more", exact: true });
   await expect(sheet).toBeVisible();
   return sheet;
 }

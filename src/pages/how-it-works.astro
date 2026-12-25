@@ -1,5 +1,6 @@
 ---
 import Layout from "@/layouts/Layout.astro";
+import { languageTag } from "@/i18n/languages";
 import { localizedPath } from "@/i18n/paths";
 import HowItWorksRow from "@/components/HowItWorksRow.astro";
 import { LanguageSwitch } from "@/components/LanguageSwitch";
@@ -11,10 +12,10 @@ import { cardLevelGroups } from "@/lib/card-levels";
 const { language } = Astro.locals;
 // Card rows are in the alphabet of the page language; the groups and the rule rows keep a fixed, non-alphabetical order.
 const cards = cardsInCatalogOrder(language).map((card) => ({ ...card, title: cardTitle(language, card.id) }));
-// Joined with a comma in every language, as the Polish page has always listed them.
-const onScreenTitles = cardsOnScreen(language)
-  .map((card) => cardTitle(language, card.id))
-  .join(", ");
+// A list in the page language, with “i” / “and” before the last title.
+const onScreenTitles = new Intl.ListFormat(languageTag(language), { type: "conjunction" }).format(
+  cardsOnScreen(language).map((card) => cardTitle(language, card.id)),
+);
 const settingsRows = [
   {
     title: pageText(language, "howItWorks.onScreen.title"),

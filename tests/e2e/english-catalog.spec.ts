@@ -20,13 +20,13 @@ const ENGLISH_TITLES = [
   "Nonogram",
   "Number maze",
   "Odd one out",
-  "Pencil patterns",
+  "Pre-writing patterns",
   "Sequences",
   "Shadows",
   "Smallest to largest",
   "Sudoku",
   "Symmetry",
-  "Who has more",
+  "Which has more",
 ];
 
 function shownTitles(page: Page, selector = "a[data-card-title]"): Promise<string[]> {
@@ -63,8 +63,11 @@ test("the English catalog lists English titles in English alphabetical order", a
   await expect(page.locator("[data-on-screen-tag]").first()).toHaveText("Interactive");
   // The English tags stand in one column in the top right corner, Interactive first.
   expect(await thumbnailTagProblems(page)).toEqual([]);
-  // The feedback form of the page language (today the same form for both languages).
-  await expect(page.getByRole("link", { name: /^Share feedback/ })).toHaveAttribute("href", /^https:\/\/forms\.gle\//);
+  // The feedback form of the page language (each language has its own).
+  await expect(page.getByRole("link", { name: /^Share feedback/ })).toHaveAttribute(
+    "href",
+    /^https:\/\/(forms\.gle|docs\.google\.com\/forms)\//,
+  );
 });
 
 test("the English chips are in English alphabetical order and filter the catalog with the switch", async ({ page }) => {
@@ -75,7 +78,7 @@ test("the English chips are in English alphabetical order and filter the catalog
     "Drawing",
     "Logic",
     "Numbers",
-    "Observation",
+    "Spotting details",
     "Time and money",
   ]);
 
@@ -97,7 +100,7 @@ test("the English chips are in English alphabetical order and filter the catalog
   ]);
 
   // The tags on a thumbnail use the chip names, in the chip order.
-  const money = page.locator("li", { has: page.locator('a[data-card-title="Who has more"]') });
+  const money = page.locator("li", { has: page.locator('a[data-card-title="Which has more"]') });
   await expect(money.locator("[data-skill-tag]")).toHaveText(["Numbers", "Time and money"]);
 });
 
@@ -168,6 +171,6 @@ test("How it works is in English, with the card rows in catalog order", async ({
   await expect(screen).toContainText("‘Interactive’ tag");
   await expect(screen).toContainText("‘Interactive cards’ switch");
   await expect(screen).toContainText(
-    "Clock, Coding, Maths crossword, Number maze, Odd one out, Sequences, Shadows, Smallest to largest, Sudoku, Who has more",
+    "Clock, Coding, Maths crossword, Number maze, Odd one out, Sequences, Shadows, Smallest to largest, Sudoku and Which has more",
   );
 });
