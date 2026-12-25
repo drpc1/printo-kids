@@ -205,7 +205,7 @@ export function CardPage({
                 className={cn(ACTION_BUTTON_CLASS, "order-last w-full sm:order-none sm:w-auto sm:flex-none")}
               >
                 <TabletSmartphone aria-hidden />
-                Rozwiąż na ekranie
+                {t(language, "play.open")}
               </Button>
             ) : null}
             <Button

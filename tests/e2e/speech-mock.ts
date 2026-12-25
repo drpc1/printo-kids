@@ -38,8 +38,11 @@ export const LOCAL_BRITISH: MockVoice = {
 /** The speaker's accessible name on a Polish page; on /en/… it is `t("en", "play.readInstruction")`. */
 export const SPEAKER = "Przeczytaj polecenie";
 
+/** The speaker of the game view in any language. */
+export const SPEAKER_SELECTOR = "button[data-speaker]";
+
 /** A palette button or other toggle of a game view, never the speaker (which also has `aria-pressed`). */
-export const TOOL_SELECTOR = `button[aria-pressed]:not([aria-label='${SPEAKER}'])`;
+export const TOOL_SELECTOR = "button[aria-pressed]:not([data-speaker])";
 
 interface Box {
   x: number;
@@ -49,7 +52,7 @@ interface Box {
 }
 
 /**
- * The speaker of the game view (a Polish voice from `mockSpeech`) is there, inside the window, and overlaps none of
+ * The speaker of the game view (with a voice of the page's language from `mockSpeech`) is there, inside the window, and overlaps none of
  * `parts` (the board or its rows and fields, the tools, ✓ and the exit arrow), as the exit arrow does.
  */
 export async function expectSpeakerClear(
@@ -57,7 +60,7 @@ export async function expectSpeakerClear(
   label: string,
   parts: readonly (readonly [string, Box])[],
 ): Promise<void> {
-  const button = game.getByRole("button", { name: SPEAKER });
+  const button = game.locator(SPEAKER_SELECTOR);
   await expect(button).toBeVisible();
   const speaker = await button.boundingBox();
   expect(speaker, `${label}: speaker has a box`).not.toBeNull();

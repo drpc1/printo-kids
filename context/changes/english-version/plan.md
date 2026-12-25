@@ -762,9 +762,9 @@ Teksty, które czyta tylko markup `.astro` (zdanie pod nagłówkiem, opisy kart,
 
 #### Automated
 
-- [ ] 6.1 `npm test` (zdania ekranowe obu języków, wybór głosu)
-- [ ] 6.2 `npx astro check`, `npm run lint`, `npm run build`
-- [ ] 6.3 Polskie e2e gry, `play-speaker.spec.ts` i `english-play.spec.ts` przechodzą
+- [x] 6.1 `npm test` (zdania ekranowe obu języków, wybór głosu) — 7da9de3e
+- [x] 6.2 `npx astro check`, `npm run lint`, `npm run build` — 7da9de3e
+- [x] 6.3 Polskie e2e gry, `play-speaker.spec.ts` i `english-play.spec.ts` przechodzą — 7da9de3e
 
 #### Manual
 

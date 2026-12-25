@@ -4,6 +4,7 @@ import { DigitKeypad } from "@/components/DigitKeypad";
 import { MathCrosswordPlayBoard, mathCrosswordBoardAspect } from "@/components/MathCrosswordPlayBoard";
 import { RoundButton } from "@/components/PlayControls";
 import { GAME_KEYS, PlayShell } from "@/components/PlayShell";
+import { useLanguage } from "@/hooks/useLanguage";
 import { t } from "@/i18n/t";
 import type { MathCrosswordCard } from "@/lib/math-crossword/card";
 import {
@@ -22,9 +23,8 @@ import {
 } from "@/lib/math-crossword/play";
 import { MATH_CROSSWORD_SHEET } from "@/lib/math-crossword/sheet";
 import { canType } from "@/lib/play/digit-entry";
+import { instructionSpeech } from "@/lib/play/instruction-speech";
 import { cn } from "@/lib/utils";
-
-const TITLE = "Krzyżówka matematyczna na ekranie";
 
 /**
  * The game view of a math crossword (PRD US-52, Business Logic "Karty na ekranie"): the crossword as on paper, the
@@ -50,6 +50,8 @@ export function MathCrosswordPlay({
   /** Called once the view has left its history entry. */
   onClose: () => void;
 }) {
+  const language = useLanguage();
+  const title = t(language, "play.title", { title: t(language, "card.krzyzowka.title") });
   const [state, setState] = useState<MathCrosswordPlayState | null>(() => (card === null ? null : startPlay(card)));
   const [shownKey, setShownKey] = useState(cardKey);
 
@@ -63,12 +65,12 @@ export function MathCrosswordPlay({
     // The shell stays mounted so it leaves its history entry; it renders nothing.
     return (
       <PlayShell
-        title={TITLE}
+        title={title}
         closed
         inProgress={false}
         praise={false}
         characterSrc={characterSrc}
-        nextLabel="Nowa karta"
+        nextLabel={t(language, "play.newCard")}
         onClose={onClose}
         onNext={onNewCard}
         onGameKey={() => undefined}
@@ -102,13 +104,13 @@ export function MathCrosswordPlay({
 
   return (
     <PlayShell
-      title={TITLE}
+      title={title}
       contentProps={{ "data-math-crossword-play": "" }}
       closed={false}
       inProgress={playInProgress(playState)}
       praise={playState.solved}
       characterSrc={characterSrc}
-      nextLabel="Nowa karta"
+      nextLabel={t(language, "play.newCard")}
       onClose={onClose}
       onNext={onNewCard}
       onGameKey={handleKeyDown}
@@ -144,7 +146,7 @@ export function MathCrosswordPlay({
       }
       action={
         <RoundButton
-          label="Sprawdź"
+          label={t(language, "play.check")}
           onPress={() => {
             setState(checkPlay(playState, playCard));
           }}
@@ -153,7 +155,7 @@ export function MathCrosswordPlay({
           <Check aria-hidden className={cn("size-1/2")} />
         </RoundButton>
       }
-      speech={{ text: t("pl", MATH_CROSSWORD_SHEET.instructionKey), language: "pl", key: cardKey }}
+      speech={instructionSpeech(language, MATH_CROSSWORD_SHEET.instructionKey, cardKey)}
     />
   );
 }

@@ -52,7 +52,7 @@ export interface InstructionSpeech {
 
 /**
  * The speaker of a game view (GitHub 683): wraps `window.speechSynthesis`. `language` is the language of the instruction
- * sentence, not of the page (until S-72 every instruction is Polish, also on /en/…). It prefers a voice of that language
+ * sentence, which the voice has to match. It prefers a voice of that language
  * on the device and falls back to one of the browser's service (`pickVoice`); with none, `available` is false. It
  * reads only on `speak`, stops on `stop` and on unmount, and saves nothing.
  */

@@ -3,6 +3,9 @@ import { Check } from "lucide-react";
 import { RoundButton } from "@/components/PlayControls";
 import { GAME_KEYS, PlayShell } from "@/components/PlayShell";
 import { SizeOrderPlayBoard, sizeOrderBoardAspect } from "@/components/SizeOrderPlayBoard";
+import { useLanguage } from "@/hooks/useLanguage";
+import { t } from "@/i18n/t";
+import { instructionSpeech } from "@/lib/play/instruction-speech";
 import type { SizeOrderCard } from "@/lib/size-order/card";
 import {
   canCheck,
@@ -43,6 +46,8 @@ export function SizeOrderPlay({
   /** Called once the view has left its history entry. */
   onClose: () => void;
 }) {
+  const language = useLanguage();
+  const title = t(language, "play.title", { title: t(language, "card.odnajmniejszego.title") });
   const [state, setState] = useState<SizeOrderPlayState | null>(() => (card === null ? null : startPlay(card)));
   const [shownKey, setShownKey] = useState(cardKey);
   /** The child touched the board or pressed a key: the hand that shows how to drag is gone for this game. */
@@ -59,12 +64,12 @@ export function SizeOrderPlay({
     // The shell stays mounted so it leaves its history entry; it renders nothing.
     return (
       <PlayShell
-        title="Od najmniejszego na ekranie"
+        title={title}
         closed
         inProgress={false}
         praise={false}
         characterSrc={characterSrc}
-        nextLabel="Nowa karta"
+        nextLabel={t(language, "play.newCard")}
         onClose={onClose}
         onNext={onNewCard}
         onGameKey={() => undefined}
@@ -97,13 +102,13 @@ export function SizeOrderPlay({
 
   return (
     <PlayShell
-      title="Od najmniejszego na ekranie"
+      title={title}
       contentProps={{ "data-size-order-play": "" }}
       closed={false}
       inProgress={playInProgress(playState)}
       praise={playState.solved}
       characterSrc={characterSrc}
-      nextLabel="Nowa karta"
+      nextLabel={t(language, "play.newCard")}
       onClose={onClose}
       onNext={onNewCard}
       onGameKey={handleKeyDown}
@@ -126,7 +131,7 @@ export function SizeOrderPlay({
       controls={null}
       action={
         <RoundButton
-          label="Sprawdź"
+          label={t(language, "play.check")}
           onPress={() => {
             setState(checkPlay(playState, playCard));
           }}
@@ -135,7 +140,7 @@ export function SizeOrderPlay({
           <Check aria-hidden className={cn("size-1/2")} />
         </RoundButton>
       }
-      speech={{ text: SIZE_ORDER_SHEET.screenInstruction, language: "pl", key: cardKey }}
+      speech={instructionSpeech(language, SIZE_ORDER_SHEET.screenInstructionKey, cardKey)}
     />
   );
 }

@@ -1,11 +1,14 @@
 import { WRONG_SYMBOL_MOTION, WrongCellMark } from "@/components/WrongCellMark";
+import { useLanguage } from "@/hooks/useLanguage";
+import type { LanguageId } from "@/i18n/languages";
+import { t } from "@/i18n/t";
 import { sudokuBlock } from "@/lib/sudoku/block";
 import { sudokuShapeInk } from "@/lib/sudoku/colors";
 import type { SudokuCard } from "@/lib/sudoku/generate";
 import { sudokuDigitBaselineY } from "@/lib/sudoku/layout";
 import type { PlayState } from "@/lib/sudoku/play";
 import { SUDOKU_SHEET } from "@/lib/sudoku/sheet";
-import { SUDOKU_SHAPE_NAMES, sudokuShapePath } from "@/lib/sudoku/shapes";
+import { SUDOKU_SHAPE_KEYS, sudokuShapePath } from "@/lib/sudoku/shapes";
 import { cn } from "@/lib/utils";
 
 /** One cell in board units. The board is one square SVG that scales to the space the game view gives it. */
@@ -38,6 +41,7 @@ export function SudokuPlayBoard({
   flash: { index: number; count: number } | null;
   onCell: (index: number) => void;
 }) {
+  const language = useLanguage();
   const size = card.size;
   const side = size * CELL;
   const block = sudokuBlock(size);
@@ -49,7 +53,7 @@ export function SudokuPlayBoard({
     <svg
       viewBox={`${-margin} ${-margin} ${side + BLOCK_STROKE} ${side + BLOCK_STROKE}`}
       role="group"
-      aria-label="Plansza"
+      aria-label={t(language, "play.board")}
       className={cn("absolute inset-0 size-full overflow-visible")}
     >
       {state.cells.map((value, index) => {
@@ -63,7 +67,11 @@ export function SudokuPlayBoard({
           <g
             key={index}
             role="button"
-            aria-label={`Wiersz ${row + 1}, kolumna ${column + 1}: ${symbolName(card, value)}${isGiven ? ", podane" : ""}`}
+            aria-label={t(language, isGiven ? "play.sudokuCellGiven" : "play.sudokuCell", {
+              row: row + 1,
+              column: column + 1,
+              value: symbolName(language, card, value),
+            })}
             aria-current={state.selected === index || undefined}
             data-cell={index}
             data-given={isGiven ? given : undefined}
@@ -139,11 +147,11 @@ export function SudokuPlayBoard({
 }
 
 /** What a cell holds, for assistive technology: the shape name, the digit, or "puste". */
-function symbolName(card: SudokuCard, value: number | null): string {
+function symbolName(language: LanguageId, card: SudokuCard, value: number | null): string {
   if (value === null) {
-    return "puste";
+    return t(language, "play.empty");
   }
-  return card.symbols === "digits" ? String(value + 1) : SUDOKU_SHAPE_NAMES[card.shapes[value]];
+  return card.symbols === "digits" ? String(value + 1) : t(language, SUDOKU_SHAPE_KEYS[card.shapes[value]]);
 }
 
 function Symbol({

@@ -2,6 +2,8 @@ import { useId, useState, type MouseEvent } from "react";
 import { ZoomOut } from "lucide-react";
 import { WRONG_SYMBOL_MOTION, WrongCellMark } from "@/components/WrongCellMark";
 import { useBoardZoom } from "@/hooks/useBoardZoom";
+import { useLanguage } from "@/hooks/useLanguage";
+import { t } from "@/i18n/t";
 import type { MathCell, MathCrosswordCard } from "@/lib/math-crossword/card";
 import { crosswordGaps, crosswordSize } from "@/lib/math-crossword/layout";
 import { entryOf, type MathCrosswordPlayState } from "@/lib/math-crossword/play";
@@ -62,6 +64,7 @@ export function MathCrosswordPlayBoard({
   onBlank: (id: number) => void;
   onOutside: () => void;
 }) {
+  const language = useLanguage();
   // The page's printed card has its own hatch pattern; an id of this board alone, safe inside `url(#…)`.
   const hatchId = `math-crossword-play-hatch-${useId().replace(/[^a-zA-Z0-9_-]/g, "")}`;
   const { cols, rows } = crosswordSize(card);
@@ -108,7 +111,7 @@ export function MathCrosswordPlayBoard({
         <svg
           viewBox={`${-MARGIN} ${-MARGIN} ${boxWidth} ${rows * CELL + 2 * MARGIN}`}
           role="group"
-          aria-label="Plansza"
+          aria-label={t(language, "play.board")}
           data-card-key={cardKey}
           onClick={onOutside}
           className={cn("absolute inset-0 size-full")}
@@ -188,7 +191,10 @@ export function MathCrosswordPlayBoard({
               <g
                 key={id}
                 role="button"
-                aria-label={`Pole ${(order.get(id) ?? 0) + 1}: ${entry === "" ? "puste" : entry}`}
+                aria-label={t(language, "play.fieldWithValue", {
+                  number: (order.get(id) ?? 0) + 1,
+                  value: entry === "" ? t(language, "play.empty") : entry,
+                })}
                 aria-current={selected || undefined}
                 data-blank={id}
                 data-answer={card.values[id]}
@@ -280,7 +286,7 @@ export function MathCrosswordPlayBoard({
       {isZoomed(view) ? (
         <button
           type="button"
-          aria-label="Cała plansza"
+          aria-label={t(language, "play.wholeBoard")}
           data-whole-board=""
           onPointerDown={(event) => {
             // Not a gesture of the board, and the focus stays on the view (Enter keeps ending the entry).

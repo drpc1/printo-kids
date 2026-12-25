@@ -168,7 +168,7 @@ export function ClockPlayBoard({
     <svg
       viewBox={`${-MARGIN} ${-MARGIN} ${WIDTH + 2 * MARGIN} ${height + 2 * MARGIN}`}
       role="group"
-      aria-label="Karta"
+      aria-label={t(language, "play.card")}
       data-card-key={clockKey(card)}
       className={cn("absolute inset-0 size-full overflow-visible")}
     >
@@ -244,7 +244,7 @@ export function ClockPlayBoard({
             <g
               key={`${side}-${row}`}
               role="button"
-              aria-label={`${side === "dial" ? "Tarcza" : "Zegar cyfrowy"} ${row + 1}`}
+              aria-label={t(language, side === "dial" ? "play.dial" : "play.digitalClock", { number: row + 1 })}
               aria-pressed={selected}
               data-dot={`${side}-${row}`}
               data-link={side === "dial" ? (state.links[row] ?? undefined) : undefined}

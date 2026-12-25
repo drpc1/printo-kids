@@ -1,5 +1,7 @@
 import type { PointerEvent, ReactNode } from "react";
 import { CornerDownLeft, Delete } from "lucide-react";
+import { useLanguage } from "@/hooks/useLanguage";
+import { t } from "@/i18n/t";
 import { cn } from "@/lib/utils";
 
 /** Upright: two rows, 1–5 and the backspace, 6–0 and "gotowe". This is the order of the buttons. */
@@ -53,10 +55,13 @@ export function DigitKeypad({
   onErase: () => void;
   onDone: () => void;
 }) {
+  const language = useLanguage();
+
   function button(key: Key): ReactNode {
     const isDigit = key !== "erase" && key !== "done";
     const off = disabled || (isDigit && digitsDisabled) || (key === "erase" && eraseDisabled);
-    const label = key === "erase" ? "Cofnij" : key === "done" ? "Gotowe" : key;
+    const label =
+      key === "erase" ? t(language, "play.keypad.erase") : key === "done" ? t(language, "play.keypad.done") : key;
     return (
       <button
         key={key}
@@ -98,7 +103,7 @@ export function DigitKeypad({
     <div
       data-digit-keypad=""
       role="group"
-      aria-label="Klawiatura cyfr"
+      aria-label={t(language, "play.keypad")}
       className={cn(
         "grid w-[min(calc(100vw-12px),400px)] grid-cols-6 gap-1.5",
         "play-wide:w-[clamp(168px,24vw,210px)] play-wide:grid-cols-3",

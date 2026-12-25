@@ -3,7 +3,9 @@ import { Check, Eraser } from "lucide-react";
 import { PaletteButton, RoundButton } from "@/components/PlayControls";
 import { GAME_KEYS, PlayShell } from "@/components/PlayShell";
 import { SudokuPlayBoard } from "@/components/SudokuPlayBoard";
+import { useLanguage } from "@/hooks/useLanguage";
 import { t } from "@/i18n/t";
+import { instructionSpeech } from "@/lib/play/instruction-speech";
 import { sudokuShapeInk } from "@/lib/sudoku/colors";
 import type { SudokuCard } from "@/lib/sudoku/generate";
 import {
@@ -19,7 +21,7 @@ import {
   type PlayState,
   type PlayTool,
 } from "@/lib/sudoku/play";
-import { SUDOKU_SHAPE_NAMES, sudokuShapePath } from "@/lib/sudoku/shapes";
+import { SUDOKU_SHAPE_KEYS, sudokuShapePath } from "@/lib/sudoku/shapes";
 import { SUDOKU_SHEET } from "@/lib/sudoku/sheet";
 import { cn } from "@/lib/utils";
 
@@ -45,6 +47,8 @@ export function SudokuPlay({
   /** Called once the view has left its history entry. */
   onClose: () => void;
 }) {
+  const language = useLanguage();
+  const title = t(language, "play.title", { title: t(language, "card.sudoku.title") });
   const [state, setState] = useState<PlayState | null>(() => (card === null ? null : startPlay(card)));
   const [shownKey, setShownKey] = useState(card?.key ?? null);
   const [flash, setFlash] = useState<{ index: number; count: number } | null>(null);
@@ -60,12 +64,12 @@ export function SudokuPlay({
     // The shell stays mounted so it leaves its history entry; it renders nothing.
     return (
       <PlayShell
-        title="Sudoku na ekranie"
+        title={title}
         closed
         inProgress={false}
         praise={false}
         characterSrc={characterSrc}
-        nextLabel="Nowa plansza"
+        nextLabel={t(language, "play.newBoard")}
         onClose={onClose}
         onNext={onNewBoard}
         onGameKey={() => undefined}
@@ -119,13 +123,13 @@ export function SudokuPlay({
 
   return (
     <PlayShell
-      title="Sudoku na ekranie"
+      title={title}
       contentProps={{ "data-sudoku-play": "" }}
       closed={false}
       inProgress={inProgress}
       praise={playState.solved}
       characterSrc={characterSrc}
-      nextLabel="Nowa plansza"
+      nextLabel={t(language, "play.newBoard")}
       onClose={onClose}
       onNext={onNewBoard}
       onGameKey={handleKeyDown}
@@ -141,7 +145,11 @@ export function SudokuPlay({
           {palette.map((symbol) => (
             <PaletteButton
               key={symbol}
-              label={playCard.symbols === "digits" ? String(symbol + 1) : SUDOKU_SHAPE_NAMES[playCard.shapes[symbol]]}
+              label={
+                playCard.symbols === "digits"
+                  ? String(symbol + 1)
+                  : t(language, SUDOKU_SHAPE_KEYS[playCard.shapes[symbol]])
+              }
               symbol={symbol}
               active={playState.tool === symbol}
               used={used.has(symbol)}
@@ -168,7 +176,7 @@ export function SudokuPlay({
             </PaletteButton>
           ))}
           <PaletteButton
-            label="Gumka"
+            label={t(language, "play.eraser")}
             active={playState.tool === "eraser"}
             used={false}
             disabled={playState.solved}
@@ -181,11 +189,11 @@ export function SudokuPlay({
         </div>
       }
       action={
-        <RoundButton label="Sprawdź" onPress={handleCheck} disabled={!canCheck(playState)}>
+        <RoundButton label={t(language, "play.check")} onPress={handleCheck} disabled={!canCheck(playState)}>
           <Check aria-hidden className={cn("size-1/2")} />
         </RoundButton>
       }
-      speech={{ text: t("pl", SUDOKU_SHEET.instructionKey), language: "pl", key: playCard.key }}
+      speech={instructionSpeech(language, SUDOKU_SHEET.instructionKey, playCard.key)}
     />
   );
 }
