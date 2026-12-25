@@ -10,6 +10,11 @@ const SUDOKU_SENTENCE = "Wygeneruj kartę sudoku i wydrukuj ją na kartce A4.";
 const NONOGRAM_SENTENCE = "Wygeneruj nonogram i wydrukuj go na kartce A4.";
 const DICTATION_SENTENCE = "Wygeneruj kartę dyktanda graficznego i wydrukuj ją na kartce A4.";
 
+// Off the production host only (see the step "/en/maze …" below).
+const ENGLISH_CATALOG_SENTENCE = "Choose a card and print it.";
+// Part of the sentence under the heading of every English card page.
+const ENGLISH_CARD_SENTENCE = "and print it on A4 paper.";
+
 async function request(path) {
   const response = await fetch(BASE_URL + path, { redirect: "manual" });
   const body = await response.text();
@@ -22,6 +27,20 @@ function locationPath(location) {
   const path = absolute ? location.slice(absolute[0].length) : location;
   const pathname = path.split(/[?#]/, 1)[0];
   return pathname.length > 1 && pathname.endsWith("/") ? pathname.slice(0, -1) : pathname;
+}
+
+/** Every card page linked from the catalog at `catalog`, each with whether it answers 200 with `sentence`. */
+async function cardPages(catalog, sentence) {
+  const home = await request(catalog);
+  const hrefs = [...home.body.matchAll(/<a[^>]*data-card-title[^>]*>/g)]
+    .map((tag) => /href="([^"]+)"/.exec(tag[0])?.[1])
+    .filter((href) => href !== undefined);
+  const results = [];
+  for (const href of hrefs) {
+    const page = await request(href);
+    results.push({ href, ok: page.status === 200 && page.body.includes(sentence) });
+  }
+  return { status: results.length, results };
 }
 
 const steps = [
@@ -137,20 +156,25 @@ const steps = [
   ],
   [
     "every catalog card page is served with its worksheet sentence",
-    async () => {
-      const home = await request("/");
-      const hrefs = [...home.body.matchAll(/<a[^>]*data-card-title[^>]*>/g)]
-        .map((tag) => /href="([^"]+)"/.exec(tag[0])?.[1])
-        .filter((href) => href !== undefined);
-      const results = [];
-      for (const href of hrefs) {
-        const page = await request(href);
-        results.push({ href, ok: page.status === 200 && page.body.includes("i wydrukuj") });
-      }
-      return { status: results.length, results };
-    },
+    () => cardPages("/", "i wydrukuj"),
     (actual) => actual.results.length > 0 && actual.results.every((result) => result.ok),
     'at least one catalog card, each answering 200 with "i wydrukuj"',
+  ],
+  [
+    "/en/ renders the English card catalog",
+    () => request("/en/"),
+    (actual) =>
+      actual.status === 200 &&
+      actual.body.includes(ENGLISH_CATALOG_SENTENCE) &&
+      actual.body.includes('<html lang="en-GB"'),
+    `200, ${ENGLISH_CATALOG_SENTENCE} and lang="en-GB"`,
+  ],
+  [
+    "every card page of the English catalog is served with its English sentence",
+    () => cardPages("/en/", ENGLISH_CARD_SENTENCE),
+    (actual) =>
+      actual.results.length > 0 && actual.results.every((result) => result.ok && result.href.startsWith("/en/")),
+    `at least one card under /en/, each answering 200 with "${ENGLISH_CARD_SENTENCE}"`,
   ],
   ["signin is not served", () => request("/auth/signin"), (actual) => actual.status === 404, "404"],
   ["signup is not served", () => request("/auth/signup"), (actual) => actual.status === 404, "404"],
