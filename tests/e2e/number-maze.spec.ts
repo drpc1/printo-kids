@@ -64,8 +64,8 @@ test("Poziom 1 is the default: a 5×5 grid of numbers, start and goal framed, an
   await expect(sheet.locator("[data-number]")).toHaveCount(25);
   await expect(sheet.locator('[data-endpoint="start"]')).toHaveCount(1);
   await expect(sheet.locator('[data-endpoint="goal"]')).toHaveCount(1);
-  await expect(sheet.locator('[data-label="Start"]')).toHaveText("Start");
-  await expect(sheet.locator('[data-label="Meta"]')).toHaveText("Meta");
+  await expect(sheet.locator('[data-label="start"]')).toHaveText("Start");
+  await expect(sheet.locator('[data-label="goal"]')).toHaveText("Meta");
   await expect(sheet.locator("[data-number]").first()).toHaveText("1");
   await expect(sheet.locator("[data-number]").last()).toHaveText("15");
 });

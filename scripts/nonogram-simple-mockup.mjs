@@ -6,6 +6,7 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { t } from "../src/i18n/t.ts";
 import { blockLines, layoutSimpleNonogramSheet } from "../src/lib/nonogram/layout.ts";
 import { NONOGRAM_SHEET as S, NONOGRAM_SIMPLE_SHEET as C } from "../src/lib/nonogram/sheet.ts";
 import { composeSimpleNonogramCard } from "../src/lib/nonogram/simple.ts";
@@ -35,7 +36,7 @@ function sheetSvg(card, solved) {
   const thickR = new Set(blockLines(card.rows, S.blockEvery));
   const parts = [`<rect width="${S.pageWidth}" height="${S.pageHeight}" fill="#fff"/>`];
   parts.push(
-    `<text x="${sheet.instruction.x}" y="${sheet.instruction.y}" font-family="sans-serif" font-size="${S.instructionSize}" text-anchor="middle" dominant-baseline="middle">${C.instructionText}</text>`,
+    `<text x="${sheet.instruction.x}" y="${sheet.instruction.y}" font-family="sans-serif" font-size="${S.instructionSize}" text-anchor="middle" dominant-baseline="middle">${t("pl", C.instructionKey)}</text>`,
   );
   if (solved) {
     card.tones.forEach((row, r) =>

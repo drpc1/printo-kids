@@ -120,10 +120,10 @@ void describe("PATTERN_LINES_LEVELS", () => {
   });
 
   void test("the instruction of each level is the sentence of its mode", () => {
-    assert.equal(patternLinesLevelById("poziom1").instruction, PATTERN_LINES_SHEET.instructions.dots);
-    assert.equal(patternLinesLevelById("poziom2").instruction, PATTERN_LINES_SHEET.instructions.dots);
-    assert.equal(patternLinesLevelById("poziom3").instruction, PATTERN_LINES_SHEET.instructions.dotsThenFree);
-    assert.equal(patternLinesLevelById("poziom4").instruction, PATTERN_LINES_SHEET.instructions.line);
+    assert.equal(patternLinesLevelById("poziom1").instructionKey, PATTERN_LINES_SHEET.instructionKeys.dots);
+    assert.equal(patternLinesLevelById("poziom2").instructionKey, PATTERN_LINES_SHEET.instructionKeys.dots);
+    assert.equal(patternLinesLevelById("poziom3").instructionKey, PATTERN_LINES_SHEET.instructionKeys.dotsThenFree);
+    assert.equal(patternLinesLevelById("poziom4").instructionKey, PATTERN_LINES_SHEET.instructionKeys.line);
   });
 
   void test("the default level is level 2", () => {

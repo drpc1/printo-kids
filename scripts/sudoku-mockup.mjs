@@ -7,6 +7,8 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { t } from "../src/i18n/t.ts";
+import { instructionLines } from "../src/lib/sheet/speech.ts";
 import { generateSudokuCard, generateSudokuPuzzle, sudokuBlock } from "../src/lib/sudoku/generate.ts";
 import { layoutSudokuSheet } from "../src/lib/sudoku/layout.ts";
 import { SUDOKU_SHEET } from "../src/lib/sudoku/sheet.ts";
@@ -34,6 +36,7 @@ const BOARDS = [
 ];
 const VARIANTS = ["filled", "outline"];
 
+const INSTRUCTION = instructionLines(t("pl", SUDOKU_SHEET.instructionKey));
 const FONT = 'font-family="Arial, Helvetica, sans-serif"';
 
 function mulberry32(seed) {
@@ -73,7 +76,7 @@ for (const { name, size, seed } of BOARDS) {
     blockRows: block.rows,
     blockColumns: block.columns,
     cellSize,
-    instructionLineCount: SUDOKU_SHEET.instructionLines.length,
+    instructionLineCount: INSTRUCTION.length,
     instructionSize: SUDOKU_SHEET.instructionSize,
     instructionLineGap: SUDOKU_SHEET.instructionLineGap,
     instructionGap: SUDOKU_SHEET.instructionGap,
@@ -84,7 +87,7 @@ for (const { name, size, seed } of BOARDS) {
     const parts = [`<rect width="${SUDOKU_SHEET.pageWidth}" height="${SUDOKU_SHEET.pageHeight}" fill="#fff"/>`];
     sheet.instruction.ys.forEach((y, index) => {
       parts.push(
-        `<text x="${sheet.instruction.x}" y="${y}" text-anchor="middle" dominant-baseline="central" ${FONT} font-size="${SUDOKU_SHEET.instructionSize}" fill="#000">${SUDOKU_SHEET.instructionLines[index]}</text>`,
+        `<text x="${sheet.instruction.x}" y="${y}" text-anchor="middle" dominant-baseline="central" ${FONT} font-size="${SUDOKU_SHEET.instructionSize}" fill="#000">${INSTRUCTION[index]}</text>`,
       );
     });
     board.givens.forEach((row, r) => {

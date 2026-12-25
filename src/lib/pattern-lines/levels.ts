@@ -1,3 +1,4 @@
+import type { PlainMessageKey } from "../../i18n/t.ts";
 import type { LevelTextSource } from "../level-text.ts";
 import type { PatternId } from "./patterns.ts";
 import { PATTERN_LINES_SHEET } from "./sheet.ts";
@@ -26,12 +27,12 @@ export interface PatternLinesLevel extends LevelTextSource {
   /** The rows stand in a calligraphy ruling. */
   ruled: boolean;
   /** The one sentence of the instruction. */
-  instruction: string;
+  instructionKey: PlainMessageKey;
 }
 
 export const DEFAULT_PATTERN_LINES_LEVEL_ID: PatternLinesLevelId = "poziom2";
 
-const INSTRUCTIONS = PATTERN_LINES_SHEET.instructions;
+const INSTRUCTIONS = PATTERN_LINES_SHEET.instructionKeys;
 const PAD = PATTERN_LINES_SHEET.bottomPad;
 
 export const PATTERN_LINES_LEVELS: readonly PatternLinesLevel[] = [
@@ -48,7 +49,7 @@ export const PATTERN_LINES_LEVELS: readonly PatternLinesLevel[] = [
     bottomPad: PAD.poziom1,
     repeats: 0,
     ruled: false,
-    instruction: INSTRUCTIONS.dots,
+    instructionKey: INSTRUCTIONS.dots,
   },
   {
     id: "poziom2",
@@ -76,7 +77,7 @@ export const PATTERN_LINES_LEVELS: readonly PatternLinesLevel[] = [
     bottomPad: PAD.poziom2,
     repeats: 0,
     ruled: false,
-    instruction: INSTRUCTIONS.dots,
+    instructionKey: INSTRUCTIONS.dots,
   },
   {
     id: "poziom3",
@@ -110,7 +111,7 @@ export const PATTERN_LINES_LEVELS: readonly PatternLinesLevel[] = [
     bottomPad: PAD.poziom3,
     repeats: 2,
     ruled: false,
-    instruction: INSTRUCTIONS.dotsThenFree,
+    instructionKey: INSTRUCTIONS.dotsThenFree,
   },
   {
     id: "poziom4",
@@ -143,7 +144,7 @@ export const PATTERN_LINES_LEVELS: readonly PatternLinesLevel[] = [
     bottomPad: PAD.poziom4,
     repeats: 3,
     ruled: true,
-    instruction: INSTRUCTIONS.line,
+    instructionKey: INSTRUCTIONS.line,
   },
 ];
 

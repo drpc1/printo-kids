@@ -16,8 +16,10 @@ export const SPEECH_BAND = {
   bubbleStroke: 0.6,
   /** Space between the bubble's edge and the text. */
   textPadding: 4,
-  singleLineSize: 7.5,
-  multiLineSize: 6.2,
+  /** Font size of the text; a line that is too wide gets a smaller one (`bubbleLines`). */
+  textSize: 6.2,
+  /** A line that had to shrink keeps at least this much room to the text area, in mm: real fonts vary by system. */
+  shrunkReserve: 3,
   /** Distance between two text lines as a multiple of the font size. */
   lineHeightRatio: 1.25,
   /** Average width of a letter as a multiple of the font size, used to check that a line fits the bubble. */
@@ -36,11 +38,17 @@ export interface SpeechBandInput {
   inset: number;
   /** Top of the band on the page; the card layout centers its block, so this is not always the inset. */
   top: number;
-  /** One text line per sentence of the instruction. */
-  lines: readonly string[];
+  /** The whole instruction; the layout cuts it into lines (`bubbleLines`). */
+  text: string;
   /** Empty margin left and right of the drawing in the character file, as fractions of the file. */
   contentLeft: number;
   contentRight: number;
+}
+
+/** One line of the bubble: its text and font size in mm. */
+export interface BubbleLine {
+  text: string;
+  size: number;
 }
 
 export interface SpeechBandLayout {
@@ -50,10 +58,11 @@ export interface SpeechBandLayout {
   bubble: SpeechRect & { radius: number };
   /** The tail points at the character: its tip, and where it meets the bubble's left edge. */
   tail: { tipX: number; tipY: number; baseX: number; baseTopY: number; baseBottomY: number };
-  text: { x: number; size: number; ys: number[]; maxWidth: number };
+  /** Every line centred on `x`, `y` its middle; `maxWidth` is the width a line may take. */
+  text: { x: number; maxWidth: number; lines: (BubbleLine & { y: number })[] };
 }
 
-/** Splits an instruction into one line per sentence. */
+/** Splits an instruction into its sentences. */
 export function instructionLines(text: string): string[] {
   return text.split(/(?<=[.?!])\s+/).filter((line) => line.length > 0);
 }
@@ -68,16 +77,64 @@ export function estimatedTextWidth(line: string, size: number): number {
   return line.length * size * SPEECH_BAND.letterWidthRatio;
 }
 
+/** The font size of a line: `textSize`, or when the line is too wide the largest 0.1 mm step that leaves the reserve. */
+function bubbleLineSize(line: string, maxWidth: number): number {
+  if (estimatedTextWidth(line, SPEECH_BAND.textSize) <= maxWidth) {
+    return SPEECH_BAND.textSize;
+  }
+  return Math.floor(((maxWidth - SPEECH_BAND.shrunkReserve) / estimatedTextWidth(line, 1)) * 10 + 1e-9) / 10;
+}
+
+/**
+ * Breaks one sentence in two where both parts fit. A break after a comma, colon or ellipsis reads best, but not inside
+ * a row of numbers ("1, 2, 3…"); otherwise any space will do. Of those the most even pair wins. A sentence that no
+ * break makes fit stays whole.
+ */
+function breakSentence(sentence: string, maxWidth: number): string[] {
+  const words = sentence.split(/\s+/);
+  const pairs = words.slice(1).map((next, index) => ({
+    lines: [words.slice(0, index + 1).join(" "), words.slice(index + 1).join(" ")],
+    afterClause: /[,;:…]$/.test(words[index]) && !/^\d/.test(next),
+  }));
+  const fitting = pairs.filter(({ lines }) =>
+    lines.every((line) => estimatedTextWidth(line, SPEECH_BAND.textSize) <= maxWidth),
+  );
+  if (fitting.length === 0) {
+    return [sentence];
+  }
+  const clauses = fitting.filter(({ afterClause }) => afterClause);
+  const longer = (lines: readonly string[]): number => Math.max(...lines.map((line) => line.length));
+  return (clauses.length > 0 ? clauses : fitting).reduce((best, pair) =>
+    longer(pair.lines) < longer(best.lines) ? pair : best,
+  ).lines;
+}
+
+/**
+ * The lines of the bubble (decision 2026-12-24, S-72): one per sentence at `textSize`. A single sentence that is too
+ * wide breaks into two lines. With more sentences a line that is too wide gets a smaller font instead, because a third
+ * line would touch the frame of the bubble.
+ */
+export function bubbleLines(text: string, maxWidth: number): BubbleLine[] {
+  const sentences = instructionLines(text);
+  const [first] = sentences;
+  const lines =
+    sentences.length === 1 && estimatedTextWidth(first, SPEECH_BAND.textSize) > maxWidth
+      ? breakSentence(first, maxWidth)
+      : sentences;
+  return lines.map((line) => ({ text: line, size: bubbleLineSize(line, maxWidth) }));
+}
+
 export function layoutSpeechBand(input: SpeechBandInput): SpeechBandLayout {
-  const { pageWidth, inset, top, lines, contentLeft, contentRight } = input;
+  const { pageWidth, inset, top, text, contentLeft, contentRight } = input;
   const size = SPEECH_BAND.characterSize;
   const drawnRight = inset + size * (1 - contentLeft - contentRight);
   const bubbleX = drawnRight + SPEECH_BAND.tailLength;
   const bubbleWidth = pageWidth - inset - bubbleX;
   const bubbleHeight = size - SPEECH_BAND.bubbleInset * 2;
   const centerY = top + size / 2;
-  const textSize = lines.length > 1 ? SPEECH_BAND.multiLineSize : SPEECH_BAND.singleLineSize;
-  const pitch = textSize * SPEECH_BAND.lineHeightRatio;
+  const maxWidth = bubbleWidth - SPEECH_BAND.textPadding * 2;
+  const lines = bubbleLines(text, maxWidth);
+  const pitch = SPEECH_BAND.textSize * SPEECH_BAND.lineHeightRatio;
 
   return {
     height: size,
@@ -98,9 +155,8 @@ export function layoutSpeechBand(input: SpeechBandInput): SpeechBandLayout {
     },
     text: {
       x: bubbleX + bubbleWidth / 2,
-      size: textSize,
-      ys: lines.map((_, index) => centerY + (index - (lines.length - 1) / 2) * pitch),
-      maxWidth: bubbleWidth - SPEECH_BAND.textPadding * 2,
+      maxWidth,
+      lines: lines.map((line, index) => ({ ...line, y: centerY + (index - (lines.length - 1) / 2) * pitch })),
     },
   };
 }

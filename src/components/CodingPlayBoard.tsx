@@ -3,7 +3,9 @@ import { Arrow, CentredText, Flag, Picture, StartMarker } from "@/components/Cod
 import { WrongCellMark } from "@/components/WrongCellMark";
 import { useElementSize, type ElementSize } from "@/hooks/useElementSize";
 import { useGridPathPointer } from "@/hooks/useGridPathPointer";
+import { useLanguage } from "@/hooks/useLanguage";
 import type { WalkReplay } from "@/hooks/useWalkReplay";
+import { t } from "@/i18n/t";
 import { codingKey, type Cell, type CodingCard } from "@/lib/coding/card";
 import { codingLevelById, type CodingLevel } from "@/lib/coding/levels";
 import { codingAnswer, doneFields, isGivenField, routeTarget, tapRoute, type CodingPlayState } from "@/lib/coding/play";
@@ -308,6 +310,7 @@ export function CodingPlayBoard({
       onCell(cellOf(index, cols));
     },
   });
+  const language = useLanguage();
   const attach = useCallback(
     (node: SVGSVGElement | null) => {
       svgRef.current = node;
@@ -394,6 +397,7 @@ export function CodingPlayBoard({
         <StartMarker
           x={walkerCentre.x}
           y={walkerCentre.y}
+          label={t(language, "sheet.label.start")}
           characterSrc={characterSrc}
           characterSize={CELL * CHARACTER_SHARE}
           circleRadius={CELL * START_CIRCLE_SHARE}

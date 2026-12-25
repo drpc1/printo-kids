@@ -1,3 +1,4 @@
+import type { PlainMessageKey } from "../../i18n/t.ts";
 import type { LevelTextSource } from "../level-text.ts";
 
 /** The levels of the "Labirynt liczbowy" card. Numbers, no age (decision 2026-11-20). */
@@ -15,8 +16,8 @@ export interface NumberMazeLevel extends LevelTextSource {
   count: number;
   /** A trap stands at most this many steps from the numbers of the path cells next to it (tempting traps). */
   near: number;
-  /** The instruction in the speech bubble. */
-  instruction: string;
+  /** The instruction at the top of the card. */
+  instructionKey: PlainMessageKey;
   /**
    * What the speaker of the game view reads (GitHub 683): the numbers in words, since a voice reads "1, 2, 3…" and
    * "co 2" badly, and the child leads a finger instead of drawing.
@@ -26,7 +27,7 @@ export interface NumberMazeLevel extends LevelTextSource {
 
 export const DEFAULT_NUMBER_MAZE_LEVEL_ID: NumberMazeLevelId = "poziom1";
 
-const BY_ONE = "Idź po liczbach 1, 2, 3… od startu do mety.";
+const BY_ONE = "sheet.liczby.byOne.instruction";
 const BY_ONE_SCREEN = "Prowadź palcem po liczbach: jeden, dwa, trzy i dalej, od startu do mety.";
 
 // Values from the accepted mockup (context/changes/number-maze-card/, PRD Business Logic); the trial print decides.
@@ -42,7 +43,7 @@ export const NUMBER_MAZE_LEVELS: readonly NumberMazeLevel[] = [
     step: 1,
     count: 15,
     near: 3,
-    instruction: BY_ONE,
+    instructionKey: BY_ONE,
     screenInstruction: BY_ONE_SCREEN,
   },
   {
@@ -55,7 +56,7 @@ export const NUMBER_MAZE_LEVELS: readonly NumberMazeLevel[] = [
     step: 1,
     count: 20,
     near: 3,
-    instruction: BY_ONE,
+    instructionKey: BY_ONE,
     screenInstruction: BY_ONE_SCREEN,
   },
   {
@@ -68,7 +69,7 @@ export const NUMBER_MAZE_LEVELS: readonly NumberMazeLevel[] = [
     step: 1,
     count: 30,
     near: 2,
-    instruction: BY_ONE,
+    instructionKey: BY_ONE,
     screenInstruction: BY_ONE_SCREEN,
   },
   {
@@ -81,7 +82,7 @@ export const NUMBER_MAZE_LEVELS: readonly NumberMazeLevel[] = [
     step: 1,
     count: 50,
     near: 2,
-    instruction: BY_ONE,
+    instructionKey: BY_ONE,
     screenInstruction: BY_ONE_SCREEN,
   },
   {
@@ -94,7 +95,7 @@ export const NUMBER_MAZE_LEVELS: readonly NumberMazeLevel[] = [
     step: 2,
     count: 30,
     near: 2,
-    instruction: "Licz co 2: 2, 4, 6… od startu do mety.",
+    instructionKey: "sheet.liczby.byTwo.instruction",
     screenInstruction: "Licz co dwa: dwa, cztery, sześć i dalej, od startu do mety.",
   },
   {
@@ -107,7 +108,7 @@ export const NUMBER_MAZE_LEVELS: readonly NumberMazeLevel[] = [
     step: 5,
     count: 40,
     near: 2,
-    instruction: "Licz co 5: 5, 10, 15… od startu do mety.",
+    instructionKey: "sheet.liczby.byFive.instruction",
     screenInstruction: "Licz co pięć: pięć, dziesięć, piętnaście i dalej, od startu do mety.",
   },
 ];

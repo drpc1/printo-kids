@@ -7,10 +7,12 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { t } from "../src/i18n/t.ts";
 import { generateMoneyCard } from "../src/lib/money/generate.ts";
 import { moneyLevels } from "../src/lib/money/levels.ts";
 import { layoutMoneySheet, layoutPile } from "../src/lib/money/layout.ts";
 import { MONEY_SHEET } from "../src/lib/money/sheet.ts";
+import { instructionLines } from "../src/lib/sheet/speech.ts";
 
 const OUTPUT_DIR = resolve(dirname(fileURLToPath(import.meta.url)), "../context/changes/coins-who-has-more");
 const FONT = 'font-family="Arial, Helvetica, sans-serif"';
@@ -86,7 +88,7 @@ for (const [level, rows] of Object.entries(LEVELS)) {
   parts.push(
     `<rect x="${MONEY_SHEET.inset}" y="${band.y}" width="${MONEY_SHEET.pageWidth - 2 * MONEY_SHEET.inset}" height="${band.height}" rx="5" fill="none" stroke="#000" stroke-width="0.3" stroke-dasharray="2 2"/>`,
   );
-  MONEY_SHEET.instructionLines.forEach((text, index) => {
+  instructionLines(t("pl", MONEY_SHEET.instructionKey)).forEach((text, index) => {
     const y = band.y + band.height / 2 + (index - 0.5) * 8;
     parts.push(
       `<text x="${MONEY_SHEET.pageWidth / 2}" y="${y}" text-anchor="middle" dominant-baseline="central" ${FONT} font-size="${MONEY_SHEET.plainInstructionSize}" fill="#000">${escape(text)}</text>`,

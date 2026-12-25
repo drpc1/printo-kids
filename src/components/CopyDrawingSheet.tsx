@@ -11,6 +11,7 @@ import { layoutPlainInstruction } from "@/lib/sheet/plain-instruction";
 import { instructionBoxHeight } from "@/lib/sheet/speech";
 import { cn } from "@/lib/utils";
 import { useLanguage } from "@/hooks/useLanguage";
+import { t } from "@/i18n/t";
 import { cardTitle } from "@/lib/cards";
 
 /**
@@ -34,7 +35,7 @@ export function CopyDrawingSheet({
   const language = useLanguage();
   const sheet = COPY_DRAWING_SHEET;
   const level = copyDrawingLevelById(card.levelId);
-  const plain = layoutPlainInstruction(copyDrawingPlainInstruction());
+  const plain = layoutPlainInstruction(copyDrawingPlainInstruction(language));
   const instructionHeight = instructionBoxHeight(characterSrc !== null, plain.height);
   const layout = layoutCopyDrawingSheet(level, instructionHeight);
 
@@ -57,7 +58,7 @@ export function CopyDrawingSheet({
           top={layout.band.y}
           characterId={characterId}
           characterSrc={characterSrc}
-          text={sheet.instructionText}
+          text={t(language, sheet.instructionKey)}
         />
       ) : (
         <PlainInstruction layout={plain} centerX={layout.page.width / 2} top={layout.band.y} />

@@ -59,12 +59,12 @@ function digital(frame: ClockRect, body: string): string[] {
 function render(card: ClockCard): string {
   const level = clockLevelById(card.level);
   const mode = clockModeById(card.mode);
-  const layout = layoutClockSheet(card, BAND);
+  const layout = layoutClockSheet(card, BAND, "pl");
   const out: string[] = [
     `<rect width="210" height="297" fill="#fff"/>`,
     `<rect x="${SHEET.inset}" y="${SHEET.inset}" width="${SHEET.pageWidth - 2 * SHEET.inset}" height="${BAND}" fill="none" stroke="#999" stroke-width="0.3" stroke-dasharray="2 2"/>`,
     `<text x="${SHEET.inset + 4}" y="${SHEET.inset + 6}" ${FONT} font-size="3.5" fill="#777">miejsce na postać i dymek</text>`,
-    text(105, SHEET.inset + BAND / 2 + 2, 6, mode.instruction, ' font-weight="bold"'),
+    text(105, SHEET.inset + BAND / 2 + 2, 6, t("pl", mode.instructionKey), ' font-weight="bold"'),
   ];
   for (const place of layout.dials) {
     const time = card.times[place.time];
@@ -132,7 +132,7 @@ for (const [i, spec] of specs.entries()) {
   const svg = render(card);
   const file = `preview-${spec.mode}-${spec.level}${spec.h24 ? "-24h" : ""}.svg`;
   writeFileSync(`${OUT}/${file}`, svg);
-  const radius = layoutClockSheet(card, BAND).radius;
+  const radius = layoutClockSheet(card, BAND, "pl").radius;
   const answers = card.times
     .map((time, dial) => {
       const word = spec.h24 ? ` (${partOfDay(time.h)})` : "";

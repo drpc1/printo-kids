@@ -8,6 +8,7 @@ import { layoutPlainInstruction } from "@/lib/sheet/plain-instruction";
 import { instructionBoxHeight } from "@/lib/sheet/speech";
 import { cn } from "@/lib/utils";
 import { useLanguage } from "@/hooks/useLanguage";
+import { t } from "@/i18n/t";
 import { cardTitle } from "@/lib/cards";
 
 const TEXT_PROPS = {
@@ -55,7 +56,7 @@ export function MathCrosswordSheet({
 }) {
   const language = useLanguage();
   const sheet = MATH_CROSSWORD_SHEET;
-  const plain = layoutPlainInstruction(mathCrosswordPlainInstruction());
+  const plain = layoutPlainInstruction(mathCrosswordPlainInstruction(language));
   const instructionHeight = instructionBoxHeight(characterSrc !== null, plain.height);
   const layout = layoutMathCrosswordSheet(card, instructionHeight);
   const blanks = new Set(card.blanks);
@@ -79,7 +80,7 @@ export function MathCrosswordSheet({
           top={layout.band.y}
           characterId={characterId}
           characterSrc={characterSrc}
-          text={sheet.instruction}
+          text={t(language, sheet.instructionKey)}
         />
       ) : (
         <PlainInstruction layout={plain} centerX={layout.page.width / 2} top={layout.band.y} />

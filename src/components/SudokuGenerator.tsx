@@ -222,7 +222,7 @@ function SudokuSheet({
   const language = useLanguage();
   const block = sudokuBlock(card.size);
   const cellSize = SUDOKU_SHEET.cellSize[card.size];
-  const plain = layoutPlainInstruction(sudokuPlainInstruction());
+  const plain = layoutPlainInstruction(sudokuPlainInstruction(language));
   const sheet = layoutSudokuSheet({
     pageWidth: SUDOKU_SHEET.pageWidth,
     pageHeight: SUDOKU_SHEET.pageHeight,
@@ -231,7 +231,7 @@ function SudokuSheet({
     blockRows: block.rows,
     blockColumns: block.columns,
     cellSize,
-    instructionLineCount: SUDOKU_SHEET.instructionLines.length,
+    instructionLineCount: plain.lines.length,
     instructionSize: SUDOKU_SHEET.instructionSize,
     instructionLineGap: SUDOKU_SHEET.instructionLineGap,
     instructionGap: SUDOKU_SHEET.instructionGap,
@@ -265,7 +265,7 @@ function SudokuSheet({
           top={sheet.instruction.top}
           characterId={characterId}
           characterSrc={characterSrc}
-          text={SUDOKU_SHEET.instructionText}
+          text={t(language, SUDOKU_SHEET.instructionKey)}
         />
       ) : (
         <PlainInstruction layout={plain} centerX={sheet.instruction.x} top={sheet.instruction.top} />
@@ -356,7 +356,7 @@ function SudokuSheet({
             fontFamily="ui-sans-serif, system-ui, sans-serif"
             fontSize={shapeList.label.size}
           >
-            {shapeList.label.text}
+            {t(language, "sheet.sudoku.use")}
           </text>
           {shapeList.items.map((item) => {
             const ink = sudokuShapeInk(item.id, colors);

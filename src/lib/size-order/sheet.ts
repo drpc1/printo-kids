@@ -20,7 +20,7 @@ export const SIZE_ORDER_SHEET = {
    * The instruction, two sentences so that the speech bubble sets it in two lines (one line of this length ran out of
    * the bubble); the child writes a digit or draws dots (no key, decision 2026-11-18).
    */
-  instruction: "Ponumeruj od najmniejszego. Cyfrą albo kropkami.",
+  instructionKey: "sheet.odnajmniejszego.instruction",
   /** What the speaker of the game view reads (GitHub 683): on screen the child drags the pictures instead of numbering. */
   screenInstruction: "Ułóż obrazki od najmniejszego. Przeciągnij je palcem.",
   /** Answer box under every picture: wide enough for a digit or up to five dots. */

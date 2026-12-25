@@ -1,8 +1,11 @@
 import assert from "node:assert/strict";
+import { existsSync, readFileSync } from "node:fs";
 import { describe, test } from "node:test";
 import { LANGUAGES } from "../i18n/languages.ts";
 import { pageText } from "../i18n/page-text.ts";
 import { t } from "../i18n/t.ts";
+import { allInstructions } from "./sheet/card-instructions.ts";
+import { layoutPlainInstruction } from "./sheet/plain-instruction.ts";
 import {
   CARD_KINDS,
   CARD_SKILLS,
@@ -14,7 +17,33 @@ import {
   cardTitle,
   cardsInCatalogOrder,
   cardsOnScreen,
+  thumbnailOf,
 } from "./cards.ts";
+
+void describe("thumbnailOf", () => {
+  for (const { id: language } of LANGUAGES) {
+    void test(`${language}: every card has its thumbnail file, with the printed words of that language`, () => {
+      for (const { id } of CARD_KINDS) {
+        const address = thumbnailOf(language, id);
+        assert.equal(address, `/thumbnails/${language}/${id}.svg`);
+        const file = new URL(`../../public${address}`, import.meta.url);
+        assert.ok(existsSync(file), `${address} is missing: run npm run thumbnails`);
+        // A set copied from another language would pass the check above.
+        const svg = readFileSync(file, "utf8");
+        const words =
+          id === "labirynt"
+            ? [t(language, "sheet.label.finish")]
+            : allInstructions(language)
+                .filter(({ card }) => card === id)
+                .map(({ plain }) => layoutPlainInstruction(plain).lines[0]);
+        const drawn = words.some((line) =>
+          svg.includes(`>${line.replaceAll("<", "&lt;").replaceAll(">", "&gt;")}</text>`),
+        );
+        assert.ok(drawn, `${address} has no text in ${language}: run npm run thumbnails`);
+      }
+    });
+  }
+});
 
 void describe("cardsInCatalogOrder", () => {
   void test("keeps CARD_KINDS in Polish alphabetical order and returns a sorted copy", () => {

@@ -1,8 +1,11 @@
 import assert from "node:assert/strict";
 import { describe, test } from "node:test";
+import { LANGUAGES } from "../../i18n/languages.ts";
+import { t } from "../../i18n/t.ts";
+import { instructionLines } from "../sheet/speech.ts";
 import type { SudokuSymbols } from "./levels.ts";
 import { layoutSudokuSheet, type SudokuSheetInput } from "./layout.ts";
-import { LABEL_GAP, LABEL_WIDTH, MAX_GAP, PANEL_PADDING, layoutSudokuShapeList } from "./shape-list.ts";
+import { LABEL_GAP, LABEL_SIZE, LABEL_WIDTH, MAX_GAP, PANEL_PADDING, layoutSudokuShapeList } from "./shape-list.ts";
 import { SUDOKU_SHAPES, type SudokuShapeId } from "./shapes.ts";
 import { SUDOKU_SHEET } from "./sheet.ts";
 
@@ -20,7 +23,7 @@ const FOUR: SudokuSheetInput = {
   blockRows: 2,
   blockColumns: 2,
   cellSize: SUDOKU_SHEET.cellSize[4],
-  instructionLineCount: SUDOKU_SHEET.instructionLines.length,
+  instructionLineCount: instructionLines(t("pl", SUDOKU_SHEET.instructionKey)).length,
   instructionSize: SUDOKU_SHEET.instructionSize,
   instructionLineGap: SUDOKU_SHEET.instructionLineGap,
   instructionGap: SUDOKU_SHEET.instructionGap,
@@ -76,8 +79,15 @@ void describe("layoutSudokuShapeList", () => {
     for (const item of row.items) {
       assert.deepEqual(Object.keys(item).sort(), ["drawing", "id"]);
     }
-    assert.equal(row.label?.text, "Użyj:");
+    assert.equal(row.label?.size, LABEL_SIZE);
   });
+
+  for (const { id: language } of LANGUAGES) {
+    void test(`${language}: the caption fits the width reserved for it`, () => {
+      const width = t(language, "sheet.sudoku.use").length * CHARACTER_WIDTH * LABEL_SIZE;
+      assert.ok(width <= LABEL_WIDTH, `estimated ${width} mm`);
+    });
+  }
 
   void test("a digits card gets no frame, no caption and no positions", () => {
     const { row } = place(FOUR, "digits", SAMPLE);

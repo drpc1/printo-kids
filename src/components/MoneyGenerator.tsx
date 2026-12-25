@@ -231,7 +231,7 @@ function MoneySheet({
     pilePadding: MONEY_SHEET.pilePadding,
   });
   // The band keeps its height without a character; the plain lines stand centred in it.
-  const plain = layoutPlainInstruction(moneyPlainInstruction());
+  const plain = layoutPlainInstruction(moneyPlainInstruction(language));
 
   return (
     <svg
@@ -252,7 +252,7 @@ function MoneySheet({
           top={sheet.band.y}
           characterId={characterId}
           characterSrc={characterSrc}
-          text={MONEY_SHEET.instructionText}
+          text={t(language, MONEY_SHEET.instructionKey)}
         />
       ) : (
         <PlainInstruction

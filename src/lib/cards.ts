@@ -24,7 +24,6 @@ export interface CardKind {
   /** The catalog title, `card.<id>.title`; the page shows it with `cardTitle(language, id)`. */
   titleKey: MessageKey;
   href: string;
-  thumbnail: string;
   /** One or two skills, in the order of `CARD_SKILLS`. */
   skills: readonly CardSkillId[];
   /**
@@ -45,7 +44,6 @@ export const CARD_KINDS = [
     titleKey: "card.cienie.title",
     descriptionKey: "card.cienie.description",
     href: "/shadows",
-    thumbnail: "/thumbnails/cienie.svg",
     skills: ["spostrzegawczosc"],
     onScreen: true,
   },
@@ -54,7 +52,6 @@ export const CARD_KINDS = [
     titleKey: "card.dyktando.title",
     descriptionKey: "card.dyktando.description",
     href: "/dictation",
-    thumbnail: "/thumbnails/dyktando.svg",
     skills: ["rysowanie"],
   },
   {
@@ -62,7 +59,6 @@ export const CARD_KINDS = [
     titleKey: "card.kodowanie.title",
     descriptionKey: "card.kodowanie.description",
     href: "/coding",
-    thumbnail: "/thumbnails/kodowanie.svg",
     skills: ["logika"],
     onScreen: true,
   },
@@ -71,7 +67,6 @@ export const CARD_KINDS = [
     titleKey: "card.krzyzowka.title",
     descriptionKey: "card.krzyzowka.description",
     href: "/math-crossword",
-    thumbnail: "/thumbnails/krzyzowka.svg",
     skills: ["liczby"],
     onScreen: true,
   },
@@ -80,7 +75,6 @@ export const CARD_KINDS = [
     titleKey: "card.pieniadze.title",
     descriptionKey: "card.pieniadze.description",
     href: "/money",
-    thumbnail: "/thumbnails/pieniadze.svg",
     skills: ["czas-pieniadze", "liczby"],
     onScreen: true,
   },
@@ -89,7 +83,6 @@ export const CARD_KINDS = [
     titleKey: "card.niepasuje.title",
     descriptionKey: "card.niepasuje.description",
     href: "/odd-one-out",
-    thumbnail: "/thumbnails/niepasuje.svg",
     skills: ["logika", "spostrzegawczosc"],
     onScreen: true,
   },
@@ -98,7 +91,6 @@ export const CARD_KINDS = [
     titleKey: "card.labirynt.title",
     descriptionKey: "card.labirynt.description",
     href: "/maze",
-    thumbnail: "/thumbnails/labirynt.svg",
     skills: ["logika", "rysowanie"],
   },
   {
@@ -106,7 +98,6 @@ export const CARD_KINDS = [
     titleKey: "card.liczby.title",
     descriptionKey: "card.liczby.description",
     href: "/number-maze",
-    thumbnail: "/thumbnails/liczby.svg",
     skills: ["liczby"],
     onScreen: true,
   },
@@ -115,7 +106,6 @@ export const CARD_KINDS = [
     titleKey: "card.nonogram.title",
     descriptionKey: "card.nonogram.description",
     href: "/nonogram",
-    thumbnail: "/thumbnails/nonogram.svg",
     skills: ["logika"],
   },
   {
@@ -123,7 +113,6 @@ export const CARD_KINDS = [
     titleKey: "card.odnajmniejszego.title",
     descriptionKey: "card.odnajmniejszego.description",
     href: "/size-order",
-    thumbnail: "/thumbnails/odnajmniejszego.svg",
     skills: ["spostrzegawczosc"],
     onScreen: true,
   },
@@ -132,7 +121,6 @@ export const CARD_KINDS = [
     titleKey: "card.sekwencje.title",
     descriptionKey: "card.sekwencje.description",
     href: "/sequences",
-    thumbnail: "/thumbnails/sekwencje.svg",
     skills: ["logika"],
     onScreen: true,
   },
@@ -141,7 +129,6 @@ export const CARD_KINDS = [
     titleKey: "card.kopiuj.title",
     descriptionKey: "card.kopiuj.description",
     href: "/copy-drawing",
-    thumbnail: "/thumbnails/kopiuj.svg",
     skills: ["rysowanie", "spostrzegawczosc"],
   },
   {
@@ -149,7 +136,6 @@ export const CARD_KINDS = [
     titleKey: "card.sudoku.title",
     descriptionKey: "card.sudoku.description",
     href: "/sudoku",
-    thumbnail: "/thumbnails/sudoku.svg",
     skills: ["logika"],
     onScreen: true,
   },
@@ -158,7 +144,6 @@ export const CARD_KINDS = [
     titleKey: "card.symetria.title",
     descriptionKey: "card.symetria.description",
     href: "/symmetry",
-    thumbnail: "/thumbnails/symetria.svg",
     skills: ["rysowanie", "spostrzegawczosc"],
   },
   {
@@ -166,7 +151,6 @@ export const CARD_KINDS = [
     titleKey: "card.szlaczki.title",
     descriptionKey: "card.szlaczki.description",
     href: "/patterns",
-    thumbnail: "/thumbnails/szlaczki.svg",
     skills: ["rysowanie"],
   },
   {
@@ -174,7 +158,6 @@ export const CARD_KINDS = [
     titleKey: "card.zegar.title",
     descriptionKey: "card.zegar.description",
     href: "/clock",
-    thumbnail: "/thumbnails/zegar.svg",
     skills: ["czas-pieniadze"],
     onScreen: true,
   },
@@ -203,6 +186,11 @@ function kindOf(id: CardKind["id"]): CatalogCard {
 
 export function cardTitle(language: LanguageId, id: CardKind["id"]): string {
   return t(language, kindOf(id).titleKey);
+}
+
+/** The picture of a card in the catalog, with the printed words of `language` (`npm run thumbnails`). */
+export function thumbnailOf(language: LanguageId, id: CardKind["id"]): string {
+  return `/thumbnails/${language}/${kindOf(id).id}.svg`;
 }
 
 export function cardPageTitle(language: LanguageId, id: CardKind["id"]): string {

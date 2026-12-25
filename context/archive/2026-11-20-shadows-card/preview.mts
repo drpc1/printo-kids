@@ -7,6 +7,7 @@
 import { writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { t } from "../../../src/i18n/t.ts";
 import { levelLabel } from "../../../src/lib/level-text.ts";
 import { instructionBoxHeight } from "../../../src/lib/sheet/speech.ts";
 import { shadowPictureById } from "../../../src/lib/shadows/families.ts";
@@ -44,10 +45,10 @@ for (const level of SHADOWS_LEVELS) {
       parts.push(
         `<path d="M ${inset + 27} ${y + 3} H ${w - inset} V ${y + 23} H ${inset + 27} V ${y + 16} L ${inset + 23} ${y + 13} L ${inset + 27} ${y + 10} Z" fill="#fff" stroke="#111" stroke-width="0.4"/>`,
       );
-      parts.push(`<text x="${inset + 32}" y="${y + 15}" ${FONT} font-size="5.6">${SHADOWS_SHEET.instruction}</text>`);
+      parts.push(`<text x="${inset + 32}" y="${y + 15}" ${FONT} font-size="5.6">${t("pl", SHADOWS_SHEET.instructionKey)}</text>`);
     } else {
       parts.push(
-        `<text x="${inset}" y="${y + SHADOWS_SHEET.plainInstructionSize * 0.86}" ${FONT} font-size="${SHADOWS_SHEET.plainInstructionSize}">${SHADOWS_SHEET.instruction}</text>`,
+        `<text x="${inset}" y="${y + SHADOWS_SHEET.plainInstructionSize * 0.86}" ${FONT} font-size="${SHADOWS_SHEET.plainInstructionSize}">${t("pl", SHADOWS_SHEET.instructionKey)}</text>`,
       );
     }
     layout.rows.forEach((row, index) => {

@@ -10,6 +10,7 @@ import { layoutPlainInstruction } from "@/lib/sheet/plain-instruction";
 import { instructionBoxHeight } from "@/lib/sheet/speech";
 import { cn } from "@/lib/utils";
 import { useLanguage } from "@/hooks/useLanguage";
+import { t } from "@/i18n/t";
 import { cardTitle } from "@/lib/cards";
 
 /**
@@ -31,7 +32,7 @@ export function ShadowsSheet({
 }) {
   const language = useLanguage();
   const sheet = SHADOWS_SHEET;
-  const plain = layoutPlainInstruction(shadowsPlainInstruction());
+  const plain = layoutPlainInstruction(shadowsPlainInstruction(language));
   const layout = layoutShadowsSheet(card, instructionBoxHeight(characterSrc !== null, plain.height));
 
   return (
@@ -53,7 +54,7 @@ export function ShadowsSheet({
           top={layout.band.y}
           characterId={characterId}
           characterSrc={characterSrc}
-          text={sheet.instruction}
+          text={t(language, sheet.instructionKey)}
         />
       ) : (
         <PlainInstruction layout={plain} centerX={layout.page.width / 2} top={layout.band.y} />

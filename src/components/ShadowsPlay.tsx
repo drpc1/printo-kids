@@ -3,6 +3,7 @@ import { Check, Eraser } from "lucide-react";
 import { PaletteButton, RoundButton } from "@/components/PlayControls";
 import { GAME_KEYS, PlayShell } from "@/components/PlayShell";
 import { ShadowsPlayBoard, shadowsBoardAspect } from "@/components/ShadowsPlayBoard";
+import { t } from "@/i18n/t";
 import { shadowsCardKey, type ShadowsCard } from "@/lib/shadows/card";
 import {
   canCheck,
@@ -139,7 +140,7 @@ export function ShadowsPlay({
           <Check aria-hidden className={cn("size-1/2")} />
         </RoundButton>
       }
-      speech={{ text: SHADOWS_SHEET.instruction, language: "pl", key: shadowsCardKey(playCard) }}
+      speech={{ text: t("pl", SHADOWS_SHEET.instructionKey), language: "pl", key: shadowsCardKey(playCard) }}
     />
   );
 }

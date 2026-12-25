@@ -218,6 +218,8 @@ function MazeSheet({
     characterSelected: level.showCharacter && characterSrc !== null,
     levelShowsCharacter: level.showCharacter,
     labelHeight: SHEET_LABEL_SIZE,
+    startText: t(language, "sheet.label.start"),
+    finishText: t(language, "sheet.label.finish"),
   });
   const cellSize = sheet.maze.width / maze.width;
   const walls = collectWalls(maze, sheet.maze.x, sheet.maze.y, cellSize);
@@ -253,7 +255,7 @@ function MazeSheet({
           fill="var(--foreground)"
           fontFamily="ui-sans-serif, system-ui, sans-serif"
           fontSize={SHEET_LABEL_SIZE}
-          textAnchor="middle"
+          textAnchor={start.textAnchor}
           dominantBaseline="middle"
         >
           {start.text}
@@ -265,7 +267,7 @@ function MazeSheet({
         fill="var(--foreground)"
         fontFamily="ui-sans-serif, system-ui, sans-serif"
         fontSize={SHEET_LABEL_SIZE}
-        textAnchor="middle"
+        textAnchor={sheet.meta.textAnchor}
         dominantBaseline="middle"
       >
         {sheet.meta.text}

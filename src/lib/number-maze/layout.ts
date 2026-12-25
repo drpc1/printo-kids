@@ -1,3 +1,4 @@
+import type { PlainMessageKey } from "../../i18n/t.ts";
 import type { NumberMazeCard } from "./card.ts";
 import { numberMazeLevelById } from "./levels.ts";
 import { NUMBER_MAZE_SHEET } from "./sheet.ts";
@@ -14,7 +15,8 @@ export interface NumberMazeCellLayout {
 }
 
 export interface NumberMazeLabelLayout {
-  text: "Start" | "Meta";
+  end: "start" | "goal";
+  textKey: PlainMessageKey;
   /** Centre of the label and its baseline. */
   x: number;
   baseline: number;
@@ -72,8 +74,13 @@ export function layoutNumberMazeSheet(card: NumberMazeCard, instructionBoxHeight
   const start = at(0);
   const end = at(goal);
   const labels: NumberMazeLabelLayout[] = [
-    { text: "Start", x: start.x + cell / 2, baseline: start.y - sheet.labelGap },
-    { text: "Meta", x: end.x + cell / 2, baseline: end.y + cell + sheet.labelGap + sheet.labelSize },
+    { end: "start", textKey: "sheet.label.start", x: start.x + cell / 2, baseline: start.y - sheet.labelGap },
+    {
+      end: "goal",
+      textKey: "sheet.label.finish",
+      x: end.x + cell / 2,
+      baseline: end.y + cell + sheet.labelGap + sheet.labelSize,
+    },
   ];
 
   const bottom = Math.max(gridTop + gridHeight, labels[1].baseline);

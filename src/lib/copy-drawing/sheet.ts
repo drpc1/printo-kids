@@ -24,7 +24,7 @@ export const COPY_DRAWING_SHEET = {
   gridGap: 10,
   /** Font size of the instruction when no character stands in the band (one line). */
   plainInstructionSize: 7,
-  instructionText: "Przerysuj obrazek na pustą kratkę.",
+  instructionKey: "sheet.kopiuj.instruction",
   gridStroke: 0.3,
   /** Thicker line every `blockEvery` cells, so the child can count blocks of five. */
   blockStroke: 0.8,

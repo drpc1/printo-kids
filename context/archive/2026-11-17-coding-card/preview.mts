@@ -15,7 +15,7 @@ import { type CodingCard, type Dir, type TargetKind } from "../../../src/lib/cod
 import { generateCodingCard } from "../../../src/lib/coding/generate.ts";
 import { layoutCodingSheet } from "../../../src/lib/coding/layout.ts";
 import {
-  codingInstruction,
+  codingInstructionKey,
   codingLevelById,
   codingModeById,
   type CodingLevelId,
@@ -95,7 +95,7 @@ function render(card: CodingCard, withCharacter: boolean): string {
   const mode = codingModeById(card.mode);
   const band = instructionBoxHeight(withCharacter, SHEET.plainInstructionSize);
   const layout = layoutCodingSheet(card, band);
-  const instruction = codingInstruction(level, mode);
+  const instruction = t("pl", codingInstructionKey(level, mode));
   const out: string[] = [`<rect width="210" height="297" fill="#fff"/>`];
   if (withCharacter) {
     out.push(

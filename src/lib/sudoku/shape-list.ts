@@ -14,11 +14,8 @@ export const PANEL_PADDING = 3;
 /** Largest space between two drawings, in mm. A wider board packs the shapes instead of spreading them. */
 export const MAX_GAP = 8;
 
-/** The caption in front of the shapes. */
-const LABEL_TEXT = "Użyj:";
-
-/** Font size of the caption, in mm. */
-const LABEL_SIZE = 5;
+/** Font size of the caption in front of the shapes (`sheet.sudoku.use`), in mm. */
+export const LABEL_SIZE = 5;
 
 /** Width reserved for the caption, in mm. About 11 mm of text at the font size above. */
 export const LABEL_WIDTH = 14;
@@ -36,7 +33,7 @@ export interface SudokuShapeListLayout {
   /** The frame around the row. Null when the card has no row. */
   panel: { x: number; y: number; width: number; height: number } | null;
   /** The caption: left edge x, baseline y and font size, in mm. Null when the card has no row. */
-  label: { text: string; x: number; y: number; size: number } | null;
+  label: { x: number; y: number; size: number } | null;
   items: SudokuShapeListItem[];
 }
 
@@ -74,7 +71,7 @@ export function layoutSudokuShapeList(input: {
 
   return {
     panel,
-    label: { text: LABEL_TEXT, x: panel.x + PANEL_PADDING, y: centerY + LABEL_SIZE * 0.32, size: LABEL_SIZE },
+    label: { x: panel.x + PANEL_PADDING, y: centerY + LABEL_SIZE * 0.32, size: LABEL_SIZE },
     items: ids.map((id, index) => ({
       id,
       drawing: { x: groupLeft + DRAWING_SIZE / 2 + index * (DRAWING_SIZE + gap), y: centerY, size: DRAWING_SIZE },

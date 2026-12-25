@@ -3,6 +3,7 @@ import { Check, Eraser } from "lucide-react";
 import { ClockPlayBoard, clockBoardAspect } from "@/components/ClockPlayBoard";
 import { PaletteButton, RoundButton } from "@/components/PlayControls";
 import { GAME_KEYS, PlayShell } from "@/components/PlayShell";
+import { t } from "@/i18n/t";
 import { clockKey, type ClockCard } from "@/lib/clock/card";
 import { clockModeById } from "@/lib/clock/levels";
 import {
@@ -142,7 +143,7 @@ export function ClockPlay({
           <Check aria-hidden className={cn("size-1/2")} />
         </RoundButton>
       }
-      speech={{ text: clockModeById(playCard.mode).instruction, language: "pl", key: clockKey(playCard) }}
+      speech={{ text: t("pl", clockModeById(playCard.mode).instructionKey), language: "pl", key: clockKey(playCard) }}
     />
   );
 }

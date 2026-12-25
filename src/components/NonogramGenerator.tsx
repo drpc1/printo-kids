@@ -191,7 +191,7 @@ function NonogramSheet({
   characterSrc: string | null;
 }) {
   const language = useLanguage();
-  const plain = layoutPlainInstruction(nonogramPlainInstruction(NONOGRAM_SHEET.instructionText));
+  const plain = layoutPlainInstruction(nonogramPlainInstruction(language, NONOGRAM_SHEET.instructionKey));
   const instructionHeight = instructionBoxHeight(characterSrc !== null, plain.height);
   const size = nonogramSizeById(card.sizeId);
   const sheet = layoutNonogramSheet({
@@ -234,7 +234,7 @@ function NonogramSheet({
           top={sheet.instruction.y - instructionHeight / 2}
           characterId={characterId}
           characterSrc={characterSrc}
-          text={NONOGRAM_SHEET.instructionText}
+          text={t(language, NONOGRAM_SHEET.instructionKey)}
         />
       ) : (
         <PlainInstruction layout={plain} centerX={sheet.instruction.x} top={sheet.instruction.y - plain.height / 2} />

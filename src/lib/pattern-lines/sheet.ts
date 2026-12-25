@@ -17,10 +17,10 @@ export const PATTERN_LINES_SHEET = {
   /** Font size of the instruction when no character stands in the band (one line). */
   plainInstructionSize: 7,
   /** One sentence per mode: the dots levels, the level with two dotted repeats, and the continue level. */
-  instructions: {
-    dots: "Prowadź ołówek po kropkach.",
-    dotsThenFree: "Poprowadź po kropkach, potem rysuj dalej sam.",
-    line: "Dokończ szlaczek do końca linii.",
+  instructionKeys: {
+    dots: "sheet.szlaczki.dots.instruction",
+    dotsThenFree: "sheet.szlaczki.dotsThenFree.instruction",
+    line: "sheet.szlaczki.line.instruction",
   },
   /** A row starts this far inside the margin and ends as far from the right one: its length is the width minus twice this. */
   rowIndent: 3,

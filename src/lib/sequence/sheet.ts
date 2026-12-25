@@ -8,7 +8,7 @@ export const SEQUENCE_SHEET = {
   inset: 10,
   instructionSize: 7,
   instructionGap: 8,
-  instructionText: "Co pasuje w puste pole? Uzupełnij.",
+  instructionKey: "sheet.sekwencje.instruction",
   /** Space between fields in a row and between rows, as a fraction of the field side. */
   fieldGapRatio: 0.2,
   fieldStroke: 0.3,

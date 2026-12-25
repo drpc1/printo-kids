@@ -2,7 +2,7 @@
 // tests. The tables follow the plan (context/changes/coding-card/plan.md) and the PRD (US-35, US-36, Business Logic
 // "Karta kodowania").
 
-import type { PlainMessageKey } from "../../i18n/t.ts";
+import { t, type PlainMessageKey } from "../../i18n/t.ts";
 import type { LevelTextSource } from "../level-text.ts";
 
 export type CodingLevelId = "poziom1" | "poziom2" | "poziom3" | "poziom4";
@@ -113,9 +113,9 @@ export interface CodingMode {
   /** Half a sentence about what the child does. */
   descriptionKey: PlainMessageKey;
   /** The one instruction of the card in this mode. */
-  instruction: string;
+  instructionKey: PlainMessageKey;
   /** Zapisz on a level that writes "n →": the instruction names the number of cells. */
-  instructionGrouped: string;
+  instructionGroupedKey: PlainMessageKey;
   /**
    * What the speaker of the game view reads (GitHub 683) when the game differs from the paper; `null` reads the card's
    * instruction. Wykonaj on screen leads the character instead of circling a picture.
@@ -130,16 +130,16 @@ export const CODING_MODES: readonly CodingMode[] = [
     id: "zapisz",
     labelKey: "mode.kodowanie.zapisz.name",
     descriptionKey: "mode.kodowanie.zapisz.description",
-    instruction: "Zapisz strzałkami najkrótszą drogę do mety. Jedna strzałka to jeden krok.",
-    instructionGrouped: "Zapisz najkrótszą drogę do mety. Liczba kratek i strzałka.",
+    instructionKey: "sheet.kodowanie.zapisz.instruction",
+    instructionGroupedKey: "sheet.kodowanie.zapisz.instructionGrouped",
     screenInstruction: null,
   },
   {
     id: "wykonaj",
     labelKey: "mode.kodowanie.wykonaj.name",
     descriptionKey: "mode.kodowanie.wykonaj.description",
-    instruction: "Idź za strzałkami. Zakreśl, dokąd dojdziesz.",
-    instructionGrouped: "Idź za strzałkami. Zakreśl, dokąd dojdziesz.",
+    instructionKey: "sheet.kodowanie.wykonaj.instruction",
+    instructionGroupedKey: "sheet.kodowanie.wykonaj.instruction",
     screenInstruction: "Poprowadź drogę zgodnie ze strzałkami.",
   },
 ];
@@ -155,11 +155,11 @@ export function codingModeById(id: CodingModeId): CodingMode {
 }
 
 /** The sentence at the top of the card for a level and a mode. */
-export function codingInstruction(level: CodingLevel, mode: CodingMode): string {
-  return level.grouped ? mode.instructionGrouped : mode.instruction;
+export function codingInstructionKey(level: CodingLevel, mode: CodingMode): PlainMessageKey {
+  return level.grouped ? mode.instructionGroupedKey : mode.instructionKey;
 }
 
 /** The sentence the speaker of the game view reads (GitHub 683): the mode's screen sentence, else the card's own. */
 export function codingScreenInstruction(level: CodingLevel, mode: CodingMode): string {
-  return mode.screenInstruction ?? codingInstruction(level, mode);
+  return mode.screenInstruction ?? t("pl", codingInstructionKey(level, mode));
 }

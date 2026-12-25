@@ -178,6 +178,7 @@ export function Picture({
 export function StartMarker({
   x,
   y,
+  label,
   characterSrc,
   characterSize,
   circleRadius,
@@ -186,6 +187,8 @@ export function StartMarker({
 }: {
   x: number;
   y: number;
+  /** The word in the circle, in the language of the page. */
+  label: string;
   characterSrc: string | null;
   characterSize: number;
   circleRadius: number;
@@ -209,7 +212,7 @@ export function StartMarker({
     <g data-start>
       <circle cx={x} cy={y} r={circleRadius} fill={PAPER} stroke={INK} strokeWidth={circleStroke} />
       <CentredText x={x} y={y} size={textSize} bold>
-        Start
+        {label}
       </CentredText>
     </g>
   );

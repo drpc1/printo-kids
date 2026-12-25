@@ -105,7 +105,7 @@ Dodane 2026-11-29 (M-8; framing `context/changes/interactive-cards-sudoku/frame.
 - Labirynt nie przekracza wąskich marginesów strony.
 - Istnieje dokładnie jedna prawidłowa ścieżka prowadząca od startu do mety.
 - Na Poziomach 1–5 przy starcie znajduje się wybrana postać, na środku wejścia. Na Poziomie 6 wybrana postać stoi nad narożnym startem, lewą krawędzią równo z lewą krawędzią labiryntu, a pas nad znakiem równa się pasowi pod „Meta”.
-- Na Poziomach 1–5 start jest na środku górnej krawędzi, a napis „Meta” stoi pod wyjściem w losowej kolumnie dolnej krawędzi, co najmniej 2 kolumny od środka (decyzja 2026-10-30, GitHub 114). Poziom 6 ma start i metę w narożnikach.
+- Na Poziomach 1–5 start jest na środku górnej krawędzi, a napis „Meta” stoi pod wyjściem w losowej kolumnie dolnej krawędzi, co najmniej 2 kolumny od środka (decyzja 2026-10-30, GitHub 114). Poziom 6 ma start i metę w narożnikach. Napis startu albo mety, któremu na środku kolumny zostałoby do marginesu mniej niż 3 mm, stoi równo z zewnętrzną krawędzią labiryntu (decyzja 2026-12-24, GitHub 700).
 - Każdy poziom ma inną szerokość alejki. Karta jest najlepszą z kilku wylosowanych według liczby głębokich odnóg przy drodze i drogi, która nie trzyma się środka kartki.
 
 ### US-02: Rodzic wskazuje własny obrazek, który zostaje w przeglądarce i staje przy starcie
@@ -1631,7 +1631,7 @@ Zasady:
 
 ### Postać na kartach
 
-Na labiryncie postać stoi przy starcie. Na pozostałych kartach stoi przy zdaniu polecenia nad zadaniem, a polecenie jest w jej dymku. Postać to ten sam kolorowy obrazek z katalogu albo własny obrazek rodzica i drukuje się zawsze w kolorze. Przy wyborze „Brak” zostaje samo polecenie. Postać nie wpływa na zadanie, odpowiedź ani poziom; obiekty w symetrii, nonogramie i dyktandzie dalej pochodzą z katalogu szablonów.
+Na labiryncie postać stoi przy starcie. Na pozostałych kartach stoi przy zdaniu polecenia nad zadaniem, a polecenie jest w jej dymku. Postać to ten sam kolorowy obrazek z katalogu albo własny obrazek rodzica i drukuje się zawsze w kolorze. Przy wyborze „Brak” zostaje samo polecenie. Tekst w dymku ma 6,2 mm, po jednym zdaniu w linii. Jedno zdanie szersze niż dymek łamie się na dwie linie; przy dwóch zdaniach za szeroka linia dostaje mniejszą czcionkę, z zapasem co najmniej 3 mm (decyzja 2026-12-24, GitHub 700). Postać nie wpływa na zadanie, odpowiedź ani poziom; obiekty w symetrii, nonogramie i dyktandzie dalej pochodzą z katalogu szablonów.
 
 Postać jako treść zadania (np. połowa sylwetki w symetrii, obrazek odkrywany w nonogramie albo dyktandzie) wymaga obrysów postaci na kratce i zostaje poza zakresem (Po MVP).
 
@@ -1695,7 +1695,7 @@ Aplikacja ma wersję polską i angielską (brytyjską, `en-GB`). Polski jest ję
 - Polski alias: adres bez prefiksu (`/`, `/maze`, stare linki, także `/labirynt`, który przenosi na `/maze`) pokazuje polską stronę z canonical na `/pl/…`, bez przekierowania. Stare polskie ścieżki z prefiksem (`/pl/labirynt`, `/en/labirynt`) dają 404.
 - Wybór języka: język wynika z adresu. Rodzic zmienia go przełącznikiem obok rogu profilu (na stronie „Jak to działa” w tym samym miejscu): jeden przycisk 44 px z kodem drugiego języka („EN” na polskiej stronie, „PL” na angielskiej), z nazwą dostępną w tamtym języku i ukryty w druku. Przełącznik przenosi na tę samą stronę w drugim języku i zapamiętuje wybór na urządzeniu. Wybór nie idzie na serwer i nie ma ciasteczka. Zapisuje go tylko przełącznik; sama wizyta pod `/en/…` go nie zmienia, a języka przeglądarki aplikacja nie sprawdza. Gdy urządzenie pamięta inny język niż polski, polski alias od razu przenosi na `/<język>/…` z tą samą ścieżką. Linki w aplikacji prowadzą do adresów w języku strony.
 - Język w przygotowaniu działa lokalnie, w testach i na stagingu. Na produkcji jego adresy dają 404, przełącznik go nie pokazuje, a `hreflang` go nie wymienia. Może mieć część tekstów po polsku. Dziś w przygotowaniu jest angielski.
-- Teksty interfejsu są w słowniku każdego języka. Dziś przez słownik idzie wycinek: stopka, „Wszystkie karty”, nazwa głośnika i przełącznik; pozostałe teksty, także kartki A4, przechodzą do słownika od S-72. Brak tekstu albo formy liczby mnogiej w którymś języku zatrzymuje wdrożenie (test kompletności).
+- Teksty interfejsu i kartek A4 są w słowniku każdego języka: na `/en/…` polecenie, napisy na kartce i miniatury katalogu są po angielsku. Widok gry i zdania głośnika przechodzą do słownika w dalszej części S-72; do tego czasu są po polsku. Brak tekstu albo formy liczby mnogiej w którymś języku zatrzymuje wdrożenie (test kompletności).
 - Postacie i ich nazwy tłumaczy się jak tekst interfejsu (od S-72). Id postaci się nie zmienia, więc profile i zapamiętane ustawienia działają w każdym języku.
 - Dyktando i kodowanie: treść karty (strzałki i cyfry, `3 →`) nie zależy od języka. Tłumaczy się polecenie i opisy poziomów (od S-72).
 - Waluta „Kto ma więcej” (od S-72): domyślna waluta zależy od języka: polski złote, angielski funty, niemiecki, hiszpański, portugalski i francuski euro. Waluta zapisana w profilu albo w ostatnich parametrach zawsze wygrywa. Funty wchodzą do walut karty z angielską wersją kart.

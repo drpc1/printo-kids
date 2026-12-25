@@ -1,7 +1,10 @@
 import assert from "node:assert/strict";
 import { describe, test } from "node:test";
+import { LANGUAGES, type LanguageId } from "../../i18n/languages.ts";
+import { t } from "../../i18n/t.ts";
 import { LEVELS, levelById, type Level } from "../maze/levels.ts";
-import { layoutSheet, type SheetLayout } from "./layout.ts";
+import { layoutSheet, type SheetAnchor, type SheetLayout } from "./layout.ts";
+import { estimatedTextWidth } from "./speech.ts";
 
 const PAGE_WIDTH = 210;
 const PAGE_HEIGHT = 297;
@@ -109,12 +112,12 @@ void describe("layoutSheet", () => {
     assert.equal(mark.height, MARK_SIZE);
     assert.equal(mark.x, sheet.maze.x);
     assert.equal(mark.y + mark.height, sheet.maze.y);
-    assert.equal(sheet.meta.text, "Meta");
-    assert.equal(sheet.meta.x, columnCenter(sheet, level.columns, 28));
+    // The finish is in the last column, where a centred "Meta" would touch the margin: it ends at the outer wall.
+    assert.deepEqual([sheet.meta.text, sheet.meta.x, sheet.meta.textAnchor], ["Meta", PAGE_WIDTH - INSET, "end"]);
     assert.ok(Math.abs(mark.y - bandBelowMeta) <= 0.01, `${mark.y} vs ${bandBelowMeta}`);
   });
 
-  void test("nastolatek without a character shows Start on column 0 at the same height", () => {
+  void test("nastolatek without a character shows Start from the left wall at the same height", () => {
     const level = levelById("nastolatek");
     const withMark = layoutForLevel(level, true);
     const sheet = layoutForLevel(level, false);
@@ -122,10 +125,8 @@ void describe("layoutSheet", () => {
 
     assert.equal(sheet.mark, null);
     assert.ok(start);
-    assert.equal(start.text, "Start");
-    assert.equal(start.x, columnCenter(sheet, level.columns, 0));
-    assert.equal(sheet.meta.text, "Meta");
-    assert.equal(sheet.meta.x, columnCenter(sheet, level.columns, 28));
+    assert.deepEqual([start.text, start.x, start.textAnchor], ["Start", INSET, "start"]);
+    assert.deepEqual([sheet.meta.text, sheet.meta.x, sheet.meta.textAnchor], ["Meta", PAGE_WIDTH - INSET, "end"]);
     assert.equal(sheet.maze.y, withMark.maze.y);
     assert.equal(sheet.meta.y, withMark.meta.y);
   });
@@ -184,16 +185,32 @@ void describe("layoutSheet", () => {
     }
   });
 
-  void test("Meta stays inside the page margins in every exit column of every level", () => {
-    for (const level of LEVELS) {
-      for (const exitColumn of level.exitColumns) {
-        const sheet = layoutForLevel(level, level.showCharacter, level.showCharacter, exitColumn);
-        const halfWord = (4 * 0.6 * LABEL_HEIGHT) / 2;
-
-        assert.ok(sheet.meta.x - halfWord >= 0, `${level.id} column ${exitColumn}`);
-        assert.ok(sheet.meta.x + halfWord <= PAGE_WIDTH, `${level.id} column ${exitColumn}`);
+  for (const { id: language } of LANGUAGES) {
+    void test(`${language}: the captions stay inside the 10 mm margins in every exit column of every level`, () => {
+      for (const level of LEVELS) {
+        for (const exitColumn of level.exitColumns) {
+          const sheet = layoutForLevel(level, false, level.showCharacter, exitColumn, language);
+          assert.ok(sheet.start, level.id);
+          assert.equal(sheet.start.text, t(language, "sheet.label.start"));
+          assert.equal(sheet.meta.text, t(language, "sheet.label.finish"));
+          for (const label of [sheet.start, sheet.meta]) {
+            const [left, right] = labelExtent(label);
+            const where = `${level.id} column ${exitColumn} "${label.text}": ${left.toFixed(1)}-${right.toFixed(1)}`;
+            assert.ok(left >= INSET && right <= PAGE_WIDTH - INSET, where);
+          }
+        }
       }
-    }
+    });
+  }
+
+  void test("a caption with less than 3 mm to the margin stands flush with the outer wall, the others are centred", () => {
+    const wall = PAGE_WIDTH - INSET;
+    // 13 columns of 14.6 mm: "Meta" is 14.6 mm wide, so in the last column it would touch the margin.
+    const last = layoutFor(false, COLUMNS - 1).meta;
+    assert.deepEqual([last.x, last.textAnchor], [wall, "end"]);
+    const first = layoutFor(false, 0).meta;
+    assert.deepEqual([first.x, first.textAnchor], [INSET, "start"]);
+    assert.equal(layoutFor(false, 1).meta.textAnchor, "middle");
   });
 
   void test("younger levels draw the exit away from the entrance column, and Meta follows the exit column", () => {
@@ -207,13 +224,26 @@ void describe("layoutSheet", () => {
         const sheet = layoutForLevel(level, level.showCharacter, level.showCharacter, exitColumn);
 
         assert.ok(Math.abs(exitColumn - level.entrance.col) >= 2, `${level.id} column ${exitColumn}`);
-        assert.equal(sheet.meta.x, columnCenter(sheet, level.columns, exitColumn), `${level.id} column ${exitColumn}`);
+        const center = columnCenter(sheet, level.columns, exitColumn);
+        const [left, right] = labelExtent(sheet.meta);
+        // Centred on the column, or flush with the outer wall and still over it.
+        assert.ok(
+          sheet.meta.textAnchor === "middle" ? sheet.meta.x === center : left < center && center < right,
+          `${level.id} column ${exitColumn}`,
+        );
       }
     }
   });
 });
 
-function layoutFor(characterSelected: boolean): SheetLayout {
+/** The left and right end of a caption, by the same estimate the layout uses. */
+function labelExtent(label: SheetAnchor): [number, number] {
+  const width = estimatedTextWidth(label.text, LABEL_HEIGHT);
+  const left = label.x - { start: 0, middle: width / 2, end: width }[label.textAnchor];
+  return [left, left + width];
+}
+
+function layoutFor(characterSelected: boolean, exitColumn: number = ENTRANCE_COLUMN): SheetLayout {
   return layoutSheet({
     pageWidth: PAGE_WIDTH,
     pageHeight: PAGE_HEIGHT,
@@ -221,11 +251,13 @@ function layoutFor(characterSelected: boolean): SheetLayout {
     columns: COLUMNS,
     rows: ROWS,
     entranceColumn: ENTRANCE_COLUMN,
-    exitColumn: ENTRANCE_COLUMN,
+    exitColumn,
     markSize: MARK_SIZE,
     characterSelected,
     levelShowsCharacter: true,
     labelHeight: LABEL_HEIGHT,
+    startText: "Start",
+    finishText: "Meta",
   });
 }
 
@@ -239,6 +271,7 @@ function layoutForLevel(
   characterSelected: boolean,
   levelShowsCharacter: boolean = level.showCharacter,
   exitColumn: number = level.exitColumns[0],
+  language: LanguageId = "pl",
 ): SheetLayout {
   return layoutSheet({
     pageWidth: PAGE_WIDTH,
@@ -252,6 +285,8 @@ function layoutForLevel(
     characterSelected,
     levelShowsCharacter,
     labelHeight: LABEL_HEIGHT,
+    startText: t(language, "sheet.label.start"),
+    finishText: t(language, "sheet.label.finish"),
   });
 }
 

@@ -56,7 +56,7 @@ export function partOfDay(hour: number): PartOfDay {
   for (const part of PARTS_OF_DAY) {
     const inside =
       part.first <= part.last ? hour >= part.first && hour <= part.last : hour >= part.first || hour <= part.last;
-    if (inside) return part.name;
+    if (inside) return part.id;
   }
   throw new Error(`No part of the day for hour ${hour}`);
 }

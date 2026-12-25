@@ -16,7 +16,7 @@ export const MATH_CROSSWORD_SHEET = {
   /** Font size of the instruction when no character stands in the band. */
   plainInstructionSize: 7,
   /** The one instruction of the card, two short sentences. */
-  instruction: "Uzupełnij krzyżówkę. Działania czytaj w prawo i w dół.",
+  instructionKey: "sheet.krzyzowka.instruction",
   /** Line width of a cell frame. */
   cellStroke: 0.45,
   /** Font size of a one- or two-character text as a share of the cell side. */

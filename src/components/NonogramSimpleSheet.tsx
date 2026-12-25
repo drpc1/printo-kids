@@ -34,7 +34,7 @@ export function NonogramSimpleSheet({
 }) {
   const language = useLanguage();
   const chips = NONOGRAM_SIMPLE_SHEET;
-  const plain = layoutPlainInstruction(nonogramPlainInstruction(chips.instructionText));
+  const plain = layoutPlainInstruction(nonogramPlainInstruction(language, chips.instructionKey));
   const instructionHeight = instructionBoxHeight(characterSrc !== null, plain.height);
   const sheet = layoutSimpleNonogramSheet({
     pageWidth: NONOGRAM_SHEET.pageWidth,
@@ -76,7 +76,7 @@ export function NonogramSimpleSheet({
           top={sheet.instruction.y - instructionHeight / 2}
           characterId={characterId}
           characterSrc={characterSrc}
-          text={chips.instructionText}
+          text={t(language, chips.instructionKey)}
         />
       ) : (
         <PlainInstruction layout={plain} centerX={sheet.instruction.x} top={sheet.instruction.y - plain.height / 2} />

@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
 import { describe, test } from "node:test";
-import { SPEECH_BAND } from "../sheet/speech.ts";
+import { LANGUAGES } from "../../i18n/languages.ts";
+import { t } from "../../i18n/t.ts";
+import { SPEECH_BAND, instructionLines } from "../sheet/speech.ts";
 import { layoutSudokuSheet, sudokuDigitBaselineY, type SudokuSheetInput } from "./layout.ts";
 import { SUDOKU_SHEET } from "./sheet.ts";
 
@@ -15,7 +17,7 @@ const FOUR: SudokuSheetInput = {
   blockRows: 2,
   blockColumns: 2,
   cellSize: SUDOKU_SHEET.cellSize[4],
-  instructionLineCount: SUDOKU_SHEET.instructionLines.length,
+  instructionLineCount: instructionLines(t("pl", SUDOKU_SHEET.instructionKey)).length,
   instructionSize: SUDOKU_SHEET.instructionSize,
   instructionLineGap: SUDOKU_SHEET.instructionLineGap,
   instructionGap: SUDOKU_SHEET.instructionGap,
@@ -111,19 +113,16 @@ void describe("layoutSudokuSheet", () => {
     assert.throws(() => layoutSudokuSheet({ ...FOUR, cellSize: 44, instructionGap: 100 }), /does not fit/);
   });
 
-  void test("the longest instruction line fits the width inside the margin", () => {
-    const longest = Math.max(...SUDOKU_SHEET.instructionLines.map((line) => line.length));
-    const width = longest * CHARACTER_WIDTH * SUDOKU_SHEET.instructionSize;
+  for (const { id: language } of LANGUAGES) {
+    void test(`${language}: the instruction is two lines and the longer one fits the width inside the margin`, () => {
+      const lines = instructionLines(t(language, SUDOKU_SHEET.instructionKey));
+      const longest = Math.max(...lines.map((line) => line.length));
+      const width = longest * CHARACTER_WIDTH * SUDOKU_SHEET.instructionSize;
 
-    assert.ok(width <= SUDOKU_SHEET.pageWidth - SUDOKU_SHEET.inset * 2, `estimated ${width} mm`);
-  });
-
-  void test("the instruction lines read as the full sentence", () => {
-    assert.equal(
-      SUDOKU_SHEET.instructionLines.join(" "),
-      "Uzupełnij puste pola. Nic się nie powtarza w rzędzie, kolumnie i bloku.",
-    );
-  });
+      assert.equal(lines.length, 2);
+      assert.ok(width <= SUDOKU_SHEET.pageWidth - SUDOKU_SHEET.inset * 2, `estimated ${width} mm`);
+    });
+  }
 });
 
 void describe("layoutSudokuSheet with the speech band", () => {

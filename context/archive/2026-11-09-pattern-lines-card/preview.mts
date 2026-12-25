@@ -7,6 +7,7 @@
 import { writeFileSync } from "node:fs";
 import { dirname } from "node:path";
 import { fileURLToPath } from "node:url";
+import { t } from "../../../src/i18n/t.ts";
 import { levelLabel } from "../../../src/lib/level-text.ts";
 import { generatePatternLinesCard } from "../../../src/lib/pattern-lines/generate.ts";
 import { layoutPatternLinesSheet } from "../../../src/lib/pattern-lines/layout.ts";
@@ -47,7 +48,7 @@ function card(level: PatternLinesLevel, seed: number, lines: boolean): string {
   out.push(`<svg xmlns="http://www.w3.org/2000/svg" width="210mm" height="297mm" viewBox="0 0 210 297">`);
   out.push(`<rect width="210" height="297" fill="#fff"/>`);
   out.push(
-    `<text x="105" y="${f(SHEET.inset + SHEET.plainInstructionSize * 0.8)}" text-anchor="middle" ${FONT} font-size="${SHEET.plainInstructionSize}" fill="#000">${level.instruction}</text>`,
+    `<text x="105" y="${f(SHEET.inset + SHEET.plainInstructionSize * 0.8)}" text-anchor="middle" ${FONT} font-size="${SHEET.plainInstructionSize}" fill="#000">${t("pl", level.instructionKey)}</text>`,
   );
   generated.rows.forEach((row, i) => {
     const geometry = rowGeometry(row, level, lines);

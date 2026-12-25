@@ -11,7 +11,7 @@ export const DICTATION_SHEET = {
   inset: 10,
   instructionSize: 7,
   instructionGap: 6,
-  instructionText: "Rysuj po liniach kratki według strzałek. Zacznij od kropki.",
+  instructionKey: "sheet.dyktando.instruction",
   /** Space between the last command row and the grid. */
   listGap: 6,
   /** Font size of the small grey number in the top-left corner of a command box. */

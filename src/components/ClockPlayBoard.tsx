@@ -1,7 +1,10 @@
 import { useMemo, type MouseEvent } from "react";
 import { CentredText, ClockDialFace } from "@/components/ClockDialFace";
+import { useLanguage } from "@/hooks/useLanguage";
+import type { LanguageId } from "@/i18n/languages";
+import { t } from "@/i18n/t";
 import { clockAnswerOf, clockKey, formatClockTime, partOfDay, type ClockCard } from "@/lib/clock/card";
-import { clockLevelById } from "@/lib/clock/levels";
+import { clockLevelById, partOfDayKey } from "@/lib/clock/levels";
 import { linkedDial, type ClockDot, type ClockPlayState, type ClockSide } from "@/lib/clock/play";
 import { CLOCK_SHEET } from "@/lib/clock/sheet";
 import { nearestLinkedFrom, type LineHitGeometry, type LineHitPoint } from "@/lib/connect-play/line-hit";
@@ -85,7 +88,7 @@ function fieldBox(side: ClockSide, row: number): { x: number; y: number; width: 
  * card's order, with the part of the day under a dial when the card has "24 h". Drawn once per card, so a tap never
  * redraws a face.
  */
-function BoardFaces({ card }: { card: ClockCard }) {
+function BoardFaces({ card, language }: { card: ClockCard; language: LanguageId }) {
   const minuteTicks = clockLevelById(card.level).minuteTicks;
   const scale = DIAL_RADIUS / FACE_RADIUS;
   return (
@@ -101,7 +104,7 @@ function BoardFaces({ card }: { card: ClockCard }) {
             {card.h24 ? (
               <g data-part-of-day>
                 <CentredText x={DIAL_RADIUS} y={cy + DIAL_RADIUS + PART_OF_DAY_TEXT * 0.7} size={PART_OF_DAY_TEXT}>
-                  {partOfDay(time.h)}
+                  {t(language, partOfDayKey(partOfDay(time.h)))}
                 </CentredText>
               </g>
             ) : null}
@@ -143,11 +146,12 @@ export function ClockPlayBoard({
   state: ClockPlayState;
   onTap: (dot: ClockDot) => void;
 }) {
+  const language = useLanguage();
   const count = card.times.length;
   const height = count * ROW;
   const answer = clockAnswerOf(card);
   const wrong = new Set(state.wrong);
-  const faces = useMemo(() => <BoardFaces card={card} />, [card]);
+  const faces = useMemo(() => <BoardFaces card={card} language={language} />, [card, language]);
   const rows = Array.from({ length: count }, (_, row) => row);
   const sides: readonly ClockSide[] = ["dial", "digital"];
 

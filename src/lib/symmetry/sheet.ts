@@ -8,7 +8,7 @@ export const SYMMETRY_SHEET = {
   inset: 10,
   instructionSize: 7,
   instructionGap: 6,
-  instructionText: "Dorysuj drugą połowę tak, jak w lustrze.",
+  instructionKey: "sheet.symetria.instruction",
   gridStroke: 0.3,
   frameStroke: 0.65,
   axisStroke: 1.4,

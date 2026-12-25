@@ -1,20 +1,12 @@
 import { characterContentLeft, characterContentRight } from "@/lib/sheet/character";
-import { instructionLines, layoutSpeechBand, SPEECH_BAND, type SpeechBandLayout } from "@/lib/sheet/speech";
+import { layoutSpeechBand, SPEECH_BAND, type SpeechBandLayout } from "@/lib/sheet/speech";
 
 /**
  * The top of a card where the character stands and says the instruction. It is SVG for the card's own page: the
  * character is a colored image, the bubble is an outline with a tail pointing at the character, and the text sits
  * in it line by line. The colors are the screen tokens, so the sheet stays black and white apart from the character.
  */
-export function SpeechBand({
-  layout,
-  characterSrc,
-  lines,
-}: {
-  layout: SpeechBandLayout;
-  characterSrc: string;
-  lines: readonly string[];
-}) {
+export function SpeechBand({ layout, characterSrc }: { layout: SpeechBandLayout; characterSrc: string }) {
   const { character, bubble, tail, text } = layout;
   const tailPath = `M ${tail.baseX} ${tail.baseTopY} L ${tail.tipX} ${tail.tipY} L ${tail.baseX} ${tail.baseBottomY}`;
 
@@ -47,18 +39,18 @@ export function SpeechBand({
         stroke="var(--card)"
         strokeWidth={SPEECH_BAND.bubbleStroke * 2.5}
       />
-      {lines.map((line, index) => (
+      {text.lines.map((line) => (
         <text
-          key={line}
+          key={line.text}
           x={text.x}
-          y={text.ys[index]}
+          y={line.y}
           fill="var(--foreground)"
           fontFamily="ui-sans-serif, system-ui, sans-serif"
-          fontSize={text.size}
+          fontSize={line.size}
           textAnchor="middle"
           dominantBaseline="middle"
         >
-          {line}
+          {line.text}
         </text>
       ))}
     </g>
@@ -66,8 +58,8 @@ export function SpeechBand({
 }
 
 /**
- * The instruction of a card with a character: the band laid out for the character's file and the instruction's
- * sentences. The card's own layout has already made room for it (`instructionBoxHeight`) and says where its top is.
+ * The instruction of a card with a character: the band laid out for the character's file and the instruction. The
+ * card's own layout has already made room for it (`instructionBoxHeight`) and says where its top is.
  */
 export function CharacterInstruction({
   pageWidth,
@@ -84,14 +76,13 @@ export function CharacterInstruction({
   characterSrc: string;
   text: string;
 }) {
-  const lines = instructionLines(text);
   const layout = layoutSpeechBand({
     pageWidth,
     inset,
     top,
-    lines,
+    text,
     contentLeft: characterContentLeft(characterId),
     contentRight: characterContentRight(characterId),
   });
-  return <SpeechBand layout={layout} characterSrc={characterSrc} lines={lines} />;
+  return <SpeechBand layout={layout} characterSrc={characterSrc} />;
 }

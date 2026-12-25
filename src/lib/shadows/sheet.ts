@@ -15,7 +15,7 @@ export const SHADOWS_SHEET = {
   bandGap: 8,
   /** Font size of the plain instruction when no character stands in the band (one line). */
   plainInstructionSize: 6.5,
-  instruction: "Połącz każdy obrazek z jego cieniem.",
+  instructionKey: "sheet.cienie.instruction",
   /** Space between the page margin and a picture field, on both sides. */
   columnInset: 8,
   /** Vertical space a row keeps free around its pictures. */

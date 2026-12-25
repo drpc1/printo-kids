@@ -180,7 +180,7 @@ function OddOneOutSheet({
   });
   const smallScale = oddOneOutLevelById(card.levelId).smallRatio;
   // The band keeps its height without a character; the plain lines stand centred in it.
-  const plain = layoutPlainInstruction(oddOneOutPlainInstruction());
+  const plain = layoutPlainInstruction(oddOneOutPlainInstruction(language));
 
   return (
     <svg
@@ -201,7 +201,7 @@ function OddOneOutSheet({
           top={sheet.band.y}
           characterId={characterId}
           characterSrc={characterSrc}
-          text={ODD_ONE_OUT_SHEET.instructionText}
+          text={t(language, ODD_ONE_OUT_SHEET.instructionKey)}
         />
       ) : (
         <PlainInstruction

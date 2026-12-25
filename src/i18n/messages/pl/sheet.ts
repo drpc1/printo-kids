@@ -3,8 +3,8 @@ import type { Dictionary } from "../../message.ts";
 // Printed on the A4 sheet: the instruction of every card, level and mode, and the captions in its drawing. The speaker of
 // the game view may read an instruction too; a sentence that is only spoken has the prefix `speech.` instead.
 // Keys use the ids of cards, levels and modes. One line of the speech bubble is one sentence (`instructionLines`), so a
-// full stop decides where a text breaks. Whether a text fits is checked by scripts/print-fit-report.mjs (S-72, phase 3);
-// the sheets still draw their own constants and read these keys from phase 4 on.
+// full stop decides where a text breaks. Whether a text fits, in every language, the bubble of every character and the
+// margins is checked by src/lib/sheet/speech.test.ts and src/lib/plain-instruction-cards.test.ts.
 export const sheet = {
   // Captions of the start and the finish: Labirynt, Labirynt liczbowy, and the start circle of Kodowanie.
   "sheet.label.start": "Start",

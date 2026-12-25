@@ -1,7 +1,10 @@
 import assert from "node:assert/strict";
 import { describe, test } from "node:test";
-import { CHARACTER_CHOICES, characterContentLeft, characterContentRight } from "./character.ts";
+import { LANGUAGES } from "../../i18n/languages.ts";
+import { allInstructions } from "./card-instructions.ts";
+import { CHARACTER_CHOICES, characterContentLeft, characterContentRight, OWN_IMAGE_ID } from "./character.ts";
 import {
+  bubbleLines,
   estimatedTextWidth,
   fitCellSize,
   instructionBoxHeight,
@@ -9,25 +12,23 @@ import {
   layoutSpeechBand,
   SPEECH_BAND,
 } from "./speech.ts";
-import { DICTATION_SHEET } from "../dictation/sheet.ts";
-import { NONOGRAM_SHEET } from "../nonogram/sheet.ts";
-import { SEQUENCE_SHEET } from "../sequence/sheet.ts";
-import { SUDOKU_SHEET } from "../sudoku/sheet.ts";
-import { SYMMETRY_SHEET } from "../symmetry/sheet.ts";
 
 const PAGE_WIDTH = 210;
 const INSET = 10;
 const INNER_HEIGHT = 297 - INSET * 2;
 
-const INSTRUCTIONS = [
-  SYMMETRY_SHEET.instructionText,
-  SEQUENCE_SHEET.instructionText,
-  SUDOKU_SHEET.instructionLines.join(" "),
-  NONOGRAM_SHEET.instructionText,
-  DICTATION_SHEET.instructionText,
+/** Every character with its empty margins, and the parent's own image, which has none: the narrowest bubble. */
+const CHARACTERS = [
+  ...CHARACTER_CHOICES.filter((row) => row.src !== null).map((row) => ({
+    id: row.id,
+    contentLeft: characterContentLeft(row.id),
+    contentRight: characterContentRight(row.id),
+  })),
+  { id: OWN_IMAGE_ID as string, contentLeft: 0, contentRight: 0 },
 ];
 
-const characters = CHARACTER_CHOICES.filter((row) => row.src !== null);
+/** Room for a line in the bubble of the own image, in mm. */
+const OWN_IMAGE_ROOM = 152;
 
 void describe("instruction lines", () => {
   void test("one line per sentence", () => {
@@ -48,59 +49,65 @@ void describe("speech band", () => {
     assert.equal(instructionBoxHeight(false, 7), 7);
   });
 
-  void test("the character and the bubble stay inside the margins for every character and instruction", () => {
-    for (const row of characters) {
-      for (const text of INSTRUCTIONS) {
-        const layout = layoutSpeechBand({
-          pageWidth: PAGE_WIDTH,
-          inset: INSET,
-          top: INSET,
-          lines: instructionLines(text),
-          contentLeft: characterContentLeft(row.id),
-          contentRight: characterContentRight(row.id),
-        });
-        const drawnLeft = layout.character.x + characterContentLeft(row.id) * layout.character.width;
-        assert.ok(Math.abs(drawnLeft - INSET) < 1e-9, `${row.id} starts on the margin`);
-        assert.equal(layout.character.y, INSET);
-        assert.ok(layout.bubble.x + layout.bubble.width <= PAGE_WIDTH - INSET + 1e-9, `${row.id} bubble right edge`);
-        assert.ok(
-          layout.bubble.y >= INSET && layout.bubble.y + layout.bubble.height <= INSET + 26,
-          `${row.id} bubble height`,
-        );
-        const drawnRight = layout.character.x + layout.character.width * (1 - characterContentRight(row.id));
-        assert.ok(layout.bubble.x > drawnRight, `${row.id} bubble starts after the drawing`);
-      }
+  void test("the character and the bubble stay inside the margins for every character", () => {
+    for (const { id, contentLeft, contentRight } of CHARACTERS) {
+      const layout = layoutSpeechBand({
+        pageWidth: PAGE_WIDTH,
+        inset: INSET,
+        top: INSET,
+        text: "A.",
+        contentLeft,
+        contentRight,
+      });
+      const drawnLeft = layout.character.x + contentLeft * layout.character.width;
+      assert.ok(Math.abs(drawnLeft - INSET) < 1e-9, `${id} starts on the margin`);
+      assert.equal(layout.character.y, INSET);
+      assert.ok(layout.bubble.x + layout.bubble.width <= PAGE_WIDTH - INSET + 1e-9, `${id} bubble right edge`);
+      assert.ok(
+        layout.bubble.y >= INSET && layout.bubble.y + layout.bubble.height <= INSET + 26,
+        `${id} bubble height`,
+      );
+      const drawnRight = layout.character.x + layout.character.width * (1 - contentRight);
+      assert.ok(layout.bubble.x > drawnRight, `${id} bubble starts after the drawing`);
     }
   });
 
-  void test("the longest line of every card fits the bubble of every character", () => {
-    for (const row of characters) {
-      for (const text of INSTRUCTIONS) {
-        const lines = instructionLines(text);
-        const layout = layoutSpeechBand({
-          pageWidth: PAGE_WIDTH,
-          inset: INSET,
-          top: INSET,
-          lines,
-          contentLeft: characterContentLeft(row.id),
-          contentRight: characterContentRight(row.id),
-        });
-        for (const line of lines) {
-          assert.ok(
-            estimatedTextWidth(line, layout.text.size) <= layout.text.maxWidth,
-            `${row.id}: "${line}" is wider than the bubble`,
-          );
+  for (const { id: language } of LANGUAGES) {
+    for (const { card, variant, text } of allInstructions(language)) {
+      const name = [language, card, variant].filter((part) => part !== null).join(" ");
+      void test(`${name}: the instruction fits the bubble of every character and the own image`, () => {
+        for (const { id, contentLeft, contentRight } of CHARACTERS) {
+          const { lines, maxWidth } = layoutSpeechBand({
+            pageWidth: PAGE_WIDTH,
+            inset: INSET,
+            top: INSET,
+            text,
+            contentLeft,
+            contentRight,
+          }).text;
+          const where = `${name} ${id}`;
+          assert.equal(lines.map((line) => line.text).join(" "), text, `${where}: no word is lost`);
+          assert.ok(lines.length <= 2, `${where}: ${lines.length} lines`);
+          for (const line of lines) {
+            const room = maxWidth - estimatedTextWidth(line.text, line.size);
+            assert.ok(room >= 0, `${where}: "${line.text}" is ${(-room).toFixed(1)} mm too wide`);
+            // A line that had to shrink keeps 3 mm, and stays readable for a parent holding the page.
+            if (line.size !== SPEECH_BAND.textSize) {
+              assert.ok(room >= SPEECH_BAND.shrunkReserve - 1e-9, `${where}: only ${room.toFixed(1)} mm spare`);
+              assert.ok(line.size >= 5.5, `${where}: ${line.size} mm is too small`);
+            }
+          }
         }
-      }
+      });
     }
-  });
+  }
 
   void test("the tail points at the character from the bubble's left edge", () => {
     const layout = layoutSpeechBand({
       pageWidth: PAGE_WIDTH,
       inset: INSET,
       top: INSET,
-      lines: ["Jedno zdanie."],
+      text: "Jedno zdanie.",
       contentLeft: 0.2,
       contentRight: 0.2,
     });
@@ -111,14 +118,16 @@ void describe("speech band", () => {
     );
   });
 
-  void test("one sentence is one larger line and two sentences are two smaller lines around the center", () => {
+  void test("one sentence is one line on the center and two sentences are two lines of the same size around it", () => {
     const base = { pageWidth: PAGE_WIDTH, inset: INSET, top: INSET, contentLeft: 0, contentRight: 0 };
-    const one = layoutSpeechBand({ ...base, lines: ["A."] });
-    const two = layoutSpeechBand({ ...base, lines: ["A.", "B."] });
-    assert.equal(one.text.size, SPEECH_BAND.singleLineSize);
-    assert.equal(two.text.size, SPEECH_BAND.multiLineSize);
-    assert.equal(one.text.ys[0], INSET + 13);
-    assert.ok(Math.abs(((two.text.ys[0] ?? 0) + (two.text.ys[1] ?? 0)) / 2 - (INSET + 13)) < 1e-9);
+    const one = layoutSpeechBand({ ...base, text: "A." }).text.lines;
+    const two = layoutSpeechBand({ ...base, text: "A. B." }).text.lines;
+    assert.deepEqual(one, [{ text: "A.", size: 6.2, y: INSET + 13 }]);
+    assert.deepEqual(
+      two.map((line) => line.size),
+      [6.2, 6.2],
+    );
+    assert.ok(Math.abs((two[0].y + two[1].y) / 2 - (INSET + 13)) < 1e-9);
   });
 
   void test("an own image without margins starts its bubble after the whole 26 mm box", () => {
@@ -126,12 +135,52 @@ void describe("speech band", () => {
       pageWidth: PAGE_WIDTH,
       inset: INSET,
       top: INSET,
-      lines: ["A."],
+      text: "A.",
       contentLeft: 0,
       contentRight: 0,
     });
     assert.equal(layout.character.x, INSET);
     assert.equal(layout.bubble.x, INSET + 26 + SPEECH_BAND.tailLength);
+  });
+});
+
+void describe("bubble lines (decision 2026-12-24)", () => {
+  void test("a sentence that fits keeps 6.2 mm on one line, however little room is left", () => {
+    // 47 letters are 151.5 mm.
+    const sentence = `${"a".repeat(46)}.`;
+    assert.deepEqual(bubbleLines(sentence, OWN_IMAGE_ROOM), [{ text: sentence, size: 6.2 }]);
+  });
+
+  void test("one sentence that is too wide breaks into two lines after a clause, not inside a row of numbers", () => {
+    assert.deepEqual(bubbleLines("Follow the numbers 1, 2, 3… from start to finish.", OWN_IMAGE_ROOM), [
+      { text: "Follow the numbers 1, 2, 3…", size: 6.2 },
+      { text: "from start to finish.", size: 6.2 },
+    ]);
+  });
+
+  void test("without a clause to break after, the two lines are as even as the words allow", () => {
+    assert.deepEqual(
+      bubbleLines("aaaaaaaaa bbbbbbbbb ccccccccc ddddddddd eeeeeeeee fffffffff.", OWN_IMAGE_ROOM).map(
+        ({ text }) => text,
+      ),
+      ["aaaaaaaaa bbbbbbbbb ccccccccc", "ddddddddd eeeeeeeee fffffffff."],
+    );
+  });
+
+  void test("with two sentences only the line that is too wide shrinks, to the largest 0.1 mm step with 3 mm spare", () => {
+    assert.deepEqual(
+      bubbleLines("Use arrows to show the shortest way to the finish. One arrow is one step.", OWN_IMAGE_ROOM),
+      [
+        { text: "Use arrows to show the shortest way to the finish.", size: 5.7 },
+        { text: "One arrow is one step.", size: 6.2 },
+      ],
+    );
+  });
+
+  void test("one word wider than the bubble cannot break, so it shrinks", () => {
+    const [line, ...rest] = bubbleLines("a".repeat(60), OWN_IMAGE_ROOM);
+    assert.equal(rest.length, 0);
+    assert.equal(line.size, 4.7);
   });
 });
 
@@ -186,7 +235,7 @@ void describe("the speech band in numbers", () => {
   const input = { pageWidth: 210, inset: 10, top: 20, contentLeft: 0.1, contentRight: 0.1 };
 
   void test("two sentences: every number of the band, worked out by hand for a 26 mm character with 10% margins", () => {
-    const band = layoutSpeechBand({ ...input, lines: ["A.", "B."] });
+    const band = layoutSpeechBand({ ...input, text: "A. B." });
 
     near(band.height, 26, "height");
     near(band.character.x, 7.4, "character x");
@@ -203,27 +252,27 @@ void describe("the speech band in numbers", () => {
     near(band.tail.baseTopY, 29.5, "tail base top");
     near(band.tail.baseBottomY, 36.5, "tail base bottom");
     near(band.text.x, 117.4, "text x");
-    near(band.text.size, 6.2, "text size");
-    near(band.text.ys[0], 29.125, "first line y");
-    near(band.text.ys[1], 36.875, "second line y");
+    near(band.text.lines[0].size, 6.2, "text size");
+    near(band.text.lines[0].y, 29.125, "first line y");
+    near(band.text.lines[1].y, 36.875, "second line y");
     near(band.text.maxWidth, 157.2, "text max width");
   });
 
-  void test("one sentence: the larger size and a single line on the middle of the band", () => {
-    const band = layoutSpeechBand({ ...input, lines: ["A."] });
+  void test("one sentence: the same size and a single line on the middle of the band", () => {
+    const band = layoutSpeechBand({ ...input, text: "A." });
 
-    near(band.text.size, 7.5, "text size");
-    assert.equal(band.text.ys.length, 1);
-    near(band.text.ys[0], 33, "line y");
+    assert.equal(band.text.lines.length, 1);
+    near(band.text.lines[0].size, 6.2, "text size");
+    near(band.text.lines[0].y, 33, "line y");
   });
 
   void test("three sentences are spread evenly around the middle", () => {
-    const band = layoutSpeechBand({ ...input, lines: ["A.", "B.", "C."] });
+    const band = layoutSpeechBand({ ...input, text: "A. B. C." });
     const pitch = 6.2 * 1.25;
 
-    near(band.text.ys[0], 33 - pitch, "first");
-    near(band.text.ys[1], 33, "second");
-    near(band.text.ys[2], 33 + pitch, "third");
+    near(band.text.lines[0].y, 33 - pitch, "first");
+    near(band.text.lines[1].y, 33, "second");
+    near(band.text.lines[2].y, 33 + pitch, "third");
   });
 });
 

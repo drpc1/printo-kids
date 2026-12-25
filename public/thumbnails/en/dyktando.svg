@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 297" width="210" height="297">
+<rect width="210" height="297" fill="#fff"/>
+<rect x="0.25" y="0.25" width="209.5" height="296.5" fill="none" stroke="#d4d4d8" stroke-width="0.5"/>
+<text x="105" y="35.145" fill="#000" font-family="ui-sans-serif, system-ui, sans-serif" font-size="7" text-anchor="middle">Start at the dot.</text>
+<text x="105" y="43.895" fill="#000" font-family="ui-sans-serif, system-ui, sans-serif" font-size="7" text-anchor="middle">Follow the arrows along the grid lines.</text>
+<rect x="10.6" y="51.475" width="16.073" height="10.8" rx="1.2" fill="none" stroke="#000" stroke-width="0.3"/>
+<text x="11.2" y="54.075" fill="#71717a" font-family="ui-sans-serif, system-ui, sans-serif" font-size="2.6">1</text>
+<text x="18.636" y="58.175" fill="#000" font-family="ui-sans-serif, system-ui, sans-serif" font-size="6" font-weight="bold" text-anchor="middle" dominant-baseline="middle">3 →</text>
+<rect x="27.873" y="51.475" width="16.073" height="10.8" rx="1.2" fill="none" stroke="#000" stroke-width="0.3"/>
+<text x="28.473" y="54.075" fill="#71717a" font-family="ui-sans-serif, system-ui, sans-serif" font-size="2.6">2</text>
+<text x="35.909" y="58.175" fill="#000" font-family="ui-sans-serif, system-ui, sans-serif" font-size="6" font-weight="bold" text-anchor="middle" dominant-baseline="middle">1 ↓</text>
+<rect x="45.145" y="51.475" width="16.073" height="10.8" rx="1.2" fill="none" stroke="#000" stroke-width="0.3"/>
+<text x="45.745" y="54.075" fill="#71717a" font-family="ui-sans-serif, system-ui, sans-serif" font-size="2.6">3</text>
+<text x="53.182" y="58.175" fill="#000" font-family="ui-sans-serif, system-ui, sans-serif" font-size="6" font-weight="bold" text-anchor="middle" dominant-baseline="middle">1 →</text>
+<rect x="62.418" y="51.475" width="16.073" height="10.8" rx="1.2" fill="none" stroke="#000" stroke-width="0.3"/>
+<text x="63.018" y="54.075" fill="#71717a" font-family="ui-sans-serif, system-ui, sans-serif" font-size="2.6">4</text>
+<text x="70.455" y="58.175" fill="#000" font-family="ui-sans-serif, system-ui, sans-serif" font-size="6" font-weight="bold" text-anchor="middle" dominant-baseline="middle">1 ↓</text>
+<rect x="79.691" y="51.475" width="16.073" height="10.8" rx="1.2" fill="none" stroke="#000" stroke-width="0.3"/>
+<text x="80.291" y="54.075" fill="#71717a" font-family="ui-sans-serif, system-ui, sans-serif" font-size="2.6">5</text>
+<text x="87.727" y="58.175" fill="#000" font-family="ui-sans-serif, system-ui, sans-serif" font-size="6" font-weight="bold" text-anchor="middle" dominant-baseline="middle">1 →</text>
+<rect x="96.964" y="51.475" width="16.073" height="10.8" rx="1.2" fill="none" stroke="#000" stroke-width="0.3"/>
+<text x="97.564" y="54.075" fill="#71717a" font-family="ui-sans-serif, system-ui, sans-serif" font-size="2.6">6</text>
+<text x="105" y="58.175" fill="#000" font-family="ui-sans-serif, system-ui, sans-serif" font-size="6" font-weight="bold" text-anchor="middle" dominant-baseline="middle">1 ↑</text>
+<rect x="114.236" y="51.475" width="16.073" height="10.8" rx="1.2" fill="none" stroke="#000" stroke-width="0.3"/>
+<text x="114.836" y="54.075" fill="#71717a" font-family="ui-sans-serif, system-ui, sans-serif" font-size="2.6">7</text>
+<text x="122.273" y="58.175" fill="#000" font-family="ui-sans-serif, system-ui, sans-serif" font-size="6" font-weight="bold" text-anchor="middle" dominant-baseline="middle">1 →</text>
+<rect x="131.509" y="51.475" width="16.073" height="10.8" rx="1.2" fill="none" stroke="#000" stroke-width="0.3"/>
+<text x="132.109" y="54.075" fill="#71717a" font-family="ui-sans-serif, system-ui, sans-serif" font-size="2.6">8</text>
+<text x="139.545" y="58.175" fill="#000" font-family="ui-sans-serif, system-ui, sans-serif" font-size="6" font-weight="bold" text-anchor="middle" dominant-baseline="middle">4 ↓</text>
+<rect x="148.782" y="51.475" width="16.073" height="10.8" rx="1.2" fill="none" stroke="#000" stroke-width="0.3"/>
+<text x="149.382" y="54.075" fill="#71717a" font-family="ui-sans-serif, system-ui, sans-serif" font-size="2.6">9</text>
+<text x="156.818" y="58.175" fill="#000" font-family="ui-sans-serif, system-ui, sans-serif" font-size="6" font-weight="bold" text-anchor="middle" dominant-baseline="middle">1 ←</text>
+<rect x="166.055" y="51.475" width="16.073" height="10.8" rx="1.2" fill="none" stroke="#000" stroke-width="0.3"/>
+<text x="166.655" y="54.075" fill="#71717a" font-family="ui-sans-serif, system-ui, sans-serif" font-size="2.6">10</text>
+<text x="174.091" y="58.175" fill="#000" font-family="ui-sans-serif, system-ui, sans-serif" font-size="6" font-weight="bold" text-anchor="middle" dominant-baseline="middle">1 ↑</text>
+<rect x="183.327" y="51.475" width="16.073" height="10.8" rx="1.2" fill="none" stroke="#000" stroke-width="0.3"/>
+<text x="183.927" y="54.075" fill="#71717a" font-family="ui-sans-serif, system-ui, sans-serif" font-size="2.6">11</text>
+<text x="191.364" y="58.175" fill="#000" font-family="ui-sans-serif, system-ui, sans-serif" font-size="6" font-weight="bold" text-anchor="middle" dominant-baseline="middle">1 ←</text>
+<rect x="10.6" y="63.475" width="16.073" height="10.8" rx="1.2" fill="none" stroke="#000" stroke-width="0.3"/>
+<text x="11.2" y="66.075" fill="#71717a" font-family="ui-sans-serif, system-ui, sans-serif" font-size="2.6">12</text>
+<text x="18.636" y="70.175" fill="#000" font-family="ui-sans-serif, system-ui, sans-serif" font-size="6" font-weight="bold" text-anchor="middle" dominant-baseline="middle">1 ↓</text>
+<rect x="27.873" y="63.475" width="16.073" height="10.8" rx="1.2" fill="none" stroke="#000" stroke-width="0.3"/>
+<text x="28.473" y="66.075" fill="#71717a" font-family="ui-sans-serif, system-ui, sans-serif" font-size="2.6">13</text>
+<text x="35.909" y="70.175" fill="#000" font-family="ui-sans-serif, system-ui, sans-serif" font-size="6" font-weight="bold" text-anchor="middle" dominant-baseline="middle">1 ←</text>
+<rect x="45.145" y="63.475" width="16.073" height="10.8" rx="1.2" fill="none" stroke="#000" stroke-width="0.3"/>
+<text x="45.745" y="66.075" fill="#71717a" font-family="ui-sans-serif, system-ui, sans-serif" font-size="2.6">14</text>
+<text x="53.182" y="70.175" fill="#000" font-family="ui-sans-serif, system-ui, sans-serif" font-size="6" font-weight="bold" text-anchor="middle" dominant-baseline="middle">1 ↓</text>
+<rect x="62.418" y="63.475" width="16.073" height="10.8" rx="1.2" fill="none" stroke="#000" stroke-width="0.3"/>
+<text x="63.018" y="66.075" fill="#71717a" font-family="ui-sans-serif, system-ui, sans-serif" font-size="2.6">15</text>
+<text x="70.455" y="70.175" fill="#000" font-family="ui-sans-serif, system-ui, sans-serif" font-size="6" font-weight="bold" text-anchor="middle" dominant-baseline="middle">3 ←</text>
+<rect x="79.691" y="63.475" width="16.073" height="10.8" rx="1.2" fill="none" stroke="#000" stroke-width="0.3"/>
+<text x="80.291" y="66.075" fill="#71717a" font-family="ui-sans-serif, system-ui, sans-serif" font-size="2.6">16</text>
+<text x="87.727" y="70.175" fill="#000" font-family="ui-sans-serif, system-ui, sans-serif" font-size="6" font-weight="bold" text-anchor="middle" dominant-baseline="middle">1 ↑</text>
+<rect x="96.964" y="63.475" width="16.073" height="10.8" rx="1.2" fill="none" stroke="#000" stroke-width="0.3"/>
+<text x="97.564" y="66.075" fill="#71717a" font-family="ui-sans-serif, system-ui, sans-serif" font-size="2.6">17</text>
+<text x="105" y="70.175" fill="#000" font-family="ui-sans-serif, system-ui, sans-serif" font-size="6" font-weight="bold" text-anchor="middle" dominant-baseline="middle">2 ←</text>
+<rect x="114.236" y="63.475" width="16.073" height="10.8" rx="1.2" fill="none" stroke="#000" stroke-width="0.3"/>
+<text x="114.836" y="66.075" fill="#71717a" font-family="ui-sans-serif, system-ui, sans-serif" font-size="2.6">18</text>
+<text x="122.273" y="70.175" fill="#000" font-family="ui-sans-serif, system-ui, sans-serif" font-size="6" font-weight="bold" text-anchor="middle" dominant-baseline="middle">4 ↑</text>
+<rect x="131.509" y="63.475" width="16.073" height="10.8" rx="1.2" fill="none" stroke="#000" stroke-width="0.3"/>
+<text x="132.109" y="66.075" fill="#71717a" font-family="ui-sans-serif, system-ui, sans-serif" font-size="2.6">19</text>
+<text x="139.545" y="70.175" fill="#000" font-family="ui-sans-serif, system-ui, sans-serif" font-size="6" font-weight="bold" text-anchor="middle" dominant-baseline="middle">2 →</text>
+<rect x="148.782" y="63.475" width="16.073" height="10.8" rx="1.2" fill="none" stroke="#000" stroke-width="0.3"/>
+<text x="149.382" y="66.075" fill="#71717a" font-family="ui-sans-serif, system-ui, sans-serif" font-size="2.6">20</text>
+<text x="156.818" y="70.175" fill="#000" font-family="ui-sans-serif, system-ui, sans-serif" font-size="6" font-weight="bold" text-anchor="middle" dominant-baseline="middle">1 ↑</text>
+<g fill="none" stroke="#000" stroke-width="0.3">
+<line x1="39" y1="80.875" x2="39" y2="267.875"/>
+<line x1="50" y1="80.875" x2="50" y2="267.875"/>
+<line x1="61" y1="80.875" x2="61" y2="267.875"/>
+<line x1="72" y1="80.875" x2="72" y2="267.875"/>
+<line x1="83" y1="80.875" x2="83" y2="267.875"/>
+<line x1="94" y1="80.875" x2="94" y2="267.875"/>
+<line x1="105" y1="80.875" x2="105" y2="267.875"/>
+<line x1="116" y1="80.875" x2="116" y2="267.875"/>
+<line x1="127" y1="80.875" x2="127" y2="267.875"/>
+<line x1="138" y1="80.875" x2="138" y2="267.875"/>
+<line x1="149" y1="80.875" x2="149" y2="267.875"/>
+<line x1="160" y1="80.875" x2="160" y2="267.875"/>
+<line x1="171" y1="80.875" x2="171" y2="267.875"/>
+<line x1="28" y1="91.875" x2="182" y2="91.875"/>
+<line x1="28" y1="102.875" x2="182" y2="102.875"/>
+<line x1="28" y1="113.875" x2="182" y2="113.875"/>
+<line x1="28" y1="124.875" x2="182" y2="124.875"/>
+<line x1="28" y1="135.875" x2="182" y2="135.875"/>
+<line x1="28" y1="146.875" x2="182" y2="146.875"/>
+<line x1="28" y1="157.875" x2="182" y2="157.875"/>
+<line x1="28" y1="168.875" x2="182" y2="168.875"/>
+<line x1="28" y1="179.875" x2="182" y2="179.875"/>
+<line x1="28" y1="190.875" x2="182" y2="190.875"/>
+<line x1="28" y1="201.875" x2="182" y2="201.875"/>
+<line x1="28" y1="212.875" x2="182" y2="212.875"/>
+<line x1="28" y1="223.875" x2="182" y2="223.875"/>
+<line x1="28" y1="234.875" x2="182" y2="234.875"/>
+<line x1="28" y1="245.875" x2="182" y2="245.875"/>
+<line x1="28" y1="256.875" x2="182" y2="256.875"/>
+</g>
+<rect x="28" y="80.875" width="154" height="187" fill="none" stroke="#000" stroke-width="0.65" stroke-linejoin="miter"/>
+<circle cx="83" cy="135.875" r="2" fill="#000"/>
+</svg>
