@@ -39,19 +39,19 @@ void describe("formatClockTime", () => {
 });
 
 void describe("partOfDay", () => {
-  void test("rano 5-11, po południu 12-17, wieczorem 18-21, w nocy 22-4, on both sides of every border", () => {
+  void test("morning 5-11, afternoon 12-17, evening 18-21, night 22-4, on both sides of every border", () => {
     const expected: [number, string][] = [
-      [4, "w nocy"],
-      [5, "rano"],
-      [11, "rano"],
-      [12, "po południu"],
-      [17, "po południu"],
-      [18, "wieczorem"],
-      [21, "wieczorem"],
-      [22, "w nocy"],
-      [23, "w nocy"],
-      [0, "w nocy"],
-      [1, "w nocy"],
+      [4, "night"],
+      [5, "morning"],
+      [11, "morning"],
+      [12, "afternoon"],
+      [17, "afternoon"],
+      [18, "evening"],
+      [21, "evening"],
+      [22, "night"],
+      [23, "night"],
+      [0, "night"],
+      [1, "night"],
     ];
     for (const [hour, part] of expected) assert.equal(partOfDay(hour), part, String(hour));
   });

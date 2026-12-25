@@ -9,6 +9,7 @@
 import { writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { t } from "../../../src/i18n/t.ts";
 import { levelLabel } from "../../../src/lib/level-text.ts";
 import { iconById, type IconFigure } from "../../../src/lib/odd-one-out/icons.ts";
 import type { OddCrayon } from "../../../src/lib/odd-one-out/rules.ts";
@@ -82,11 +83,11 @@ function sheetSvg(levelIndex: number, colors: boolean, withCharacter: boolean): 
       `<path d="M ${left + 30} ${y + 2} H ${left + width} V ${y + 24} H ${left + 30} V ${y + 16.5} L ${left + 26} ${y + 13} L ${left + 30} ${y + 9.5} Z" fill="#fff" stroke="#111" stroke-width="0.6" stroke-linejoin="round"/>`,
     );
     parts.push(
-      `<text x="${left + 34}" y="${y + 13 + 6.2 * SHEET.baselineShift}" ${FONT} font-size="6.2" fill="#111">${SHEET.instruction}</text>`,
+      `<text x="${left + 34}" y="${y + 13 + 6.2 * SHEET.baselineShift}" ${FONT} font-size="6.2" fill="#111">${t("pl", SHEET.instructionKey)}</text>`,
     );
   } else {
     parts.push(
-      `<text x="${left}" y="${SHEET.inset + SHEET.plainInstructionSize / 2 + SHEET.plainInstructionSize * SHEET.baselineShift}" ${FONT} font-size="${SHEET.plainInstructionSize}" fill="#111">${SHEET.instruction}</text>`,
+      `<text x="${left}" y="${SHEET.inset + SHEET.plainInstructionSize / 2 + SHEET.plainInstructionSize * SHEET.baselineShift}" ${FONT} font-size="${SHEET.plainInstructionSize}" fill="#111">${t("pl", SHEET.instructionKey)}</text>`,
     );
   }
 

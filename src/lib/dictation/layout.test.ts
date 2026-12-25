@@ -1,5 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, test } from "node:test";
+import { LANGUAGES } from "../../i18n/languages.ts";
+import { dictationPlainInstruction } from "../sheet/card-instructions.ts";
 import { layoutPlainInstruction } from "../sheet/plain-instruction.ts";
 import { SPEECH_BAND } from "../sheet/speech.ts";
 import {
@@ -14,12 +16,9 @@ import { DICTATION_ARROWS, DICTATION_SHEET, formatDictationCommand } from "./she
 const { pageWidth, pageHeight, inset } = DICTATION_SHEET;
 const ONE_LINE = DICTATION_SHEET.instructionSize;
 /** The instruction of the card without a character; it does not fit on one line, so the band is two lines tall. */
-const WITHOUT_CHARACTER = layoutPlainInstruction({
-  text: DICTATION_SHEET.instructionText,
-  size: ONE_LINE,
-  pageWidth,
-  inset,
-});
+const PLAIN = LANGUAGES.map(({ id }) => layoutPlainInstruction(dictationPlainInstruction(id)));
+/** The same height in every language: two lines (the test below checks it). */
+const [WITHOUT_CHARACTER] = PLAIN;
 const LEVEL = DICTATION_LEVEL_LAT6;
 const { commandsPerRow, maxCommands } = LEVEL;
 const BOX_WIDTH = (pageWidth - inset * 2) / commandsPerRow;
@@ -165,7 +164,10 @@ void describe("dictationCellSize and the speech band", () => {
   });
 
   void test("the plain instruction of Dyktando graficzne is two lines, taller than the one line the levels were made for", () => {
-    assert.equal(WITHOUT_CHARACTER.lines.length, 2);
+    for (const layout of PLAIN) {
+      assert.equal(layout.lines.length, 2);
+      assert.equal(layout.height, WITHOUT_CHARACTER.height);
+    }
     assert.ok(WITHOUT_CHARACTER.height > ONE_LINE);
   });
 

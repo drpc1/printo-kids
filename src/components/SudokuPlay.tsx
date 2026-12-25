@@ -3,6 +3,7 @@ import { Check, Eraser } from "lucide-react";
 import { PaletteButton, RoundButton } from "@/components/PlayControls";
 import { GAME_KEYS, PlayShell } from "@/components/PlayShell";
 import { SudokuPlayBoard } from "@/components/SudokuPlayBoard";
+import { t } from "@/i18n/t";
 import { sudokuShapeInk } from "@/lib/sudoku/colors";
 import type { SudokuCard } from "@/lib/sudoku/generate";
 import {
@@ -184,7 +185,7 @@ export function SudokuPlay({
           <Check aria-hidden className={cn("size-1/2")} />
         </RoundButton>
       }
-      speech={{ text: SUDOKU_SHEET.instructionText, language: "pl", key: playCard.key }}
+      speech={{ text: t("pl", SUDOKU_SHEET.instructionKey), language: "pl", key: playCard.key }}
     />
   );
 }

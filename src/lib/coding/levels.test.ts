@@ -3,7 +3,7 @@ import { describe, test } from "node:test";
 import {
   CODING_LEVELS,
   CODING_MODES,
-  codingInstruction,
+  codingInstructionKey,
   codingLevelById,
   codingModeById,
   codingScreenInstruction,
@@ -51,18 +51,21 @@ void describe("coding levels and modes", () => {
     const [one, , , four] = CODING_LEVELS;
     const [zapisz, wykonaj] = CODING_MODES;
     assert.equal(
-      codingInstruction(one, zapisz),
+      t("pl", codingInstructionKey(one, zapisz)),
       "Zapisz strzałkami najkrótszą drogę do mety. Jedna strzałka to jeden krok.",
     );
-    assert.equal(codingInstruction(four, zapisz), "Zapisz najkrótszą drogę do mety. Liczba kratek i strzałka.");
-    assert.equal(codingInstruction(one, wykonaj), codingInstruction(four, wykonaj));
+    assert.equal(
+      t("pl", codingInstructionKey(four, zapisz)),
+      "Zapisz najkrótszą drogę do mety. Liczba kratek i strzałka.",
+    );
+    assert.equal(codingInstructionKey(one, wykonaj), codingInstructionKey(four, wykonaj));
   });
 
   void test("the speaker reads the card's sentence in Zapisz and its own sentence in Wykonaj", () => {
     const [one, , , four] = CODING_LEVELS;
     const [zapisz, wykonaj] = CODING_MODES;
-    assert.equal(codingScreenInstruction(one, zapisz), codingInstruction(one, zapisz));
-    assert.equal(codingScreenInstruction(four, zapisz), codingInstruction(four, zapisz));
+    assert.equal(codingScreenInstruction(one, zapisz), t("pl", codingInstructionKey(one, zapisz)));
+    assert.equal(codingScreenInstruction(four, zapisz), t("pl", codingInstructionKey(four, zapisz)));
     assert.notEqual(codingScreenInstruction(one, zapisz), codingScreenInstruction(four, zapisz));
     for (const level of CODING_LEVELS) {
       assert.equal(codingScreenInstruction(level, wykonaj), "Poprowadź drogę zgodnie ze strzałkami.");

@@ -9,6 +9,7 @@ import { layoutPlainInstruction } from "@/lib/sheet/plain-instruction";
 import { instructionBoxHeight } from "@/lib/sheet/speech";
 import { cn } from "@/lib/utils";
 import { useLanguage } from "@/hooks/useLanguage";
+import { t } from "@/i18n/t";
 import { cardTitle } from "@/lib/cards";
 
 /**
@@ -32,7 +33,7 @@ export function SizeOrderSheet({
 }) {
   const language = useLanguage();
   const sheet = SIZE_ORDER_SHEET;
-  const plain = layoutPlainInstruction(sizeOrderPlainInstruction());
+  const plain = layoutPlainInstruction(sizeOrderPlainInstruction(language));
   const layout = layoutSizeOrderSheet(card, instructionBoxHeight(characterSrc !== null, plain.height));
 
   return (
@@ -54,7 +55,7 @@ export function SizeOrderSheet({
           top={layout.band.y}
           characterId={characterId}
           characterSrc={characterSrc}
-          text={sheet.instruction}
+          text={t(language, sheet.instructionKey)}
         />
       ) : (
         <PlainInstruction layout={plain} centerX={layout.page.width / 2} top={layout.band.y} />

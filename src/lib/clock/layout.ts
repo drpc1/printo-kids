@@ -1,5 +1,8 @@
+import type { LanguageId } from "../../i18n/languages.ts";
+import { t } from "../../i18n/t.ts";
 import { estimatedTextWidth } from "../sheet/speech.ts";
 import { hourAngle, minuteAngle, partOfDay, type ClockCard, type ClockTime } from "./card.ts";
+import { partOfDayKey } from "./levels.ts";
 import { CLOCK_SHEET } from "./sheet.ts";
 
 /** Slack for floating point error at the edge of the margin. */
@@ -173,7 +176,12 @@ function digitalFrame(cx: number, top: number): ClockRect {
 }
 
 /** Odczytaj and Dorysuj: two columns by three rows; under a dial the part of the day (24 h) and the boxes or the clock. */
-function gridDials(card: ClockCard, areaTop: number, areaHeight: number): { radius: number; dials: ClockDialPlace[] } {
+function gridDials(
+  card: ClockCard,
+  areaTop: number,
+  areaHeight: number,
+  language: LanguageId,
+): { radius: number; dials: ClockDialPlace[] } {
   const sheet = CLOCK_SHEET;
   const areaWidth = sheet.pageWidth - 2 * sheet.inset;
   const cellWidth = areaWidth / sheet.gridColumns;
@@ -189,7 +197,7 @@ function gridDials(card: ClockCard, areaTop: number, areaHeight: number): { radi
     let y = cy + radius + sheet.gapUnderDial;
     let label: ClockDialPlace["partOfDay"] = null;
     if (card.h24) {
-      label = { x: cx, y: y + sheet.partOfDaySize / 2, text: partOfDay(time.h) };
+      label = { x: cx, y: y + sheet.partOfDaySize / 2, text: t(language, partOfDayKey(partOfDay(time.h))) };
       y += sheet.partOfDaySize + sheet.gridPartOfDayGap;
     }
     return {
@@ -210,6 +218,7 @@ function matchDials(
   card: ClockCard,
   areaTop: number,
   areaHeight: number,
+  language: LanguageId,
 ): { radius: number; dials: ClockDialPlace[]; digitals: ClockDigitalPlace[] } {
   const sheet = CLOCK_SHEET;
   const rowHeight = areaHeight / card.times.length;
@@ -231,7 +240,7 @@ function matchDials(
         ? {
             x: dialX,
             y: cy + radius + sheet.matchPartOfDayGap + sheet.partOfDaySize / 2,
-            text: partOfDay(time.h),
+            text: t(language, partOfDayKey(partOfDay(time.h))),
           }
         : null,
       answer: null,
@@ -252,10 +261,15 @@ function matchDials(
 
 /**
  * Places the instruction and the dials. `instructionBoxHeight` is the band with a character, the plain line height without
- * one. A dial is the largest that fits its cell or row, never above the mockup's size. Throws when anything of the task
- * would cross the 10 mm margin or stand above the area under the instruction.
+ * one. A dial is the largest that fits its cell or row, never above the mockup's size. Throws when anything of the task,
+ * also the word for a part of the day in `language`, would cross the 10 mm margin or stand above the area under the
+ * instruction.
  */
-export function layoutClockSheet(card: ClockCard, instructionBoxHeight: number): ClockSheetLayout {
+export function layoutClockSheet(
+  card: ClockCard,
+  instructionBoxHeight: number,
+  language: LanguageId,
+): ClockSheetLayout {
   const sheet = CLOCK_SHEET;
   const areaTop = sheet.inset + instructionBoxHeight + sheet.bandGap;
   const areaHeight = sheet.pageHeight - sheet.inset - areaTop;
@@ -264,8 +278,8 @@ export function layoutClockSheet(card: ClockCard, instructionBoxHeight: number):
   }
   const placed =
     card.mode === "polacz"
-      ? matchDials(card, areaTop, areaHeight)
-      : { ...gridDials(card, areaTop, areaHeight), digitals: [] };
+      ? matchDials(card, areaTop, areaHeight, language)
+      : { ...gridDials(card, areaTop, areaHeight, language), digitals: [] };
   const { radius, dials, digitals } = placed;
   if (radius <= 0) {
     throw new Error(`No room for a dial under the instruction (${instructionBoxHeight} mm)`);

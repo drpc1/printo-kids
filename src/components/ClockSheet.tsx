@@ -10,6 +10,7 @@ import { layoutPlainInstruction } from "@/lib/sheet/plain-instruction";
 import { instructionBoxHeight } from "@/lib/sheet/speech";
 import { cn } from "@/lib/utils";
 import { useLanguage } from "@/hooks/useLanguage";
+import { t } from "@/i18n/t";
 import { cardTitle } from "@/lib/cards";
 
 function Box({ rect, stroke, radius }: { rect: ClockRect; stroke: number; radius?: number }) {
@@ -67,9 +68,9 @@ export function ClockSheet({
   const sheet = CLOCK_SHEET;
   const level = clockLevelById(card.level);
   const mode = clockModeById(card.mode);
-  const plain = layoutPlainInstruction(clockPlainInstruction(mode.instruction));
+  const plain = layoutPlainInstruction(clockPlainInstruction(language, mode.instructionKey));
   const instructionHeight = instructionBoxHeight(characterSrc !== null, plain.height);
-  const layout = layoutClockSheet(card, instructionHeight);
+  const layout = layoutClockSheet(card, instructionHeight, language);
 
   return (
     <svg
@@ -90,7 +91,7 @@ export function ClockSheet({
           top={layout.band.y}
           characterId={characterId}
           characterSrc={characterSrc}
-          text={mode.instruction}
+          text={t(language, mode.instructionKey)}
         />
       ) : (
         <PlainInstruction layout={plain} centerX={layout.page.width / 2} top={layout.band.y} />

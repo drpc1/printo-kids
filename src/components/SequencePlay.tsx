@@ -12,6 +12,7 @@ import {
 } from "@/components/SequencePlayBoard";
 import { SequenceShapeGlyph } from "@/components/SequenceShapeGlyph";
 import { usePaletteColumns } from "@/hooks/usePaletteColumns";
+import { t } from "@/i18n/t";
 import { sequenceShapeInk } from "@/lib/sequence/colors";
 import type { SequenceCard } from "@/lib/sequence/generate";
 import {
@@ -266,7 +267,7 @@ export function SequencePlay({
           {checkButton(cn("play-wide:size-[max(56px,var(--wide-button))]"))}
         </div>
       }
-      speech={{ text: SEQUENCE_SHEET.instructionText, language: "pl", key: playCard.key }}
+      speech={{ text: t("pl", SEQUENCE_SHEET.instructionKey), language: "pl", key: playCard.key }}
     />
   );
 }

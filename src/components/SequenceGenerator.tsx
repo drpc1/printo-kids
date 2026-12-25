@@ -177,7 +177,7 @@ function SequenceSheet({
   characterSrc: string | null;
 }) {
   const language = useLanguage();
-  const plain = layoutPlainInstruction(sequencePlainInstruction());
+  const plain = layoutPlainInstruction(sequencePlainInstruction(language));
   const instructionHeight = instructionBoxHeight(characterSrc !== null, plain.height);
   const sheet = layoutSequenceSheet({
     pageWidth: SEQUENCE_SHEET.pageWidth,
@@ -211,7 +211,7 @@ function SequenceSheet({
           top={sheet.instruction.y - instructionHeight / 2}
           characterId={characterId}
           characterSrc={characterSrc}
-          text={SEQUENCE_SHEET.instructionText}
+          text={t(language, SEQUENCE_SHEET.instructionKey)}
         />
       ) : (
         <PlainInstruction layout={plain} centerX={sheet.instruction.x} top={sheet.instruction.y - plain.height / 2} />

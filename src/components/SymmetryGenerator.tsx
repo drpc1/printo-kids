@@ -178,7 +178,7 @@ function SymmetrySheet({
   characterSrc: string | null;
 }) {
   const language = useLanguage();
-  const plain = layoutPlainInstruction(symmetryPlainInstruction());
+  const plain = layoutPlainInstruction(symmetryPlainInstruction(language));
   const instructionHeight = instructionBoxHeight(characterSrc !== null, plain.height);
   const sheet = layoutSymmetrySheet({
     pageWidth: SYMMETRY_SHEET.pageWidth,
@@ -214,7 +214,7 @@ function SymmetrySheet({
           top={sheet.instruction.y - instructionHeight / 2}
           characterId={characterId}
           characterSrc={characterSrc}
-          text={SYMMETRY_SHEET.instructionText}
+          text={t(language, SYMMETRY_SHEET.instructionKey)}
         />
       ) : (
         <PlainInstruction layout={plain} centerX={sheet.instruction.x} top={sheet.instruction.y - plain.height / 2} />

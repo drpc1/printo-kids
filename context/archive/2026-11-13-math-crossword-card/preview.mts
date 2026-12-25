@@ -40,7 +40,7 @@ function render(card: MathCrosswordCard, solution: boolean): string {
     `<rect width="210" height="297" fill="#fff"/>`,
     `<rect x="${SHEET.inset}" y="${SHEET.inset}" width="${SHEET.pageWidth - 2 * SHEET.inset}" height="${BAND}" fill="none" stroke="#999" stroke-width="0.3" stroke-dasharray="2 2"/>`,
     `<text x="${SHEET.inset + 4}" y="${SHEET.inset + 6}" ${FONT} font-size="3.5" fill="#777">miejsce na postać i dymek</text>`,
-    `<text x="105" y="${SHEET.inset + 17}" ${FONT} font-size="5" font-weight="bold" text-anchor="middle">${SHEET.instruction}</text>`,
+    `<text x="105" y="${SHEET.inset + 17}" ${FONT} font-size="5" font-weight="bold" text-anchor="middle">${t("pl", SHEET.instructionKey)}</text>`,
   ];
   for (const { cell, x, y } of layout.placed) {
     out.push(

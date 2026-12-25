@@ -1,5 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, test } from "node:test";
+import { LANGUAGES } from "../../i18n/languages.ts";
+import { patternLinesPlainInstruction } from "../sheet/card-instructions.ts";
 import { layoutPlainInstruction } from "../sheet/plain-instruction.ts";
 import { instructionBoxHeight } from "../sheet/speech.ts";
 import { layoutPatternLinesSheet } from "./layout.ts";
@@ -8,18 +10,14 @@ import { PATTERN_LINES_SHEET } from "./sheet.ts";
 
 const EPSILON = 1e-6;
 const WITH_CHARACTER = instructionBoxHeight(true, PATTERN_LINES_SHEET.plainInstructionSize);
-/** The tallest plain instruction of the card over its levels; they all fit on one line. */
+/** The tallest plain instruction of the card over its levels and languages; they all fit on one line. */
 const WITHOUT_CHARACTER = instructionBoxHeight(
   false,
   Math.max(
-    ...PATTERN_LINES_LEVELS.map(
-      (level) =>
-        layoutPlainInstruction({
-          text: level.instruction,
-          size: PATTERN_LINES_SHEET.plainInstructionSize,
-          pageWidth: PATTERN_LINES_SHEET.pageWidth,
-          inset: PATTERN_LINES_SHEET.inset,
-        }).height,
+    ...LANGUAGES.flatMap(({ id }) =>
+      PATTERN_LINES_LEVELS.map(
+        (level) => layoutPlainInstruction(patternLinesPlainInstruction(id, level.instructionKey)).height,
+      ),
     ),
   ),
 );

@@ -180,7 +180,7 @@ function DictationSheet({
 }) {
   const language = useLanguage();
   const level = dictationLevelById(card.levelId);
-  const plain = layoutPlainInstruction(dictationPlainInstruction());
+  const plain = layoutPlainInstruction(dictationPlainInstruction(language));
   const instructionHeight = instructionBoxHeight(characterSrc !== null, plain.height);
   // The grid shrinks only as far as the instruction (the band, or plain lines taller than one) and the commands of this
   // card need; with a one-line instruction and a short list it keeps the level size.
@@ -239,7 +239,7 @@ function DictationSheet({
           top={sheet.instruction.y - instructionHeight / 2}
           characterId={characterId}
           characterSrc={characterSrc}
-          text={DICTATION_SHEET.instructionText}
+          text={t(language, DICTATION_SHEET.instructionKey)}
         />
       ) : (
         <PlainInstruction layout={plain} centerX={sheet.instruction.x} top={sheet.instruction.y - plain.height / 2} />

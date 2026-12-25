@@ -4,6 +4,7 @@ import { DigitKeypad } from "@/components/DigitKeypad";
 import { MathCrosswordPlayBoard, mathCrosswordBoardAspect } from "@/components/MathCrosswordPlayBoard";
 import { RoundButton } from "@/components/PlayControls";
 import { GAME_KEYS, PlayShell } from "@/components/PlayShell";
+import { t } from "@/i18n/t";
 import type { MathCrosswordCard } from "@/lib/math-crossword/card";
 import {
   canCheck,
@@ -152,7 +153,7 @@ export function MathCrosswordPlay({
           <Check aria-hidden className={cn("size-1/2")} />
         </RoundButton>
       }
-      speech={{ text: MATH_CROSSWORD_SHEET.instruction, language: "pl", key: cardKey }}
+      speech={{ text: t("pl", MATH_CROSSWORD_SHEET.instructionKey), language: "pl", key: cardKey }}
     />
   );
 }

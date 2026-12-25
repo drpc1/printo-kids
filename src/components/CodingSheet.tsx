@@ -3,13 +3,14 @@ import { PlainInstruction } from "@/components/PlainInstruction";
 import { CharacterInstruction } from "@/components/SpeechBand";
 import type { CodingCard } from "@/lib/coding/card";
 import { layoutCodingSheet } from "@/lib/coding/layout";
-import { codingInstruction, codingLevelById, codingModeById } from "@/lib/coding/levels";
+import { codingInstructionKey, codingLevelById, codingModeById } from "@/lib/coding/levels";
 import { CODING_SHEET } from "@/lib/coding/sheet";
 import { codingPlainInstruction } from "@/lib/sheet/card-instructions";
 import { layoutPlainInstruction } from "@/lib/sheet/plain-instruction";
 import { instructionBoxHeight } from "@/lib/sheet/speech";
 import { cn } from "@/lib/utils";
 import { useLanguage } from "@/hooks/useLanguage";
+import { t } from "@/i18n/t";
 import { cardTitle } from "@/lib/cards";
 
 const INK = CODING_SHEET.colors.ink;
@@ -37,8 +38,8 @@ export function CodingSheet({
   const sheet = CODING_SHEET;
   const level = codingLevelById(card.level);
   const mode = codingModeById(card.mode);
-  const instruction = codingInstruction(level, mode);
-  const plain = layoutPlainInstruction(codingPlainInstruction(instruction));
+  const instructionKey = codingInstructionKey(level, mode);
+  const plain = layoutPlainInstruction(codingPlainInstruction(language, instructionKey));
   const instructionHeight = instructionBoxHeight(characterSrc !== null, plain.height);
   const layout = layoutCodingSheet(card, instructionHeight);
   const grid = layout.grid;
@@ -63,7 +64,7 @@ export function CodingSheet({
           top={layout.band.y}
           characterId={characterId}
           characterSrc={characterSrc}
-          text={instruction}
+          text={t(language, instructionKey)}
         />
       ) : (
         <PlainInstruction layout={plain} centerX={layout.page.width / 2} top={layout.band.y} />
@@ -97,6 +98,7 @@ export function CodingSheet({
       <StartMarker
         x={start.x}
         y={start.y}
+        label={t(language, "sheet.label.start")}
         characterSrc={characterSrc}
         characterSize={start.characterSize}
         circleRadius={start.circleRadius}

@@ -204,7 +204,7 @@ function band(s: Sheet, instruction: string): void {
     pageWidth: PAGE.w,
     inset: PAGE.inset,
     top: PAGE.inset,
-    lines,
+    text: lines.join(" "),
     contentLeft: characterContentLeft(CHARACTER),
     contentRight: characterContentRight(CHARACTER),
   });
@@ -218,9 +218,9 @@ function band(s: Sheet, instruction: string): void {
   const t = b.tail;
   s.add(`<path d="M ${f(t.baseX)} ${f(t.baseTopY)} L ${f(t.tipX)} ${f(t.tipY)} L ${f(t.baseX)} ${f(t.baseBottomY)}" fill="#fff" stroke="#000" stroke-width="${st}"/>`);
   s.add(`<line x1="${f(t.baseX + st)}" y1="${f(t.baseTopY + st)}" x2="${f(t.baseX + st)}" y2="${f(t.baseBottomY - st)}" stroke="#fff" stroke-width="${st * 2.5}"/>`);
-  for (const [i, line] of lines.entries()) {
-    s.add(`<text x="${f(b.text.x)}" y="${f(b.text.ys[i] + b.text.size * SHEET.baselineShift)}" ${FONT} font-size="${b.text.size}" text-anchor="middle">${line}</text>`);
-    const w = line.length * b.text.size * SPEECH_BAND.letterWidthRatio;
+  for (const { text: line, size, y } of b.text.lines) {
+    s.add(`<text x="${f(b.text.x)}" y="${f(y + size * SHEET.baselineShift)}" ${FONT} font-size="${size}" text-anchor="middle">${line}</text>`);
+    const w = line.length * size * SPEECH_BAND.letterWidthRatio;
     if (w > b.text.maxWidth) throw new Error(`polecenie „${line}” nie mieści się w dymku`);
   }
   s.box("dymek", b.bubble.x, b.bubble.y, b.bubble.x + b.bubble.width, b.bubble.y + b.bubble.height);

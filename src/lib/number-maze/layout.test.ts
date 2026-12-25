@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
 import { describe, test } from "node:test";
-import { SPEECH_BAND } from "../sheet/speech.ts";
+import { LANGUAGES } from "../../i18n/languages.ts";
+import { t } from "../../i18n/t.ts";
+import { SPEECH_BAND, estimatedTextWidth } from "../sheet/speech.ts";
 import { generateNumberMazeCard } from "./generate.ts";
 import { layoutNumberMazeSheet } from "./layout.ts";
 import { NUMBER_MAZE_LEVELS } from "./levels.ts";
@@ -41,16 +43,23 @@ void describe("layoutNumberMazeSheet", () => {
         assert.ok(layout.labels[1].baseline <= S.pageHeight - S.inset + EPS);
         // centred across the page
         assert.ok(Math.abs(layout.grid.x - (S.pageWidth - layout.grid.x - layout.grid.width)) < EPS);
-        // start top left, goal bottom right, "Start" above and "Meta" under the grid
+        // start top left, goal bottom right, the caption of the start above and of the goal under the grid
         assert.ok(Math.abs(layout.endpoints[0].x - (layout.grid.x + S.endpointInset)) < EPS);
         assert.ok(Math.abs(layout.endpoints[0].y - (layout.grid.y + S.endpointInset)) < EPS);
         const goal = layout.endpoints[1];
         assert.ok(Math.abs(goal.x + goal.size + S.endpointInset - (layout.grid.x + layout.grid.width)) < EPS);
         assert.ok(Math.abs(goal.y + goal.size + S.endpointInset - (layout.grid.y + layout.grid.height)) < EPS);
-        assert.equal(layout.labels[0].text, "Start");
+        assert.equal(layout.labels[0].end, "start");
         assert.ok(layout.labels[0].baseline < layout.grid.y);
-        assert.equal(layout.labels[1].text, "Meta");
+        assert.equal(layout.labels[1].end, "goal");
         assert.ok(layout.labels[1].baseline > layout.grid.y + layout.grid.height);
+        for (const { id: language } of LANGUAGES) {
+          for (const label of layout.labels) {
+            const half = estimatedTextWidth(t(language, label.textKey), S.labelSize) / 2;
+            const where = `${language} ${label.end}`;
+            assert.ok(label.x - half >= S.inset && label.x + half <= S.pageWidth - S.inset, where);
+          }
+        }
         // every number sits inside its cell
         for (const cell of layout.cells) {
           assert.ok(cell.baseline < cell.y + layout.cell && cell.baseline - cell.fontSize > cell.y);

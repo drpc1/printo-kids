@@ -1,3 +1,11 @@
+import { estimatedTextWidth } from "./speech.ts";
+
+/**
+ * A caption centred on its column with less room than this to the page margin stands flush with the edge of the maze
+ * instead (decision 2026-12-24, S-72). Not 0: the estimate is a little short of the real width of "Meta".
+ */
+const LABEL_RESERVE = 3;
+
 export interface SheetPage {
   width: number;
   height: number;
@@ -10,10 +18,12 @@ export interface SheetRect {
   height: number;
 }
 
+/** A caption: `x` is its middle, or its first or last letter when it stands flush with the left or right wall. */
 export interface SheetAnchor {
   x: number;
   y: number;
   text: string;
+  textAnchor: "start" | "middle" | "end";
 }
 
 export interface SheetLayoutInput {
@@ -29,6 +39,9 @@ export interface SheetLayoutInput {
   levelShowsCharacter: boolean;
   /** Label font size in page units. The label box spans meta.y ± labelHeight / 2; the letters end a little inside it. */
   labelHeight: number;
+  /** The captions of the start and the finish in the language of the page. */
+  startText: string;
+  finishText: string;
 }
 
 export interface SheetLayout {
@@ -37,6 +50,18 @@ export interface SheetLayout {
   meta: SheetAnchor;
   start: SheetAnchor | null;
   mark: SheetRect | null;
+}
+
+/** A caption under or over the middle of its column, or flush with the outer wall when the margin is too close. */
+function placeLabel(text: string, center: number, y: number, size: number, left: number, right: number): SheetAnchor {
+  const half = estimatedTextWidth(text, size) / 2;
+  if (center - half - left < LABEL_RESERVE) {
+    return { x: left, y, text, textAnchor: "start" };
+  }
+  if (right - center - half < LABEL_RESERVE) {
+    return { x: right, y, text, textAnchor: "end" };
+  }
+  return { x: center, y, text, textAnchor: "middle" };
 }
 
 export function layoutSheet(input: SheetLayoutInput): SheetLayout {
@@ -52,6 +77,8 @@ export function layoutSheet(input: SheetLayoutInput): SheetLayout {
     characterSelected,
     levelShowsCharacter,
     labelHeight,
+    startText,
+    finishText,
   } = input;
   const cellSize = (pageWidth - inset * 2) / columns;
   const innerHeight = pageHeight - inset * 2;
@@ -75,7 +102,8 @@ export function layoutSheet(input: SheetLayoutInput): SheetLayout {
   const metaY = centeredMetaY + shift;
   const page = { width: pageWidth, height: pageHeight };
   const maze = { x: originX, y: originY, width: pageWidth - inset * 2, height: gridHeight };
-  const meta = { x: metaX, y: metaY, text: "Meta" };
+  const mazeRight = pageWidth - inset;
+  const meta = placeLabel(finishText, metaX, metaY, labelHeight, originX, mazeRight);
 
   if (characterSelected && levelShowsCharacter) {
     return {
@@ -98,7 +126,7 @@ export function layoutSheet(input: SheetLayoutInput): SheetLayout {
     page,
     maze,
     meta,
-    start: { x: labelX, y: startY, text: "Start" },
+    start: placeLabel(startText, labelX, startY, labelHeight, originX, mazeRight),
     mark: null,
   };
 }

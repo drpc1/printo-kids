@@ -9,6 +9,7 @@ import { layoutPlainInstruction } from "@/lib/sheet/plain-instruction";
 import { instructionBoxHeight } from "@/lib/sheet/speech";
 import { cn } from "@/lib/utils";
 import { useLanguage } from "@/hooks/useLanguage";
+import { t } from "@/i18n/t";
 import { cardTitle } from "@/lib/cards";
 
 const FONT = "ui-sans-serif, system-ui, sans-serif";
@@ -16,8 +17,9 @@ const FONT = "ui-sans-serif, system-ui, sans-serif";
 /**
  * The printed "Labirynt liczbowy" card: the instruction of the level (the chosen character says it, or the plain line),
  * then the grid with a bold number in every cell. The start (top left) and the goal (bottom right) have a thick frame,
- * "Start" above and "Meta" below. The card is black and has no path on it. Every position comes from
- * `layoutNumberMazeSheet`, the function the tests check; text sits on an explicit baseline, not `dominant-baseline`.
+ * the captions of both ("Start", "Meta") stand above and below. The card is black and has no path on it. Every position
+ * comes from `layoutNumberMazeSheet`, the function the tests check; text sits on an explicit baseline, not
+ * `dominant-baseline`.
  */
 export function NumberMazeSheet({
   card,
@@ -32,8 +34,8 @@ export function NumberMazeSheet({
 }) {
   const language = useLanguage();
   const sheet = NUMBER_MAZE_SHEET;
-  const instruction = numberMazeLevelById(card.levelId).instruction;
-  const plain = layoutPlainInstruction(numberMazePlainInstruction(instruction));
+  const instructionKey = numberMazeLevelById(card.levelId).instructionKey;
+  const plain = layoutPlainInstruction(numberMazePlainInstruction(language, instructionKey));
   const layout = layoutNumberMazeSheet(card, instructionBoxHeight(characterSrc !== null, plain.height));
 
   return (
@@ -55,7 +57,7 @@ export function NumberMazeSheet({
           top={layout.band.y}
           characterId={characterId}
           characterSrc={characterSrc}
-          text={instruction}
+          text={t(language, instructionKey)}
         />
       ) : (
         <PlainInstruction layout={plain} centerX={layout.page.width / 2} top={layout.band.y} />
@@ -96,8 +98,8 @@ export function NumberMazeSheet({
       </g>
       <g fill="var(--foreground)" fontFamily={FONT} fontWeight="bold" textAnchor="middle" fontSize={sheet.labelSize}>
         {layout.labels.map((label) => (
-          <text key={label.text} x={label.x} y={label.baseline} data-label={label.text}>
-            {label.text}
+          <text key={label.end} x={label.x} y={label.baseline} data-label={label.end}>
+            {t(language, label.textKey)}
           </text>
         ))}
       </g>

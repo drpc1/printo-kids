@@ -11,6 +11,7 @@ import { layoutPlainInstruction } from "@/lib/sheet/plain-instruction";
 import { instructionBoxHeight } from "@/lib/sheet/speech";
 import { cn } from "@/lib/utils";
 import { useLanguage } from "@/hooks/useLanguage";
+import { t } from "@/i18n/t";
 import { cardTitle } from "@/lib/cards";
 
 function pathD(points: readonly Pt[]): string {
@@ -42,7 +43,7 @@ export function PatternLinesSheet({
   const language = useLanguage();
   const sheet = PATTERN_LINES_SHEET;
   const level = patternLinesLevelById(card.levelId);
-  const plain = layoutPlainInstruction(patternLinesPlainInstruction(level.instruction));
+  const plain = layoutPlainInstruction(patternLinesPlainInstruction(language, level.instructionKey));
   const instructionHeight = instructionBoxHeight(characterSrc !== null, plain.height);
   const layout = layoutPatternLinesSheet(level, instructionHeight);
 
@@ -65,7 +66,7 @@ export function PatternLinesSheet({
           top={layout.band.y}
           characterId={characterId}
           characterSrc={characterSrc}
-          text={level.instruction}
+          text={t(language, level.instructionKey)}
         />
       ) : (
         <PlainInstruction layout={plain} centerX={layout.page.width / 2} top={layout.band.y} />

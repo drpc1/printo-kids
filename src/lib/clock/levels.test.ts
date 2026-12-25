@@ -76,7 +76,7 @@ void describe("CLOCK_MODES", () => {
         mode.id,
         t("pl", mode.labelKey),
         mode.dials,
-        mode.instruction,
+        t("pl", mode.instructionKey),
         t("pl", mode.descriptionKey),
       ]),
       [

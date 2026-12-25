@@ -1,11 +1,13 @@
 import assert from "node:assert/strict";
 import { describe, test } from "node:test";
+import { LANGUAGES } from "../../i18n/languages.ts";
+import { codingPlainInstruction } from "../sheet/card-instructions.ts";
 import { layoutPlainInstruction } from "../sheet/plain-instruction.ts";
 import { instructionBoxHeight } from "../sheet/speech.ts";
 import { type CodingCard } from "./card.ts";
 import { generateCodingCard } from "./generate.ts";
 import { layoutCodingSheet, type CodingRect } from "./layout.ts";
-import { CODING_LEVELS, CODING_MODES, codingInstruction } from "./levels.ts";
+import { CODING_LEVELS, CODING_MODES, codingInstructionKey } from "./levels.ts";
 import { CODING_SHEET } from "./sheet.ts";
 import { t } from "../../i18n/t.ts";
 import { levelLabel } from "../level-text.ts";
@@ -13,19 +15,15 @@ import { levelLabel } from "../level-text.ts";
 const EPSILON = 1e-6;
 const SHEET = CODING_SHEET;
 const WITH_CHARACTER = instructionBoxHeight(true, SHEET.plainInstructionSize);
-/** The tallest plain instruction of the card: the long sentences of Zapisz are broken into two lines. */
+/** The tallest plain instruction of the card over its languages: the long sentences of Zapisz are broken into two lines. */
 const WITHOUT_CHARACTER = instructionBoxHeight(
   false,
   Math.max(
-    ...CODING_LEVELS.flatMap((level) =>
-      CODING_MODES.map(
-        (mode) =>
-          layoutPlainInstruction({
-            text: codingInstruction(level, mode),
-            size: SHEET.plainInstructionSize,
-            pageWidth: SHEET.pageWidth,
-            inset: SHEET.inset,
-          }).height,
+    ...LANGUAGES.flatMap(({ id }) =>
+      CODING_LEVELS.flatMap((level) =>
+        CODING_MODES.map(
+          (mode) => layoutPlainInstruction(codingPlainInstruction(id, codingInstructionKey(level, mode))).height,
+        ),
       ),
     ),
   ),

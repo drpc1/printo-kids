@@ -5,6 +5,7 @@
 import { writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { t } from "../../../src/i18n/t.ts";
 import { levelLabel } from "../../../src/lib/level-text.ts";
 import { SPEECH_BAND } from "../../../src/lib/sheet/speech.ts";
 import { generateNumberMazeCard } from "../../../src/lib/number-maze/generate.ts";
@@ -38,7 +39,7 @@ for (const [index, level] of NUMBER_MAZE_LEVELS.entries()) {
     `<circle cx="${left + 12}" cy="${y + 13}" r="11" fill="#f3c969" stroke="#b8860b" stroke-width="0.4"/>`,
     `<text x="${left + 12}" y="${y + 15}" ${FONT} font-size="4" text-anchor="middle" fill="#7a5a00">postać</text>`,
     `<path d="M ${left + 27} ${y + 3} H ${right} V ${y + 23} H ${left + 27} V ${y + 16} L ${left + 23} ${y + 13} L ${left + 27} ${y + 10} Z" fill="#fff" stroke="#111" stroke-width="0.4"/>`,
-    `<text x="${left + 32}" y="${y + 15}" ${FONT} font-size="5.6" fill="#111">${level.instruction}</text>`,
+    `<text x="${left + 32}" y="${y + 15}" ${FONT} font-size="5.6" fill="#111">${t("pl", level.instructionKey)}</text>`,
   ];
   for (const cell of layout.cells) {
     parts.push(
@@ -52,7 +53,7 @@ for (const [index, level] of NUMBER_MAZE_LEVELS.entries()) {
     parts.push(`<rect x="${end.x}" y="${end.y}" width="${end.size}" height="${end.size}" rx="${S.endpointRadius}" fill="none" stroke="#111" stroke-width="${S.endpointStroke}"/>`);
   }
   for (const label of layout.labels) {
-    parts.push(`<text x="${label.x}" y="${label.baseline}" ${FONT} font-size="${S.labelSize}" font-weight="bold" text-anchor="middle" fill="#111">${label.text}</text>`);
+    parts.push(`<text x="${label.x}" y="${label.baseline}" ${FONT} font-size="${S.labelSize}" font-weight="bold" text-anchor="middle" fill="#111">${t("pl", label.textKey)}</text>`);
   }
   parts.push(`<text x="${right}" y="${S.pageHeight - 4}" ${FONT} font-size="3" text-anchor="end" fill="#999">podgląd z kodu · ${levelLabel("pl", level.name)} · kratka ${layout.cell.toFixed(1)} mm</text>`);
   const file = `preview-${level.id}.svg`;

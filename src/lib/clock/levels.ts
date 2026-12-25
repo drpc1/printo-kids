@@ -92,7 +92,7 @@ export interface ClockMode {
   /** How many dials the card has. */
   dials: number;
   /** The one instruction of the card in this mode. */
-  instruction: string;
+  instructionKey: PlainMessageKey;
 }
 
 export const DEFAULT_CLOCK_MODE_ID: ClockModeId = "odczytaj";
@@ -103,21 +103,21 @@ export const CLOCK_MODES: readonly ClockMode[] = [
     labelKey: "mode.zegar.odczytaj.name",
     descriptionKey: "mode.zegar.odczytaj.description",
     dials: 6,
-    instruction: "Która godzina? Wpisz pod zegarem.",
+    instructionKey: "sheet.zegar.odczytaj.instruction",
   },
   {
     id: "dorysuj",
     labelKey: "mode.zegar.dorysuj.name",
     descriptionKey: "mode.zegar.dorysuj.description",
     dials: 6,
-    instruction: "Dorysuj wskazówki: krótką i długą.",
+    instructionKey: "sheet.zegar.dorysuj.instruction",
   },
   {
     id: "polacz",
     labelKey: "mode.zegar.polacz.name",
     descriptionKey: "mode.zegar.polacz.description",
     dials: 5,
-    instruction: "Połącz zegar z tą samą godziną.",
+    instructionKey: "sheet.zegar.polacz.instruction",
   },
 ];
 
@@ -131,18 +131,18 @@ export function clockModeById(id: ClockModeId): ClockMode {
   return mode;
 }
 
-/** The word under a dial when "24 h" is on. */
-export type PartOfDay = "rano" | "po południu" | "wieczorem" | "w nocy";
+/** The part of the day whose word stands under a dial when "24 h" is on: `sheet.zegar.partOfDay.<id>`. */
+export type PartOfDay = "morning" | "afternoon" | "evening" | "night";
 
 /**
  * The parts of the day with their first and last hour (PRD Business Logic "Karta „Zegar”"): "rano" 5:00-11:59,
  * "po południu" 12:00-17:59, "wieczorem" 18:00-21:59, "w nocy" 22:00-4:59 (it runs past midnight).
  */
-export const PARTS_OF_DAY: readonly { name: PartOfDay; first: number; last: number }[] = [
-  { name: "rano", first: 5, last: 11 },
-  { name: "po południu", first: 12, last: 17 },
-  { name: "wieczorem", first: 18, last: 21 },
-  { name: "w nocy", first: 22, last: 4 },
+export const PARTS_OF_DAY: readonly { id: PartOfDay; first: number; last: number }[] = [
+  { id: "morning", first: 5, last: 11 },
+  { id: "afternoon", first: 12, last: 17 },
+  { id: "evening", first: 18, last: 21 },
+  { id: "night", first: 22, last: 4 },
 ];
 
 /**
@@ -150,6 +150,11 @@ export const PARTS_OF_DAY: readonly { name: PartOfDay; first: number; last: numb
  * part ("w południe" or "po południu"?) leaves no doubt (PRD Business Logic "Karta „Zegar”", decision 2026-11-15).
  */
 export const BORDER_HOURS: readonly number[] = PARTS_OF_DAY.flatMap((part) => [part.first, part.last]);
+
+/** The dictionary key of the word for a part of the day. */
+export function partOfDayKey(part: PartOfDay): PlainMessageKey {
+  return `sheet.zegar.partOfDay.${part}`;
+}
 
 /** The hours of a card without "24 h": 1:00-12:59, so 12:30 and never 0:30. */
 export const CLOCK_HOURS_12: readonly number[] = Array.from({ length: 12 }, (_, i) => i + 1);

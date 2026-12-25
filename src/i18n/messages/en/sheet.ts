@@ -1,8 +1,8 @@
 import type { Translation } from "../../message.ts";
 import type { sheet as source } from "../pl/sheet.ts";
 
-// Drafts of the printed texts (S-72, phase 3): the choices for the ones that do not fit are in
-// context/changes/english-version/decisions.md.
+// The printed texts in British English. A text that does not fit is not shortened quietly: the bubble breaks or shrinks
+// it (`bubbleLines`), and the tests of the Polish file cover this one too.
 export const sheet = {
   "sheet.label.start": "Start",
   "sheet.label.finish": "Finish",

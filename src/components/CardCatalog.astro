@@ -9,6 +9,7 @@ import {
   cardSkills,
   cardTitle,
   cardsInCatalogOrder,
+  thumbnailOf,
 } from "@/lib/cards";
 
 const { language } = Astro.locals;
@@ -68,7 +69,7 @@ const chips = [{ id: "wszystkie", label: t(language, "catalog.allSkills") }, ...
         >
           <div class="relative">
             <img
-              src={kind.thumbnail}
+              src={thumbnailOf(language, kind.id)}
               alt=""
               width="210"
               height="297"

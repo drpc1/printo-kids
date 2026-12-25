@@ -1,5 +1,3 @@
-const INSTRUCTION_LINES = ["Który nie pasuje?", "Zakreśl go."] as const;
-
 /**
  * How the "Który nie pasuje" card is drawn, in page units (mm on an A4 sheet). The page component, the catalog
  * thumbnail script and the layout test all read these, so none of them can drift from the printed card.
@@ -35,10 +33,7 @@ export const ODD_ONE_OUT_SHEET = {
   filledStroke: 0.4,
   /** Font size of the instruction when no character stands in the band (one line). */
   plainInstructionSize: 7,
-  /** The instruction, one entry per line of the speech bubble. */
-  instructionLines: INSTRUCTION_LINES,
-  /** The instruction as one sentence, as the character says it in the speech bubble. */
-  instructionText: INSTRUCTION_LINES.join(" "),
+  instructionKey: "sheet.niepasuje.instruction",
   /** What the speaker of the game view reads (GitHub 683): on screen the child taps a picture instead of circling it. */
   screenInstruction: "Wybierz element, który nie pasuje do innych w rzędzie.",
 } as const;

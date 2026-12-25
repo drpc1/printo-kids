@@ -66,7 +66,7 @@ Plan a wykonanie:
 - **Location**: scripts/print-fit-report.mjs
 - **Detail**: Ok. 1250 linii, większość to dane wariantów i rysunki potrzebne tylko do tej decyzji. Poza planem: pomiar w przeglądarce na stronie i kopia `krab.webp` (31 kB) w `print-fit/`, żeby strona działała bez serwera.
 - **Fix**: Po fazie 4 dopasowania pilnują testy, więc wtedy zdecydować, czy skrypt usunąć.
-- **Decision**: PENDING
+- **Decision**: FIXED — skrypt usunięty w fazie 4: dopasowania pilnują `speech.test.ts` i `plain-instruction-cards.test.ts` dla każdego języka. Zostaje `print-fit/` z wynikiem.
 
 ## Kryteria ręczne
 
