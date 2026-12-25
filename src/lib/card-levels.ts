@@ -8,7 +8,7 @@ import { DICTATION_LEVELS } from "./dictation/levels.ts";
 import { LEVELS as MAZE_LEVELS } from "./maze/levels.ts";
 import { levelLabel, levelOption, type LevelOption, type LevelTextSource } from "./level-text.ts";
 import { MATH_CROSSWORD_LEVELS } from "./math-crossword/levels.ts";
-import { MONEY_CURRENCIES } from "./money/currencies.ts";
+import { moneyCurrenciesOf } from "./money/currencies.ts";
 import { moneyLevelOption, moneyLevels } from "./money/levels.ts";
 import { NONOGRAM_SIZES } from "./nonogram/sizes.ts";
 import { NUMBER_MAZE_LEVELS } from "./number-maze/levels.ts";
@@ -70,7 +70,7 @@ function sudokuGroups(language: LanguageId): readonly CardLevelGroup[] {
 
 /** Money: one group per currency, because the nominals and so the level descriptions differ by currency. */
 function moneyGroups(language: LanguageId): readonly CardLevelGroup[] {
-  return MONEY_CURRENCIES.map((currency) => ({
+  return moneyCurrenciesOf(language).map((currency) => ({
     heading: t(language, currency.headingKey),
     rows: moneyLevels(currency.id).map((level) => rowOf(moneyLevelOption(language, level))),
   }));

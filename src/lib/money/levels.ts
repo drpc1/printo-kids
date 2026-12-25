@@ -32,7 +32,7 @@ export const DEFAULT_MONEY_LEVEL_ID: MoneyLevelId = "sredni";
 
 /**
  * The nominals and the largest pile of each level and currency. The easy level has coins only, except in dollars, which have
- * notes only (1 and 5 $ on the easy level). The hard level reaches 100 (notes of 50 and 100).
+ * notes only (1 and 5 $ on the easy level). The hard level reaches 100 (notes of 50 and 100), in pounds 50, their largest note.
  */
 const SPECS: Record<MoneyCurrencyId, Record<MoneyLevelId, { nominals: readonly number[]; maxSum: number }>> = {
   pln: {
@@ -49,6 +49,11 @@ const SPECS: Record<MoneyCurrencyId, Record<MoneyLevelId, { nominals: readonly n
     latwy: { nominals: [1, 5], maxSum: 10 },
     sredni: { nominals: [1, 5, 10], maxSum: 20 },
     trudny: { nominals: [1, 5, 10, 20, 50, 100], maxSum: 200 },
+  },
+  gbp: {
+    latwy: { nominals: [1, 2], maxSum: 10 },
+    sredni: { nominals: [1, 2, 5], maxSum: 20 },
+    trudny: { nominals: [1, 2, 5, 10, 20, 50], maxSum: 200 },
   },
 };
 

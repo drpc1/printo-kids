@@ -56,6 +56,11 @@ void describe("moneyLevels", () => {
       ["sredni", [1, 5, 10], 20, 8],
       ["trudny", [1, 5, 10, 20, 50, 100], 200, 10],
     ]);
+    assert.deepEqual(rows("gbp"), [
+      ["latwy", [1, 2], 10, 5],
+      ["sredni", [1, 2, 5], 20, 8],
+      ["trudny", [1, 2, 5, 10, 20, 50], 200, 10],
+    ]);
   });
 
   void test("every nominal of every level is a value of its currency", () => {
@@ -91,7 +96,7 @@ void describe("moneyLevels", () => {
   });
 
   void test("the first level has coins only, except in dollars, which have notes only", () => {
-    for (const currency of ["pln", "eur"] as const) {
+    for (const currency of ["pln", "eur", "gbp"] as const) {
       assert.ok(moneyLevelById("latwy", currency).nominals.every((value) => pieceKind(value, currency) === "coin"));
     }
     assert.deepEqual(moneyLevelById("latwy", "usd").nominals, [1, 5]);
@@ -119,10 +124,14 @@ void describe("moneyLevels", () => {
       moneyLevelDescription("pl", moneyLevelById("trudny", "pln")),
       "monety i banknoty do 100 zł, liczba sztuk często myli",
     );
+    assert.equal(
+      moneyLevelDescription("pl", moneyLevelById("sredni", "gbp")),
+      "monety 1 i 2 £, banknot 5 £, liczba sztuk czasem myli",
+    );
   });
 
   void test("the English descriptions write the sign where English puts it", () => {
-    const english = (id: "latwy" | "sredni" | "trudny", currency: "pln" | "eur" | "usd"): string =>
+    const english = (id: "latwy" | "sredni" | "trudny", currency: "pln" | "eur" | "usd" | "gbp"): string =>
       moneyLevelDescription("en", moneyLevelById(id, currency));
     assert.equal(english("latwy", "pln"), "1, 2 and 5 zł coins, small piles, the number of pieces does not mislead");
     assert.equal(english("sredni", "eur"), "€1 and €2 coins, €5 note, the number of pieces sometimes misleads");
@@ -130,6 +139,8 @@ void describe("moneyLevels", () => {
     assert.equal(english("trudny", "usd"), "notes up to $100, the number of pieces often misleads");
     assert.equal(english("trudny", "eur"), "coins and notes up to €100, the number of pieces often misleads");
     assert.equal(english("trudny", "pln"), "coins and notes up to 100 zł, the number of pieces often misleads");
+    assert.equal(english("sredni", "gbp"), "£1 and £2 coins, £5 note, the number of pieces sometimes misleads");
+    assert.equal(english("trudny", "gbp"), "coins and notes up to £50, the number of pieces often misleads");
   });
 
   void test("the default is średni and lookups work", () => {

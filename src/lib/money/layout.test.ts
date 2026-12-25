@@ -180,7 +180,8 @@ void describe("the fullest pile of every level", () => {
       const level = moneyLevelById("trudny", currency);
       const hasCoins = PIECES[currency].some((piece) => piece.kind === "coin");
       const pieces = hasCoins ? level.maxPieces : level.maxNotes;
-      const values = Array.from({ length: pieces }, (_, index) => (index < level.maxNotes ? 100 : 1));
+      const note = Math.max(...level.nominals);
+      const values = Array.from({ length: pieces }, (_, index) => (index < level.maxNotes ? note : 1));
       const pile = layoutPile(values, area.innerWidth, currency);
 
       assert.ok(pile.height <= area.innerHeight, `${currency}: ${pile.height} > ${area.innerHeight}`);

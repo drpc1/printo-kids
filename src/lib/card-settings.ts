@@ -1,3 +1,4 @@
+import type { LanguageId } from "../i18n/languages.ts";
 import {
   CODING_LEVELS,
   CODING_MODE_IDS,
@@ -22,7 +23,7 @@ import {
   MATH_CROSSWORD_LEVELS,
   type MathCrosswordLevelId,
 } from "./math-crossword/levels.ts";
-import { DEFAULT_MONEY_CURRENCY_ID, MONEY_CURRENCY_IDS, type MoneyCurrencyId } from "./money/currencies.ts";
+import { defaultMoneyCurrency, MONEY_CURRENCY_IDS, type MoneyCurrencyId } from "./money/currencies.ts";
 import { DEFAULT_MONEY_LEVEL_ID, MONEY_LEVEL_IDS, type MoneyLevelId } from "./money/levels.ts";
 import { DEFAULT_NONOGRAM_SIZE_ID, NONOGRAM_SIZES, type NonogramSizeId } from "./nonogram/sizes.ts";
 import { DEFAULT_ODD_ONE_OUT_LEVEL_ID, ODD_ONE_OUT_LEVELS, type OddOneOutLevelId } from "./odd-one-out/levels.ts";
@@ -73,6 +74,12 @@ export interface MoneySettings {
   currency: MoneyCurrencyId;
   colors: boolean;
 }
+
+/**
+ * The money card as it is stored. A record from before the currencies has none, and it stays without one until the bar
+ * of this card is saved: the page fills it with the currency of its language (`cardSettingsOf`).
+ */
+export type StoredMoneySettings = Omit<MoneySettings, "currency"> & Partial<Pick<MoneySettings, "currency">>;
 
 export interface OddOneOutSettings {
   level: OddOneOutLevelId;
@@ -144,7 +151,7 @@ export interface CardSettingsMap {
   sudoku?: SudokuCardSettings;
   nonogram?: NonogramSettings;
   dyktando?: DictationSettings;
-  pieniadze?: MoneySettings;
+  pieniadze?: StoredMoneySettings;
   niepasuje?: OddOneOutSettings;
   kopiuj?: CopyDrawingSettings;
   szlaczki?: PatternLinesSettings;
@@ -177,19 +184,23 @@ export const CARD_SETTINGS_IDS: readonly CardSettingsId[] = [
   "cienie",
 ];
 
-/** The settings of one card. */
-export type CardSettingsOf<K extends CardSettingsId> = NonNullable<CardSettingsMap[K]>;
+type StoredCards = { [K in CardSettingsId]-?: NonNullable<CardSettingsMap[K]> };
 
-type Defaults = { [K in CardSettingsId]-?: NonNullable<CardSettingsMap[K]> };
+/** The settings as a page uses them: like the stored ones, with the currency always there. */
+type FullCards = Omit<StoredCards, "pieniadze"> & { pieniadze: MoneySettings };
 
-const DEFAULTS: Defaults = {
+/** The settings of one card, every field present. */
+export type CardSettingsOf<K extends CardSettingsId> = FullCards[K];
+
+/** The money card has no currency here: its default depends on the language of the page. */
+const DEFAULTS: StoredCards = {
   labirynt: { level: DEFAULT_LEVEL_ID },
   symetria: { level: DEFAULT_SYMMETRY_LEVEL_ID, colors: false, category: DEFAULT_OBJECT_CATEGORY_ID },
   sekwencje: { level: DEFAULT_SEQUENCE_LEVEL_ID, colors: false },
   sudoku: { ...DEFAULT_SUDOKU_SETTINGS, colors: false },
   nonogram: { level: DEFAULT_NONOGRAM_SIZE_ID, category: DEFAULT_OBJECT_CATEGORY_ID },
   dyktando: { level: DEFAULT_DICTATION_LEVEL_ID, category: DEFAULT_OBJECT_CATEGORY_ID },
-  pieniadze: { level: DEFAULT_MONEY_LEVEL_ID, currency: DEFAULT_MONEY_CURRENCY_ID, colors: false },
+  pieniadze: { level: DEFAULT_MONEY_LEVEL_ID, colors: false },
   niepasuje: { level: DEFAULT_ODD_ONE_OUT_LEVEL_ID, colors: false },
   kopiuj: { level: DEFAULT_COPY_DRAWING_LEVEL_ID, category: DEFAULT_OBJECT_CATEGORY_ID, colors: false },
   szlaczki: { level: DEFAULT_PATTERN_LINES_LEVEL_ID, lines: true },
@@ -201,28 +212,42 @@ const DEFAULTS: Defaults = {
   cienie: { level: DEFAULT_SHADOWS_LEVEL_ID },
 };
 
-export function defaultCardSettings<K extends CardSettingsId>(cardId: K): CardSettingsOf<K> {
-  return { ...DEFAULTS[cardId] };
+export function defaultCardSettings<K extends CardSettingsId>(language: LanguageId, cardId: K): CardSettingsOf<K> {
+  return cardSettingsOf(language, {}, cardId);
 }
 
-/** The settings of one card: the stored ones when there are some, otherwise the defaults. */
-export function cardSettingsOf<K extends CardSettingsId>(map: CardSettingsMap, cardId: K): CardSettingsOf<K> {
-  return map[cardId] ?? defaultCardSettings(cardId);
+/**
+ * The settings of one card: the stored ones when there are some, otherwise the defaults. A stored currency always wins;
+ * a missing one is the default of `language`, the language of the page.
+ */
+export function cardSettingsOf<K extends CardSettingsId>(
+  language: LanguageId,
+  map: CardSettingsMap,
+  cardId: K,
+): CardSettingsOf<K> {
+  const settings = { ...(map[cardId] ?? DEFAULTS[cardId]) };
+  if (cardId === "pieniadze") {
+    const money = settings as StoredMoneySettings;
+    money.currency ??= defaultMoneyCurrency(language);
+  }
+  return settings as unknown as CardSettingsOf<K>;
 }
 
 /** A new map with `patch` applied to one card. The result is normalized, so an impossible combination never persists. */
 export function withCardSettings<K extends CardSettingsId>(
+  language: LanguageId,
   map: CardSettingsMap,
   cardId: K,
   patch: Partial<CardSettingsOf<K>>,
 ): CardSettingsMap {
-  const next = normalizeCard(cardId, { ...cardSettingsOf(map, cardId), ...patch });
+  const next = normalizeCard(cardId, { ...cardSettingsOf(language, map, cardId), ...patch });
   return { ...map, [cardId]: next };
 }
 
 /**
  * Reads the stored `cards` field of a profile or of the last-used parameters. Anything unreadable becomes the
- * default of that one field; a card that is absent stays absent, so the page starts from its defaults.
+ * default of that one field; a card that is absent stays absent, so the page starts from its defaults. So does the
+ * currency of the money card: its default depends on the language of the page, which a stored record does not know.
  */
 export function parseCardSettings(raw: unknown): CardSettingsMap {
   if (!isRecord(raw)) {
@@ -270,11 +295,13 @@ function isMazeLevel(value: unknown): value is LevelId {
   return typeof value === "string" && LEVELS.some((level) => level.id === value);
 }
 
-function parseCard<K extends CardSettingsId>(cardId: K, stored: Record<string, unknown>): CardSettingsOf<K> {
-  const defaults = defaultCardSettings(cardId);
+function parseCard<K extends CardSettingsId>(cardId: K, stored: Record<string, unknown>): StoredCards[K] {
   const parsed: Record<string, unknown> = {};
-  for (const [field, fallback] of Object.entries(defaults)) {
+  for (const [field, fallback] of Object.entries(DEFAULTS[cardId])) {
     parsed[field] = fieldValue(cardId, field, stored[field], fallback);
+  }
+  if (cardId === "pieniadze" && MONEY_CURRENCY_IDS.includes(stored.currency as MoneyCurrencyId)) {
+    parsed.currency = stored.currency;
   }
 
   return normalizeCard(cardId, parsed as unknown as CardSettingsOf<K>);
@@ -286,9 +313,6 @@ function fieldValue(cardId: CardSettingsId, field: string, value: unknown, fallb
   }
   if (field === "category") {
     return OBJECT_CATEGORY_CHOICE_IDS.some((id) => id === value) ? value : fallback;
-  }
-  if (field === "currency") {
-    return MONEY_CURRENCY_IDS.includes(value as MoneyCurrencyId) ? value : fallback;
   }
   if (field === "size") {
     return SUDOKU_SIZES.some((size) => size.id === value) ? value : fallback;
