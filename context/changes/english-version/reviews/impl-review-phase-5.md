@@ -60,7 +60,7 @@ Przegląd zrobiony w tej samej sesji co kod, bez osobnych recenzentów.
 - **Location**: scripts/build-thumbnails.mjs, public/thumbnails/en/pieniadze.svg
 - **Detail**: Miniatura nie ma znaku waluty, ale piątka jest na niej monetą, a w funtach 5 to banknot. Plan fazy 5 nie obejmuje miniatur.
 - **Fix**: W fazie 7 zbudować angielską miniaturę w walucie domyślnej języka.
-- **Decision**: PENDING
+- **Decision**: FIXED (faza 7a)
 
 ### F4 — PRD i słownik domeny nie wymieniają jeszcze funtów
 

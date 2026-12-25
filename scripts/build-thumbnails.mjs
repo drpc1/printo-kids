@@ -33,6 +33,7 @@ import { generateDictationCard } from "../src/lib/dictation/generate.ts";
 import { layoutDictationSheet } from "../src/lib/dictation/layout.ts";
 import { DICTATION_LEVEL_LAT6 } from "../src/lib/dictation/levels.ts";
 import { DICTATION_SHEET, formatDictationCommand } from "../src/lib/dictation/sheet.ts";
+import { defaultMoneyCurrency, moneyCurrencyById } from "../src/lib/money/currencies.ts";
 import { generateMoneyCard } from "../src/lib/money/generate.ts";
 import { layoutMoneySheet, layoutPile } from "../src/lib/money/layout.ts";
 import { DEFAULT_MONEY_LEVEL_ID, moneyLevelById } from "../src/lib/money/levels.ts";
@@ -238,7 +239,10 @@ function shadowsPictureSvg(id, field, shadow) {
   return `<g transform="translate(${num(field.x)} ${num(field.y)}) scale(${num(field.size / PICTURE_BOX)})">${parts.join("")}</g>`;
 }
 
-/** Every card with the printed words of one language; the seeds are fixed, so the tasks are the same in all of them. */
+/**
+ * Every card with the printed words of one language; the seeds are fixed, so the tasks are the same in all of them,
+ * except "Kto ma więcej", which is drawn in the default currency of the language.
+ */
 function buildThumbnails(language) {
   const level = levelById(LEVEL_ID);
   const maze = mazeEngine.generate({ level: LEVEL_ID }, mulberry32(SEED), null).card;
@@ -616,11 +620,19 @@ function buildThumbnails(language) {
   console.log(`Wrote ${dictationOutFile} (${dictationCard.key}, ${dictationCard.commands.length} commands)`);
 
   // Money card: the same elements MoneySheet draws (src/components/MoneyGenerator.tsx), in literal black, with the shared
-  // drawing constants from src/lib/money/sheet.ts. The band holds the plain instruction (no character).
+  // drawing constants from src/lib/money/sheet.ts. The band holds the plain instruction (no character). The pieces are
+  // those of the currency a page in this language starts with: in pounds the 5 is a note, and the black drawing carries
+  // the sign, as MoneyPile.tsx draws it (złoty pieces carry none).
   const MONEY_SEED = 20261101;
   const MONEY = MONEY_SHEET;
 
-  const moneyCard = generateMoneyCard(mulberry32(MONEY_SEED), null, moneyLevelById(DEFAULT_MONEY_LEVEL_ID, "pln"));
+  const moneyCurrency = defaultMoneyCurrency(language);
+  const moneySymbol = moneyCurrency === "pln" ? null : moneyCurrencyById(moneyCurrency).symbol;
+  const moneyCard = generateMoneyCard(
+    mulberry32(MONEY_SEED),
+    null,
+    moneyLevelById(DEFAULT_MONEY_LEVEL_ID, moneyCurrency),
+  );
   if (moneyCard === null) {
     throw new Error(`Seed ${MONEY_SEED} did not produce a valid money card`);
   }
@@ -662,14 +674,20 @@ function buildThumbnails(language) {
       const laid = layoutPile(values, area.innerWidth, moneyCard.currency);
       const left = area.x + MONEY.pilePadding;
       const top = area.y + MONEY.pilePadding + (area.innerHeight - laid.height) / 2;
+      const lift = moneySymbol === null ? 0 : MONEY.coinValueLift;
       for (const piece of laid.pieces) {
         const x = left + piece.x;
         const y = top + piece.y;
         if (piece.kind === "coin") {
           moneyLines.push(
             `<circle cx="${num(x + piece.width / 2)}" cy="${num(y + piece.height / 2)}" r="${num(piece.width / 2 - MONEY.coinStroke / 2)}" fill="#fff" stroke="#000" stroke-width="${MONEY.coinStroke}"/>`,
-            `<text x="${num(x + piece.width / 2)}" y="${num(y + piece.height / 2)}" font-size="${MONEY.coinFontSize}" ${moneyFont}>${piece.value}</text>`,
+            `<text x="${num(x + piece.width / 2)}" y="${num(y + piece.height / 2 - lift)}" font-size="${MONEY.coinFontSize}" ${moneyFont}>${piece.value}</text>`,
           );
+          if (moneySymbol !== null) {
+            moneyLines.push(
+              `<text x="${num(x + piece.width / 2)}" y="${num(y + piece.height - MONEY.coinStroke - 1.8)}" font-size="${MONEY.currencySymbolFontSize}" ${moneyFont}>${moneySymbol}</text>`,
+            );
+          }
         } else {
           const inner = MONEY.noteInnerInset;
           moneyLines.push(
@@ -677,6 +695,12 @@ function buildThumbnails(language) {
             `<rect x="${num(x + inner)}" y="${num(y + inner)}" width="${piece.width - 2 * inner}" height="${piece.height - 2 * inner}" rx="0.6" fill="none" stroke="#000" stroke-width="${MONEY.noteInnerStroke}"/>`,
             `<text x="${num(x + piece.width / 2)}" y="${num(y + piece.height / 2)}" font-size="${MONEY.noteFontSize}" ${moneyFont}>${piece.value}</text>`,
           );
+          if (moneySymbol !== null) {
+            // At the top right corner of the note, so it ends at its x.
+            moneyLines.push(
+              `<text x="${num(x + piece.width - inner - 1)}" y="${num(y + inner + 1.4)}" font-size="${MONEY.currencySymbolFontSize}" ${moneyFont.replace('text-anchor="middle"', 'text-anchor="end"')}>${moneySymbol}</text>`,
+            );
+          }
         }
       }
     }
