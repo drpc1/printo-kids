@@ -778,7 +778,7 @@ Teksty, które czyta tylko markup `.astro` (zdanie pod nagłówkiem, opisy kart,
 - [ ] 7.1 `npm test`, `npx astro check`, `npm run lint`, `npm run depcruise`, `npm run build`
 - [ ] 7.2 Pełne e2e na projektach CI z `english-cards.spec.ts`
 - [ ] 7.3 Smoke zielony na `npm run preview`
-- [x] 7.4 Grep polskich znaków w `src` poza słownikiem zgadza się z listą wyjątków
+- [x] 7.4 Grep polskich znaków w `src` poza słownikiem zgadza się z listą wyjątków — 319e4b94
 
 #### Manual
 
