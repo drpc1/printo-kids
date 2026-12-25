@@ -40,7 +40,7 @@ Husky lint-staged runs `eslint --fix` on `*.{ts,tsx,astro}` and `prettier --writ
 
 - `main` is the working branch and the staging environment: Workers Builds deploys the Worker `printo-kids-staging` from it (build variable `CLOUDFLARE_ENV=staging`, which turns on `X-Robots-Tag: noindex`). Pull requests go to `main`.
 - `prod` is production: Workers Builds deploys the Worker `printo-kids` from it. Nothing is pushed to `prod` directly; its ruleset requires a pull request, `ci`, `smoke` and `e2e`, and only merge commits.
-- Release: test staging with the checklist in @.github/PULL_REQUEST_TEMPLATE/release.md, open a PR `main` → `prod` titled "Wydanie RRRR-MM-DD" (`?template=release.md`), merge with a merge commit (no squash), then tag `vRRRR.MM.DD` (`.2` for a second release the same day).
+- Release: test staging with the checklist in `.github/PULL_REQUEST_TEMPLATE/release.md` (not imported; Read it only when preparing a release), open a PR `main` → `prod` titled "Wydanie RRRR-MM-DD" (`?template=release.md`), merge with a merge commit (no squash), then tag `vRRRR.MM.DD` (`.2` for a second release the same day).
 - Urgent fix: branch from `prod`, PR into `prod`, then merge `prod` into `main` so the fix is not lost on staging.
 - Environments are chosen at build time with `CLOUDFLARE_ENV` (one build per environment); do not pass `--env` to `wrangler deploy`. Non-production branch builds are off in both Workers, so there are no PR previews.
 
