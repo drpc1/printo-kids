@@ -1,4 +1,4 @@
-import { LANGUAGES, type LanguageId } from "../../i18n/languages.ts";
+import { languageTag, type LanguageId } from "../../i18n/languages.ts";
 
 /** The part of a browser `SpeechSynthesisVoice` the choice reads; a plain object in tests. */
 export interface VoiceLike {
@@ -14,11 +14,21 @@ function subtags(tag: string): string[] {
 }
 
 /**
+ * The region among the subtags: two letters or three digits after the language ("gb" of "en-GB" and "en-Latn-GB"). The
+ * single letter of an extension ("en-u-ca-…") ends the search.
+ */
+function regionOf([, ...rest]: readonly string[]): string | undefined {
+  const extension = rest.findIndex((subtag) => subtag.length === 1);
+  return (extension === -1 ? rest : rest.slice(0, extension)).find((subtag) => /^(?:[a-z]{2}|\d{3})$/.test(subtag));
+}
+
+/**
  * Voices known by name to be a woman's or a man's, per language. The browser does not say a voice's gender, so the
  * name is all there is. Polish: Paulina and Adam on Windows (Adam comes first in the list), Zosia on Apple, Zofia,
  * Agnieszka and Marek among the online voices, "Google polski" in Chrome, and the Ivona-style names some devices
- * install. English is a minimal British list (Libby, Sonia and Ryan online on Windows, Hazel and George on Windows,
- * Serena and Daniel on Apple, the two "Google UK English" voices in Chrome); S-72 extends it.
+ * install. English: British voices first (Hazel, Susan and George on Windows; Libby, Sonia, Maisie, Ryan and Thomas
+ * online; Kate, Serena, Stephanie, Martha, Daniel, Oliver and Arthur on Apple; the two "Google UK English" voices in
+ * Chrome), then the common ones of other regions, which only count when the device has no British voice.
  */
 const GENDER_NAMES: Record<LanguageId, { female: RegExp; male: RegExp }> = {
   pl: {
@@ -26,8 +36,9 @@ const GENDER_NAMES: Record<LanguageId, { female: RegExp; male: RegExp }> = {
     male: /\b(adam|marek|krzysztof|jacek|jan)\b/i,
   },
   en: {
-    female: /\b(libby|sonia|hazel|serena|google uk english female)\b/i,
-    male: /\b(ryan|george|daniel|google uk english male)\b/i,
+    female:
+      /\b(libby|sonia|hazel|serena|susan|maisie|kate|stephanie|martha|samantha|allison|ava|zira|aria|jenny|karen|moira|tessa|google uk english female)\b/i,
+    male: /\b(ryan|george|daniel|thomas|oliver|arthur|alex|fred|david|mark|guy|google uk english male)\b/i,
   },
 };
 
@@ -55,14 +66,14 @@ function genderRank(voice: VoiceLike, language: LanguageId): number {
  * where the device runs a voice of the language, a network voice is never picked, whatever its region or gender.
  */
 export function pickVoice<V extends VoiceLike>(voices: readonly V[], language: LanguageId): V | null {
-  const wanted = subtags(LANGUAGES.find((entry) => entry.id === language)?.tag ?? language);
+  const wanted = subtags(languageTag(language));
   const primary = wanted[0];
-  const region = wanted.at(1);
+  const region = regionOf(wanted);
   const ofLanguage = voices.filter((voice) => subtags(voice.lang)[0] === primary);
   const local = ofLanguage.filter((voice) => voice.localService);
   const pool = local.length > 0 ? local : ofLanguage;
   const rank = (voice: V): number =>
-    (region === undefined || subtags(voice.lang).at(1) === region ? 0 : 3) + genderRank(voice, language);
+    (region === undefined || regionOf(subtags(voice.lang)) === region ? 0 : 3) + genderRank(voice, language);
   let best: V | null = null;
   for (const voice of pool) {
     if (best === null || rank(voice) < rank(best)) {

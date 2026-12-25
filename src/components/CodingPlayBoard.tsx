@@ -337,7 +337,7 @@ export function CodingPlayBoard({
       ref={attach}
       viewBox={layout.viewBox}
       role="group"
-      aria-label="Karta"
+      aria-label={t(language, "play.card")}
       data-card-key={codingKey(card)}
       data-answer={codingAnswer(card)}
       {...(follows ? svgProps : {})}
@@ -417,7 +417,7 @@ export function CodingPlayBoard({
                 <g
                   key={`${r}-${c}`}
                   role="button"
-                  aria-label={`Rząd ${r + 1}, kolumna ${c + 1}`}
+                  aria-label={t(language, "play.gridCell", { row: r + 1, column: c + 1 })}
                   aria-pressed={onRoute}
                   aria-disabled={blocked || undefined}
                   data-cell={`${c},${r}`}
@@ -462,7 +462,7 @@ export function CodingPlayBoard({
           <g
             key={index}
             role="button"
-            aria-label={`Pole ${index + 1}`}
+            aria-label={t(language, "play.field", { number: index + 1 })}
             aria-pressed={selected}
             aria-disabled={given || walking || undefined}
             data-done={lit || undefined}

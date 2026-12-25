@@ -109,6 +109,43 @@ void describe("pickVoice for English", () => {
     assert.equal(pickVoice([british, alex], "en"), british);
   });
 
+  void test("a region after a script subtag counts: en-Latn-GB is British, en-Latn-US is not", () => {
+    // A known woman of another region: only the region can put the unknown British voice first.
+    const samantha = voice("Samantha", "en-US", true);
+    const british = voice("English", "en-Latn-GB", true);
+    const american = voice("English", "en-Latn-US", true);
+    const plain = voice("English (United Kingdom)", "en-GB", true);
+    assert.equal(pickVoice([samantha, british], "en"), british);
+    assert.equal(pickVoice([american, plain], "en"), plain);
+  });
+
+  void test("an extension is not a region: en-US-u-rg-gb is American", () => {
+    const extended = voice("English", "en-US-u-rg-gb", true);
+    const unknown = voice("English", "en-u-gb", true);
+    const british = voice("English (United Kingdom)", "en-GB", true);
+    assert.equal(pickVoice([extended, unknown, british], "en"), british);
+  });
+
+  void test("the known names of Windows, the online service and Apple: a woman's before a man's", () => {
+    const pairs = [
+      ["Microsoft George - English (United Kingdom)", "Microsoft Susan - English (United Kingdom)"],
+      [
+        "Microsoft Thomas Online (Natural) - English (United Kingdom)",
+        "Microsoft Maisie Online (Natural) - English (United Kingdom)",
+      ],
+      ["Oliver", "Kate"],
+      ["Arthur", "Martha"],
+      ["Daniel", "Stephanie (Enhanced)"],
+    ] as const;
+    for (const [man, woman] of pairs) {
+      const male = voice(man, "en-GB", true);
+      const female = voice(woman, "en-GB", true);
+      const unknown = voice("English (United Kingdom)", "en-GB", true);
+      assert.equal(pickVoice([male, unknown, female], "en"), female, woman);
+      assert.equal(pickVoice([male, unknown], "en"), unknown, man);
+    }
+  });
+
   void test("the region comes before gender: a British man's voice wins over an American woman's", () => {
     const george = voice("Microsoft George - English (United Kingdom)", "en-GB", true);
     const samantha = voice("Samantha", "en-US", true);

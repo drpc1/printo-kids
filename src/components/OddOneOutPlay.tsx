@@ -3,6 +3,8 @@ import { Check } from "lucide-react";
 import { OddOneOutPlayBoard, oddOneOutBoardAspect } from "@/components/OddOneOutPlayBoard";
 import { RoundButton } from "@/components/PlayControls";
 import { GAME_KEYS, PlayShell } from "@/components/PlayShell";
+import { useLanguage } from "@/hooks/useLanguage";
+import { t } from "@/i18n/t";
 import {
   canCheck,
   checkPlay,
@@ -14,6 +16,7 @@ import {
 } from "@/lib/odd-one-out/play";
 import type { OddOneOutCard } from "@/lib/odd-one-out/rules";
 import { ODD_ONE_OUT_SHEET } from "@/lib/odd-one-out/sheet";
+import { instructionSpeech } from "@/lib/play/instruction-speech";
 import { cn } from "@/lib/utils";
 
 /**
@@ -38,6 +41,8 @@ export function OddOneOutPlay({
   /** Called once the view has left its history entry. */
   onClose: () => void;
 }) {
+  const language = useLanguage();
+  const title = t(language, "play.title", { title: t(language, "card.niepasuje.title") });
   const [state, setState] = useState<OddOneOutPlayState | null>(() => (card === null ? null : startPlay(card)));
   const [shownKey, setShownKey] = useState(card?.key ?? null);
 
@@ -51,12 +56,12 @@ export function OddOneOutPlay({
     // The shell stays mounted so it leaves its history entry; it renders nothing.
     return (
       <PlayShell
-        title="Który nie pasuje na ekranie"
+        title={title}
         closed
         inProgress={false}
         praise={false}
         characterSrc={characterSrc}
-        nextLabel="Nowa karta"
+        nextLabel={t(language, "play.newCard")}
         onClose={onClose}
         onNext={onNewCard}
         onGameKey={() => undefined}
@@ -90,13 +95,13 @@ export function OddOneOutPlay({
 
   return (
     <PlayShell
-      title="Który nie pasuje na ekranie"
+      title={title}
       contentProps={{ "data-odd-one-out-play": "" }}
       closed={false}
       inProgress={playInProgress(playState)}
       praise={playState.solved}
       characterSrc={characterSrc}
-      nextLabel="Nowa karta"
+      nextLabel={t(language, "play.newCard")}
       onClose={onClose}
       onNext={onNewCard}
       onGameKey={handleKeyDown}
@@ -113,7 +118,7 @@ export function OddOneOutPlay({
       controls={null}
       action={
         <RoundButton
-          label="Sprawdź"
+          label={t(language, "play.check")}
           onPress={() => {
             setState(checkPlay(playState, playCard));
           }}
@@ -122,7 +127,7 @@ export function OddOneOutPlay({
           <Check aria-hidden className={cn("size-1/2")} />
         </RoundButton>
       }
-      speech={{ text: ODD_ONE_OUT_SHEET.screenInstruction, language: "pl", key: playCard.key }}
+      speech={instructionSpeech(language, ODD_ONE_OUT_SHEET.screenInstructionKey, playCard.key)}
     />
   );
 }

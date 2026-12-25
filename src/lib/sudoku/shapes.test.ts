@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, test } from "node:test";
-import { SUDOKU_SHAPES, SUDOKU_SHAPES_4, SUDOKU_SHAPE_NAMES, sudokuShapePath } from "./shapes.ts";
+import { t } from "../../i18n/t.ts";
+import { SUDOKU_SHAPES, SUDOKU_SHAPES_4, SUDOKU_SHAPE_KEYS, sudokuShapePath } from "./shapes.ts";
 
 const CX = 100;
 const CY = 50;
@@ -14,7 +15,7 @@ void describe("sudoku shapes", () => {
   void test("there are nine distinct shapes, each with a name", () => {
     assert.equal(SUDOKU_SHAPES.length, 9);
     assert.equal(new Set(SUDOKU_SHAPES).size, 9);
-    for (const id of SUDOKU_SHAPES) assert.ok(SUDOKU_SHAPE_NAMES[id].length > 0, id);
+    assert.equal(new Set(SUDOKU_SHAPES.map((id) => t("pl", SUDOKU_SHAPE_KEYS[id]))).size, 9);
   });
 
   void test("the 4×4 pool is the five simplest shapes, all among the nine", () => {

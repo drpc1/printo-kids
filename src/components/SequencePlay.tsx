@@ -4,15 +4,17 @@ import { PaletteButton, RoundButton } from "@/components/PlayControls";
 import { GAME_KEYS, PlayShell } from "@/components/PlayShell";
 import {
   NUMBER_BASELINE_SHIFT,
-  SEQUENCE_SHAPE_NAMES,
   SequencePlayBoard,
   sequenceBoardAspect,
   sequenceFieldPerBoardHeight,
   sequenceFieldPerBoardWidth,
+  sequenceShapeName,
 } from "@/components/SequencePlayBoard";
 import { SequenceShapeGlyph } from "@/components/SequenceShapeGlyph";
+import { useLanguage } from "@/hooks/useLanguage";
 import { usePaletteColumns } from "@/hooks/usePaletteColumns";
 import { t } from "@/i18n/t";
+import { instructionSpeech } from "@/lib/play/instruction-speech";
 import { sequenceShapeInk } from "@/lib/sequence/colors";
 import type { SequenceCard } from "@/lib/sequence/generate";
 import {
@@ -55,6 +57,8 @@ export function SequencePlay({
   /** Called once the view has left its history entry. */
   onClose: () => void;
 }) {
+  const language = useLanguage();
+  const title = t(language, "play.title", { title: t(language, "card.sekwencje.title") });
   const [state, setState] = useState<SequencePlayState | null>(() =>
     card === null ? null : startPlay(card, Math.random),
   );
@@ -77,12 +81,12 @@ export function SequencePlay({
     // The shell stays mounted so it leaves its history entry; it renders nothing.
     return (
       <PlayShell
-        title="Sekwencje na ekranie"
+        title={title}
         closed
         inProgress={false}
         praise={false}
         characterSrc={characterSrc}
-        nextLabel="Nowa karta"
+        nextLabel={t(language, "play.newCard")}
         onClose={onClose}
         onNext={onNewCard}
         onGameKey={() => undefined}
@@ -113,7 +117,7 @@ export function SequencePlay({
   function checkButton(className: string): React.ReactNode {
     return (
       <RoundButton
-        label="Sprawdź"
+        label={t(language, "play.check")}
         onPress={() => {
           setState(checkPlay(playState, playCard));
         }}
@@ -128,7 +132,7 @@ export function SequencePlay({
   function eraserButton(className: string): React.ReactNode {
     return (
       <PaletteButton
-        label="Gumka"
+        label={t(language, "play.eraser")}
         className={cn(buttonSize, className)}
         active={playState.tool === "eraser"}
         used={false}
@@ -165,13 +169,13 @@ export function SequencePlay({
 
   return (
     <PlayShell
-      title="Sekwencje na ekranie"
+      title={title}
       contentProps={{ "data-sequence-play": "" }}
       closed={false}
       inProgress={playInProgress(playState)}
       praise={playState.solved}
       characterSrc={characterSrc}
-      nextLabel="Nowa karta"
+      nextLabel={t(language, "play.newCard")}
       onClose={onClose}
       onNext={onNewCard}
       onGameKey={handleKeyDown}
@@ -204,7 +208,7 @@ export function SequencePlay({
               <PaletteButton
                 key={shape}
                 className={buttonSize}
-                label={SEQUENCE_SHAPE_NAMES[shape]}
+                label={sequenceShapeName(language, shape)}
                 symbol={index}
                 active={playState.tool === shape}
                 used={false}
@@ -267,7 +271,7 @@ export function SequencePlay({
           {checkButton(cn("play-wide:size-[max(56px,var(--wide-button))]"))}
         </div>
       }
-      speech={{ text: t("pl", SEQUENCE_SHEET.instructionKey), language: "pl", key: playCard.key }}
+      speech={instructionSpeech(language, SEQUENCE_SHEET.instructionKey, playCard.key)}
     />
   );
 }

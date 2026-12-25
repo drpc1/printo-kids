@@ -5,13 +5,15 @@
 // `PlayShell`; the e2e test play-speaker.spec.ts checks the views read them.
 import assert from "node:assert/strict";
 import { describe, test } from "node:test";
-import { t } from "../../i18n/t.ts";
+import { LANGUAGES, type LanguageId } from "../../i18n/languages.ts";
+import { MESSAGES, t, type PlainMessageKey } from "../../i18n/t.ts";
 import { clockModeById } from "../clock/levels.ts";
-import { CODING_LEVELS, codingInstructionKey, codingModeById, codingScreenInstruction } from "../coding/levels.ts";
+import { CODING_LEVELS, codingInstructionKey, codingModeById, codingScreenInstructionKey } from "../coding/levels.ts";
 import { MATH_CROSSWORD_SHEET } from "../math-crossword/sheet.ts";
 import { MONEY_SHEET } from "../money/sheet.ts";
 import { NUMBER_MAZE_LEVELS } from "../number-maze/levels.ts";
 import { ODD_ONE_OUT_SHEET } from "../odd-one-out/sheet.ts";
+import { instructionSpeech } from "./instruction-speech.ts";
 import { SEQUENCE_SHEET } from "../sequence/sheet.ts";
 import { SHADOWS_SHEET } from "../shadows/sheet.ts";
 import { SIZE_ORDER_SHEET } from "../size-order/sheet.ts";
@@ -21,12 +23,12 @@ import { levelLabel } from "../level-text.ts";
 interface Spoken {
   /** The card and its level or mode. */
   name: string;
-  /** What the speaker reads. */
-  speaker: string;
-  /** The sentence on the paper card. */
-  paper: string;
-  /** The sentence of the plan's table, written out, so a changed field cannot pass by itself. */
-  expected: string;
+  /** The key of what the speaker reads. */
+  speaker: PlainMessageKey;
+  /** The key of the sentence on the paper card. */
+  paper: PlainMessageKey;
+  /** The sentence in every language, written out, so a changed field cannot pass by itself. */
+  expected: Record<LanguageId, string>;
   /** The card has its own screen sentence; otherwise the speaker reads the paper sentence. */
   screen: boolean;
 }
@@ -38,88 +40,127 @@ const polacz = clockModeById("polacz");
 const SPOKEN: readonly Spoken[] = [
   {
     name: "Sudoku",
-    speaker: t("pl", SUDOKU_SHEET.instructionKey),
-    paper: t("pl", SUDOKU_SHEET.instructionKey),
-    expected: "Uzupełnij puste pola. Nic się nie powtarza w rzędzie, kolumnie i bloku.",
+    speaker: SUDOKU_SHEET.instructionKey,
+    paper: SUDOKU_SHEET.instructionKey,
+    expected: {
+      pl: "Uzupełnij puste pola. Nic się nie powtarza w rzędzie, kolumnie i bloku.",
+      en: "Fill in the empty squares. No repeats in any row, column or block.",
+    },
     screen: false,
   },
   {
     name: "Kto ma więcej",
-    speaker: MONEY_SHEET.screenInstruction,
-    paper: t("pl", MONEY_SHEET.instructionKey),
-    expected: "Gdzie jest więcej pieniędzy? Wstaw znak: większe, mniejsze albo równe.",
+    speaker: MONEY_SHEET.screenInstructionKey,
+    paper: MONEY_SHEET.instructionKey,
+    expected: {
+      pl: "Gdzie jest więcej pieniędzy? Wstaw znak: większe, mniejsze albo równe.",
+      en: "Where is there more money? Put in a sign: greater than, less than or equal to.",
+    },
     screen: true,
   },
   {
     name: "Który nie pasuje",
-    speaker: ODD_ONE_OUT_SHEET.screenInstruction,
-    paper: t("pl", ODD_ONE_OUT_SHEET.instructionKey),
-    expected: "Wybierz element, który nie pasuje do innych w rzędzie.",
+    speaker: ODD_ONE_OUT_SHEET.screenInstructionKey,
+    paper: ODD_ONE_OUT_SHEET.instructionKey,
+    expected: {
+      pl: "Wybierz element, który nie pasuje do innych w rzędzie.",
+      en: "Choose the odd one out in each row.",
+    },
     screen: true,
   },
   {
     name: "Od najmniejszego",
-    speaker: SIZE_ORDER_SHEET.screenInstruction,
-    paper: t("pl", SIZE_ORDER_SHEET.instructionKey),
-    expected: "Ułóż obrazki od najmniejszego. Przeciągnij je palcem.",
+    speaker: SIZE_ORDER_SHEET.screenInstructionKey,
+    paper: SIZE_ORDER_SHEET.instructionKey,
+    expected: {
+      pl: "Ułóż obrazki od najmniejszego. Przeciągnij je palcem.",
+      en: "Put the pictures in order from the smallest. Drag them with your finger.",
+    },
     screen: true,
   },
   {
     name: "Sekwencje",
-    speaker: t("pl", SEQUENCE_SHEET.instructionKey),
-    paper: t("pl", SEQUENCE_SHEET.instructionKey),
-    expected: "Co pasuje w puste pole? Uzupełnij.",
+    speaker: SEQUENCE_SHEET.instructionKey,
+    paper: SEQUENCE_SHEET.instructionKey,
+    expected: {
+      pl: "Co pasuje w puste pole? Uzupełnij.",
+      en: "What goes in the empty box? Fill it in.",
+    },
     screen: false,
   },
   {
     name: "Cienie",
-    speaker: t("pl", SHADOWS_SHEET.instructionKey),
-    paper: t("pl", SHADOWS_SHEET.instructionKey),
-    expected: "Połącz każdy obrazek z jego cieniem.",
+    speaker: SHADOWS_SHEET.instructionKey,
+    paper: SHADOWS_SHEET.instructionKey,
+    expected: {
+      pl: "Połącz każdy obrazek z jego cieniem.",
+      en: "Match each picture to its shadow.",
+    },
     screen: false,
   },
   {
     name: "Zegar Połącz",
-    speaker: t("pl", polacz.instructionKey),
-    paper: t("pl", polacz.instructionKey),
-    expected: "Połącz zegar z tą samą godziną.",
+    speaker: polacz.instructionKey,
+    paper: polacz.instructionKey,
+    expected: {
+      pl: "Połącz zegar z tą samą godziną.",
+      en: "Match each clock to its time.",
+    },
     screen: false,
   },
   {
     name: "Krzyżówka matematyczna",
-    speaker: t("pl", MATH_CROSSWORD_SHEET.instructionKey),
-    paper: t("pl", MATH_CROSSWORD_SHEET.instructionKey),
-    expected: "Uzupełnij krzyżówkę. Działania czytaj w prawo i w dół.",
+    speaker: MATH_CROSSWORD_SHEET.instructionKey,
+    paper: MATH_CROSSWORD_SHEET.instructionKey,
+    expected: {
+      pl: "Uzupełnij krzyżówkę. Działania czytaj w prawo i w dół.",
+      en: "Fill in the crossword. Read the sums across and down.",
+    },
     screen: false,
   },
   ...CODING_LEVELS.flatMap((level) => [
     {
       name: `Kodowanie ${levelLabel("pl", level.name)} Zapisz`,
-      speaker: codingScreenInstruction(level, zapisz),
-      paper: t("pl", codingInstructionKey(level, zapisz)),
+      speaker: codingScreenInstructionKey(level, zapisz),
+      paper: codingInstructionKey(level, zapisz),
       expected: level.grouped
-        ? "Zapisz najkrótszą drogę do mety. Liczba kratek i strzałka."
-        : "Zapisz strzałkami najkrótszą drogę do mety. Jedna strzałka to jeden krok.",
+        ? {
+            pl: "Zapisz najkrótszą drogę do mety. Liczba kratek i strzałka.",
+            en: "Write the shortest way to the finish. Number of squares and an arrow.",
+          }
+        : {
+            pl: "Zapisz strzałkami najkrótszą drogę do mety. Jedna strzałka to jeden krok.",
+            en: "Use arrows to show the shortest way to the finish. One arrow is one step.",
+          },
       screen: false,
     },
     {
       name: `Kodowanie ${levelLabel("pl", level.name)} Wykonaj`,
-      speaker: codingScreenInstruction(level, wykonaj),
-      paper: t("pl", codingInstructionKey(level, wykonaj)),
-      expected: "Poprowadź drogę zgodnie ze strzałkami.",
+      speaker: codingScreenInstructionKey(level, wykonaj),
+      paper: codingInstructionKey(level, wykonaj),
+      expected: { pl: "Poprowadź drogę zgodnie ze strzałkami.", en: "Trace the route that the arrows show." },
       screen: true,
     },
   ]),
   ...NUMBER_MAZE_LEVELS.map((level) => ({
     name: `Labirynt liczbowy ${levelLabel("pl", level.name)}`,
-    speaker: level.screenInstruction,
-    paper: t("pl", level.instructionKey),
+    speaker: level.screenInstructionKey,
+    paper: level.instructionKey,
     expected:
       level.step === 1
-        ? "Prowadź palcem po liczbach: jeden, dwa, trzy i dalej, od startu do mety."
+        ? {
+            pl: "Prowadź palcem po liczbach: jeden, dwa, trzy i dalej, od startu do mety.",
+            en: "Move your finger along the numbers: one, two, three and so on, from start to finish.",
+          }
         : level.step === 2
-          ? "Licz co dwa: dwa, cztery, sześć i dalej, od startu do mety."
-          : "Licz co pięć: pięć, dziesięć, piętnaście i dalej, od startu do mety.",
+          ? {
+              pl: "Licz co dwa: dwa, cztery, sześć i dalej, od startu do mety.",
+              en: "Count in twos: two, four, six and so on, from start to finish.",
+            }
+          : {
+              pl: "Licz co pięć: pięć, dziesięć, piętnaście i dalej, od startu do mety.",
+              en: "Count in fives: five, ten, fifteen and so on, from start to finish.",
+            },
     screen: true,
   })),
 ];
@@ -131,20 +172,35 @@ void describe("the sentences the speaker of the game view reads", () => {
     assert.equal(SPOKEN.length, 8 + CODING_LEVELS.length * 2 + NUMBER_MAZE_LEVELS.length);
   });
 
-  for (const line of SPOKEN) {
-    void test(`${line.name}: a sentence a voice can read`, () => {
-      assert.notEqual(line.speaker.trim(), "");
-      assert.match(line.speaker, /[.?]$/);
-      assert.doesNotMatch(line.speaker, /[<>=…\d]/);
-    });
+  for (const { id: language } of LANGUAGES) {
+    for (const line of SPOKEN) {
+      const { text, language: spoken, key } = instructionSpeech(language, line.speaker, "card-1");
 
-    void test(`${line.name}: ${line.screen ? "the screen sentence" : "the paper sentence"} of the plan`, () => {
-      assert.equal(line.speaker, line.expected);
-      if (line.screen) {
-        assert.notEqual(line.paper, line.expected);
-      } else {
-        assert.equal(line.paper, line.expected);
-      }
-    });
+      void test(`${language}, ${line.name}: a sentence a voice can read, in the voice's language`, () => {
+        assert.equal(spoken, language);
+        assert.equal(key, "card-1");
+        assert.notEqual(text.trim(), "");
+        assert.match(text, /[.?]$/);
+        assert.doesNotMatch(text, /[<>=…→\d]/);
+      });
+
+      void test(`${language}, ${line.name}: ${line.screen ? "the screen sentence" : "the paper sentence"}`, () => {
+        assert.equal(text, line.expected[language]);
+        if (line.screen) {
+          assert.match(line.speaker, /^speech\./);
+          assert.notEqual(t(language, line.paper), text);
+        } else {
+          assert.equal(line.speaker, line.paper);
+        }
+      });
+    }
   }
+
+  void test("every sentence that is only spoken is read by a card", () => {
+    const spoken = Object.keys(MESSAGES.pl).filter((key) => key.startsWith("speech."));
+    assert.deepEqual(
+      spoken.sort(),
+      [...new Set(SPOKEN.filter((line) => line.screen).map((line) => line.speaker))].sort(),
+    );
+  });
 });
