@@ -96,7 +96,7 @@ Paczka (cała strona, B / gzip B), przed → po:
 - **Location**: `currency.{pln,eur,usd}.heading`, `levels.sudoku.single`, `levels.sudoku.singleDescription` (czyta je tylko `card-levels.ts` dla „How it works”)
 - **Detail**: Kilkadziesiąt bajtów w paczce w obu językach; przeniesienie wymagałoby wyjątku od reguły `page-texts-only-on-server`.
 - **Fix**: Zostawić.
-- **Decision**: PENDING
+- **Decision**: ACCEPTED (2026-12-25). Zostaje bez zmian.
 
 ### F6 — Angielskie sformułowania do przeglądu tłumaczenia
 
@@ -106,7 +106,7 @@ Paczka (cała strona, B / gzip B), przed → po:
 - **Location**: src/i18n/messages/en/levels.ts, en/card-page.ts
 - **Detail**: „at level ‘Level 3’” w zdaniu o braku kart (po polsku jest to samo powtórzenie); „finish the pattern with a line on ruled lines” jest niezgrabne; „shape with number” może brzmieć lepiej jako „shapes with numbers”.
 - **Fix**: Rozstrzygnąć w przeglądzie tłumaczenia (2.5 albo faza 7).
-- **Decision**: PENDING
+- **Decision**: PENDING (przegląd tłumaczenia, faza 7)
 
 ### F7 — Dziesięć skryptów w `context/archive/` zmienionych poza planem
 
@@ -116,7 +116,7 @@ Paczka (cała strona, B / gzip B), przed → po:
 - **Location**: context/archive/_/preview.mts (7), context/archive/_/mockup.mts (3)
 - **Detail**: `tsconfig.json` obejmuje `**/*`, więc po zmianie pól poziomów `astro check` nie przechodził na archiwalnych skryptach. Zmienione są tylko linie z dawnymi polami. Precedens: 3e468dc7. Inna droga: dopisać `context` do `exclude` w `tsconfig.json` (wtedy żaden skrypt w `context/` nie jest sprawdzany).
 - **Fix**: Zostawić zmiany i wymienić je w PR.
-- **Decision**: PENDING
+- **Decision**: ACCEPTED (2026-12-25). Zmiany w archiwalnych skryptach zostają.
 
 ### F8 — „›” w oknie profilu spada sama do drugiej linii
 
@@ -126,7 +126,7 @@ Paczka (cała strona, B / gzip B), przed → po:
 - **Location**: src/components/ProfileCorner.tsx (wiersz karty w oknie profilu)
 - **Detail**: Na telefonie 360 px angielski wiersz „9×9 · medium · shapes · colours ›” łamie się tak, że w drugiej linii zostaje sama „›”. Polski mieści się w jednej. Tekstu nie skracałem.
 - **Fix**: Twarda spacja przed „›”, żeby przenosiła się z ostatnim słowem.
-- **Decision**: PENDING (decyzja użytkowniczki)
+- **Decision**: FIXED (2026-12-25). Twarda spacja przed „›”. Szerokość, przy której strzałka spadała, zależy od fontu i wiersza (w Chromium: angielskie sudoku 362–368 px, polskie 346–354 px), więc `english-card-page.spec.ts` sprawdza szerokości 320–430 px; na kodzie bez poprawki jest czerwony.
 
 ## Część 2b
 
@@ -168,3 +168,5 @@ Poza planem, na prośbę użytkowniczki (2026-12-24): angielskie teksty piszą �
 2026-12-22: Fixed F1. F2 i F3 należą do 2b, F4 to decyzja użytkowniczki, F5–F7 zostają PENDING.
 
 Część 2b: F2, F3 i F4 (decyzja użytkowniczki) FIXED; F5–F8 zostają PENDING.
+
+2026-12-25 (decyzja użytkowniczki): F8 FIXED, F5 i F7 ACCEPTED. F6 zostaje PENDING do przeglądu tłumaczenia w fazie 7.

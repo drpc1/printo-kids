@@ -1,4 +1,5 @@
 <!-- IMPL-REVIEW-REPORT -->
+
 # Implementation Review: English version (S-72)
 
 - **Plan**: context/changes/english-version/plan.md
@@ -10,14 +11,14 @@
 
 ## Verdicts
 
-| Dimension | Verdict |
-|-----------|---------|
-| Plan Adherence | PASS |
-| Scope Discipline | PASS |
-| Safety & Quality | PASS |
-| Architecture | PASS |
-| Pattern Consistency | PASS |
-| Success Criteria | WARNING |
+| Dimension           | Verdict |
+| ------------------- | ------- |
+| Plan Adherence      | PASS    |
+| Scope Discipline    | PASS    |
+| Safety & Quality    | PASS    |
+| Architecture        | PASS    |
+| Pattern Consistency | PASS    |
+| Success Criteria    | WARNING |
 
 Przegląd zrobiony w tej samej sesji co kod, bez osobnych recenzentów.
 
@@ -38,7 +39,7 @@ Przegląd zrobiony w tej samej sesji co kod, bez osobnych recenzentów.
 - **Location**: src/lib/sheet/speech.ts (`bubbleLines`)
 - **Detail**: Jedno zdanie, które się mieści, nie ma wymaganego zapasu: „Follow the numbers 1, 2, 3… from start to finish.” przy Krabie ma 0,9 mm. To przyjęta zasada z `decisions.md`, ale czcionka iPhone'a może być szersza.
 - **Fix**: Wydruk z punktu 4.7 (Labirynt liczbowy z Krabem, Kodowanie Zapisz i polskie sudoku z własnym obrazkiem) w Safari, Chrome iOS i Brave iOS. Gdyby tekst dotykał ramki, dać zapas 3 mm także jednemu zdaniu.
-- **Decision**: PENDING
+- **Decision**: PENDING (wydruk użytkowniczki, 4.7)
 
 ### F2 — Archiwalne skrypty podglądu zmieniają się razem z kodem
 
@@ -48,7 +49,7 @@ Przegląd zrobiony w tej samej sesji co kod, bez osobnych recenzentów.
 - **Location**: context/archive/*/preview.mts, mockup.mts (9 plików)
 - **Detail**: `astro check` sprawdza też `context/`, więc zmiana nazw pól wymusiła poprawki w dziewięciu archiwalnych skryptach. Tak samo było w fazie 2.
 - **Fix**: Dodać `context/archive` do `exclude` w `tsconfig.json`, osobną małą zmianą.
-- **Decision**: PENDING
+- **Decision**: ACCEPTED (2026-12-25). Zostaje bez zmian, `tsconfig.json` też.
 
 ### F3 — `buildThumbnails` to jedna funkcja na ponad 1000 linii
 
@@ -58,7 +59,7 @@ Przegląd zrobiony w tej samej sesji co kod, bez osobnych recenzentów.
 - **Location**: scripts/build-thumbnails.mjs
 - **Detail**: Skrypt już wcześniej był jednym ciągiem kodu. Teraz ten ciąg jest w funkcji wołanej raz na język, więc diff jest duży, choć prawie cały to wcięcia (`git diff -w`).
 - **Fix**: Zostawić. Podział na funkcję na kartę dopiero przy kolejnej zmianie tego skryptu.
-- **Decision**: PENDING
+- **Decision**: ACCEPTED (2026-12-25). Podział dopiero przy kolejnej większej zmianie skryptu.
 
 ### F4 — Widok gry jest na razie mieszany językowo
 
@@ -68,7 +69,7 @@ Przegląd zrobiony w tej samej sesji co kod, bez osobnych recenzentów.
 - **Location**: src/components/NumberMazePlayBoard.tsx, `*Play.tsx`
 - **Detail**: Na `/en/…` głośnik czyta po polsku, a „Meta” na planszy „Labiryntu liczbowego” jest po polsku. Tak planuje faza 6; angielski nie jest na produkcji.
 - **Fix**: Faza 6.
-- **Decision**: PENDING
+- **Decision**: FIXED w fazie 6 (7da9de3e). Widok gry i głośnik są po angielsku.
 
 ### F5 — Zaległe opisy „Start”/„Meta” w komentarzach
 
@@ -78,7 +79,7 @@ Przegląd zrobiony w tej samej sesji co kod, bez osobnych recenzentów.
 - **Location**: src/lib/number-maze/sheet.ts, src/lib/number-maze/layout.ts
 - **Detail**: Komentarze nazywają podpisy polskimi słowami, choć tekst zależy od języka. Kod jest poprawny.
 - **Fix**: Zostawić; polski jest źródłem kluczy, więc nazwa jest zrozumiała.
-- **Decision**: PENDING
+- **Decision**: ACCEPTED (2026-12-25). Komentarze zostają.
 
 ## Sprawdzenia
 

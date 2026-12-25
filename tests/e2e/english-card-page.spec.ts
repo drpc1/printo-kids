@@ -279,6 +279,43 @@ test.describe("English bar on a 360 px phone", () => {
     test.skip(testInfo.project.name !== "phone-360", "the narrowest screen");
   });
 
+  test("/en/: the arrow of a profile row never wraps to a line of its own", async ({ page }) => {
+    await seedAnia(page, { sudoku: { size: 9, level: "sredni", symbols: "shapes", colors: true } });
+    await page.goto("/en/");
+    await page.getByRole("button", { name: "Ania", exact: true }).click();
+    await page.getByRole("button", { name: "Edit Ania", exact: true }).click();
+    const detail = page.getByRole("dialog", { name: "Ania", exact: true }).getByText("9×9 · medium · shapes · colours");
+    await expect(detail).toBeVisible();
+
+    // The width at which the row starts to wrap depends on the font, so every phone width is tried.
+    const lastLines = new Map<number, string>();
+    const lineCounts = new Set<number>();
+    for (let width = 320; width <= 430; width += 2) {
+      await page.setViewportSize({ width, height: 780 });
+      const lines = await detail.evaluate((element) => {
+        const range = document.createRange();
+        const byTop = new Map<number, string>();
+        const texts = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
+        for (let node = texts.nextNode(); node; node = texts.nextNode()) {
+          const text = node.textContent ?? "";
+          for (let index = 0; index < text.length; index++) {
+            if (!text[index].trim()) continue;
+            range.setStart(node, index);
+            range.setEnd(node, index + 1);
+            const top = Math.round(range.getBoundingClientRect().top);
+            byTop.set(top, (byTop.get(top) ?? "") + text[index]);
+          }
+        }
+        return [...byTop.values()];
+      });
+      lastLines.set(width, lines[lines.length - 1]);
+      lineCounts.add(lines.length);
+    }
+    // Both layouts were seen, so the widths around the first wrap were tried too.
+    expect([...lineCounts].sort()).toEqual([1, 2]);
+    expect([...lastLines].filter(([, line]) => !line.endsWith("colours›"))).toEqual([]);
+  });
+
   const PAGES = [
     { path: "/en/maze", sheet: "Maze", bar: [/^Character: /, /^Level: /], switches: [] },
     {
