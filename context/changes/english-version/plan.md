@@ -733,11 +733,11 @@ Teksty, które czyta tylko markup `.astro` (zdanie pod nagłówkiem, opisy kart,
 
 #### Automated
 
-- [x] 4.1 `npm test` (testy dopasowania dla `pl` i `en`, komplet miniatur)
-- [x] 4.2 `npx astro check`, `npm run lint`, `npm run depcruise`, `npm run build`
-- [x] 4.3 `npm run thumbnails` daje te same polskie pliki (poza decyzjami fazy 3)
-- [x] 4.4 Polskie e2e na projektach CI i `english-print.spec.ts` przechodzą
-- [x] 4.5 Smoke zielony
+- [x] 4.1 `npm test` (testy dopasowania dla `pl` i `en`, komplet miniatur) — 660f0c7e
+- [x] 4.2 `npx astro check`, `npm run lint`, `npm run depcruise`, `npm run build` — 660f0c7e
+- [x] 4.3 `npm run thumbnails` daje te same polskie pliki (poza decyzjami fazy 3) — 660f0c7e
+- [x] 4.4 Polskie e2e na projektach CI i `english-print.spec.ts` przechodzą — 660f0c7e
+- [x] 4.5 Smoke zielony — 660f0c7e
 
 #### Manual
 
