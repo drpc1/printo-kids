@@ -11,7 +11,7 @@ import { dictationLevelById } from "./dictation/levels.ts";
 import { levelLabel, type LevelName } from "./level-text.ts";
 import { mathCrosswordLevelById } from "./math-crossword/levels.ts";
 import { levelById } from "./maze/levels.ts";
-import { moneyCurrencyById } from "./money/currencies.ts";
+import { defaultMoneyCurrency, moneyCurrencyById } from "./money/currencies.ts";
 import { moneyLevelById } from "./money/levels.ts";
 import { nonogramSizeById } from "./nonogram/sizes.ts";
 import { numberMazeLevelById } from "./number-maze/levels.ts";
@@ -70,7 +70,7 @@ function summaryParts(language: LanguageId, cardId: string, profile: ChildProfil
   const cards: CardSettingsMap = profile.cards ?? {};
   switch (cardId as CardSettingsId) {
     case "labirynt": {
-      const level = levelById(cardSettingsOf(cards, "labirynt").level);
+      const level = levelById(cardSettingsOf(language, cards, "labirynt").level);
       return { badge: badgeOf(language, level), level: levelLabel(language, level.name), extras: [] };
     }
     case "symetria": {
@@ -124,12 +124,14 @@ function summaryParts(language: LanguageId, cardId: string, profile: ChildProfil
       };
     }
     case "pieniadze": {
-      const settings = cards.pieniadze;
-      if (settings === undefined) {
+      if (cards.pieniadze === undefined) {
         return null;
       }
+      const settings = cardSettingsOf(language, cards, "pieniadze");
       const level = moneyLevelById(settings.level, settings.currency);
-      const currency = settings.currency === "pln" ? [] : [moneyCurrencyById(settings.currency).symbol];
+      // The default currency of the page's language goes without a sign.
+      const currency =
+        settings.currency === defaultMoneyCurrency(language) ? [] : [moneyCurrencyById(settings.currency).symbol];
       return {
         badge: badgeOf(language, level),
         level: levelLabel(language, level.name),

@@ -16,7 +16,7 @@ import type { MoneySettings } from "@/lib/card-settings";
 import { cardTitle } from "@/lib/cards";
 import { levelLabel } from "@/lib/level-text";
 import { moneyImagePaths } from "@/lib/money/colors";
-import { MONEY_CURRENCIES, type MoneyCurrencyId } from "@/lib/money/currencies";
+import { moneyCurrenciesOf, type MoneyCurrencyId } from "@/lib/money/currencies";
 import { moneyEngine, moneySpec } from "@/lib/money/engine";
 import type { MoneyCard } from "@/lib/money/generate";
 import { layoutMoneySheet } from "@/lib/money/layout";
@@ -115,7 +115,7 @@ export default function MoneyGenerator() {
     <SudokuChoice
       label={t(language, "bar.currency")}
       dialogTitle={t(language, "bar.currency")}
-      options={MONEY_CURRENCIES.map((option) => ({
+      options={moneyCurrenciesOf(language).map((option) => ({
         id: option.id,
         label: t(language, option.labelKey),
         barLabel: option.barLabel,

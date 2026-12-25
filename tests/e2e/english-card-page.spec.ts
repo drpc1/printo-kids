@@ -97,7 +97,7 @@ test.describe("English card pages", () => {
     await page.goto("/en/money");
     await expect(page.getByRole("switch", { name: "Colours" })).toBeVisible();
 
-    const currencies = await openList(page, "Currency: zł", "Currency");
+    const currencies = await openList(page, "Currency: £", "Currency");
     await expect(row(currencies, "złoty")).toContainText("coins and notes in złoty");
     await expect(row(currencies, "dollars")).toContainText("notes in dollars");
     await row(currencies, "euros").click();

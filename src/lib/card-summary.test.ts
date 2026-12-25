@@ -71,6 +71,20 @@ void describe("cardSummaries", () => {
     assert.equal(byId(digits, "sudoku").detail, "6×6 · easy · digits");
   });
 
+  void test("the sign of the money card is left out only for the default currency of the page's language", () => {
+    const detail = (language: "pl" | "en", currency?: "pln" | "gbp") =>
+      byId(
+        cardSummaries(language, profile("lat5", { pieniadze: { level: "sredni", currency, colors: false } })),
+        "pieniadze",
+      ).detail;
+    assert.equal(detail("pl", "pln"), "średni");
+    assert.equal(detail("pl", "gbp"), "średni · £");
+    assert.equal(detail("en", "gbp"), "medium");
+    assert.equal(detail("en", "pln"), "medium · zł");
+    assert.equal(detail("pl"), "średni");
+    assert.equal(detail("en"), "medium");
+  });
+
   void test("a profile with only a maze level shows it and the rest as defaults", () => {
     const summaries = cardSummaries("pl", profile("lat6"));
     assert.deepEqual(byId(summaries, "labirynt"), {
@@ -371,22 +385,22 @@ void describe("cardSummaries", () => {
 
 /** One entry per card in CARD_KINDS. A new card needs an entry here and a branch in `summaryParts`. */
 const SAVED_SETTINGS: Readonly<Record<string, CardSettingsMap>> = {
-  labirynt: { labirynt: defaultCardSettings("labirynt") },
-  symetria: { symetria: defaultCardSettings("symetria") },
-  sekwencje: { sekwencje: defaultCardSettings("sekwencje") },
-  sudoku: { sudoku: defaultCardSettings("sudoku") },
-  nonogram: { nonogram: defaultCardSettings("nonogram") },
-  dyktando: { dyktando: defaultCardSettings("dyktando") },
-  pieniadze: { pieniadze: defaultCardSettings("pieniadze") },
-  niepasuje: { niepasuje: defaultCardSettings("niepasuje") },
-  kopiuj: { kopiuj: defaultCardSettings("kopiuj") },
-  szlaczki: { szlaczki: defaultCardSettings("szlaczki") },
-  krzyzowka: { krzyzowka: defaultCardSettings("krzyzowka") },
-  zegar: { zegar: defaultCardSettings("zegar") },
-  kodowanie: { kodowanie: defaultCardSettings("kodowanie") },
-  odnajmniejszego: { odnajmniejszego: defaultCardSettings("odnajmniejszego") },
-  liczby: { liczby: defaultCardSettings("liczby") },
-  cienie: { cienie: defaultCardSettings("cienie") },
+  labirynt: { labirynt: defaultCardSettings("pl", "labirynt") },
+  symetria: { symetria: defaultCardSettings("pl", "symetria") },
+  sekwencje: { sekwencje: defaultCardSettings("pl", "sekwencje") },
+  sudoku: { sudoku: defaultCardSettings("pl", "sudoku") },
+  nonogram: { nonogram: defaultCardSettings("pl", "nonogram") },
+  dyktando: { dyktando: defaultCardSettings("pl", "dyktando") },
+  pieniadze: { pieniadze: defaultCardSettings("pl", "pieniadze") },
+  niepasuje: { niepasuje: defaultCardSettings("pl", "niepasuje") },
+  kopiuj: { kopiuj: defaultCardSettings("pl", "kopiuj") },
+  szlaczki: { szlaczki: defaultCardSettings("pl", "szlaczki") },
+  krzyzowka: { krzyzowka: defaultCardSettings("pl", "krzyzowka") },
+  zegar: { zegar: defaultCardSettings("pl", "zegar") },
+  kodowanie: { kodowanie: defaultCardSettings("pl", "kodowanie") },
+  odnajmniejszego: { odnajmniejszego: defaultCardSettings("pl", "odnajmniejszego") },
+  liczby: { liczby: defaultCardSettings("pl", "liczby") },
+  cienie: { cienie: defaultCardSettings("pl", "cienie") },
 };
 
 void describe("the card registry and summaryParts", () => {
