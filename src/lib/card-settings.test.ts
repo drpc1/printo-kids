@@ -13,22 +13,28 @@ import { CARD_KINDS } from "./cards.ts";
 
 void describe("defaultCardSettings", () => {
   void test("every card has the defaults its page starts from today", () => {
-    assert.deepEqual(defaultCardSettings("labirynt"), { level: "lat5" });
-    assert.deepEqual(defaultCardSettings("symetria"), { level: "lat5", colors: false, category: "wszystkie" });
-    assert.deepEqual(defaultCardSettings("sekwencje"), { level: "lat5", colors: false });
-    assert.deepEqual(defaultCardSettings("sudoku"), { size: 4, level: "latwy", symbols: "shapes", colors: false });
-    assert.deepEqual(defaultCardSettings("nonogram"), { level: "sredni", category: "wszystkie" });
-    assert.deepEqual(defaultCardSettings("dyktando"), { level: "lat6", category: "wszystkie" });
-    assert.deepEqual(defaultCardSettings("pieniadze"), { level: "sredni", currency: "pln", colors: false });
-    assert.deepEqual(defaultCardSettings("niepasuje"), { level: "sredni", colors: false });
-    assert.deepEqual(defaultCardSettings("kopiuj"), { level: "sredni", category: "wszystkie", colors: false });
-    assert.deepEqual(defaultCardSettings("szlaczki"), { level: "poziom2", lines: true });
-    assert.deepEqual(defaultCardSettings("krzyzowka"), { level: "poziom2" });
-    assert.deepEqual(defaultCardSettings("zegar"), { level: "poziom1", mode: "odczytaj", h24: false });
-    assert.deepEqual(defaultCardSettings("kodowanie"), { level: "poziom1", mode: "zapisz" });
-    assert.deepEqual(defaultCardSettings("odnajmniejszego"), { level: "latwy", colors: false });
-    assert.deepEqual(defaultCardSettings("liczby"), { level: "poziom1" });
-    assert.deepEqual(defaultCardSettings("cienie"), { level: "latwy" });
+    assert.deepEqual(defaultCardSettings("pl", "labirynt"), { level: "lat5" });
+    assert.deepEqual(defaultCardSettings("pl", "symetria"), { level: "lat5", colors: false, category: "wszystkie" });
+    assert.deepEqual(defaultCardSettings("pl", "sekwencje"), { level: "lat5", colors: false });
+    assert.deepEqual(defaultCardSettings("pl", "sudoku"), {
+      size: 4,
+      level: "latwy",
+      symbols: "shapes",
+      colors: false,
+    });
+    assert.deepEqual(defaultCardSettings("pl", "nonogram"), { level: "sredni", category: "wszystkie" });
+    assert.deepEqual(defaultCardSettings("pl", "dyktando"), { level: "lat6", category: "wszystkie" });
+    assert.deepEqual(defaultCardSettings("pl", "pieniadze"), { level: "sredni", currency: "pln", colors: false });
+    assert.deepEqual(defaultCardSettings("en", "pieniadze"), { level: "sredni", currency: "gbp", colors: false });
+    assert.deepEqual(defaultCardSettings("pl", "niepasuje"), { level: "sredni", colors: false });
+    assert.deepEqual(defaultCardSettings("pl", "kopiuj"), { level: "sredni", category: "wszystkie", colors: false });
+    assert.deepEqual(defaultCardSettings("pl", "szlaczki"), { level: "poziom2", lines: true });
+    assert.deepEqual(defaultCardSettings("pl", "krzyzowka"), { level: "poziom2" });
+    assert.deepEqual(defaultCardSettings("pl", "zegar"), { level: "poziom1", mode: "odczytaj", h24: false });
+    assert.deepEqual(defaultCardSettings("pl", "kodowanie"), { level: "poziom1", mode: "zapisz" });
+    assert.deepEqual(defaultCardSettings("pl", "odnajmniejszego"), { level: "latwy", colors: false });
+    assert.deepEqual(defaultCardSettings("pl", "liczby"), { level: "poziom1" });
+    assert.deepEqual(defaultCardSettings("pl", "cienie"), { level: "latwy" });
   });
 
   void test("the number-maze card reads a stored level, drops an unknown one, and stays absent when never stored", () => {
@@ -36,14 +42,14 @@ void describe("defaultCardSettings", () => {
     assert.deepEqual(parseCardSettings({ liczby: { level: "poziom7" } }), { liczby: { level: "poziom1" } });
     assert.deepEqual(parseCardSettings({ liczby: { level: "latwy" } }), { liczby: { level: "poziom1" } });
     assert.deepEqual(parseCardSettings({ liczby: 3 }), {});
-    assert.deepEqual(withCardSettings({}, "liczby", { level: "poziom4" }), { liczby: { level: "poziom4" } });
+    assert.deepEqual(withCardSettings("pl", {}, "liczby", { level: "poziom4" }), { liczby: { level: "poziom4" } });
   });
 
   void test("the shadows card reads a stored level, drops an unknown one, and stays absent when never stored", () => {
     assert.deepEqual(parseCardSettings({ cienie: { level: "trudny" } }), { cienie: { level: "trudny" } });
     assert.deepEqual(parseCardSettings({ cienie: { level: "poziom1" } }), { cienie: { level: "latwy" } });
     assert.deepEqual(parseCardSettings({ cienie: 3 }), {});
-    assert.deepEqual(withCardSettings({}, "cienie", { level: "sredni" }), { cienie: { level: "sredni" } });
+    assert.deepEqual(withCardSettings("pl", {}, "cienie", { level: "sredni" }), { cienie: { level: "sredni" } });
   });
 
   void test("the size-order card reads a stored level and colors, drops unknown values, and stays absent when never stored", () => {
@@ -68,7 +74,7 @@ void describe("defaultCardSettings", () => {
       kodowanie: { level: "poziom2", mode: "zapisz" },
     });
     assert.deepEqual(parseCardSettings({ kodowanie: 3 }), {});
-    assert.deepEqual(withCardSettings({}, "kodowanie", { mode: "wykonaj" }), {
+    assert.deepEqual(withCardSettings("pl", {}, "kodowanie", { mode: "wykonaj" }), {
       kodowanie: { level: "poziom1", mode: "wykonaj" },
     });
   });
@@ -87,7 +93,7 @@ void describe("defaultCardSettings", () => {
       zegar: { level: "poziom2", mode: "odczytaj", h24: false },
     });
     assert.deepEqual(parseCardSettings({ zegar: 3 }), {});
-    assert.deepEqual(withCardSettings({}, "zegar", { mode: "dorysuj" }), {
+    assert.deepEqual(withCardSettings("pl", {}, "zegar", { mode: "dorysuj" }), {
       zegar: { level: "poziom1", mode: "dorysuj", h24: false },
     });
   });
@@ -97,7 +103,9 @@ void describe("defaultCardSettings", () => {
     assert.deepEqual(parseCardSettings({ krzyzowka: { level: "lat5" } }), { krzyzowka: { level: "poziom2" } });
     assert.deepEqual(parseCardSettings({ krzyzowka: 3 }), {});
     assert.deepEqual(parseCardSettings({ labirynt: { level: "lat5" } }), { labirynt: { level: "lat5" } });
-    assert.deepEqual(withCardSettings({}, "krzyzowka", { level: "poziom5" }), { krzyzowka: { level: "poziom5" } });
+    assert.deepEqual(withCardSettings("pl", {}, "krzyzowka", { level: "poziom5" }), {
+      krzyzowka: { level: "poziom5" },
+    });
   });
 
   void test("the pattern-lines card reads a stored level and lines, drops unknown and non-boolean values, and stays absent when never stored", () => {
@@ -115,10 +123,10 @@ void describe("defaultCardSettings", () => {
   });
 
   void test("a hidden lines value survives a visit to a level without the switch", () => {
-    const off = withCardSettings({}, "szlaczki", { level: "poziom3", lines: false });
-    const second = withCardSettings(off, "szlaczki", { level: "poziom2" });
+    const off = withCardSettings("pl", {}, "szlaczki", { level: "poziom3", lines: false });
+    const second = withCardSettings("pl", off, "szlaczki", { level: "poziom2" });
     assert.equal(second.szlaczki?.lines, false);
-    assert.deepEqual(withCardSettings(second, "szlaczki", { level: "poziom3" }).szlaczki, {
+    assert.deepEqual(withCardSettings("pl", second, "szlaczki", { level: "poziom3" }).szlaczki, {
       level: "poziom3",
       lines: false,
     });
@@ -153,42 +161,70 @@ void describe("defaultCardSettings", () => {
 
   void test("the money card reads a stored level, drops an unknown one, and stays absent when never stored", () => {
     assert.deepEqual(parseCardSettings({ pieniadze: { level: "latwy" } }), {
-      pieniadze: { level: "latwy", currency: "pln", colors: false },
+      pieniadze: { level: "latwy", colors: false },
     });
     assert.deepEqual(parseCardSettings({ pieniadze: { level: "lat5" } }), {
-      pieniadze: { level: "sredni", currency: "pln", colors: false },
+      pieniadze: { level: "sredni", colors: false },
     });
     assert.deepEqual(parseCardSettings({ pieniadze: { level: "latwy", currency: "pln", colors: true } }), {
       pieniadze: { level: "latwy", currency: "pln", colors: true },
     });
     assert.deepEqual(parseCardSettings({ pieniadze: { level: "latwy", colors: "tak" } }), {
-      pieniadze: { level: "latwy", currency: "pln", colors: false },
+      pieniadze: { level: "latwy", colors: false },
     });
     assert.deepEqual(parseCardSettings({ pieniadze: "x" }), {});
   });
 
-  void test("the money card reads a stored currency, and an old profile without one gets złoty", () => {
+  void test("the money card reads a stored currency and leaves a missing or unknown one out", () => {
     assert.deepEqual(parseCardSettings({ pieniadze: { level: "latwy", currency: "usd", colors: true } }), {
       pieniadze: { level: "latwy", currency: "usd", colors: true },
     });
     assert.deepEqual(parseCardSettings({ pieniadze: { level: "latwy", currency: "gbp" } }), {
-      pieniadze: { level: "latwy", currency: "pln", colors: false },
+      pieniadze: { level: "latwy", currency: "gbp", colors: false },
     });
-    assert.equal(parseCardSettings({ pieniadze: { level: "trudny", colors: true } }).pieniadze?.currency, "pln");
+    assert.deepEqual(parseCardSettings({ pieniadze: { level: "latwy", currency: "chf" } }), {
+      pieniadze: { level: "latwy", colors: false },
+    });
     assert.deepEqual(parseCardSettings({}), {});
+  });
+
+  void test("an old profile without a currency gets the one of the page's language, and only on the bar", () => {
+    const old = parseCardSettings({ pieniadze: { level: "trudny", colors: true } });
+    assert.deepEqual(cardSettingsOf("pl", old, "pieniadze"), { level: "trudny", currency: "pln", colors: true });
+    assert.deepEqual(cardSettingsOf("en", old, "pieniadze"), { level: "trudny", currency: "gbp", colors: true });
+    // Reading it, or saving another card on an English page, does not write a currency nobody chose.
+    assert.deepEqual(old, { pieniadze: { level: "trudny", colors: true } });
+    assert.deepEqual(withCardSettings("en", old, "sekwencje", { colors: true }).pieniadze, old.pieniadze);
+  });
+
+  void test("a stored currency wins over the language of the page", () => {
+    for (const currency of ["pln", "eur", "usd", "gbp"] as const) {
+      const stored = parseCardSettings({ pieniadze: { level: "latwy", currency } });
+      for (const language of ["pl", "en"] as const) {
+        assert.equal(cardSettingsOf(language, stored, "pieniadze").currency, currency);
+        assert.equal(
+          withCardSettings(language, stored, "pieniadze", { level: "trudny" }).pieniadze?.currency,
+          currency,
+        );
+      }
+    }
   });
 
   void test("the settings ids are the catalog ids and each has defaults", () => {
     assert.deepEqual([...CARD_SETTINGS_IDS].sort(), CARD_KINDS.map((kind) => kind.id).sort());
     for (const id of CARD_SETTINGS_IDS) {
-      assert.notEqual(defaultCardSettings(id), undefined, id);
+      assert.notEqual(defaultCardSettings("pl", id), undefined, id);
     }
   });
 
   void test("a default is a copy, so changing it does not change the next default", () => {
-    const first = defaultCardSettings("symetria");
+    const money = defaultCardSettings("en", "pieniadze");
+    money.level = "trudny";
+    assert.equal(defaultCardSettings("pl", "pieniadze").currency, "pln");
+    assert.equal(defaultCardSettings("pl", "pieniadze").level, "sredni");
+    const first = defaultCardSettings("pl", "symetria");
     first.colors = true;
-    assert.equal(defaultCardSettings("symetria").colors, false);
+    assert.equal(defaultCardSettings("pl", "symetria").colors, false);
   });
 });
 
@@ -288,7 +324,7 @@ void describe("sudoku settings are normalized to a state the page can show", () 
 
 void describe("withCardSettings and cardSettingsOf", () => {
   void test("a patch on a card the map does not have starts from the defaults", () => {
-    const next = withCardSettings({}, "nonogram", { level: "trudny" });
+    const next = withCardSettings("pl", {}, "nonogram", { level: "trudny" });
     assert.deepEqual(next, { nonogram: { level: "trudny", category: "wszystkie" } });
   });
 
@@ -297,7 +333,7 @@ void describe("withCardSettings and cardSettingsOf", () => {
       symetria: { level: "lat6", colors: true, category: "kosmos" },
       sekwencje: { level: "lat4", colors: false },
     };
-    const next = withCardSettings(map, "symetria", { level: "lat7" });
+    const next = withCardSettings("pl", map, "symetria", { level: "lat7" });
     assert.deepEqual(next, {
       symetria: { level: "lat7", colors: true, category: "kosmos" },
       sekwencje: { level: "lat4", colors: false },
@@ -307,13 +343,13 @@ void describe("withCardSettings and cardSettingsOf", () => {
 
   void test("a sudoku patch that makes an impossible state is normalized", () => {
     const map: CardSettingsMap = { sudoku: { size: 9, level: "trudny", symbols: "shapes", colors: true } };
-    assert.deepEqual(withCardSettings(map, "sudoku", { size: 4 }).sudoku, {
+    assert.deepEqual(withCardSettings("pl", map, "sudoku", { size: 4 }).sudoku, {
       size: 4,
       level: "trudny",
       symbols: "shapes",
       colors: true,
     });
-    assert.deepEqual(withCardSettings(map, "sudoku", { symbols: "digits" }).sudoku, {
+    assert.deepEqual(withCardSettings("pl", map, "sudoku", { symbols: "digits" }).sudoku, {
       size: 9,
       level: "trudny",
       symbols: "digits",
@@ -322,8 +358,8 @@ void describe("withCardSettings and cardSettingsOf", () => {
   });
 
   void test("cardSettingsOf returns the stored settings or the defaults", () => {
-    assert.deepEqual(cardSettingsOf({}, "dyktando"), defaultCardSettings("dyktando"));
-    assert.deepEqual(cardSettingsOf({ dyktando: { level: "lat7", category: "jedzenie" } }, "dyktando"), {
+    assert.deepEqual(cardSettingsOf("pl", {}, "dyktando"), defaultCardSettings("pl", "dyktando"));
+    assert.deepEqual(cardSettingsOf("pl", { dyktando: { level: "lat7", category: "jedzenie" } }, "dyktando"), {
       level: "lat7",
       category: "jedzenie",
     });

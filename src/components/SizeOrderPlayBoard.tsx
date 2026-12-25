@@ -2,6 +2,8 @@ import { useRef, useState, type CSSProperties, type PointerEvent as ReactPointer
 import { Pointer } from "lucide-react";
 import { SizeOrderRowPicture } from "@/components/SizeOrderRowPicture";
 import { WrongRowMark } from "@/components/WrongRowMark";
+import { useLanguage } from "@/hooks/useLanguage";
+import { t } from "@/i18n/t";
 import { answerOf, type SizeOrderCard } from "@/lib/size-order/card";
 import { rowTallestMm, type SizeOrderGeometry } from "@/lib/size-order/layout";
 import type { SizeOrderPlayState } from "@/lib/size-order/play";
@@ -170,6 +172,7 @@ export function SizeOrderPlayBoard({
   /** A picture was touched. */
   onTouch: () => void;
 }) {
+  const language = useLanguage();
   const svgRef = useRef<SVGSVGElement>(null);
   const dragRef = useRef<Drag | null>(null);
   const [drag, setDragState] = useState<Drag | null>(null);
@@ -242,7 +245,7 @@ export function SizeOrderPlayBoard({
       ref={svgRef}
       viewBox={`${-MARGIN} ${-MARGIN - STRIP} ${width + 2 * MARGIN} ${STRIP + height + 2 * MARGIN}`}
       role="group"
-      aria-label="Karta"
+      aria-label={t(language, "play.card")}
       data-card-key={cardKey}
       onPointerMove={handleMove}
       onPointerUp={handleUp}
@@ -299,7 +302,7 @@ export function SizeOrderPlayBoard({
                 <g
                   key={picture}
                   role="button"
-                  aria-label={`Obrazek ${rowIndex + 1}.${position + 1}`}
+                  aria-label={t(language, "play.pictureInRow", { row: rowIndex + 1, position: position + 1 })}
                   aria-pressed={lifted}
                   data-picture-field={`${rowIndex}-${position}`}
                   data-picture-id={picture}

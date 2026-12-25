@@ -22,13 +22,13 @@ export interface NumberMazeLevel extends LevelTextSource {
    * What the speaker of the game view reads (GitHub 683): the numbers in words, since a voice reads "1, 2, 3…" and
    * "co 2" badly, and the child leads a finger instead of drawing.
    */
-  screenInstruction: string;
+  screenInstructionKey: PlainMessageKey;
 }
 
 export const DEFAULT_NUMBER_MAZE_LEVEL_ID: NumberMazeLevelId = "poziom1";
 
 const BY_ONE = "sheet.liczby.byOne.instruction";
-const BY_ONE_SCREEN = "Prowadź palcem po liczbach: jeden, dwa, trzy i dalej, od startu do mety.";
+const BY_ONE_SCREEN = "speech.liczby.byOne.instruction";
 
 // Values from the accepted mockup (context/changes/number-maze-card/, PRD Business Logic); the trial print decides.
 // Every path length keeps the parity of the shortest path to the goal, so the goal can be reached.
@@ -44,7 +44,7 @@ export const NUMBER_MAZE_LEVELS: readonly NumberMazeLevel[] = [
     count: 15,
     near: 3,
     instructionKey: BY_ONE,
-    screenInstruction: BY_ONE_SCREEN,
+    screenInstructionKey: BY_ONE_SCREEN,
   },
   {
     id: "poziom2",
@@ -57,7 +57,7 @@ export const NUMBER_MAZE_LEVELS: readonly NumberMazeLevel[] = [
     count: 20,
     near: 3,
     instructionKey: BY_ONE,
-    screenInstruction: BY_ONE_SCREEN,
+    screenInstructionKey: BY_ONE_SCREEN,
   },
   {
     id: "poziom3",
@@ -70,7 +70,7 @@ export const NUMBER_MAZE_LEVELS: readonly NumberMazeLevel[] = [
     count: 30,
     near: 2,
     instructionKey: BY_ONE,
-    screenInstruction: BY_ONE_SCREEN,
+    screenInstructionKey: BY_ONE_SCREEN,
   },
   {
     id: "poziom4",
@@ -83,7 +83,7 @@ export const NUMBER_MAZE_LEVELS: readonly NumberMazeLevel[] = [
     count: 50,
     near: 2,
     instructionKey: BY_ONE,
-    screenInstruction: BY_ONE_SCREEN,
+    screenInstructionKey: BY_ONE_SCREEN,
   },
   {
     id: "poziom5",
@@ -96,7 +96,7 @@ export const NUMBER_MAZE_LEVELS: readonly NumberMazeLevel[] = [
     count: 30,
     near: 2,
     instructionKey: "sheet.liczby.byTwo.instruction",
-    screenInstruction: "Licz co dwa: dwa, cztery, sześć i dalej, od startu do mety.",
+    screenInstructionKey: "speech.liczby.byTwo.instruction",
   },
   {
     id: "poziom6",
@@ -109,7 +109,7 @@ export const NUMBER_MAZE_LEVELS: readonly NumberMazeLevel[] = [
     count: 40,
     near: 2,
     instructionKey: "sheet.liczby.byFive.instruction",
-    screenInstruction: "Licz co pięć: pięć, dziesięć, piętnaście i dalej, od startu do mety.",
+    screenInstructionKey: "speech.liczby.byFive.instruction",
   },
 ];
 

@@ -749,22 +749,22 @@ Teksty, które czyta tylko markup `.astro` (zdanie pod nagłówkiem, opisy kart,
 
 #### Automated
 
-- [ ] 5.1 `npm test` (waluty, poziomy, obrazki, ustawienia, silniki)
-- [ ] 5.2 `npx astro check`, `npm run lint`, `npm run build`
-- [ ] 5.3 `money.spec.ts` i `english-money.spec.ts` przechodzą
+- [x] 5.1 `npm test` (waluty, poziomy, obrazki, ustawienia, silniki) — aa5163ac
+- [x] 5.2 `npx astro check`, `npm run lint`, `npm run build` — aa5163ac
+- [x] 5.3 `money.spec.ts` i `english-money.spec.ts` przechodzą — aa5163ac
 
 #### Manual
 
 - [ ] 5.4 Próbny wydruk „Kto ma więcej” w funtach na każdym poziomie, w kolorze i bez
-- [ ] 5.5 Użytkowniczka potwierdza w PR, że obrazki banknotów można opublikować
+- [x] 5.5 Użytkowniczka potwierdza w PR, że obrazki banknotów można opublikować — aa5163ac
 
 ### Phase 6: Widok gry i głośnik
 
 #### Automated
 
-- [ ] 6.1 `npm test` (zdania ekranowe obu języków, wybór głosu)
-- [ ] 6.2 `npx astro check`, `npm run lint`, `npm run build`
-- [ ] 6.3 Polskie e2e gry, `play-speaker.spec.ts` i `english-play.spec.ts` przechodzą
+- [x] 6.1 `npm test` (zdania ekranowe obu języków, wybór głosu) — 7da9de3e
+- [x] 6.2 `npx astro check`, `npm run lint`, `npm run build` — 7da9de3e
+- [x] 6.3 Polskie e2e gry, `play-speaker.spec.ts` i `english-play.spec.ts` przechodzą — 7da9de3e
 
 #### Manual
 

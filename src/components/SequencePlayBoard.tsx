@@ -1,5 +1,8 @@
 import { SequenceShapeGlyph } from "@/components/SequenceShapeGlyph";
 import { WRONG_SYMBOL_MOTION, WrongCellMark } from "@/components/WrongCellMark";
+import { useLanguage } from "@/hooks/useLanguage";
+import { languageTag, type LanguageId } from "@/i18n/languages";
+import { t, type PlainMessageKey } from "@/i18n/t";
 import { sequenceShapeInk } from "@/lib/sequence/colors";
 import type { SequenceCard } from "@/lib/sequence/generate";
 import { sequenceEntry, type SequencePlayState } from "@/lib/sequence/play";
@@ -28,19 +31,25 @@ const NUMBER_SIZE = CELL * SEQUENCE_SHEET.numberFontScale;
  */
 export const NUMBER_BASELINE_SHIFT = 0.35;
 
-/** Polish names of the shapes, for assistive technology (the view shows no text). */
-export const SEQUENCE_SHAPE_NAMES: Record<SequenceShape, string> = {
-  kolo: "Koło",
-  kwadrat: "Kwadrat",
-  trojkat: "Trójkąt",
-  gwiazdka: "Gwiazdka",
-  serce: "Serce",
-  krzyzyk: "Krzyżyk",
-  strzalka: "Strzałka",
-  romb: "Romb",
-  ksiezyc: "Księżyc",
-  kropla: "Kropla",
+/** Names of the shapes, shared with the sudoku card (`SUDOKU_SHAPE_KEYS`). */
+const SEQUENCE_SHAPE_KEYS: Record<SequenceShape, PlainMessageKey> = {
+  kolo: "shape.circle",
+  kwadrat: "shape.square",
+  trojkat: "shape.triangle",
+  gwiazdka: "shape.star",
+  serce: "shape.heart",
+  krzyzyk: "shape.cross",
+  strzalka: "shape.arrow",
+  romb: "shape.diamond",
+  ksiezyc: "shape.moon",
+  kropla: "shape.drop",
 };
+
+/** Name of a shape for assistive technology (the view shows no text), with a capital: here it stands by itself. */
+export function sequenceShapeName(language: LanguageId, shape: SequenceShape): string {
+  const name = t(language, SEQUENCE_SHAPE_KEYS[shape]);
+  return name.charAt(0).toLocaleUpperCase(languageTag(language)) + name.slice(1);
+}
 
 function boardWidth(fieldsPerRow: number): number {
   return fieldsPerRow * CELL + (fieldsPerRow - 1) * GAP;
@@ -84,6 +93,7 @@ export function SequencePlayBoard({
   colors: boolean;
   onField: (row: number, gap: number) => void;
 }) {
+  const language = useLanguage();
   const width = boardWidth(card.fieldsPerRow);
   const height = boardHeight(card.rows.length);
   const fieldX = (index: number): number => index * (CELL + GAP);
@@ -95,7 +105,7 @@ export function SequencePlayBoard({
     <svg
       viewBox={`${-MARGIN} ${-MARGIN} ${width + 2 * MARGIN} ${height + 2 * MARGIN}`}
       role="group"
-      aria-label="Karta"
+      aria-label={t(language, "play.card")}
       data-card-key={card.key}
       className={cn("absolute inset-0 size-full overflow-visible")}
     >
@@ -143,7 +153,11 @@ export function SequencePlayBoard({
             <g
               key={`${rowIndex},${gap}`}
               role="button"
-              aria-label={`Rząd ${rowIndex + 1}, pole ${gap + 1}: ${itemName(entry)}`}
+              aria-label={t(language, "play.sequenceField", {
+                row: rowIndex + 1,
+                field: gap + 1,
+                value: itemName(language, entry),
+              })}
               aria-current={selected || undefined}
               data-field={`${rowIndex}-${gap}`}
               data-answer={row.values[gap]}
@@ -202,11 +216,11 @@ export function SequencePlayBoard({
 }
 
 /** What a field holds, for assistive technology: the shape name, the number, or "puste". */
-function itemName(item: SequenceItem | null): string {
+function itemName(language: LanguageId, item: SequenceItem | null): string {
   if (item === null) {
-    return "puste";
+    return t(language, "play.empty");
   }
-  return typeof item === "number" ? String(item) : SEQUENCE_SHAPE_NAMES[item];
+  return typeof item === "number" ? String(item) : sequenceShapeName(language, item);
 }
 
 /** A shape in the card's crayon (when colors are on) or a bold number, centered on (cx, cy). */

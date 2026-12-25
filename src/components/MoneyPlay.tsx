@@ -3,6 +3,8 @@ import { Check, Eraser } from "lucide-react";
 import { MoneyPlayBoard, moneyBoardAspect, MoneySignGlyph } from "@/components/MoneyPlayBoard";
 import { PaletteButton, RoundButton } from "@/components/PlayControls";
 import { GAME_KEYS, PlayShell } from "@/components/PlayShell";
+import { useLanguage } from "@/hooks/useLanguage";
+import { t } from "@/i18n/t";
 import type { MoneyCard } from "@/lib/money/generate";
 import {
   canCheck,
@@ -16,9 +18,10 @@ import {
   type MoneyPlayState,
 } from "@/lib/money/play";
 import { MONEY_SHEET } from "@/lib/money/sheet";
+import { instructionSpeech } from "@/lib/play/instruction-speech";
 import { cn } from "@/lib/utils";
 
-const SIGN_NAMES = { right: "Mniejsze niż", equal: "Równe", left: "Większe niż" } as const;
+const SIGN_KEYS = { right: "play.sign.less", equal: "play.sign.equal", left: "play.sign.greater" } as const;
 
 /**
  * The game view of a "Kto ma więcej" card (PRD US-44, Business Logic "Karty na ekranie"): the rows with their piles and
@@ -43,6 +46,8 @@ export function MoneyPlay({
   /** Called once the view has left its history entry. */
   onClose: () => void;
 }) {
+  const language = useLanguage();
+  const title = t(language, "play.title", { title: t(language, "card.pieniadze.title") });
   const [state, setState] = useState<MoneyPlayState | null>(() => (card === null ? null : startPlay(card)));
   const [shownKey, setShownKey] = useState(card?.key ?? null);
 
@@ -56,12 +61,12 @@ export function MoneyPlay({
     // The shell stays mounted so it leaves its history entry; it renders nothing.
     return (
       <PlayShell
-        title="Kto ma więcej na ekranie"
+        title={title}
         closed
         inProgress={false}
         praise={false}
         characterSrc={characterSrc}
-        nextLabel="Nowa karta"
+        nextLabel={t(language, "play.newCard")}
         onClose={onClose}
         onNext={onNewCard}
         onGameKey={() => undefined}
@@ -94,13 +99,13 @@ export function MoneyPlay({
 
   return (
     <PlayShell
-      title="Kto ma więcej na ekranie"
+      title={title}
       contentProps={{ "data-money-play": "" }}
       closed={false}
       inProgress={playInProgress(playState)}
       praise={playState.solved}
       characterSrc={characterSrc}
-      nextLabel="Nowa karta"
+      nextLabel={t(language, "play.newCard")}
       onClose={onClose}
       onNext={onNewCard}
       onGameKey={handleKeyDown}
@@ -123,7 +128,7 @@ export function MoneyPlay({
           {MONEY_SIGNS.map((sign, index) => (
             <PaletteButton
               key={sign}
-              label={SIGN_NAMES[sign]}
+              label={t(language, SIGN_KEYS[sign])}
               symbol={index}
               active={playState.tool === sign}
               used={false}
@@ -138,7 +143,7 @@ export function MoneyPlay({
             </PaletteButton>
           ))}
           <PaletteButton
-            label="Gumka"
+            label={t(language, "play.eraser")}
             active={playState.tool === "eraser"}
             used={false}
             disabled={playState.solved}
@@ -152,7 +157,7 @@ export function MoneyPlay({
       }
       action={
         <RoundButton
-          label="Sprawdź"
+          label={t(language, "play.check")}
           onPress={() => {
             setState(checkPlay(playState, playCard));
           }}
@@ -161,7 +166,7 @@ export function MoneyPlay({
           <Check aria-hidden className={cn("size-1/2")} />
         </RoundButton>
       }
-      speech={{ text: MONEY_SHEET.screenInstruction, language: "pl", key: playCard.key }}
+      speech={instructionSpeech(language, MONEY_SHEET.screenInstructionKey, playCard.key)}
     />
   );
 }

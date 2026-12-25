@@ -90,9 +90,9 @@ export function PlayShell({
   action: ReactNode;
   /**
    * The card's instruction for the speaker (GitHub 683): a button beside the exit arrow reads `text` aloud on a tap and
-   * stops on a second one. `language` is the language of `text`, not of the page: the voice is picked for it (until S-72
-   * every card passes "pl", so a Polish sentence on /en/… is read by a Polish voice). The button is there only while
-   * the browser has a voice of that language, and reads nothing by itself. The reading also stops when the leave dialog
+   * stops on a second one. `language` is the language of `text`: the voice is picked for it. Build both with
+   * `instructionSpeech`, so they never part. The button is there only while the browser has a voice of that language,
+   * and reads nothing by itself. The reading also stops when the leave dialog
    * opens, on leaving, and when `key` (the card's key) or `text` changes, so a new card never goes on reading the old
    * one; playing does not stop it. A card without `speech` has no button.
    */

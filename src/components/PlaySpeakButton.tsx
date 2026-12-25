@@ -14,6 +14,7 @@ export function PlaySpeakButton({ speaking, onToggle }: { speaking: boolean; onT
   return (
     <button
       type="button"
+      data-speaker=""
       aria-label={t(language, "play.readInstruction")}
       aria-pressed={speaking}
       onClick={onToggle}

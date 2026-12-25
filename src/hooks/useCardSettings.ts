@@ -97,9 +97,10 @@ export function useCardSettings<K extends CardSettingsId>(
   newProfileCards: CardSettingsMap;
   corner: ProfileCornerHandlers;
 } {
+  const language = useLanguage();
   const today = useToday();
   const [settings, setSettings] = useState<CardSettingsOf<K>>(() =>
-    visibleSettings(cardSettingsOf(visit.visitCards, cardId), today),
+    visibleSettings(cardSettingsOf(language, visit.visitCards, cardId), today),
   );
   const { note, show, showError } = useRememberNote();
 
@@ -107,7 +108,7 @@ export function useCardSettings<K extends CardSettingsId>(
     const name = activeProfileName(visit);
     if (visit.activeId === null || name === null) {
       const cards = readLastUsed(localStorage, ALLOWED_CHARACTER_IDS).cards;
-      writeLastUsedCards(localStorage, withCardSettings(cards, cardId, next));
+      writeLastUsedCards(localStorage, withCardSettings(language, cards, cardId, next));
       return;
     }
 
@@ -116,7 +117,7 @@ export function useCardSettings<K extends CardSettingsId>(
       const current = stored.find((profile) => profile.id === activeId);
       return current === undefined
         ? null
-        : withProfileCards(stored, current.id, withCardSettings(current.cards ?? {}, cardId, next));
+        : withProfileCards(stored, current.id, withCardSettings(language, current.cards ?? {}, cardId, next));
     });
     if (saved.ok) {
       visit.replaceProfiles(saved.profiles);
@@ -127,14 +128,14 @@ export function useCardSettings<K extends CardSettingsId>(
   }
 
   function remember(patch: Partial<CardSettingsOf<K>>): CardSettingsOf<K> {
-    const next = cardSettingsOf(withCardSettings({ [cardId]: settings }, cardId, patch), cardId);
+    const next = cardSettingsOf(language, withCardSettings(language, { [cardId]: settings }, cardId, patch), cardId);
     setSettings(next);
     persist(next);
     return next;
   }
 
   function switchTo(cards: CardSettingsMap): void {
-    const next = visibleSettings(cardSettingsOf(cards, cardId), today);
+    const next = visibleSettings(cardSettingsOf(language, cards, cardId), today);
     setSettings(next);
     onSwitch?.(next, settings);
   }

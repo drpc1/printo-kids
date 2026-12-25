@@ -1,3 +1,5 @@
+import type { PlainMessageKey } from "../../i18n/t.ts";
+
 /**
  * The shapes a sudoku card is drawn with. Each path is built straight in page units (mm) for a given center and
  * size, never through a scale transform, so a stroke of 1.2 mm stays 1.2 mm on a 40 mm cell and on an 18 mm one.
@@ -21,16 +23,17 @@ export const SUDOKU_SHAPES: readonly SudokuShapeId[] = [
 /** The five simplest shapes. The 4×4 card draws four of them. */
 export const SUDOKU_SHAPES_4: readonly SudokuShapeId[] = ["circle", "square", "triangle", "heart", "cross"];
 
-export const SUDOKU_SHAPE_NAMES: Record<SudokuShapeId, string> = {
-  circle: "koło",
-  square: "kwadrat",
-  triangle: "trójkąt",
-  heart: "serce",
-  cross: "krzyżyk",
-  star: "gwiazdka",
-  diamond: "romb",
-  moon: "księżyc",
-  drop: "kropla",
+/** Names of the shapes, for assistive technology; the sequence card shares them. */
+export const SUDOKU_SHAPE_KEYS: Record<SudokuShapeId, PlainMessageKey> = {
+  circle: "shape.circle",
+  square: "shape.square",
+  triangle: "shape.triangle",
+  heart: "shape.heart",
+  cross: "shape.cross",
+  star: "shape.star",
+  diamond: "shape.diamond",
+  moon: "shape.moon",
+  drop: "shape.drop",
 };
 
 type Point = readonly [number, number];

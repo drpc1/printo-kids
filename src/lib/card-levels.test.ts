@@ -43,19 +43,19 @@ void describe("cardLevelGroups", () => {
     const groups = cardLevelGroups("pl", "pieniadze");
     assert.deepEqual(
       groups.map((group) => group.heading),
-      ["Złote", "Euro", "Dolary"],
+      ["Złote", "Euro", "Dolary", "Funty"],
     );
     const firstDescriptions = groups.map((group) => group.rows[0]?.description);
-    assert.equal(new Set(firstDescriptions).size, 3);
+    assert.equal(new Set(firstDescriptions).size, 4);
   });
 
   void test("the lists are in the language of the page", () => {
     const [easy] = cardLevelGroups("en", "pieniadze")[0].rows;
     assert.equal(easy.label, "easy");
-    assert.equal(easy.description, "1, 2 and 5 zł coins, small piles, the number of pieces does not mislead");
+    assert.equal(easy.description, "£1 and £2 coins, small piles, the number of pieces does not mislead");
     assert.deepEqual(
       cardLevelGroups("en", "pieniadze").map((group) => group.heading),
-      ["Złoty", "Euros", "Dollars"],
+      ["Pounds", "Złoty", "Euros", "Dollars"],
     );
     assert.deepEqual(cardLevelGroups("en", "sudoku")[0].rows, [
       { label: "one level", description: "one square is missing in every row" },

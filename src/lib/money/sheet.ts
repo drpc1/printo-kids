@@ -37,7 +37,7 @@ export const MONEY_SHEET = {
   noteInnerInset: 1,
   noteInnerStroke: 0.3,
   noteFontSize: 6,
-  /** Font size of the euro or dollar sign in the black drawing (złoty pieces carry no sign). */
+  /** Font size of the euro, dollar or pound sign in the black drawing (złoty pieces carry no sign). */
   currencySymbolFontSize: 3.4,
   /** A coin's value moves up by this much to make room for the sign under it. */
   coinValueLift: 1.2,
@@ -49,7 +49,7 @@ export const MONEY_SHEET = {
    * What the speaker of the game view reads (GitHub 683): on screen the child puts a sign from the palette, and the
    * signs are named in words, since a voice reads "<" badly.
    */
-  screenInstruction: "Gdzie jest więcej pieniędzy? Wstaw znak: większe, mniejsze albo równe.",
+  screenInstructionKey: "speech.pieniadze.instruction",
 } as const;
 
 /** Most pieces one pile may have on each level; the generator keeps to it and the layout test draws it. */

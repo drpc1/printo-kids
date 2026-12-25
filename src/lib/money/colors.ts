@@ -1,7 +1,7 @@
 import { PIECES, type MoneyCurrencyId } from "./currencies.ts";
 
-/** The file suffix of a currency's pictures: `5zl.png`, `5eur.png`, `5usd.png`. */
-const SUFFIX: Record<MoneyCurrencyId, string> = { pln: "zl", eur: "eur", usd: "usd" };
+/** The file suffix of a currency's pictures: `5zl.png`, `5eur.png`, `5usd.png`, `5gbp.png`. */
+const SUFFIX: Record<MoneyCurrencyId, string> = { pln: "zl", eur: "eur", usd: "usd", gbp: "gbp" };
 
 /**
  * The coloured look of a coin or note on the "Kto ma więcej" card: a stylised picture in `public/money/` (drawn by

@@ -35,5 +35,5 @@ export const ODD_ONE_OUT_SHEET = {
   plainInstructionSize: 7,
   instructionKey: "sheet.niepasuje.instruction",
   /** What the speaker of the game view reads (GitHub 683): on screen the child taps a picture instead of circling it. */
-  screenInstruction: "Wybierz element, który nie pasuje do innych w rzędzie.",
+  screenInstructionKey: "speech.niepasuje.instruction",
 } as const;

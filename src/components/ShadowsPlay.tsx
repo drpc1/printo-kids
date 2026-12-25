@@ -3,7 +3,9 @@ import { Check, Eraser } from "lucide-react";
 import { PaletteButton, RoundButton } from "@/components/PlayControls";
 import { GAME_KEYS, PlayShell } from "@/components/PlayShell";
 import { ShadowsPlayBoard, shadowsBoardAspect } from "@/components/ShadowsPlayBoard";
+import { useLanguage } from "@/hooks/useLanguage";
 import { t } from "@/i18n/t";
+import { instructionSpeech } from "@/lib/play/instruction-speech";
 import { shadowsCardKey, type ShadowsCard } from "@/lib/shadows/card";
 import {
   canCheck,
@@ -40,6 +42,8 @@ export function ShadowsPlay({
   /** Called once the view has left its history entry. */
   onClose: () => void;
 }) {
+  const language = useLanguage();
+  const title = t(language, "play.title", { title: t(language, "card.cienie.title") });
   const cardKey = card === null ? null : shadowsCardKey(card);
   const [state, setState] = useState<ShadowsPlayState | null>(() => (card === null ? null : startPlay(card)));
   const [shownKey, setShownKey] = useState(cardKey);
@@ -54,12 +58,12 @@ export function ShadowsPlay({
     // The shell stays mounted so it leaves its history entry; it renders nothing.
     return (
       <PlayShell
-        title="Cienie na ekranie"
+        title={title}
         closed
         inProgress={false}
         praise={false}
         characterSrc={characterSrc}
-        nextLabel="Nowa karta"
+        nextLabel={t(language, "play.newCard")}
         onClose={onClose}
         onNext={onNewCard}
         onGameKey={() => undefined}
@@ -94,13 +98,13 @@ export function ShadowsPlay({
 
   return (
     <PlayShell
-      title="Cienie na ekranie"
+      title={title}
       contentProps={{ "data-shadows-play": "" }}
       closed={false}
       inProgress={playInProgress(playState)}
       praise={playState.solved}
       characterSrc={characterSrc}
-      nextLabel="Nowa karta"
+      nextLabel={t(language, "play.newCard")}
       onClose={onClose}
       onNext={onNewCard}
       onGameKey={handleKeyDown}
@@ -117,7 +121,7 @@ export function ShadowsPlay({
       controls={
         <div style={{ "--tools": 1 } as CSSProperties} className={cn("flex justify-center")}>
           <PaletteButton
-            label="Gumka"
+            label={t(language, "play.eraser")}
             active={playState.eraser}
             used={false}
             disabled={!canErase(playState) && !playState.eraser}
@@ -131,7 +135,7 @@ export function ShadowsPlay({
       }
       action={
         <RoundButton
-          label="Sprawdź"
+          label={t(language, "play.check")}
           onPress={() => {
             setState((current) => (current === null ? current : checkPlay(current, playCard)));
           }}
@@ -140,7 +144,7 @@ export function ShadowsPlay({
           <Check aria-hidden className={cn("size-1/2")} />
         </RoundButton>
       }
-      speech={{ text: t("pl", SHADOWS_SHEET.instructionKey), language: "pl", key: shadowsCardKey(playCard) }}
+      speech={instructionSpeech(language, SHADOWS_SHEET.instructionKey, shadowsCardKey(playCard))}
     />
   );
 }

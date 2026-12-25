@@ -19,7 +19,7 @@ export function MoneyPile({
   currency: MoneyCurrencyId;
 }) {
   const laid = layoutPile(values, area.innerWidth, currency);
-  // The black drawing shows the sign of the euro and the dollar (złoty pieces carry none, as before).
+  // The black drawing shows the sign of the euro, the dollar and the pound (złoty pieces carry none, as before).
   const symbol = currency === "pln" ? null : moneyCurrencyById(currency).symbol;
   const lift = symbol === null ? 0 : MONEY_SHEET.coinValueLift;
   const left = area.x + MONEY_SHEET.pilePadding;
