@@ -749,9 +749,9 @@ Teksty, które czyta tylko markup `.astro` (zdanie pod nagłówkiem, opisy kart,
 
 #### Automated
 
-- [x] 5.1 `npm test` (waluty, poziomy, obrazki, ustawienia, silniki)
-- [x] 5.2 `npx astro check`, `npm run lint`, `npm run build`
-- [x] 5.3 `money.spec.ts` i `english-money.spec.ts` przechodzą
+- [x] 5.1 `npm test` (waluty, poziomy, obrazki, ustawienia, silniki) — aa5163ac
+- [x] 5.2 `npx astro check`, `npm run lint`, `npm run build` — aa5163ac
+- [x] 5.3 `money.spec.ts` i `english-money.spec.ts` przechodzą — aa5163ac
 
 #### Manual
 
