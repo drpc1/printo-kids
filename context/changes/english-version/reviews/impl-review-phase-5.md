@@ -40,7 +40,7 @@ Przegląd zrobiony w tej samej sesji co kod, bez osobnych recenzentów.
 - **Location**: public/money/1gbp.png, public/money/2gbp.png
 - **Detail**: Cyfra monety jest złota na srebrnym tle, z brązowym konturem, i na kartce ma ok. 3,3 mm. Sprawdzone tylko na ekranie i w PDF.
 - **Fix**: Wydruk 5.4 w kolorze i na drukarce czarno-białej. Gdyby £1 i £2 się myliły, dodać plakietkę jak przy dolarach.
-- **Decision**: PENDING
+- **Decision**: PENDING (wydruk użytkowniczki, 5.4)
 
 ### F2 — Zmiana innego ustawienia karty zapisuje też walutę z paska
 
@@ -50,7 +50,7 @@ Przegląd zrobiony w tej samej sesji co kod, bez osobnych recenzentów.
 - **Location**: src/hooks/useCardSettings.ts (`persist`)
 - **Detail**: Pasek karty zapisuje się w całości, jak dotąd. Kto na `/en/money` zmieni tylko poziom, ma od tej chwili zapisane funty, także na `/pl/money`. Zgodne z planem („zapisana zawsze wygrywa”), ale rodzic nie wybrał waluty wprost.
 - **Fix**: Zostawić. Zapis waluty tylko po jej wyborze zmieniłby zasadę zapamiętywania paska i wymaga decyzji użytkowniczki.
-- **Decision**: PENDING
+- **Decision**: ACCEPTED (2026-12-25). Pasek zapisuje się w całości, jak na każdej karcie.
 
 ### F3 — Angielska miniatura karty pokazuje kształty złotych
 
@@ -70,7 +70,7 @@ Przegląd zrobiony w tej samej sesji co kod, bez osobnych recenzentów.
 - **Location**: context/foundation/prd.md, context/domain/glossary.md
 - **Detail**: Tabela nominałów i lista walut mają trzy waluty. Plan zbiera dokumenty w fazie 7 (§5).
 - **Fix**: Faza 7: poza `:66` i `:454` także US-24, FR-033, BL „Karta „Kto ma więcej”” z tabelą nominałów i Open Questions 14.
-- **Decision**: PENDING
+- **Decision**: PENDING (dokumenty, faza 7 §5)
 
 ## Sprawdzenia
 

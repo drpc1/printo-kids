@@ -604,7 +604,7 @@ function ProfileSummary({ profile }: { profile: ChildProfile }) {
               <li key={summary.id} className={cn("border-border border-t first:border-t-0")}>
                 <a href={summary.href} className={cn(SUMMARY_LINK_CLASS)}>
                   <span className={cn("font-medium")}>{summary.title}</span>
-                  <span className={cn("text-muted-foreground text-right")}>{summary.detail} ›</span>
+                  <span className={cn("text-muted-foreground text-right")}>{summary.detail}&nbsp;›</span>
                 </a>
               </li>
             ))}
