@@ -563,12 +563,12 @@ Każda wyspa ładuje dziś słowniki wszystkich języków. Decyzja o ładowaniu 
 #### Automated
 
 - [x] 1.1 Pomiar obejmuje wszystkie klucze `sheet.*` i `speech.*`, a każdy wybrany tekst mieści się w limicie
-- [x] 1.2 Typy skryptu i podglądu: `npx astro check`
+- [x] 1.2 Typy skryptu i podglądu: `npx astro check` — 1137f3df
 
 #### Manual
 
-- [x] 1.3 Użytkowniczka wybrała nazwy kart, słowo startu i warianty najciaśniejszych poleceń
-- [x] 1.4 Osoba znająca hiszpański z Hiszpanii sprawdziła teksty drukowane i czytane albo mają one w `decisions.md` status „do sprawdzenia”
+- [x] 1.3 Użytkowniczka wybrała nazwy kart, słowo startu i warianty najciaśniejszych poleceń — 1137f3df
+- [x] 1.4 Osoba znająca hiszpański z Hiszpanii sprawdziła teksty drukowane i czytane albo mają one w `decisions.md` status „do sprawdzenia” — 1137f3df
 
 ### Phase 2: Kółko startu i piąte słowo pory dnia
 
