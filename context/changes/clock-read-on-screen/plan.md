@@ -4,7 +4,7 @@
 
 Karta „Zegar” w trybie Odczytaj dostaje widok gry. Dziecko widzi tarczę ze wskazówkami, wpisuje godzinę i minuty klawiaturą cyfr w dwa pola pod tarczą i sprawdza kartę przyciskiem ✓ (S-78, GitHub 697, MS-05).
 
-**Układ zatwierdzony: wariant A z makiety** (`makieta.html`, decyzja 2026-12-26). Implementacja rusza, gdy użytkowniczka odpowie na pytania 2–5 z „Otwartych pytań” i da zgodę na start.
+**Układ zatwierdzony: wariant A z makiety** (`makieta.html`, decyzja 2026-12-26). Tego samego dnia użytkowniczka przyjęła rekomendacje 2–5 z „Otwartych pytań” i zgodziła się na start.
 
 ## Założenia
 
@@ -21,7 +21,7 @@ Plan powstał w nocy, bez rozmowy. Tam, gdzie skill zadałby pytanie, przyjęta 
 
 ## Otwarte pytania
 
-Decyzje użytkowniczki. Plan przyjmuje rekomendację, dopóki nie zapadnie inna. Wszystkie można sprawdzić w makiecie.
+Zamknięte 2026-12-26: użytkowniczka wybrała układ A i przyjęła rekomendacje 2–5.
 
 1. **Układ: A czy B?** **Zdecydowane 2026-12-26: A**, jedna duża tarcza, a nad nią (w poziomie obok) sześć małych. Na telefonie 360×800 tarcza ma 334–348 px. W B stoi sześć tarcz jak na kartce, po 101–121 px, a stuknięcie je przybliża. B wygląda jak kartka, ale dziecko musi rozumieć przybliżenie i lupę.
 2. **Czy „gotowe” (↵) prowadzi dalej?** Rekomendacja: **tak**, z godziny do minut, potem do następnej tarczy. W krzyżówce 14 grudnia wybrałaś inaczej: ↵ tylko kończy wpis, żeby dziecko nie traciło z oczu działania. Tutaj następna tarcza to nowe zadanie, a bez tego dochodzi stuknięcie przy każdej z sześciu tarcz.
@@ -400,14 +400,14 @@ Brak danych do migracji: gra niczego nie zapisuje, a ustawienia karty się nie z
 
 #### Automated
 
-- [ ] 1.1 Testy reguł wpisu i gry są zielone: `npm test`
-- [ ] 1.2 Lint, typy i zależności są zielone: `npm run lint`, `npx astro check`, `npm run depcruise`
-- [ ] 1.3 E2E krzyżówki przechodzą bez zmian w testach: `npx playwright test math-crossword-on-screen`
+- [x] 1.1 Testy reguł wpisu i gry są zielone: `npm test`
+- [x] 1.2 Lint, typy i zależności są zielone: `npm run lint`, `npx astro check`, `npm run depcruise`
+- [x] 1.3 E2E krzyżówki przechodzą bez zmian w testach: `npx playwright test math-crossword-on-screen`
 
 #### Manual
 
-- [ ] 1.4 Reguły w `read-play.ts` zgadzają się z US-53 punkt po punkcie
-- [ ] 1.5 `/10x-impl-review` fazy 1 jest zapisany w `reviews/`, a trafne uwagi poprawione przed PR
+- [x] 1.4 Reguły w `read-play.ts` zgadzają się z US-53 punkt po punkcie
+- [x] 1.5 `/10x-impl-review` fazy 1 jest zapisany w `reviews/`, a trafne uwagi poprawione przed PR
 
 ### Phase 2: Widok gry
 

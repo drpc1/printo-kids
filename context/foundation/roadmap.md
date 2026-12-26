@@ -55,7 +55,7 @@ Rodzic przedszkolaka wyczerpał darmowe karty o właściwej skali trudności, a 
 | S-76 | french-version               | Rodzic używa aplikacji i drukuje karty po francusku                                                                                     | S-72          | MS-02        | proposed    |
 | S-77 | recorded-instructions        | Dziecko stuka głośnik w widoku gry i słyszy nagrane polecenie karty zamiast syntezy mowy                                                | F-04          | MS-03        | proposed    |
 | S-58 | sudoku-on-screen-parent-view | Rodzic po wyjściu z gry na ekranie widzi na stronie karty, jak poszło (kiedy rozwiązane, gdzie dziecko się myliło), bez zapisu          | —             | MS-04, US-43 | blocked     |
-| S-78 | clock-read-on-screen         | Dziecko wpisuje godzinę klawiaturą cyfr przy tarczy zegara (tryb Odczytaj) na ekranie i sprawdza ✓                                      | —             | MS-05        | ready       |
+| S-78 | clock-read-on-screen         | Dziecko wpisuje godzinę klawiaturą cyfr przy tarczy zegara (tryb Odczytaj) na ekranie i sprawdza ✓                                      | —             | MS-05        | in-progress |
 | S-79 | count-card                   | Rodzic generuje i drukuje kartę „Policz” (jedna strona A4, jedna sprawdzalna odpowiedź) z poziomami, profilem i postacią przy poleceniu | —             | MS-06        | blocked     |
 
 ## Streams
@@ -198,7 +198,7 @@ Foundations below assume these are present and do NOT re-scaffold them.
 - **Unknowns:**
   - Czy zdanie ekranowe głośnika różni się od kartkowego; czy pora dnia przy „24 h” zostaje w widoku gry bez tekstu; czy tag „Interaktywna” nie myli przy karcie z dwoma trybami (dawne pytanie 29, zamknięte 2026-12-14). — Owner: user. Block: no.
 - **Risk:** Pierwsza karta ekranowa z klawiaturą cyfr przy tarczy; układ pionowy i poziomy na telefonie wymaga makiety przed kodem, żeby klawiatura nie zasłaniała tarczy.
-- **Status:** ready
+- **Status:** in-progress
 
 ### S-79: Karta „Policz”
 

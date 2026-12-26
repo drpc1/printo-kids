@@ -131,7 +131,7 @@ export function MathCrosswordPlay({
       controls={
         <DigitKeypad
           disabled={playState.selected === null || playState.solved}
-          digitsDisabled={!canType(entry, playState.replace)}
+          digitDisabled={() => !canType(entry, playState.replace)}
           eraseDisabled={entry === ""}
           onDigit={(digit) => {
             setState(typeDigit(playState, digit));
