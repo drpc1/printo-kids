@@ -40,9 +40,9 @@ node --experimental-strip-types context/changes/german-version/print-fit/measure
    | droga, start, meta             | Weg, Start, Ziel                  |                                                      |
    | wskazówka krótka, długa        | kurzer Zeiger, langer Zeiger      |                                                      |
    | znaczki przy rzędach nonogramu | Zeichen                           |                                                      |
-   | poziomy                        | leicht, mittel, schwer; Stufe 1…N | w aplikacji, do przyjęcia (3.6)                      |
-   | tryby zegara                   | Ablesen, Einzeichnen, Verbinden   | w aplikacji, do przyjęcia (3.6)                      |
-   | tryby Kodowania                | Aufschreiben, Ausführen           | w aplikacji, do przyjęcia (3.6)                      |
+   | poziomy                        | leicht, mittel, schwer; Stufe 1…N | przyjęte, użytkowniczka 2026-12-26                   |
+   | tryby zegara                   | Ablesen, Einzeichnen, Verbinden   | przyjęte, użytkowniczka 2026-12-26                   |
+   | tryby Kodowania                | Aufschreiben, Ausführen           | przyjęte, użytkowniczka 2026-12-26                   |
 
 3. **„malen” i „zeichnen”.** „malen” (i „ausmalen”) przy kolorowaniu i szlaczkach, „zeichnen” przy rysowaniu kształtów, dróg i wskazówek.
 4. **Parametry.** `{level}`, `{category}`, `{name}` i `{title}` stoją w cudzysłowie albo po dwukropku, bez rodzajnika i bez końcówki. Bez dopełniacza imienia („{name}s Profil”).
@@ -137,7 +137,7 @@ Zapas to najmniejszy z pomiarów szacunkiem układu. Przy nazwach i umiejętnoś
 
 ## Pozostałe teksty ekranu (faza 3)
 
-Szkic agenta według zasad powyżej. Całość jest w `src/i18n/messages/de/`. Stan: do przyjęcia przez użytkowniczkę (krok 3.6) i do sprawdzenia przez osobę znającą niemiecki (faza 5).
+Szkic agenta według zasad powyżej. Całość jest w `src/i18n/messages/de/`. Stan: nazwy poziomów i trybów przyjęła użytkowniczka 2026-12-26, pozostałe ogląda w kroku 3.6. Wszystkie sprawdzi osoba znająca niemiecki (faza 5).
 
 | Po polsku                                          | Po niemiecku                                      | Znaczenie i uwaga                                        |
 | -------------------------------------------------- | ------------------------------------------------- | -------------------------------------------------------- |
