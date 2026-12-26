@@ -561,8 +561,8 @@ Każda wyspa ładuje dziś słowniki wszystkich języków. Trzeci słownik doło
 
 #### Manual
 
-- [ ] 1.6 Lista języków na telefonie 360 px i komputerze, bez kolizji z oknem profilu
-- [ ] 1.7 Przełącznik działa z klawiatury i ma sensowną nazwę w czytniku ekranu
+- [x] 1.6 Lista języków na telefonie 360 px i komputerze, bez kolizji z oknem profilu — d1b5344f
+- [x] 1.7 Przełącznik działa z klawiatury i ma sensowną nazwę w czytniku ekranu — d1b5344f
 
 ### Phase 2: Teksty drukowane i czytane: szkic, pomiar, decyzje
 
