@@ -64,8 +64,8 @@ export function partOfDay(hour: number): PartOfDay {
 
 /**
  * The dictionary key of the word under a dial for an hour 0-23: the word of its part of the day, but the hours past
- * midnight have their own (`smallHours`), because a language may call 2:00 differently from 23:00. Polish and English
- * do not.
+ * midnight have their own (`smallHours`), because a language may call 2:00 differently from 23:00. Polish, English
+ * and German do not.
  */
 export function partOfDayKey(hour: number): PlainMessageKey {
   const part = partOfDay(hour);

@@ -193,8 +193,8 @@ void describe("partOfDayKey", () => {
     );
   });
 
-  void test("Polish and English call the hours past midnight what they call the night", () => {
-    for (const language of ["pl", "en"] as const) {
+  void test("Polish, English and German call the hours past midnight what they call the night", () => {
+    for (const language of ["pl", "en", "de"] as const) {
       assert.equal(t(language, partOfDayKey(2)), t(language, partOfDayKey(23)), language);
     }
   });
