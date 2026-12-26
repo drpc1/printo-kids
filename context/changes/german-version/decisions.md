@@ -57,6 +57,16 @@ node --experimental-strip-types context/changes/german-version/print-fit/measure
 - **„Nimm:”** zajmuje całe 5 znaków przed kształtami sudoku. „Wähle:” się nie mieści.
 - **Nonogram średni i trudny** i **labirynt liczbowy Poziom 6**: po 2 znaki. **Krzyżówka**: 3 znaki.
 
+## Próbny wydruk (faza 4)
+
+**Pomiar w przeglądarce** (2026-12-27, Chromium na Windows, druk do PDF): 63 arkusze, czyli 16 kart bez postaci, z krabem (najszerszy rysunek, więc najwęższy dymek) i z własnym obrazkiem, a pięć najciaśniejszych także na poziomie z najdłuższym poleceniem.
+
+- Każdy arkusz to jedna strona A4.
+- Żaden napis nie wchodzi w margines 10 mm po bokach. „Ziel” w labiryncie stoi równo z marginesem.
+- Od napisu do krawędzi dymka jest co najmniej 9,2 mm (Kodowanie, własny obrazek).
+
+**Na papierze**: czeka na użytkowniczkę (kroki 4.4 i 4.5). Trzy najciaśniejsze karty: Sudoku 9×9, Nonogramm „schwer” (trudny), Zahlenlabyrinth „Stufe 6” (Labirynt liczbowy, Poziom 6).
+
 ## Do osoby znającej niemiecki
 
 Oprócz całej listy warto zapytać osobno:
@@ -137,7 +147,7 @@ Zapas to najmniejszy z pomiarów szacunkiem układu. Przy nazwach i umiejętnoś
 
 ## Pozostałe teksty ekranu (faza 3)
 
-Szkic agenta według zasad powyżej. Całość jest w `src/i18n/messages/de/`. Stan: nazwy poziomów i trybów przyjęła użytkowniczka 2026-12-26, pozostałe ogląda w kroku 3.6. Wszystkie sprawdzi osoba znająca niemiecki (faza 5).
+Szkic agenta według zasad powyżej. Całość jest w `src/i18n/messages/de/`. Stan: użytkowniczka przyjęła nazwy poziomów i trybów, a potem obejrzała strony w kroku 3.6 (2026-12-26). Wszystkie sprawdzi osoba znająca niemiecki (faza 5).
 
 | Po polsku                                          | Po niemiecku                                      | Znaczenie i uwaga                                        |
 | -------------------------------------------------- | ------------------------------------------------- | -------------------------------------------------------- |

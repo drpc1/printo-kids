@@ -588,8 +588,8 @@ Każda wyspa ładuje dziś słowniki wszystkich języków. Trzeci słownik doło
 
 #### Manual
 
-- [ ] 3.6 `/de/`, `/de/how-it-works` i trzy strony kart na telefonie 360 px i komputerze: nic nie wystaje
-- [ ] 3.7 Polska i angielska wersja wyglądają jak przed fazą
+- [x] 3.6 `/de/`, `/de/how-it-works` i trzy strony kart na telefonie 360 px i komputerze: nic nie wystaje — a0ab2465
+- [x] 3.7 Polska i angielska wersja wyglądają jak przed fazą — a0ab2465
 
 ### Phase 4: Sprawdzenie w przeglądarce i na papierze
 

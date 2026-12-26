@@ -14,6 +14,12 @@ const DICTATION_SENTENCE = "Wygeneruj kartę dyktanda graficznego i wydrukuj ją
 // card page. A new language adds a line here.
 const TRANSLATIONS = [
   { id: "en", lang: "en-GB", catalog: "Choose a card and print it.", card: "and print it on A4 paper." },
+  {
+    id: "de",
+    lang: "de-DE",
+    catalog: "Wähle ein Arbeitsblatt und drucke es auf A4 aus.",
+    card: "und drucke es auf A4 aus.",
+  },
 ];
 
 async function request(path) {

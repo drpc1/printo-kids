@@ -1,5 +1,5 @@
 // Provenance: english-version (phase 7; S-72, GitHub 700), german-version (phase 1: one walk for every translated language)
-// Walks every card page of every translated language (translations.ts; English today): Generate, another level, Print, a
+// Walks every card page of every translated language (translations.ts): Generate, another level, Print, a
 // second Print (the reprint question) and every list of the bar, with no foreign word left in the visible text or in an
 // accessible name, and the instruction of that language on the sheet. window.print is replaced by a counter. No profile
 // is created, so no name a parent typed is on the page.

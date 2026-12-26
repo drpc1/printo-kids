@@ -8,6 +8,7 @@
 // never printed. The proof slice (footer, "Wszystkie karty") is English on /en/… and Polish on /pl/….
 import { expect, test, type Locator, type Page } from "@playwright/test";
 import { LANGUAGES } from "../../src/i18n/languages.ts";
+import { t } from "../../src/i18n/t.ts";
 
 const LANGUAGE_KEY = "printo-kids:language";
 const PROFILES_KEY = "printo-kids:child-profiles";
@@ -371,26 +372,30 @@ test.describe("on a phone, with a profile that has the longest allowed name", ()
     await seedProfile(page, LONG_NAME);
   });
 
-  test("the switch, the corner and Wszystkie karty do not cover each other", async ({ page }) => {
-    await page.goto("/pl/maze");
-    const viewport = page.viewportSize();
-    expect(viewport).not.toBeNull();
-    const boxes = {
-      switch: await boxOf(polishSwitch(page)),
-      corner: await boxOf(page.getByRole("button", { name: LONG_NAME })),
-      allCards: await boxOf(page.getByRole("link", { name: "Wszystkie karty" })),
-    };
-    expect(boxes.switch.width).toBeGreaterThanOrEqual(44);
-    expect(boxes.switch.height).toBeGreaterThanOrEqual(44);
-    const names = Object.keys(boxes) as (keyof typeof boxes)[];
-    for (const [index, first] of names.entries()) {
-      for (const second of names.slice(index + 1)) {
-        expect(overlaps(boxes[first], boxes[second]), `${first} / ${second}`).toBe(false);
+  // The code on the switch has another width in every language, and the link to all cards is an icon.
+  for (const { id, nativeName } of LANGUAGES) {
+    test(`/${id}/maze: the switch, the corner and the link to all cards do not cover each other`, async ({ page }) => {
+      await page.goto(`/${id}/maze`);
+      const viewport = page.viewportSize();
+      expect(viewport).not.toBeNull();
+      const switchName = t(id, "language.switchName", { code: id.toUpperCase(), name: nativeName });
+      const boxes = {
+        switch: await boxOf(page.getByRole("button", { name: switchName, exact: true })),
+        corner: await boxOf(page.getByRole("button", { name: LONG_NAME })),
+        allCards: await boxOf(page.getByRole("link", { name: t(id, "nav.allCards") })),
+      };
+      expect(boxes.switch.width).toBeGreaterThanOrEqual(44);
+      expect(boxes.switch.height).toBeGreaterThanOrEqual(44);
+      const names = Object.keys(boxes) as (keyof typeof boxes)[];
+      for (const [index, first] of names.entries()) {
+        for (const second of names.slice(index + 1)) {
+          expect(overlaps(boxes[first], boxes[second]), `${first} / ${second}`).toBe(false);
+        }
+        expect(boxes[first].x).toBeGreaterThanOrEqual(0);
+        expect(boxes[first].x + boxes[first].width).toBeLessThanOrEqual(viewport?.width ?? 0);
       }
-      expect(boxes[first].x).toBeGreaterThanOrEqual(0);
-      expect(boxes[first].x + boxes[first].width).toBeLessThanOrEqual(viewport?.width ?? 0);
-    }
-  });
+    });
+  }
 
   test("the list fits the screen, its rows are 44 px tall, and a tap moves to the language", async ({ page }) => {
     await page.goto("/pl/maze");

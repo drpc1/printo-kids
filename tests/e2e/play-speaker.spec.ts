@@ -9,7 +9,7 @@
 // the plan, decision 2026-12-20) and is gone without voices. The layout with the speaker is in the
 // *-on-screen-layout.spec.ts files. english-version (phase 6; S-72, GitHub 700): in every translated language
 // (translations.ts) the sudoku sentence is read by a voice of that language, and Polish voices alone give no speaker;
-// the other cards on /en/ are in english-play.spec.ts.
+// the other cards on /en/ are in english-play.spec.ts, and in the other languages in translated-phone.spec.ts.
 import { expect, test, type Locator, type Page } from "@playwright/test";
 import { t } from "../../src/i18n/t.ts";
 import { cardTitle } from "../../src/lib/cards.ts";
