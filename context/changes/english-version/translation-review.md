@@ -2,11 +2,11 @@
 
 Plik buduje `node --experimental-strip-types scripts/translation-review.mjs`. Nie poprawiaj go ręcznie: poprawki wchodzą do `src/i18n/messages/en/*.ts`, a arkusz buduje się od nowa.
 
-Tekstów: **411** (słownik aplikacji 352, słownik stron 59). Czyta głośnik: 14. Drukuje się na kartce: 31.
+Tekstów: **413** (słownik aplikacji 354, słownik stron 59). Czyta głośnik: 15. Drukuje się na kartce: 31.
 
 Strony otwieraj lokalnie albo na stagingu; na produkcji angielskiego jeszcze nie ma. Nawiasy `{…}` to miejsca na imię, liczbę albo nazwę. Formy „one” / „other” to liczba pojedyncza i mnoga.
 
-## Zdania, które czyta głośnik (14)
+## Zdania, które czyta głośnik (15)
 
 <!-- prettier-ignore-start -->
 
@@ -23,6 +23,7 @@ Strony otwieraj lokalnie albo na stagingu; na produkcji angielskiego jeszcze nie
 | `sheet.sudoku.instruction` | Uzupełnij puste pola. Nic się nie powtarza w rzędzie, kolumnie i bloku. | Fill in the empty squares. No repeats in any row, column or box. | druk, głośnik | `/en/sudoku` |
 | `sheet.krzyzowka.instruction` | Uzupełnij krzyżówkę. Działania czytaj w prawo i w dół. | Fill in the crossword. Read the sums across and down. | druk, głośnik | `/en/math-crossword` |
 | `sheet.cienie.instruction` | Połącz każdy obrazek z jego cieniem. | Match each picture to its shadow. | druk, głośnik | `/en/shadows` |
+| `sheet.zegar.odczytaj.instruction` | Która godzina? Wpisz pod zegarem. | What time is it? Write it under the clock. | druk, głośnik | `/en/clock` |
 | `sheet.zegar.polacz.instruction` | Połącz zegar z tą samą godziną. | Match each clock to its time. | druk, głośnik | `/en/clock` |
 | `sheet.kodowanie.zapisz.instruction` | Zapisz strzałkami najkrótszą drogę do mety. Jedna strzałka to jeden krok. | Use arrows to show the shortest way to the finish. One arrow is one step. | druk, głośnik | `/en/coding` |
 | `sheet.kodowanie.zapisz.instructionGrouped` | Zapisz najkrótszą drogę do mety. Liczba kratek i strzałka. | Write the shortest way to the finish. Write a number and an arrow for each step. | druk, głośnik | `/en/coding` |
@@ -58,7 +59,7 @@ Zdania z „głośnik” w kolumnie „Gdzie widać” są też w tabeli wyżej.
 | `sheet.liczby.byOne.instruction` | Idź po liczbach 1, 2, 3… od startu do mety. | Follow the numbers 1, 2, 3… from start to finish. | druk | `/en/number-maze` |
 | `sheet.liczby.byTwo.instruction` | Licz co 2: 2, 4, 6… od startu do mety. | Count in 2s: 2, 4, 6… from start to finish. | druk | `/en/number-maze` |
 | `sheet.liczby.byFive.instruction` | Licz co 5: 5, 10, 15… od startu do mety. | Count in 5s: 5, 10, 15… from start to finish. | druk | `/en/number-maze` |
-| `sheet.zegar.odczytaj.instruction` | Która godzina? Wpisz pod zegarem. | What time is it? Write it under the clock. | druk | `/en/clock` |
+| `sheet.zegar.odczytaj.instruction` | Która godzina? Wpisz pod zegarem. | What time is it? Write it under the clock. | druk, głośnik | `/en/clock` |
 | `sheet.zegar.dorysuj.instruction` | Dorysuj wskazówki: krótką i długą. | Draw the short hand and the long hand. | druk | `/en/clock` |
 | `sheet.zegar.polacz.instruction` | Połącz zegar z tą samą godziną. | Match each clock to its time. | druk, głośnik | `/en/clock` |
 | `sheet.zegar.partOfDay.morning` | rano | in the morning | druk, ekran | `/en/clock` |
@@ -391,7 +392,7 @@ Zdania z „głośnik” w kolumnie „Gdzie widać” są też w tabeli wyżej.
 
 <!-- prettier-ignore-end -->
 
-## Widok gry (48)
+## Widok gry (50)
 
 <!-- prettier-ignore-start -->
 
@@ -428,6 +429,8 @@ Zdania z „głośnik” w kolumnie „Gdzie widać” są też w tabeli wyżej.
 | `play.shadow` | Cień {number} | Shadow {number} | ekran | widok gry („Solve on screen”) na kartach na ekranie |
 | `play.dial` | Tarcza {number} | Clock face {number} | ekran | widok gry („Solve on screen”) na kartach na ekranie |
 | `play.digitalClock` | Zegar cyfrowy {number} | Digital clock {number} | ekran | widok gry („Solve on screen”) na kartach na ekranie |
+| `play.clockHours` | Tarcza {number}, godzina: {value} | Clock face {number}, hour: {value} | ekran | widok gry („Solve on screen”) na kartach na ekranie |
+| `play.clockMinutes` | Tarcza {number}, minuty: {value} | Clock face {number}, minutes: {value} | ekran | widok gry („Solve on screen”) na kartach na ekranie |
 | `play.sign.less` | Mniejsze niż | Less than | ekran | widok gry („Solve on screen”) na kartach na ekranie |
 | `play.sign.equal` | Równe | Equal to | ekran | widok gry („Solve on screen”) na kartach na ekranie |
 | `play.sign.greater` | Większe niż | Greater than | ekran | widok gry („Solve on screen”) na kartach na ekranie |
@@ -470,7 +473,7 @@ Zdania z „głośnik” w kolumnie „Gdzie widać” są też w tabeli wyżej.
 | `card.sudoku.description` | Dziecko uzupełnia puste pola planszy 4×4, 6×6 albo 9×9 tak, by żaden kształt albo cyfra nie powtórzyły się w wierszu, kolumnie i bloku; przy kształtach pod planszą jest lista figur do użycia, a rozmiar i poziom wybierasz osobno. Kartę możesz wydrukować albo stuknąć „Rozwiąż na ekranie” i podać dziecku telefon, tablet lub komputer. Dziecko wstawia wtedy kształty albo cyfry stuknięciem, sprawdza planszę przyciskiem ✓, a za dobre rozwiązanie chwali je postać. | The child fills in the empty squares of a 4×4, 6×6 or 9×9 board so that no shape or number repeats in a row, column or box; with shapes, a list of the shapes to use is under the board, and you choose the size and the level separately. You can print the card or tap ‘Solve on screen’ and hand the child a phone, tablet or computer. The child then taps shapes or numbers into place, checks the board with the ✓ button, and the character praises a correct answer. | ekran | `/en/how-it-works` |
 | `card.symetria.description` | Dziecko dorysowuje drugą połowę obiektu jako odbicie pierwszej. Na kartce jest kratka z osią symetrii, a po jednej jej stronie narysowana połowa rakiety, robota, truskawki albo innego obiektu. Kolory włączasz osobno. | The child draws the second half of an object as a mirror image of the first. The sheet has a grid with a line of symmetry, and on one side of it half of a rocket, a robot, a strawberry or another object is drawn. You switch colours on separately. | ekran | `/en/how-it-works` |
 | `card.szlaczki.description` | Dziecko prowadzi ołówek po kropkach albo kontynuuje pokazany wzór. Na kartce są rzędy szlaczków, od czterech do siedmiu zależnie od poziomu. Poziom zmienia tryb, wzory i liczbę rzędów, a na wyższych poziomach włączasz i wyłączasz linie pomocnicze. | The child traces over the dots with a pencil or carries on the pattern shown. The sheet has rows of patterns, from four to seven depending on the level. The level changes the mode, the patterns and the number of rows, and at the higher levels you switch the guide lines on and off. | ekran | `/en/how-it-works` |
-| `card.zegar.description` | Dziecko odczytuje godzinę z tarczy ze wskazówkami i wpisuje ją pod zegarem, dorysowuje wskazówki do godziny podanej pod pustą tarczą albo łączy kreską tarczę z zegarem cyfrowym, zależnie od trybu. Na kartce są tarcze z liczbami 1–12: sześć przy odczytywaniu i dorysowywaniu, pięć przy łączeniu. Poziom zmienia minuty, od pełnych godzin po co minutę, a po włączeniu „24 h” pod tarczą stoi pora dnia. W trybie łączenia możesz stuknąć „Rozwiąż na ekranie” i podać dziecku telefon, tablet lub komputer: dziecko stuka tarczę, potem jej zegar cyfrowy, między nimi pojawia się kreska, a sprawdza kartę przyciskiem ✓ i za dobre rozwiązanie chwali je postać. | Depending on the mode, the child reads the time on a clock face with hands and writes it under the clock, draws the hands for the time given under an empty face, or draws a line from a clock face to a digital clock. The sheet has clock faces with the numbers 1–12: six for reading and drawing, five for matching. The level changes the minutes, from whole hours to every minute, and with ‘24 h’ switched on the time of day stands under the face. In matching mode you can tap ‘Solve on screen’ and hand the child a phone, tablet or computer: the child taps a clock face, then its digital clock, a line appears between them, and they check the card with the ✓ button and the character praises a correct answer. | ekran | `/en/how-it-works` |
+| `card.zegar.description` | Dziecko odczytuje godzinę z tarczy ze wskazówkami i wpisuje ją pod zegarem, dorysowuje wskazówki do godziny podanej pod pustą tarczą albo łączy kreską tarczę z zegarem cyfrowym, zależnie od trybu. Na kartce są tarcze z liczbami 1–12: sześć przy odczytywaniu i dorysowywaniu, pięć przy łączeniu. Poziom zmienia minuty, od pełnych godzin po co minutę, a po włączeniu „24 h” pod tarczą stoi pora dnia. W trybach odczytywania i łączenia możesz stuknąć „Rozwiąż na ekranie” i podać dziecku telefon, tablet lub komputer. Przy odczytywaniu dziecko wpisuje godzinę i minuty klawiaturą cyfr, a przy łączeniu stuka tarczę, potem jej zegar cyfrowy, i między nimi pojawia się kreska. Kartę sprawdza przyciskiem ✓, a za dobre rozwiązanie chwali je postać. | Depending on the mode, the child reads the time on a clock face with hands and writes it under the clock, draws the hands for the time given under an empty face, or draws a line from a clock face to a digital clock. The sheet has clock faces with the numbers 1–12: six for reading and drawing, five for matching. The level changes the minutes, from whole hours to every minute, and with ‘24 h’ switched on the time of day stands under the face. In reading and matching modes you can tap ‘Solve on screen’ and hand the child a phone, tablet or computer. When reading, the child types the hour and the minutes on a number keypad; when matching, the child taps a clock face, then its digital clock, and a line appears between them. They check the card with the ✓ button and the character praises a correct answer. | ekran | `/en/how-it-works` |
 | `page.cienie.description` | Wygeneruj kartę „Cienie” i wydrukuj ją na kartce A4. | Generate a ‘Shadows’ card and print it on A4 paper. | ekran | `/en/shadows` |
 | `page.dyktando.description` | Wygeneruj kartę dyktanda graficznego i wydrukuj ją na kartce A4. | Generate a graphic dictation card and print it on A4 paper. | ekran | `/en/dictation` |
 | `page.kodowanie.description` | Wygeneruj kartę z kodowaniem drogi strzałkami i wydrukuj ją na kartce A4. | Generate a card for coding a route with arrows and print it on A4 paper. | ekran | `/en/coding` |

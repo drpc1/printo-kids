@@ -102,6 +102,22 @@ const CARDS: readonly GameCard[] = [
   {
     path: "/en/clock",
     title: "Clock",
+    bar: ["Mode", "Read"],
+    names: [
+      /^Card$/,
+      /^Clock face 1$/,
+      /^Clock face 1, hour: empty$/,
+      /^Clock face 1, minutes: empty$/,
+      /^Number keypad$/,
+    ],
+    sentence: "What time is it? Write it under the clock.",
+    move: async (view) => {
+      await view.getByRole("button", { name: "7", exact: true }).click();
+    },
+  },
+  {
+    path: "/en/clock",
+    title: "Clock",
     bar: ["Mode", "Match"],
     names: [/^Card$/, /^Clock face 1$/, /^Digital clock 1$/, /^Rubber$/],
     sentence: "Match each clock to its time.",
@@ -136,6 +152,11 @@ const CARDS: readonly GameCard[] = [
     },
   },
 ];
+
+/** The page, and the bar choice when there is one: the clock has two games on one page. */
+function labelOf(card: GameCard): string {
+  return card.bar === undefined ? card.path : `${card.path} (${card.bar[1]})`;
+}
 
 async function openGame(page: Page, card: GameCard, voices: readonly MockVoice[]): Promise<Locator> {
   await mockSpeech(page, voices);
@@ -181,7 +202,7 @@ async function expectInsideWindow(page: Page, part: Locator, label: string): Pro
 }
 
 for (const card of CARDS) {
-  test(`${card.path}: the game view, its speaker and the question on leaving are in English`, async ({ page }) => {
+  test(`${labelOf(card)}: the game view, its speaker and the question on leaving are in English`, async ({ page }) => {
     const view = await openGame(page, card, [LOCAL_POLISH, LOCAL_BRITISH]);
     const words = await wordsOf(view);
     for (const name of [/^Leave$/, /^Check$/, ...card.names]) {
@@ -216,7 +237,7 @@ for (const card of CARDS) {
     await expect(view).toHaveCount(0);
   });
 
-  test(`${card.path}: a Polish voice alone gives no speaker`, async ({ page }) => {
+  test(`${labelOf(card)}: a Polish voice alone gives no speaker`, async ({ page }) => {
     const view = await openGame(page, card, [LOCAL_POLISH]);
     await expect(view.getByRole("button", { name: "Leave", exact: true })).toBeVisible();
     await expect(view.locator(SPEAKER_SELECTOR)).toHaveCount(0);

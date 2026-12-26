@@ -36,6 +36,8 @@ export const play = {
   "play.shadow": "Shadow {number}",
   "play.dial": "Clock face {number}",
   "play.digitalClock": "Digital clock {number}",
+  "play.clockHours": "Clock face {number}, hour: {value}",
+  "play.clockMinutes": "Clock face {number}, minutes: {value}",
 
   "play.sign.less": "Less than",
   "play.sign.equal": "Equal to",

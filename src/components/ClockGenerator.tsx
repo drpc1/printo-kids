@@ -3,6 +3,7 @@ import { CardPage } from "@/components/CardPage";
 import { CharacterChoiceControl } from "@/components/CharacterChoiceControl";
 import { ClockPlay } from "@/components/ClockPlay";
 import { ClockModeChoice } from "@/components/ClockModeChoice";
+import { ClockReadPlay } from "@/components/ClockReadPlay";
 import { ClockSheet } from "@/components/ClockSheet";
 import { LevelChoice } from "@/components/LevelChoice";
 import { SettingToggle } from "@/components/SettingToggle";
@@ -30,7 +31,8 @@ import { levelLabel, levelOption, levelOptions } from "@/lib/level-text";
  * `useCardSettings` and every change is remembered at once. Each of them changes the times or how many dials there
  * are, so with a card shown every change draws a new card (as the currency does on "Kto ma więcej"); so does a
  * profile switch that changed one of them. The card has no answer on it and no "Pokaż rozwiązanie", colors or category.
- * In the Połącz mode "Rozwiąż na ekranie" opens the game view on the card shown (PRD US-49); the other modes have no game.
+ * "Rozwiąż na ekranie" opens the game view on the card shown in the Połącz mode (PRD US-49) and in Odczytaj (US-53), each
+ * with its own game; Dorysuj has none.
  */
 export default function ClockGenerator() {
   const language = useLanguage();
@@ -43,6 +45,9 @@ export default function ClockGenerator() {
   const memory = useCardSettings("zegar", visit, handleProfileSwitch);
   const { level: levelId, mode: modeId, h24 } = memory.settings;
   const view = sheetView(sheet, clockSpec.contentKey(memory.settings));
+
+  // By the mode, not by the card: when "Nowa karta" fails there is no card, and the open view has to leave by itself.
+  const GameView = modeId === "odczytaj" ? ClockReadPlay : ClockPlay;
 
   function handleGenerate(): void {
     setSheet(generateSheet(sheet, clockEngine, memory.settings, Math.random));
@@ -139,11 +144,11 @@ export default function ClockGenerator() {
           setSheet(markPrinted);
         }}
         onPlay={
-          modeId === "polacz"
-            ? () => {
+          modeId === "dorysuj"
+            ? undefined
+            : () => {
                 setPlaying(true);
               }
-            : undefined
         }
         playDisabled={view.kind !== "showing" || waitingForChild}
         controls={
@@ -166,7 +171,7 @@ export default function ClockGenerator() {
         }
       />
       {playing ? (
-        <ClockPlay
+        <GameView
           card={view.kind === "showing" && view.verified !== null ? view.verified.card : null}
           characterSrc={bar.characterSrc}
           onNewCard={handleGenerate}

@@ -141,6 +141,14 @@ const OTHER_CARDS: readonly OtherCard[] = [
     sentence: "Połącz każdy obrazek z jego cieniem.",
   },
   {
+    name: "Zegar Odczytaj",
+    path: "/clock",
+    image: "Zegar",
+    view: "Zegar na ekranie",
+    bar: ["Tryb", "Odczytaj", "Odczytaj"],
+    sentence: "Która godzina? Wpisz pod zegarem.",
+  },
+  {
     name: "Zegar Połącz",
     path: "/clock",
     image: "Zegar",

@@ -35,6 +35,7 @@ interface Spoken {
 
 const zapisz = codingModeById("zapisz");
 const wykonaj = codingModeById("wykonaj");
+const odczytaj = clockModeById("odczytaj");
 const polacz = clockModeById("polacz");
 
 const SPOKEN: readonly Spoken[] = [
@@ -95,6 +96,16 @@ const SPOKEN: readonly Spoken[] = [
     expected: {
       pl: "Połącz każdy obrazek z jego cieniem.",
       en: "Match each picture to its shadow.",
+    },
+    screen: false,
+  },
+  {
+    name: "Zegar Odczytaj",
+    speaker: odczytaj.instructionKey,
+    paper: odczytaj.instructionKey,
+    expected: {
+      pl: "Która godzina? Wpisz pod zegarem.",
+      en: "What time is it? Write it under the clock.",
     },
     screen: false,
   },
@@ -166,10 +177,10 @@ const SPOKEN: readonly Spoken[] = [
 ];
 
 void describe("the sentences the speaker of the game view reads", () => {
-  void test("ten cards, with every level of the number maze and every level and mode of the coding card", () => {
-    const cards = new Set(SPOKEN.map((line) => line.name.replace(/ (Poziom \d|Połącz).*$/, "")));
+  void test("ten cards, with every level of the number maze and every level and mode of the coding card and both modes of the clock", () => {
+    const cards = new Set(SPOKEN.map((line) => line.name.replace(/ (Poziom \d|Odczytaj|Połącz).*$/, "")));
     assert.equal(cards.size, 10);
-    assert.equal(SPOKEN.length, 8 + CODING_LEVELS.length * 2 + NUMBER_MAZE_LEVELS.length);
+    assert.equal(SPOKEN.length, 9 + CODING_LEVELS.length * 2 + NUMBER_MAZE_LEVELS.length);
   });
 
   for (const { id: language } of LANGUAGES) {

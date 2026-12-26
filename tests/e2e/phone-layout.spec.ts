@@ -804,7 +804,7 @@ test("the coding page keeps the Tryb button, Generuj, Drukuj and Profil apart", 
   }
 });
 
-test("the clock page keeps 24 h, Generuj, Drukuj and Profil apart", async ({ page }) => {
+test("the clock page keeps 24 h, Generuj, Drukuj, Rozwiąż na ekranie and Profil apart", async ({ page }) => {
   await page.goto("/clock");
   await page.getByRole("button", { name: "Generuj" }).click();
   await expect(page.getByRole("img", { name: "Zegar" })).toBeVisible();
@@ -816,6 +816,7 @@ test("the clock page keeps 24 h, Generuj, Drukuj and Profil apart", async ({ pag
     h24: await viewportBox(page.getByRole("switch", { name: "24 h" })),
     generuj: await viewportBox(page.getByRole("button", { name: "Generuj" })),
     drukuj: await viewportBox(page.getByRole("button", { name: "Drukuj" })),
+    graj: await viewportBox(page.getByRole("button", { name: "Rozwiąż na ekranie" })),
     profil: await viewportBox(page.getByRole("button", { name: "Profil", exact: true })),
   };
   const names = Object.keys(boxes) as (keyof typeof boxes)[];

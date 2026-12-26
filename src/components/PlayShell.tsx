@@ -40,6 +40,7 @@ export function PlayShell({
   praise,
   characterSrc,
   nextLabel,
+  nextClassName,
   onClose,
   onNext,
   onGameKey,
@@ -64,6 +65,8 @@ export function PlayShell({
   characterSrc: string | null;
   /** Accessible name of the button shown after the praise, e.g. "Nowa plansza". */
   nextLabel: string;
+  /** Extra classes of that button, for a view whose check button has another size than the shared one. */
+  nextClassName?: string;
   /** Called once the view has left its history entry. */
   onClose: () => void;
   /** Lays out a new card with the same settings; it replaces the page's card. */
@@ -262,7 +265,11 @@ export function PlayShell({
           >
             {controls}
             {praise ? (
-              <RoundButton label={nextLabel} onPress={onNext} className="animate-[play-pop_0.4s_ease-out]">
+              <RoundButton
+                label={nextLabel}
+                onPress={onNext}
+                className={cn("animate-[play-pop_0.4s_ease-out]", nextClassName)}
+              >
                 <ArrowRight aria-hidden className={cn("size-1/2")} />
               </RoundButton>
             ) : (
