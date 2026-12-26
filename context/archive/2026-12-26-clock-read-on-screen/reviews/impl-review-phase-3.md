@@ -38,4 +38,4 @@ Przegląd zrobiła ta sama sesja, która pisała kod, bez osobnych agentów, wi�
 - **Location**: plan.md, Progress 2.5–2.8, 3.4 i 3.5
 - **Detail**: Tych punktów nie da się sprawdzić bez telefonu i dziecka. Do tego czasu zmiana zostaje w `context/changes/` ze statusem `implementing`.
 - **Fix**: Próba na stagingu, wnioski do `change.md`, a zmiana zasady do PRD.
-- **Decision**: PENDING
+- **Decision**: FIXED (próby potwierdzone 2026-12-27, wpis w `change.md`)

@@ -1,11 +1,11 @@
 ---
 change_id: clock-read-on-screen
 title: Zegar w trybie Odczytaj na ekranie
-status: implemented
+status: archived
 created: 2026-12-26
 updated: 2026-12-27
 issue: 697
-archived_at: null
+archived_at: 2026-12-26T23:20:14Z
 ---
 
 ## Notes
