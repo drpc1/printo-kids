@@ -6,7 +6,7 @@ Rodzic wybiera niemiecki, używa całej aplikacji po niemiecku, drukuje każdy z
 
 **Dwa warunki, których plan nie omija:**
 
-1. **S-72 musi być zamknięte, zanim zacznie się faza 1.** W dniu planowania (2026-12-26) poprawki tłumaczenia angielskiego są niezmergowane, a faza 7b czeka.
+1. **S-72 musi być zamknięte, zanim zacznie się faza 1.** Stan z 2026-12-26: poprawki tłumaczenia angielskiego są na `main` (PR 739), a faza 7b i próbne wydruki czekają.
 2. **Tłumaczenie musi sprawdzić osoba znająca niemiecki** (GitHub 701). Do tego czasu niemiecki jest językiem w przygotowaniu: działa na stagingu, a na produkcji daje 404.
 
 ## Założenia
@@ -18,8 +18,8 @@ Plan powstał bez rozmowy. Tam, gdzie skill zadałby pytanie, przyjęta jest rek
 - Słowa niemieckie użyte w planie (np. pory dnia) to przykłady do rozmowy, nie zatwierdzone tłumaczenia.
 - Każda faza to osobny PR do `main`, z `/10x-impl-review` przed PR.
 - Research zrobiony bez subagentów.
-- Skrótu `plan-brief.md` nie ma, bo zlecenie wymieniało trzy pliki. Skrypt skilla bez niego nie ustawia statusu `planned`, więc `change.md` ma `preparing`. Status i skrót uzupełnia przejrzenie planu po zamknięciu S-72.
-- Numery linii dotyczą commita 8362788f.
+- Skrótu `plan-brief.md` nie ma, bo zlecenie wymieniało trzy pliki. Tak samo jest w planach S-74 i S-75.
+- Numery linii dotyczą commita 8362788f, a długości tekstów c25e1939 (po poprawkach angielskiego).
 
 ## Current State Analysis
 
@@ -34,9 +34,10 @@ Szczegóły i źródła są w `research.md`. Najważniejsze:
 
 ### Key Discoveries:
 
-- **Krzyżówka ma 0 znaków zapasu** w linii bez postaci (54 z 54). Dalej: pierwsze zdanie Kodowania w Zapisz (2), drugie zdanie sudoku (3), nonogram średni i trudny (4). Tabela w `research.md`, punkt 4.
+- **Krzyżówka ma 0 znaków zapasu** w linii bez postaci (54 z 54). Dalej: pierwsze zdanie Kodowania w Zapisz (2), drugie zdanie sudoku (3), nonogram średni i trudny (5). Tabela w `research.md`, punkt 4.
 - **Jedno zdanie szersze niż strona rzuca błąd** bez postaci (`src/lib/sheet/plain-instruction.ts:50-72`), choć w dymku złamałoby się na dwie linie.
 - **Podpis w sudoku ma najwyżej 5 znaków**, razem z dwukropkiem.
+- **Za krótko też jest źle.** Dyktando i Kodowanie w Zapisz muszą zająć dwie linie bez postaci (`src/lib/plain-instruction-cards.test.ts:19`). Całe polecenie do 54 znaków zmieści się w jednej i test będzie czerwony.
 - **Kropka dzieli zdanie**: skróty z kropką i liczebniki porządkowe z kropką są w poleceniach zakazane.
 - **Miniatury zawierają polecenia**, więc poprawka tekstu po przeglądzie oznacza ich ponowne zbudowanie.
 
@@ -82,6 +83,8 @@ Kolejność wynika z jednego faktu: wpis w rejestrze włącza język wszędzie n
 - **`de` jako przykład nieznanego języka.** `languages.test.ts` i `language-choice.test.ts` muszą przejść na kod, który nigdy nie będzie językiem aplikacji (np. `xx`). Inaczej S-74–S-76 trafią na to samo.
 - **Limity druku dotyczą każdego języka.** Jeśli niemiecki wymusi zmianę układu, reguła ma działać tylko przy za długim tekście, żeby polskie i angielskie kartki się nie zmieniły.
 - **Kolejność w fazie 3.** Najpierw słowniki, waluta, głosy i zdania, potem wpis w rejestrze, potem miniatury (`npm run thumbnails` czyta rejestr). Wszystko w jednym PR, bo stan pośredni nie przechodzi testów.
+- **Fazy 3 trzech języków zmieniają te same pliki** (`languages.ts`, `t.ts`, `page-text.ts`, `currencies.ts`, `speech-voice.ts`, tabela zdań głośnika). Nie prowadzić fazy 3 równolegle z S-74 ani S-75.
+- **Faza 1 jest warunkiem S-74 i S-75.** Jeśli ruszą wcześniej, robią ją pierwsze, osobnym PR, a ta zmiana odhacza kroki tym samym commitem.
 - **Staging po fazie 3** pokazuje niesprawdzony niemiecki. To dozwolone (język w przygotowaniu), a staging ma `noindex`.
 
 ## Otwarte pytania
@@ -117,17 +120,16 @@ Decyzje użytkowniczki. Przy każdej jest rekomendacja, którą plan przyjmuje, 
 
 S-72 jest otwarte, więc ten plan stoi na ruchomym gruncie. Przed fazą 1 trzeba przejść tę listę, poprawić plan i dopisać wynik w `change.md`.
 
-- **Poprawki tłumaczenia angielskiego zmergowane.** Zmieniają też polskie źródło (nazwa postaci `character.dziecko`, akapit `howItWorks.seasons.events`), angielskie tytuły kart i kilka poleceń. Przelicz liczbę tekstów (dziś 411) i tabelę zapasów w `research.md`.
-- **Polecenie Kodowania z Poziomu 4** (`…instructionGrouped`) ma nową angielską treść. Sprawdź jego zapas.
+- **Poprawki tłumaczenia angielskiego: zrobione 2026-12-26** (PR 739). Tekstów jest dalej 411, a tabela zapasów w `research.md` jest przeliczona. Przelicz ją jeszcze raz, jeśli faza 7b zmieni polecenia.
 - **Faza 7b zmergowana**: `en.inProduction: true`, a testy „języka w przygotowaniu” przestały używać `en`. Sprawdź, jakiego przykładu używają teraz. Jeśli `de`, zmień go w fazie 1.
 - **Przełącznik na produkcji**: S-72 pokaże tam link „EN”. To punkt wyjścia dla pytania 1.
 - **Próbne wydruki 4.6–4.8** (Chrome, Safari, Chrome iOS, Brave iOS). Jeśli szacunek szerokości okazał się za optymistyczny, limity w znakach są niższe, niż podaje research.
 - **Głośnik na iPhonie i Androidzie (6.4, 6.5)**. Problem z wyborem angielskiego głosu dotknie też niemieckiego.
-- **`scripts/translation-review.mjs`** w wersji po poprawkach. Sekcja „gdzie patrzeć najpierw” ma zniknąć.
-- **Test adresu formularza** po dodaniu angielskiego formularza przyjmuje też `docs.google.com/forms`.
-- **`how-it-works.astro`** składa listę gier przez `Intl.ListFormat`. Sprawdź, że bierze tag języka, a nie dwa wpisane przypadki.
+- **S-78 (zegar Odczytaj na ekranie, w toku)**: nowe klucze w słowniku i drugi tryb zegara w grze, z własnym poleceniem dla głośnika. Liczba „411” w tym planie będzie wtedy nieaktualna.
+- **S-79 („Policz”)**: nowa karta to nowe polecenie do zmierzenia i 17. miniatura.
+- **Faza 2 planów S-74 i S-75**: jeśli weszła wcześniej, pora dnia ma piąty klucz, na godziny 1–3. Niemiecki może tam mieć to samo słowo co przy 23.
 - **Rozmiar paczki** `paths.*.js` i `/maze` po wszystkich fazach S-72, jako punkt odniesienia fazy 3.
-- **Dokumenty po 7b**: AGENTS.md, PRD, indeks, słownik domeny, `test-plan.md` i `release.md` będą miały nowe brzmienie. Faza 6 tego planu dopisuje się do niego.
+- **Dokumenty po 7b**: AGENTS.md, PRD, indeks, słownik domeny (`context/domain/glossary/wersje-jezykowe.md`), `test-plan.md` i `release.md` będą miały nowe brzmienie. Faza 6 tego planu dopisuje się do niego.
 - **Uwagi z przeglądu fazy 7b** w `context/changes/english-version/reviews/`.
 - **Numery linii** w tym planie i w researchu.
 
@@ -151,14 +153,16 @@ Przełącznik prowadzi do każdego dostępnego języka, a testy i narzędzia prz
 
 #### 2. Przycisk i lista
 
-**File**: `src/components/LanguageSwitch.tsx`, moduł `common` słownika (pl i en)
+**File**: `src/components/LanguageSwitch.tsx`, nowy moduł ze stałą `DIALOG_ROW_CLASS` i jej importy, moduł `common` słownika (pl i en)
 
 **Intent**: Przycisk 44 px w tym samym miejscu, z kodem bieżącego języka, otwiera okno z listą rodzimych nazw. Wybór zapisuje język i przenosi na tę samą stronę.
 
 **Contract**:
 
 - Okno to istniejący `Dialog` z wierszami jak lista postaci. Bez nowej zależności.
-- Każdy język na liście to link z `href`, `hrefLang` i `lang`. Bieżący ma `aria-current`.
+- Każdy język na liście to link z `href`, `hrefLang` i `lang`. Bieżący ma `aria-current` i też jest linkiem: stuknięcie zapisuje go jako wybór. Bez tego rodzic, który ma zapamiętany inny język i wszedł na `/pl/…` z linku, nie mógłby wrócić do polskiego na stałe.
+- `DIALOG_ROW_CLASS` leży dziś w `src/components/ProfileCorner.tsx:41`, a ten plik importuje `LanguageSwitch`. Stała przechodzi do osobnego modułu, żeby nie powstał cykl importów, a strona „Jak to działa” nie ładowała rogu profilu.
+- Okno dostaje `closeLabel` w języku strony. Domyślna nazwa zamknięcia w `src/components/ui/dialog.tsx` jest polska.
 - Nazwa dostępna przycisku zaczyna się od kodu, który widać. Tytuł okna jest w języku strony.
 - Zapis wyboru tylko przy kliknięciu linku, jak dziś. Blokada `localStorage` nie zatrzymuje przejścia.
 - Przycisk i okno ukryte w druku. Escape i kliknięcie obok zamykają okno, a fokus wraca na przycisk.
@@ -180,9 +184,9 @@ Przełącznik prowadzi do każdego dostępnego języka, a testy i narzędzia prz
 
 **Contract**:
 
-- Arkusz: parametr języka i folderu wyniku. Dla języka innego niż angielski tabela ma kolumny polski, angielski i sprawdzany, bo osoba sprawdzająca może nie znać polskiego.
+- Arkusz: parametr języka i ścieżki wyniku, bo dziś skrypt ma na stałe `context/changes/english-version/`, a ten folder przeniesie się do archiwum razem z S-72. Adresy stron i nazwa przycisku gry też biorą język z parametru. Dla języka innego niż angielski tabela ma kolumny polski, angielski i sprawdzany, bo osoba sprawdzająca może nie znać polskiego.
 - Smoke: kroki `/en/` powstają z listy języków z oczekiwanym zdaniem i `lang`.
-- E2E: przejście 16 kart (`english-cards.spec.ts`) i druk (`english-print.spec.ts`) biorą język z tabeli, a dziś mają w niej tylko `en`. Lista obcych słów jest osobna dla każdego języka.
+- E2E: przejście 16 kart (`english-cards.spec.ts`) i druk (`english-print.spec.ts`) biorą język z tabeli, a dziś mają w niej tylko `en`. Nazwy przycisków i okien („Generate”, „Size:”, „Print”, „New card”), wpisane dziś po angielsku, biorą z `t()`. Lista obcych słów jest osobna dla każdego języka.
 - `language.spec.ts` przechodzi na przycisk z listą i sprawdza obie nazwy, 44 px, brak nakładania na 360 px i druk.
 
 ### Success Criteria:
@@ -191,9 +195,9 @@ Przełącznik prowadzi do każdego dostępnego języka, a testy i narzędzia prz
 
 - Testy jednostkowe, w tym przełącznik z trzema językami: `npm test`
 - Typy, lint, zależności i build: `npx astro check`, `npm run lint`, `npm run depcruise`, `npm run build`
-- E2E przełącznika i angielskie: `npx playwright test language english play-speaker`
+- E2E przełącznika, angielskie i „Jak to działa”: `npx playwright test language english play-speaker how-it-works`
 - Smoke na `npm run preview`: `npm run smoke`
-- Arkusz angielski zbudowany nowym skryptem ma tę samą treść co przed zmianą
+- Arkusz angielski zbudowany nowym skryptem do pliku tymczasowego ma tę samą treść co zbudowany starym
 
 #### Manual Verification:
 
@@ -221,7 +225,8 @@ Szkic niemieckich poleceń, napisów na kartce i zdań głośnika, z pomiarem i 
 **Contract**:
 
 - Pomiar woła funkcje z kodu (`bubbleLines`, `plainInstructionLines`, układ zegara i ramki sudoku), a nie ich kopię.
-- Raport podaje dla każdego klucza limit, długość, zapas i najgorszy przypadek postaci.
+- Raport podaje dla każdego klucza limit, długość, zapas i najgorszy przypadek postaci. Sprawdza też, że dyktando i Kodowanie w Zapisz mają bez postaci dwie linie, a pozostałe karty poza sudoku jedną.
+- Tytuły kart i nazwy umiejętności mierzy się w przeglądarce w kolumnie 148 px (telefon 360 px). Najdłuższe słowo bez spacji musi się w niej zmieścić. Jeśli nie, wybiera się krótszą nazwę. Dzielenie wyrazów w kodzie dopiero po decyzji użytkowniczki, bo zmienia też inne języki.
 - Polecenie ma najwyżej dwa zdania, bez skrótów i liczebników z kropką. Zdanie głośnika nie ma cyfr, znaków ani wielokropka.
 - Podgląd ma prawdziwą czcionkę i stoi na jednej stronie, tak jak `english-version/print-fit/index.html`. `astro check` obejmuje skrypty w `context/`, więc skrypt musi przechodzić typy.
 - Pierwsze do sprawdzenia: krzyżówka, Kodowanie Zapisz (Poziomy 1–3), sudoku z podpisem przed kształtami, nonogram średni i trudny, „Od najmniejszego”, labirynt liczbowy (Poziomy 1–4).
@@ -240,7 +245,7 @@ Szkic niemieckich poleceń, napisów na kartce i zdań głośnika, z pomiarem i 
 
 **Intent**: Użytkowniczka wybiera nazwy kart i ewentualne zmiany układu. Osoba znająca niemiecki sprawdza te około 55 tekstów przed zbudowaniem miniatur.
 
-**Contract**: Tabela: klucz, wybrany tekst, zapas, kto przyjął i kiedy. Jeśli osoby sprawdzającej jeszcze nie ma, teksty dostają status „do sprawdzenia”, a faza 3 może ruszyć z ryzykiem ponownego budowania miniatur.
+**Contract**: Tabela: klucz, wybrany tekst, zapas, kto przyjął (rola, bez imienia, bo repo jest publiczne) i kiedy. Jeśli osoby sprawdzającej jeszcze nie ma, teksty dostają status „do sprawdzenia”, a faza 3 może ruszyć z ryzykiem ponownego budowania miniatur.
 
 ### Success Criteria:
 
@@ -252,7 +257,7 @@ Szkic niemieckich poleceń, napisów na kartce i zdań głośnika, z pomiarem i 
 #### Manual Verification:
 
 - Użytkowniczka wybrała nazwy kart i warianty najciaśniejszych poleceń
-- Osoba znająca niemiecki sprawdziła teksty drukowane i czytane
+- Osoba znająca niemiecki sprawdziła teksty drukowane i czytane albo mają one w `decisions.md` status „do sprawdzenia”
 
 **Implementation Note**: Zatrzymaj się po podglądzie. Nie zaczynaj fazy 3 bez decyzji użytkowniczki o nazwach i układzie.
 
@@ -320,7 +325,7 @@ Cały słownik, waluta, głos, układ z decyzji fazy 2, miniatury i wpis w rejes
 
 **Intent**: Sprawdzić, ile kosztuje trzeci słownik, zanim dojdą S-74–S-76.
 
-**Contract**: Porównanie `npm run build` przed i po dla `paths.*.js` i strony `/maze`, w bajtach i gzip. Jeśli `/maze` rośnie o więcej niż 5% gzip, powstaje osobna zmiana „ładowanie jednego słownika”. Próg jest propozycją. Ta faza go nie wdraża.
+**Contract**: Porównanie `npm run build` przed i po dla `paths.*.js`, `/maze` i `/how-it-works`, w bajtach i gzip. Jeśli `/maze` rośnie o więcej niż 5% gzip, powstaje osobna zmiana „ładowanie jednego słownika”. Próg jest propozycją. Ta faza go nie wdraża.
 
 ### Success Criteria:
 
@@ -458,7 +463,7 @@ Jedna flaga włącza niemiecki na produkcji, a dokumenty opisują trzy języki.
 
 #### 2. Dokumenty
 
-**File**: `AGENTS.md`, `context/foundation/prd.md`, `context/foundation/prd-index.md`, `context/domain/glossary.md`, `context/foundation/test-plan.md`, `.github/PULL_REQUEST_TEMPLATE/release.md`, `context/foundation/roadmap.md`
+**File**: `AGENTS.md`, `context/foundation/prd.md`, `context/foundation/prd-index.md`, `context/domain/glossary/wersje-jezykowe.md`, `context/foundation/test-plan.md`, `.github/PULL_REQUEST_TEMPLATE/release.md`, `context/foundation/roadmap.md`
 
 **Intent**: Zapisać regułę w mocy, bez historii.
 
@@ -534,6 +539,7 @@ Każda wyspa ładuje dziś słowniki wszystkich języków. Trzeci słownik doło
 ## References
 
 - Research: `context/changes/german-version/research.md`
+- Przegląd planu: `context/changes/german-version/reviews/plan-review.md`
 - Wzorzec: `context/changes/english-version/plan.md`, `decisions.md`, `translation-review.md`, `reviews/`
 - Decyzje F-04: `context/archive/2026-12-21-i18n-foundation/decisions.md`
 - Roadmapa: `context/foundation/roadmap.md`, S-73
@@ -549,9 +555,9 @@ Każda wyspa ładuje dziś słowniki wszystkich języków. Trzeci słownik doło
 
 - [ ] 1.1 Testy jednostkowe, w tym przełącznik z trzema językami: `npm test`
 - [ ] 1.2 Typy, lint, zależności i build
-- [ ] 1.3 E2E przełącznika i angielskie
+- [ ] 1.3 E2E przełącznika, angielskie i „Jak to działa”
 - [ ] 1.4 Smoke na `npm run preview`
-- [ ] 1.5 Arkusz angielski zbudowany nowym skryptem ma tę samą treść co przed zmianą
+- [ ] 1.5 Arkusz angielski zbudowany nowym skryptem do pliku tymczasowego ma tę samą treść co zbudowany starym
 
 #### Manual
 
@@ -568,7 +574,7 @@ Każda wyspa ładuje dziś słowniki wszystkich języków. Trzeci słownik doło
 #### Manual
 
 - [ ] 2.3 Użytkowniczka wybrała nazwy kart i warianty najciaśniejszych poleceń
-- [ ] 2.4 Osoba znająca niemiecki sprawdziła teksty drukowane i czytane
+- [ ] 2.4 Osoba znająca niemiecki sprawdziła teksty drukowane i czytane albo mają one status „do sprawdzenia”
 
 ### Phase 3: Niemiecki w rejestrze
 
