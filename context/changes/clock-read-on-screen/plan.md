@@ -400,14 +400,14 @@ Brak danych do migracji: gra niczego nie zapisuje, a ustawienia karty się nie z
 
 #### Automated
 
-- [x] 1.1 Testy reguł wpisu i gry są zielone: `npm test`
-- [x] 1.2 Lint, typy i zależności są zielone: `npm run lint`, `npx astro check`, `npm run depcruise`
-- [x] 1.3 E2E krzyżówki przechodzą bez zmian w testach: `npx playwright test math-crossword-on-screen`
+- [x] 1.1 Testy reguł wpisu i gry są zielone: `npm test` — d69bdb77
+- [x] 1.2 Lint, typy i zależności są zielone: `npm run lint`, `npx astro check`, `npm run depcruise` — d69bdb77
+- [x] 1.3 E2E krzyżówki przechodzą bez zmian w testach: `npx playwright test math-crossword-on-screen` — d69bdb77
 
 #### Manual
 
-- [x] 1.4 Reguły w `read-play.ts` zgadzają się z US-53 punkt po punkcie
-- [x] 1.5 `/10x-impl-review` fazy 1 jest zapisany w `reviews/`, a trafne uwagi poprawione przed PR
+- [x] 1.4 Reguły w `read-play.ts` zgadzają się z US-53 punkt po punkcie — d69bdb77
+- [x] 1.5 `/10x-impl-review` fazy 1 jest zapisany w `reviews/`, a trafne uwagi poprawione przed PR — d69bdb77
 
 ### Phase 2: Widok gry
 
