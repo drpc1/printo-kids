@@ -27,6 +27,7 @@ Przegląd zrobiła ta sama sesja, która pisała kod, bez osobnych agentów, wi�
 - `npm test`: 3026 zielonych, 0 błędów, 1 pominięty (przed ostatnimi poprawkami układu w komponentach; reguły i teksty się potem nie zmieniły).
 - `npm run lint`: 0 błędów, 1 ostrzeżenie w `context/archive/` sprzed tej zmiany. `npx astro check`: 0 błędów. `npm run depcruise`: bez naruszeń. `npm run build`: przechodzi.
 - E2E na końcowym buildzie, cztery projekty Chromium: 723 zielone, 0 błędów. W tym gra, jej układ, głośnik, krzyżówka i Kodowanie na wspólnej powłoce.
+- Po scaleniu z `main` (niemiecki w rejestrze, dopisane jego teksty): `npm test` 3169 zielonych, e2e gry, głośnika, angielskiego, „Jak to działa” i krzyżówki 130 zielonych.
 - Mutacje `read-play.ts`: `stryker-results.md`.
 - Zrzuty aplikacji obok makiety: `zrzuty/w4-*.png` i `zrzuty/m2-*.png`.
 - Inne karty dostają powłokę bez nowych klas, a krzyżówka klawiaturę z domyślnymi propsami, więc ich widok się nie zmienia.

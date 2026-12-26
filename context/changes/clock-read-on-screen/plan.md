@@ -509,13 +509,13 @@ Brak danych do migracji: gra niczego nie zapisuje, a ustawienia karty się nie z
 
 #### Automated
 
-- [x] 4.1 Testy jednostkowe są zielone: `npm test`
-- [x] 4.2 Lint, typy, zależności i build są zielone: `npm run lint`, `npx astro check`, `npm run depcruise`, `npm run build`
-- [x] 4.3 E2E gry są zielone na projektach CI z wolnym `E2E_PORT`: `npx playwright test clock-read-on-screen`
-- [x] 4.4 Regresja jest zielona: `npx playwright test clock math-crossword-on-screen coding play-speaker english how-it-works catalog phone card-settings`
+- [x] 4.1 Testy jednostkowe są zielone: `npm test` — c7b9cae6
+- [x] 4.2 Lint, typy, zależności i build są zielone: `npm run lint`, `npx astro check`, `npm run depcruise`, `npm run build` — c7b9cae6
+- [x] 4.3 E2E gry są zielone na projektach CI z wolnym `E2E_PORT`: `npx playwright test clock-read-on-screen` — c7b9cae6
+- [x] 4.4 Regresja jest zielona: `npx playwright test clock math-crossword-on-screen coding play-speaker english how-it-works catalog phone card-settings` — c7b9cae6
 
 #### Manual
 
 - [ ] 4.5 Widok na telefonie w poziomie i na komputerze wygląda jak zatwierdzona makieta 2
 - [ ] 4.6 Głośnik przy porze dnia czyta słowo na telefonie
-- [x] 4.7 `/10x-impl-review` fazy 4 jest zapisany w `reviews/`, a trafne uwagi poprawione przed PR
+- [x] 4.7 `/10x-impl-review` fazy 4 jest zapisany w `reviews/`, a trafne uwagi poprawione przed PR — c7b9cae6
