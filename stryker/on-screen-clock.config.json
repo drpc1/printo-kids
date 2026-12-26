@@ -6,7 +6,12 @@
   "coverageAnalysis": "off",
   "concurrency": 4,
   "commandRunner": {
-    "command": "node scripts/with-env.mjs MUTATION_RUN=1 -- node --experimental-strip-types --test src/lib/clock/play.test.ts src/lib/shadows/play.test.ts src/lib/connect-play/line-hit.test.ts"
+    "command": "node scripts/with-env.mjs MUTATION_RUN=1 -- node --experimental-strip-types --test src/lib/clock/play.test.ts src/lib/clock/read-play.test.ts src/lib/shadows/play.test.ts src/lib/connect-play/line-hit.test.ts"
   },
-  "mutate": ["src/lib/connect-play/play.ts", "src/lib/connect-play/line-hit.ts", "src/lib/clock/play.ts"]
+  "mutate": [
+    "src/lib/connect-play/play.ts",
+    "src/lib/connect-play/line-hit.ts",
+    "src/lib/clock/play.ts",
+    "src/lib/clock/read-play.ts"
+  ]
 }
