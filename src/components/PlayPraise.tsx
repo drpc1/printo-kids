@@ -11,9 +11,16 @@ const STAR_PATH = sudokuShapePath("star", 50, 50, 90);
  * The praise on a solved card: the character jumps onto the board, hops and stays there; stars fly out from the
  * middle. With "Brak" only the stars. Nothing here catches taps. Reduced motion shows the character at rest and no stars.
  */
-export function Praise({ characterSrc }: { characterSrc: string | null }) {
+export function Praise({
+  characterSrc,
+  className,
+}: {
+  characterSrc: string | null;
+  /** Another place than the whole board, for a board that is more than the picture. */
+  className?: string;
+}) {
   return (
-    <div aria-hidden data-praise="" className={cn("pointer-events-none absolute inset-0")}>
+    <div aria-hidden data-praise="" className={cn("pointer-events-none absolute inset-0", className)}>
       {characterSrc !== null ? (
         <img
           src={characterSrc}

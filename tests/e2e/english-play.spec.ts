@@ -108,7 +108,10 @@ const CARDS: readonly GameCard[] = [
       /^Clock face 1$/,
       /^Clock face 1, hour: empty$/,
       /^Clock face 1, minutes: empty$/,
+      /^Previous clock face$/,
+      /^Next clock face$/,
       /^Number keypad$/,
+      /^Next$/,
     ],
     sentence: "What time is it? Write it under the clock.",
     move: async (view) => {

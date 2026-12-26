@@ -13,8 +13,8 @@ import type { ClockCard } from "./card.ts";
  * The view shows one dial at a time and the child writes its hour and minutes into two fields with the digit keypad
  * (`src/lib/play/digit-entry.ts`). A field takes two digits and only a number that can stand there; the range is the same
  * for every dial, so it gives nothing away. An entry ends when the child leaves the field in any way, and then a single
- * minute digit gets its leading zero ("5" → "05"). "Gotowe" leads on: from the hour to the minutes, from the minutes to
- * the next dial that still needs work.
+ * minute digit gets its leading zero ("5" → "05"). "Dalej" (→) leads on: from the hour to the minutes, from the minutes
+ * to the next dial that still needs work. An hour no digit can follow leads on by itself.
  */
 
 export type ClockReadPart = "hours" | "minutes";
@@ -40,6 +40,8 @@ export interface ClockReadPlayState {
 }
 
 const PARTS: readonly ClockReadPart[] = ["hours", "minutes"];
+
+const DIGITS = ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9"];
 
 const MINUTES: DigitLimits = { maxDigits: 2, max: 59, leadingZero: "kept" };
 
@@ -114,6 +116,16 @@ export function tapDial(state: ClockReadPlayState, dial: number): ClockReadPlayS
   return select(state, dial, "hours");
 }
 
+/** Whether the arrow beside the dial is on: there is a dial before (-1) or after (1) the one on view. */
+export function canTurn(state: ClockReadPlayState, step: -1 | 1): boolean {
+  return !state.solved && state.dial + step in state.entries;
+}
+
+/** An arrow beside the dial: shows the previous or the next dial with its hour selected, with no going round. */
+export function turnDial(state: ClockReadPlayState, step: -1 | 1): ClockReadPlayState {
+  return canTurn(state, step) ? select(state, state.dial + step, "hours") : state;
+}
+
 /** A tap outside the fields: ends the entry, no field stays selected. */
 export function tapOutside(state: ClockReadPlayState): ClockReadPlayState {
   return state.part === null ? state : select(state, state.dial, null);
@@ -128,19 +140,40 @@ export function acceptsDigit(state: ClockReadPlayState, digit: string): boolean 
   );
 }
 
-/** A digit key: writes into the selected field. A digit that cannot stand there leaves the state as it is. */
+/**
+ * A digit key: writes into the selected field. A digit that cannot stand there leaves the state as it is. An hour that is
+ * full (no digit can follow it: "7", "12", but not "1") selects the minutes. The range is the same for every dial, so
+ * this says nothing about the answer. Full minutes stay on view, for the child to look at.
+ */
 export function typeDigit(state: ClockReadPlayState, digit: string): ClockReadPlayState {
   if (state.part === null || !acceptsDigit(state, digit)) {
     return state;
   }
   const text = state.entries[state.dial][state.part];
-  return write(state, state.part, typedText(text, digit, state.replace, limitsOf(state, state.part)));
+  const limits = limitsOf(state, state.part);
+  const typed = typedText(text, digit, state.replace, limits);
+  const next = write(state, state.part, typed);
+  const full = !DIGITS.some((more) => fieldAcceptsDigit(typed, more, false, limits));
+  return state.part === "hours" && full ? select(next, state.dial, "minutes") : next;
 }
 
-/** The backspace key: removes the last digit of the selected field and disarms `replace`. No selection → no change. */
+/** Whether the backspace is on: the selected field holds a digit, or it is the minutes and leads back to the hour. */
+export function canErase(state: ClockReadPlayState): boolean {
+  return (
+    !state.solved && state.part !== null && (state.part === "minutes" || state.entries[state.dial][state.part] !== "")
+  );
+}
+
+/**
+ * The backspace key: removes the last digit of the selected field and disarms `replace`. In empty minutes it goes back to
+ * the hour, ready to be corrected digit by digit.
+ */
 export function eraseDigit(state: ClockReadPlayState): ClockReadPlayState {
-  if (state.solved || state.part === null) {
+  if (state.part === null || !canErase(state)) {
     return state;
+  }
+  if (state.entries[state.dial][state.part] === "") {
+    return { ...select(state, state.dial, "hours"), replace: false };
   }
   return write(state, state.part, erasedText(state.entries[state.dial][state.part]));
 }
@@ -154,12 +187,20 @@ function openPart(state: ClockReadPlayState, dial: number): ClockReadPart | null
 }
 
 /**
- * "Gotowe": from the hour to the minutes of the same dial, also when the hour is empty; from the minutes to the next dial
+ * Whether "dalej" is on: a field is selected, but not empty minutes. A child used to → after the hour would otherwise jump
+ * over the minutes of an hour that led on by itself; the arrows and the strip skip a dial.
+ */
+export function canFinish(state: ClockReadPlayState): boolean {
+  return state.part === "hours" || (state.part === "minutes" && state.entries[state.dial].minutes !== "");
+}
+
+/**
+ * "Dalej": from the hour to the minutes of the same dial, also when the hour is empty; from the minutes to the next dial
  * that is wrong or has an empty field, going round and looking at the dial on view last. With none left, no field stays
  * selected.
  */
 export function finishEntry(state: ClockReadPlayState): ClockReadPlayState {
-  if (state.part === null) {
+  if (!canFinish(state)) {
     return state;
   }
   if (state.part === "hours") {
@@ -186,7 +227,7 @@ const ARROW_STEPS: Readonly<Partial<Record<string, number>>> = {
 
 /**
  * A key on a computer, the same as the digit keypad: digits 0–9 and Backspace (or Delete) write into the selected field;
- * Enter is "gotowe" with a field selected, otherwise it checks when the check is ready. Left and right go to the previous
+ * Enter is "dalej" with a field selected, otherwise it checks when the check is ready. Left and right go to the previous
  * and next field, up and down to the same field of the previous and next dial, with no wrapping; with no field selected
  * an arrow selects the hour of the dial on view. Any other key leaves the state as it is.
  */

@@ -354,6 +354,71 @@ Sprawdzić, czy testy łapią błędy reguł, i czy dziecko rozumie widok.
 
 ---
 
+## Phase 4: Poprawki po próbie na telefonie
+
+### Overview
+
+Uwagi użytkowniczki z 2026-12-26 (`change.md`), zatwierdzone na `makieta-2.html`. Ta faza zastępuje część zasad z „Reguł gry” i układ z fazy 2. Reguła w mocy jest w PRD, US-53.
+
+### Changes Required:
+
+#### 1. Reguły gry
+
+**File**: `src/lib/clock/read-play.ts` i test
+
+**Intent**: Pełna godzina sama prowadzi do minut, a dziecko może wrócić i przejść do sąsiedniej tarczy.
+
+**Contract**: `typeDigit` zaznacza minuty, gdy po godzinie nie zmieści się żadna cyfra; zakres jest ten sam dla każdej tarczy, więc niczego nie zdradza. `eraseDigit` w pustych minutach wraca do godziny. `canErase`, `canFinish` (wyłączone w pustych minutach), `canTurn` i `turnDial` (bez zawijania).
+
+#### 2. Klawiatura cyfr
+
+**File**: `src/components/DigitKeypad.tsx`
+
+**Intent**: W „Zegarze” ostatni klawisz to →, bo prowadzi dalej, a w poziomie klawisze stoją w dwóch rzędach. Krzyżówka zostaje bez zmian.
+
+**Contract**: Opcjonalne propsy z domyślnym zachowaniem krzyżówki.
+
+#### 3. Jeden głos widoku
+
+**File**: `src/hooks/usePlaySpeech.ts`, `src/components/PlayShell.tsx`
+
+**Intent**: Głośnik polecenia i głośnik pory dnia nie czytają naraz, a każdy pokazuje tylko swoje czytanie.
+
+**Contract**: Kontekst `usePlaySpeech` z jednym `useInstructionSpeech` powłoki. Przerywanie (okienko, wyjście, nowa karta) zostaje w powłoce i obejmuje oba.
+
+#### 4. Układ
+
+**File**: `src/components/PlayShell.tsx`, `ClockReadPlay.tsx`, `ClockReadPlayBoard.tsx`, `src/styles/global.css`
+
+**Intent**: W poziomie i na komputerze jeden zwarty blok na środku; strzałki przy tarczy, w pionie przy brzegach ekranu.
+
+**Contract**: Powłoka przyjmuje opcjonalne klasy swoich części, inne karty wyglądają jak dotąd. Wariant `play-roomy` dla dużych ekranów.
+
+#### 5. Strona „Jak to działa” i zasady prywatności
+
+**File**: `src/i18n/messages/{pl,en}/how-it-works.ts`, `AGENTS.md`, PRD, słownik domeny
+
+**Intent**: Rodzic wie, że do usługi głosu może trafić też słowo pory dnia.
+
+**Contract**: Zdania w obu językach i odświeżony arkusz `translation-review.md`.
+
+### Success Criteria:
+
+#### Automated Verification:
+
+- Testy jednostkowe są zielone: `npm test`
+- Lint, typy, zależności i build są zielone: `npm run lint`, `npx astro check`, `npm run depcruise`, `npm run build`
+- E2E gry są zielone na projektach CI z wolnym `E2E_PORT`: `npx playwright test clock-read-on-screen`
+- Regresja jest zielona: `npx playwright test clock math-crossword-on-screen coding play-speaker english how-it-works catalog phone card-settings`
+
+#### Manual Verification:
+
+- Widok na telefonie w poziomie i na komputerze wygląda jak zatwierdzona makieta 2
+- Głośnik przy porze dnia czyta słowo na telefonie
+- `/10x-impl-review` fazy 4 jest zapisany w `reviews/`, a trafne uwagi poprawione przed PR
+
+---
+
 ## Testing Strategy
 
 ### Unit Tests:
@@ -420,10 +485,10 @@ Brak danych do migracji: gra niczego nie zapisuje, a ustawienia karty się nie z
 
 #### Manual
 
-- [ ] 2.5 Strona „Zegar” na telefonie: „Rozwiąż na ekranie” stoi w osobnym rzędzie pod Generuj i Drukuj, a karta jest widoczna
+- [x] 2.5 Strona „Zegar” na telefonie: „Rozwiąż na ekranie” stoi w osobnym rzędzie pod Generuj i Drukuj, a karta jest widoczna
 - [ ] 2.6 Widok na telefonie w pionie i w poziomie wygląda jak zatwierdzona makieta
-- [ ] 2.7 Na Poziomie 5 minuty da się odczytać z tarczy na telefonie
-- [ ] 2.8 Głośnik czyta „Która godzina? Wpisz pod zegarem.” na telefonie
+- [x] 2.7 Na Poziomie 5 minuty da się odczytać z tarczy na telefonie
+- [x] 2.8 Głośnik czyta „Która godzina? Wpisz pod zegarem.” na telefonie
 - [x] 2.9 `/10x-impl-review` fazy 2 jest zapisany w `reviews/`, a trafne uwagi poprawione przed PR — 4e883a8c
 
 ### Phase 3: Mutacje i próba z dzieckiem
@@ -439,3 +504,18 @@ Brak danych do migracji: gra niczego nie zapisuje, a ustawienia karty się nie z
 - [ ] 3.4 Dziecko rozwiązało na stagingu kartę na swoim poziomie, a wnioski są w `change.md`
 - [ ] 3.5 Safari na iPhonie i Chrome na Androidzie: gra działa w pionie i w poziomie bez przewijania
 - [x] 3.6 `/10x-impl-review` fazy 3 jest zapisany w `reviews/`, a trafne uwagi poprawione przed PR — 181e80eb
+
+### Phase 4: Poprawki po próbie na telefonie
+
+#### Automated
+
+- [x] 4.1 Testy jednostkowe są zielone: `npm test`
+- [x] 4.2 Lint, typy, zależności i build są zielone: `npm run lint`, `npx astro check`, `npm run depcruise`, `npm run build`
+- [x] 4.3 E2E gry są zielone na projektach CI z wolnym `E2E_PORT`: `npx playwright test clock-read-on-screen`
+- [x] 4.4 Regresja jest zielona: `npx playwright test clock math-crossword-on-screen coding play-speaker english how-it-works catalog phone card-settings`
+
+#### Manual
+
+- [ ] 4.5 Widok na telefonie w poziomie i na komputerze wygląda jak zatwierdzona makieta 2
+- [ ] 4.6 Głośnik przy porze dnia czyta słowo na telefonie
+- [x] 4.7 `/10x-impl-review` fazy 4 jest zapisany w `reviews/`, a trafne uwagi poprawione przed PR
