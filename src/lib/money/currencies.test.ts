@@ -4,9 +4,10 @@ import { LANGUAGES } from "../../i18n/languages.ts";
 import { defaultMoneyCurrency, MONEY_CURRENCY_IDS, moneyCurrenciesOf } from "./currencies.ts";
 
 void describe("the currency of a page's language", () => {
-  void test("Polish pages start with złoty and English ones with pounds", () => {
+  void test("Polish pages start with złoty, English ones with pounds and German ones with euros", () => {
     assert.equal(defaultMoneyCurrency("pl"), "pln");
     assert.equal(defaultMoneyCurrency("en"), "gbp");
+    assert.equal(defaultMoneyCurrency("de"), "eur");
   });
 
   void test("every language lists its default currency first and every currency once", () => {
@@ -18,6 +19,10 @@ void describe("the currency of a page's language", () => {
     assert.deepEqual(
       moneyCurrenciesOf("en").map((currency) => currency.id),
       ["gbp", "pln", "eur", "usd"],
+    );
+    assert.deepEqual(
+      moneyCurrenciesOf("de").map((currency) => currency.id),
+      ["eur", "pln", "usd", "gbp"],
     );
   });
 });

@@ -580,11 +580,11 @@ Każda wyspa ładuje dziś słowniki wszystkich języków. Trzeci słownik doło
 
 #### Automated
 
-- [ ] 3.1 Kompletność słownika, dopasowanie druku, waluta i głos: `npm test`
-- [ ] 3.2 Typy, lint, zależności i build
-- [ ] 3.3 Miniatury `pl` i `en` bez zmian po `npm run thumbnails`
-- [ ] 3.4 Polskie i angielskie e2e na projektach CI
-- [ ] 3.5 Rozmiar paczki przed i po zapisany w PR
+- [x] 3.1 Kompletność słownika, dopasowanie druku, waluta i głos: `npm test` — a0ab2465
+- [x] 3.2 Typy, lint, zależności i build — a0ab2465
+- [x] 3.3 Miniatury `pl` i `en` bez zmian po `npm run thumbnails` — a0ab2465
+- [x] 3.4 Polskie i angielskie e2e na projektach CI — a0ab2465
+- [x] 3.5 Rozmiar paczki przed i po zapisany w PR — a0ab2465
 
 #### Manual
 

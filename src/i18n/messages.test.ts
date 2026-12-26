@@ -3,6 +3,8 @@ import { describe, test } from "node:test";
 import { LANGUAGES, type LanguageId } from "./languages.ts";
 import { formatMessage, type Dictionary, type Message, type MessageArgs } from "./message.ts";
 import { dictionaryProblems } from "./messages-check.ts";
+import { DE_PAGE_MODULES } from "./messages/de-pages.ts";
+import { DE_MODULES } from "./messages/de.ts";
 import { EN_PAGE_MODULES } from "./messages/en-pages.ts";
 import { EN_MODULES } from "./messages/en.ts";
 import { PL_PAGE_MODULES } from "./messages/pl-pages.ts";
@@ -39,6 +41,7 @@ type Modules = Readonly<Record<string, Dictionary>>;
 const MODULES: Record<LanguageId, { app: Modules; pages: Modules }> = {
   pl: { app: PL_MODULES, pages: PL_PAGE_MODULES },
   en: { app: EN_MODULES, pages: EN_PAGE_MODULES },
+  de: { app: DE_MODULES, pages: DE_PAGE_MODULES },
 };
 
 void describe("area modules of the dictionaries", () => {
@@ -180,17 +183,20 @@ void describe("t", () => {
   void test("returns the text of the key in the given language", () => {
     assert.equal(t("pl", "nav.allCards"), "Wszystkie karty");
     assert.equal(t("en", "nav.allCards"), "All cards");
+    assert.equal(t("de", "nav.allCards"), "Alle Arbeitsblätter");
     assert.equal(t("pl", "play.readInstruction"), "Przeczytaj polecenie");
     assert.equal(t("en", "footer.opensInNewTab"), "(opens in a new tab)");
   });
 });
 
 void describe("a plural text of the app", () => {
-  void test("picks its form by count in both languages", () => {
+  void test("picks its form by count in every language", () => {
     assert.equal(t("pl", "levels.sudoku.blanks", { count: 22, total: 36 }), "22 puste pola z 36");
     assert.equal(t("pl", "levels.sudoku.blanks", { count: 12, total: 36 }), "12 pustych pól z 36");
     assert.equal(t("en", "levels.sudoku.blanks", { count: 22, total: 36 }), "22 empty squares out of 36");
     assert.equal(t("en", "levels.sudoku.blanks", { count: 1, total: 36 }), "1 empty square out of 36");
+    assert.equal(t("de", "levels.sudoku.blanks", { count: 22, total: 36 }), "22 leere Felder von 36");
+    assert.equal(t("de", "levels.sudoku.blanks", { count: 1, total: 36 }), "1 leeres Feld von 36");
   });
 });
 
@@ -198,6 +204,7 @@ void describe("pageText", () => {
   void test("returns the text of a page key in the given language, with its parameters", () => {
     assert.equal(pageText("pl", "page.labirynt.description"), "Wygeneruj labirynt i wydrukuj go na kartce A4.");
     assert.equal(pageText("en", "page.labirynt.description"), "Generate a maze and print it on A4 paper.");
+    assert.equal(pageText("de", "page.labirynt.description"), "Erstelle ein Labyrinth und drucke es auf A4 aus.");
     assert.equal(pageText("en", "howItWorks.openCard", { title: "Maze" }), "Open Maze");
   });
 });

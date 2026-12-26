@@ -74,6 +74,25 @@ void describe("category choices", () => {
     assert.equal(objectCategorySeparatorAfterOn("en", new Date(2027, 2, 3)), "wiosna");
   });
 
+  void test("in German the list is sorted by the German names, windowed categories still first", () => {
+    assert.deepEqual(
+      objectCategoryChoices("de").map((choice) => choice.label),
+      [
+        "Alle",
+        "Frühling",
+        "Sommer",
+        "Weihnachten",
+        "Winter",
+        "Essen",
+        "Formen",
+        "Häuser und Gebäude",
+        "Natur",
+        "Tiere",
+        "Weltall und Maschinen",
+      ],
+    );
+  });
+
   void test("the full list has Wszystkie first, then the categories with a window, then the others, alphabetically, each once", () => {
     assert.equal(OBJECT_CATEGORY_CHOICES[0].id, "wszystkie");
     assert.deepEqual(
