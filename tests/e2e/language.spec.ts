@@ -4,7 +4,7 @@
 // remembers the choice, the Polish alias moves to the remembered language until "Polski" is chosen again, a blocked
 // store breaks nothing, the links of the profile window keep the page's language, and on a phone the switch keeps clear
 // of the profile corner and "Wszystkie karty". The switch is never printed. The proof slice (footer, "Wszystkie karty")
-// is English on /en/… and Polish on /pl/…; S-72 translates the rest of the card pages phase by phase.
+// is English on /en/… and Polish on /pl/….
 import { expect, test, type Locator, type Page } from "@playwright/test";
 
 const LANGUAGE_KEY = "printo-kids:language";
@@ -115,7 +115,6 @@ test.describe("on desktop", () => {
     await expect(allCards).toHaveAttribute("title", "All cards");
     await expect(allCards).toHaveAttribute("href", "/en/");
     await expect(page.getByRole("link", { name: "Jak to działa", exact: true })).toHaveCount(0);
-    // The card page is in English too (S-72).
     await expect(page.getByRole("button", { name: "Generate" })).toBeVisible();
 
     const toPolish = polishSwitch(page);

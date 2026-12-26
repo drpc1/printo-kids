@@ -1,11 +1,11 @@
 import assert from "node:assert/strict";
 import { describe, test } from "node:test";
-import { availableLanguages } from "../i18n/languages.ts";
+import { availableLanguages, LANGUAGES } from "../i18n/languages.ts";
 import { parseLanguagePath } from "./language-route.ts";
-import { PRODUCTION_HOSTNAME } from "./production-host.ts";
 
 const everywhere = availableLanguages("localhost");
-const production = availableLanguages(PRODUCTION_HOSTNAME);
+// A host that leaves English out, as the production host does with a language in preparation (languagesOn).
+const withoutEnglish = LANGUAGES.filter((language) => language.id !== "en");
 
 void describe("parseLanguagePath", () => {
   void test("a prefixed address is the page without the prefix in that language", () => {
@@ -41,10 +41,10 @@ void describe("parseLanguagePath", () => {
     }
   });
 
-  void test("on the production host a language in preparation is not found, Polish still works", () => {
-    assert.deepEqual(parseLanguagePath("/en/maze", production), { notFound: true });
-    assert.deepEqual(parseLanguagePath("/en/", production), { notFound: true });
-    assert.deepEqual(parseLanguagePath("/pl/maze", production), { language: "pl", rest: "/maze", prefixed: true });
-    assert.deepEqual(parseLanguagePath("/maze", production), { language: "pl", rest: "/maze", prefixed: false });
+  void test("a language the host leaves out is not found, Polish still works", () => {
+    assert.deepEqual(parseLanguagePath("/en/maze", withoutEnglish), { notFound: true });
+    assert.deepEqual(parseLanguagePath("/en/", withoutEnglish), { notFound: true });
+    assert.deepEqual(parseLanguagePath("/pl/maze", withoutEnglish), { language: "pl", rest: "/maze", prefixed: true });
+    assert.deepEqual(parseLanguagePath("/maze", withoutEnglish), { language: "pl", rest: "/maze", prefixed: false });
   });
 });

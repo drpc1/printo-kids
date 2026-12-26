@@ -235,7 +235,7 @@ Plik buduje \`node --experimental-strip-types scripts/translation-review.mjs\`. 
 
 Tekstów: **${total}** (słownik aplikacji ${appKeys.length}, słownik stron ${pageKeys.length}). Czyta głośnik: ${spoken.length}. Drukuje się na kartce: ${printed.length}.
 
-Strony otwieraj lokalnie albo na stagingu; na produkcji angielskiego jeszcze nie ma. Nawiasy \`{…}\` to miejsca na imię, liczbę albo nazwę. Formy „one” / „other” to liczba pojedyncza i mnoga.
+Strony otwieraj lokalnie albo na stagingu; na produkcji angielski pojawia się po wydaniu \`main\` → \`prod\`. Nawiasy \`{…}\` to miejsca na imię, liczbę albo nazwę. Formy „one” / „other” to liczba pojedyncza i mnoga.
 
 ${sections.join("\n\n")}
 

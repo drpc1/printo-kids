@@ -11,7 +11,7 @@ export type LanguagePath =
 
 /**
  * The language of an address. `/<language>/…` of an available language is that page in that language; a language of
- * the registry that is not available on this host (English on production) is not found. Any other address, an unknown
+ * the registry that is not available on this host (one in preparation, on production) is not found. Any other address, an unknown
  * first segment included, is the Polish alias of itself.
  */
 export function parseLanguagePath(pathname: string, available: readonly Language[]): LanguagePath {

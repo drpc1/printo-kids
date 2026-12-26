@@ -6,6 +6,7 @@ import {
   DEFAULT_LANGUAGE,
   isLanguageId,
   languageOfTag,
+  languagesOn,
   languageTag,
   LANGUAGES,
 } from "./languages.ts";
@@ -24,10 +25,10 @@ void describe("LANGUAGES", () => {
     }
   });
 
-  void test("Polish is ready for production and English is still in preparation", () => {
+  void test("Polish and English are ready for production", () => {
     assert.deepEqual(LANGUAGES, [
       { id: "pl", tag: "pl", hreflang: "pl", nativeName: "Polski", inProduction: true },
-      { id: "en", tag: "en-GB", hreflang: "en", nativeName: "English", inProduction: false },
+      { id: "en", tag: "en-GB", hreflang: "en", nativeName: "English", inProduction: true },
     ]);
   });
 
@@ -50,20 +51,30 @@ void describe("isLanguageId", () => {
 });
 
 void describe("availableLanguages", () => {
-  void test("the production host gets only the languages ready for production", () => {
-    assert.deepEqual(
-      availableLanguages(PRODUCTION_HOSTNAME).map((language) => language.id),
-      ["pl"],
-    );
-  });
-
-  void test("staging, localhost and any other host get every language", () => {
-    for (const hostname of ["printo-kids-staging.printokids.workers.dev", "localhost", "127.0.0.1", ""]) {
+  void test("every host gets Polish and English", () => {
+    for (const hostname of [PRODUCTION_HOSTNAME, "printo-kids-staging.printokids.workers.dev", "localhost", ""]) {
       assert.deepEqual(
         availableLanguages(hostname).map((language) => language.id),
         ["pl", "en"],
         hostname,
       );
+    }
+  });
+});
+
+void describe("languagesOn", () => {
+  const registry = [
+    { id: "pl", inProduction: true },
+    { id: "xx", inProduction: false },
+  ];
+
+  void test("the production host gets only the languages ready for production", () => {
+    assert.deepEqual(languagesOn(PRODUCTION_HOSTNAME, registry), [registry[0]]);
+  });
+
+  void test("staging, localhost and any other host get a language in preparation too", () => {
+    for (const hostname of ["printo-kids-staging.printokids.workers.dev", "localhost", "127.0.0.1", ""]) {
+      assert.deepEqual(languagesOn(hostname, registry), registry, hostname);
     }
   });
 });

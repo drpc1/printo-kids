@@ -1,11 +1,10 @@
 import assert from "node:assert/strict";
 import { describe, test } from "node:test";
-import { availableLanguages } from "../i18n/languages.ts";
+import { availableLanguages, LANGUAGES } from "../i18n/languages.ts";
 import { languageSwitchTarget } from "./language-switch.ts";
-import { PRODUCTION_HOSTNAME } from "./production-host.ts";
 
 const everywhere = availableLanguages("localhost");
-const production = availableLanguages(PRODUCTION_HOSTNAME);
+const polishOnly = LANGUAGES.filter((language) => language.id === "pl");
 
 function hrefOf(...args: Parameters<typeof languageSwitchTarget>): string | undefined {
   return languageSwitchTarget(...args)?.href;
@@ -42,7 +41,7 @@ void describe("languageSwitchTarget", () => {
   });
 
   void test("a host with one language has no switch", () => {
-    assert.equal(languageSwitchTarget("pl", "/pl/maze", "", production), null);
-    assert.equal(languageSwitchTarget("pl", "/maze", "", production), null);
+    assert.equal(languageSwitchTarget("pl", "/pl/maze", "", polishOnly), null);
+    assert.equal(languageSwitchTarget("pl", "/maze", "", polishOnly), null);
   });
 });
