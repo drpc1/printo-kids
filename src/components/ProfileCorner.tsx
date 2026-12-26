@@ -21,6 +21,7 @@ import { Separator } from "@/components/ui/separator";
 import { useLanguage } from "@/hooks/useLanguage";
 import { useToday } from "@/hooks/useToday";
 import { t } from "@/i18n/t";
+import { DIALOG_ROW_CLASS } from "@/components/dialog-row";
 import { LanguageSwitch } from "@/components/LanguageSwitch";
 import { profileCardGroups } from "@/lib/card-summary";
 import { readLastUsed } from "@/lib/last-used";
@@ -36,9 +37,6 @@ import {
 import { copyOwnImage } from "@/lib/sheet/own-image";
 import { isOwnImageDataUrl, readOwnImage, writeOwnImage } from "@/lib/sheet/own-image-store";
 import { cn } from "@/lib/utils";
-
-// Dialog rows stay at the size of Generuj and Drukuj: 16 px text below sm, 18 px from sm, 44 px tall either way.
-export const DIALOG_ROW_CLASS = "h-auto justify-start px-4 py-2.5 text-base sm:py-2 sm:text-lg";
 
 const NAME_ERROR_KEY = {
   empty: "profile.nameEmpty",

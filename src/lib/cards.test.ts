@@ -238,18 +238,25 @@ void describe("cards on screen", () => {
         "Zegar",
       ],
     );
-    assert.deepEqual(
-      cardsOnScreen("en").map((kind) => kind.id),
-      cardsInCatalogOrder("en")
-        .filter((kind) => "onScreen" in kind)
-        .map((kind) => kind.id),
-    );
+    for (const { id: language } of LANGUAGES) {
+      assert.deepEqual(
+        cardsOnScreen(language).map((kind) => kind.id),
+        cardsInCatalogOrder(language)
+          .filter((kind) => "onScreen" in kind)
+          .map((kind) => kind.id),
+      );
+    }
   });
 
   void test("every on-screen card says in its description that it can be solved on the screen", () => {
     for (const kind of cardsOnScreen("pl")) {
       assert.match(pageText("pl", kind.descriptionKey), /Rozwiąż na ekranie/, `${kind.id} does not mention the screen`);
       assert.match(pageText("en", kind.descriptionKey), /Solve on screen/, `${kind.id} does not mention the screen`);
+      // In every language the description names the button as the card page does.
+      for (const { id: language } of LANGUAGES) {
+        const named = pageText(language, kind.descriptionKey).includes(t(language, "play.open"));
+        assert.ok(named, `${language} ${kind.id} does not mention the screen`);
+      }
     }
   });
 

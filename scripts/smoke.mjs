@@ -1,4 +1,4 @@
-// Smoke test: the product pages (/ card catalog, /maze maze generator, /symmetry symmetry generator, /sequences sequence generator, /sudoku sudoku generator, /nonogram nonogram generator, /dictation graphic dictation generator, /how-it-works how it works page) are served, the old Polish card paths redirect, the pages answer under /pl/ and /en/ with lang and canonical, and the starter account routes are gone.
+// Smoke test: the product pages (/ card catalog, /maze maze generator, /symmetry symmetry generator, /sequences sequence generator, /sudoku sudoku generator, /nonogram nonogram generator, /dictation graphic dictation generator, /how-it-works how it works page) are served, the old Polish card paths redirect, the pages answer under /pl/ and under every translated language (TRANSLATIONS) with lang and canonical, and the starter account routes are gone.
 // Zero dependencies on purpose. Run against a live server: BASE_URL=http://localhost:4321 node scripts/smoke.mjs
 
 const BASE_URL = process.env.BASE_URL ?? "http://localhost:4321";
@@ -10,9 +10,11 @@ const SUDOKU_SENTENCE = "Wygeneruj kartę sudoku i wydrukuj ją na kartce A4.";
 const NONOGRAM_SENTENCE = "Wygeneruj nonogram i wydrukuj go na kartce A4.";
 const DICTATION_SENTENCE = "Wygeneruj kartę dyktanda graficznego i wydrukuj ją na kartce A4.";
 
-const ENGLISH_CATALOG_SENTENCE = "Choose a card and print it.";
-// Part of the sentence under the heading of every English card page.
-const ENGLISH_CARD_SENTENCE = "and print it on A4 paper.";
+// Every language apart from Polish: the sentence of its catalog and a part of the sentence under the heading of every
+// card page. A new language adds a line here.
+const TRANSLATIONS = [
+  { id: "en", lang: "en-GB", catalog: "Choose a card and print it.", card: "and print it on A4 paper." },
+];
 
 async function request(path) {
   const response = await fetch(BASE_URL + path, { redirect: "manual" });
@@ -40,6 +42,32 @@ async function cardPages(catalog, sentence) {
     results.push({ href, ok: page.status === 200 && page.body.includes(sentence) });
   }
   return { status: results.length, results };
+}
+
+/** The steps of one translated language: its catalog, the maze page and every card page of its catalog. */
+function translationSteps({ id, lang, catalog, card }) {
+  const html = `<html lang="${lang}"`;
+  return [
+    [
+      `/${id}/maze is served in its language`,
+      () => request(`/${id}/maze`),
+      (actual) => actual.status === 200 && actual.body.includes(html),
+      `200 and lang="${lang}"`,
+    ],
+    [
+      `/${id}/ renders its card catalog`,
+      () => request(`/${id}/`),
+      (actual) => actual.status === 200 && actual.body.includes(catalog) && actual.body.includes(html),
+      `200, ${catalog} and lang="${lang}"`,
+    ],
+    [
+      `every card page of the /${id}/ catalog is served with its sentence`,
+      () => cardPages(`/${id}/`, card),
+      (actual) =>
+        actual.results.length > 0 && actual.results.every((result) => result.ok && result.href.startsWith(`/${id}/`)),
+      `at least one card under /${id}/, each answering 200 with "${card}"`,
+    ],
+  ];
 }
 
 const steps = [
@@ -105,12 +133,6 @@ const steps = [
     `200, ${HOME_SENTENCE} and lang="pl"`,
   ],
   [
-    "/en/maze is served in English",
-    () => request("/en/maze"),
-    (actual) => actual.status === 200 && actual.body.includes('<html lang="en-GB"'),
-    '200 and lang="en-GB"',
-  ],
-  [
     "/xx/maze is a 404 page with content",
     () => request("/xx/maze"),
     (actual) => actual.status === 404 && actual.body.trim().length > 0,
@@ -158,22 +180,7 @@ const steps = [
     (actual) => actual.results.length > 0 && actual.results.every((result) => result.ok),
     'at least one catalog card, each answering 200 with "i wydrukuj"',
   ],
-  [
-    "/en/ renders the English card catalog",
-    () => request("/en/"),
-    (actual) =>
-      actual.status === 200 &&
-      actual.body.includes(ENGLISH_CATALOG_SENTENCE) &&
-      actual.body.includes('<html lang="en-GB"'),
-    `200, ${ENGLISH_CATALOG_SENTENCE} and lang="en-GB"`,
-  ],
-  [
-    "every card page of the English catalog is served with its English sentence",
-    () => cardPages("/en/", ENGLISH_CARD_SENTENCE),
-    (actual) =>
-      actual.results.length > 0 && actual.results.every((result) => result.ok && result.href.startsWith("/en/")),
-    `at least one card under /en/, each answering 200 with "${ENGLISH_CARD_SENTENCE}"`,
-  ],
+  ...TRANSLATIONS.flatMap(translationSteps),
   ["signin is not served", () => request("/auth/signin"), (actual) => actual.status === 404, "404"],
   ["signup is not served", () => request("/auth/signup"), (actual) => actual.status === 404, "404"],
   ["confirm-email is not served", () => request("/auth/confirm-email"), (actual) => actual.status === 404, "404"],

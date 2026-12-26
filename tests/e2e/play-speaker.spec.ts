@@ -7,16 +7,18 @@
 // after a tap on it, and the game saves nothing. Phase 1 covers "Kodowanie" (Zapisz and Wykonaj) in depth; phase 2
 // checks the other nine game views: the speaker is there with a Polish voice, reads the card's sentence (the table of
 // the plan, decision 2026-12-20) and is gone without voices. The layout with the speaker is in the
-// *-on-screen-layout.spec.ts files. english-version (phase 6; S-72, GitHub 700): on /en/sudoku the English sentence is
-// read by a British voice, and a Polish voice alone gives no speaker; the other cards on /en/ are in english-play.spec.ts.
+// *-on-screen-layout.spec.ts files. english-version (phase 6; S-72, GitHub 700): in every translated language
+// (translations.ts) the sudoku sentence is read by a voice of that language, and Polish voices alone give no speaker;
+// the other cards on /en/ are in english-play.spec.ts.
 import { expect, test, type Locator, type Page } from "@playwright/test";
 import { t } from "../../src/i18n/t.ts";
+import { cardTitle } from "../../src/lib/cards.ts";
 import {
-  LOCAL_BRITISH,
   LOCAL_ENGLISH,
   LOCAL_POLISH,
   mockSpeech,
   NETWORK_POLISH,
+  PAGE_VOICE,
   SPEAKER,
   SPEAKER_SELECTOR,
   endSpeech,
@@ -24,6 +26,7 @@ import {
   voicesArrive,
   type MockVoice,
 } from "./speech-mock";
+import { TRANSLATIONS } from "./translations";
 
 test.beforeEach(({ page: _page }, testInfo) => {
   test.skip(testInfo.project.name !== "chromium", "layout-independent flow");
@@ -187,7 +190,7 @@ async function openOther(page: Page, card: OtherCard, voices: readonly MockVoice
   if (card.bar !== undefined) {
     await choose(page, ...card.bar);
   }
-  const language = card.path.startsWith("/en/") ? "en" : "pl";
+  const language = TRANSLATIONS.find(({ id }) => card.path.startsWith(`/${id}/`))?.id ?? "pl";
   await page.getByRole("button", { name: t(language, "cardPage.generate") }).click();
   await expect(page.getByRole("img", { name: card.image })).toBeVisible();
   await page.getByRole("button", { name: t(language, "play.open") }).click();
@@ -217,31 +220,32 @@ for (const card of OTHER_CARDS) {
   });
 }
 
-const EN_SUDOKU: OtherCard = {
-  name: "Sudoku on /en/",
-  path: "/en/sudoku",
-  image: "Sudoku",
-  view: "Sudoku on screen",
-  sentence: "Fill in the empty squares. No repeats in any row, column or box.",
-};
-const SPEAKER_EN = "Read the instruction";
+for (const { id, name } of TRANSLATIONS) {
+  const title = cardTitle(id, "sudoku");
+  const sudoku: OtherCard = {
+    name: `Sudoku on /${id}/`,
+    path: `/${id}/sudoku`,
+    image: title,
+    view: t(id, "play.title", { title }),
+    sentence: t(id, "sheet.sudoku.instruction"),
+  };
+  const voice = PAGE_VOICE[id];
 
-test("/en/sudoku with a British voice: the speaker is there and reads the English sentence in it", async ({ page }) => {
-  const view = await openOther(page, EN_SUDOKU, [LOCAL_POLISH, LOCAL_ENGLISH, LOCAL_BRITISH]);
-  const button = view.getByRole("button", { name: SPEAKER_EN });
-  await expect(button).toBeVisible();
-  await button.click();
-  await expect(button).toHaveAttribute("aria-pressed", "true");
-  expect((await speechLog(page)).spoken).toEqual([
-    { text: EN_SUDOKU.sentence, voice: LOCAL_BRITISH.name, lang: "en-GB" },
-  ]);
-});
+  test(`/${id}/sudoku with a voice of its language: the speaker reads the ${name} sentence in it`, async ({ page }) => {
+    const view = await openOther(page, sudoku, [LOCAL_POLISH, LOCAL_ENGLISH, voice]);
+    const button = view.getByRole("button", { name: t(id, "play.readInstruction") });
+    await expect(button).toBeVisible();
+    await button.click();
+    await expect(button).toHaveAttribute("aria-pressed", "true");
+    expect((await speechLog(page)).spoken).toEqual([{ text: sudoku.sentence, voice: voice.name, lang: voice.lang }]);
+  });
 
-test("/en/sudoku with Polish voices only: there is no speaker", async ({ page }) => {
-  const view = await openOther(page, EN_SUDOKU, [LOCAL_POLISH, NETWORK_POLISH]);
-  await expect(view.getByRole("button", { name: "Leave" })).toBeVisible();
-  await expect(view.locator(SPEAKER_SELECTOR)).toHaveCount(0);
-});
+  test(`/${id}/sudoku with Polish voices only: there is no speaker`, async ({ page }) => {
+    const view = await openOther(page, sudoku, [LOCAL_POLISH, NETWORK_POLISH]);
+    await expect(view.getByRole("button", { name: t(id, "play.exit") })).toBeVisible();
+    await expect(view.locator(SPEAKER_SELECTOR)).toHaveCount(0);
+  });
+}
 
 test("a local Polish voice: a tap reads the Zapisz instruction, a second tap stops it", async ({ page }) => {
   await openCoding(page, [NETWORK_POLISH, LOCAL_ENGLISH, LOCAL_POLISH]);

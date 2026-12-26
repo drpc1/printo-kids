@@ -44,20 +44,23 @@ void describe("isLanguageId", () => {
   });
 
   void test("rejects an unknown id, a tag, another case and non-strings", () => {
-    for (const value of ["de", "en-GB", "EN", "", null, undefined, 1]) {
+    for (const value of ["xx", "en-GB", "EN", "", null, undefined, 1]) {
       assert.equal(isLanguageId(value), false, String(value));
     }
   });
 });
 
 void describe("availableLanguages", () => {
-  void test("every host gets Polish and English", () => {
-    for (const hostname of [PRODUCTION_HOSTNAME, "printo-kids-staging.printokids.workers.dev", "localhost", ""]) {
-      assert.deepEqual(
-        availableLanguages(hostname).map((language) => language.id),
-        ["pl", "en"],
-        hostname,
-      );
+  void test("the production host gets Polish and English", () => {
+    assert.deepEqual(
+      availableLanguages(PRODUCTION_HOSTNAME).map((language) => language.id),
+      ["pl", "en"],
+    );
+  });
+
+  void test("every other host gets the whole registry", () => {
+    for (const hostname of ["printo-kids-staging.printokids.workers.dev", "localhost", ""]) {
+      assert.deepEqual(availableLanguages(hostname), LANGUAGES, hostname);
     }
   });
 });
@@ -99,7 +102,7 @@ void describe("languageOfTag", () => {
   });
 
   void test("an unknown tag, another English tag and no tag read as the default language", () => {
-    for (const tag of ["de", "en", "en-US", "", "x"]) {
+    for (const tag of ["xx", "en", "en-US", "", "x"]) {
       assert.equal(languageOfTag(tag), DEFAULT_LANGUAGE, tag);
     }
   });

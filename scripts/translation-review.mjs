@@ -1,15 +1,20 @@
-// Builds the sheet on which the translation is reviewed (S-72, GitHub 700): every text of both dictionaries, the Polish
-// one next to the English one, with where it shows (screen, print, speaker) and the page to look for it on.
-// Run: node --experimental-strip-types scripts/translation-review.mjs
-// Corrections go into src/i18n/messages/en/*.ts and the sheet is built again; do not edit the output by hand.
-import { writeFileSync } from "node:fs";
+// Builds the sheet on which a translation is reviewed: every text of the dictionaries of one language next to the Polish
+// one, with where it shows (screen, print, speaker) and the page to look for it on. For a language other than English
+// the English text stands between them, because the reviewer may not know Polish.
+// Run: node --experimental-strip-types scripts/translation-review.mjs [--language=en] [--out=path/to/sheet.md]
+// Without --out the sheet goes to the change folder of the language (REVIEWS), if it is still in context/changes.
+// Corrections go into src/i18n/messages/<language>/*.ts and the sheet is built again; do not edit the output by hand.
+import { existsSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { parseArgs } from "node:util";
 import { format, resolveConfig } from "prettier";
-import { EN_PAGE_MODULES, enPages } from "../src/i18n/messages/en-pages.ts";
-import { en } from "../src/i18n/messages/en.ts";
-import { PL_PAGE_MODULES, plPages } from "../src/i18n/messages/pl-pages.ts";
-import { PL_MODULES, pl } from "../src/i18n/messages/pl.ts";
+import { DEFAULT_LANGUAGE, LANGUAGES } from "../src/i18n/languages.ts";
+import { PL_PAGE_MODULES } from "../src/i18n/messages/pl-pages.ts";
+import { PL_MODULES } from "../src/i18n/messages/pl.ts";
+import { PAGE_MESSAGES, pageText } from "../src/i18n/page-text.ts";
+import { localizedPath } from "../src/i18n/paths.ts";
+import { MESSAGES, t } from "../src/i18n/t.ts";
 import { CARD_KINDS } from "../src/lib/cards.ts";
 import { clockModeById, partOfDayKey } from "../src/lib/clock/levels.ts";
 import { codingModeById } from "../src/lib/coding/levels.ts";
@@ -18,10 +23,43 @@ import { SEQUENCE_SHEET } from "../src/lib/sequence/sheet.ts";
 import { SHADOWS_SHEET } from "../src/lib/shadows/sheet.ts";
 import { SUDOKU_SHEET } from "../src/lib/sudoku/sheet.ts";
 
-const OUTPUT = resolve(
-  dirname(fileURLToPath(import.meta.url)),
-  "../context/changes/english-version/translation-review.md",
-);
+// The change that translates a language: its folder in context/changes and what the title of the sheet names.
+const REVIEWS = {
+  en: { change: "english-version", issue: "S-72, GitHub 700" },
+};
+
+const { values: options } = parseArgs({
+  options: { language: { type: "string", default: "en" }, out: { type: "string" } },
+});
+const LANGUAGE = options.language;
+const ENTRY = LANGUAGES.find((entry) => entry.id === LANGUAGE);
+if (ENTRY === undefined || LANGUAGE === DEFAULT_LANGUAGE) {
+  const known = LANGUAGES.map((entry) => entry.id).filter((id) => id !== DEFAULT_LANGUAGE);
+  throw new Error(`--language=${LANGUAGE} is not a translation; use one of: ${known.join(", ")}`);
+}
+const REVIEW = REVIEWS[LANGUAGE];
+
+function outputPath() {
+  if (options.out !== undefined) return resolve(options.out);
+  const root = resolve(dirname(fileURLToPath(import.meta.url)), "../context/changes");
+  const folder = REVIEW && resolve(root, REVIEW.change);
+  if (!folder || !existsSync(folder)) {
+    throw new Error(`No change folder for "${LANGUAGE}" in context/changes; give the output with --out=path`);
+  }
+  return resolve(folder, "translation-review.md");
+}
+const OUTPUT = outputPath();
+
+/** The Polish name of a language, "angielski". */
+const polishName = (id) => new Intl.DisplayNames("pl", { type: "language" }).of(id) ?? id;
+const NAME = polishName(LANGUAGE);
+const capitalized = (word) => word.charAt(0).toUpperCase() + word.slice(1);
+
+// The languages of the columns: the source, English for a reviewer without Polish, the reviewed one.
+const COLUMNS = [...new Set([DEFAULT_LANGUAGE, "en", LANGUAGE])];
+
+const pl = MESSAGES[DEFAULT_LANGUAGE];
+const plPages = PAGE_MESSAGES[DEFAULT_LANGUAGE];
 
 // Printed instructions that the speaker of a game view reads as well. Every other game reads a `speech.…` sentence.
 const READ_FROM_SHEET = new Set([
@@ -46,17 +84,20 @@ const ON_SCREEN_CAPTIONS = new Set([
 // None of it reaches a parent.
 const EXCEPTIONS = [
   ["`src/lib/money/currencies.ts`", "„zł”: znak waluty, ten sam w obu językach (przycisk paska na obu stronach)."],
-  ["`src/i18n/messages/en/levels.ts`, `en/pages.ts`", "„złoty”, „zł”: nazwa waluty w angielskim tekście."],
+  [
+    `\`src/i18n/messages/${LANGUAGE}/levels.ts\`, \`${LANGUAGE}/pages.ts\``,
+    `„złoty”, „zł”: nazwa waluty w ${NAME}m tekście.`,
+  ],
   ["`src/lib/clock/engine.ts`", "Nazwy przypadków `knownBad` (dane testu żywotności) z nazwą trybu („Połącz”)."],
   ["`src/lib/clock/play.ts`", "Komunikat błędu programisty z id trybu („Połącz”)."],
   [
     "`src/lib/odd-one-out/icons.ts`, `icons/*.ts`, `pictures.ts`",
-    "Wewnętrzne nazwy ikon i kategorii rysunków; widok nazywa obrazek numerem („Picture 1.1”).",
+    `Wewnętrzne nazwy ikon i kategorii rysunków; widok nazywa obrazek numerem („${t(LANGUAGE, "play.pictureInRow", { row: 1, position: 1 })}”).`,
   ],
   ["`src/lib/pattern-lines/patterns.ts`", "Wewnętrzne nazwy wzorów szlaczków."],
   [
     "`src/lib/shadows/families.ts`, `shadows/pictures/*`",
-    "Wewnętrzne nazwy rodzin, póz i części rysunków; widok nazywa je numerem („Picture 1”, „Shadow 1”).",
+    `Wewnętrzne nazwy rodzin, póz i części rysunków; widok nazywa je numerem („${t(LANGUAGE, "play.picture", { number: 1 })}”, „${t(LANGUAGE, "play.shadow", { number: 1 })}”).`,
   ],
   ["Komentarze w całym `src`", "Cytują polskie napisy i pojęcia domeny."],
 ];
@@ -66,10 +107,14 @@ const CARD_BY_ID = new Map(CARD_KINDS.map((card) => [card.id, card]));
 function cardPath(id) {
   const card = CARD_BY_ID.get(id);
   if (card === undefined) throw new Error(`No card ${id}`);
-  return `/en${card.href}`;
+  return localizedPath(LANGUAGE, card.href);
 }
 
 const code = (path) => `\`${path}\``;
+const CATALOG = code(localizedPath(LANGUAGE, "/"));
+const HOW_IT_WORKS = code(localizedPath(LANGUAGE, "/how-it-works"));
+/** A button or a bar label by its name in the reviewed language. */
+const named = (key) => `„${t(LANGUAGE, key)}”`;
 const paths = (...ids) => ids.map((id) => code(cardPath(id))).join(", ");
 
 const BAR_PAGES = {
@@ -99,34 +144,34 @@ function pageOf(key) {
       return "każda strona (stopka, nawigacja, przełącznik)";
     case "catalog":
     case "skill":
-      return code("/en/");
+      return CATALOG;
     case "card":
-      if (key.endsWith(".description")) return code("/en/how-it-works");
-      return `${code("/en/")}, ${paths(second)}`;
+      if (key.endsWith(".description")) return HOW_IT_WORKS;
+      return `${CATALOG}, ${paths(second)}`;
     case "page":
-      if (second === "home") return code("/en/");
+      if (second === "home") return CATALOG;
       return second === "cardTitle" ? "tytuł karty przeglądarki na stronach kart" : paths(second);
     case "howItWorks":
-      return code("/en/how-it-works");
+      return HOW_IT_WORKS;
     case "sheet":
       return second === "label" ? paths("labirynt", "liczby", "kodowanie") : paths(second);
     case "speech":
-      return `${paths(second)} → „Solve on screen”`;
+      return `${paths(second)} → ${named("play.open")}`;
     case "play":
     case "shape":
-      return "widok gry („Solve on screen”) na kartach na ekranie";
+      return `widok gry (${named("play.open")}) na kartach na ekranie`;
     case "levels":
-      return `${paths(second)}, ${code("/en/how-it-works")}`;
+      return `${paths(second)}, ${HOW_IT_WORKS}`;
     case "mode":
       return paths(second);
     case "money":
     case "currency":
-      return `${paths("pieniadze")}, ${code("/en/how-it-works")}`;
+      return `${paths("pieniadze")}, ${HOW_IT_WORKS}`;
     case "level":
     case "age":
-      return "pasek „Level” na stronach kart";
+      return `pasek ${named("bar.level")} na stronach kart`;
     case "category":
-      return `pasek „Category”: ${paths("symetria", "nonogram", "dyktando", "kopiuj")}`;
+      return `pasek ${named("bar.category")}: ${paths("symetria", "nonogram", "dyktando", "kopiuj")}`;
     case "character":
       return "lista postaci na pasku i w profilu";
     case "profile":
@@ -166,15 +211,18 @@ function cell(message) {
   return text.replaceAll("|", "\\|").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll("\n", " ");
 }
 
-function table(keys, polish, english) {
+/** The rows of `keys` with the text of every column; `messages` is the dictionary of each language. */
+function table(keys, messages) {
+  const heads = COLUMNS.map((id) => capitalized(polishName(id)));
   return [
     "<!-- prettier-ignore-start -->",
     "",
-    "| Klucz | Polski | Angielski | Gdzie widać | Strona |",
-    "| --- | --- | --- | --- | --- |",
-    ...keys.map(
-      (key) => `| \`${key}\` | ${cell(polish[key])} | ${cell(english[key])} | ${shownIn(key)} | ${pageOf(key)} |`,
-    ),
+    `| Klucz | ${heads.join(" | ")} | Gdzie widać | Strona |`,
+    `| --- | ${heads.map(() => "---").join(" | ")} | --- | --- |`,
+    ...keys.map((key) => {
+      const texts = COLUMNS.map((id) => cell(messages[id][key]));
+      return `| \`${key}\` | ${texts.join(" | ")} | ${shownIn(key)} | ${pageOf(key)} |`;
+    }),
     "",
     "<!-- prettier-ignore-end -->",
   ].join("\n");
@@ -189,7 +237,7 @@ const AREA_TITLES = {
   profile: "Profil",
   play: "Widok gry",
   pages: "Opisy kart i zdania pod nagłówkiem",
-  howItWorks: "„How it works”",
+  howItWorks: `„${pageText(LANGUAGE, "howItWorks.heading")}”`,
 };
 
 const isPrinted = (key) => key.startsWith("sheet.");
@@ -207,36 +255,40 @@ const screen = appKeys.filter(isScreen);
 const { sheet: _printed, ...APP_AREAS } = PL_MODULES;
 
 const sections = [
-  `## Zdania, które czyta głośnik (${spoken.length})\n\n${table(spoken, pl, en)}`,
-  `## Teksty drukowane na kartce (${printed.length})\n\nZdania z „głośnik” w kolumnie „Gdzie widać” są też w tabeli wyżej.\n\n${table(printed, pl, en)}`,
+  `## Zdania, które czyta głośnik (${spoken.length})\n\n${table(spoken, MESSAGES)}`,
+  `## Teksty drukowane na kartce (${printed.length})\n\nZdania z „głośnik” w kolumnie „Gdzie widać” są też w tabeli wyżej.\n\n${table(printed, MESSAGES)}`,
   ...[
-    [APP_AREAS, pl, en],
-    [PL_PAGE_MODULES, plPages, enPages],
-  ].flatMap(([modules, polish, english]) =>
+    [APP_AREAS, MESSAGES],
+    [PL_PAGE_MODULES, PAGE_MESSAGES],
+  ].flatMap(([modules, messages]) =>
     Object.entries(modules).map(([area, module]) => {
       const keys = Object.keys(module).filter(isScreen);
-      return `## ${AREA_TITLES[area]} (${keys.length})\n\n${table(keys, polish, english)}`;
+      return `## ${AREA_TITLES[area]} (${keys.length})\n\n${table(keys, messages)}`;
     }),
   ),
 ];
 
 const total = appKeys.length + pageKeys.length;
-const english = Object.keys(en).length + Object.keys(enPages).length;
-if (english !== total) throw new Error(`Polish has ${total} texts and English ${english}`);
-if (Object.keys(EN_PAGE_MODULES).join() !== Object.keys(PL_PAGE_MODULES).join()) {
-  throw new Error("The page dictionaries differ in their areas");
+for (const id of COLUMNS) {
+  const count = Object.keys(MESSAGES[id]).length + Object.keys(PAGE_MESSAGES[id]).length;
+  if (count !== total) throw new Error(`Polish has ${total} texts and ${id} ${count}`);
 }
 // Every text is in a section.
 const listed = new Set([...spoken, ...printed, ...screen, ...pageKeys]);
 if (listed.size !== total) throw new Error(`The sheet lists ${listed.size} of ${total} texts`);
 
-const markdown = `# Przegląd tłumaczenia na angielski (S-72, GitHub 700)
+const command = `node --experimental-strip-types scripts/translation-review.mjs${LANGUAGE === "en" ? "" : ` --language=${LANGUAGE}`}`;
+const production = ENTRY.inProduction
+  ? `na produkcji ${NAME} pojawia się po wydaniu \`main\` → \`prod\``
+  : `na produkcji ${NAME} jeszcze nie działa`;
 
-Plik buduje \`node --experimental-strip-types scripts/translation-review.mjs\`. Nie poprawiaj go ręcznie: poprawki wchodzą do \`src/i18n/messages/en/*.ts\`, a arkusz buduje się od nowa.
+const markdown = `# Przegląd tłumaczenia na ${NAME}${REVIEW ? ` (${REVIEW.issue})` : ""}
+
+Plik buduje \`${command}\`. Nie poprawiaj go ręcznie: poprawki wchodzą do \`src/i18n/messages/${LANGUAGE}/*.ts\`, a arkusz buduje się od nowa.
 
 Tekstów: **${total}** (słownik aplikacji ${appKeys.length}, słownik stron ${pageKeys.length}). Czyta głośnik: ${spoken.length}. Drukuje się na kartce: ${printed.length}.
 
-Strony otwieraj lokalnie albo na stagingu; na produkcji angielski pojawia się po wydaniu \`main\` → \`prod\`. Nawiasy \`{…}\` to miejsca na imię, liczbę albo nazwę. Formy „one” / „other” to liczba pojedyncza i mnoga.
+Strony otwieraj lokalnie albo na stagingu; ${production}. Nawiasy \`{…}\` to miejsca na imię, liczbę albo nazwę. Formy „one” / „other” to liczba pojedyncza i mnoga.
 
 ${sections.join("\n\n")}
 

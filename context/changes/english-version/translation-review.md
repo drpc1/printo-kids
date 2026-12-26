@@ -2,7 +2,7 @@
 
 Plik buduje `node --experimental-strip-types scripts/translation-review.mjs`. Nie poprawiaj go ręcznie: poprawki wchodzą do `src/i18n/messages/en/*.ts`, a arkusz buduje się od nowa.
 
-Tekstów: **413** (słownik aplikacji 354, słownik stron 59). Czyta głośnik: 15. Drukuje się na kartce: 31.
+Tekstów: **414** (słownik aplikacji 355, słownik stron 59). Czyta głośnik: 15. Drukuje się na kartce: 31.
 
 Strony otwieraj lokalnie albo na stagingu; na produkcji angielski pojawia się po wydaniu `main` → `prod`. Nawiasy `{…}` to miejsca na imię, liczbę albo nazwę. Formy „one” / „other” to liczba pojedyncza i mnoga.
 
@@ -72,7 +72,7 @@ Zdania z „głośnik” w kolumnie „Gdzie widać” są też w tabeli wyżej.
 
 <!-- prettier-ignore-end -->
 
-## Stopka i nawigacja (6)
+## Stopka i nawigacja (7)
 
 <!-- prettier-ignore-start -->
 
@@ -84,6 +84,7 @@ Zdania z „głośnik” w kolumnie „Gdzie widać” są też w tabeli wyżej.
 | `footer.feedbackUrl` | https://forms.gle/cgw7HiNhspN73CPV8 | https://docs.google.com/forms/d/e/1FAIpQLSfifMp9IpuaUKvhFRsGE2_bLOi8MGqYvVZm7wf5YFKcKsITtg/viewform | ekran | każda strona (stopka, nawigacja, przełącznik) |
 | `nav.allCards` | Wszystkie karty | All cards | ekran | każda strona (stopka, nawigacja, przełącznik) |
 | `language.switchLabel` | Język | Language | ekran | każda strona (stopka, nawigacja, przełącznik) |
+| `language.switchName` | {code} {name}, zmień język | {code} {name}, change language | ekran | każda strona (stopka, nawigacja, przełącznik) |
 
 <!-- prettier-ignore-end -->
 

@@ -7,6 +7,7 @@
 // the layout tests of the game views share: the speaker stays inside the window and off the board, the tools, ✓ and
 // the exit arrow (phase 2).
 import { expect, type Locator, type Page } from "@playwright/test";
+import type { LanguageId } from "../../src/i18n/languages.ts";
 
 export interface MockVoice {
   name: string;
@@ -35,7 +36,10 @@ export const LOCAL_BRITISH: MockVoice = {
   localService: true,
 };
 
-/** The speaker's accessible name on a Polish page; on /en/… it is `t("en", "play.readInstruction")`. */
+/** The voice the speaker of a page in the language picks. A new language adds a voice here. */
+export const PAGE_VOICE: Record<LanguageId, MockVoice> = { pl: LOCAL_POLISH, en: LOCAL_BRITISH };
+
+/** The speaker's accessible name on a Polish page; on another one it is `t(language, "play.readInstruction")`. */
 export const SPEAKER = "Przeczytaj polecenie";
 
 /** The speaker of the game view in any language. */

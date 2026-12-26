@@ -1,11 +1,13 @@
-// Provenance: i18n-foundation (phase 3; F-04, GitHub 699)
+// Provenance: i18n-foundation (phase 3; F-04, GitHub 699), german-version (phase 1: the switch is a button with a list)
 // Protects the language versions together in the browser: the language of a page comes from its address (`lang` and
-// `hreflang` on /pl/ and /en/), the switch beside the profile corner moves to the same page in the other language and
-// remembers the choice, the Polish alias moves to the remembered language until "Polski" is chosen again, a blocked
-// store breaks nothing, the links of the profile window keep the page's language, and on a phone the switch keeps clear
-// of the profile corner and "Wszystkie karty". The switch is never printed. The proof slice (footer, "Wszystkie karty")
-// is English on /en/… and Polish on /pl/….
+// `hreflang`), the switch beside the profile corner shows the code of the page's language and lists every language, a
+// choice moves to the same page in it and is remembered, the page's own language can be chosen too and keeps the card
+// on the screen, the Polish alias moves to the remembered language until "Polski" is chosen again, a blocked store
+// breaks nothing, the links of the profile window keep the page's language, the list works from the keyboard and beside
+// the profile window, and on a phone the switch keeps clear of the profile corner and "Wszystkie karty". The switch is
+// never printed. The proof slice (footer, "Wszystkie karty") is English on /en/… and Polish on /pl/….
 import { expect, test, type Locator, type Page } from "@playwright/test";
+import { LANGUAGES } from "../../src/i18n/languages.ts";
 
 const LANGUAGE_KEY = "printo-kids:language";
 const PROFILES_KEY = "printo-kids:child-profiles";
@@ -32,12 +34,41 @@ function overlaps(a: Box, b: Box): boolean {
   return a.x < b.x + b.width && b.x < a.x + a.width && a.y < b.y + b.height && b.y < a.y + a.height;
 }
 
-function englishSwitch(page: Page): Locator {
-  return page.getByRole("link", { name: "EN English", exact: true });
+/** The switch of a Polish page. */
+function polishSwitch(page: Page): Locator {
+  return page.getByRole("button", { name: "PL Polski, zmień język", exact: true });
 }
 
-function polishSwitch(page: Page): Locator {
-  return page.getByRole("link", { name: "PL Polski", exact: true });
+/** The switch of an English page. */
+function englishSwitch(page: Page): Locator {
+  return page.getByRole("button", { name: "EN English, change language", exact: true });
+}
+
+/** Opens the list of a page by its switch; the window is named in the language of the page. */
+async function openList(button: Locator, title: "Język" | "Language"): Promise<Locator> {
+  await button.click();
+  const list = button.page().getByRole("dialog", { name: title, exact: true });
+  await expect(list).toBeVisible();
+  return list;
+}
+
+function option(list: Locator, name: string): Locator {
+  return list.getByRole("link", { name, exact: true });
+}
+
+/** Every row is a 44 px target. The laid-out height, because the window opens with a zoom. */
+async function expectTallRows(list: Locator): Promise<void> {
+  const heights = await list
+    .getByRole("link")
+    .evaluateAll((links) => links.map((link) => (link as HTMLElement).offsetHeight));
+  expect(heights).toHaveLength(LANGUAGES.length);
+  for (const height of heights) {
+    expect(height).toBeGreaterThanOrEqual(44);
+  }
+}
+
+function rememberedLanguage(page: Page): Promise<string | null> {
+  return page.evaluate((key) => localStorage.getItem(key), LANGUAGE_KEY);
 }
 
 async function seedProfile(page: Page, name: string): Promise<void> {
@@ -70,41 +101,50 @@ test.describe("on desktop", () => {
     test.skip(testInfo.project.name !== "chromium", "layout-independent flow");
   });
 
-  test("/pl/ and /en/ carry their language in lang and hreflang", async ({ page }) => {
-    for (const [path, lang] of [
-      ["/pl/", "pl"],
-      ["/en/", "en-GB"],
-    ] as const) {
+  test("the catalog of every language carries it in lang and hreflang", async ({ page }) => {
+    for (const { id, tag } of LANGUAGES) {
+      const path = `/${id}/`;
       await page.goto(path);
-      await expect(page.locator("html")).toHaveAttribute("lang", lang);
+      await expect(page.locator("html")).toHaveAttribute("lang", tag);
       const alternates = await page
         .locator('link[rel="alternate"]')
         .evaluateAll((links) =>
           links.map((link) => [link.getAttribute("hreflang"), new URL(link.getAttribute("href") ?? "").pathname]),
         );
       expect(alternates, path).toEqual([
-        ["pl", "/pl/"],
-        ["en", "/en/"],
+        ...LANGUAGES.map((language) => [language.hreflang, `/${language.id}/`]),
         ["x-default", "/pl/"],
       ]);
     }
   });
 
-  test("the switch on /pl/maze moves to /en/maze, remembers English and the footer is in English", async ({ page }) => {
+  test("the switch on /pl/maze lists the languages, moves to /en/maze, remembers English and the footer is in English", async ({
+    page,
+  }) => {
     await page.goto("/pl/maze?from=e2e");
     await expect(page.getByRole("link", { name: "Jak to działa", exact: true })).toBeVisible();
-    const toEnglish = englishSwitch(page);
-    await expect(toEnglish).toHaveText("EN");
-    await expect(toEnglish).toHaveAttribute("lang", "en-GB");
-    await expect(toEnglish).toHaveAttribute("title", "Language");
-    const size = await boxOf(toEnglish);
+    const onPolish = polishSwitch(page);
+    await expect(onPolish).toHaveText("PL");
+    await expect(onPolish).toHaveAttribute("title", "Język");
+    const size = await boxOf(onPolish);
     expect(size.width).toBeGreaterThanOrEqual(44);
     expect(size.height).toBeGreaterThanOrEqual(44);
+
+    const list = await openList(onPolish, "Język");
+    await expect(list.getByRole("link")).toHaveText(LANGUAGES.map((language) => language.nativeName));
+    await expect(list.getByRole("button", { name: "Zamknij", exact: true })).toBeVisible();
+    await expect(option(list, "Polski")).toHaveAttribute("aria-current", "true");
+    const toEnglish = option(list, "English");
+    await expect(toEnglish).not.toHaveAttribute("aria-current");
+    await expect(toEnglish).toHaveAttribute("lang", "en-GB");
+    await expect(toEnglish).toHaveAttribute("hreflang", "en");
+    await expect(toEnglish).toHaveAttribute("href", "/en/maze?from=e2e");
+    await expectTallRows(list);
 
     await toEnglish.click();
     await expect(page).toHaveURL(/\/en\/maze\?from=e2e$/);
     await expect(page.locator("html")).toHaveAttribute("lang", "en-GB");
-    expect(await page.evaluate((key) => localStorage.getItem(key), LANGUAGE_KEY)).toBe("en");
+    expect(await rememberedLanguage(page)).toBe("en");
 
     await expect(page.getByRole("link", { name: "How it works", exact: true })).toHaveAttribute(
       "href",
@@ -117,19 +157,105 @@ test.describe("on desktop", () => {
     await expect(page.getByRole("link", { name: "Jak to działa", exact: true })).toHaveCount(0);
     await expect(page.getByRole("button", { name: "Generate" })).toBeVisible();
 
-    const toPolish = polishSwitch(page);
-    await expect(toPolish).toHaveText("PL");
-    await expect(toPolish).toHaveAttribute("lang", "pl");
-    await expect(toPolish).toHaveAttribute("title", "Język");
-    await expect(toPolish).toHaveAttribute("href", "/pl/maze?from=e2e");
+    const onEnglish = englishSwitch(page);
+    await expect(onEnglish).toHaveText("EN");
+    await expect(onEnglish).toHaveAttribute("title", "Language");
+    const english = await openList(onEnglish, "Language");
+    await expect(english.getByRole("button", { name: "Close", exact: true })).toBeVisible();
+    await expect(option(english, "English")).toHaveAttribute("aria-current", "true");
+    await expect(option(english, "Polski")).toHaveAttribute("lang", "pl");
+    await expect(option(english, "Polski")).toHaveAttribute("href", "/pl/maze?from=e2e");
+  });
+
+  test("the language of the page can be chosen: it is remembered and the card stays on the screen", async ({
+    page,
+  }) => {
+    // English is remembered, and a link leads to the Polish page.
+    await page.addInitScript((key) => {
+      if (localStorage.getItem(key) === null) localStorage.setItem(key, "en");
+    }, LANGUAGE_KEY);
+    await page.goto("/pl/maze");
+    await page.getByRole("button", { name: "Generuj" }).click();
+    const maze = page.getByRole("img", { name: "Labirynt" });
+    await expect(maze).toBeVisible();
+    const drawn = await maze.innerHTML();
+
+    const list = await openList(polishSwitch(page), "Język");
+    await option(list, "Polski").click();
+    await expect(list).toHaveCount(0);
+    expect(await rememberedLanguage(page)).toBe("pl");
+    expect(new URL(page.url()).pathname).toBe("/pl/maze");
+    expect(await maze.innerHTML()).toBe(drawn);
+
+    await page.goto("/maze");
+    await expect(polishSwitch(page)).toBeVisible();
+    expect(new URL(page.url()).pathname).toBe("/maze");
+  });
+
+  test("the list works from the keyboard, closes without a choice and does not open the profile window", async ({
+    page,
+  }) => {
+    await seedProfile(page, "Ania");
+    await page.goto("/pl/maze");
+    const button = polishSwitch(page);
+    const list = page.getByRole("dialog", { name: "Język", exact: true });
+
+    await button.focus();
+    await page.keyboard.press("Enter");
+    await expect(list).toBeVisible();
+    await expect(page.getByRole("dialog")).toHaveCount(1);
+    await expect(option(list, "Polski")).toBeFocused();
+    await page.keyboard.press("Escape");
+    await expect(list).toHaveCount(0);
+    await expect(button).toBeFocused();
+
+    await button.click();
+    await expect(list).toBeVisible();
+    await page.mouse.click(5, 5);
+    await expect(list).toHaveCount(0);
+    await expect(button).toBeFocused();
+    expect(await rememberedLanguage(page)).toBeNull();
+    expect(new URL(page.url()).pathname).toBe("/pl/maze");
+
+    // The profile window opens and closes beside it, and the list still works after that.
+    await page.getByRole("button", { name: "Ania", exact: true }).click();
+    await expect(page.getByRole("dialog", { name: "Profil", exact: true })).toBeVisible();
+    await expect(page.getByRole("dialog")).toHaveCount(1);
+    await page.keyboard.press("Escape");
+    await expect(page.getByRole("dialog")).toHaveCount(0);
+
+    await button.focus();
+    await page.keyboard.press("Enter");
+    await expect(option(list, "Polski")).toBeFocused();
+    await page.keyboard.press("Tab");
+    await expect(option(list, "English")).toBeFocused();
+    await page.keyboard.press("Enter");
+    await expect(page).toHaveURL(/\/en\/maze$/);
+    expect(await rememberedLanguage(page)).toBe("en");
+  });
+
+  test("a choice closes the list before the page is left, so Back does not bring it back open", async ({ page }) => {
+    // Playwright's browser keeps no page for Back, so the page is held here instead: after the switch has handled the
+    // click, the link is not followed.
+    await page.addInitScript(() => {
+      window.addEventListener("click", (event) => {
+        if ((event.target as Element).closest("a") !== null) event.preventDefault();
+      });
+    });
+    await page.goto("/pl/maze");
+    const list = await openList(polishSwitch(page), "Język");
+    await option(list, "English").click();
+    await expect(list).toHaveCount(0);
+    expect(await rememberedLanguage(page)).toBe("en");
+    expect(new URL(page.url()).pathname).toBe("/pl/maze");
   });
 
   test("a visit to /en/… alone does not remember English", async ({ page }) => {
     await page.goto("/en/maze");
-    await expect(polishSwitch(page)).toBeVisible();
-    expect(await page.evaluate((key) => localStorage.getItem(key), LANGUAGE_KEY)).toBeNull();
-    await page.goto("/maze");
     await expect(englishSwitch(page)).toBeVisible();
+    expect(await rememberedLanguage(page)).toBeNull();
+    await page.goto("/maze");
+    await expect(polishSwitch(page)).toBeVisible();
     expect(new URL(page.url()).pathname).toBe("/maze");
   });
 
@@ -145,7 +271,7 @@ test.describe("on desktop", () => {
       }).observe({ type: "paint", buffered: true });
     });
     await page.goto("/pl/maze");
-    await englishSwitch(page).click();
+    await option(await openList(polishSwitch(page), "Język"), "English").click();
     await expect(page).toHaveURL(/\/en\/maze$/);
 
     await page.evaluate(() => {
@@ -159,9 +285,9 @@ test.describe("on desktop", () => {
     await expect.poll(painted).toContain("/en/maze first-contentful-paint");
     expect((await painted()).filter((entry) => entry.startsWith("/maze "))).toEqual([]);
 
-    await polishSwitch(page).click();
+    await option(await openList(englishSwitch(page), "Language"), "Polski").click();
     await expect(page).toHaveURL(/\/pl\/maze\?x=1$/);
-    expect(await page.evaluate((key) => localStorage.getItem(key), LANGUAGE_KEY)).toBe("pl");
+    expect(await rememberedLanguage(page)).toBe("pl");
 
     await page.goto("/maze");
     await expect(page.getByRole("link", { name: "Jak to działa", exact: true })).toBeVisible();
@@ -187,7 +313,7 @@ test.describe("on desktop", () => {
     await page.getByRole("button", { name: "Generuj" }).click();
     await expect(page.getByRole("img", { name: "Labirynt" })).toBeVisible();
 
-    await englishSwitch(page).click();
+    await option(await openList(polishSwitch(page), "Język"), "English").click();
     await expect(page).toHaveURL(/\/en\/maze$/);
     await expect(page.getByRole("link", { name: "How it works", exact: true })).toBeVisible();
     expect(errors).toEqual([]);
@@ -215,21 +341,26 @@ test.describe("on desktop", () => {
     await seedProfile(page, "Ania");
     await page.goto("/pl/");
     const corner = await boxOf(page.getByRole("button", { name: "Ania", exact: true }));
-    const languageSwitch = await boxOf(englishSwitch(page));
+    const languageSwitch = await boxOf(polishSwitch(page));
     expect(overlaps(corner, languageSwitch)).toBe(false);
     expect(languageSwitch.x + languageSwitch.width).toBeLessThanOrEqual(corner.x);
 
     await page.goto("/pl/how-it-works");
-    await expect(englishSwitch(page)).toHaveAttribute("href", "/en/how-it-works");
+    const list = await openList(polishSwitch(page), "Język");
+    await expect(option(list, "English")).toHaveAttribute("href", "/en/how-it-works");
   });
 
-  test("the switch is not printed", async ({ page }) => {
+  test("the switch and its open list are not printed", async ({ page }) => {
     for (const path of ["/pl/maze", "/pl/", "/pl/how-it-works"]) {
       await page.emulateMedia({ media: "screen" });
       await page.goto(path);
-      await expect(englishSwitch(page), path).toBeVisible();
+      await expect(polishSwitch(page), path).toBeVisible();
       await page.emulateMedia({ media: "print" });
-      await expect(englishSwitch(page), path).toBeHidden();
+      await expect(polishSwitch(page), path).toBeHidden();
+      await page.emulateMedia({ media: "screen" });
+      const list = await openList(polishSwitch(page), "Język");
+      await page.emulateMedia({ media: "print" });
+      await expect(list, path).toBeHidden();
     }
   });
 });
@@ -245,7 +376,7 @@ test.describe("on a phone, with a profile that has the longest allowed name", ()
     const viewport = page.viewportSize();
     expect(viewport).not.toBeNull();
     const boxes = {
-      switch: await boxOf(englishSwitch(page)),
+      switch: await boxOf(polishSwitch(page)),
       corner: await boxOf(page.getByRole("button", { name: LONG_NAME })),
       allCards: await boxOf(page.getByRole("link", { name: "Wszystkie karty" })),
     };
@@ -259,5 +390,18 @@ test.describe("on a phone, with a profile that has the longest allowed name", ()
       expect(boxes[first].x).toBeGreaterThanOrEqual(0);
       expect(boxes[first].x + boxes[first].width).toBeLessThanOrEqual(viewport?.width ?? 0);
     }
+  });
+
+  test("the list fits the screen, its rows are 44 px tall, and a tap moves to the language", async ({ page }) => {
+    await page.goto("/pl/maze");
+    const viewport = page.viewportSize();
+    const list = await openList(polishSwitch(page), "Język");
+    const box = await boxOf(list);
+    expect(box.x).toBeGreaterThanOrEqual(0);
+    expect(box.x + box.width).toBeLessThanOrEqual(viewport?.width ?? 0);
+    expect(box.y + box.height).toBeLessThanOrEqual(viewport?.height ?? 0);
+    await expectTallRows(list);
+    await option(list, "English").tap();
+    await expect(page).toHaveURL(/\/en\/maze$/);
   });
 });

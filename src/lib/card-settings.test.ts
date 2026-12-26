@@ -10,6 +10,7 @@ import {
   type CardSettingsMap,
 } from "./card-settings.ts";
 import { CARD_KINDS } from "./cards.ts";
+import { LANGUAGES } from "../i18n/languages.ts";
 
 void describe("defaultCardSettings", () => {
   void test("every card has the defaults its page starts from today", () => {
@@ -200,7 +201,7 @@ void describe("defaultCardSettings", () => {
   void test("a stored currency wins over the language of the page", () => {
     for (const currency of ["pln", "eur", "usd", "gbp"] as const) {
       const stored = parseCardSettings({ pieniadze: { level: "latwy", currency } });
-      for (const language of ["pl", "en"] as const) {
+      for (const { id: language } of LANGUAGES) {
         assert.equal(cardSettingsOf(language, stored, "pieniadze").currency, currency);
         assert.equal(
           withCardSettings(language, stored, "pieniadze", { level: "trudny" }).pieniadze?.currency,

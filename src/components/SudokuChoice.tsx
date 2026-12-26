@@ -2,7 +2,7 @@ import { ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { LevelRow, levelRowClass } from "@/components/LevelRow";
-import { DIALOG_ROW_CLASS } from "@/components/ProfileCorner";
+import { DIALOG_ROW_CLASS } from "@/components/dialog-row";
 import { useLanguage } from "@/hooks/useLanguage";
 import { t } from "@/i18n/t";
 import { cn } from "@/lib/utils";

@@ -1,10 +1,12 @@
 import assert from "node:assert/strict";
 import { describe, test } from "node:test";
+import { LANGUAGES, type LanguageId } from "../i18n/languages.ts";
 import { defaultCardSettings, type CardSettingsMap } from "./card-settings.ts";
 import { cardSummaries, profileCardGroups, splitCardSummaries } from "./card-summary.ts";
 import { CARD_KINDS, cardsInCatalogOrder } from "./cards.ts";
 import type { ChildProfile } from "./child-profiles.ts";
 import type { LevelId } from "./maze/levels.ts";
+import { defaultMoneyCurrency, MONEY_CURRENCIES, type MoneyCurrencyId } from "./money/currencies.ts";
 
 function profile(level: LevelId | null, cards: CardSettingsMap = {}): ChildProfile {
   const withMaze: CardSettingsMap = level === null ? cards : { labirynt: { level }, ...cards };
@@ -72,7 +74,7 @@ void describe("cardSummaries", () => {
   });
 
   void test("the sign of the money card is left out only for the default currency of the page's language", () => {
-    const detail = (language: "pl" | "en", currency?: "pln" | "gbp") =>
+    const detail = (language: LanguageId, currency?: MoneyCurrencyId) =>
       byId(
         cardSummaries(language, profile("lat5", { pieniadze: { level: "sredni", currency, colors: false } })),
         "pieniadze",
@@ -83,6 +85,12 @@ void describe("cardSummaries", () => {
     assert.equal(detail("en", "pln"), "medium · zł");
     assert.equal(detail("pl"), "średni");
     assert.equal(detail("en"), "medium");
+    for (const { id: language } of LANGUAGES) {
+      for (const { id, barLabel } of MONEY_CURRENCIES) {
+        const shown = detail(language, id).endsWith(` · ${barLabel}`);
+        assert.equal(shown, id !== defaultMoneyCurrency(language), `${language} ${id}`);
+      }
+    }
   });
 
   void test("a profile with only a maze level shows it and the rest as defaults", () => {

@@ -11,4 +11,6 @@ export const common = {
   "footer.feedbackUrl": "https://forms.gle/cgw7HiNhspN73CPV8",
   "nav.allCards": "Wszystkie karty",
   "language.switchLabel": "Język",
+  // Accessible name of the switch: it starts with the code the button shows, so voice control finds it.
+  "language.switchName": "{code} {name}, zmień język",
 } as const satisfies Dictionary;
