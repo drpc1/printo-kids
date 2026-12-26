@@ -25,7 +25,7 @@ Co trzeba dodać i zmienić, żeby rodzic używał aplikacji po niemiecku, druko
 
 1. **Mechanizm F-04 przyjmie trzeci język prawie bez zmian, z jednym wyjątkiem: przełącznik języka.** `languageSwitchTarget` wybiera pierwszy inny język z rejestru (`src/lib/language-switch.ts:22`). Przy kolejności `pl`, `en`, `de` ze strony polskiej prowadzi do angielskiej, a z angielskiej do polskiej. Do niemieckiej nie prowadzi z żadnej. Adresy, `lang`, `hreflang`, canonical i przeniesienie z polskiego aliasu biorą listę języków z rejestru.
 2. **Język wchodzi do rejestru tylko w całości.** Wpis `de` od razu wymaga pełnego słownika (typ `Record<LanguageId, …>` i test kompletności), domyślnej waluty, nazw głosów, miniatur 16 kart i poleceń, które mieszczą się w druku. Etapy S-72, w których polskie teksty przechodziły do słownika po kawałku, tu się nie powtórzą.
-3. **Druk ma twarde limity w znakach.** Najciaśniejsze są cztery polecenia: krzyżówka (0 znaków zapasu do 54), pierwsze zdanie Kodowania w Zapisz (2 do 52), drugie zdanie sudoku (3 do 52) i nonogram średni i trudny (4 do 54). Podpis przed kształtami w sudoku mieści najwyżej 5 znaków.
+3. **Druk ma twarde limity w znakach.** Najciaśniejsze są cztery polecenia: krzyżówka (0 znaków zapasu do 54), pierwsze zdanie Kodowania w Zapisz (2 do 52), drugie zdanie sudoku (3 do 52) i nonogram średni i trudny (5 do 54). Podpis przed kształtami w sudoku mieści najwyżej 5 znaków.
 4. **Jedno długie zdanie to większe ryzyko niż dwa krótsze.** W dymku jedno zdanie złamie się na dwie linie, ale bez postaci zdanie szersze niż strona rzuca błąd, bo linia dzieli się tylko między zdaniami.
 5. **Waluta i zegar nie wymagają nowego mechanizmu.** Euro ma już obrazki i poziomy. Trzeba dopisać domyślną walutę dla `de`. Pory dnia to cztery słowa w słowniku; zakresy godzin są wspólne.
 6. **Odmiana jest prosta w liczbie mnogiej, a trudna w parametrach.** Jest jeden klucz z formami `Intl.PluralRules` i niemiecki potrzebuje dwóch form. Kłopotem są szablony z `{level}`, `{category}`, `{name}` i `{title}`, bo niemiecki odmienia przymiotnik i rodzajnik.
@@ -59,7 +59,7 @@ Co trzeba dodać i zmienić, żeby rodzic używał aplikacji po niemiecku, druko
 
 ### 4. Druk: limity w znakach
 
-Zmierzone 2026-12-26 skryptem jednorazowym, który woła `allInstructions`, `bubbleLines` i `plainInstructionLines` z commita 8362788f. To szacunek z liczby liter, ten sam, którym posługują się układ i testy. Nie zastępuje próbnego wydruku.
+Zmierzone 2026-12-26 skryptem jednorazowym, który woła `allInstructions`, `bubbleLines` i `plainInstructionLines`. Tabela jest przeliczona na c25e1939, po poprawkach angielskiego; limity się nie zmieniły. To szacunek z liczby liter, ten sam, którym posługują się układ i testy. Nie zastępuje próbnego wydruku.
 
 **Skąd limity:**
 
@@ -67,6 +67,7 @@ Zmierzone 2026-12-26 skryptem jednorazowym, który woła `allInstructions`, `bub
 - **Jedno zdanie dłuższe niż 47 znaków** łamie się na dwie linie (`breakSentence`, `speech.ts:93`). Test dopuszcza najwyżej dwie linie (`speech.test.ts:90`).
 - **Dwa zdania**: za szeroka linia dostaje mniejszą czcionkę, z zapasem 3 mm i nie mniej niż 5,5 mm (`speech.test.ts:97`). Pomiar: 52 znaki dają 5,5 mm i przechodzą, 53 znaki dają 5,4 mm i test jest czerwony. Limit zdania to **52 znaki**.
 - **Bez postaci**: 0,5 wielkości czcionki na literę i 190 mm (`src/lib/sheet/plain-instruction.ts:20`). Daje to **54 znaki** przy 7 mm i **58** przy 6,5 mm. Linia dzieli się tylko między zdaniami, a za szerokie zdanie rzuca błąd.
+- **Dwie linie też są przypięte**: dyktando i Kodowanie w Zapisz muszą być szersze niż strona. Polecenie do 54 znaków da tam jedną linię i czerwony test.
 - **Jedna linia bez postaci jest przypięta testem** dla każdej karty poza sudoku, dyktandem i Kodowaniem w Zapisz (`src/lib/plain-instruction-cards.test.ts:19`). Druga linia na innej karcie zmienia wysokość polecenia, czyli układ kartki.
 
 **Polecenia od najciaśniejszego.** „Zapas” to limit minus dłuższa z wersji pl i en. Zdania liczone osobno tam, gdzie karta i tak ma dwie linie.
@@ -75,10 +76,10 @@ Zmierzone 2026-12-26 skryptem jednorazowym, który woła `allInstructions`, `bub
 | --------------------------------------------------------------- | --------------------------------- | ------ | ------ | ------ | ----- |
 | `sheet.krzyzowka.instruction`                                   | całość w jednej linii bez postaci | 54     | 54     | 53     | **0** |
 | `sheet.kodowanie.zapisz.instruction`, 1. zdanie                 | linia dymka                       | 52     | 43     | 50     | **2** |
-| `sheet.sudoku.instruction`, 2. zdanie                           | linia dymka                       | 52     | 49     | 39     | **3** |
-| `sheet.nonogram.instruction`                                    | jedna linia bez postaci           | 54     | 43     | 50     | **4** |
+| `sheet.sudoku.instruction`, 2. zdanie                           | linia dymka                       | 52     | 49     | 37     | **3** |
+| `sheet.nonogram.instruction`                                    | jedna linia bez postaci           | 54     | 43     | 49     | **5** |
 | `sheet.pieniadze.instruction`                                   | jedna linia bez postaci           | 54     | 46     | 43     | 8     |
-| `sheet.odnajmniejszego.instruction`                             | jedna linia bez postaci           | 58     | 48     | 50     | 8     |
+| `sheet.odnajmniejszego.instruction`                             | jedna linia bez postaci           | 58     | 48     | 51     | 7     |
 | `sheet.liczby.byOne.instruction`                                | jedna linia, jedno zdanie         | 58     | 43     | 49     | 9     |
 | `sheet.szlaczki.dotsThenFree.instruction`                       | jedna linia, jedno zdanie         | 54     | 45     | 42     | 9     |
 | `sheet.kodowanie.wykonaj.instruction`                           | jedna linia bez postaci           | 54     | 44     | 43     | 10    |
@@ -87,12 +88,12 @@ Zmierzone 2026-12-26 skryptem jednorazowym, który woła `allInstructions`, `bub
 | `sheet.zegar.odczytaj.instruction`                              | jedna linia bez postaci           | 54     | 33     | 42     | 12    |
 | `sheet.liczby.byFive.instruction`                               | jedna linia, jedno zdanie         | 58     | 40     | 45     | 13    |
 | `sheet.symetria.instruction`                                    | jedna linia, jedno zdanie         | 54     | 40     | 36     | 14    |
-| `sheet.kodowanie.zapisz.instructionGrouped`, dłuższe zdanie     | linia dymka                       | 52     | 32     | 37     | 15    |
+| `sheet.kodowanie.zapisz.instructionGrouped`, dłuższe zdanie     | linia dymka                       | 52     | 32     | 42     | 10    |
 | `sheet.liczby.byTwo.instruction`, `sheet.sekwencje.instruction` | jedna linia bez postaci           | 58, 54 | 38, 34 | 43, 39 | 15    |
 
 Pozostałe polecenia (zegar `dorysuj` i `polacz`, `kopiuj`, `niepasuje`, `cienie`, nonogram łatwy, szlaczki `dots`) mają co najmniej 16 znaków zapasu.
 
-**Wniosek roboczy, nie pomiar:** gdyby niemiecki był o 20% dłuższy od angielskiego, limit przekroczy pięć poleceń: krzyżówka (ok. 64 z 54), nonogram (60 z 54), pierwsze zdanie Kodowania (60 z 52), „Od najmniejszego” (60 z 58) i `liczby.byOne` (59 z 58). Przyrost 20% jest założeniem; prawdziwe długości da dopiero szkic tekstów w fazie 2 planu.
+**Wniosek roboczy, nie pomiar:** gdyby niemiecki był o 20% dłuższy od angielskiego, limit przekroczy pięć poleceń: krzyżówka (ok. 64 z 54), nonogram (59 z 54), pierwsze zdanie Kodowania (60 z 52), „Od najmniejszego” (61 z 58) i `liczby.byOne` (59 z 58). Przyrost 20% jest założeniem; prawdziwe długości da dopiero szkic tekstów w fazie 2 planu.
 
 **Krótkie napisy na kartce:**
 
@@ -164,11 +165,11 @@ Pozostałe polecenia (zegar `dorysuj` i `polacz`, `kopiuj`, `niepasuje`, `cienie
 
 - Angielskie e2e to 6 plików i 1155 linii (`tests/e2e/english-*.spec.ts`). Kopia dla niemieckiego podwoiłaby je, a S-74–S-76 zrobiłyby to jeszcze trzy razy. `english-cards.spec.ts` bierze teksty z `t("en", …)` i `allInstructions`, więc da się go sparametryzować językiem.
 - `english-cards.spec.ts` szuka polskich słów, a wśród nich „profil” i „brak”. „Profil” jest też słowem niemieckim, więc lista wymaga wersji dla języka. Dla niemieckiego trzeba szukać także resztek angielskiego, bo słownik może powstać z angielskiego wzoru.
-- `scripts/translation-review.mjs` importuje moduły `en`, pisze do folderu `english-version` i ma angielskie uwagi (`LOOK_FIRST`, linie 9-12, 21-24, 44 i dalej). Osoba znająca niemiecki może nie znać polskiego, więc arkusz potrzebuje kolumny angielskiej obok polskiej i niemieckiej.
+- `scripts/translation-review.mjs` importuje moduły `en`, pisze do folderu `english-version` i ma na stałe adresy `/en/…` (linie 9-12, 21-24). Osoba znająca niemiecki może nie znać polskiego, więc arkusz potrzebuje kolumny angielskiej obok polskiej i niemieckiej.
 
 ### 11. Treści zależne od kraju
 
-- **Formularz opinii**: `footer.feedbackUrl` jest per język. Niemieckiego formularza nie ma. Test na 8362788f przyjmuje tylko adresy `forms.gle` (`src/i18n/messages.test.ts:67`).
+- **Formularz opinii**: `footer.feedbackUrl` jest per język. Niemieckiego formularza nie ma. Test przyjmuje adresy `forms.gle` i `docs.google.com/forms` (`src/i18n/messages.test.ts:67`, po PR 739).
 - **Święta**: okna postaci mają polskie daty (`src/lib/sheet/character.ts:23-34`): Dzień Babci i Dziadka w styczniu, Dzień Matki 26.05, Dzień Ojca 23.06, początek szkoły 1.09. W Niemczech Dzień Matki to druga niedziela maja, a Dzień Ojca wypada w Wniebowstąpienie (między 30.04 a 3.06), więc okna się rozjeżdżają. S-72 przyjęło dla Wielkiej Brytanii: okna zostają, tłumaczą się nazwy.
 - **Impressum**: niemieckie prawo wymaga danych dostawcy od części stron. Według izb handlowych decyduje nie to, czy strona jest płatna, ale czy taka oferta zwykle ma charakter zarobkowy ([IHK Chemnitz](https://www.ihk.de/chemnitz/recht-und-steuern/rechtsinformationen/internetrecht/pflichtangaben-im-internet-die-impressumspflicht-4401580), [IHK Osnabrück](https://www.ihk.de/osnabrueck/recht-und-fair-play/recht/internetrecht/informationspflichten-im-internet-1085374)). Czy dotyczy to darmowej strony prowadzonej z Polski, źródła nie mówią. **Niesprawdzone**, pytanie do właścicielki przed produkcją.
 
@@ -218,5 +219,5 @@ Decyzje użytkowniczki są w `plan.md`, sekcja „Otwarte pytania”. Czego ten 
 - prawdziwe długości niemieckich poleceń (nie ma jeszcze tłumaczenia);
 - wygląd długich słów na 360 px w przeglądarce;
 - nazwy niemieckich głosów na prawdziwym iPhonie i Androidzie;
-- stan kodu po fazie 7b S-72;
+- stan kodu po fazie 7b S-72 i po S-78;
 - obowiązek Impressum.
