@@ -4,8 +4,8 @@ import { clockAnswerOf, type ClockCard } from "./card.ts";
 /**
  * The rules of a "Zegar" card in the Połącz mode solved on screen (PRD US-49, Business Logic "Karty na ekranie"). The
  * line rules are the shared `connect-play` ones with the dials on the left and the digital clocks on the right, as on
- * paper; this file names them for the card and feeds them the card's answer. Odczytaj and Dorysuj have no game. Nothing
- * here is saved anywhere.
+ * paper; this file names them for the card and feeds them the card's answer. Odczytaj has its own rules in
+ * `read-play.ts`; Dorysuj has no game. Nothing here is saved anywhere.
  */
 
 export type ClockSide = "dial" | "digital";

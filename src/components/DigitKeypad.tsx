@@ -39,7 +39,7 @@ const WIDE_ORDER: Record<Key, string> = {
  */
 export function DigitKeypad({
   disabled,
-  digitsDisabled,
+  digitDisabled,
   eraseDisabled,
   onDigit,
   onErase,
@@ -47,8 +47,8 @@ export function DigitKeypad({
 }: {
   /** No field selected: every key is off. */
   disabled: boolean;
-  /** The field is full: the digit keys are off. */
-  digitsDisabled: boolean;
+  /** Whether this digit key is off: the field is full, or the digit cannot stand in it. */
+  digitDisabled: (digit: string) => boolean;
   /** The field is empty: the backspace is off. */
   eraseDisabled: boolean;
   onDigit: (digit: string) => void;
@@ -59,7 +59,7 @@ export function DigitKeypad({
 
   function button(key: Key): ReactNode {
     const isDigit = key !== "erase" && key !== "done";
-    const off = disabled || (isDigit && digitsDisabled) || (key === "erase" && eraseDisabled);
+    const off = disabled || (isDigit && digitDisabled(key)) || (key === "erase" && eraseDisabled);
     const label =
       key === "erase" ? t(language, "play.keypad.erase") : key === "done" ? t(language, "play.keypad.done") : key;
     return (
