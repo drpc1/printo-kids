@@ -85,6 +85,8 @@ void describe("starting a game", () => {
     );
     assert.equal(state.dial, 0);
     assert.equal(state.part, "hours");
+    // An empty field shows the caret, not the ground of a number to replace.
+    assert.equal(state.replace, false);
     assert.equal(playInProgress(state), false);
     assert.equal(canCheck(state), false);
   });
@@ -159,6 +161,12 @@ void describe("ending an entry", () => {
       assert.equal(next.entries[0].minutes, "05", way);
     }
     assert.equal(keys(startPlay(CARD), "7.0.").entries[0].minutes, "00");
+  });
+
+  void test("a tap on the selected field leaves no field selected", () => {
+    const state = tapField(keys(startPlay(CARD), "7"), "hours");
+    assert.deepEqual([state.dial, state.part], [0, null]);
+    assert.equal(state.entries[0].hours, "7");
   });
 
   void test("the hour gets no zero and an empty field stays empty", () => {

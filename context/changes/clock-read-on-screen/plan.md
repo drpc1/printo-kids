@@ -430,12 +430,12 @@ Brak danych do migracji: gra niczego nie zapisuje, a ustawienia karty się nie z
 
 #### Automated
 
-- [ ] 3.1 Mutacje reguł gry się kończą, a wynik jest w `reviews/stryker-results.md`: `npm run mutate:on-screen-clock -- --mutate "src/lib/clock/read-play.ts"`
-- [ ] 3.2 Mutacje reguł wpisu się kończą, a wynik jest w tym samym pliku: `npm run mutate:on-screen-math-crossword -- --mutate "src/lib/play/digit-entry.ts"`
-- [ ] 3.3 Testy i lint są zielone: `npm test`, `npm run lint`
+- [x] 3.1 Mutacje reguł gry się kończą, a wynik jest w `reviews/stryker-results.md`: `npm run mutate:on-screen-clock -- --mutate "src/lib/clock/read-play.ts"`
+- [x] 3.2 Mutacje reguł wpisu się kończą, a wynik jest w tym samym pliku: `npm run mutate:on-screen-math-crossword -- --mutate "src/lib/play/digit-entry.ts"`
+- [x] 3.3 Testy i lint są zielone: `npm test`, `npm run lint`
 
 #### Manual
 
 - [ ] 3.4 Dziecko rozwiązało na stagingu kartę na swoim poziomie, a wnioski są w `change.md`
 - [ ] 3.5 Safari na iPhonie i Chrome na Androidzie: gra działa w pionie i w poziomie bez przewijania
-- [ ] 3.6 `/10x-impl-review` fazy 3 jest zapisany w `reviews/`, a trafne uwagi poprawione przed PR
+- [x] 3.6 `/10x-impl-review` fazy 3 jest zapisany w `reviews/`, a trafne uwagi poprawione przed PR
