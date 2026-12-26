@@ -413,10 +413,10 @@ Brak danych do migracji: gra niczego nie zapisuje, a ustawienia karty się nie z
 
 #### Automated
 
-- [x] 2.1 Testy jednostkowe, w tym kompletność słowników, są zielone: `npm test`
-- [x] 2.2 Lint, typy, zależności i build są zielone: `npm run lint`, `npx astro check`, `npm run depcruise`, `npm run build`
-- [x] 2.3 E2E nowej gry są zielone na projektach CI z wolnym `E2E_PORT`: `npx playwright test clock-read-on-screen`
-- [x] 2.4 Regresja jest zielona: `npx playwright test clock math-crossword-on-screen play-speaker english how-it-works catalog phone card-settings`
+- [x] 2.1 Testy jednostkowe, w tym kompletność słowników, są zielone: `npm test` — 4e883a8c
+- [x] 2.2 Lint, typy, zależności i build są zielone: `npm run lint`, `npx astro check`, `npm run depcruise`, `npm run build` — 4e883a8c
+- [x] 2.3 E2E nowej gry są zielone na projektach CI z wolnym `E2E_PORT`: `npx playwright test clock-read-on-screen` — 4e883a8c
+- [x] 2.4 Regresja jest zielona: `npx playwright test clock math-crossword-on-screen play-speaker english how-it-works catalog phone card-settings` — 4e883a8c
 
 #### Manual
 
@@ -424,7 +424,7 @@ Brak danych do migracji: gra niczego nie zapisuje, a ustawienia karty się nie z
 - [ ] 2.6 Widok na telefonie w pionie i w poziomie wygląda jak zatwierdzona makieta
 - [ ] 2.7 Na Poziomie 5 minuty da się odczytać z tarczy na telefonie
 - [ ] 2.8 Głośnik czyta „Która godzina? Wpisz pod zegarem.” na telefonie
-- [x] 2.9 `/10x-impl-review` fazy 2 jest zapisany w `reviews/`, a trafne uwagi poprawione przed PR
+- [x] 2.9 `/10x-impl-review` fazy 2 jest zapisany w `reviews/`, a trafne uwagi poprawione przed PR — 4e883a8c
 
 ### Phase 3: Mutacje i próba z dzieckiem
 
