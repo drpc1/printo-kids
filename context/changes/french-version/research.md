@@ -161,7 +161,7 @@ Obecna funkcja `pickVoice` uruchomiona z tagiem `fr-FR` i próbną listą nazw:
 
 ### 9. Nazwy kart i umiejętności
 
-Pierwsza propozycja jest zalecana. „Źródło” mówi, czy taka nazwa jest na francuskich stronach z kartami; reszta to propozycje agenta.
+Pierwsza propozycja była zalecana w researchu; nazwy wybrane przez użytkowniczkę są w `plan.md`, „Otwarte pytania”, punkt 2. „Źródło” mówi, czy taka nazwa jest na francuskich stronach z kartami; reszta to propozycje agenta.
 
 | Karta                  | Propozycje                                                                                                                         | Źródło                                                                                                                                                    |
 | ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |

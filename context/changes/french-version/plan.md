@@ -79,7 +79,7 @@ Najpierw zapadają decyzje o tekstach drukowanych, bo zależą od nich układ, m
 
 | Faza | Co daje                                            | Zależy od                                   |
 | ---- | -------------------------------------------------- | ------------------------------------------- |
-| 1    | przyjęte teksty drukowane i czytane, zasady        | pytania 1–4                                 |
+| 1    | przyjęte teksty drukowane i czytane, zasady        | nic; pytania 1–4 rozstrzygnięte             |
 | 2    | twarda spacja, dwukropek ze słownika, kółko startu | faza 1, wspólna faza 2 S-74 i S-75          |
 | 3    | francuski na stagingu                              | faza 2, fazy 3 S-73, S-74 i S-75, pytanie 5 |
 | 4    | e2e, smoke, próbny druk                            | faza 3                                      |
@@ -98,26 +98,38 @@ Najpierw zapadają decyzje o tekstach drukowanych, bo zależą od nich układ, m
 
 ## Otwarte pytania
 
-Decyzje użytkowniczki. Przy każdej jest rekomendacja, którą plan przyjmuje, dopóki nie zapadnie inna.
+Pytania 1–4 są rozstrzygnięte. Przy pozostałych jest rekomendacja, którą plan przyjmuje, dopóki nie zapadnie inna decyzja użytkowniczki.
 
-**Przed fazą 1**
+**Rozstrzygnięte przez użytkowniczkę 2026-12-26 (faza 1 może ruszyć)**
 
-1. **Czy przyjąć dwa tony?** Rekomendacja: tak. Do dziecka „tu” („ty”), do rodzica „vous” („Pan/Pani”), a na przyciskach bezokolicznik („Imprimer”, „Drukować”). To układ przyjęty w portugalskim. Druga możliwość: „tu” wszędzie, ale dla rodzica brzmi to poufale.
-2. **Jak nazwać karty?** Rekomendacja: pierwsza nazwa z każdego wiersza w `research.md`, punkt 9. Najwięcej zależy od sześciu:
+1. **Dwa tony.** Do dziecka „tu” („ty”), do rodzica „vous” („Pan/Pani”), a na przyciskach bezokolicznik („Imprimer”, „Drukować”). Nazwy kart czyta rodzic, więc nie mają trybu rozkazującego na „tu”.
+2. **Nazwy kart:**
 
-   | Karta                  | Rekomendacja                            | Inne możliwości                                                                           |
-   | ---------------------- | --------------------------------------- | ----------------------------------------------------------------------------------------- |
-   | Dyktando graficzne     | Dessin fléché (Rysunek ze strzałkami)   | Dictée graphique (Dyktando graficzne), Dessin codé (Zakodowany rysunek)                   |
-   | Kodowanie              | Déplacements codés (Zakodowane ruchy)   | Code le chemin (Zakoduj drogę), Programmation avec des flèches (Programowanie strzałkami) |
-   | Krzyżówka matematyczna | Calculs croisés (Skrzyżowane działania) | Mots croisés mathématiques (Krzyżówka matematyczna)                                       |
-   | Kto ma więcej          | Le plus d’argent (Najwięcej pieniędzy)  | Qui a le plus (Kto ma najwięcej)                                                          |
-   | Sekwencje              | Suites logiques (Ciągi logiczne)        | Algorithmes (Algorytmy; tak mówią nauczyciele, rodzic może pomyśleć o programowaniu)      |
-   | Skopiuj obrazek        | Reproduis le dessin (Odtwórz rysunek)   | Dessin sur quadrillage (Rysunek na kratce)                                                |
+   | Karta                  | Nazwa                        | Znaczenie                  |
+   | ---------------------- | ---------------------------- | -------------------------- |
+   | Cienie                 | Les ombres                   | Cienie                     |
+   | Dyktando graficzne     | Dessin fléché                | Rysunek ze strzałkami      |
+   | Kodowanie              | Déplacements codés           | Zakodowane ruchy           |
+   | Krzyżówka matematyczna | Calculs croisés              | Skrzyżowane działania      |
+   | Kto ma więcej          | Comparer des sommes d’argent | Porównywanie kwot          |
+   | Który nie pasuje       | L’intrus                     | Intruz                     |
+   | Labirynt               | Labyrinthe                   | Labirynt                   |
+   | Labirynt liczbowy      | Labyrinthe des nombres       | Labirynt liczb             |
+   | Nonogram               | Nonogramme                   | Nonogram                   |
+   | Od najmniejszego       | Ranger par taille            | Układanie według wielkości |
+   | Sekwencje              | Suites logiques              | Ciągi logiczne             |
+   | Skopiuj obrazek        | Dessin sur quadrillage       | Rysunek na kratce          |
+   | Sudoku                 | Sudoku                       | Sudoku                     |
+   | Symetria               | Symétrie                     | Symetria                   |
+   | Szlaczki               | Graphisme et frises          | Ćwiczenia ręki i szlaczki  |
+   | Zegar                  | Lire l’heure                 | Odczytywanie godziny       |
 
-   Pozostałe: Les ombres (Cienie), Cherche l’intrus (Znajdź intruza), Labyrinthe (Labirynt), Labyrinthe des nombres (Labirynt liczb), Nonogramme (Nonogram), Du plus petit au plus grand (Od najmniejszego do największego), Sudoku, Symétrie (Symetria), Graphisme (Szlaczki), Lire l’heure (Odczytywanie godziny). Trzy z nich mają w researchu drugą możliwość: L’intrus (Intruz), Logimage (Obrazek logiczny) i L’horloge (Zegar).
+   Pięć z nich zastąpiło pierwsze propozycje z `research.md`, punkt 9, po opinii drugiego AI: Comparer des sommes d’argent, L’intrus, Ranger par taille, Dessin sur quadrillage, Graphisme et frises. Faza 1 mierzy je w kolumnie katalogu na 360 px.
 
-3. **Jakie słowo na start?** Rekomendacja: „Départ” („Start”), w parze z „Arrivée” („Meta”), z czcionką w kółku Kodowania mniejszą o 7–11%. „Début” („Początek”) mieści się bez zmian, ale brzmi jak początek tekstu, a nie drogi.
-4. **Jakie słowa przy zegarze 24 h?** Rekomendacja: nazwy pór, jak po polsku: „le matin” (rano), „l’après-midi” (po południu), „le soir” (wieczorem), „la nuit” (w nocy, także przy 1:00–3:59). Druga możliwość to zwroty dorosłych: „du matin”, „de l’après-midi”, „du soir”. Wtedy 2:00 ma to samo słowo co 8:00, a 23:00 to samo co 20:00.
+3. **Słowo na start: „Départ”** („Start”), w parze z „Arrivée” („Meta”), z czcionką w kółku Kodowania mniejszą o 7–11%.
+4. **Zegar 24 h**: „le matin” (rano), „l’après-midi” (po południu), „le soir” (wieczorem), „la nuit” (w nocy, także przy 1:00–3:59).
+
+Te teksty dalej ma sprawdzić osoba znająca francuski z Francji.
 
 **Przed fazą 3**
 
@@ -176,6 +188,7 @@ Pełny szkic poleceń, napisów na kartce i zdań głośnika, z pomiarem i podgl
 - Twarda spacja jest w szkicu od początku i liczy się jak litera.
 - Kółko startu na Poziomach 1–4 i na planszy gry jest mierzone prawdziwą szerokością pogrubionego słowa w przeglądarce (Segoe UI i Arial), a nie szacunkiem. Funkcja z fazy 2 S-74 i S-75 nie jest do tego potrzebna.
 - Polecenie ma najwyżej dwa zdania, bez skrótów z kropką. Zdanie głośnika nie ma cyfr ani znaków `< > = … →`, a kończy się kropką lub pytajnikiem.
+- Zdania głośnika do labiryntu liczbowego mają też wariant bez „et ainsi de suite” („i tak dalej”), które może brzmieć sztucznie na głos, np. „Compte de deux en deux, du départ à l’arrivée.” („Licz co dwa, od startu do mety”).
 - Podgląd pokazuje przy każdym tekście znaczenie po polsku. Skrypt musi przechodzić typy, bo `astro check` obejmuje `context/`.
 
 #### 2. Zasady języka
@@ -193,13 +206,13 @@ Pełny szkic poleceń, napisów na kartce i zdań głośnika, z pomiarem i podgl
 - Nazwy poziomów zgadzają się z „niveau”: facile, moyen, difficile.
 - Dziecko to „l’enfant”, bez słów z rodzajem dziecka.
 - Słownictwo do potwierdzenia: fiche (karta), quadrillage (kratka), case (pole), ligne, colonne, bloc, départ, arrivée, aiguille (wskazówka), écran, fichier, imprimer, „8 Mo” (8 MB).
-- Pory dnia według odpowiedzi na pytanie 4.
+- Nazwy kart, słowo startu i pory dnia według rozstrzygnięć 2–4 z „Otwartych pytań”.
 
 #### 3. Wybór
 
 **File**: `context/changes/french-version/decisions.md`
 
-**Intent**: Użytkowniczka wybiera nazwy kart i warianty, a osoba znająca francuski, jeśli już jest, sprawdza te teksty przed zbudowaniem miniatur.
+**Intent**: Nazwy kart, słowo startu i pory dnia są już wybrane. Użytkowniczka wybiera warianty najciaśniejszych poleceń, a osoba znająca francuski, jeśli już jest, sprawdza te teksty przed zbudowaniem miniatur.
 
 **Contract**: Tabela: klucz, wybrany tekst, znaczenie po polsku, zapas, kto przyjął (rola, bez imienia, bo repo jest publiczne) i kiedy. Bez osoby sprawdzającej teksty dostają status „do sprawdzenia”. Następne fazy mogą wtedy ruszyć, z ryzykiem ponownego budowania miniatur.
 
@@ -260,7 +273,6 @@ Trzy małe zmiany, które przygotowują miejsce na francuski. Nowego języka jes
 - Słowa sześcioliterowe dostają 89–93% dzisiejszej czcionki. Dotyczy to też „Inicio” i „Início”, które maleją o ok. 5 punktów procentowych. To jedyna zmiana w innych językach. Miniatura Kodowania zawsze ma kółko (`scripts/build-thumbnails.mjs:1063-1067`), więc po hiszpańsku i portugalsku buduje się od nowa.
 - Próg w teście schodzi z 90% na 85%. Słowo siedmioliterowe dalej go nie przechodzi.
 - Test ma stałą z prawdziwą szerokością „Départ” z fazy 1 i sprawdza, że słowo mieści się we wnętrzu kółka.
-- Jeśli użytkowniczka wybierze „Début”, ten punkt odpada.
 
 ### Success Criteria:
 
@@ -452,7 +464,8 @@ Człowiek, który zna francuski z Francji, czyta wszystkie teksty w arkuszu i na
 
 - Czy pory dnia przy 1:00–3:59, 19:00–20:59 i 23:00 brzmią naturalnie dla sześciolatka?
 - Czy „Départ” i „Arrivée” są jasne w labiryncie i w Kodowaniu?
-- Czy nazwy kart są zrozumiałe dla rodzica, zwłaszcza „Dessin fléché”, „Déplacements codés” i „Graphisme”?
+- Czy nazwy kart są zrozumiałe dla rodzica, zwłaszcza „Déplacements codés” i „Graphisme et frises”? Czy lepiej „Dessin fléché” czy „Dessin codé”, „Nonogramme” czy „Logimage”?
+- Czy „et ainsi de suite” brzmi naturalnie, gdy dziecko słyszy je z głośnika?
 - Czy „7:30” na zegarze cyfrowym jest do przyjęcia, skoro pisze się „7 h 30”?
 - Jak dziecko w szkole zapisuje mnożenie i dzielenie?
 - Czy „Avec” przed kształtami sudoku jest zrozumiałe bez dwukropka?
