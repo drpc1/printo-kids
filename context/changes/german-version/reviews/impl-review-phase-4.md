@@ -13,7 +13,7 @@ Zmiany przed commitem, przeciw a4392d09. Przegląd bez subagentów, przez autora
 
 Sprawdzone:
 
-- `npm test`: 3163 zielone, 0 błędów, 1 pominięty (pominięty w kodzie). `npx astro check`: 0 błędów. `npm run lint`: 0 błędów, 1 ostrzeżenie w starym pliku archiwum.
+- `npm test` (po scaleniu `main`): 3171 zielonych, 0 błędów, 1 pominięty (pominięty w kodzie). `npx astro check`: 0 błędów. `npm run lint`: 0 błędów, 1 ostrzeżenie w starym pliku archiwum.
 - Smoke na `npm run preview`: zielony, razem z `/de/` i 16 stronami kart.
 - E2e zmienionych plików na czterech projektach: 262 zielone, 0 błędów (reszta pominięta, bo dotyczy innego rozmiaru ekranu). Pełne e2e biegnie w CI.
 - Druk do PDF: 63 niemieckie arkusze, każdy na jednej stronie (`decisions.md`, „Próbny wydruk”).
