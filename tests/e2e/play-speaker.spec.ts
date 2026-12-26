@@ -214,7 +214,7 @@ const EN_SUDOKU: OtherCard = {
   path: "/en/sudoku",
   image: "Sudoku",
   view: "Sudoku on screen",
-  sentence: "Fill in the empty squares. No repeats in any row, column or block.",
+  sentence: "Fill in the empty squares. No repeats in any row, column or box.",
 };
 const SPEAKER_EN = "Read the instruction";
 

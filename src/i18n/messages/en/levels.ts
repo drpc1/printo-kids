@@ -39,7 +39,7 @@ export const levels = {
     other: "{count} empty squares out of {total}",
   },
 
-  "levels.nonogram.latwy": "markers next to the rows, large squares",
+  "levels.nonogram.latwy": "colour clues next to the rows, large squares",
   "levels.nonogram.sredni": "numbers next to the rows and columns",
   "levels.nonogram.trudny": "numbers, dense grid, richer picture",
 
@@ -63,10 +63,10 @@ export const levels = {
   "money.coin.many": "{values} coins",
   "money.note.one": "{values} note",
   "money.note.many": "{values} notes",
-  "money.level.latwy": "{pieces}, small piles, the number of pieces does not mislead",
-  "money.level.sredni": "{pieces}, the number of pieces sometimes misleads",
-  "money.level.trudnyCoinsAndNotes": "coins and notes up to {amount}, the number of pieces often misleads",
-  "money.level.trudnyNotes": "notes up to {amount}, the number of pieces often misleads",
+  "money.level.latwy": "{pieces}, small piles, more pieces never means less money",
+  "money.level.sredni": "{pieces}, more pieces sometimes means less money",
+  "money.level.trudnyCoinsAndNotes": "coins and notes up to {amount}, more pieces often means less money",
+  "money.level.trudnyNotes": "notes up to {amount}, more pieces often means less money",
 
   "currency.pln.name": "złoty",
   "currency.pln.heading": "Złoty",
@@ -122,12 +122,12 @@ export const levels = {
   "levels.liczby.poziom6": "counting in fives up to 200",
 
   "levels.niepasuje.latwy": "4 pictures, shape or size, everything else the same",
-  "levels.niepasuje.sredni": "5 pictures, also number and colour, one feature misleads",
-  "levels.niepasuje.trudny": "6 pictures, also kind of object, two features mislead",
+  "levels.niepasuje.sredni": "5 pictures, also number and colour, one difference is there to trick you",
+  "levels.niepasuje.trudny": "6 pictures, also kind of object, two differences are there to trick you",
 
-  "levels.szlaczki.poziom1": "dot to dot, simple patterns, 4 rows",
-  "levels.szlaczki.poziom2": "dot to dot, more patterns, 5 rows",
-  "levels.szlaczki.poziom3": "two repeats dot to dot, then on your own, 6 rows",
+  "levels.szlaczki.poziom1": "tracing the dots, simple patterns, 4 rows",
+  "levels.szlaczki.poziom2": "tracing the dots, more patterns, 5 rows",
+  "levels.szlaczki.poziom3": "two repeats to trace, then on your own, 6 rows",
   "levels.szlaczki.poziom4": "finish the pattern with a line on ruled lines, 7 rows",
 
   "levels.cienie.latwy": "4 pairs, different things",

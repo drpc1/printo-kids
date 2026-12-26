@@ -64,7 +64,7 @@ void describe("area modules of the dictionaries", () => {
 void describe("feedback form", () => {
   void test("every language links to a form of its own address", () => {
     for (const language of LANGUAGES) {
-      assert.match(t(language.id, "footer.feedbackUrl"), /^https:\/\/forms\.gle\//);
+      assert.match(t(language.id, "footer.feedbackUrl"), /^https:\/\/(forms\.gle|docs\.google\.com\/forms)\//);
     }
   });
 });

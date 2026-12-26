@@ -14,13 +14,13 @@ export const catalog = {
   "skill.liczby": "Numbers",
   "skill.logika": "Logic",
   "skill.rysowanie": "Drawing",
-  "skill.spostrzegawczosc": "Observation",
+  "skill.spostrzegawczosc": "Spotting details",
 
   "card.cienie.title": "Shadows",
   "card.dyktando.title": "Graphic dictation",
   "card.kodowanie.title": "Coding",
   "card.krzyzowka.title": "Maths crossword",
-  "card.pieniadze.title": "Who has more",
+  "card.pieniadze.title": "Which has more",
   "card.niepasuje.title": "Odd one out",
   "card.labirynt.title": "Maze",
   "card.liczby.title": "Number maze",
@@ -30,6 +30,6 @@ export const catalog = {
   "card.kopiuj.title": "Copy the picture",
   "card.sudoku.title": "Sudoku",
   "card.symetria.title": "Symmetry",
-  "card.szlaczki.title": "Pencil patterns",
+  "card.szlaczki.title": "Pre-writing patterns",
   "card.zegar.title": "Clock",
 } satisfies Translation<typeof source>;

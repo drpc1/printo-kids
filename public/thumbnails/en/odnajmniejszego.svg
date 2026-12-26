@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 297" width="210" height="297">
 <rect width="210" height="297" fill="#fff"/>
 <rect x="0.25" y="0.25" width="209.5" height="296.5" fill="none" stroke="#d4d4d8" stroke-width="0.5"/>
-<text x="105" y="15.59" fill="#000" font-family="ui-sans-serif, system-ui, sans-serif" font-size="6.5" text-anchor="middle">Number them from the smallest. Use digits or dots.</text>
+<text x="105" y="15.59" fill="#000" font-family="ui-sans-serif, system-ui, sans-serif" font-size="6.5" text-anchor="middle">Number them from the smallest. Use numbers or dots.</text>
 <path d="M41.667 39.563 C45.299 46.102 53.292 52.641 53.292 59.18 C53.292 64.992 48.206 68.625 41.667 68.625 C35.128 68.625 30.042 64.992 30.042 59.18 C30.042 52.641 38.034 46.102 41.667 39.563 Z" fill="#fff" stroke="#000" stroke-width="1" stroke-linejoin="round"/>
 <rect x="26.667" y="73.125" width="30" height="13" rx="1" fill="#fff" stroke="#000" stroke-width="0.5"/>
 <path d="M105 29 C109.953 37.916 120.85 46.831 120.85 55.747 C120.85 63.672 113.916 68.625 105 68.625 C96.084 68.625 89.15 63.672 89.15 55.747 C89.15 46.831 100.047 37.916 105 29 Z" fill="#fff" stroke="#000" stroke-width="1" stroke-linejoin="round"/>
