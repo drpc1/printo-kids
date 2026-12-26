@@ -43,12 +43,11 @@ export function SpeechBand({ layout, characterSrc }: { layout: SpeechBandLayout;
         <text
           key={line.text}
           x={text.x}
-          y={line.y}
+          y={line.y + line.size * SPEECH_BAND.baselineShift}
           fill="var(--foreground)"
           fontFamily="ui-sans-serif, system-ui, sans-serif"
           fontSize={line.size}
           textAnchor="middle"
-          dominantBaseline="middle"
         >
           {line.text}
         </text>
