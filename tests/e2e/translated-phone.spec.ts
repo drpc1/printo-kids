@@ -42,6 +42,7 @@ const GAMES: readonly Game[] = [
   { card: "sekwencje", sentence: "sheet.sekwencje.instruction" },
   { card: "cienie", sentence: "sheet.cienie.instruction" },
   { card: "zegar", settings: { mode: "odczytaj" }, sentence: "sheet.zegar.odczytaj.instruction" },
+  { card: "zegar", settings: { mode: "odczytaj", h24: true }, sentence: "sheet.zegar.odczytaj.instruction" },
   { card: "zegar", settings: { mode: "polacz" }, sentence: "sheet.zegar.polacz.instruction" },
   { card: "krzyzowka", sentence: "sheet.krzyzowka.instruction" },
   { card: "kodowanie", settings: { mode: "zapisz" }, sentence: "sheet.kodowanie.zapisz.instruction" },
@@ -147,7 +148,10 @@ for (const language of TRANSLATIONS) {
   const voice = PAGE_VOICE[id];
 
   for (const game of GAMES) {
-    const label = [`/${id}${pathOf(game.card)}`, ...Object.values(game.settings ?? {})].join(" ");
+    const settings = Object.entries(game.settings ?? {}).map(([field, value]) =>
+      value === true ? field : String(value),
+    );
+    const label = [`/${id}${pathOf(game.card)}`, ...settings].join(" ");
 
     test(`${label}: the game view is in ${name} and the speaker reads its ${name} sentence`, async ({ page }) => {
       const view = await openGame(page, language, game, [LOCAL_POLISH, LOCAL_ENGLISH, voice]);

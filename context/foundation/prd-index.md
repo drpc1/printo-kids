@@ -17,7 +17,7 @@ PrintoKids generuje dla rodzica przedszkolaka nową, rozwiązywalną kartę na w
 - Na każdej karcie poza labiryntem postać stoi przy poleceniu i „mówi” je w dymku (US-21).
 - Ustawienia karty zapisują się w profilu same, tylko z paska tej karty. Ulubioną postać zmienia się tylko jawnie (US-08).
 - Gra na ekranie niczego nie zapisuje i nie ma tekstu do czytania (US-43, „Karty na ekranie”).
-- Polecenie gry na ekranie czyta głośnik obok strzałki wyjścia, tylko po stuknięciu i głosem przeglądarki w języku polecenia, czyli języku strony; bez głosu tego języka przycisku nie ma; przy głosie sieciowym przeglądarka wysyła swojej usłudze głosu samo zdanie polecenia (US-43, „Karty na ekranie”, NFR).
+- Polecenie gry na ekranie czyta głośnik obok strzałki wyjścia, tylko po stuknięciu i głosem przeglądarki w języku polecenia, czyli języku strony; bez głosu tego języka przycisku nie ma; przy głosie sieciowym przeglądarka wysyła swojej usłudze głosu samo zdanie polecenia (US-43, „Karty na ekranie”, NFR). „Zegar” (Odczytaj, „24 h”) ma drugi głośnik, który tak samo czyta słowo pory dnia (US-53).
 - Język strony wynika z adresu (`/pl/…`, `/en/…`); adres bez prefiksu to polski alias. Wybór języka zapisuje tylko przełącznik i zostaje na urządzeniu. Polski i angielski są na produkcji; język w przygotowaniu działa lokalnie i na stagingu, a na produkcji go nie ma (FR-065, BL „Wersje językowe”).
 
 ## Mapa: karta → gdzie szukać

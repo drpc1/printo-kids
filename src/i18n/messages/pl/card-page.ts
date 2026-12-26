@@ -28,6 +28,8 @@ export const cardPage = {
 
   // Accessible name of a bar button: "Poziom: 3".
   "bar.choiceName": "{label}: {value}",
+  // The visible name in front of the value on the same button: "Poziom:".
+  "bar.choiceLabel": "{label}:",
   "bar.level": "Poziom",
   "bar.chooseLevel": "Wybierz poziom",
   "bar.nonogramLevel": "Poziom nonogramu",

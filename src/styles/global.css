@@ -4,6 +4,8 @@
 @custom-variant dark (&:is(.dark *));
 /* The sudoku game view (src/components/SudokuPlay.tsx) puts the board beside the palette on a wide screen. */
 @custom-variant play-wide (@media (orientation: landscape) and (min-aspect-ratio: 5/4));
+/* The same layout on a computer or a tablet, with room for larger parts ("Zegar" Odczytaj). Wins over play-wide. */
+@custom-variant play-roomy (@media (orientation: landscape) and (min-aspect-ratio: 5/4) and (min-width: 1000px) and (min-height: 560px));
 
 :root {
   --background: oklch(0.9621 0.0074 80.721);

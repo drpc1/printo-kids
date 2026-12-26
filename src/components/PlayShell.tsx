@@ -7,6 +7,7 @@ import { LeaveDialog } from "@/components/PlayLeaveDialog";
 import { Praise } from "@/components/PlayPraise";
 import { PlaySpeakButton } from "@/components/PlaySpeakButton";
 import { useInstructionSpeech } from "@/hooks/useInstructionSpeech";
+import { PlaySpeechContext, type PlaySpeech } from "@/hooks/usePlaySpeech";
 import { DEFAULT_LANGUAGE, type LanguageId } from "@/i18n/languages";
 import { cn } from "@/lib/utils";
 
@@ -17,6 +18,18 @@ export const GAME_KEYS = new Set(["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDo
  * of this opening: an entry left marked by an earlier visit (a reload during a game) is not mistaken for this one.
  */
 const HISTORY_MARK = "playView";
+
+/** Extra classes of the shell's parts, merged after its own, for a view that lays them out in its own way. */
+export interface PlayShellClassNames {
+  view?: string;
+  /** The exit arrow and the speaker. */
+  corner?: string;
+  board?: string;
+  /** The place of the praise on the board: the whole of it by default. */
+  praise?: string;
+  /** The column of `controls` and `action`. */
+  controls?: string;
+}
 
 /**
  * The shell of a game view (PRD US-43..48, Business Logic "Karty na ekranie"): the full-screen dialog with the exit
@@ -47,6 +60,7 @@ export function PlayShell({
   board,
   boardAspect,
   controlsBeside = false,
+  layoutClassNames,
   controls,
   action,
   speech,
@@ -87,6 +101,8 @@ export function PlayShell({
    * SVG with a `viewBox` keeps its shape).
    */
   controlsBeside?: boolean;
+  /** Only for a view whose wide layout differs from both above ("Zegar" Odczytaj: one compact block). */
+  layoutClassNames?: PlayShellClassNames;
   /** The controls panel (palette, buttons) shown above `action`. */
   controls: ReactNode;
   /** The card's check button, shown until the card is solved. */
@@ -97,7 +113,8 @@ export function PlayShell({
    * `instructionSpeech`, so they never part. The button is there only while the browser has a voice of that language,
    * and reads nothing by itself. The reading also stops when the leave dialog
    * opens, on leaving, and when `key` (the card's key) or `text` changes, so a new card never goes on reading the old
-   * one; playing does not stop it. A card without `speech` has no button.
+   * one; playing does not stop it. A card without `speech` has no button. The board can read a word of its own in the
+   * same voice through `usePlaySpeech`.
    */
   speech?: { text: string; language: LanguageId; key: string };
 }) {
@@ -109,6 +126,20 @@ export function PlayShell({
   const onCloseRef = useRef(onClose);
   const voice = useInstructionSpeech(speech?.language ?? DEFAULT_LANGUAGE);
   const stopSpeaking = voice.stop;
+  const [spokenText, setSpokenText] = useState<string | null>(null);
+  const reading = voice.speaking ? spokenText : null;
+  const playSpeech: PlaySpeech = {
+    available: speech !== undefined && voice.available,
+    reading,
+    toggle: (text) => {
+      if (reading === text) {
+        voice.stop();
+        return;
+      }
+      setSpokenText(text);
+      voice.speak(text);
+    },
+  };
   const speechText = speech?.text;
   const speechKey = speech?.key;
 
@@ -220,6 +251,7 @@ export function PlayShell({
                 // the board and the screen's edge. The first one keeps the exit arrow clear of the board.
                 "play-wide:grid-cols-[minmax(48px,1fr)_minmax(0,calc((100dvh_-_12px)*var(--board-aspect)))_minmax(0,1fr)_auto_minmax(0,1fr)] play-wide:grid-rows-[minmax(0,1fr)]"
               : "play-wide:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] play-wide:grid-rows-[minmax(0,1fr)]",
+            layoutClassNames?.view,
           )}
         >
           <DialogPrimitive.Title className={cn("sr-only")}>{title}</DialogPrimitive.Title>
@@ -227,18 +259,15 @@ export function PlayShell({
             className={cn(
               "flex items-center gap-4 self-start justify-self-start",
               "play-wide:absolute play-wide:flex-col play-wide:items-start play-wide:top-[max(6px,env(safe-area-inset-top))] play-wide:left-[max(6px,env(safe-area-inset-left))]",
+              layoutClassNames?.corner,
             )}
           >
             <PlayExitButton onExit={handleExit} />
             {speech !== undefined && voice.available ? (
               <PlaySpeakButton
-                speaking={voice.speaking}
+                speaking={reading === speech.text}
                 onToggle={() => {
-                  if (voice.speaking) {
-                    voice.stop();
-                  } else {
-                    voice.speak(speech.text);
-                  }
+                  playSpeech.toggle(speech.text);
                 }}
               />
             ) : null}
@@ -250,10 +279,11 @@ export function PlayShell({
               controlsBeside
                 ? "play-wide:col-start-2 play-wide:row-start-1 play-wide:h-full"
                 : "play-wide:aspect-(--board-aspect) play-wide:col-start-2 play-wide:h-full",
+              layoutClassNames?.board,
             )}
           >
-            {board}
-            {praise ? <Praise characterSrc={characterSrc} /> : null}
+            <PlaySpeechContext value={playSpeech}>{board}</PlaySpeechContext>
+            {praise ? <Praise characterSrc={characterSrc} className={layoutClassNames?.praise} /> : null}
           </div>
           {/* `useWideBoardAspect` (the "Kodowanie" game) finds this column as the parent of `controls` and the view as
               the column's parent: keep `controls` a direct child here and this column a direct child of the view. */}
@@ -261,6 +291,7 @@ export function PlayShell({
             className={cn(
               "play-wide:max-w-full play-wide:self-center play-wide:justify-self-center flex flex-col items-center justify-center gap-3",
               controlsBeside ? "play-wide:col-start-4 play-wide:row-start-1" : "play-wide:col-start-3",
+              layoutClassNames?.controls,
             )}
           >
             {controls}

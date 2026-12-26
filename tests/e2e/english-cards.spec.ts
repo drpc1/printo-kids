@@ -14,9 +14,13 @@ import { foreignWords, langOf, literal, TRANSLATIONS, type TranslatedLanguage } 
 /** A bar button that opens a list: "Level: 3", "Category: All". */
 const LIST_BUTTON = /^[^:]+: \S/;
 
-/** The bar button that opens the list called `name`: "Level: 3", "Size: 4×4". */
-function barButton(name: string): RegExp {
-  return new RegExp(`^${literal(name)}: \\S`);
+/**
+ * The bar button that opens the list called `name`: "Level: 3", "Size: 4×4". The sign between the name and the value is
+ * the language's own; Playwright reads a no-break space in an accessible name as an ordinary one.
+ */
+function barButton(language: LanguageId, name: string): RegExp {
+  const start = t(language, "bar.choiceName", { label: name, value: "" }).replaceAll("\u00a0", " ");
+  return new RegExp(`^${literal(start)}\\S`);
 }
 
 /** Every text the page shows or says: visible text, the drawn words of the sheets and the accessible names. */
@@ -87,13 +91,13 @@ for (const language of TRANSLATIONS) {
       const list = page.getByRole("dialog");
       // A 4×4 sudoku has one level and no level button: the levels come with a larger board.
       if (id === "sudoku") {
-        await page.getByRole("button", { name: barButton(text("bar.size")) }).click();
+        await page.getByRole("button", { name: barButton(language.id, text("bar.size")) }).click();
         await list.locator("button[aria-pressed='false']").last().click();
         await expect(list).toHaveCount(0);
         await expectSheet(page, language.id, id);
       }
 
-      const level = page.getByRole("button", { name: barButton(text("bar.level")) });
+      const level = page.getByRole("button", { name: barButton(language.id, text("bar.level")) });
       const before = await level.getAttribute("aria-label");
       await level.click();
       await expect(list).toBeVisible();

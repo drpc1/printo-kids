@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Makieta 2: Zegar Odczytaj po próbie na telefonie (S-78)</title>
+<!--
+  Druga makieta po uwagach z próby 2026-12-26. Klikalna, jeden plik bez zależności.
+  Parametry: level = 1..5, h24 = 0 | 1, state = start | typing | wrong | praise. Domyślnie poziom 5 z „24 h”.
+-->
+<style>
+  :root {
+    --background: oklch(0.9621 0.0074 80.721);
+    --foreground: oklch(0.329 0.0147 71.555);
+    --card: oklch(1 0 0);
+    --primary: oklch(0.5284 0.0483 135.7039);
+    --primary-foreground: oklch(0.9621 0.0074 80.721);
+    --muted: oklch(0.9195 0.0128 86.8324);
+    --muted-foreground: oklch(0.4563 0.0149 75.2202);
+    --destructive: oklch(0.5143 0.1132 25.9362);
+    --border: oklch(0.8436 0.0177 84.5903);
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--background); color: var(--foreground); font-family: ui-sans-serif, system-ui, sans-serif; }
+  button { font: inherit; color: inherit; -webkit-tap-highlight-color: transparent; }
+
+
+  .game { position: fixed; inset: 0; display: grid; gap: 8px; padding: 6px; background: var(--background); touch-action: manipulation; user-select: none; outline: none;
+    grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto minmax(0, 1fr) auto auto auto;
+    grid-template-areas: "corner" "strip" "clock" "answer" "keys" "check"; justify-items: center; }
+  .corner { grid-area: corner; display: flex; gap: 16px; justify-self: start; }
+  .corner button { width: 44px; height: 44px; border: 0; background: none; display: flex; align-items: center; justify-content: center; padding: 0; cursor: pointer; }
+  .corner button:first-child { color: var(--muted-foreground); }
+  .corner svg { width: 34px; height: 34px; }
+  .strip { grid-area: strip; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; width: min(100%, 480px); }
+  .mini { border: 3px solid transparent; border-radius: 14px; background: none; padding: 3px 0 2px; height: 66px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; cursor: pointer; min-width: 0; }
+  .mini svg { width: 40px; height: 40px; flex: none; }
+  .mini span { font-size: 12.5px; font-weight: 700; color: var(--primary); line-height: 14px; white-space: nowrap; }
+  .mini .gap { color: var(--border); }
+  .mini.now { border-color: var(--primary); background: var(--card); }
+  .mini.wrong { border-color: var(--destructive); }
+  .mini.wrong.now { box-shadow: 0 0 0 3px var(--primary); }
+  /* Strzałki stoją przy dole tarczy, gdzie koło zostawia wolne miejsce. */
+  .clock { grid-area: clock; container-type: size; width: 100%; min-height: 0; display: flex; align-items: center; justify-content: center; }
+  .face { position: relative; width: min(100cqw - 24px, 100cqh - 8px, 460px); aspect-ratio: 1; }
+  .dial { width: 100%; height: 100%; display: block; }
+  .turn { position: absolute; bottom: 0; width: clamp(44px, 16.4%, 56px); aspect-ratio: 1; border-radius: 99px; border: 3px solid var(--border); background: var(--card); padding: 0; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+  .turn svg { width: 60%; height: 60%; }
+  /* W pionie strzałki idą do brzegów ekranu (najwyżej 56 px od tarczy) i trochę niżej, żeby były wyraźnie osobno. */
+  .turn { bottom: -8px; }
+  .turn.l { left: max(-56px, (100% - 100cqw) / 2); } .turn.r { right: max(-56px, (100% - 100cqw) / 2); }
+  .turn:disabled { opacity: .35; cursor: default; }
+  .answerbox { grid-area: answer; display: flex; flex-direction: column; align-items: center; }
+  .word { display: flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px; border: 0; background: none; font-size: 24px; line-height: 1.1; cursor: pointer; border-radius: 99px; }
+  .word svg { width: 24px; height: 24px; }
+  .word.on { background: var(--muted); color: var(--primary); }
+  .answer { position: relative; display: flex; align-items: center; justify-content: center; gap: 10px; padding: 10px; }
+  .answer.wrong::after { content: ""; position: absolute; inset: 0; border: 4px solid var(--destructive); border-radius: 18px; pointer-events: none; }
+  .field { border: 2.5px solid var(--foreground); border-radius: 10px; background: var(--card); color: var(--primary); font-weight: 600; display: flex; align-items: center; justify-content: center; padding: 0; cursor: pointer; line-height: 1; width: 92px; height: 66px; font-size: 42px; }
+  .field.on { box-shadow: 0 0 0 4px var(--primary); border-color: var(--primary); }
+  .field.replace { background: color-mix(in oklch, var(--primary) 15%, var(--card)); }
+  .caret { width: 3px; height: 58%; background: var(--primary); margin-left: 3px; animation: caret 1s step-end infinite; }
+  .still .caret { animation: none; }
+  @keyframes caret { 0%, 50% { opacity: 1 } 50.01%, 100% { opacity: 0 } }
+  .colon { font-weight: 700; line-height: 1; font-size: 40px; }
+  .keypad { grid-area: keys; display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; width: min(calc(100vw - 12px), 400px); }
+  .key { height: 56px; border: 3px solid var(--border); border-radius: 16px; background: var(--card); font-size: 26px; font-weight: 700; padding: 0; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+  .key svg { width: 32px; height: 32px; }
+  .key:disabled { opacity: .35; cursor: default; }
+  .key:enabled:active { transform: scale(.95); border-color: var(--primary); }
+  .round { grid-area: check; width: 64px; height: 64px; border: 0; border-radius: 99px; background: var(--primary); color: var(--primary-foreground); display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 4px 12px rgb(45 38 31 / .08); }
+  .round svg { width: 50%; height: 50%; }
+  .round:disabled { opacity: .25; cursor: default; }
+  /* Szeroki ekran: jeden zwarty blok na środku. Po lewej tarcza na całą wysokość, po prawej wszystko, co się stuka. */
+  @media (orientation: landscape) and (min-aspect-ratio: 5/4) {
+    .game { --panel: clamp(320px, 45vw, 342px); --gap: clamp(8px, 2vw, 16px); --size: min(100dvh - 12px, 100vw - 12px - 44px - var(--panel) - 2 * var(--gap));
+      grid-template-columns: 44px var(--size) var(--panel); grid-template-rows: 66px auto auto; column-gap: var(--gap); row-gap: clamp(6px, 3vh, 16px);
+      grid-template-areas: "corner clock strip" "corner clock answer" "corner clock keys"; justify-content: center; align-content: center; }
+    .corner { flex-direction: column; justify-self: center; }
+    .clock { height: var(--size); align-self: center; }
+    .face { width: 100%; }
+    .turn { bottom: 0; } .turn.l { left: 0; } .turn.r { right: 0; }
+    .strip { width: 100%; align-self: start; }
+    .answerbox { justify-self: start; align-self: center; }
+    .word { min-height: 36px; font-size: 22px; }
+    .field { height: 60px; font-size: 38px; }
+    .answer { padding: 8px; }
+    .round { grid-area: answer; justify-self: end; align-self: end; margin-bottom: 6px; }
+    .keypad { width: 100%; align-self: end; }
+    .key { height: 52px; }
+  }
+  /* Komputer i tablet w poziomie: ten sam układ, większy. */
+  @media (orientation: landscape) and (min-aspect-ratio: 5/4) and (min-width: 1000px) and (min-height: 560px) {
+    .game { --panel: 440px; --gap: 32px; --size: min(100dvh - 64px, 100vw - 12px - 44px - var(--panel) - 2 * var(--gap), 560px); grid-template-rows: 88px auto auto; row-gap: 28px; }
+    .mini { height: 88px; } .mini svg { width: 58px; height: 58px; } .mini span { font-size: 14px; }
+    .field { width: 116px; height: 78px; font-size: 50px; } .word { font-size: 26px; min-height: 44px; }
+    .key { height: 68px; font-size: 30px; } .round { width: 88px; height: 88px; margin-bottom: 5px; }
+  }
+  .praise { position: fixed; inset: 0; display: none; }
+</style>
+</head>
+<body>
+<script>
+"use strict";
+const params = new URLSearchParams(location.search);
+
+/* ================= Reguły gry (szkic src/lib/clock/read-play.ts) ================= */
+const HOURS = 0, MINUTES = 1;
+const SAMPLE = {
+  "1-0": [[7,0],[3,0],[10,0],[1,0],[12,0],[5,0]],
+  "1-1": [[8,0],[15,0],[20,0],[2,0],[10,0],[23,0]],
+  "2-0": [[7,30],[3,0],[10,30],[1,30],[12,0],[5,30]],
+  "2-1": [[8,30],[15,0],[20,30],[2,30],[10,0],[23,30]],
+  "3-0": [[7,15],[3,45],[10,30],[1,15],[12,0],[5,45]],
+  "3-1": [[8,15],[15,45],[20,30],[2,15],[10,0],[23,45]],
+  "4-0": [[7,35],[3,5],[10,50],[1,20],[12,40],[5,15]],
+  "4-1": [[8,35],[15,5],[20,50],[2,20],[10,40],[23,15]],
+  "5-0": [[7,38],[2,9],[10,52],[12,27],[4,5],[8,43]],
+  "5-1": [[19,38],[7,9],[14,52],[1,27],[10,5],[20,43]],
+};
+const LEVEL_MINUTES = { 1: m => m === 0, 2: m => m % 30 === 0, 3: m => m % 15 === 0, 4: m => m % 5 === 0, 5: () => true };
+const FRESH = { 1: () => true, 2: m => m === 30, 3: m => m % 30 === 15, 4: m => m % 15 !== 0, 5: m => m % 5 !== 0 };
+const HOURS24 = [1, 2, 3, 6, 7, 8, 9, 10, 13, 14, 15, 16, 19, 20, 23];
+
+function randomTimes(level, h24) {
+  const hours = h24 ? HOURS24 : Array.from({ length: 12 }, (_, i) => i + 1);
+  const all = Array.from({ length: 60 }, (_, m) => m).filter(LEVEL_MINUTES[level]);
+  const fresh = all.filter(FRESH[level]);
+  const pick = list => list[Math.floor(Math.random() * list.length)];
+  const keys = new Set(), times = [];
+  while (times.length < 6) {
+    const time = [pick(hours), pick(times.length < 3 ? fresh : all)];
+    if (keys.has(time.join())) continue;
+    keys.add(time.join()); times.push(time);
+  }
+  return times.sort(() => Math.random() - .5);
+}
+const partOfDay = h => (h >= 5 && h <= 11 ? "rano" : h >= 12 && h <= 17 ? "po południu" : h >= 18 && h <= 21 ? "wieczorem" : "w nocy");
+
+/** Cyfry pola po dopisaniu cyfry; null, gdy taka godzina ani minuta nie istnieje (klawisz jest wtedy nieaktywny). */
+function typed(part, text, digit, replace, h24) {
+  const next = replace || (part === HOURS && text === "0") ? digit : text + digit;
+  const max = part === MINUTES ? 59 : h24 ? 23 : 12;
+  return next.length > 2 || Number(next) > max || (next === text && !replace) ? null : next;
+}
+/** Koniec wpisu: samotna cyfra minut dostaje zero z przodu (5 → 05, 0 → 00). */
+const padded = (part, text) => (part === MINUTES && text.length === 1 ? "0" + text : text);
+
+function newGame(times, h24) {
+  return { times, h24, entries: times.map(() => ["", ""]), clock: 0, part: HOURS, replace: false, dirty: true, solved: false, wrong: [] };
+}
+function endEntry(s) {
+  if (s.part === null) return s;
+  const entries = s.entries.map((e, i) => (i === s.clock ? e.map((t, p) => (p === s.part ? padded(p, t) : t)) : e));
+  return { ...s, entries, part: null, replace: false };
+}
+function select(s, clock, part) {
+  if (s.solved) return s;
+  if (s.clock === clock && s.part === part) return endEntry(s);
+  const ended = endEntry(s);
+  return { ...ended, clock, part, replace: ended.entries[clock][part] !== "" };
+}
+function write(s, text) {
+  const entries = s.entries.map((e, i) => (i === s.clock ? e.map((t, p) => (p === s.part ? text : t)) : e));
+  return { ...s, entries, replace: false, dirty: true, wrong: s.wrong.filter(i => i !== s.clock) };
+}
+function digit(s, d) {
+  if (s.solved || s.part === null) return s;
+  const next = typed(s.part, s.entries[s.clock][s.part], d, s.replace, s.h24);
+  if (next === null) return s;
+  // Ta sama cyfra wpisana na nowo niczego nie zmienia: ✓ i bordowa ramka zostają, jak były.
+  const after = next === s.entries[s.clock][s.part] ? { ...s, replace: false } : write(s, next);
+  // Godzina jest pełna, gdy żadna cyfra już się po niej nie zmieści: wtedy od razu minuty.
+  const full = s.part === HOURS && "0123456789".split("").every(d2 => typed(HOURS, next, d2, false, s.h24) === null);
+  return full ? select(after, s.clock, MINUTES) : after;
+}
+function erase(s) {
+  if (s.solved || s.part === null) return s;
+  // Cofnięcie w pustych minutach wraca do godziny.
+  if (s.entries[s.clock][s.part] === "") return s.part === MINUTES ? { ...select(s, s.clock, HOURS), replace: false } : s;
+  return write(s, s.entries[s.clock][s.part].slice(0, -1));
+}
+/** „Gotowe”: godzina → minuty tej tarczy → następna tarcza (zła albo z pustym polem) → bez zaznaczenia. */
+function done(s) {
+  if (s.solved || s.part === null) return s;
+  if (s.part === HOURS) return select(s, s.clock, MINUTES);
+  const ended = endEntry(s);
+  for (let step = 1; step <= 6; step += 1) {
+    const i = (s.clock + step) % 6;
+    const gap = ended.entries[i].indexOf("");
+    if (ended.wrong.includes(i)) return select(ended, i, HOURS);
+    if (gap !== -1) return select(ended, i, gap);
+  }
+  return ended;
+}
+const canCheck = s => !s.solved && s.dirty && s.entries.every(e => e.every(t => t !== ""));
+function check(s) {
+  if (!canCheck(s)) return s;
+  const ended = endEntry(s);
+  const wrong = ended.times.flatMap(([h, m], i) => (Number(ended.entries[i][0]) === h && Number(ended.entries[i][1]) === m ? [] : [i]));
+  if (wrong.length === 0) return { ...ended, solved: true, dirty: false, wrong };
+  return { ...select(ended, wrong[0], HOURS), dirty: false, wrong };
+}
+
+/* ================= Rysunek tarczy (drawDial, CLOCK_SHEET) ================= */
+function dialSvg([h, m], minuteTicks, small) {
+  const R = 30, parts = [];
+  const at = (d, deg) => [d * Math.sin(deg * Math.PI / 180), -d * Math.cos(deg * Math.PI / 180)];
+  const line = (from, to, deg, w, round) => { const [x1, y1] = at(from, deg), [x2, y2] = at(to, deg);
+    parts.push(`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="var(--foreground)" stroke-width="${w}"${round ? ' stroke-linecap="round"' : ""}/>`); };
+  parts.push(`<circle r="${R}" fill="var(--card)" stroke="var(--foreground)" stroke-width="${small ? 2.2 : .9}"/>`);
+  if (minuteTicks && !small) for (let i = 0; i < 60; i += 1) if (i % 5) line(R * .94, R * .985, i * 6, .25);
+  for (let i = 0; i < 12; i += 1) { const major = i % 3 === 0; if (!small || major) line(R * (major ? .83 : .88), R * .985, i * 30, small ? 2.4 : major ? 1.1 : .55); }
+  line(0, R * .5, 30 * (h % 12) + .5 * m, small ? 5 : 2.55, true);
+  line(0, R * (small ? .78 : .9), 6 * m, small ? 2.6 : 1.05, true);
+  if (!small) for (let i = 0; i < 12; i += 1) { const [x, y] = at(R * .72, i * 30);
+    parts.push(`<text x="${x}" y="${y + 6 * .36}" font-size="6" font-weight="bold" text-anchor="middle" fill="var(--foreground)" stroke="var(--card)" stroke-width="1.68" stroke-linejoin="round" paint-order="stroke">${i || 12}</text>`); }
+  parts.push(`<circle r="${small ? 2.6 : 1.8}" fill="var(--foreground)"/>`);
+  return `<svg class="${small ? "small-dial" : "dial"}" viewBox="-31.5 -31.5 63 63" aria-hidden="true">${parts.join("")}</svg>`;
+}
+
+const icon = (paths, width = 2) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${width}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths}</svg>`;
+const ICONS = {
+  back: icon('<path d="m12 19-7-7 7-7"/><path d="M19 12H5"/>'),
+  speaker: icon('<path d="M11 4.7a.7.7 0 0 0-1.2-.5L6.4 7.6A1.4 1.4 0 0 1 5.4 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.4a1.4 1.4 0 0 1 1 .4l3.4 3.4a.7.7 0 0 0 1.2-.5z"/><path d="M16 9a5 5 0 0 1 0 6"/><path d="M19.4 18.4a9 9 0 0 0 0-12.8"/>', 2.5),
+  erase: icon('<path d="M10 5a2 2 0 0 0-1.3.5l-5.6 5.8a1 1 0 0 0 0 1.4l5.6 5.8A2 2 0 0 0 10 19h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2z"/><path d="m12 9 6 6"/><path d="m18 9-6 6"/>'),
+  done: icon('<path d="M20 4v7a4 4 0 0 1-4 4H4"/><path d="m9 10-5 5 5 5"/>'),
+  check: icon('<path d="M20 6 9 17l-5-5"/>'),
+  left: icon('<path d="m15 18-6-6 6-6"/>', 2.5),
+  right: icon('<path d="m9 18 6-6-6-6"/>', 2.5),
+  next: icon('<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>'),
+  loupe: icon('<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="M8 11h6"/>'),
+};
+
+
+/* ================= Widok gry ================= */
+const level = Number(params.get("level") ?? 5), h24 = params.get("h24") !== "0", state = params.get("state") ?? "start";
+if (params.has("still")) document.documentElement.classList.add("still");
+let s = newGame(SAMPLE[level + "-" + (h24 ? 1 : 0)], h24), reading = false;
+const right = i => [String(s.times[i][0]), String(s.times[i][1]).padStart(2, "0")];
+const fill = count => { s = { ...s, entries: s.entries.map((e, i) => (i < count ? right(i) : e)) }; };
+if (state === "typing") { fill(2); s = select({ ...s, part: null }, 2, HOURS); for (const d of right(2)[0]) s = digit(s, d); s = digit(s, right(2)[1][0]); }
+if (state === "wrong") { fill(6); const e = s.entries.map(x => [...x]); e[1] = ["8", "45"]; e[4][0] = "11"; s = check({ ...s, entries: e, part: null }); }
+if (state === "praise") { fill(6); s = check({ ...s, part: null }); }
+const go = step => { const to = s.clock + step; if (to >= 0 && to < 6) s = select(s, to, HOURS); };
+function say(text) {
+  if (!("speechSynthesis" in window)) return;
+  const was = reading; speechSynthesis.cancel(); reading = false;
+  if (!was) { const u = new SpeechSynthesisUtterance(text); u.lang = "pl"; u.onend = u.onerror = () => { reading = false; draw(); }; reading = true; speechSynthesis.speak(u); }
+}
+const field = part => { const on = s.part === part, text = s.entries[s.clock][part];
+  return `<button class="field${on ? " on" : ""}${on && s.replace ? " replace" : ""}" data-field="${part}">${text}${on && !s.replace ? '<span class="caret"></span>' : ""}</button>`; };
+function draw() {
+  const text = s.part === null ? "" : s.entries[s.clock][s.part], off = s.solved || s.part === null;
+  const word = partOfDay(s.times[s.clock][0]);
+  document.body.innerHTML = `<div class="game">
+  <div class="corner"><button aria-label="Wyjdź">${ICONS.back}</button><button data-say="Która godzina? Wpisz pod zegarem." aria-label="Przeczytaj polecenie">${ICONS.speaker}</button></div>
+  <div class="strip">${s.times.map((time, i) => { const [h, m] = s.entries[i], has = h !== "" || m !== "";
+    return `<button class="mini${i === s.clock ? " now" : ""}${s.wrong.includes(i) ? " wrong" : ""}" data-mini="${i}">${dialSvg(time, false, true)}<span class="${has ? "" : "gap"}">${has ? (h || "–") + ":" + (m || "––") : "– : –"}</span></button>`; }).join("")}</div>
+  <div class="clock"><div class="face">${dialSvg(s.times[s.clock], level >= 4)}
+    <button class="turn l" data-turn="-1" aria-label="Poprzednia tarcza" ${s.solved || s.clock === 0 ? "disabled" : ""}>${ICONS.left}</button>
+    <button class="turn r" data-turn="1" aria-label="Następna tarcza" ${s.solved || s.clock === 5 ? "disabled" : ""}>${ICONS.right}</button></div></div>
+  <div class="answerbox">${h24 ? `<button class="word${reading ? " on" : ""}" data-say="${word}" aria-label="Przeczytaj: ${word}">${word}${ICONS.speaker}</button>` : ""}
+    <div class="answer${s.wrong.includes(s.clock) ? " wrong" : ""}">${field(HOURS)}<span class="colon">:</span>${field(MINUTES)}</div></div>
+  <div class="keypad">${["1","2","3","4","5","erase","6","7","8","9","0","done"].map(k => {
+    const disabled = off || (k === "erase" ? text === "" && s.part === HOURS : k === "done" ? false : typed(s.part, text, k, s.replace, h24) === null);
+    return `<button class="key" data-key="${k}" ${disabled ? "disabled" : ""}>${k === "erase" ? ICONS.erase : k === "done" ? ICONS.next : k}</button>`; }).join("")}</div>
+  ${s.solved ? `<button class="round" data-next>${ICONS.next}</button>` : `<button class="round" data-check ${canCheck(s) ? "" : "disabled"}>${ICONS.check}</button>`}</div>`;
+}
+document.addEventListener("click", event => {
+  const b = event.target.closest("button"); if (!b) return; const d = b.dataset;
+  if (d.say) say(d.say); else if (d.mini) s = Number(d.mini) === s.clock && s.part !== null ? s : select(s, Number(d.mini), HOURS);
+  else if (d.turn) go(Number(d.turn)); else if (d.field) s = select(s, s.clock, Number(d.field));
+  else if (d.key) s = d.key === "erase" ? erase(s) : d.key === "done" ? done(s) : digit(s, d.key);
+  else if ("check" in d) s = check(s); else if ("next" in d) s = newGame(randomTimes(level, h24), h24);
+  draw();
+});
+document.addEventListener("keydown", e => { if (/^[0-9]$/.test(e.key)) s = digit(s, e.key); else if (e.key === "Backspace") s = erase(s); else if (e.key === "Enter") s = s.part === null ? check(s) : done(s); else return; e.preventDefault(); draw(); });
+draw();
+</script>
+</body>
+</html>

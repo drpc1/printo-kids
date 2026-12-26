@@ -1,5 +1,5 @@
 import type { PointerEvent, ReactNode } from "react";
-import { CornerDownLeft, Delete } from "lucide-react";
+import { ArrowRight, CornerDownLeft, Delete } from "lucide-react";
 import { useLanguage } from "@/hooks/useLanguage";
 import { t } from "@/i18n/t";
 import { cn } from "@/lib/utils";
@@ -30,7 +30,8 @@ const WIDE_ORDER: Record<Key, string> = {
 
 /**
  * The digit keypad of a game view (PRD US-52, glossary "Klawiatura cyfr"): the view's own keyboard, not the system's.
- * Digits 0–9, the backspace and "gotowe", with no words; always on screen, and with no selected field every key is
+ * Digits 0–9, the backspace and "gotowe" (↵, it ends the entry) or, where it leads to the next field, "dalej" (→), with
+ * no words; always on screen, and with no selected field every key is
  * faint and off. It knows no card: the card's view turns the keys into changes of its state (the rules of a digit live
  * in `src/lib/play/digit-entry.ts`).
  *
@@ -41,6 +42,9 @@ export function DigitKeypad({
   disabled,
   digitDisabled,
   eraseDisabled,
+  doneKey = "done",
+  doneDisabled = false,
+  wide = "grid",
   onDigit,
   onErase,
   onDone,
@@ -49,19 +53,30 @@ export function DigitKeypad({
   disabled: boolean;
   /** Whether this digit key is off: the field is full, or the digit cannot stand in it. */
   digitDisabled: (digit: string) => boolean;
-  /** The field is empty: the backspace is off. */
+  /** The backspace has nothing to do: it is off. */
   eraseDisabled: boolean;
+  /** What the last key shows and is called: "gotowe" (↵) or, in a card where it leads on, "dalej" (→). */
+  doneKey?: "done" | "next";
+  /** The last key is off although a field is selected. */
+  doneDisabled?: boolean;
+  /** Sideways: the 3 × 4 grid beside the board, or the two rows as upright, as wide as the parent. */
+  wide?: "grid" | "rows";
   onDigit: (digit: string) => void;
   onErase: () => void;
   onDone: () => void;
 }) {
   const language = useLanguage();
+  const DoneIcon = doneKey === "next" ? ArrowRight : CornerDownLeft;
 
   function button(key: Key): ReactNode {
     const isDigit = key !== "erase" && key !== "done";
-    const off = disabled || (isDigit && digitDisabled(key)) || (key === "erase" && eraseDisabled);
+    const off =
+      disabled ||
+      (isDigit && digitDisabled(key)) ||
+      (key === "erase" && eraseDisabled) ||
+      (key === "done" && doneDisabled);
     const label =
-      key === "erase" ? t(language, "play.keypad.erase") : key === "done" ? t(language, "play.keypad.done") : key;
+      key === "erase" ? t(language, "play.keypad.erase") : key === "done" ? t(language, `play.keypad.${doneKey}`) : key;
     return (
       <button
         key={key}
@@ -83,15 +98,16 @@ export function DigitKeypad({
         }}
         className={cn(
           "bg-card border-border text-foreground flex h-14 min-w-0 items-center justify-center rounded-2xl border-[3px] p-0 text-[26px] font-bold transition-transform outline-none [-webkit-tap-highlight-color:transparent]",
-          "play-wide:h-[clamp(52px,13vh,60px)]",
+          wide === "grid"
+            ? ["play-wide:h-[clamp(52px,13vh,60px)]", WIDE_ORDER[key]]
+            : "play-wide:h-[52px] play-roomy:h-[68px] play-roomy:text-[30px]",
           "focus-visible:ring-ring/50 enabled:active:border-primary focus-visible:ring-[3px] enabled:active:scale-95 disabled:opacity-35",
-          WIDE_ORDER[key],
         )}
       >
         {key === "erase" ? (
           <Delete aria-hidden className={cn("size-8")} />
         ) : key === "done" ? (
-          <CornerDownLeft aria-hidden className={cn("size-8")} />
+          <DoneIcon aria-hidden className={cn("size-8")} />
         ) : (
           key
         )}
@@ -106,7 +122,7 @@ export function DigitKeypad({
       aria-label={t(language, "play.keypad")}
       className={cn(
         "grid w-[min(calc(100vw-12px),400px)] grid-cols-6 gap-1.5",
-        "play-wide:w-[clamp(168px,24vw,210px)] play-wide:grid-cols-3",
+        wide === "grid" ? "play-wide:w-[clamp(168px,24vw,210px)] play-wide:grid-cols-3" : "play-wide:w-full",
       )}
     >
       {KEYS.map((key) => button(key))}

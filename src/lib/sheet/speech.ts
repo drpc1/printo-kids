@@ -67,9 +67,9 @@ export interface SpeechBandLayout {
   text: { x: number; maxWidth: number; lines: (BubbleLine & { y: number })[] };
 }
 
-/** Splits an instruction into its sentences. */
+/** Splits an instruction into its sentences, only at ordinary spaces: a no-break space stays in its line. */
 export function instructionLines(text: string): string[] {
-  return text.split(/(?<=[.?!])\s+/).filter((line) => line.length > 0);
+  return text.split(/(?<=[.?!]) +/).filter((line) => line.length > 0);
 }
 
 /** The height the instruction takes: the band with a character, the plain line height without one. */
@@ -93,10 +93,10 @@ function bubbleLineSize(line: string, maxWidth: number): number {
 /**
  * Breaks one sentence in two where both parts fit. A break after a comma, colon or ellipsis reads best, but not inside
  * a row of numbers ("1, 2, 3…"); otherwise any space will do. Of those the most even pair wins. A sentence that no
- * break makes fit stays whole.
+ * break makes fit stays whole. A no-break space (French, before "?" and ":") is a part of its word.
  */
 function breakSentence(sentence: string, maxWidth: number): string[] {
-  const words = sentence.split(/\s+/);
+  const words = sentence.split(/ +/);
   const pairs = words.slice(1).map((next, index) => ({
     lines: [words.slice(0, index + 1).join(" "), words.slice(index + 1).join(" ")],
     afterClause: /[,;:…]$/.test(words[index]) && !/^\d/.test(next),

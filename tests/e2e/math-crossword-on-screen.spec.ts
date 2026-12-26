@@ -130,7 +130,8 @@ test("the keypad: three digits at most, a leading zero, replacing, the backspace
   await key(page, "Cofnij").click();
   await expect(blank(page, first.id)).toHaveAttribute("data-entry", "71");
 
-  // "Gotowe" ends the entry; the keypad goes off.
+  // "Gotowe" ends the entry (↵, not the → of "Zegar", since it leads nowhere); the keypad goes off.
+  await expect(key(page, "Gotowe").locator("svg.lucide-corner-down-left")).toBeVisible();
   await key(page, "Gotowe").click();
   await expect(game(page).locator("[data-selected]")).toHaveCount(0);
   await expect(key(page, "1")).toBeDisabled();
