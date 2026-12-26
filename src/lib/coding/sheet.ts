@@ -52,6 +52,11 @@ export const CODING_SHEET = {
   startCircleShare: 0.36,
   /** Font size of the word in the start circle, as a share of the cell, when the word fits (`startTextSize`). */
   startTextShare: 0.22,
+  /**
+   * Width of a letter of the start word, as a share of the font size. The word is bold, so it is wider than the lines of
+   * the instruction (`SPEECH_BAND.letterWidthRatio`): "Départ" takes 3.24 of its font size.
+   */
+  startLetterWidthRatio: 0.55,
   /** Line width of the start circle. */
   startCircleStroke: 1,
   flagShare: 0.66,

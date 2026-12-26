@@ -3,7 +3,7 @@ import { describe, test } from "node:test";
 import { LANGUAGES } from "../../i18n/languages.ts";
 import { codingPlainInstruction } from "../sheet/card-instructions.ts";
 import { layoutPlainInstruction } from "../sheet/plain-instruction.ts";
-import { estimatedTextWidth, instructionBoxHeight } from "../sheet/speech.ts";
+import { instructionBoxHeight } from "../sheet/speech.ts";
 import { type CodingCard } from "./card.ts";
 import { generateCodingCard } from "./generate.ts";
 import { layoutCodingSheet, startTextSize, type CodingRect } from "./layout.ts";
@@ -143,17 +143,18 @@ void describe("startTextSize", () => {
   ];
   const usual = (cell: number): number => cell * SHEET.startTextShare;
   /** How far the corners of the capital letters are from the centre of the circle. */
-  const reach = (word: string, size: number): number =>
-    Math.hypot(estimatedTextWidth(word, size) / 2, size * SHEET.baselineShift);
+  const reachOfWidth = (width: number, size: number): number =>
+    Math.hypot((width * size) / 2, size * SHEET.baselineShift);
+  const reach = (word: string, size: number): number => reachOfWidth(word.length * SHEET.startLetterWidthRatio, size);
   const inside = (cell: number, stroke: number): number => cell * SHEET.startCircleShare - stroke / 2;
 
-  void test("the start word of every language stays in the circle, at no less than 90% of the usual size", () => {
+  void test("the start word of every language stays in the circle, at no less than 85% of the usual size", () => {
     for (const { id } of LANGUAGES) {
       const word = t(id, "sheet.label.start");
       for (const { name, cell, stroke } of circles) {
         const size = startTextSize(word, cell, stroke);
         assert.ok(reach(word, size) <= inside(cell, stroke) + EPSILON, `${id} ${name}: outside the circle`);
-        assert.ok(size >= 0.9 * usual(cell), `${id} ${name}: ${size} of ${usual(cell)}`);
+        assert.ok(size >= 0.85 * usual(cell), `${id} ${name}: ${size} of ${usual(cell)}`);
       }
     }
   });
@@ -164,12 +165,22 @@ void describe("startTextSize", () => {
     }
   });
 
-  void test("six letters shrink until they touch the circle and stay over 90%; seven do not", () => {
+  void test("six letters shrink until they touch the circle and stay over 85%; seven do not", () => {
     for (const { name, cell, stroke } of circles) {
       const six = startTextSize("abcdef", cell, stroke);
-      assert.ok(six < usual(cell) && six >= 0.9 * usual(cell), `${name}: ${six / usual(cell)}`);
+      assert.ok(six < usual(cell) && six >= 0.85 * usual(cell), `${name}: ${six / usual(cell)}`);
       assert.ok(Math.abs(reach("abcdef", six) - inside(cell, stroke)) < EPSILON, `${name}: not the largest size`);
-      assert.ok(startTextSize("abcdefg", cell, stroke) < 0.9 * usual(cell), name);
+      assert.ok(startTextSize("abcdefg", cell, stroke) < 0.85 * usual(cell), name);
+    }
+  });
+
+  void test('the real width of "Départ" in bold stays in the circle', () => {
+    // Measured in Chromium in bold Segoe UI and Arial, the wider of the two, as a share of the font size
+    // (context/changes/french-version/print-fit).
+    const departWidth = 3.24;
+    for (const { name, cell, stroke } of circles) {
+      const size = startTextSize("Départ", cell, stroke);
+      assert.ok(reachOfWidth(departWidth, size) < inside(cell, stroke), `${name}: outside the circle`);
     }
   });
 });
