@@ -44,7 +44,7 @@ const SPOKEN: readonly Spoken[] = [
     paper: SUDOKU_SHEET.instructionKey,
     expected: {
       pl: "Uzupełnij puste pola. Nic się nie powtarza w rzędzie, kolumnie i bloku.",
-      en: "Fill in the empty squares. No repeats in any row, column or block.",
+      en: "Fill in the empty squares. No repeats in any row, column or box.",
     },
     screen: false,
   },
@@ -126,7 +126,7 @@ const SPOKEN: readonly Spoken[] = [
       expected: level.grouped
         ? {
             pl: "Zapisz najkrótszą drogę do mety. Liczba kratek i strzałka.",
-            en: "Write the shortest way to the finish. Number of squares and an arrow.",
+            en: "Write the shortest way to the finish. Write a number and an arrow for each step.",
           }
         : {
             pl: "Zapisz strzałkami najkrótszą drogę do mety. Jedna strzałka to jeden krok.",

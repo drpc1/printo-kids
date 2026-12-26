@@ -105,11 +105,11 @@ test.describe("English card pages", () => {
 
     const levels = await openList(page, "Level: medium", "Choose a level");
     await expect(row(levels, "easy")).toContainText("€1 and €2 coins, small piles");
-    await expect(row(levels, "hard")).toContainText("coins and notes up to €100, the number of pieces often misleads");
+    await expect(row(levels, "hard")).toContainText("coins and notes up to €100, more pieces often means less money");
     await row(levels, "easy").click();
     await expect(page.getByRole("button", { name: "Level: easy", exact: true })).toBeVisible();
 
-    await generate(page, "Who has more");
+    await generate(page, "Which has more");
     await expect(page.getByRole("button", { name: "Print", exact: true })).toBeVisible();
   });
 
@@ -320,7 +320,7 @@ test.describe("English bar on a 360 px phone", () => {
     { path: "/en/maze", sheet: "Maze", bar: [/^Character: /, /^Level: /], switches: [] },
     {
       path: "/en/money",
-      sheet: "Who has more",
+      sheet: "Which has more",
       bar: [/^Character: /, /^Level: /, /^Currency: /],
       switches: ["Colours"],
     },

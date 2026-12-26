@@ -68,7 +68,7 @@ void describe("cardSummaries", () => {
     assert.deepEqual(shown("zegar"), [null, "default"]);
 
     const digits = cardSummaries("en", profile(null, { sudoku: { ...saved.sudoku, size: 6, symbols: "digits" } }));
-    assert.equal(byId(digits, "sudoku").detail, "6×6 · easy · digits");
+    assert.equal(byId(digits, "sudoku").detail, "6×6 · easy · numbers");
   });
 
   void test("the sign of the money card is left out only for the default currency of the page's language", () => {

@@ -6,7 +6,7 @@ export const cardPage = {
   "cardPage.print": "Print",
   "cardPage.failed": "The card could not be made.",
   "cardPage.showSolution": "Show solution",
-  "cardPage.nonogramSimpleSheet": "Nonogram with markers",
+  "cardPage.nonogramSimpleSheet": "Nonogram with colour clues",
 
   "reprint.title": "This card has been printed",
   "reprint.description": "The child would get the same task again. Make a new card?",
@@ -40,7 +40,7 @@ export const cardPage = {
   "bar.h24": "24 h",
   "bar.symbols": "Symbols",
   "bar.shapes": "Shapes",
-  "bar.digits": "Digits",
+  "bar.digits": "Numbers",
   "bar.character": "Character",
   "bar.chooseCharacter": "Choose a character",
   "bar.thisCardOnly": "Only for this card",

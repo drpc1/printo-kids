@@ -41,77 +41,6 @@ const ON_SCREEN_CAPTIONS = new Set([
   ...["morning", "afternoon", "evening", "night"].map(partOfDayKey),
 ]);
 
-// Where to look first. Each entry names the keys it is about; a key that is gone stops the script.
-const LOOK_FIRST = [
-  {
-    keys: ["footer.feedbackUrl"],
-    note: "**Formularz opinii.** „Share feedback” na `/en/` prowadzi nadal do polskiego formularza. Potrzebny adres angielskiego albo zgoda, żeby został polski.",
-  },
-  {
-    keys: ["sheet.kodowanie.zapisz.instructionGrouped"],
-    note: "**Kodowanie, Poziom 4 (druk i głośnik).** „Number of squares and an arrow.” to urwane zdanie. Propozycja: „For each step write the number of squares and an arrow.” (dłuższa, wymaga sprawdzenia w dymku).",
-  },
-  {
-    keys: ["card.dyktando.title", "page.dyktando.description"],
-    note: "**„Graphic dictation”.** Kalka z polskiego; rodzic z Wielkiej Brytanii może nie znać tej nazwy. Inne możliwości: „Grid drawing”, „Follow the arrows”.",
-  },
-  {
-    keys: [
-      "money.level.latwy",
-      "money.level.sredni",
-      "money.level.trudnyNotes",
-      "levels.niepasuje.sredni",
-      "levels.niepasuje.trudny",
-    ],
-    note: "**Opisy poziomów o „myleniu”.** „the number of pieces does not mislead” i „one feature misleads” brzmią sztucznie. Możliwe: „more coins always means more money”, „one difference is there to trick you”.",
-  },
-  {
-    keys: ["play.eraser"],
-    note: "**„Rubber” (gumka).** Słowo brytyjskie, zgodne z en-GB; dla Amerykanów ma inne znaczenie. „Eraser” też jest w Wielkiej Brytanii zrozumiałe. Decyzja Twoja.",
-  },
-  {
-    keys: ["card.pieniadze.title"],
-    note: "**„Who has more”.** Na karcie porównuje się dwie kupki pieniędzy, nie dwie osoby. Możliwe: „Which is more?”.",
-  },
-  {
-    keys: [
-      "cardPage.nonogramSimpleSheet",
-      "levels.nonogram.latwy",
-      "sheet.nonogram.latwy.instruction",
-      "card.nonogram.description",
-    ],
-    note: "**„markers” (znaczki w łatwym nonogramie).** Po angielsku „marker” to też pisak. Możliwe: „little squares”, „symbols”.",
-  },
-  {
-    keys: ["sheet.sudoku.instruction", "play.sudokuCell", "levels.sekwencje.lat4", "play.sequenceField"],
-    note: "**„square”, „box”, „block”.** Puste pole to w sudoku „square”, a w sekwencjach i kodowaniu „box”. W brytyjskim sudoku blok 3×3 to zwykle „box”, a u nas „block”.",
-  },
-  {
-    keys: ["sheet.odnajmniejszego.instruction", "bar.digits"],
-    note: "**„digits”.** Do dziecka i rodzica częściej mówi się „numbers”: „Use numbers or dots.”",
-  },
-  {
-    keys: ["levels.szlaczki.poziom1", "levels.szlaczki.poziom2", "levels.szlaczki.poziom3", "card.szlaczki.title"],
-    note: "**Szlaczki.** „dot to dot” to w Wielkiej Brytanii zagadka z łączeniem ponumerowanych kropek; tu chodzi o śledzenie po kropkach („tracing the dots”). Tytuł „Pencil patterns” można zmienić na „Pre-writing patterns”.",
-  },
-  {
-    keys: ["sheet.nonogram.instruction"],
-    note: "**Nonogram (druk).** „What is hiding?” jest trochę sztywne. Możliwe: „What’s hidden?”.",
-  },
-  {
-    keys: ["skill.spostrzegawczosc"],
-    note: "**„Observation” (spostrzegawczość).** Możliwe: „Spotting details”.",
-  },
-  {
-    keys: ["character.dziecko", "character.dziewczynka", "howItWorks.seasons.events"],
-    note: "**„Child with a school bag” obok „Girl with a school bag”.** W akapicie o wydarzeniach „the Child and the Girl” brzmi dziwnie (po polsku „Dziecko i Dziewczynkę”). Daty świąt w tym akapicie są polskie także po angielsku; daty brytyjskie to osobna pozycja roadmapy.",
-  },
-  {
-    keys: ["howItWorks.onScreen.cards"],
-    note: "**Lista tytułów kart na ekranie** kończy się przecinkiem, bez „and” / „i” przed ostatnim. Plan zostawił tę decyzję na ten przegląd (zmiana dotyczy obu języków i testu).",
-  },
-];
-
 // Polish text that stays in `src` outside `messages/pl`, after a search for Polish letters and words (phase 7 §2).
 // None of it reaches a parent.
 const EXCEPTIONS = [
@@ -268,12 +197,6 @@ const isScreen = (key) => !isPrinted(key) && !key.startsWith("speech.");
 
 const appKeys = Object.keys(pl);
 const pageKeys = Object.keys(plPages);
-const allKeys = new Set([...appKeys, ...pageKeys]);
-
-for (const { keys } of LOOK_FIRST) {
-  const unknown = keys.filter((key) => !allKeys.has(key));
-  if (unknown.length > 0) throw new Error(`LOOK_FIRST names keys that do not exist: ${unknown.join(", ")}`);
-}
 
 const spoken = appKeys.filter(isSpoken);
 const printed = appKeys.filter(isPrinted);
@@ -314,12 +237,6 @@ Tekstów: **${total}** (słownik aplikacji ${appKeys.length}, słownik stron ${p
 
 Strony otwieraj lokalnie albo na stagingu; na produkcji angielskiego jeszcze nie ma. Nawiasy \`{…}\` to miejsca na imię, liczbę albo nazwę. Formy „one” / „other” to liczba pojedyncza i mnoga.
 
-## Od czego zacząć
-
-To miejsca wątpliwe. Żaden tekst nie jest jeszcze zmieniony: napisz, które zmienić i na co.
-
-${LOOK_FIRST.map(({ keys, note }, index) => `${index + 1}. ${note}\n   Klucze: ${keys.map(code).join(", ")}.`).join("\n")}
-
 ${sections.join("\n\n")}
 
 ## Polskie teksty poza słownikiem (wyjątki)
@@ -333,4 +250,4 @@ ${EXCEPTIONS.map(([where, what]) => `| ${where} | ${what} |`).join("\n")}
 
 const config = await resolveConfig(OUTPUT);
 writeFileSync(OUTPUT, await format(markdown, { ...config, parser: "markdown" }));
-console.log(`Wrote ${OUTPUT} (${total} texts, ${LOOK_FIRST.length} places to look at first)`);
+console.log(`Wrote ${OUTPUT} (${total} texts)`);

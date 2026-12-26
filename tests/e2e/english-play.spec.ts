@@ -46,7 +46,7 @@ const CARDS: readonly GameCard[] = [
     path: "/en/sudoku",
     title: "Sudoku",
     names: [/^Board$/, /^Row 1, column 1: (empty|\w+, given)$/, /^Rubber$/],
-    sentence: "Fill in the empty squares. No repeats in any row, column or block.",
+    sentence: "Fill in the empty squares. No repeats in any row, column or box.",
     move: async (view) => {
       // A symbol the given cells already use up is off.
       await view.locator(TOOL_SELECTOR).and(view.locator(":enabled")).first().click();
@@ -55,7 +55,7 @@ const CARDS: readonly GameCard[] = [
   },
   {
     path: "/en/money",
-    title: "Who has more",
+    title: "Which has more",
     names: [/^Card$/, /^Row 1$/, /^Less than$/, /^Equal to$/, /^Greater than$/, /^Rubber$/],
     sentence: "Where is there more money? Put in a sign: greater than, less than or equal to.",
     move: async (view) => {

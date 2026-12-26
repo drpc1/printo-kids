@@ -26,7 +26,7 @@ export const characters = {
   "character.mis-z-balonem": "Teddy bear with a balloon",
   "character.tata": "Dad",
   "character.sowa": "Owl",
-  "character.dziecko": "Child with a school bag",
+  "character.dziecko": "Boy with a school bag",
   "character.dziewczynka": "Girl with a school bag",
   "character.duszek": "Ghost",
   "character.nietoperz": "Bat",

@@ -74,13 +74,13 @@ void describe("cardsInCatalogOrder", () => {
         "Nonogram",
         "Number maze",
         "Odd one out",
-        "Pencil patterns",
+        "Pre-writing patterns",
         "Sequences",
         "Shadows",
         "Smallest to largest",
         "Sudoku",
         "Symmetry",
-        "Who has more",
+        "Which has more",
       ],
     );
   });
@@ -103,7 +103,7 @@ void describe("cardTitle", () => {
       assert.equal(cardTitle("pl", kind.id), t("pl", kind.titleKey));
     }
     assert.equal(cardTitle("pl", "pieniadze"), "Kto ma więcej");
-    assert.equal(cardTitle("en", "pieniadze"), "Who has more");
+    assert.equal(cardTitle("en", "pieniadze"), "Which has more");
   });
 
   void test("throws for an unknown id", () => {
@@ -201,7 +201,7 @@ void describe("card skills", () => {
     ]);
     assert.deepEqual(
       cardSkills("en").map((skill) => skill.label),
-      ["Drawing", "Logic", "Numbers", "Observation", "Time and money"],
+      ["Drawing", "Logic", "Numbers", "Spotting details", "Time and money"],
     );
   });
 

@@ -3,7 +3,7 @@ project: PrintoKids
 version: 1
 status: draft
 created: 2026-09-27
-updated: 2026-12-22
+updated: 2026-12-26
 prd_version: 9
 main_goal: quality
 top_blocker: decisions
@@ -50,8 +50,8 @@ Rodzic przedszkolaka wyczerpał darmowe karty o właściwej skali trudności, a 
 | F-04 | i18n-foundation              | (foundation) Aplikacja ma wybór języka, osobne adresy, strukturę tłumaczeń z czerwonym testem kompletności i zapisane decyzje o języku  | —             | MS-01        | done        |
 | S-72 | english-version              | Rodzic przełącza aplikację na angielski i drukuje każdy rodzaj karty po angielsku; głośnik czyta po angielsku                           | F-04          | MS-02        | in-progress |
 | S-73 | german-version               | Rodzic używa aplikacji i drukuje karty po niemiecku                                                                                     | S-72          | MS-02        | proposed    |
-| S-74 | spanish-version              | Rodzic używa aplikacji i drukuje karty po hiszpańsku                                                                                    | S-72          | MS-02        | blocked     |
-| S-75 | portuguese-version           | Rodzic używa aplikacji i drukuje karty po portugalsku                                                                                   | S-72          | MS-02        | blocked     |
+| S-74 | spanish-version              | Rodzic używa aplikacji i drukuje karty po hiszpańsku                                                                                    | S-72          | MS-02        | proposed    |
+| S-75 | portuguese-version           | Rodzic używa aplikacji i drukuje karty po portugalsku                                                                                   | S-72          | MS-02        | proposed    |
 | S-76 | french-version               | Rodzic używa aplikacji i drukuje karty po francusku                                                                                     | S-72          | MS-02        | proposed    |
 | S-77 | recorded-instructions        | Dziecko stuka głośnik w widoku gry i słyszy nagrane polecenie karty zamiast syntezy mowy                                                | F-04          | MS-03        | proposed    |
 | S-58 | sudoku-on-screen-parent-view | Rodzic po wyjściu z gry na ekranie widzi na stronie karty, jak poszło (kiedy rozwiązane, gdzie dziecko się myliło), bez zapisu          | —             | MS-04, US-43 | blocked     |
@@ -133,10 +133,9 @@ Foundations below assume these are present and do NOT re-scaffold them.
 - **Prerequisites:** S-72
 - **Parallel with:** S-73, S-75, S-76, S-77, S-58, S-78, S-79
 - **Blockers:** Tłumaczenie sprawdza osoba znająca język (GitHub 702).
-- **Unknowns:**
-  - Wariant hiszpański: Hiszpania czy Ameryka Łacińska (słownictwo, waluta, głos). — Owner: user. Block: yes.
-- **Risk:** Wariant zmienia słownictwo i głos głośnika; wybór po fakcie oznacza przepisanie tłumaczenia.
-- **Status:** blocked
+- **Unknowns:** —
+- **Risk:** Wariant to hiszpański z Hiszpanii (decyzja użytkowniczki 2026-12-26). Słownictwo i głos muszą być z Hiszpanii, więc osoba sprawdzająca też.
+- **Status:** proposed
 
 ### S-75: Wersja portugalska
 
@@ -146,10 +145,9 @@ Foundations below assume these are present and do NOT re-scaffold them.
 - **Prerequisites:** S-72
 - **Parallel with:** S-73, S-74, S-76, S-77, S-58, S-78, S-79
 - **Blockers:** Tłumaczenie sprawdza osoba znająca język (GitHub 703).
-- **Unknowns:**
-  - Wariant portugalski: europejski czy brazylijski (słownictwo, głos). — Owner: user. Block: yes.
-- **Risk:** Jak w S-74: wariant zmienia słownictwo i głos, a rozpoznanie błędu przychodzi dopiero po tłumaczeniu.
-- **Status:** blocked
+- **Unknowns:** —
+- **Risk:** Wariant to portugalski z Portugalii (decyzja użytkowniczki 2026-12-26). Słownictwo i głos muszą być z Portugalii, więc osoba sprawdzająca też; naleciałości brazylijskie wychodzą dopiero po tłumaczeniu.
+- **Status:** proposed
 
 ### S-76: Wersja francuska
 
@@ -224,8 +222,8 @@ Issues na GitHubie kamienia M-9: #698–#705 i #697. #697 i #705 leżą poza daw
 | F-04       | i18n-foundation              | Wielojęzyczność: fundament      | yes                   | GitHub 699; `/10x-new i18n-foundation`, potem `/10x-research` i `/10x-plan` |
 | S-72       | english-version              | Wersja językowa: angielska      | no                    | GitHub 700; po F-04                                                         |
 | S-73       | german-version               | Wersja językowa: niemiecka      | no                    | GitHub 701; po S-72                                                         |
-| S-74       | spanish-version              | Wersja językowa: hiszpańska     | no                    | GitHub 702; po S-72; najpierw wariant                                       |
-| S-75       | portuguese-version           | Wersja językowa: portugalska    | no                    | GitHub 703; po S-72; najpierw wariant                                       |
+| S-74       | spanish-version              | Wersja językowa: hiszpańska     | no                    | GitHub 702; po S-72; wariant: Hiszpania                                     |
+| S-75       | portuguese-version           | Wersja językowa: portugalska    | no                    | GitHub 703; po S-72; wariant: Portugalia                                    |
 | S-76       | french-version               | Wersja językowa: francuska      | no                    | GitHub 704; po S-72                                                         |
 | S-77       | recorded-instructions        | Głośnik: nagrane polecenia      | no                    | GitHub 698; po F-04                                                         |
 | S-58       | sudoku-on-screen-parent-view | „Jak poszło” po grze na ekranie | no                    | GitHub 705; blokuje test makiety z dzieckiem                                |

@@ -133,14 +133,14 @@ void describe("moneyLevels", () => {
   void test("the English descriptions write the sign where English puts it", () => {
     const english = (id: "latwy" | "sredni" | "trudny", currency: "pln" | "eur" | "usd" | "gbp"): string =>
       moneyLevelDescription("en", moneyLevelById(id, currency));
-    assert.equal(english("latwy", "pln"), "1, 2 and 5 zł coins, small piles, the number of pieces does not mislead");
-    assert.equal(english("sredni", "eur"), "€1 and €2 coins, €5 note, the number of pieces sometimes misleads");
-    assert.equal(english("latwy", "usd"), "$1 and $5 notes, small piles, the number of pieces does not mislead");
-    assert.equal(english("trudny", "usd"), "notes up to $100, the number of pieces often misleads");
-    assert.equal(english("trudny", "eur"), "coins and notes up to €100, the number of pieces often misleads");
-    assert.equal(english("trudny", "pln"), "coins and notes up to 100 zł, the number of pieces often misleads");
-    assert.equal(english("sredni", "gbp"), "£1 and £2 coins, £5 note, the number of pieces sometimes misleads");
-    assert.equal(english("trudny", "gbp"), "coins and notes up to £50, the number of pieces often misleads");
+    assert.equal(english("latwy", "pln"), "1, 2 and 5 zł coins, small piles, more pieces never means less money");
+    assert.equal(english("sredni", "eur"), "€1 and €2 coins, €5 note, more pieces sometimes means less money");
+    assert.equal(english("latwy", "usd"), "$1 and $5 notes, small piles, more pieces never means less money");
+    assert.equal(english("trudny", "usd"), "notes up to $100, more pieces often means less money");
+    assert.equal(english("trudny", "eur"), "coins and notes up to €100, more pieces often means less money");
+    assert.equal(english("trudny", "pln"), "coins and notes up to 100 zł, more pieces often means less money");
+    assert.equal(english("sredni", "gbp"), "£1 and £2 coins, £5 note, more pieces sometimes means less money");
+    assert.equal(english("trudny", "gbp"), "coins and notes up to £50, more pieces often means less money");
   });
 
   void test("the default is średni and lookups work", () => {
