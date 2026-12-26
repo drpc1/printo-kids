@@ -6,7 +6,7 @@ PrintoKids is an Astro 7 SSR app (React 19 islands, TypeScript, Tailwind 4, Clou
 
 - MVP has no accounts, payments, AI, or backend jobs. Keep maze and optional child-profile data on-device: profiles, card settings and the remembered language (`printo-kids:language`, written only by the language switch) are never sent anywhere, except the speaker sentence in the next rule, which can reveal a card's level and mode. The one third-party script is Cloudflare Web Analytics, a page-view counter loaded on production only (@src/lib/analytics.ts); the browser sends it page-view data such as the page URL and IP, and the app passes it no profile or settings data. Do not add other third-party scripts.
 - The speaker of the game view (GitHub 683) reads the card's fixed instruction with the browser's own speech synthesis (`speechSynthesis`), in a voice of the instruction's language (`pickVoice`, @src/lib/play/speech-voice.ts), which is the page's language because every instruction is translated. With a network voice (when the device has no local voice for the instruction's language) the browser sends that sentence to its voice service, and the sentence can reveal the card's level and mode; the app passes it no profile, name or other settings. On "Zegar" (Odczytaj, 24 h) a second speaker reads the word of the part of the day ("rano") the same way, never the hour or the child's answer.
-- The page's language comes from its address (`/pl/…`, `/en/…`); an address without a prefix is the Polish alias. Polish and English are live on production. A language in preparation (`inProduction: false` in @src/i18n/languages.ts, none today) works locally, in e2e and on staging, and gives 404 on the production host, with no switch or `hreflang` to it there (`availableLanguages`).
+- The page's language comes from its address (`/pl/…`, `/en/…`); an address without a prefix is the Polish alias. Polish and English are live on production. A language in preparation (`inProduction: false` in @src/i18n/languages.ts, today German) works locally, in e2e and on staging, and gives 404 on the production host, with no switch or `hreflang` to it there (`availableLanguages`).
 - Never commit `.env` or `.dev.vars`.
 - Merge Tailwind classes with `cn()` from `@/lib/utils` (@src/lib/utils.ts). Do not concatenate class strings.
 - Do not add Next.js `'use client'` (or similar) directives. `astro/no-set-html-directive` is an ESLint error (@eslint.config.js).
@@ -24,6 +24,16 @@ Run from the repo root on Node 22.14.0 (@.nvmrc). Scripts: @package.json.
 - `npm run depcruise` — dependency rules for `src` and `tests` (@.dependency-cruiser.cjs). `depcruise:html`, `depcruise:graph`, `depcruise:graph:archi` and `depcruise:focus` write reports; the HTML files stay untracked.
 
 Husky lint-staged runs `eslint --fix` on `*.{ts,tsx,astro}` and `prettier --write` on `*.{json,css,md}`.
+
+## Reading files
+
+Bulk reads in the first steps are what fills a session's context, not the files loaded at the start. This section overrides the 10x skills where they say to read files fully or never to use `limit`/`offset`.
+
+- Search first (Grep), then Read only the range you need. Read a whole source file only when you are about to change it or it is short (under ~150 lines).
+- In a session for one phase, read from `plan.md` the sections before the first phase, that phase, Testing Strategy and its part of `## Progress`; skip the other phases. Open `research.md` and `decisions.md` by heading, for a question the phase raises. Read a document whole when it is the subject of the session: the research when writing the plan, the plan when reviewing the plan.
+- Do not join several whole files in one `cat`, and do not send several such commands in one step. Keep the output of a command under ~8,000 characters (`grep -n`, `sed -n`, `git diff --stat` before the full diff). For tests, lint and builds, print the failures and the summary; never cut the output so that a failure is hidden.
+- Do not read again what is already in the context, unless the file has changed since.
+- When a question needs a sweep of many files and only the conclusion matters, give it to a read-only search subagent (Explore in Claude Code) and ask for conclusions with `file:line`. It keeps the main context small but does not lower total usage, so do not use it for a few files.
 
 ## Structure and conventions
 

@@ -83,8 +83,11 @@ void describe("cardSummaries", () => {
     assert.equal(detail("pl", "gbp"), "średni · £");
     assert.equal(detail("en", "gbp"), "medium");
     assert.equal(detail("en", "pln"), "medium · zł");
+    assert.equal(detail("de", "eur"), "mittel");
+    assert.equal(detail("de", "pln"), "mittel · zł");
     assert.equal(detail("pl"), "średni");
     assert.equal(detail("en"), "medium");
+    assert.equal(detail("de"), "mittel");
     for (const { id: language } of LANGUAGES) {
       for (const { id, barLabel } of MONEY_CURRENCIES) {
         const shown = detail(language, id).endsWith(` · ${barLabel}`);

@@ -536,9 +536,10 @@ void describe("sortProfiles", () => {
     ];
     const names = (language: LanguageId) => sortProfiles(language, profiles).map((profile) => profile.name);
 
-    // Ł is a letter of its own after L in Polish, and a form of L in English.
+    // Ł is a letter of its own after L in Polish, and a form of L in English and German.
     assert.deepEqual(names("pl"), ["Luke", "Łucja"]);
     assert.deepEqual(names("en"), ["Łucja", "Luke"]);
+    assert.deepEqual(names("de"), ["Łucja", "Luke"]);
   });
 });
 

@@ -40,9 +40,9 @@ node --experimental-strip-types context/changes/german-version/print-fit/measure
    | droga, start, meta             | Weg, Start, Ziel                  |                                                      |
    | wskazówka krótka, długa        | kurzer Zeiger, langer Zeiger      |                                                      |
    | znaczki przy rzędach nonogramu | Zeichen                           |                                                      |
-   | poziomy                        | leicht, mittel, schwer; Stufe 1…N | propozycja, przyjęcie w fazie 3                      |
-   | tryby zegara                   | Ablesen, Einzeichnen, Verbinden   | propozycja, przyjęcie w fazie 3                      |
-   | tryby Kodowania                | Aufschreiben, Ausführen           | propozycja, przyjęcie w fazie 3                      |
+   | poziomy                        | leicht, mittel, schwer; Stufe 1…N | przyjęte, użytkowniczka 2026-12-26                   |
+   | tryby zegara                   | Ablesen, Einzeichnen, Verbinden   | przyjęte, użytkowniczka 2026-12-26                   |
+   | tryby Kodowania                | Aufschreiben, Ausführen           | przyjęte, użytkowniczka 2026-12-26                   |
 
 3. **„malen” i „zeichnen”.** „malen” (i „ausmalen”) przy kolorowaniu i szlaczkach, „zeichnen” przy rysowaniu kształtów, dróg i wskazówek.
 4. **Parametry.** `{level}`, `{category}`, `{name}` i `{title}` stoją w cudzysłowie albo po dwukropku, bez rodzajnika i bez końcówki. Bez dopełniacza imienia („{name}s Profil”).
@@ -134,3 +134,27 @@ Zapas to najmniejszy z pomiarów szacunkiem układu. Przy nazwach i umiejętnoś
 | `speech.liczby.byTwo.instruction`           | Zähle in Zweierschritten: zwei, vier, sechs und so weiter, vom Start zum Ziel.               | –                 | bez limitu                     | użytkowniczka, 2026-12-26 | do sprawdzenia          |
 | `speech.liczby.byFive.instruction`          | Zähle in Fünferschritten: fünf, zehn, fünfzehn und so weiter, vom Start zum Ziel.            | –                 | bez limitu                     | użytkowniczka, 2026-12-26 | do sprawdzenia          |
 | `speech.kodowanie.wykonaj.instruction`      | Zeichne den Weg, den die Pfeile zeigen.                                                      | –                 | bez limitu                     | użytkowniczka, 2026-12-26 | do sprawdzenia          |
+
+## Pozostałe teksty ekranu (faza 3)
+
+Szkic agenta według zasad powyżej. Całość jest w `src/i18n/messages/de/`. Stan: nazwy poziomów i trybów przyjęła użytkowniczka 2026-12-26, pozostałe ogląda w kroku 3.6. Wszystkie sprawdzi osoba znająca niemiecki (faza 5).
+
+| Po polsku                                          | Po niemiecku                                      | Znaczenie i uwaga                                        |
+| -------------------------------------------------- | ------------------------------------------------- | -------------------------------------------------------- |
+| łatwy / średni / trudny, Poziom 1…N                | leicht / mittel / schwer, Stufe 1…N               | „Stufe” to stopień, poziom                               |
+| Odczytaj / Dorysuj / Połącz (zegar)                | Ablesen / Einzeichnen / Verbinden                 | Odczytywanie / Dorysowywanie / Łączenie                  |
+| Zapisz / Wykonaj (Kodowanie)                       | Aufschreiben / Ausführen                          | Zapisywanie / Wykonywanie                                |
+| Generuj / Drukuj                                   | Erstellen / Drucken                               | Utwórz / Drukuj                                          |
+| Rozwiąż na ekranie                                 | Am Bildschirm lösen                               | dosłownie                                                |
+| Postać, ulubiona postać                            | Figur, Lieblingsfigur                             |                                                          |
+| Interaktywna, Interaktywne karty                   | Interaktiv, Interaktive Arbeitsblätter            |                                                          |
+| Jak to działa                                      | So funktioniert es                                | „Tak to działa”                                          |
+| {imię}: „Edytuj …”, „Usuń …”, „{karta} na ekranie” | „Bearbeiten: …”, „Löschen: …”, „Am Bildschirm: …” | po dwukropku, żeby nie odmieniać imienia ani nazwy       |
+| Nie ma więcej różnych kart na poziomie „…”         | Für „…“ gibt es keine weiteren Arbeitsblätter.    | bez słowa „Stufe”, bo nazwa poziomu sama brzmi „Stufe 3” |
+| monety 1 i 2 €                                     | Münzen zu 1 und 2 €                               | znak po liczbie, jak po polsku                           |
+| złote                                              | Zloty                                             | niemiecka pisownia bez „ł”                               |
+| obiekt                                             | Motiv                                             | obrazek, który powstaje w kratce                         |
+
+Stopka „Feedback geben” prowadzi do angielskiego formularza, dopóki nie ma niemieckiego (pytanie 7).
+
+Do osoby znającej niemiecki, poza listą wyżej: czy „Gänge” to dobre słowo na alejki labiryntu, „Lineatur” na linie w szlaczkach, a „Stapel” na kupki pieniędzy.
