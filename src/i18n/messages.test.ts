@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, test } from "node:test";
-import { LANGUAGES } from "./languages.ts";
+import { LANGUAGES, type LanguageId } from "./languages.ts";
 import { formatMessage, type Dictionary, type Message, type MessageArgs } from "./message.ts";
 import { dictionaryProblems } from "./messages-check.ts";
 import { EN_PAGE_MODULES } from "./messages/en-pages.ts";
@@ -33,25 +33,33 @@ void describe("dictionary of every language in the registry", () => {
   }
 });
 
+type Modules = Readonly<Record<string, Dictionary>>;
+
+// The area modules of every language of the registry: a language without them does not compile.
+const MODULES: Record<LanguageId, { app: Modules; pages: Modules }> = {
+  pl: { app: PL_MODULES, pages: PL_PAGE_MODULES },
+  en: { app: EN_MODULES, pages: EN_PAGE_MODULES },
+};
+
 void describe("area modules of the dictionaries", () => {
-  const dictionaries: readonly (readonly [string, Readonly<Record<string, Dictionary>>, Dictionary])[] = [
-    ["pl", PL_MODULES, MESSAGES.pl],
-    ["en", EN_MODULES, MESSAGES.en],
-    ["pl pages", PL_PAGE_MODULES, PAGE_MESSAGES.pl],
-    ["en pages", EN_PAGE_MODULES, PAGE_MESSAGES.en],
-  ];
-  for (const [id, modules, composed] of dictionaries) {
-    void test(`every key of ${id} lives in exactly one module, so composing them loses none`, () => {
-      const keys = Object.values(modules).flatMap((module) => Object.keys(module));
-      assert.equal(new Set(keys).size, keys.length);
-      assert.deepEqual([...keys].sort(), Object.keys(composed).sort());
+  for (const { id } of LANGUAGES) {
+    const { app, pages } = MODULES[id];
+    for (const [name, modules, composed] of [
+      [id, app, MESSAGES[id]],
+      [`${id} pages`, pages, PAGE_MESSAGES[id]],
+    ] as const) {
+      void test(`every key of ${name} lives in exactly one module, so composing them loses none`, () => {
+        const keys = Object.values(modules).flatMap((module) => Object.keys(module));
+        assert.equal(new Set(keys).size, keys.length);
+        assert.deepEqual([...keys].sort(), Object.keys(composed).sort());
+      });
+    }
+
+    void test(`${id} has the same modules as Polish`, () => {
+      assert.deepEqual(Object.keys(app), Object.keys(PL_MODULES));
+      assert.deepEqual(Object.keys(pages), Object.keys(PL_PAGE_MODULES));
     });
   }
-
-  void test("English has the same modules as Polish", () => {
-    assert.deepEqual(Object.keys(EN_MODULES), Object.keys(PL_MODULES));
-    assert.deepEqual(Object.keys(EN_PAGE_MODULES), Object.keys(PL_PAGE_MODULES));
-  });
 
   void test("a key is in the dictionary or in the page dictionary, never in both", () => {
     assert.deepEqual(

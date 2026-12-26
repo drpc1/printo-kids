@@ -1,0 +1,54 @@
+// Provenance: german-version (phase 1; S-73, GitHub 701)
+// The languages the shared specs walk apart from Polish, which has its own specs: english-cards.spec.ts (every card
+// page) and english-print.spec.ts (every printed sheet) run once for each of them. The names of buttons and windows
+// come from the dictionary with t(); what a language cannot get from there, its foreign words, is here.
+import { languageTag, type LanguageId } from "../../src/i18n/languages.ts";
+
+/** Words that must not show on a page of the language, because they were left in another one. */
+export interface ForeignWords {
+  letters: RegExp;
+  /** Words without a foreign letter, so only the list finds them. */
+  words: RegExp;
+  /** Taken out before the check: a foreign word the language keeps on purpose. */
+  allowed: RegExp;
+}
+
+export interface TranslatedLanguage {
+  id: Exclude<LanguageId, "pl">;
+  /** The language in English, for the names of the tests. */
+  name: string;
+  foreign: ForeignWords;
+}
+
+/** A new language adds an entry here. */
+export const TRANSLATIONS: readonly TranslatedLanguage[] = [
+  {
+    id: "en",
+    name: "English",
+    foreign: {
+      letters: /[ąćęłńóśźż]/i,
+      words:
+        /\b(generuj|drukuj|poziom|brak|wybierz|karta|zamknij|profil|meta|tryb|rozmiar|waluta|kategoria|kolory|linie|cyfry|zapisz|wykonaj|odczytaj|dorysuj|rano|wieczorem)\b/i,
+      // The Polish currency keeps its own name in English.
+      allowed: /\bzł(?:oty)?(?![\p{L}])/giu,
+    },
+  },
+];
+
+/** The words of `texts` left in another language. */
+export function foreignWords(texts: readonly string[], { letters, words, allowed }: ForeignWords): string[] {
+  return texts.filter((text) => {
+    const rest = text.replace(allowed, "");
+    return letters.test(rest) || words.test(rest);
+  });
+}
+
+/** `lang` of the language's pages. */
+export function langOf({ id }: TranslatedLanguage): string {
+  return languageTag(id);
+}
+
+/** A regular expression that takes `text` literally. */
+export function literal(text: string): string {
+  return text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}

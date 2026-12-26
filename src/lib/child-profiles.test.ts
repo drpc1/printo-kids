@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, test } from "node:test";
+import type { LanguageId } from "../i18n/languages.ts";
 import {
   barAfterFavoriteSave,
   favoriteDiffers,
@@ -533,7 +534,7 @@ void describe("sortProfiles", () => {
       { id: "z", name: "Luke", character: "none" },
       { id: "l", name: "Łucja", character: "none" },
     ];
-    const names = (language: "pl" | "en") => sortProfiles(language, profiles).map((profile) => profile.name);
+    const names = (language: LanguageId) => sortProfiles(language, profiles).map((profile) => profile.name);
 
     // Ł is a letter of its own after L in Polish, and a form of L in English.
     assert.deepEqual(names("pl"), ["Luke", "Łucja"]);

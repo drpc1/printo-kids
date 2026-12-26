@@ -9,15 +9,17 @@ const withoutEnglish = LANGUAGES.filter((language) => language.id !== "en");
 
 void describe("parseLanguagePath", () => {
   void test("a prefixed address is the page without the prefix in that language", () => {
-    assert.deepEqual(parseLanguagePath("/pl/maze", everywhere), { language: "pl", rest: "/maze", prefixed: true });
-    assert.deepEqual(parseLanguagePath("/en/maze", everywhere), { language: "en", rest: "/maze", prefixed: true });
+    for (const { id: language } of LANGUAGES) {
+      assert.deepEqual(parseLanguagePath(`/${language}/maze`, everywhere), { language, rest: "/maze", prefixed: true });
+    }
     assert.deepEqual(parseLanguagePath("/en/maze/", everywhere), { language: "en", rest: "/maze/", prefixed: true });
   });
 
   void test("the language alone, with or without a slash, is the home page", () => {
-    for (const pathname of ["/pl", "/pl/", "/en", "/en/"]) {
-      const language = pathname.slice(1, 3);
-      assert.deepEqual(parseLanguagePath(pathname, everywhere), { language, rest: "/", prefixed: true }, pathname);
+    for (const { id: language } of LANGUAGES) {
+      for (const pathname of [`/${language}`, `/${language}/`]) {
+        assert.deepEqual(parseLanguagePath(pathname, everywhere), { language, rest: "/", prefixed: true }, pathname);
+      }
     }
   });
 
