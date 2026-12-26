@@ -568,13 +568,13 @@ Każda wyspa ładuje dziś słowniki wszystkich języków. Trzeci słownik doło
 
 #### Automated
 
-- [ ] 2.1 Pomiar obejmuje wszystkie klucze `sheet.*` i `speech.*`, a każdy wybrany tekst mieści się w limicie
-- [ ] 2.2 Typy skryptu i podglądu: `npx astro check`
+- [x] 2.1 Pomiar obejmuje wszystkie klucze `sheet.*` i `speech.*`, a każdy wybrany tekst mieści się w limicie
+- [x] 2.2 Typy skryptu i podglądu: `npx astro check`
 
 #### Manual
 
-- [ ] 2.3 Użytkowniczka wybrała nazwy kart i warianty najciaśniejszych poleceń
-- [ ] 2.4 Osoba znająca niemiecki sprawdziła teksty drukowane i czytane albo mają one status „do sprawdzenia”
+- [x] 2.3 Użytkowniczka wybrała nazwy kart i warianty najciaśniejszych poleceń
+- [x] 2.4 Osoba znająca niemiecki sprawdziła teksty drukowane i czytane albo mają one status „do sprawdzenia”
 
 ### Phase 3: Niemiecki w rejestrze
 
