@@ -43,6 +43,8 @@ export const play = {
   "play.shadow": "Cień {number}",
   "play.dial": "Tarcza {number}",
   "play.digitalClock": "Zegar cyfrowy {number}",
+  "play.clockHours": "Tarcza {number}, godzina: {value}",
+  "play.clockMinutes": "Tarcza {number}, minuty: {value}",
 
   "play.sign.less": "Mniejsze niż",
   "play.sign.equal": "Równe",

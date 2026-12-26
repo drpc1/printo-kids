@@ -1,7 +1,7 @@
 // Provenance: clock-connect-on-screen (S-67, phase 2; PRD US-49, FR-060)
 // The "Zegar" game view in the Połącz mode: "Rozwiąż na ekranie" opens the shown card on the whole screen, the child taps
 // a dial and then its digital clock (or the other way round) and a line joins their dots; the rules of the line are the
-// ones of "Cienie". Odczytaj and Dorysuj have no game: the button is not there. ✓ checks the lines against the answer: a
+// ones of "Cienie". Odczytaj has its own game (clock-read-on-screen.spec.ts), Dorysuj has none: the button is not there. ✓ checks the lines against the answer: a
 // wrong check turns the wrong lines burgundy without showing the right pair, a right one shows the praise and "Nowa karta".
 // The view has no text but the leave dialog and, with "24 h", the part of the day under a dial. Layout on phones and
 // tablets is in clock-on-screen-layout.spec.ts.
@@ -79,17 +79,23 @@ function textOutsideBoard(view: Locator): Promise<string> {
   );
 }
 
-test("Rozwiąż na ekranie is only in the Połącz mode, and only once a card is shown", async ({ page }) => {
+test("Rozwiąż na ekranie is in the Odczytaj and Połącz modes, and not in Dorysuj", async ({ page }) => {
   await page.goto("/clock");
   const play = page.getByRole("button", { name: "Rozwiąż na ekranie" });
-  await expect(play).toHaveCount(0);
-  await choose(page, "Tryb", "Połącz");
+  // Only once a card is shown.
   await expect(play).toHaveCount(0);
   await page.getByRole("button", { name: "Generuj" }).click();
   await expect(play).toBeEnabled();
+  await play.click();
+  await expect(page.locator("[data-clock-read-play]")).toBeVisible();
+  await game(page).getByRole("button", { name: "Wyjdź" }).click();
 
-  await choose(page, "Tryb", "Odczytaj");
-  await expect(play).toHaveCount(0);
+  await choose(page, "Tryb", "Połącz");
+  await expect(play).toBeEnabled();
+  await play.click();
+  await expect(page.locator("[data-clock-play]")).toBeVisible();
+  await game(page).getByRole("button", { name: "Wyjdź" }).click();
+
   await choose(page, "Tryb", "Dorysuj");
   await expect(play).toHaveCount(0);
   await page.getByRole("button", { name: "Generuj" }).click();

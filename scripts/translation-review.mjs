@@ -29,6 +29,7 @@ const READ_FROM_SHEET = new Set([
   SEQUENCE_SHEET.instructionKey,
   SHADOWS_SHEET.instructionKey,
   MATH_CROSSWORD_SHEET.instructionKey,
+  clockModeById("odczytaj").instructionKey,
   clockModeById("polacz").instructionKey,
   codingModeById("zapisz").instructionKey,
   codingModeById("zapisz").instructionGroupedKey,
