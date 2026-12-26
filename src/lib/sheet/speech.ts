@@ -22,6 +22,11 @@ export const SPEECH_BAND = {
   shrunkReserve: 3,
   /** Distance between two text lines as a multiple of the font size. */
   lineHeightRatio: 1.25,
+  /**
+   * The baseline sits this far below a line's middle, as a multiple of the font size: half the height of a capital, so
+   * the room above and below the text looks equal. `dominant-baseline="middle"` centres the small letters instead.
+   */
+  baselineShift: 0.36,
   /** Average width of a letter as a multiple of the font size, used to check that a line fits the bubble. */
   letterWidthRatio: 0.52,
 } as const;
