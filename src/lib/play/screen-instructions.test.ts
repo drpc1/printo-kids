@@ -46,6 +46,7 @@ const SPOKEN: readonly Spoken[] = [
     expected: {
       pl: "Uzupełnij puste pola. Nic się nie powtarza w rzędzie, kolumnie i bloku.",
       en: "Fill in the empty squares. No repeats in any row, column or box.",
+      de: "Fülle die leeren Felder aus. In Zeile, Spalte und Block darf nichts doppelt sein.",
     },
     screen: false,
   },
@@ -56,6 +57,7 @@ const SPOKEN: readonly Spoken[] = [
     expected: {
       pl: "Gdzie jest więcej pieniędzy? Wstaw znak: większe, mniejsze albo równe.",
       en: "Where is there more money? Put in a sign: greater than, less than or equal to.",
+      de: "Wo ist mehr Geld? Setze das Zeichen ein: größer, kleiner oder gleich.",
     },
     screen: true,
   },
@@ -66,6 +68,7 @@ const SPOKEN: readonly Spoken[] = [
     expected: {
       pl: "Wybierz element, który nie pasuje do innych w rzędzie.",
       en: "Choose the odd one out in each row.",
+      de: "Wähle in jeder Reihe aus, was nicht dazu passt.",
     },
     screen: true,
   },
@@ -76,6 +79,7 @@ const SPOKEN: readonly Spoken[] = [
     expected: {
       pl: "Ułóż obrazki od najmniejszego. Przeciągnij je palcem.",
       en: "Put the pictures in order from the smallest. Drag them with your finger.",
+      de: "Ordne die Bilder vom kleinsten zum größten. Ziehe sie mit dem Finger.",
     },
     screen: true,
   },
@@ -86,6 +90,7 @@ const SPOKEN: readonly Spoken[] = [
     expected: {
       pl: "Co pasuje w puste pole? Uzupełnij.",
       en: "What goes in the empty box? Fill it in.",
+      de: "Was passt in das leere Feld? Ergänze es.",
     },
     screen: false,
   },
@@ -96,6 +101,7 @@ const SPOKEN: readonly Spoken[] = [
     expected: {
       pl: "Połącz każdy obrazek z jego cieniem.",
       en: "Match each picture to its shadow.",
+      de: "Verbinde jedes Bild mit seinem Schatten.",
     },
     screen: false,
   },
@@ -106,6 +112,7 @@ const SPOKEN: readonly Spoken[] = [
     expected: {
       pl: "Która godzina? Wpisz pod zegarem.",
       en: "What time is it? Write it under the clock.",
+      de: "Wie spät ist es? Schreibe es unter die Uhr.",
     },
     screen: false,
   },
@@ -116,6 +123,7 @@ const SPOKEN: readonly Spoken[] = [
     expected: {
       pl: "Połącz zegar z tą samą godziną.",
       en: "Match each clock to its time.",
+      de: "Verbinde jede Uhr mit der passenden Uhrzeit.",
     },
     screen: false,
   },
@@ -126,6 +134,7 @@ const SPOKEN: readonly Spoken[] = [
     expected: {
       pl: "Uzupełnij krzyżówkę. Działania czytaj w prawo i w dół.",
       en: "Fill in the crossword. Read the sums across and down.",
+      de: "Löse das Rätsel. Rechne nach rechts und nach unten.",
     },
     screen: false,
   },
@@ -138,10 +147,12 @@ const SPOKEN: readonly Spoken[] = [
         ? {
             pl: "Zapisz najkrótszą drogę do mety. Liczba kratek i strzałka.",
             en: "Write the shortest way to the finish. Write a number and an arrow for each step.",
+            de: "Schreibe den kürzesten Weg zum Ziel auf. Schreibe immer eine Zahl und einen Pfeil.",
           }
         : {
             pl: "Zapisz strzałkami najkrótszą drogę do mety. Jedna strzałka to jeden krok.",
             en: "Use arrows to show the shortest way to the finish. One arrow is one step.",
+            de: "Zeige mit Pfeilen den kürzesten Weg zum Ziel. Ein Pfeil ist ein Schritt.",
           },
       screen: false,
     },
@@ -149,7 +160,11 @@ const SPOKEN: readonly Spoken[] = [
       name: `Kodowanie ${levelLabel("pl", level.name)} Wykonaj`,
       speaker: codingScreenInstructionKey(level, wykonaj),
       paper: codingInstructionKey(level, wykonaj),
-      expected: { pl: "Poprowadź drogę zgodnie ze strzałkami.", en: "Trace the route that the arrows show." },
+      expected: {
+        pl: "Poprowadź drogę zgodnie ze strzałkami.",
+        en: "Trace the route that the arrows show.",
+        de: "Zeichne den Weg, den die Pfeile zeigen.",
+      },
       screen: true,
     },
   ]),
@@ -162,15 +177,18 @@ const SPOKEN: readonly Spoken[] = [
         ? {
             pl: "Prowadź palcem po liczbach: jeden, dwa, trzy i dalej, od startu do mety.",
             en: "Move your finger along the numbers: one, two, three and so on, from start to finish.",
+            de: "Fahre mit dem Finger die Zahlen entlang: eins, zwei, drei und so weiter, vom Start zum Ziel.",
           }
         : level.step === 2
           ? {
               pl: "Licz co dwa: dwa, cztery, sześć i dalej, od startu do mety.",
               en: "Count in twos: two, four, six and so on, from start to finish.",
+              de: "Zähle in Zweierschritten: zwei, vier, sechs und so weiter, vom Start zum Ziel.",
             }
           : {
               pl: "Licz co pięć: pięć, dziesięć, piętnaście i dalej, od startu do mety.",
               en: "Count in fives: five, ten, fifteen and so on, from start to finish.",
+              de: "Zähle in Fünferschritten: fünf, zehn, fünfzehn und so weiter, vom Start zum Ziel.",
             },
     screen: true,
   })),

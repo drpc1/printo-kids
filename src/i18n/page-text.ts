@@ -1,10 +1,11 @@
 import { languageTag, type LanguageId } from "./languages.ts";
 import { formatMessage, messageOf, type MessageArgs, type MessageParams } from "./message.ts";
+import { dePages } from "./messages/de-pages.ts";
 import { enPages } from "./messages/en-pages.ts";
 import { plPages, type PageMessageKey, type PageMessages } from "./messages/pl-pages.ts";
 
 // One page dictionary per language of the registry: a language without one does not compile.
-export const PAGE_MESSAGES = { pl: plPages, en: enPages } satisfies Record<LanguageId, PageMessages>;
+export const PAGE_MESSAGES = { pl: plPages, en: enPages, de: dePages } satisfies Record<LanguageId, PageMessages>;
 
 // t() for the page dictionary: a text only `.astro` markup reads on the server (descriptions, "Jak to działa").
 // Islands, hooks and lib modules do not import this file (depcruise `page-texts-only-on-server`), so these texts stay
