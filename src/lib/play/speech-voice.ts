@@ -28,7 +28,10 @@ function regionOf([, ...rest]: readonly string[]): string | undefined {
  * Agnieszka and Marek among the online voices, "Google polski" in Chrome, and the Ivona-style names some devices
  * install. English: British voices first (Hazel, Susan and George on Windows; Libby, Sonia, Maisie, Ryan and Thomas
  * online; Kate, Serena, Stephanie, Martha, Daniel, Oliver and Arthur on Apple; the two "Google UK English" voices in
- * Chrome), then the common ones of other regions, which only count when the device has no British voice.
+ * Chrome), then the common ones of other regions, which only count when the device has no British voice. German: voices
+ * of Germany first (Katja, Hedda and Stefan on Windows; Seraphina, Amala, Conrad, Killian and Florian online; Anna,
+ * Petra, Helena, Markus, Viktor, Yannick and Martin on Apple; "Google Deutsch" in Chrome), then the Austrian (Ingrid,
+ * Michael, Jonas) and Swiss ones (Leni, Karsten, Jan).
  */
 const GENDER_NAMES: Record<LanguageId, { female: RegExp; male: RegExp }> = {
   pl: {
@@ -39,6 +42,10 @@ const GENDER_NAMES: Record<LanguageId, { female: RegExp; male: RegExp }> = {
     female:
       /\b(libby|sonia|hazel|serena|susan|maisie|kate|stephanie|martha|samantha|allison|ava|zira|aria|jenny|karen|moira|tessa|google uk english female)\b/i,
     male: /\b(ryan|george|daniel|thomas|oliver|arthur|alex|fred|david|mark|guy|google uk english male)\b/i,
+  },
+  de: {
+    female: /\b(katja|hedda|seraphina|amala|anna|petra|helena|google deutsch|ingrid|leni)\b/i,
+    male: /\b(stefan|conrad|killian|florian|markus|viktor|yannick|martin|michael|jonas|karsten|jan)\b/i,
   },
 };
 
@@ -57,8 +64,8 @@ function genderRank(voice: VoiceLike, language: LanguageId): number {
  * voice is of the language when the first subtag of its `lang` is the language's ("pl-PL" and "pl_PL" for `pl`, any
  * "en-*" for `en`). Within the pool the order is:
  *
- * 1. the region of the language's tag ("en-GB" for `en`) before any other region; `pl` has no region, so every Polish
- *    voice ties here;
+ * 1. the region of the language's tag ("en-GB" for `en`, "de-DE" for `de`) before any other region; `pl` has no
+ *    region, so every Polish voice ties here;
  * 2. a woman's voice, then one whose gender is unknown, then a man's;
  * 3. the first of the list.
  *

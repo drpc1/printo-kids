@@ -85,6 +85,30 @@ void describe("cardsInCatalogOrder", () => {
     );
   });
 
+  void test("follows the German alphabet on a German page", () => {
+    assert.deepEqual(
+      cardsInCatalogOrder("de").map((kind) => cardTitle("de", kind.id)),
+      [
+        "Bild abzeichnen",
+        "Der Größe nach ordnen",
+        "Geld vergleichen",
+        "Labyrinth",
+        "Muster fortsetzen",
+        "Nonogramm",
+        "Rechenrätsel",
+        "Schatten",
+        "Schwungübungen",
+        "Sudoku",
+        "Symmetrie",
+        "Uhr",
+        "Was passt nicht",
+        "Wege programmieren",
+        "Zahlenlabyrinth",
+        "Zeichendiktat",
+      ],
+    );
+  });
+
   void test("every language sorts every card by its own alphabet", () => {
     for (const language of LANGUAGES) {
       const titles = cardsInCatalogOrder(language.id).map((kind) => cardTitle(language.id, kind.id));
@@ -104,6 +128,7 @@ void describe("cardTitle", () => {
     }
     assert.equal(cardTitle("pl", "pieniadze"), "Kto ma więcej");
     assert.equal(cardTitle("en", "pieniadze"), "Which has more");
+    assert.equal(cardTitle("de", "pieniadze"), "Geld vergleichen");
   });
 
   void test("throws for an unknown id", () => {
@@ -202,6 +227,10 @@ void describe("card skills", () => {
     assert.deepEqual(
       cardSkills("en").map((skill) => skill.label),
       ["Drawing", "Logic", "Numbers", "Spotting details", "Time and money"],
+    );
+    assert.deepEqual(
+      cardSkills("de").map((skill) => skill.label),
+      ["Genau hinsehen", "Logik", "Zahlen", "Zeichnen", "Zeit und Geld"],
     );
   });
 

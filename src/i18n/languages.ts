@@ -14,6 +14,7 @@ interface LanguageEntry {
 export const LANGUAGES = [
   { id: "pl", tag: "pl", hreflang: "pl", nativeName: "Polski", inProduction: true },
   { id: "en", tag: "en-GB", hreflang: "en", nativeName: "English", inProduction: true },
+  { id: "de", tag: "de-DE", hreflang: "de", nativeName: "Deutsch", inProduction: false },
 ] as const satisfies readonly LanguageEntry[];
 
 export type Language = (typeof LANGUAGES)[number];
@@ -31,8 +32,8 @@ export function languageTag(language: LanguageId): string {
   return LANGUAGES.find((entry) => entry.id === language)?.tag ?? language;
 }
 
-// The rule of a language in preparation, apart from the registry: every language of today is in production, so only a
-// made-up entry can show that the production host leaves one out.
+// The rule of a language in preparation, apart from the registry: the tests check it on made-up entries, so they do not
+// depend on which languages are in preparation today.
 export function languagesOn<T extends Pick<LanguageEntry, "inProduction">>(
   hostname: string,
   registry: readonly T[],

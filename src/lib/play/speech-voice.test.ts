@@ -190,3 +190,60 @@ void describe("pickVoice for English", () => {
     assert.equal(pickVoice([upper], "en"), upper);
   });
 });
+
+void describe("pickVoice for German", () => {
+  void test("no German voice gives no voice, even with Polish and English ones", () => {
+    assert.equal(pickVoice([], "de"), null);
+    assert.equal(pickVoice([voice("Paulina", "pl-PL", true), voice("Alex", "en-US", true)], "de"), null);
+  });
+
+  void test("a voice of Germany wins over an Austrian and a Swiss one, even a man's over a woman's", () => {
+    const ingrid = voice("Microsoft Ingrid Online (Natural) - German (Austria)", "de-AT", false);
+    const leni = voice("Microsoft Leni Online (Natural) - German (Switzerland)", "de-CH", false);
+    const conrad = voice("Microsoft Conrad Online (Natural) - German (Germany)", "de-DE", false);
+    assert.equal(pickVoice([ingrid, leni, conrad], "de"), conrad);
+    assert.equal(pickVoice([conrad, leni, ingrid], "de"), conrad);
+  });
+
+  void test("an Austrian or a Swiss voice serves German when there is none of Germany, a woman's first", () => {
+    const michael = voice("Microsoft Michael - German (Austria)", "de-AT", true);
+    const karsten = voice("Microsoft Karsten - German (Switzerland)", "de-CH", true);
+    const leni = voice("Leni", "de-CH", true);
+    assert.equal(pickVoice([michael], "de"), michael);
+    assert.equal(pickVoice([karsten, michael, leni], "de"), leni);
+  });
+
+  void test("the known names of Windows, the online service and Apple: a woman's before a man's", () => {
+    const pairs = [
+      ["Microsoft Stefan - German (Germany)", "Microsoft Hedda - German (Germany)"],
+      ["Microsoft Stefan - German (Germany)", "Microsoft Katja - German (Germany)"],
+      ["Microsoft Killian Online (Natural) - German (Germany)", "Microsoft Amala Online (Natural) - German (Germany)"],
+      [
+        "Microsoft Florian Multilingual Online (Natural) - German (Germany)",
+        "Microsoft Seraphina Multilingual Online (Natural) - German (Germany)",
+      ],
+      ["Markus", "Anna"],
+      ["Viktor", "Petra (Enhanced)"],
+      ["Yannick", "Helena"],
+      ["Martin", "Google Deutsch"],
+    ] as const;
+    for (const [man, woman] of pairs) {
+      const male = voice(man, "de-DE", true);
+      const female = voice(woman, "de-DE", true);
+      const unknown = voice("Deutsch Deutschland", "de-DE", true);
+      assert.equal(pickVoice([male, unknown, female], "de"), female, woman);
+      assert.equal(pickVoice([male, unknown], "de"), unknown, man);
+    }
+  });
+
+  void test("the device comes before the service: a local Austrian man's voice wins over a network one of Germany", () => {
+    const michael = voice("Microsoft Michael - German (Austria)", "de-AT", true);
+    const google = voice("Google Deutsch", "de-DE", false);
+    assert.equal(pickVoice([google, michael], "de"), michael);
+  });
+
+  void test("lang is read with an underscore and any case", () => {
+    const android = voice("de_DE", "de_DE", false);
+    assert.equal(pickVoice([voice("AT", "DE-at", false), android], "de"), android);
+  });
+});

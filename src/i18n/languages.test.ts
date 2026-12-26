@@ -25,10 +25,11 @@ void describe("LANGUAGES", () => {
     }
   });
 
-  void test("Polish and English are ready for production", () => {
+  void test("Polish and English are ready for production, German is in preparation", () => {
     assert.deepEqual(LANGUAGES, [
       { id: "pl", tag: "pl", hreflang: "pl", nativeName: "Polski", inProduction: true },
       { id: "en", tag: "en-GB", hreflang: "en", nativeName: "English", inProduction: true },
+      { id: "de", tag: "de-DE", hreflang: "de", nativeName: "Deutsch", inProduction: false },
     ]);
   });
 
@@ -86,6 +87,7 @@ void describe("languageTag", () => {
   void test("gives the tag of the registry, the inverse of languageOfTag", () => {
     assert.equal(languageTag("pl"), "pl");
     assert.equal(languageTag("en"), "en-GB");
+    assert.equal(languageTag("de"), "de-DE");
     for (const language of LANGUAGES) assert.equal(languageOfTag(languageTag(language.id)), language.id);
   });
 });
@@ -101,8 +103,8 @@ void describe("languageOfTag", () => {
     assert.equal(languageOfTag("PL"), "pl");
   });
 
-  void test("an unknown tag, another English tag and no tag read as the default language", () => {
-    for (const tag of ["xx", "en", "en-US", "", "x"]) {
+  void test("an unknown tag, another tag of a known language and no tag read as the default language", () => {
+    for (const tag of ["xx", "en", "en-US", "de", "de-AT", "", "x"]) {
       assert.equal(languageOfTag(tag), DEFAULT_LANGUAGE, tag);
     }
   });

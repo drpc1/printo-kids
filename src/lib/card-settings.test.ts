@@ -27,6 +27,7 @@ void describe("defaultCardSettings", () => {
     assert.deepEqual(defaultCardSettings("pl", "dyktando"), { level: "lat6", category: "wszystkie" });
     assert.deepEqual(defaultCardSettings("pl", "pieniadze"), { level: "sredni", currency: "pln", colors: false });
     assert.deepEqual(defaultCardSettings("en", "pieniadze"), { level: "sredni", currency: "gbp", colors: false });
+    assert.deepEqual(defaultCardSettings("de", "pieniadze"), { level: "sredni", currency: "eur", colors: false });
     assert.deepEqual(defaultCardSettings("pl", "niepasuje"), { level: "sredni", colors: false });
     assert.deepEqual(defaultCardSettings("pl", "kopiuj"), { level: "sredni", category: "wszystkie", colors: false });
     assert.deepEqual(defaultCardSettings("pl", "szlaczki"), { level: "poziom2", lines: true });
@@ -193,6 +194,7 @@ void describe("defaultCardSettings", () => {
     const old = parseCardSettings({ pieniadze: { level: "trudny", colors: true } });
     assert.deepEqual(cardSettingsOf("pl", old, "pieniadze"), { level: "trudny", currency: "pln", colors: true });
     assert.deepEqual(cardSettingsOf("en", old, "pieniadze"), { level: "trudny", currency: "gbp", colors: true });
+    assert.deepEqual(cardSettingsOf("de", old, "pieniadze"), { level: "trudny", currency: "eur", colors: true });
     // Reading it, or saving another card on an English page, does not write a currency nobody chose.
     assert.deepEqual(old, { pieniadze: { level: "trudny", colors: true } });
     assert.deepEqual(withCardSettings("en", old, "sekwencje", { colors: true }).pieniadze, old.pieniadze);
