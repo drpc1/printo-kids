@@ -63,7 +63,7 @@ export function CharacterChoiceControl({
           disabled={disabled}
           className={cn("text-muted-foreground hover:text-foreground h-auto gap-1.5 px-2 py-1 text-base font-normal")}
         >
-          <span>{t(language, "bar.character")}:</span>
+          <span>{t(language, "bar.choiceLabel", { label: t(language, "bar.character") })}</span>
           {thumbSrc !== null ? <img src={thumbSrc} alt="" width={24} height={24} className={cn("size-6")} /> : null}
           {label}
           <ChevronDown className={cn("size-4")} aria-hidden />

@@ -41,6 +41,11 @@ void describe("instruction lines", () => {
       "Zacznij od kropki.",
     ]);
   });
+
+  void test("a no-break space stays in the line and does not end a sentence", () => {
+    assert.deepEqual(instructionLines("Aaa bbb\u00a0? Ccc\u00a0: ddd."), ["Aaa bbb\u00a0?", "Ccc\u00a0: ddd."]);
+    assert.deepEqual(instructionLines("Aaa.\u00a0Bbb."), ["Aaa.\u00a0Bbb."]);
+  });
 });
 
 void describe("speech band", () => {
@@ -165,6 +170,25 @@ void describe("bubble lines (decision 2026-12-24)", () => {
       ),
       ["aaaaaaaaa bbbbbbbbb ccccccccc", "ddddddddd eeeeeeeee fffffffff."],
     );
+  });
+
+  void test("a no-break space is kept and never broken at, so no line starts with a sign", () => {
+    // Without the no-break space the most even break would be in front of the sign.
+    const colon = "aaaaaaaaaa bbbbbbbbbb cccccc\u00a0: dddddddddd eeeeeeeeee ffffff.";
+    assert.deepEqual(
+      bubbleLines(colon, OWN_IMAGE_ROOM).map(({ text }) => text),
+      ["aaaaaaaaaa bbbbbbbbbb cccccc\u00a0:", "dddddddddd eeeeeeeeee ffffff."],
+    );
+    const question = "aaaaaaaaaaaaaaaaaaaa bbbbbbbbbbbbbbbbbbb ccccccccccccccc\u00a0?";
+    const lines = bubbleLines(question, OWN_IMAGE_ROOM).map(({ text }) => text);
+    assert.equal(lines.length, 2);
+    assert.equal(lines.join(" "), question);
+    for (const line of [
+      ...lines,
+      ...bubbleLines("aaaa bbbb\u00a0? cccc\u00a0: dddd.", OWN_IMAGE_ROOM).map(({ text }) => text),
+    ]) {
+      assert.doesNotMatch(line, /^[\s:;?!]/);
+    }
   });
 
   void test("with two sentences only the line that is too wide shrinks, to the largest 0.1 mm step with 3 mm spare", () => {

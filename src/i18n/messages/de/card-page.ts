@@ -26,6 +26,7 @@ export const cardPage = {
     "In der Kategorie „{category}“ gibt es für „{level}“ keine weiteren Arbeitsblätter. Ändere die Einstellungen und versuche es noch einmal.",
 
   "bar.choiceName": "{label}: {value}",
+  "bar.choiceLabel": "{label}:",
   "bar.level": "Stufe",
   "bar.chooseLevel": "Stufe wählen",
   "bar.nonogramLevel": "Stufe für das Nonogramm",
