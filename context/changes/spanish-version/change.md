@@ -3,7 +3,7 @@ change_id: spanish-version
 title: Wersja hiszpańska (S-74)
 status: implementing
 created: 2026-12-26
-updated: 2026-12-26
+updated: 2026-12-27
 issue: 702
 archived_at: null
 ---
