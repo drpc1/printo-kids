@@ -4,7 +4,7 @@ Plik buduje `node --experimental-strip-types scripts/translation-review.mjs`. Ni
 
 Tekstów: **411** (słownik aplikacji 352, słownik stron 59). Czyta głośnik: 14. Drukuje się na kartce: 31.
 
-Strony otwieraj lokalnie albo na stagingu; na produkcji angielskiego jeszcze nie ma. Nawiasy `{…}` to miejsca na imię, liczbę albo nazwę. Formy „one” / „other” to liczba pojedyncza i mnoga.
+Strony otwieraj lokalnie albo na stagingu; na produkcji angielski pojawia się po wydaniu `main` → `prod`. Nawiasy `{…}` to miejsca na imię, liczbę albo nazwę. Formy „one” / „other” to liczba pojedyncza i mnoga.
 
 ## Zdania, które czyta głośnik (14)
 

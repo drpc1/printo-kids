@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, test } from "node:test";
-import { availableLanguages } from "../i18n/languages.ts";
+import { availableLanguages, LANGUAGES } from "../i18n/languages.ts";
 import { languageHead } from "./language-head.ts";
 import { PRODUCTION_HOSTNAME } from "./production-host.ts";
 
@@ -26,14 +26,27 @@ void describe("languageHead", () => {
     assert.equal(head.canonical, `${ORIGIN}/en/maze`);
   });
 
+  void test("the production host lists both languages", () => {
+    const head = languageHead("pl", "/maze", ORIGIN, availableLanguages(PRODUCTION_HOSTNAME));
+    assert.deepEqual(
+      head.alternates.map((alternate) => alternate.hreflang),
+      ["pl", "en", "x-default"],
+    );
+  });
+
   void test("the home page keeps its slash and another page drops a trailing one", () => {
     assert.equal(languageHead("pl", "/", ORIGIN, everywhere).canonical, `${ORIGIN}/pl/`);
     assert.equal(languageHead("en", "/", ORIGIN, everywhere).alternates.at(-1)?.href, `${ORIGIN}/pl/`);
     assert.equal(languageHead("pl", "/maze/", ORIGIN, everywhere).canonical, `${ORIGIN}/pl/maze`);
   });
 
-  void test("on the production host hreflang lists only Polish and x-default", () => {
-    const head = languageHead("pl", "/maze", ORIGIN, availableLanguages(PRODUCTION_HOSTNAME));
+  void test("hreflang leaves out a language the host does not serve", () => {
+    const head = languageHead(
+      "pl",
+      "/maze",
+      ORIGIN,
+      LANGUAGES.filter((language) => language.id === "pl"),
+    );
     assert.deepEqual(
       head.alternates.map((alternate) => alternate.hreflang),
       ["pl", "x-default"],

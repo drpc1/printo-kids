@@ -9,7 +9,7 @@ import { cn } from "@/lib/utils";
  * The language switch beside the profile corner: one 44 px link with the code of the other language ("EN" on a Polish
  * page, "PL" on an English one), named by its code and native name ("EN English", so voice control finds it by what
  * it shows) and titled in that language. A click remembers the choice on the device and goes to the same page in that
- * language. A host that serves one language (production) shows nothing. Never printed.
+ * language. A host that serves one language shows nothing. Never printed.
  */
 export function LanguageSwitch({ className }: { className?: string }) {
   const language = useLanguage();

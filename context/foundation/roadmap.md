@@ -268,6 +268,7 @@ Nie wlicza się do „Done when” M-9.
 - **Obrysy postaci na kratce** — warunek dla „Połącz kropki” i „Nonogram i dyktando postaci”.
 - **Rysunki wektorowe do kart obrazkowych** — warunek dla „Połącz kropki” i „Znajdź różnice”.
 - **Połącz kropki**, **Znajdź różnice**, **Nonogram i dyktando postaci**, **Pieniądze, ciąg dalszy** — nowe karty do druku z PRD „Po MVP”.
+- **Okna świąt w UK** — postacie wydarzeń i ich okna dat są polskie w obu językach (np. Dzień Matki i Dzień Babci wypadają w UK kiedy indziej); wersja angielska dostałaby daty brytyjskie (S-72, decyzja 2026-12-21).
 - **Piramidy liczbowe**, **Futoshiki** (rozważone 2026-11-18) — kandydaci na karty do druku; „Policz” wszedł do M-9 jako S-79.
 
 Kolorowanki oraz działania na liczbach z dopiskiem waluty zostają poza tą listą.

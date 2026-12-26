@@ -768,16 +768,16 @@ Teksty, które czyta tylko markup `.astro` (zdanie pod nagłówkiem, opisy kart,
 
 #### Manual
 
-- [ ] 6.4 Na iPhonie i Androidzie głośnik na `/en/<karta>` czyta po angielsku, drugie stuknięcie przerywa
-- [ ] 6.5 Na polskiej stronie głośnik czyta jak przed zmianą
+- [x] 6.4 Na iPhonie i Androidzie głośnik na `/en/<karta>` czyta po angielsku, drugie stuknięcie przerywa
+- [x] 6.5 Na polskiej stronie głośnik czyta jak przed zmianą
 
 ### Phase 7: Przegląd, e2e i włączenie na produkcji
 
 #### Automated
 
-- [ ] 7.1 `npm test`, `npx astro check`, `npm run lint`, `npm run depcruise`, `npm run build`
-- [ ] 7.2 Pełne e2e na projektach CI z `english-cards.spec.ts`
-- [ ] 7.3 Smoke zielony na `npm run preview`
+- [x] 7.1 `npm test`, `npx astro check`, `npm run lint`, `npm run depcruise`, `npm run build` — fe162887
+- [x] 7.2 Pełne e2e na projektach CI z `english-cards.spec.ts` — fe162887
+- [x] 7.3 Smoke zielony na `npm run preview` — fe162887
 - [x] 7.4 Grep polskich znaków w `src` poza słownikiem zgadza się z listą wyjątków — 319e4b94
 
 #### Manual

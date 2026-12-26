@@ -10,7 +10,6 @@ const SUDOKU_SENTENCE = "Wygeneruj kartę sudoku i wydrukuj ją na kartce A4.";
 const NONOGRAM_SENTENCE = "Wygeneruj nonogram i wydrukuj go na kartce A4.";
 const DICTATION_SENTENCE = "Wygeneruj kartę dyktanda graficznego i wydrukuj ją na kartce A4.";
 
-// Off the production host only (see the step "/en/maze …" below).
 const ENGLISH_CATALOG_SENTENCE = "Choose a card and print it.";
 // Part of the sentence under the heading of every English card page.
 const ENGLISH_CARD_SENTENCE = "and print it on A4 paper.";
@@ -105,9 +104,8 @@ const steps = [
     (actual) => actual.status === 200 && actual.body.includes(HOME_SENTENCE) && actual.body.includes('<html lang="pl"'),
     `200, ${HOME_SENTENCE} and lang="pl"`,
   ],
-  // Smoke runs on a local preview: on the production host a language in preparation gives 404 and this step fails.
   [
-    "/en/maze is served in English off the production host",
+    "/en/maze is served in English",
     () => request("/en/maze"),
     (actual) => actual.status === 200 && actual.body.includes('<html lang="en-GB"'),
     '200 and lang="en-GB"',

@@ -10,7 +10,7 @@ export interface LanguageSwitchTarget {
 
 /**
  * Where the language switch of a page in `current` leads: the same page, query kept, in the other available language.
- * A host that serves one language (production while English is in preparation) has no switch: null. With a third
+ * A host that serves one language has no switch: null. With a third
  * language (S-73) the switch becomes a list; until then the first other language is the one.
  */
 export function languageSwitchTarget(

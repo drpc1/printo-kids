@@ -13,7 +13,7 @@ interface LanguageEntry {
 
 export const LANGUAGES = [
   { id: "pl", tag: "pl", hreflang: "pl", nativeName: "Polski", inProduction: true },
-  { id: "en", tag: "en-GB", hreflang: "en", nativeName: "English", inProduction: false },
+  { id: "en", tag: "en-GB", hreflang: "en", nativeName: "English", inProduction: true },
 ] as const satisfies readonly LanguageEntry[];
 
 export type Language = (typeof LANGUAGES)[number];
@@ -31,9 +31,18 @@ export function languageTag(language: LanguageId): string {
   return LANGUAGES.find((entry) => entry.id === language)?.tag ?? language;
 }
 
+// The rule of a language in preparation, apart from the registry: every language of today is in production, so only a
+// made-up entry can show that the production host leaves one out.
+export function languagesOn<T extends Pick<LanguageEntry, "inProduction">>(
+  hostname: string,
+  registry: readonly T[],
+): readonly T[] {
+  if (hostname !== PRODUCTION_HOSTNAME) return registry;
+  return registry.filter((language) => language.inProduction);
+}
+
 export function availableLanguages(hostname: string): readonly Language[] {
-  if (hostname !== PRODUCTION_HOSTNAME) return LANGUAGES;
-  return LANGUAGES.filter((language) => language.inProduction);
+  return languagesOn<Language>(hostname, LANGUAGES);
 }
 
 // The language of a `<html lang>` tag ("en-GB" → "en"); tags compare without case, as BCP 47 says. An unknown tag
