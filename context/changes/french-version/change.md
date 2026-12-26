@@ -1,7 +1,7 @@
 ---
 change_id: french-version
 title: Wersja francuska (S-76)
-status: plan_reviewed
+status: implementing
 created: 2026-12-26
 updated: 2026-12-26
 issue: 704
