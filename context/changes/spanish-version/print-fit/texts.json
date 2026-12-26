@@ -1,0 +1,488 @@
+{
+  "language": "es",
+  "chosen": {
+    "sheet.label.start": "a",
+    "sheet.sudoku.instruction": "a",
+    "sheet.dyktando.instruction": "a",
+    "sheet.krzyzowka.instruction": "a",
+    "sheet.kodowanie.zapisz.instruction": "a",
+    "card.dyktando.title": "a",
+    "card.kodowanie.title": "a",
+    "card.krzyzowka.title": "a",
+    "card.pieniadze.title": "a",
+    "card.niepasuje.title": "b",
+    "card.liczby.title": "b",
+    "card.odnajmniejszego.title": "a",
+    "card.szlaczki.title": "a"
+  },
+  "smallHours": {
+    "key": "sheet.zegar.partOfDay.smallHours",
+    "text": "de la madrugada",
+    "meaning": "nad ranem, po północy"
+  },
+  "texts": {
+    "sheet.label.start": [
+      {
+        "id": "a",
+        "text": "Inicio",
+        "meaning": "Początek"
+      },
+      {
+        "id": "b",
+        "text": "Salida",
+        "meaning": "Start wyścigu, ale też „Wyjście”"
+      }
+    ],
+    "sheet.label.finish": [
+      {
+        "id": "a",
+        "text": "Meta",
+        "meaning": "Meta"
+      }
+    ],
+    "sheet.symetria.instruction": [
+      {
+        "id": "a",
+        "text": "Dibuja la otra mitad, como en un espejo.",
+        "meaning": "Narysuj drugą połowę, jak w lustrze."
+      }
+    ],
+    "sheet.sekwencje.instruction": [
+      {
+        "id": "a",
+        "text": "¿Qué va en la casilla vacía? Complétala.",
+        "meaning": "Co pasuje w puste pole? Uzupełnij je."
+      }
+    ],
+    "sheet.sudoku.instruction": [
+      {
+        "id": "a",
+        "text": "Completa las casillas vacías. No repitas nada en filas, columnas ni bloques.",
+        "meaning": "Uzupełnij puste pola. Nic nie powtarzaj w rzędach, kolumnach ani blokach."
+      },
+      {
+        "id": "b",
+        "text": "Completa las casillas vacías. Nada se repite en una fila, columna o bloque.",
+        "meaning": "Uzupełnij puste pola. Nic się nie powtarza w rzędzie, kolumnie lub bloku."
+      }
+    ],
+    "sheet.sudoku.use": [
+      {
+        "id": "a",
+        "text": "Usa:",
+        "meaning": "Użyj:"
+      }
+    ],
+    "sheet.nonogram.instruction": [
+      {
+        "id": "a",
+        "text": "Colorea según los números. ¿Qué se esconde?",
+        "meaning": "Koloruj według liczb. Co się ukryło?"
+      }
+    ],
+    "sheet.nonogram.latwy.instruction": [
+      {
+        "id": "a",
+        "text": "Colorea cada fila según las pistas.",
+        "meaning": "Pokoloruj każdy rząd według wskazówek."
+      }
+    ],
+    "sheet.dyktando.instruction": [
+      {
+        "id": "a",
+        "text": "Empieza en el punto. Dibuja por las líneas siguiendo las flechas.",
+        "meaning": "Zacznij od kropki. Rysuj po liniach według strzałek."
+      },
+      {
+        "id": "b",
+        "text": "Empieza en el punto. Sigue las flechas por las líneas de la cuadrícula.",
+        "meaning": "Zacznij od kropki. Idź za strzałkami po liniach kratki."
+      }
+    ],
+    "sheet.pieniadze.instruction": [
+      {
+        "id": "a",
+        "text": "¿Dónde hay más dinero? Escribe <, > o =.",
+        "meaning": "Gdzie jest więcej pieniędzy? Wpisz <, > lub =."
+      }
+    ],
+    "sheet.niepasuje.instruction": [
+      {
+        "id": "a",
+        "text": "¿Cuál es el intruso? Rodéalo.",
+        "meaning": "Który jest intruzem? Zakreśl go."
+      }
+    ],
+    "sheet.kopiuj.instruction": [
+      {
+        "id": "a",
+        "text": "Copia el dibujo en la cuadrícula vacía.",
+        "meaning": "Przerysuj obrazek na pustą kratkę."
+      }
+    ],
+    "sheet.krzyzowka.instruction": [
+      {
+        "id": "a",
+        "text": "Completa las cuentas en horizontal y en vertical.",
+        "meaning": "Uzupełnij działania w poziomie i w pionie."
+      },
+      {
+        "id": "b",
+        "text": "Completa el crucigrama en horizontal y en vertical.",
+        "meaning": "Uzupełnij krzyżówkę w poziomie i w pionie."
+      },
+      {
+        "id": "c",
+        "text": "Completa el crucigrama. Lee hacia la derecha y abajo.",
+        "meaning": "Uzupełnij krzyżówkę. Czytaj w prawo i w dół."
+      }
+    ],
+    "sheet.odnajmniejszego.instruction": [
+      {
+        "id": "a",
+        "text": "Numera de menor a mayor. Usa números o puntos.",
+        "meaning": "Ponumeruj od najmniejszego do największego. Użyj liczb albo kropek."
+      }
+    ],
+    "sheet.cienie.instruction": [
+      {
+        "id": "a",
+        "text": "Une cada dibujo con su sombra.",
+        "meaning": "Połącz każdy obrazek z jego cieniem."
+      }
+    ],
+    "sheet.szlaczki.dots.instruction": [
+      {
+        "id": "a",
+        "text": "Repasa los puntos con el lápiz.",
+        "meaning": "Poprowadź ołówek po kropkach."
+      }
+    ],
+    "sheet.szlaczki.dotsThenFree.instruction": [
+      {
+        "id": "a",
+        "text": "Repasa los puntos y luego sigue sin ayuda.",
+        "meaning": "Poprowadź po kropkach, a potem rysuj dalej bez pomocy."
+      }
+    ],
+    "sheet.szlaczki.line.instruction": [
+      {
+        "id": "a",
+        "text": "Continúa la cenefa hasta el final de la línea.",
+        "meaning": "Dokończ szlaczek do końca linii."
+      }
+    ],
+    "sheet.liczby.byOne.instruction": [
+      {
+        "id": "a",
+        "text": "Sigue los números 1, 2, 3… del inicio a la meta.",
+        "meaning": "Idź po liczbach 1, 2, 3… od startu do mety."
+      }
+    ],
+    "sheet.liczby.byTwo.instruction": [
+      {
+        "id": "a",
+        "text": "Cuenta de 2 en 2: 2, 4, 6… del inicio a la meta.",
+        "meaning": "Licz co 2: 2, 4, 6… od startu do mety."
+      }
+    ],
+    "sheet.liczby.byFive.instruction": [
+      {
+        "id": "a",
+        "text": "Cuenta de 5 en 5: 5, 10, 15… del inicio a la meta.",
+        "meaning": "Licz co 5: 5, 10, 15… od startu do mety."
+      }
+    ],
+    "sheet.zegar.odczytaj.instruction": [
+      {
+        "id": "a",
+        "text": "¿Qué hora es? Escríbela debajo del reloj.",
+        "meaning": "Która godzina? Wpisz ją pod zegarem."
+      }
+    ],
+    "sheet.zegar.dorysuj.instruction": [
+      {
+        "id": "a",
+        "text": "Dibuja las agujas: la corta y la larga.",
+        "meaning": "Narysuj wskazówki: krótką i długą."
+      }
+    ],
+    "sheet.zegar.polacz.instruction": [
+      {
+        "id": "a",
+        "text": "Une cada reloj con su hora.",
+        "meaning": "Połącz każdy zegar z jego godziną."
+      }
+    ],
+    "sheet.zegar.partOfDay.morning": [
+      {
+        "id": "a",
+        "text": "de la mañana",
+        "meaning": "rano"
+      }
+    ],
+    "sheet.zegar.partOfDay.afternoon": [
+      {
+        "id": "a",
+        "text": "de la tarde",
+        "meaning": "po południu"
+      }
+    ],
+    "sheet.zegar.partOfDay.evening": [
+      {
+        "id": "a",
+        "text": "de la tarde",
+        "meaning": "po południu; hiszpański nie ma osobnego słowa na wieczór"
+      }
+    ],
+    "sheet.zegar.partOfDay.night": [
+      {
+        "id": "a",
+        "text": "de la noche",
+        "meaning": "w nocy, przed północą"
+      }
+    ],
+    "sheet.kodowanie.zapisz.instruction": [
+      {
+        "id": "a",
+        "text": "Busca el camino más corto a la meta. Escribe una flecha por cada paso.",
+        "meaning": "Znajdź najkrótszą drogę do mety. Zapisz jedną strzałkę na każdy krok."
+      },
+      {
+        "id": "b",
+        "text": "Escribe con flechas el camino más corto a la meta. Una flecha es un paso.",
+        "meaning": "Zapisz strzałkami najkrótszą drogę do mety. Jedna strzałka to jeden krok."
+      },
+      {
+        "id": "c",
+        "text": "Dibuja con flechas el camino más corto a la meta. Una flecha es un paso.",
+        "meaning": "Narysuj strzałkami najkrótszą drogę do mety. Jedna strzałka to jeden krok."
+      }
+    ],
+    "sheet.kodowanie.zapisz.instructionGrouped": [
+      {
+        "id": "a",
+        "text": "Escribe el camino más corto a la meta. Pon el número de casillas y la flecha.",
+        "meaning": "Zapisz najkrótszą drogę do mety. Wpisz liczbę kratek i strzałkę."
+      }
+    ],
+    "sheet.kodowanie.wykonaj.instruction": [
+      {
+        "id": "a",
+        "text": "Sigue las flechas. Rodea el dibujo al que llegas.",
+        "meaning": "Idź za strzałkami. Zakreśl obrazek, do którego dojdziesz."
+      }
+    ],
+    "speech.pieniadze.instruction": [
+      {
+        "id": "a",
+        "text": "¿Dónde hay más dinero? Pon el signo: mayor, menor o igual.",
+        "meaning": "Gdzie jest więcej pieniędzy? Wstaw znak: większe, mniejsze albo równe."
+      }
+    ],
+    "speech.niepasuje.instruction": [
+      {
+        "id": "a",
+        "text": "Elige el intruso de cada fila.",
+        "meaning": "Wybierz intruza w każdym rzędzie."
+      }
+    ],
+    "speech.odnajmniejszego.instruction": [
+      {
+        "id": "a",
+        "text": "Ordena los dibujos de menor a mayor. Arrástralos con el dedo.",
+        "meaning": "Ułóż obrazki od najmniejszego do największego. Przeciągnij je palcem."
+      }
+    ],
+    "speech.liczby.byOne.instruction": [
+      {
+        "id": "a",
+        "text": "Pasa el dedo por los números: uno, dos, tres, y así desde el inicio hasta la meta.",
+        "meaning": "Prowadź palcem po liczbach: jeden, dwa, trzy i tak od startu do mety."
+      }
+    ],
+    "speech.liczby.byTwo.instruction": [
+      {
+        "id": "a",
+        "text": "Cuenta de dos en dos: dos, cuatro, seis, y así desde el inicio hasta la meta.",
+        "meaning": "Licz co dwa: dwa, cztery, sześć i tak od startu do mety."
+      }
+    ],
+    "speech.liczby.byFive.instruction": [
+      {
+        "id": "a",
+        "text": "Cuenta de cinco en cinco: cinco, diez, quince, y así desde el inicio hasta la meta.",
+        "meaning": "Licz co pięć: pięć, dziesięć, piętnaście i tak od startu do mety."
+      }
+    ],
+    "speech.kodowanie.wykonaj.instruction": [
+      {
+        "id": "a",
+        "text": "Traza el camino que indican las flechas.",
+        "meaning": "Poprowadź drogę, którą wskazują strzałki."
+      }
+    ],
+    "card.cienie.title": [
+      {
+        "id": "a",
+        "text": "Sombras",
+        "meaning": "Cienie"
+      }
+    ],
+    "card.dyktando.title": [
+      {
+        "id": "a",
+        "text": "Dictado gráfico",
+        "meaning": "Dyktando graficzne"
+      },
+      {
+        "id": "b",
+        "text": "Dibujo con flechas",
+        "meaning": "Rysunek ze strzałkami"
+      }
+    ],
+    "card.kodowanie.title": [
+      {
+        "id": "a",
+        "text": "Sigue las flechas",
+        "meaning": "Idź za strzałkami"
+      },
+      {
+        "id": "b",
+        "text": "Programación con flechas",
+        "meaning": "Programowanie strzałkami"
+      },
+      {
+        "id": "c",
+        "text": "Primeros códigos",
+        "meaning": "Pierwsze kody"
+      }
+    ],
+    "card.krzyzowka.title": [
+      {
+        "id": "a",
+        "text": "Crucigrama matemático",
+        "meaning": "Krzyżówka matematyczna"
+      },
+      {
+        "id": "b",
+        "text": "Crucigrama de cuentas",
+        "meaning": "Krzyżówka z działaniami"
+      }
+    ],
+    "card.pieniadze.title": [
+      {
+        "id": "a",
+        "text": "Dónde hay más dinero",
+        "meaning": "Gdzie jest więcej pieniędzy"
+      },
+      {
+        "id": "b",
+        "text": "Quién tiene más",
+        "meaning": "Kto ma więcej"
+      }
+    ],
+    "card.niepasuje.title": [
+      {
+        "id": "a",
+        "text": "El intruso",
+        "meaning": "Intruz"
+      },
+      {
+        "id": "b",
+        "text": "Busca el intruso",
+        "meaning": "Znajdź intruza"
+      }
+    ],
+    "card.labirynt.title": [
+      {
+        "id": "a",
+        "text": "Laberinto",
+        "meaning": "Labirynt"
+      }
+    ],
+    "card.liczby.title": [
+      {
+        "id": "a",
+        "text": "Laberinto de números",
+        "meaning": "Labirynt z liczb"
+      },
+      {
+        "id": "b",
+        "text": "Laberinto numérico",
+        "meaning": "Labirynt liczbowy"
+      }
+    ],
+    "card.nonogram.title": [
+      {
+        "id": "a",
+        "text": "Nonograma",
+        "meaning": "Nonogram"
+      }
+    ],
+    "card.odnajmniejszego.title": [
+      {
+        "id": "a",
+        "text": "De menor a mayor",
+        "meaning": "Od najmniejszego do największego"
+      },
+      {
+        "id": "b",
+        "text": "Ordena por tamaño",
+        "meaning": "Ułóż według wielkości"
+      }
+    ],
+    "card.sekwencje.title": [
+      {
+        "id": "a",
+        "text": "Secuencias",
+        "meaning": "Sekwencje"
+      }
+    ],
+    "card.kopiuj.title": [
+      {
+        "id": "a",
+        "text": "Copia el dibujo",
+        "meaning": "Skopiuj obrazek"
+      }
+    ],
+    "card.sudoku.title": [
+      {
+        "id": "a",
+        "text": "Sudoku",
+        "meaning": "Sudoku"
+      }
+    ],
+    "card.symetria.title": [
+      {
+        "id": "a",
+        "text": "Simetría",
+        "meaning": "Symetria"
+      }
+    ],
+    "card.szlaczki.title": [
+      {
+        "id": "a",
+        "text": "Grafomotricidad",
+        "meaning": "Ćwiczenie ręki przed pisaniem (słowo z przedszkoli)"
+      },
+      {
+        "id": "b",
+        "text": "Trazos y cenefas",
+        "meaning": "Kreski i szlaczki"
+      },
+      {
+        "id": "c",
+        "text": "Cenefas",
+        "meaning": "Szlaczki"
+      }
+    ],
+    "card.zegar.title": [
+      {
+        "id": "a",
+        "text": "El reloj",
+        "meaning": "Zegar"
+      }
+    ]
+  }
+}
