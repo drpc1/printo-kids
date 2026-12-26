@@ -4,7 +4,7 @@
 
 Karta „Zegar” w trybie Odczytaj dostaje widok gry. Dziecko widzi tarczę ze wskazówkami, wpisuje godzinę i minuty klawiaturą cyfr w dwa pola pod tarczą i sprawdza kartę przyciskiem ✓ (S-78, GitHub 697, MS-05).
 
-**Implementacja rusza dopiero, gdy użytkowniczka zatwierdzi makietę** (`makieta.html`) i odpowie na „Otwarte pytania”.
+**Układ zatwierdzony: wariant A z makiety** (`makieta.html`, decyzja 2026-12-26). Implementacja rusza, gdy użytkowniczka odpowie na pytania 2–5 z „Otwartych pytań” i da zgodę na start.
 
 ## Założenia
 
@@ -23,7 +23,7 @@ Plan powstał w nocy, bez rozmowy. Tam, gdzie skill zadałby pytanie, przyjęta 
 
 Decyzje użytkowniczki. Plan przyjmuje rekomendację, dopóki nie zapadnie inna. Wszystkie można sprawdzić w makiecie.
 
-1. **Układ: A czy B?** Rekomendacja: **A**, jedna duża tarcza, a nad nią (w poziomie obok) sześć małych. Na telefonie 360×800 tarcza ma 334–348 px. W B stoi sześć tarcz jak na kartce, po 101–121 px, a stuknięcie je przybliża. B wygląda jak kartka, ale dziecko musi rozumieć przybliżenie i lupę. Wybór B zmienia fazę 2, a fazy 1 prawie nie.
+1. **Układ: A czy B?** **Zdecydowane 2026-12-26: A**, jedna duża tarcza, a nad nią (w poziomie obok) sześć małych. Na telefonie 360×800 tarcza ma 334–348 px. W B stoi sześć tarcz jak na kartce, po 101–121 px, a stuknięcie je przybliża. B wygląda jak kartka, ale dziecko musi rozumieć przybliżenie i lupę.
 2. **Czy „gotowe” (↵) prowadzi dalej?** Rekomendacja: **tak**, z godziny do minut, potem do następnej tarczy. W krzyżówce 14 grudnia wybrałaś inaczej: ↵ tylko kończy wpis, żeby dziecko nie traciło z oczu działania. Tutaj następna tarcza to nowe zadanie, a bez tego dochodzi stuknięcie przy każdej z sześciu tarcz.
 3. **Czy klawisz cyfry, z której nie powstanie żadna godzina, ma być nieaktywny?** Rekomendacja: **tak**. Bez „24 h” po „1” działają tylko 0, 1 i 2, więc nie da się wpisać 19:30 ani 75 minut. Zakres jest ten sam dla każdej tarczy i nie zależy od odpowiedzi, więc niczego nie zdradza. Druga możliwość: dowolne dwie cyfry, a 19:30 na karcie bez „24 h” jest złą odpowiedzią dopiero po ✓.
 4. **Czy aplikacja dopisuje zero do jednej cyfry minut?** Rekomendacja: **tak**, przy zakończeniu wpisu „5” staje się „05”, a „0” staje się „00”. Dziecko, które na Poziomie 1 wpisze „7:0”, nie utknie i widzi poprawny zapis. Druga możliwość: ✓ czeka na dwie cyfry.

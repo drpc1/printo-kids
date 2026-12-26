@@ -10,4 +10,4 @@ archived_at: null
 
 ## Notes
 
-S-78 w `context/foundation/roadmap.md`, kamień M-9. Dokumentacja (research, makieta, plan) powstała w nocy 2026-12-26 bez udziału użytkowniczki. Implementacja rusza dopiero po jej zgodzie na makietę.
+S-78 w `context/foundation/roadmap.md`, kamień M-9. Dokumentacja (research, makieta, plan) powstała w nocy 2026-12-26 bez udziału użytkowniczki. 2026-12-26 użytkowniczka wybrała układ A z makiety. Na odpowiedź czekają pytania 2–5 z `plan.md`.

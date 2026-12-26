@@ -22,7 +22,7 @@ Wiersze z „czeka” to rekomendacje, które potwierdza użytkowniczka.
 
 | Decyzja                       | Wybór                                        | Dlaczego                                          | Źródło        |
 | ----------------------------- | -------------------------------------------- | ------------------------------------------------- | ------------- |
-| Układ (czeka)                 | A: jedna duża tarcza i pasek sześciu małych  | Tarcza 334–348 px na telefonie zamiast 101–121 px | Plan, makieta |
+| Układ (wybrany 2026-12-26)    | A: jedna duża tarcza i pasek sześciu małych  | Tarcza 334–348 px na telefonie zamiast 101–121 px | Plan, makieta |
 | „Gotowe” (czeka)              | Prowadzi do minut, potem do następnej tarczy | Mniej stuknięć, każda tarcza to osobne zadanie    | Plan          |
 | Zakres cyfr (czeka)           | Klawisz niemożliwej cyfry jest nieaktywny    | Nie da się wpisać 19:30 bez „24 h” ani 75 minut   | Plan          |
 | Zero w minutach (czeka)       | „5” → „05”, „0” → „00” na koniec wpisu       | Dziecko nie utknie na „7:0”                       | Plan          |
@@ -49,7 +49,7 @@ Reguły w nowym `src/lib/clock/read-play.ts`. `digit-entry.ts` dostaje limity po
 | 2. Widok gry                   | Gra na stagingu, teksty, e2e       | Układ w poziomie i na niskim ekranie       |
 | 3. Mutacje i próba z dzieckiem | Sprawdzone testy i wnioski z próby | Dziecko nie rozumie ↵ albo paska           |
 
-**Prerequisites:** zgoda na makietę i odpowiedzi na pięć pytań z planu.
+**Prerequisites:** odpowiedzi na cztery pytania z planu (2–5) i zgoda na start. Układ A jest wybrany.
 **Estimated effort:** 3 fazy, każda to osobny PR.
 
 ## Open Risks & Assumptions
