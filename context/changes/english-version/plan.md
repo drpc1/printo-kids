@@ -768,8 +768,8 @@ Teksty, które czyta tylko markup `.astro` (zdanie pod nagłówkiem, opisy kart,
 
 #### Manual
 
-- [ ] 6.4 Na iPhonie i Androidzie głośnik na `/en/<karta>` czyta po angielsku, drugie stuknięcie przerywa
-- [ ] 6.5 Na polskiej stronie głośnik czyta jak przed zmianą
+- [x] 6.4 Na iPhonie i Androidzie głośnik na `/en/<karta>` czyta po angielsku, drugie stuknięcie przerywa
+- [x] 6.5 Na polskiej stronie głośnik czyta jak przed zmianą
 
 ### Phase 7: Przegląd, e2e i włączenie na produkcji
 
