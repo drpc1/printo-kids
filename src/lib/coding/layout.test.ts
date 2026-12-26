@@ -3,12 +3,12 @@ import { describe, test } from "node:test";
 import { LANGUAGES } from "../../i18n/languages.ts";
 import { codingPlainInstruction } from "../sheet/card-instructions.ts";
 import { layoutPlainInstruction } from "../sheet/plain-instruction.ts";
-import { instructionBoxHeight } from "../sheet/speech.ts";
+import { estimatedTextWidth, instructionBoxHeight } from "../sheet/speech.ts";
 import { type CodingCard } from "./card.ts";
 import { generateCodingCard } from "./generate.ts";
-import { layoutCodingSheet, type CodingRect } from "./layout.ts";
+import { layoutCodingSheet, startTextSize, type CodingRect } from "./layout.ts";
 import { CODING_LEVELS, CODING_MODES, codingInstructionKey } from "./levels.ts";
-import { CODING_SHEET } from "./sheet.ts";
+import { CODING_BOARD, CODING_SHEET } from "./sheet.ts";
 import { t } from "../../i18n/t.ts";
 import { levelLabel } from "../level-text.ts";
 
@@ -129,5 +129,47 @@ void describe("layoutCodingSheet", () => {
     // A level 4 path written one arrow per command would need many rows: 10 columns of 18 mm cells leave no room.
     const zigzag = Array.from({ length: 24 }, (_, i) => (i % 2 === 0 ? "R" : "D")) as CodingCard["path"];
     assert.throws(() => layoutCodingSheet({ ...card, path: zigzag }, WITH_CHARACTER), /margin/);
+  });
+});
+
+void describe("startTextSize", () => {
+  const circles = [
+    ...CODING_LEVELS.map((level) => ({
+      name: levelLabel("pl", level.name),
+      cell: level.cell,
+      stroke: SHEET.startCircleStroke,
+    })),
+    { name: "board of the game view", cell: CODING_BOARD.cell, stroke: CODING_BOARD.startCircleStroke },
+  ];
+  const usual = (cell: number): number => cell * SHEET.startTextShare;
+  /** How far the corners of the capital letters are from the centre of the circle. */
+  const reach = (word: string, size: number): number =>
+    Math.hypot(estimatedTextWidth(word, size) / 2, size * SHEET.baselineShift);
+  const inside = (cell: number, stroke: number): number => cell * SHEET.startCircleShare - stroke / 2;
+
+  void test("the start word of every language stays in the circle, at no less than 90% of the usual size", () => {
+    for (const { id } of LANGUAGES) {
+      const word = t(id, "sheet.label.start");
+      for (const { name, cell, stroke } of circles) {
+        const size = startTextSize(word, cell, stroke);
+        assert.ok(reach(word, size) <= inside(cell, stroke) + EPSILON, `${id} ${name}: outside the circle`);
+        assert.ok(size >= 0.9 * usual(cell), `${id} ${name}: ${size} of ${usual(cell)}`);
+      }
+    }
+  });
+
+  void test('"Start" keeps exactly the usual size, on the sheet and on the board', () => {
+    for (const { name, cell, stroke } of circles) {
+      assert.equal(startTextSize("Start", cell, stroke), usual(cell), name);
+    }
+  });
+
+  void test("six letters shrink until they touch the circle and stay over 90%; seven do not", () => {
+    for (const { name, cell, stroke } of circles) {
+      const six = startTextSize("abcdef", cell, stroke);
+      assert.ok(six < usual(cell) && six >= 0.9 * usual(cell), `${name}: ${six / usual(cell)}`);
+      assert.ok(Math.abs(reach("abcdef", six) - inside(cell, stroke)) < EPSILON, `${name}: not the largest size`);
+      assert.ok(startTextSize("abcdefg", cell, stroke) < 0.9 * usual(cell), name);
+    }
   });
 });

@@ -7,7 +7,8 @@
 import { expect, test, type Locator, type Page } from "@playwright/test";
 import { LANGUAGES } from "../../src/i18n/languages.ts";
 import { t } from "../../src/i18n/t.ts";
-import { PARTS_OF_DAY, partOfDayKey } from "../../src/lib/clock/levels.ts";
+import { partOfDayKey } from "../../src/lib/clock/card.ts";
+import { CLOCK_HOURS_24 } from "../../src/lib/clock/levels.ts";
 import { expectSpeakerClear, LOCAL_POLISH, mockSpeech } from "./speech-mock";
 
 interface Box {
@@ -169,7 +170,8 @@ test("Nowa karta stays on the screen of a phone turned sideways", async ({ page 
 
 test("the part of the day fits the board in every language", async ({ page }) => {
   await openGame(page, "Poziom 5", true);
-  const words = LANGUAGES.flatMap(({ id }) => PARTS_OF_DAY.map((part) => t(id, partOfDayKey(part.id))));
+  const keys = [...new Set(CLOCK_HOURS_24.map(partOfDayKey))];
+  const words = LANGUAGES.flatMap(({ id }) => keys.map((key) => t(id, key)));
   const room = await box(game(page).locator("[data-card-key]"));
   for (const word of words) {
     await game(page)

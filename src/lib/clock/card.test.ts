@@ -8,10 +8,14 @@ import {
   hourAngle,
   minuteAngle,
   partOfDay,
+  partOfDayKey,
   type ClockCard,
   type ClockCardTarget,
   type ClockTime,
 } from "./card.ts";
+import { CLOCK_HOURS_24 } from "./levels.ts";
+import { LANGUAGES } from "../../i18n/languages.ts";
+import { t } from "../../i18n/t.ts";
 
 const at = (h: number, m: number): ClockTime => ({ h, m });
 
@@ -171,5 +175,38 @@ void describe("clockProblems", () => {
   void test("digital-beside-own-dial: in Połącz no digital clock stands level with its own dial", () => {
     assert.deepEqual(clockProblems({ ...match(), order: [0, 2, 3, 4, 1] }, MATCH), ["digital-beside-own-dial"]);
     assert.deepEqual(clockProblems({ ...match(), order: [4, 3, 1, 0, 2] }, MATCH), []);
+  });
+});
+
+void describe("partOfDayKey", () => {
+  void test("the word of the part of the day; past midnight (0-4) its own, at 22 and 23 the word of the night", () => {
+    const runs = [
+      ["smallHours", 5],
+      ["morning", 7],
+      ["afternoon", 6],
+      ["evening", 4],
+      ["night", 2],
+    ] as const;
+    assert.deepEqual(
+      Array.from({ length: 24 }, (_, hour) => partOfDayKey(hour)),
+      runs.flatMap(([part, hours]) => Array.from({ length: hours }, () => `sheet.zegar.partOfDay.${part}`)),
+    );
+  });
+
+  void test("Polish and English call the hours past midnight what they call the night", () => {
+    for (const language of ["pl", "en"] as const) {
+      assert.equal(t(language, partOfDayKey(2)), t(language, partOfDayKey(23)), language);
+    }
+  });
+
+  // Otherwise a card with "24 h" would have two right answers: the same hands and word for h:mm and (h + 12):mm.
+  void test("in every language h and h + 12 have different words wherever a card may show both", () => {
+    const hours = CLOCK_HOURS_24.filter((hour) => CLOCK_HOURS_24.includes(hour + 12));
+    assert.deepEqual(hours, [1, 2, 3, 7, 8]);
+    for (const { id } of LANGUAGES) {
+      for (const hour of hours) {
+        assert.notEqual(t(id, partOfDayKey(hour)), t(id, partOfDayKey(hour + 12)), `${id} ${hour}`);
+      }
+    }
   });
 });

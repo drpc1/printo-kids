@@ -1,7 +1,7 @@
 ---
 change_id: spanish-version
 title: Wersja hiszpańska (S-74)
-status: plan_reviewed
+status: implementing
 created: 2026-12-26
 updated: 2026-12-26
 issue: 702

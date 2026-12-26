@@ -131,7 +131,7 @@ export function clockModeById(id: ClockModeId): ClockMode {
   return mode;
 }
 
-/** The part of the day whose word stands under a dial when "24 h" is on: `sheet.zegar.partOfDay.<id>`. */
+/** The part of the day of an hour; the word under a dial with "24 h" comes from `partOfDayKey` (card.ts). */
 export type PartOfDay = "morning" | "afternoon" | "evening" | "night";
 
 /**
@@ -150,11 +150,6 @@ export const PARTS_OF_DAY: readonly { id: PartOfDay; first: number; last: number
  * part ("w południe" or "po południu"?) leaves no doubt (PRD Business Logic "Karta „Zegar”", decision 2026-11-15).
  */
 export const BORDER_HOURS: readonly number[] = PARTS_OF_DAY.flatMap((part) => [part.first, part.last]);
-
-/** The dictionary key of the word for a part of the day. */
-export function partOfDayKey(part: PartOfDay): PlainMessageKey {
-  return `sheet.zegar.partOfDay.${part}`;
-}
 
 /** The hours of a card without "24 h": 1:00-12:59, so 12:30 and never 0:30. */
 export const CLOCK_HOURS_12: readonly number[] = Array.from({ length: 12 }, (_, i) => i + 1);

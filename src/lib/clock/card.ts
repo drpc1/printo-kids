@@ -1,3 +1,4 @@
+import type { PlainMessageKey } from "../../i18n/t.ts";
 import {
   BORDER_HOURS,
   clockLevelById,
@@ -59,6 +60,16 @@ export function partOfDay(hour: number): PartOfDay {
     if (inside) return part.id;
   }
   throw new Error(`No part of the day for hour ${hour}`);
+}
+
+/**
+ * The dictionary key of the word under a dial for an hour 0-23: the word of its part of the day, but the hours past
+ * midnight have their own (`smallHours`), because a language may call 2:00 differently from 23:00. Polish and English
+ * do not.
+ */
+export function partOfDayKey(hour: number): PlainMessageKey {
+  const part = partOfDay(hour);
+  return `sheet.zegar.partOfDay.${part === "night" && hour < 12 ? "smallHours" : part}`;
 }
 
 /** The hour hand in degrees clockwise from 12: 30 per hour and 0.5 per minute, as on a real clock (7:30 is 225). */

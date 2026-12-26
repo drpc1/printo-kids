@@ -8,11 +8,11 @@ import {
   formatClockTime,
   hourAngle,
   minuteAngle,
-  partOfDay,
+  partOfDayKey,
   type ClockCard,
   type ClockTime,
 } from "@/lib/clock/card";
-import { clockLevelById, partOfDayKey } from "@/lib/clock/levels";
+import { clockLevelById } from "@/lib/clock/levels";
 import type { ClockReadEntry, ClockReadPart, ClockReadPlayState } from "@/lib/clock/read-play";
 import { cn } from "@/lib/utils";
 
@@ -238,7 +238,7 @@ export function ClockReadPlayBoard({
             data-part-of-day=""
             className={cn("play-wide:text-[22px] text-center text-2xl leading-[1.1] whitespace-nowrap")}
           >
-            {t(language, partOfDayKey(partOfDay(time.h)))}
+            {t(language, partOfDayKey(time.h))}
           </div>
         ) : null}
         <div
