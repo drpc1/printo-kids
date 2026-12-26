@@ -25,6 +25,16 @@ Run from the repo root on Node 22.14.0 (@.nvmrc). Scripts: @package.json.
 
 Husky lint-staged runs `eslint --fix` on `*.{ts,tsx,astro}` and `prettier --write` on `*.{json,css,md}`.
 
+## Reading files
+
+Bulk reads in the first steps are what fills a session's context, not the files loaded at the start. This section overrides the 10x skills where they say to read files fully or never to use `limit`/`offset`.
+
+- Search first (Grep), then Read only the range you need. Read a whole source file only when you are about to change it or it is short (under ~150 lines).
+- In a session for one phase, read from `plan.md` the sections before the first phase, that phase, Testing Strategy and its part of `## Progress`; skip the other phases. Open `research.md` and `decisions.md` by heading, for a question the phase raises. Read a document whole when it is the subject of the session: the research when writing the plan, the plan when reviewing the plan.
+- Do not join several whole files in one `cat`, and do not send several such commands in one step. Keep the output of a command under ~8,000 characters (`grep -n`, `sed -n`, `git diff --stat` before the full diff). For tests, lint and builds, print the failures and the summary; never cut the output so that a failure is hidden.
+- Do not read again what is already in the context, unless the file has changed since.
+- When a question needs a sweep of many files and only the conclusion matters, give it to a read-only search subagent (Explore in Claude Code) and ask for conclusions with `file:line`. It keeps the main context small but does not lower total usage, so do not use it for a few files.
+
 ## Structure and conventions
 
 - `src/pages/` routes and `src/pages/api/` endpoints; `src/layouts/` Astro layouts; `src/components/` Astro + React; `src/components/ui/` shadcn new-york (@components.json); `src/lib/` helpers.
