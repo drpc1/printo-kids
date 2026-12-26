@@ -562,7 +562,7 @@ Każda wyspa ładuje dziś słowniki wszystkich języków. Decyzja o ładowaniu 
 
 #### Automated
 
-- [x] 1.1 Pomiar obejmuje wszystkie klucze `sheet.*` i `speech.*`, a każdy wybrany tekst mieści się w limicie
+- [x] 1.1 Pomiar obejmuje wszystkie klucze `sheet.*` i `speech.*`, a każdy wybrany tekst mieści się w limicie — 1137f3df
 - [x] 1.2 Typy skryptu i podglądu: `npx astro check` — 1137f3df
 
 #### Manual
