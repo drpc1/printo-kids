@@ -553,11 +553,11 @@ Każda wyspa ładuje dziś słowniki wszystkich języków. Trzeci słownik doło
 
 #### Automated
 
-- [x] 1.1 Testy jednostkowe, w tym przełącznik z trzema językami: `npm test`
-- [x] 1.2 Typy, lint, zależności i build
-- [x] 1.3 E2E przełącznika, angielskie i „Jak to działa”
-- [x] 1.4 Smoke na `npm run preview`
-- [x] 1.5 Arkusz angielski zbudowany nowym skryptem do pliku tymczasowego ma tę samą treść co zbudowany starym
+- [x] 1.1 Testy jednostkowe, w tym przełącznik z trzema językami: `npm test` — d1b5344f
+- [x] 1.2 Typy, lint, zależności i build — d1b5344f
+- [x] 1.3 E2E przełącznika, angielskie i „Jak to działa” — d1b5344f
+- [x] 1.4 Smoke na `npm run preview` — d1b5344f
+- [x] 1.5 Arkusz angielski zbudowany nowym skryptem do pliku tymczasowego ma tę samą treść co zbudowany starym — d1b5344f
 
 #### Manual
 
