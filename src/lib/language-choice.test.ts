@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, test } from "node:test";
+import { LANGUAGES } from "../i18n/languages.ts";
 import { readLanguageChoice, writeLanguageChoice, type LanguageChoiceStorage } from "./language-choice.ts";
 
 const KEY = "printo-kids:language";
@@ -10,12 +11,11 @@ void describe("readLanguageChoice", () => {
   });
 
   void test("a stored language id reads back as that id", () => {
-    assert.equal(readLanguageChoice(memoryStorage("en")), "en");
-    assert.equal(readLanguageChoice(memoryStorage("pl")), "pl");
+    for (const { id } of LANGUAGES) assert.equal(readLanguageChoice(memoryStorage(id)), id);
   });
 
   void test("an unknown language, a tag instead of an id and an empty string read null", () => {
-    assert.equal(readLanguageChoice(memoryStorage("de")), null);
+    assert.equal(readLanguageChoice(memoryStorage("xx")), null);
     assert.equal(readLanguageChoice(memoryStorage("en-GB")), null);
     assert.equal(readLanguageChoice(memoryStorage("")), null);
   });

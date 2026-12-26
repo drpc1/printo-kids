@@ -1,5 +1,5 @@
 import { LevelRow, levelRowClass } from "@/components/LevelRow";
-import { DIALOG_ROW_CLASS } from "@/components/ProfileCorner";
+import { DIALOG_ROW_CLASS } from "@/components/dialog-row";
 import { Button } from "@/components/ui/button";
 import { useLanguage } from "@/hooks/useLanguage";
 import { levelOptions } from "@/lib/level-text";
