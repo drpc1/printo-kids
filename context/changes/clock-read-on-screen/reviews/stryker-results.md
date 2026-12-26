@@ -28,6 +28,20 @@ Ocalałe 11, przejrzane pojedynczo, bez asercji (nie dają błędu widocznego dl
 - `read-play.ts:133` (`part === null` w `typeDigit`): to samo sprawdza `acceptsDigit` w drugiej części warunku (równoważny).
 - `read-play.ts:234` (`replace: true` po rozwiązaniu): brak zaznaczonego pola, a nowa karta zaczyna od nowego stanu (równoważny).
 
+### Po fazie 4 (pełna godzina, cofnięcie, strzałki tarczy)
+
+| Przebieg       | Wynik  | Ubite | Ocalałe |
+| -------------- | ------ | ----- | ------- |
+| 3 (2026-12-26) | 93,42% | 298   | 21      |
+
+Przebieg 3 jest złożony z pełnego i zawężonego do linii 100–163. W pełnym 56 mutantów z tych linii skończyło się limitem czasu, więc fragment poszedł drugi raz z `--timeoutMS 30000 --concurrency 3`: 79 ubitych, 4 ocalałe, bez limitów czasu.
+
+Ocalałe 21, bez nowych asercji:
+
+- 10 to lista `DIGITS` bez jednej cyfry. Pełną godzinę rozpoznaje się po tym, że nie pasuje żadna cyfra, a po „0”, „1” i „2” pasuje ich kilka, więc brak jednej niczego nie zmienia (równoważne).
+- 11 to te same miejsca co wyżej (numery linii się przesunęły).
+- W nowych funkcjach (`canTurn`, `turnDial`, `canErase`, `canFinish`) nic nie ocalało.
+
 ## Reguły wpisu (`play/digit-entry.ts`)
 
 Powtórzenie: `npm run mutate:on-screen-math-crossword -- --mutate "src/lib/play/digit-entry.ts"` (ok. 2 min).

@@ -9,7 +9,8 @@
 // the plan, decision 2026-12-20) and is gone without voices. The layout with the speaker is in the
 // *-on-screen-layout.spec.ts files. english-version (phase 6; S-72, GitHub 700): in every translated language
 // (translations.ts) the sudoku sentence is read by a voice of that language, and Polish voices alone give no speaker;
-// the other cards on /en/ are in english-play.spec.ts.
+// the other cards on /en/ are in english-play.spec.ts. clock-read-on-screen (phase 4; S-78): "Zegar" (Odczytaj, "24 h")
+// has a second, small speaker at the part of the day, which reads that word only, one text at a time in the view.
 import { expect, test, type Locator, type Page } from "@playwright/test";
 import { t } from "../../src/i18n/t.ts";
 import { cardTitle } from "../../src/lib/cards.ts";
@@ -219,6 +220,68 @@ for (const card of OTHER_CARDS) {
     await expect(view.getByRole("button", { name: SPEAKER })).toHaveCount(0);
   });
 }
+
+const PART_OF_DAY = /^(rano|po południu|wieczorem|w nocy)$/;
+
+async function openClock24(page: Page, voices: readonly MockVoice[]): Promise<Locator> {
+  await mockSpeech(page, voices);
+  await page.goto("/clock");
+  await page.getByRole("switch", { name: "24 h" }).click();
+  await page.getByRole("button", { name: "Generuj" }).click();
+  await expect(page.getByRole("img", { name: "Zegar" })).toBeVisible();
+  await page.getByRole("button", { name: "Rozwiąż na ekranie" }).click();
+  const view = page.getByRole("dialog", { name: "Zegar na ekranie" });
+  await expect(view).toBeVisible();
+  return view;
+}
+
+test("Zegar 24 h: a tap on the part of the day reads that word only, one text at a time", async ({ page }) => {
+  const view = await openClock24(page, [NETWORK_POLISH, LOCAL_POLISH]);
+  const word = await view.locator("[data-part-of-day]").innerText();
+  expect(word).toMatch(PART_OF_DAY);
+  const wordSpeaker = view.getByRole("button", { name: `Przeczytaj: ${word}` });
+  const instruction = view.getByRole("button", { name: SPEAKER });
+
+  await wordSpeaker.click();
+  await expect(wordSpeaker).toHaveAttribute("aria-pressed", "true");
+  await expect(instruction).toHaveAttribute("aria-pressed", "false");
+  expect((await speechLog(page)).spoken).toEqual([{ text: word, voice: LOCAL_POLISH.name, lang: "pl-PL" }]);
+  // Listening does not end the entry: the hour stays selected and takes the next digit.
+  await page.keyboard.press("7");
+  await expect(view.locator('[data-field="hours"]')).toHaveAttribute("data-entry", "7");
+
+  // The other speaker takes over; a second tap on it stops.
+  await instruction.click();
+  await expect(instruction).toHaveAttribute("aria-pressed", "true");
+  await expect(wordSpeaker).toHaveAttribute("aria-pressed", "false");
+  let log = await speechLog(page);
+  expect(log.spoken.map((line) => line.text)).toEqual([word, "Która godzina? Wpisz pod zegarem."]);
+  expect(log.cancels).toBe(1);
+  await instruction.click();
+  expect((await speechLog(page)).speaking).toBe(false);
+
+  // A second tap on the word stops it, the end of the reading puts it at rest, and the leave dialog stops it.
+  await wordSpeaker.click();
+  await wordSpeaker.click();
+  await expect(wordSpeaker).toHaveAttribute("aria-pressed", "false");
+  expect((await speechLog(page)).speaking).toBe(false);
+  await wordSpeaker.click();
+  await endSpeech(page);
+  await expect(wordSpeaker).toHaveAttribute("aria-pressed", "false");
+  await wordSpeaker.click();
+  await view.getByRole("button", { name: "Wyjdź" }).click();
+  await expect(page.getByRole("dialog", { name: "Gra trwa. Wyjść?" })).toBeVisible();
+  await expect.poll(async () => (await speechLog(page)).speaking).toBe(false);
+  log = await speechLog(page);
+  expect(log.spoken.slice(2).map((line) => line.text)).toEqual([word, word, word]);
+});
+
+test("Zegar 24 h without a Polish voice: the part of the day is plain text", async ({ page }) => {
+  const view = await openClock24(page, [LOCAL_ENGLISH]);
+  await expect(view.locator("[data-part-of-day]")).toHaveText(PART_OF_DAY);
+  await expect(view.locator("[data-speak-word]")).toHaveCount(0);
+  await expect(view.getByRole("button", { name: SPEAKER })).toHaveCount(0);
+});
 
 for (const { id, name } of TRANSLATIONS) {
   const title = cardTitle(id, "sudoku");

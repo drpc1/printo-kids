@@ -2,7 +2,7 @@
 
 Plik buduje `node --experimental-strip-types scripts/translation-review.mjs`. Nie poprawiaj go ręcznie: poprawki wchodzą do `src/i18n/messages/en/*.ts`, a arkusz buduje się od nowa.
 
-Tekstów: **414** (słownik aplikacji 355, słownik stron 59). Czyta głośnik: 15. Drukuje się na kartce: 31.
+Tekstów: **418** (słownik aplikacji 359, słownik stron 59). Czyta głośnik: 15. Drukuje się na kartce: 31.
 
 Strony otwieraj lokalnie albo na stagingu; na produkcji angielski pojawia się po wydaniu `main` → `prod`. Nawiasy `{…}` to miejsca na imię, liczbę albo nazwę. Formy „one” / „other” to liczba pojedyncza i mnoga.
 
@@ -393,7 +393,7 @@ Zdania z „głośnik” w kolumnie „Gdzie widać” są też w tabeli wyżej.
 
 <!-- prettier-ignore-end -->
 
-## Widok gry (50)
+## Widok gry (54)
 
 <!-- prettier-ignore-start -->
 
@@ -402,6 +402,7 @@ Zdania z „głośnik” w kolumnie „Gdzie widać” są też w tabeli wyżej.
 | `play.open` | Rozwiąż na ekranie | Solve on screen | ekran | widok gry („Solve on screen”) na kartach na ekranie |
 | `play.title` | {title} na ekranie | {title} on screen | ekran | widok gry („Solve on screen”) na kartach na ekranie |
 | `play.readInstruction` | Przeczytaj polecenie | Read the instruction | ekran | widok gry („Solve on screen”) na kartach na ekranie |
+| `play.readWord` | Przeczytaj: {word} | Read: {word} | ekran | widok gry („Solve on screen”) na kartach na ekranie |
 | `play.exit` | Wyjdź | Leave | ekran | widok gry („Solve on screen”) na kartach na ekranie |
 | `play.leave.title` | Gra trwa. Wyjść? | Game in progress. Leave? | ekran | widok gry („Solve on screen”) na kartach na ekranie |
 | `play.leave.description` | Plansza nie zostanie zapisana. | The board will not be saved. | ekran | widok gry („Solve on screen”) na kartach na ekranie |
@@ -416,6 +417,7 @@ Zdania z „głośnik” w kolumnie „Gdzie widać” są też w tabeli wyżej.
 | `play.keypad` | Klawiatura cyfr | Number keypad | ekran | widok gry („Solve on screen”) na kartach na ekranie |
 | `play.keypad.erase` | Cofnij | Delete | ekran | widok gry („Solve on screen”) na kartach na ekranie |
 | `play.keypad.done` | Gotowe | Done | ekran | widok gry („Solve on screen”) na kartach na ekranie |
+| `play.keypad.next` | Dalej | Next | ekran | widok gry („Solve on screen”) na kartach na ekranie |
 | `play.empty` | puste | empty | ekran | widok gry („Solve on screen”) na kartach na ekranie |
 | `play.row` | Rząd {row} | Row {row} | ekran | widok gry („Solve on screen”) na kartach na ekranie |
 | `play.gridCell` | Rząd {row}, kolumna {column} | Row {row}, column {column} | ekran | widok gry („Solve on screen”) na kartach na ekranie |
@@ -429,6 +431,8 @@ Zdania z „głośnik” w kolumnie „Gdzie widać” są też w tabeli wyżej.
 | `play.pictureInRow` | Obrazek {row}.{position} | Picture {row}.{position} | ekran | widok gry („Solve on screen”) na kartach na ekranie |
 | `play.shadow` | Cień {number} | Shadow {number} | ekran | widok gry („Solve on screen”) na kartach na ekranie |
 | `play.dial` | Tarcza {number} | Clock face {number} | ekran | widok gry („Solve on screen”) na kartach na ekranie |
+| `play.previousDial` | Poprzednia tarcza | Previous clock face | ekran | widok gry („Solve on screen”) na kartach na ekranie |
+| `play.nextDial` | Następna tarcza | Next clock face | ekran | widok gry („Solve on screen”) na kartach na ekranie |
 | `play.digitalClock` | Zegar cyfrowy {number} | Digital clock {number} | ekran | widok gry („Solve on screen”) na kartach na ekranie |
 | `play.clockHours` | Tarcza {number}, godzina: {value} | Clock face {number}, hour: {value} | ekran | widok gry („Solve on screen”) na kartach na ekranie |
 | `play.clockMinutes` | Tarcza {number}, minuty: {value} | Clock face {number}, minutes: {value} | ekran | widok gry („Solve on screen”) na kartach na ekranie |
@@ -509,7 +513,7 @@ Zdania z „głośnik” w kolumnie „Gdzie widać” są też w tabeli wyżej.
 | `howItWorks.onScreen.title` | Karty na ekranie | Cards on screen | ekran | `/en/how-it-works` |
 | `howItWorks.onScreen.intro` | Niektóre karty dziecko może rozwiązać na ekranie telefonu, tabletu albo komputera, bez drukowania. Ty wybierasz kartę, poziom i ustawienia, generujesz kartę i stukasz „Rozwiąż na ekranie”, a potem podajesz urządzenie dziecku. Widok gry zajmuje cały ekran i nie ma tekstu do czytania. Wyjdziesz z niego strzałką w lewym górnym rogu albo przyciskiem Wstecz; gdy gra trwa, najpierw zapyta, czy na pewno. | The child can solve some cards on the screen of a phone, tablet or computer, without printing. You choose the card, the level and the settings, generate the card and tap ‘Solve on screen’, then hand the device to the child. The game view fills the whole screen and has no text to read. You leave it with the arrow in the top left corner or the Back button; while a game is in progress, it first asks whether you are sure. | ekran | `/en/how-it-works` |
 | `howItWorks.onScreen.play` | Dziecko stuka odpowiedzi, sprawdza kartę przyciskiem ✓, a za dobre rozwiązanie chwali je wybrana postać. Gra niczego nie zapisuje: ani w profilu, ani na urządzeniu, a wydruk karty działa jak zawsze. | The child taps the answers and checks the card with the ✓ button, and the chosen character praises a correct answer. The game saves nothing, neither in the profile nor on the device, and printing the card works as always. | ekran | `/en/how-it-works` |
-| `howItWorks.onScreen.speaker` | Jeśli przeglądarka ma polski głos, obok strzałki wyjścia jest przycisk z głośnikiem: stuknięcie czyta na głos polecenie karty, drugie stuknięcie przerywa. Na ekranie nadal nie ma tekstu do czytania, a bez polskiego głosu przycisku nie ma. | If the browser has an English voice, there is a speaker button next to the exit arrow: one tap reads the card’s instruction aloud, a second tap stops it. There is still no text to read on the screen, and without an English voice there is no button. | ekran | `/en/how-it-works` |
+| `howItWorks.onScreen.speaker` | Jeśli przeglądarka ma polski głos, obok strzałki wyjścia jest przycisk z głośnikiem: stuknięcie czyta na głos polecenie karty, drugie stuknięcie przerywa. Na karcie „Zegar” z godzinami 24 h mały głośnik czyta też porę dnia, na przykład „rano”. Bez polskiego głosu głośników nie ma. | If the browser has an English voice, there is a speaker button next to the exit arrow: one tap reads the card’s instruction aloud, a second tap stops it. On the ‘Clock’ card with 24-hour times, a small speaker also reads the part of the day, for example ‘in the morning’. Without an English voice there are no speaker buttons. | ekran | `/en/how-it-works` |
 | `howItWorks.onScreen.cards` | Takie karty mają w katalogu tag „{tag}” na miniaturze, a przełącznik „{switch}” pod chipami nad katalogiem zostawia tylko je; działa razem z wybraną umiejętnością. Dziś to: {titles}. | These cards carry the ‘{tag}’ tag on their thumbnail in the catalogue, and the ‘{switch}’ switch under the chips above the catalogue shows only them; it works together with the chosen skill. Today they are: {titles}. | ekran | `/en/how-it-works` |
 | `howItWorks.character.title` | Postać i własny obrazek | Character and your own picture | ekran | `/en/how-it-works` |
 | `howItWorks.character.onCards` | Na labiryncie postać stoi przy starcie. Na pozostałych kartach stoi przy zdaniu polecenia i „mówi” je w dymku. Postać jest ozdobą: nie zmienia zadania, odpowiedzi ani trudności i drukuje się w kolorze. | On the maze the character stands at the start. On the other cards it stands next to the instruction and ‘says’ it in a speech bubble. The character is a decoration: it does not change the task, the answer or the difficulty, and it prints in colour. | ekran | `/en/how-it-works` |
@@ -525,7 +529,7 @@ Zdania z „głośnik” w kolumnie „Gdzie widać” są też w tabeli wyżej.
 | `howItWorks.seasons.outside` | Poza swoimi dniami postać nie jest na liście, ale zapisana ulubiona albo ostatnio użyta zostaje, a „Wszystkie” przez cały rok losuje z pełnego katalogu obiektów. | Outside its days a character is not on the list, but a saved favourite or the last one used stays, and ‘All’ picks from the full catalogue of objects all year round. | ekran | `/en/how-it-works` |
 | `howItWorks.data.title` | Twoje dane | Your data | ekran | `/en/how-it-works` |
 | `howItWorks.data.onDevice` | Profile, ustawienia kart i własny obrazek zostają w przeglądarce na tym urządzeniu. Aplikacja nie ma kont i nie wysyła ich na serwer. | Profiles, card settings and your own picture stay in the browser on this device. The app has no accounts and does not send them to a server. | ekran | `/en/how-it-works` |
-| `howItWorks.data.speaker` | Głośnik czyta stałe zdanie polecenia głosem przeglądarki. Gdy urządzenie nie ma lokalnego polskiego głosu, przeglądarka może wysłać to zdanie do swojej usługi głosu, a zdanie może zdradzić poziom i tryb karty. Aplikacja nie przekazuje jej profilu, imienia ani innych ustawień. | The speaker reads the fixed sentence of the instruction in the browser’s voice. When the device has no local English voice, the browser may send that sentence to its voice service, and the sentence may reveal the card’s level and mode. The app does not pass on the profile, the name or any other settings. | ekran | `/en/how-it-works` |
+| `howItWorks.data.speaker` | Głośnik czyta stałe zdanie polecenia głosem przeglądarki. Gdy urządzenie nie ma lokalnego polskiego głosu, przeglądarka może wysłać to zdanie do swojej usługi głosu, a zdanie może zdradzić poziom i tryb karty. Tak samo jest ze słowem pory dnia na karcie „Zegar”. Aplikacja nie przekazuje jej profilu, imienia ani innych ustawień. | The speaker reads the fixed sentence of the instruction in the browser’s voice. When the device has no local English voice, the browser may send that sentence to its voice service, and the sentence may reveal the card’s level and mode. The same goes for the part of the day on the ‘Clock’ card. The app does not pass on the profile, the name or any other settings. | ekran | `/en/how-it-works` |
 
 <!-- prettier-ignore-end -->
 

@@ -10,6 +10,8 @@ export const play = {
   // Accessible name of the view; {title} is the card's title.
   "play.title": "{title} na ekranie",
   "play.readInstruction": "Przeczytaj polecenie",
+  // The small speaker beside a word of the board; {word} is that word, e.g. "rano".
+  "play.readWord": "Przeczytaj: {word}",
   // The arrow in the corner and the button of the dialog.
   "play.exit": "Wyjdź",
   "play.leave.title": "Gra trwa. Wyjść?",
@@ -27,6 +29,8 @@ export const play = {
   "play.keypad": "Klawiatura cyfr",
   "play.keypad.erase": "Cofnij",
   "play.keypad.done": "Gotowe",
+  // The same key where it leads on to the next field.
+  "play.keypad.next": "Dalej",
 
   // Accessible names of the fields. {value} is what stands there: a shape, a number or "puste".
   "play.empty": "puste",
@@ -42,6 +46,8 @@ export const play = {
   "play.pictureInRow": "Obrazek {row}.{position}",
   "play.shadow": "Cień {number}",
   "play.dial": "Tarcza {number}",
+  "play.previousDial": "Poprzednia tarcza",
+  "play.nextDial": "Następna tarcza",
   "play.digitalClock": "Zegar cyfrowy {number}",
   "play.clockHours": "Tarcza {number}, godzina: {value}",
   "play.clockMinutes": "Tarcza {number}, minuty: {value}",

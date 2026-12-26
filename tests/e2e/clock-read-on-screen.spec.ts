@@ -1,9 +1,10 @@
 // Provenance: clock-read-on-screen (S-78, phase 2; PRD US-53, FR-066)
 // The "Zegar" game view in the Odczytaj mode: one large dial at a time, the child writes its hour and minutes with the
-// digit keypad, "gotowe" leads on to the next field and the next dial, the strip of small dials shows any dial. ✓ checks
+// digit keypad, a full hour and "dalej" lead on to the next field and the next dial, the strip of small dials and the
+// arrows beside the dial show another one. ✓ checks
 // all six: a wrong check frames the wrong dials without saying which field is wrong or what is right, a right one shows
 // the praise and "Nowa karta". The view has no text but the child's digits, the leave dialog and, with "24 h", the part
-// of the day. The rules one by one are in src/lib/clock/read-play.test.ts, the layout in
+// of the day (its small speaker is in play-speaker.spec.ts). The rules one by one are in src/lib/clock/read-play.test.ts, the layout in
 // clock-read-on-screen-layout.spec.ts.
 import { expect, test, type Locator, type Page } from "@playwright/test";
 
@@ -65,11 +66,19 @@ async function tapDigits(page: Page, digits: string): Promise<void> {
   }
 }
 
-/** Writes times through the keypad from the dial on view on, "gotowe" after each field. */
+/** Leads from the hour to the minutes, unless a full hour has done it already. */
+async function toMinutes(page: Page): Promise<void> {
+  if ((await field(page, "hours").getAttribute("data-selected")) !== null) {
+    await key(page, "done").click();
+  }
+  await expect(field(page, "minutes")).toHaveAttribute("data-selected", "true");
+}
+
+/** Writes times through the keypad from the dial on view on, "dalej" after each dial. */
 async function writeAll(page: Page, times: readonly (readonly [string, string])[]): Promise<void> {
   for (const [hours, minutes] of times) {
     await tapDigits(page, hours);
-    await key(page, "done").click();
+    await toMinutes(page);
     await tapDigits(page, minutes);
     await key(page, "done").click();
   }
@@ -121,12 +130,15 @@ test("the view opens on the first dial with its hour selected and shows no words
   expect(await wordsOnView(page)).toEqual([]);
 });
 
-test("the keypad writes a time, gotowe leads on, a single minute digit gets its zero", async ({ page }) => {
+test("the keypad writes a time, dalej leads on, a single minute digit gets its zero", async ({ page }) => {
   await open(page);
   await tapDigits(page, "7");
   await expect(field(page, "hours")).toHaveAttribute("data-entry", "7");
-  await key(page, "done").click();
+  // No digit can follow 7, so the minutes are next; → there would skip them, so it waits for a digit.
   await expectAt(page, 0, "minutes");
+  await expect(key(page, "done")).toBeDisabled();
+  await expect(game(page).getByRole("button", { name: "Dalej" })).toHaveCount(1);
+  await expect(key(page, "done").locator("svg.lucide-arrow-right")).toBeVisible();
   await tapDigits(page, "0");
   await expect(field(page, "minutes")).toHaveAttribute("data-entry", "0");
   await key(page, "done").click();
@@ -138,16 +150,70 @@ test("the keypad writes a time, gotowe leads on, a single minute digit gets its 
   await expectAt(page, 0, "hours");
   await tapDigits(page, "12");
   await expect(field(page, "hours")).toHaveText("12");
+  await expectAt(page, 0, "minutes");
+  await field(page, "hours").click();
   await key(page, "erase").click();
   await expect(field(page, "hours")).toHaveText("1");
   await field(page, "minutes").click();
   await tapDigits(page, "05");
   await expect(field(page, "minutes")).toHaveText("05");
+  // Full minutes stay on view.
+  await expectAt(page, 0, "minutes");
 
   // A tap on the dial ends the entry; without a selected field the whole keypad is off.
   await game(page).locator("svg[data-dial]").click();
   await expectAt(page, 0, null);
   await expect(game(page).locator("[data-digit-keypad] button:enabled")).toHaveCount(0);
+});
+
+test("an hour another digit can follow waits; the backspace in empty minutes goes back to the hour", async ({
+  page,
+}) => {
+  await open(page);
+  await tapDigits(page, "1");
+  await expectAt(page, 0, "hours");
+  await key(page, "done").click();
+  await expectAt(page, 0, "minutes");
+  await key(page, "erase").click();
+  await expectAt(page, 0, "hours");
+  await tapDigits(page, "1");
+  await expect(field(page, "hours")).toHaveAttribute("data-entry", "11");
+  await expectAt(page, 0, "minutes");
+
+  await open(page, { h24: true });
+  await tapDigits(page, "2");
+  await expectAt(page, 0, "hours");
+  await tapDigits(page, "0");
+  await expectAt(page, 0, "minutes");
+  await expect(field(page, "hours")).toHaveAttribute("data-entry", "20");
+});
+
+test("the arrows beside the dial show the previous and the next dial and stop at the ends", async ({ page }) => {
+  await open(page);
+  const previous = game(page).getByRole("button", { name: "Poprzednia tarcza" });
+  const next = game(page).getByRole("button", { name: "Następna tarcza" });
+  await expect(previous).toBeDisabled();
+  await tapDigits(page, "75");
+  await next.click();
+  await expectAt(page, 1, "hours");
+  await expect(thumb(page, 0)).toHaveText("7:05");
+  await previous.click();
+  await expectAt(page, 0, "hours");
+  for (let dial = 1; dial < DIALS; dial += 1) {
+    await next.click();
+    await expectAt(page, dial, "hours");
+  }
+  await expect(next).toBeDisabled();
+  await expect(previous).toBeEnabled();
+
+  // Pressed from the keyboard, an arrow that goes off gives the keys back to the game.
+  await previous.click();
+  await next.focus();
+  await page.keyboard.press("Enter");
+  await expectAt(page, DIALS - 1, "hours");
+  await expect(next).toBeDisabled();
+  await page.keyboard.press("8");
+  await expect(field(page, "hours")).toHaveAttribute("data-entry", "8");
 });
 
 test("keys of digits that make no hour or minutes are off, by the 24 h switch and not by the answer", async ({
@@ -203,10 +269,10 @@ test("a wrong check frames the wrong dials only; fixing them one after another a
   await expect(field(page, "hours")).toHaveAttribute("data-entry", answer[1][0]);
   await expect(thumb(page, 1)).not.toHaveAttribute("data-wrong");
   await expect(thumb(page, 3)).toHaveAttribute("data-wrong", "true");
-  await key(page, "done").click();
+  await toMinutes(page);
   await key(page, "done").click();
   await expectAt(page, 3, "hours");
-  await key(page, "done").click();
+  await toMinutes(page);
   await tapDigits(page, answer[3][1]);
   await key(page, "done").click();
   await expect(game(page).locator("[data-wrong]")).toHaveCount(0);
@@ -256,16 +322,21 @@ test("the keyboard: digits write, Enter leads on, checks and lays out a new card
   await expectAt(page, 1, "minutes");
   await page.keyboard.press("ArrowUp");
   await expectAt(page, 0, "minutes");
-  // Enter right after a tap is "gotowe"; it does not press the tapped field or small dial again.
+  // Enter right after a tap is "dalej"; it does not press the tapped field or small dial again.
   await field(page, "hours").click();
   await page.keyboard.press("Enter");
   await expectAt(page, 0, "minutes");
   await thumb(page, 0).click();
   await field(page, "hours").click();
   await page.keyboard.press("9");
+  await expectAt(page, 0, "minutes");
+  // Back from the empty minutes to the hour, then its digit.
+  await page.keyboard.press("Backspace");
+  await expectAt(page, 0, "hours");
   await page.keyboard.press("Backspace");
   await expect(field(page, "hours")).toHaveAttribute("data-entry", "");
 
+  // Enter after an hour that led on by itself does nothing, so the child does not skip the minutes.
   for (const [hours, minutes] of answer) {
     await page.keyboard.type(hours);
     await page.keyboard.press("Enter");
