@@ -7,7 +7,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { format, resolveConfig } from "prettier";
-import { MESSAGES } from "../../../../src/i18n/t.ts";
+import { MESSAGES } from "../../../../src/i18n/dictionaries.ts";
 import { partOfDayKey, type ClockCard } from "../../../../src/lib/clock/card.ts";
 import { layoutClockSheet } from "../../../../src/lib/clock/layout.ts";
 import { CLOCK_HOURS_24, CLOCK_MODES, type ClockModeId } from "../../../../src/lib/clock/levels.ts";

@@ -1,17 +1,13 @@
+import { dictionaryOf } from "#dictionaries";
 import { languageTag, type LanguageId } from "./languages.ts";
 import { formatMessage, messageOf, type MessageArgs, type MessageParams } from "./message.ts";
-import { de } from "./messages/de.ts";
-import { en } from "./messages/en.ts";
-import { es } from "./messages/es.ts";
-import { pl, type MessageKey, type Messages } from "./messages/pl.ts";
-
-// One dictionary per language of the registry: a language without one does not compile.
-export const MESSAGES = { pl, en, de, es } satisfies Record<LanguageId, Messages>;
+import type { MessageKey, Messages, pl } from "./messages/pl.ts";
 
 // Text under `key` in `language`, with {name} parameters filled in; a plural text picks its form by params.count.
 // The parameters come from the Polish text of the key, so a missing one does not compile.
+// In the browser only the language of the page has a dictionary (dictionaries.browser.ts); any other one throws.
 export function t<K extends MessageKey>(language: LanguageId, key: K, ...args: MessageArgs<(typeof pl)[K]>): string {
-  const messages: Messages = MESSAGES[language];
+  const messages: Messages = dictionaryOf(language);
   const params: MessageParams | undefined = args[0];
   return formatMessage(languageTag(language), messageOf(messages, key), params);
 }

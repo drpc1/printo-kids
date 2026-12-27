@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, test } from "node:test";
-import { MESSAGES } from "../../i18n/t.ts";
+import { MESSAGES } from "../../i18n/dictionaries.ts";
 import { COUNT_ANSWER_MODES, COUNT_LEVELS, countAnswerModeById, countLevelById } from "./levels.ts";
 
 void describe("count levels", () => {

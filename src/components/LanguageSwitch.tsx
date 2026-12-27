@@ -11,7 +11,8 @@ import { cn } from "@/lib/utils";
 
 /**
  * The language switch beside the profile corner: one 44 px button with the code of the page's language ("PL"), which
- * opens a list of the available languages, each by its own name. A click on one remembers it on the device and goes to
+ * opens a list of the available languages, alphabetically, each by its own name
+ * with the country of its variant. A click on one remembers it on the device and goes to
  * the same page in that language. The language of the page is a link too: it is remembered and the list closes, without
  * a reload that would drop the card on the screen. A host that serves one language shows nothing. Never printed.
  */
@@ -86,7 +87,7 @@ export function LanguageSwitch({ className }: { className?: string }) {
                   choose(event, option.id);
                 }}
               >
-                {option.nativeName}
+                {`${option.nativeName} (${option.countryShort})`}
               </a>
             </Button>
           ))}

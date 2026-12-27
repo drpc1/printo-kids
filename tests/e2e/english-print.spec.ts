@@ -136,6 +136,25 @@ for (const { id: language, name, foreign } of TRANSLATIONS) {
       });
     }
 
+    test(`the start circle of kodowanie holds the ${name} word on the smallest cells`, async ({ page }) => {
+      await page.addInitScript(() => {
+        const cards = { kodowanie: { level: "poziom4", mode: "zapisz" } };
+        localStorage.setItem("printo-kids:last-used", JSON.stringify({ character: "none", cards }));
+      });
+      await page.goto(localizedPath(language, "/coding"));
+      await page.getByRole("button", { name: t(language, "cardPage.generate"), exact: true }).click();
+      const sheet = page.locator("#worksheet-home svg").last();
+      const word = sheet.getByText(t(language, "sheet.label.start"), { exact: true });
+      await expect(word).toBeVisible();
+      await page.emulateMedia({ media: "print" });
+      const room = await word.evaluate((text) => {
+        const circle = text.parentElement?.querySelector("circle")?.getBoundingClientRect();
+        const box = text.getBoundingClientRect();
+        return circle === undefined ? null : Math.min(box.left - circle.left, circle.right - box.right);
+      });
+      expect(room).toBeGreaterThan(0);
+    });
+
     test(`/${language}/: the catalog shows the ${name} thumbnail of every card and the pictures load`, async ({
       page,
     }) => {

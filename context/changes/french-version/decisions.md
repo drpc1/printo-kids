@@ -55,6 +55,10 @@ Oprócz całej listy warto zapytać osobno:
 - czy „Entoure l’image où tu arrives” brzmi naturalnie;
 - czy dzieci znają „·” i „:” jako znaki mnożenia i dzielenia.
 
+## Szkic całego słownika
+
+[texts-draft.json](texts-draft.json) ma wszystkie 420 kluczy słownika po francusku (stan `main` z 2026-12-27): teksty z tabeli niżej i tłumaczenie maszynowe pozostałych, według zasad z tego pliku. Powstał do wspólnego arkusza `context/changes/german-version/arkusz-4-jezyki.xlsx`. Nie sprawdziła go osoba znająca francuski. Faza 3 może z niego zbudować słownik; najpierw trzeba wpisać poprawki z arkusza i dodać klucze, które doszły później.
+
 ## Teksty
 
 Zapas to najmniejszy z pomiarów. Przy nazwach i umiejętnościach dotyczy najdłuższego słowa na telefonie 360 px. „0,0” przy labiryncie znaczy, że napis stoi równo ze ścianą. Osoba z Francji: **do sprawdzenia** przy każdym tekście.

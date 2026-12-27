@@ -6,7 +6,8 @@
 import assert from "node:assert/strict";
 import { describe, test } from "node:test";
 import { LANGUAGES, type LanguageId } from "../../i18n/languages.ts";
-import { MESSAGES, t, type PlainMessageKey } from "../../i18n/t.ts";
+import { MESSAGES } from "../../i18n/dictionaries.ts";
+import { t, type PlainMessageKey } from "../../i18n/t.ts";
 import { clockModeById } from "../clock/levels.ts";
 import { CODING_LEVELS, codingInstructionKey, codingModeById, codingScreenInstructionKey } from "../coding/levels.ts";
 import { MATH_CROSSWORD_SHEET } from "../math-crossword/sheet.ts";

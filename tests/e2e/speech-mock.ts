@@ -45,6 +45,12 @@ export const LOCAL_SPANISH: MockVoice = {
   lang: "es-ES",
   localService: true,
 };
+/** The only Spanish voice of a device from America: Spanish pages read with it (S-74, question 6 of the plan). */
+export const LOCAL_MEXICAN: MockVoice = {
+  name: "Microsoft Sabina - Spanish (Mexico)",
+  lang: "es-MX",
+  localService: true,
+};
 
 /** The voice the speaker of a page in the language picks. A new language adds a voice here. */
 export const PAGE_VOICE: Record<LanguageId, MockVoice> = {

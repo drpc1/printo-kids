@@ -7,15 +7,24 @@ interface LanguageEntry {
   readonly hreflang: string;
   // Name of the language in that language, as the switcher shows it.
   readonly nativeName: string;
+  // The short name of the country of the variant the version is written in; the switcher shows it in parentheses.
+  readonly countryShort: string;
   // A language in preparation works locally, in e2e and on staging, but not on the production host.
   readonly inProduction: boolean;
 }
 
 export const LANGUAGES = [
-  { id: "pl", tag: "pl", hreflang: "pl", nativeName: "Polski", inProduction: true },
-  { id: "en", tag: "en-GB", hreflang: "en", nativeName: "English", inProduction: true },
-  { id: "de", tag: "de-DE", hreflang: "de", nativeName: "Deutsch", inProduction: false },
-  { id: "es", tag: "es-ES", hreflang: "es", nativeName: "Español", inProduction: false },
+  { id: "pl", tag: "pl", hreflang: "pl", nativeName: "Polski", countryShort: "PL", inProduction: true },
+  {
+    id: "en",
+    tag: "en-GB",
+    hreflang: "en",
+    nativeName: "English",
+    countryShort: "UK",
+    inProduction: true,
+  },
+  { id: "de", tag: "de-DE", hreflang: "de", nativeName: "Deutsch", countryShort: "DE", inProduction: false },
+  { id: "es", tag: "es-ES", hreflang: "es", nativeName: "Español", countryShort: "ES", inProduction: false },
 ] as const satisfies readonly LanguageEntry[];
 
 export type Language = (typeof LANGUAGES)[number];
