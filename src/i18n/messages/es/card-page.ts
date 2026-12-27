@@ -48,4 +48,7 @@ export const cardPage = {
   "bar.thisCardOnly": "Solo para esta ficha",
   "bar.setFavorite": "Poner como favorito de {name}",
   "bar.saveProfileFailed": "No se ha podido guardar el perfil",
+
+  "bar.answer": "Respuesta",
+  "bar.chooseAnswer": "Elegir respuesta",
 } satisfies Translation<typeof source>;

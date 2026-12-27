@@ -153,4 +153,15 @@ export const levels = {
   "category.zima": "Zima",
   "category.wiosna": "Wiosna",
   "category.lato": "Lato",
+
+  "levels.policz.poziom1": "do 5, jeden rodzaj w rzędzie",
+  "levels.policz.poziom2": "do 10, jeden rodzaj w rzędzie",
+  "levels.policz.poziom3": "do 10, cztery rodzaje wymieszane",
+  "levels.policz.poziom4": "do 20, trzy rodzaje wymieszane",
+  "answer.policz.kropki.name": "Narysuj kropki",
+  "answer.policz.kropki.description": "dziecko rysuje tyle samo kropek",
+  "answer.policz.zakresl.name": "Zakreśl liczbę",
+  "answer.policz.zakresl.description": "dziecko wybiera jedną z trzech liczb",
+  "answer.policz.wpisz.name": "Wpisz liczbę",
+  "answer.policz.wpisz.description": "dziecko pisze liczbę",
 } as const satisfies Dictionary;

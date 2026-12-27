@@ -146,4 +146,15 @@ export const levels = {
   "category.zima": "Winter",
   "category.wiosna": "Spring",
   "category.lato": "Summer",
+
+  "levels.policz.poziom1": "up to 5, one kind in a row",
+  "levels.policz.poziom2": "up to 10, one kind in a row",
+  "levels.policz.poziom3": "up to 10, four kinds mixed together",
+  "levels.policz.poziom4": "up to 20, three kinds mixed together",
+  "answer.policz.kropki.name": "Draw dots",
+  "answer.policz.kropki.description": "the child draws the same number of dots",
+  "answer.policz.zakresl.name": "Circle the number",
+  "answer.policz.zakresl.description": "the child picks one of three numbers",
+  "answer.policz.wpisz.name": "Write the number",
+  "answer.policz.wpisz.description": "the child writes the number",
 } satisfies Translation<typeof source>;

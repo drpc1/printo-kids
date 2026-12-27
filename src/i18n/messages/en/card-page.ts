@@ -47,4 +47,7 @@ export const cardPage = {
   "bar.thisCardOnly": "Only for this card",
   "bar.setFavorite": "Set as favourite for {name}",
   "bar.saveProfileFailed": "Could not save the profile",
+
+  "bar.answer": "Answer",
+  "bar.chooseAnswer": "Choose an answer",
 } satisfies Translation<typeof source>;

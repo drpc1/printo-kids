@@ -49,4 +49,7 @@ export const cardPage = {
   "bar.thisCardOnly": "Nur für dieses Arbeitsblatt",
   "bar.setFavorite": "Als Lieblingsfigur für „{name}“ festlegen",
   "bar.saveProfileFailed": "Das Profil konnte nicht gespeichert werden",
+
+  "bar.answer": "Antwort",
+  "bar.chooseAnswer": "Antwort wählen",
 } satisfies Translation<typeof source>;

@@ -42,4 +42,10 @@ export const sheet = {
   "sheet.kodowanie.zapisz.instructionGrouped":
     "Write the shortest way to the finish. Write a number and an arrow for each step.",
   "sheet.kodowanie.wykonaj.instruction": "Follow the arrows. Circle where you end up.",
+
+  // Policz: by the answer mode on levels 1-2; the last one on levels 3-4.
+  "sheet.policz.kropki.instruction": "Count the pictures. Draw the same number of dots.",
+  "sheet.policz.zakresl.instruction": "Count the pictures. Circle how many there are.",
+  "sheet.policz.wpisz.instruction": "Count the pictures. Write how many there are.",
+  "sheet.policz.wymieszane.instruction": "Count the matching pictures. Write how many there are.",
 } satisfies Translation<typeof source>;

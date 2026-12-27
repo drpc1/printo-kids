@@ -42,4 +42,10 @@ export const sheet = {
   "sheet.kodowanie.zapisz.instructionGrouped":
     "Schreibe den kürzesten Weg zum Ziel auf. Schreibe immer eine Zahl und einen Pfeil.",
   "sheet.kodowanie.wykonaj.instruction": "Folge den Pfeilen. Kreise ein, wo du ankommst.",
+
+  // Policz: by the answer mode on levels 1-2; the last one on levels 3-4.
+  "sheet.policz.kropki.instruction": "Zähle die Bilder. Male genauso viele Punkte.",
+  "sheet.policz.zakresl.instruction": "Zähle die Bilder. Kreise die richtige Zahl ein.",
+  "sheet.policz.wpisz.instruction": "Zähle die Bilder. Schreibe die Anzahl auf.",
+  "sheet.policz.wymieszane.instruction": "Zähle die gleichen Bilder. Schreibe die Anzahl auf.",
 } satisfies Translation<typeof source>;

@@ -43,4 +43,10 @@ export const sheet = {
   "sheet.kodowanie.zapisz.instructionGrouped":
     "Escribe el camino más corto a la meta. Pon el número de casillas y la flecha.",
   "sheet.kodowanie.wykonaj.instruction": "Sigue las flechas. Rodea el dibujo al que llegas.",
+
+  // Policz: by the answer mode on levels 1-2; the last one on levels 3-4.
+  "sheet.policz.kropki.instruction": "Cuenta los dibujos. Dibuja el mismo número de puntos.",
+  "sheet.policz.zakresl.instruction": "Cuenta los dibujos. Rodea cuántos hay.",
+  "sheet.policz.wpisz.instruction": "Cuenta los dibujos. Escribe cuántos hay.",
+  "sheet.policz.wymieszane.instruction": "Cuenta los dibujos iguales. Escribe cuántos hay.",
 } satisfies Translation<typeof source>;
