@@ -68,7 +68,35 @@ void describe("layoutPlainInstruction", () => {
     const edge = "a".repeat(letters);
     assert.ok(plainTextWidth(edge, size) <= PAGE.pageWidth - 2 * PAGE.inset);
     assert.deepEqual(layoutPlainInstruction({ ...PAGE, text: edge }).lines, [edge]);
+    assert.deepEqual(layoutPlainInstruction({ ...PAGE, text: edge }).sizes, [size]);
     const over = "a".repeat(letters + 1);
-    assert.throws(() => layoutPlainInstruction({ ...PAGE, text: over }), /wider than/);
+    assert.ok(layoutPlainInstruction({ ...PAGE, text: over }).sizes[0] < size);
+  });
+
+  void test("two sentences are split before any line gets a smaller font", () => {
+    assert.deepEqual(layoutPlainInstruction({ ...PAGE, text: LONG }).sizes, [PAGE.size, PAGE.size]);
+  });
+
+  void test("a sentence too wide on a line of its own gets a smaller font that fits; the height stays", () => {
+    const sentence = "Policz co pięć: 5, 10, 15… od startu aż do samej mety";
+    const one = layoutPlainInstruction({ ...PAGE, text: sentence });
+    assert.deepEqual(one.lines, [sentence]);
+    assert.ok(one.sizes[0] < PAGE.size && one.sizes[0] >= PLAIN_INSTRUCTION.minSize);
+    assert.ok(plainTextWidth(sentence, one.sizes[0]) <= PAGE.pageWidth - 2 * PAGE.inset);
+    assert.ok(plainTextWidth(sentence, one.sizes[0] + 0.1) > PAGE.pageWidth - 2 * PAGE.inset);
+    assert.equal(one.height, PAGE.size);
+    // the smaller line stands on its own middle, so it does not sink in its box
+    const shift = one.sizes[0] * PLAIN_INSTRUCTION.baselineShift;
+    assert.ok(Math.abs(one.baselines[0] - (PAGE.size / 2 + shift)) < 1e-9);
+
+    const two = layoutPlainInstruction({ ...PAGE, text: `Krótko. ${sentence}` });
+    assert.deepEqual(two.sizes, [PAGE.size, one.sizes[0]]);
+  });
+
+  void test("the font never goes below minSize: one letter more is an error", () => {
+    const width = PAGE.pageWidth - 2 * PAGE.inset;
+    const letters = Math.floor(width / (PLAIN_INSTRUCTION.minSize * PLAIN_INSTRUCTION.widthRatio));
+    assert.equal(layoutPlainInstruction({ ...PAGE, text: "a".repeat(letters) }).sizes[0], PLAIN_INSTRUCTION.minSize);
+    assert.throws(() => layoutPlainInstruction({ ...PAGE, text: "a".repeat(letters + 1) }), /wider than/);
   });
 });

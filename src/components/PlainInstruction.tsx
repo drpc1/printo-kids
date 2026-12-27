@@ -25,7 +25,7 @@ export function PlainInstruction({
           y={top + layout.baselines[index]}
           fill="var(--foreground)"
           fontFamily="ui-sans-serif, system-ui, sans-serif"
-          fontSize={layout.size}
+          fontSize={layout.sizes[index]}
           textAnchor="middle"
         >
           {line}

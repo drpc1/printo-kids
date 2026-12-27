@@ -1656,7 +1656,7 @@ Zasady:
 
 ### Postać na kartach
 
-Na labiryncie postać stoi przy starcie. Na pozostałych kartach stoi przy zdaniu polecenia nad zadaniem, a polecenie jest w jej dymku. Postać to ten sam kolorowy obrazek z katalogu albo własny obrazek rodzica i drukuje się zawsze w kolorze. Przy wyborze „Brak” zostaje samo polecenie. Tekst w dymku ma 6,2 mm, po jednym zdaniu w linii. Jedno zdanie szersze niż dymek łamie się na dwie linie; przy dwóch zdaniach za szeroka linia dostaje mniejszą czcionkę, z zapasem co najmniej 3 mm (decyzja 2026-12-24, GitHub 700). Postać nie wpływa na zadanie, odpowiedź ani poziom; obiekty w symetrii, nonogramie i dyktandzie dalej pochodzą z katalogu szablonów.
+Na labiryncie postać stoi przy starcie. Na pozostałych kartach stoi przy zdaniu polecenia nad zadaniem, a polecenie jest w jej dymku. Postać to ten sam kolorowy obrazek z katalogu albo własny obrazek rodzica i drukuje się zawsze w kolorze. Przy wyborze „Brak” zostaje samo polecenie: jedna linia, a gdy się nie mieści między marginesami, każde zdanie w osobnej; linia dalej za szeroka dostaje mniejszą czcionkę, nie mniejszą niż 5,5 mm. Szerokość liczy się dla najszerszej czcionki systemowej, czyli Linuksa (decyzja 2026-12-27, GitHub 701). Tekst w dymku ma 6,2 mm, po jednym zdaniu w linii. Jedno zdanie szersze niż dymek łamie się na dwie linie; przy dwóch zdaniach za szeroka linia dostaje mniejszą czcionkę, z zapasem co najmniej 3 mm (decyzja 2026-12-24, GitHub 700). Postać nie wpływa na zadanie, odpowiedź ani poziom; obiekty w symetrii, nonogramie i dyktandzie dalej pochodzą z katalogu szablonów.
 
 Postać jako treść zadania (np. połowa sylwetki w symetrii, obrazek odkrywany w nonogramie albo dyktandzie) wymaga obrysów postaci na kratce i zostaje poza zakresem (Po MVP).
 

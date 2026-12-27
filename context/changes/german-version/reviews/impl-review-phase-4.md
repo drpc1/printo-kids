@@ -7,9 +7,9 @@
 - **Reviewed phases**: 4
 - **Date**: 2026-12-27
 - **Verdict**: APPROVED
-- **Findings**: 0 critical, 2 warnings, 2 observations
+- **Findings**: 0 critical, 3 warnings, 2 observations
 
-Zmiany przed commitem, przeciw a4392d09. Przegląd bez subagentów, przez autora zmian. Kod aplikacji się nie zmienił, tylko testy, smoke i dokumenty.
+Zmiany przed commitem, przeciw a4392d09. Przegląd bez subagentów, przez autora zmian. Kod aplikacji zmienił się tylko w układzie polecenia bez postaci (F5).
 
 Sprawdzone:
 
@@ -77,3 +77,13 @@ Plan a wykonanie:
 - **Detail**: Nazwa plików została po S-72. Zmiana nazwy teraz przeszkodziłaby sesjom innych języków.
 - **Fix**: zmienić nazwy po S-76.
 - **Decision**: SKIPPED
+
+### F5 — Polecenie bez postaci wchodziło w margines przy szerokiej czcionce
+
+- **Severity**: ⚠️ WARNING
+- **Impact**: 🔎 MEDIUM — real tradeoff; pause to reason through it
+- **Dimension**: Safety & Quality
+- **Location**: src/lib/sheet/plain-instruction.ts
+- **Detail**: Sześć testów druku padło w CI na Linuksie. To błąd druku, a nie testu: układ zakładał zbyt wąskie litery i nie znał odstępu między literami dziedziczonego z ekranu.
+- **Fix**: Reguła z dymka: osobna linia na zdanie, potem mniejsza czcionka do 5,5 mm, szerokość liczona dla DejaVu Sans. Szczegóły w `decisions.md`, „Próbny wydruk”. Test marginesu bez zmian.
+- **Decision**: FIXED (wybór użytkowniczki)
