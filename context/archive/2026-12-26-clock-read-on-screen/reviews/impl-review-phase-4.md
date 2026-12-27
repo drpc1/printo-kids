@@ -72,7 +72,7 @@ Przegląd zrobiła ta sama sesja, która pisała kod, bez osobnych agentów, wi�
 - **Location**: src/hooks/useInstructionSpeech.ts (`speak`)
 - **Detail**: Stuknięcie jednego głośnika, gdy czyta drugi, przerywa i od razu czyta. Safari na iOS potrafi wtedy zamilknąć (uwaga w kodzie z GitHub 683). Atrapa w testach tego nie pokaże.
 - **Fix**: Sprawdzić na iPhonie razem z punktem 3.5. Gdy milczy, drugie stuknięcie ma tylko przerywać.
-- **Decision**: PENDING
+- **Decision**: ACCEPTED (bez zmiany w kodzie; użytkowniczka potwierdziła próby na stagingu 2026-12-27: „Wszystko działa”)
 
 ### F5 — Na najmniejszych telefonach w poziomie klawisz ma ok. 48 px
 

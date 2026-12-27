@@ -15,11 +15,6 @@
     "card.odnajmniejszego.title": "a",
     "card.szlaczki.title": "a"
   },
-  "smallHours": {
-    "key": "sheet.zegar.partOfDay.smallHours",
-    "text": "de la madrugada",
-    "meaning": "nad ranem, po północy"
-  },
   "texts": {
     "sheet.label.start": [
       {
@@ -240,6 +235,13 @@
         "id": "a",
         "text": "de la noche",
         "meaning": "w nocy, przed północą"
+      }
+    ],
+    "sheet.zegar.partOfDay.smallHours": [
+      {
+        "id": "a",
+        "text": "de la madrugada",
+        "meaning": "nad ranem, po północy"
       }
     ],
     "sheet.kodowanie.zapisz.instruction": [

@@ -43,6 +43,8 @@ export const sheet = {
   "sheet.zegar.partOfDay.afternoon": "po południu",
   "sheet.zegar.partOfDay.evening": "wieczorem",
   "sheet.zegar.partOfDay.night": "w nocy",
+  // Past midnight; a language may have its own word.
+  "sheet.zegar.partOfDay.smallHours": "w nocy",
 
   // Kodowanie: Zapisz on levels 1-3, Zapisz on level 4 ("3 →"), Wykonaj.
   "sheet.kodowanie.zapisz.instruction": "Zapisz strzałkami najkrótszą drogę do mety. Jedna strzałka to jeden krok.",

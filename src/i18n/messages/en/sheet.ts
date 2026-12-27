@@ -36,6 +36,7 @@ export const sheet = {
   "sheet.zegar.partOfDay.afternoon": "in the afternoon",
   "sheet.zegar.partOfDay.evening": "in the evening",
   "sheet.zegar.partOfDay.night": "at night",
+  "sheet.zegar.partOfDay.smallHours": "at night",
 
   "sheet.kodowanie.zapisz.instruction": "Use arrows to show the shortest way to the finish. One arrow is one step.",
   "sheet.kodowanie.zapisz.instructionGrouped":

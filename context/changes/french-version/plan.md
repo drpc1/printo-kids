@@ -617,10 +617,10 @@ Francuski to szósty słownik. Dziś każda wyspa ładuje słowniki wszystkich j
 
 #### Automated
 
-- [ ] 2.1 Łamanie z twardą spacją, dwukropek i kółko startu: `npm test`
-- [ ] 2.2 Typy, lint, zależności i build: `npx astro check`, `npm run lint`, `npm run depcruise`, `npm run build`
-- [ ] 2.3 `npm run thumbnails` nie zmienia miniatur poza Kodowaniem po hiszpańsku i portugalsku, jeśli te języki są już w rejestrze
-- [ ] 2.4 E2E stron kart, paska i Kodowania na projektach CI
+- [x] 2.1 Łamanie z twardą spacją, dwukropek i kółko startu: `npm test` — a865d067
+- [x] 2.2 Typy, lint, zależności i build: `npx astro check`, `npm run lint`, `npm run depcruise`, `npm run build` — a865d067
+- [x] 2.3 `npm run thumbnails` nie zmienia miniatur poza Kodowaniem po hiszpańsku i portugalsku, jeśli te języki są już w rejestrze — a865d067
+- [x] 2.4 E2E stron kart, paska i Kodowania na projektach CI — a865d067
 
 #### Manual
 

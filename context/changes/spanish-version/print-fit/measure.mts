@@ -8,9 +8,9 @@ import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { format, resolveConfig } from "prettier";
 import { MESSAGES } from "../../../../src/i18n/t.ts";
-import { partOfDay, type ClockCard } from "../../../../src/lib/clock/card.ts";
+import { partOfDayKey, type ClockCard } from "../../../../src/lib/clock/card.ts";
 import { layoutClockSheet } from "../../../../src/lib/clock/layout.ts";
-import { CLOCK_HOURS_24, CLOCK_MODES, partOfDayKey, type ClockModeId } from "../../../../src/lib/clock/levels.ts";
+import { CLOCK_HOURS_24, CLOCK_MODES, type ClockModeId } from "../../../../src/lib/clock/levels.ts";
 import { CLOCK_SHEET } from "../../../../src/lib/clock/sheet.ts";
 import { CODING_LEVELS } from "../../../../src/lib/coding/levels.ts";
 import { CODING_SHEET } from "../../../../src/lib/coding/sheet.ts";
@@ -46,8 +46,6 @@ interface TextsFile {
   language: string;
   /** The variant the user picked per key; without an entry the first variant is the proposal. */
   chosen?: Record<string, string>;
-  /** The word for 1:00-3:59; its key comes with phase 2, so it is measured in the place of `night`. */
-  smallHours: { key: string; text: string; meaning: string };
   texts: Record<string, Variant[]>;
 }
 
@@ -392,17 +390,12 @@ function partOfDayRow(word: string, key: string, hour: number) {
   return tightest(found);
 }
 
-const HOURS = new Map(CLOCK_HOURS_24.map((hour) => [partOfDayKey(partOfDay(hour)) as string, hour]));
+const HOURS = new Map(CLOCK_HOURS_24.map((hour) => [partOfDayKey(hour) as string, hour]));
 for (const [key, hour] of HOURS) {
   for (const variant of file.texts[key]) add(key, variant, partOfDayRow(variant.text, key, hour));
 }
-const smallHours: Variant = { id: "a", text: file.smallHours.text, meaning: file.smallHours.meaning };
-const smallHoursRow = partOfDayRow(smallHours.text, partOfDayKey("night"), 2);
-const smallHoursKey = file.smallHours.key;
-if (smallHoursKey in pl) throw new Error(`${smallHoursKey} is in the dictionary now: move it to "texts"`);
-
-/** The word of an hour as phase 2 will pick it: past midnight has its own. */
-const wordAt = (hour: number): string => (hour < 5 ? smallHours.text : chosenOf(partOfDayKey(partOfDay(hour))).text);
+/** The word of an hour; past midnight has its own. */
+const wordAt = (hour: number): string => chosenOf(partOfDayKey(hour)).text;
 for (const hour of CLOCK_HOURS_24.filter((h) => CLOCK_HOURS_24.includes(h + 12))) {
   if (wordAt(hour) === wordAt(hour + 12)) problems.push(`To samo słowo przy ${hour}:00 i ${hour + 12}:00`);
 }
@@ -444,7 +437,6 @@ for (const key of keysOf("sheet.")) if (!measured.has(key)) problems.push(`Niezm
 for (const row of rows.filter((entry) => entry.chosen && !entry.phase2 && reserveOf(entry) < -EPSILON)) {
   problems.push(`Za szeroki: \`${row.key}\`, ${row.place}`);
 }
-if (reserveOf(smallHoursRow) < -EPSILON) problems.push(`Za szeroki: \`${smallHoursKey}\``);
 for (const { key, variant, what } of broken) if (variant === chosenOf(key)) problems.push(`\`${key}\`: ${what}`);
 
 // ---------------------------------------------------------------------------------------------------------------------
@@ -517,12 +509,7 @@ ${problems.map((problem) => `\n- ${problem}`).join("")}
 
 ## Teksty drukowane
 
-${table(HEAD, [
-  ...keysOf("sheet.").flatMap((key) => rows.filter((row) => row.key === key).map(rowLine)),
-  rowLine({ ...smallHoursRow, key: smallHoursKey, variant: "a", chosen: true, phase2: false }),
-])}
-
-\`${smallHoursKey}\` powstanie w fazie 2. Tu słowo stoi w miejscu \`sheet.zegar.partOfDay.night\`.
+${table(HEAD, [...keysOf("sheet.").flatMap((key) => rows.filter((row) => row.key === key).map(rowLine))])}
 
 ## Kółko startu po fazie 2
 
@@ -657,8 +644,7 @@ const instructionSection = (key: string): string =>
 const hasChoice = (key: string): boolean => file.texts[key].length > 1;
 const wordRow = (key: string, text: string, meaning: string, hours: string): string =>
   `<tr><td>${hours}</td><td lang="${file.language}">${xml(text)}</td><td>${xml(meaning)}</td><td><code>${key}</code></td></tr>`;
-const hoursOf = (key: string): string =>
-  CLOCK_HOURS_24.filter((hour) => hour >= 5 && partOfDayKey(partOfDay(hour)) === key).join(", ");
+const hoursOf = (key: string): string => CLOCK_HOURS_24.filter((hour) => partOfDayKey(hour) === key).join(", ");
 const partKeys = keysOf("sheet.zegar.partOfDay.");
 
 const html = `<!doctype html>
@@ -709,7 +695,6 @@ ${uniqueInstructions.filter(hasChoice).map(instructionSection).join("\n")}
 <h3>Pory dnia pod zegarem</h3>
 <section class="scroll"><table><tr><th>Godziny</th><th>Słowo</th><th>Znaczenie</th><th>Klucz</th></tr>
 ${partKeys.map((key) => wordRow(key, chosenOf(key).text, chosenOf(key).meaning, hoursOf(key))).join("\n")}
-${wordRow(smallHoursKey, smallHours.text, `${smallHours.meaning}; piąte słowo, zależy od fazy 2`, "1, 2, 3")}
 </table></section>
 <h3>Napisy na kartce</h3>
 <section class="scroll"><table><tr><th>Po polsku</th><th>Po hiszpańsku</th></tr>

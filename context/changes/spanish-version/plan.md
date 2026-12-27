@@ -574,11 +574,11 @@ Każda wyspa ładuje dziś słowniki wszystkich języków. Decyzja o ładowaniu 
 
 #### Automated
 
-- [ ] 2.1 Kółko startu, słowa pór dnia i niezmieniony generator: `npm test`
-- [ ] 2.2 Typy, lint, zależności i build: `npx astro check`, `npm run lint`, `npm run depcruise`, `npm run build`
-- [ ] 2.3 `npm run thumbnails` nie zmienia żadnej istniejącej miniatury
-- [ ] 2.4 `node scripts/translation-review.mjs` działa i wymienia pięć słów pory dnia
-- [ ] 2.5 E2E Kodowania i zegara na projektach CI
+- [x] 2.1 Kółko startu, słowa pór dnia i niezmieniony generator: `npm test` — f481e4f0
+- [x] 2.2 Typy, lint, zależności i build: `npx astro check`, `npm run lint`, `npm run depcruise`, `npm run build` — f481e4f0
+- [x] 2.3 `npm run thumbnails` nie zmienia żadnej istniejącej miniatury — f481e4f0
+- [x] 2.4 `node scripts/translation-review.mjs` działa i wymienia pięć słów pory dnia — f481e4f0
+- [x] 2.5 E2E Kodowania i zegara na projektach CI — f481e4f0
 
 #### Manual
 

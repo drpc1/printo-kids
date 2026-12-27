@@ -1,11 +1,11 @@
 ---
 change_id: clock-read-on-screen
 title: Zegar w trybie Odczytaj na ekranie
-status: implementing
+status: archived
 created: 2026-12-26
-updated: 2026-12-26
+updated: 2026-12-27
 issue: 697
-archived_at: null
+archived_at: 2026-12-26T23:20:14Z
 ---
 
 ## Notes
@@ -28,4 +28,8 @@ Propozycja jest w `makieta-2.html` (zrzuty `zrzuty/m2-*.png`). Użytkowniczka za
 
 Zasada dodana przy wdrożeniu: → jest nieaktywne w pustych minutach. Po „7” zaznaczenie samo przechodzi na minuty, więc dziecko, które z przyzwyczajenia stuknie →, przeskoczyłoby je.
 
-Próby z dzieckiem jeszcze nie było.
+### Próba na stagingu, 2026-12-27
+
+Po scaleniu fazy 4 (GitHub 759) użytkowniczka dostała listę: układ na telefonie w poziomie i na komputerze, głośnik przy porze dnia (na iPhonie także w trakcie czytania polecenia), Safari na iPhonie i Chrome na Androidzie, próba z dzieckiem. Odpowiedź: „Wszystko działa”, bez uwag i bez szczegółów poszczególnych prób. Na tej podstawie odhaczone są 2.6, 3.4, 3.5, 4.5 i 4.6. Punkt 2.6 dotyczył pierwszej makiety; układ poziomy zastąpiła potem `makieta-2.html`.
+
+Poza tą zmianą zostaje przejrzenie tekstów niemieckich przez kogoś, kto zna ten język.

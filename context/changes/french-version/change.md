@@ -3,7 +3,7 @@ change_id: french-version
 title: Wersja francuska (S-76)
 status: implementing
 created: 2026-12-26
-updated: 2026-12-26
+updated: 2026-12-27
 issue: 704
 archived_at: null
 ---
