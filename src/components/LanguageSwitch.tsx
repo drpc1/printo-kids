@@ -87,7 +87,7 @@ export function LanguageSwitch({ className }: { className?: string }) {
                   choose(event, option.id);
                 }}
               >
-                {`${option.nativeName} (${option.nativeCountry})`}
+                {`${option.nativeName} (${option.countryShort})`}
               </a>
             </Button>
           ))}

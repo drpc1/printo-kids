@@ -14,3 +14,5 @@ załóżmy małą zmianę, żeby listę języków posortować alfabetycznie i ż
 
 - Kraj zapisany jest w swoim języku, jak nazwa języka: „Deutsch (Deutschland)”, „English (United Kingdom)”, „Polski (Polska)”.
 - Kolejność według nazwy własnej języka, taka sama w każdej wersji strony. Kolejność rejestru `LANGUAGES` (i `hreflang`) zostaje.
+
+Po scaleniu (drpc1/printo-kids#772), 2026-12-27: zamiast pełnych nazw krajów skróty PL, UK, DE, ES („wolałabym skróty krajów a nie pełne nazwy krajow”).

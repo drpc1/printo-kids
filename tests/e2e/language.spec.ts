@@ -56,7 +56,7 @@ async function openList(button: Locator, title: "Język" | "Language"): Promise<
 }
 
 function option(list: Locator, name: string): Locator {
-  // A row reads "Polski (Polska)": the name of the language, then the country of its variant.
+  // A row reads "Polski (PL)": the name of the language, then the country of its variant.
   return list.getByRole("link", { name: new RegExp(`^${name} \\(`) });
 }
 
@@ -187,12 +187,7 @@ test.describe("on desktop", () => {
 
     const list = await openList(onPolish, "Język");
     // Alphabetically by the name of each language, not in the order of the registry.
-    await expect(list.getByRole("link")).toHaveText([
-      "Deutsch (Deutschland)",
-      "English (United Kingdom)",
-      "Español (España)",
-      "Polski (Polska)",
-    ]);
+    await expect(list.getByRole("link")).toHaveText(["Deutsch (DE)", "English (UK)", "Español (ES)", "Polski (PL)"]);
     await expect(list.getByRole("button", { name: "Zamknij", exact: true })).toBeVisible();
     await expect(option(list, "Polski")).toHaveAttribute("aria-current", "true");
     const toEnglish = option(list, "English");

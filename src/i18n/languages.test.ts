@@ -27,13 +27,13 @@ void describe("LANGUAGES", () => {
 
   void test("Polish and English are ready for production, German and Spanish are in preparation", () => {
     assert.deepEqual(LANGUAGES, [
-      { id: "pl", tag: "pl", hreflang: "pl", nativeName: "Polski", nativeCountry: "Polska", inProduction: true },
+      { id: "pl", tag: "pl", hreflang: "pl", nativeName: "Polski", countryShort: "PL", inProduction: true },
       {
         id: "en",
         tag: "en-GB",
         hreflang: "en",
         nativeName: "English",
-        nativeCountry: "United Kingdom",
+        countryShort: "UK",
         inProduction: true,
       },
       {
@@ -41,10 +41,10 @@ void describe("LANGUAGES", () => {
         tag: "de-DE",
         hreflang: "de",
         nativeName: "Deutsch",
-        nativeCountry: "Deutschland",
+        countryShort: "DE",
         inProduction: false,
       },
-      { id: "es", tag: "es-ES", hreflang: "es", nativeName: "Español", nativeCountry: "España", inProduction: false },
+      { id: "es", tag: "es-ES", hreflang: "es", nativeName: "Español", countryShort: "ES", inProduction: false },
     ]);
   });
 

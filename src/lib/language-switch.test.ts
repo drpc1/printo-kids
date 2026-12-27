@@ -12,7 +12,7 @@ const madeUp = {
   tag: "en-XX",
   hreflang: "xx",
   nativeName: "Xxxx",
-  nativeCountry: "Xxxx",
+  countryShort: "Xxxx",
   inProduction: false,
 } as unknown as Language;
 const three: readonly Language[] = [...polishAndEnglish, madeUp];
