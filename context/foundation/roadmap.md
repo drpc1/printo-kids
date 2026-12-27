@@ -31,7 +31,7 @@ milestone_status: open
   - MS-03: Głośnik czyta nagrane polecenia z własnej domeny zamiast syntezy mowy; zdejmuje wyjątek o głosie sieciowym z AGENTS.md i PRD (GitHub 698).
   - MS-04: „Jak poszło”: podsumowanie dla rodzica po grze na ekranie, bez zapisu (GitHub 705, dawne S-58; PRD Open Questions 25).
   - MS-05: Zegar w trybie Odczytaj na ekranie z klawiaturą cyfr (GitHub 697).
-  - MS-06: Nowa karta do druku „Policz” (prośba użytkowniczki 2026-12-21; kandydat rozważony 2026-11-18, bez issue i bez US w PRD).
+  - MS-06: Nowa karta do druku „Policz” (prośba użytkowniczki 2026-12-21; US-54, US-55; bez issue).
 
 ## Vision recap
 
@@ -45,18 +45,18 @@ Rodzic przedszkolaka wyczerpał darmowe karty o właściwej skali trudności, a 
 
 ## At a glance
 
-| ID   | Change ID                    | Outcome (user can …)                                                                                                                    | Prerequisites | PRD refs     | Status      |
-| ---- | ---------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- | ------------- | ------------ | ----------- |
-| F-04 | i18n-foundation              | (foundation) Aplikacja ma wybór języka, osobne adresy, strukturę tłumaczeń z czerwonym testem kompletności i zapisane decyzje o języku  | —             | MS-01        | done        |
-| S-72 | english-version              | Rodzic przełącza aplikację na angielski i drukuje każdy rodzaj karty po angielsku; głośnik czyta po angielsku                           | F-04          | MS-02        | in-progress |
-| S-73 | german-version               | Rodzic używa aplikacji i drukuje karty po niemiecku                                                                                     | S-72          | MS-02        | in-progress |
-| S-74 | spanish-version              | Rodzic używa aplikacji i drukuje karty po hiszpańsku                                                                                    | S-72          | MS-02        | in-progress |
-| S-75 | portuguese-version           | Rodzic używa aplikacji i drukuje karty po portugalsku                                                                                   | S-72          | MS-02        | in-progress |
-| S-76 | french-version               | Rodzic używa aplikacji i drukuje karty po francusku                                                                                     | S-72          | MS-02        | proposed    |
-| S-77 | recorded-instructions        | Dziecko stuka głośnik w widoku gry i słyszy nagrane polecenie karty zamiast syntezy mowy                                                | F-04          | MS-03        | proposed    |
-| S-58 | sudoku-on-screen-parent-view | Rodzic po wyjściu z gry na ekranie widzi na stronie karty, jak poszło (kiedy rozwiązane, gdzie dziecko się myliło), bez zapisu          | —             | MS-04, US-43 | blocked     |
-| S-78 | clock-read-on-screen         | Dziecko wpisuje godzinę klawiaturą cyfr przy tarczy zegara (tryb Odczytaj) na ekranie i sprawdza ✓                                      | —             | MS-05        | done        |
-| S-79 | count-card                   | Rodzic generuje i drukuje kartę „Policz” (jedna strona A4, jedna sprawdzalna odpowiedź) z poziomami, profilem i postacią przy poleceniu | —             | MS-06        | blocked     |
+| ID   | Change ID                    | Outcome (user can …)                                                                                                                                         | Prerequisites | PRD refs            | Status      |
+| ---- | ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------- | ------------------- | ----------- |
+| F-04 | i18n-foundation              | (foundation) Aplikacja ma wybór języka, osobne adresy, strukturę tłumaczeń z czerwonym testem kompletności i zapisane decyzje o języku                       | —             | MS-01               | done        |
+| S-72 | english-version              | Rodzic przełącza aplikację na angielski i drukuje każdy rodzaj karty po angielsku; głośnik czyta po angielsku                                                | F-04          | MS-02               | in-progress |
+| S-73 | german-version               | Rodzic używa aplikacji i drukuje karty po niemiecku                                                                                                          | S-72          | MS-02               | in-progress |
+| S-74 | spanish-version              | Rodzic używa aplikacji i drukuje karty po hiszpańsku                                                                                                         | S-72          | MS-02               | in-progress |
+| S-75 | portuguese-version           | Rodzic używa aplikacji i drukuje karty po portugalsku                                                                                                        | S-72          | MS-02               | in-progress |
+| S-76 | french-version               | Rodzic używa aplikacji i drukuje karty po francusku                                                                                                          | S-72          | MS-02               | proposed    |
+| S-77 | recorded-instructions        | Dziecko stuka głośnik w widoku gry i słyszy nagrane polecenie karty zamiast syntezy mowy                                                                     | F-04          | MS-03               | proposed    |
+| S-58 | sudoku-on-screen-parent-view | Rodzic po wyjściu z gry na ekranie widzi na stronie karty, jak poszło (kiedy rozwiązane, gdzie dziecko się myliło), bez zapisu                               | —             | MS-04, US-43        | blocked     |
+| S-78 | clock-read-on-screen         | Dziecko wpisuje godzinę klawiaturą cyfr przy tarczy zegara (tryb Odczytaj) na ekranie i sprawdza ✓                                                           | —             | MS-05               | done        |
+| S-79 | count-card                   | Rodzic generuje i drukuje kartę „Policz” (jedna strona A4, jedna sprawdzalna odpowiedź) z poziomami, wyborem „Odpowiedź”, profilem i postacią przy poleceniu | —             | MS-06, US-54, US-55 | proposed    |
 
 ## Streams
 
@@ -67,7 +67,7 @@ Navigation aid — groups items that share a Prerequisites chain. Canonical orde
 | A      | Języki              | `F-04` → `S-72` → `S-73` → `S-74` → `S-75` → `S-76` | Najpierw fundament i angielski (jakość), potem pozostałe języki tym samym wzorcem; S-73–S-76 mogą iść równolegle po S-72.               |
 | B      | Głośnik             | `S-77`                                              | Dołącza do strumienia A w F-04 (język głosu i struktura zdań); nagrania per język dochodzą po tłumaczeniach.                            |
 | C      | Gra na ekranie      | `S-58` → `S-78`                                     | Podsumowanie dla rodzica i Zegar Odczytaj dotykają widoku gry; niezależne od języków, ich teksty idą przez F-04, gdy wejdzie wcześniej. |
-| D      | Nowa karta do druku | `S-79`                                              | Samodzielna karta, bez zależności od języków; zaczyna się od PRD i makiety.                                                             |
+| D      | Nowa karta do druku | `S-79`                                              | Samodzielna karta, bez zależności od języków; zasady są w PRD, następny krok to plan.                                                   |
 
 ## Baseline
 
@@ -202,16 +202,16 @@ Foundations below assume these are present and do NOT re-scaffold them.
 
 ### S-79: Karta „Policz”
 
-- **Outcome:** Rodzic otwiera z katalogu kartę „Policz”, wybiera poziom, generuje i drukuje ją jako jedną stronę A4 z jedną sprawdzalną odpowiedzią; profil pamięta pasek, postać stoi przy poleceniu, karta ma miniaturę i opis w „Jak to działa”.
+- **Outcome:** Rodzic otwiera z katalogu kartę „Policz”, wybiera poziom (do 5, do 10, do 10 i do 20 z wymieszanymi rodzajami) i na Poziomach 1–2 „Odpowiedź” (narysuj kropki, zakreśl liczbę, wpisz liczbę), włącza kolory, generuje i drukuje ją jako jedną stronę A4 z jedną sprawdzalną odpowiedzią; profil pamięta pasek, postać stoi przy poleceniu, karta ma miniaturę i opis w „Jak to działa”.
 - **Change ID:** count-card
-- **PRD refs:** MS-06
+- **PRD refs:** MS-06, US-54, US-55, FR-067, FR-068, Business Logic „Karta „Policz””
 - **Prerequisites:** —
 - **Parallel with:** F-04, S-72, S-77, S-58, S-78
 - **Blockers:** —
 - **Unknowns:**
-  - Czym jest „Policz”: co dziecko liczy (obrazki, kropki, przedmioty), zakres liczb na poziomach, jak wygląda jedna sprawdzalna odpowiedź (nie ma jej w PRD ani issue). — Owner: user. Block: yes.
-- **Risk:** Karta bez US ani FR w PRD: najpierw framing i makieta (jak „Od najmniejszego”), potem plan; ryzyko dwuznaczności odpowiedzi, którą pilnuje `CardSpec.problems`.
-- **Status:** blocked
+  - Czy dziecko naprawdę liczy (nie stawia kropek po jednej za obrazek, nie zgaduje przy zakreślaniu), nie dolicza obrazka znad pola odpowiedzi i nie gubi się przy 20; próba na wydruku 1:1 (PRD Open Questions 33). — Owner: user. Block: no.
+- **Risk:** Rozłożenie obrazków bez stykania na Poziomie 4: losowe rozrzucanie z makiety nie zawsze mieści największe liczby, więc generator potrzebuje pewniejszego układania. Dwuznaczność odpowiedzi usuwa reguła identycznych obrazków, której pilnuje `CardSpec.problems`.
+- **Status:** proposed
 
 ## Backlog Handoff
 
@@ -228,7 +228,7 @@ Issues na GitHubie kamienia M-9: #698–#705 i #697. #697 i #705 leżą poza daw
 | S-77       | recorded-instructions        | Głośnik: nagrane polecenia      | no                    | GitHub 698; po F-04                                                         |
 | S-58       | sudoku-on-screen-parent-view | „Jak poszło” po grze na ekranie | no                    | GitHub 705; blokuje test makiety z dzieckiem                                |
 | S-78       | clock-read-on-screen         | Zegar: tryb Odczytaj na ekranie | yes                   | GitHub 697; `/10x-new clock-read-on-screen`; nowa US i FR, makieta          |
-| S-79       | count-card                   | Karta „Policz”                  | no                    | Brak issue; najpierw framing (`/10x-frame`) i makieta, potem PRD            |
+| S-79       | count-card                   | Karta „Policz”                  | yes                   | Brak issue; framing, makieta i zasady w PRD gotowe; `/10x-plan count-card`  |
 
 ## Open Roadmap Questions
 
@@ -241,7 +241,7 @@ Issues na GitHubie kamienia M-9: #698–#705 i #697. #697 i #705 leżą poza daw
 7. **Czy poziomy „Kto ma więcej” i „Który nie pasuje” pasują dziecku, a wygląd monety i banknotu jest czytelny bez kopiowania wzorów NBP?** — Owner: user. Block: no (PRD Open Questions 14).
 
 8. **Czy M-9 ma na końcu Stryker i test-plan jak M-7 i M-8?** — Owner: user. Block: no; slice'y S-59/S-60/S-71 były w tamtych kamieniach, tu nie ma ich w opisie, więc nie dodano ich bez zgody.
-9. **Czy kamień zamyka się z zablokowanymi S-58 i S-79 (test makiety z dzieckiem, reguła „Policz”)?** — Owner: user. Block: no; „Done when” wymaga wszystkich pozycji.
+9. **Czy kamień zamyka się z zablokowanym S-58 (test makiety z dzieckiem)?** — Owner: user. Block: no; „Done when” wymaga wszystkich pozycji.
 
 ## Parked
 
