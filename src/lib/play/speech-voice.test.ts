@@ -317,3 +317,77 @@ void describe("pickVoice for Spanish", () => {
     assert.equal(pickVoice([voice("MX", "ES-mx", false), android], "es"), android);
   });
 });
+
+void describe("pickVoice for Portuguese", () => {
+  void test("no Portuguese voice gives no voice: a Spanish and a Galician one are not Portuguese", () => {
+    assert.equal(pickVoice([], "pt"), null);
+    assert.equal(pickVoice([voice("Mónica", "es-ES", true), voice("Carmela", "gl-ES", true)], "pt"), null);
+  });
+
+  void test("a voice of Portugal wins over a Brazilian one in either order", () => {
+    const joana = voice("Joana", "pt-PT", true);
+    const luciana = voice("Luciana", "pt-BR", true);
+    assert.equal(pickVoice([luciana, joana], "pt"), joana);
+    assert.equal(pickVoice([joana, luciana], "pt"), joana);
+    const joaquim = voice("Joaquim", "pt-PT", true);
+    assert.equal(pickVoice([luciana, joaquim], "pt"), joaquim);
+  });
+
+  void test("a Brazilian voice serves Portuguese when there is none of Portugal", () => {
+    const google = voice("Google português do Brasil", "pt-BR", false);
+    const luciana = voice("Luciana", "pt-BR", true);
+    for (const only of [google, luciana]) assert.equal(pickVoice([only], "pt"), only, only.name);
+  });
+
+  void test("the device comes before the service: a local Brazilian voice wins over a network one of Portugal", () => {
+    const maria = voice("Microsoft Maria - Portuguese (Brazil)", "pt-BR", true);
+    const raquel = voice("Microsoft Raquel Online (Natural) - Portuguese (Portugal)", "pt-PT", false);
+    assert.equal(pickVoice([raquel, maria], "pt"), maria);
+  });
+
+  void test("the known names of Portugal: a woman's before a man's", () => {
+    const pairs = [
+      ["Joaquim", "Joana"],
+      ["Joaquim", "Catarina"],
+      ["Microsoft Duarte Online (Natural) - Portuguese (Portugal)", "Microsoft Helia - Portuguese (Portugal)"],
+      [
+        "Microsoft Duarte Online (Natural) - Portuguese (Portugal)",
+        "Microsoft Raquel Online (Natural) - Portuguese (Portugal)",
+      ],
+    ] as const;
+    expectOrder(pairs, "pt-PT");
+  });
+
+  void test("the known names of Brazil: a woman's before a man's", () => {
+    const pairs = [
+      ["Microsoft Daniel - Portuguese (Brazil)", "Microsoft Maria - Portuguese (Brazil)"],
+      ["Felipe", "Luciana"],
+      ["Felipe", "Fernanda (melhorada)"],
+      [
+        "Microsoft Antônio Online (Natural) - Portuguese (Brazil)",
+        "Microsoft Francisca Online (Natural) - Portuguese (Brazil)",
+      ],
+      [
+        "Microsoft Antonio Online (Natural) - Portuguese (Brazil)",
+        "Microsoft ThalitaMultilingual Online (Natural) - Portuguese (Brazil)",
+      ],
+      ["Felipe", "Google português do Brasil"],
+    ] as const;
+    expectOrder(pairs, "pt-BR");
+  });
+
+  void test("lang is read with an underscore and any case", () => {
+    const android = voice("pt_PT", "pt_PT", false);
+    assert.equal(pickVoice([voice("BR", "PT-br", false), android], "pt"), android);
+  });
+
+  function expectOrder(pairs: readonly (readonly [man: string, woman: string])[], lang: string): void {
+    for (const [man, woman] of pairs) {
+      const male = voice(man, lang, true);
+      const female = voice(woman, lang, true);
+      const unknown = voice("Português", lang, true);
+      assert.equal(pickVoice([male, unknown, female], "pt"), female, woman);
+      assert.equal(pickVoice([male, unknown], "pt"), unknown, man);
+    }
+  }
+});

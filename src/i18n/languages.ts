@@ -25,6 +25,7 @@ export const LANGUAGES = [
   },
   { id: "de", tag: "de-DE", hreflang: "de", nativeName: "Deutsch", countryShort: "DE", inProduction: false },
   { id: "es", tag: "es-ES", hreflang: "es", nativeName: "Español", countryShort: "ES", inProduction: false },
+  { id: "pt", tag: "pt-PT", hreflang: "pt", nativeName: "Português", countryShort: "PT", inProduction: false },
 ] as const satisfies readonly LanguageEntry[];
 
 export type Language = (typeof LANGUAGES)[number];

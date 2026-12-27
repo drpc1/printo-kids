@@ -4,11 +4,12 @@ import { LANGUAGES } from "../../i18n/languages.ts";
 import { defaultMoneyCurrency, MONEY_CURRENCY_IDS, moneyCurrenciesOf } from "./currencies.ts";
 
 void describe("the currency of a page's language", () => {
-  void test("Polish pages start with złoty, English ones with pounds German and Spanish ones with euros", () => {
+  void test("Polish pages start with złoty, English ones with pounds, German, Spanish and Portuguese ones with euros", () => {
     assert.equal(defaultMoneyCurrency("pl"), "pln");
     assert.equal(defaultMoneyCurrency("en"), "gbp");
     assert.equal(defaultMoneyCurrency("de"), "eur");
     assert.equal(defaultMoneyCurrency("es"), "eur");
+    assert.equal(defaultMoneyCurrency("pt"), "eur");
   });
 
   void test("every language lists its default currency first and every currency once", () => {
