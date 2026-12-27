@@ -582,7 +582,7 @@ Każda wyspa ładuje dziś słowniki wszystkich języków. Decyzja o ładowaniu 
 
 #### Manual
 
-- [ ] 2.6 Kodowanie bez postaci i zegar z 24 h po polsku i angielsku wyglądają jak przed zmianą, na kartce i na ekranie
+- [x] 2.6 Kodowanie bez postaci i zegar z 24 h po polsku i angielsku wyglądają jak przed zmianą, na kartce i na ekranie — f481e4f0
 
 ### Phase 3: Hiszpański w rejestrze
 
