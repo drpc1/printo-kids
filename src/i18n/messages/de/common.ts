@@ -5,9 +5,7 @@ export const common = {
   "footer.howItWorks": "So funktioniert es",
   "footer.feedback": "Feedback geben",
   "footer.opensInNewTab": "(öffnet sich in einem neuen Tab)",
-  // The English form, until there is a German one (S-73, question 7 of the plan).
-  "footer.feedbackUrl":
-    "https://docs.google.com/forms/d/e/1FAIpQLSfifMp9IpuaUKvhFRsGE2_bLOi8MGqYvVZm7wf5YFKcKsITtg/viewform",
+  "footer.feedbackUrl": "https://forms.gle/eLTxsT5k3WyygF4n6",
   "nav.allCards": "Alle Arbeitsblätter",
   "language.switchLabel": "Sprache",
   "language.switchName": "{code} {name}, Sprache ändern",

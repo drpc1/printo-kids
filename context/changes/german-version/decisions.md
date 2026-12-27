@@ -175,6 +175,6 @@ Szkic agenta według zasad powyżej. Całość jest w `src/i18n/messages/de/`. S
 | złote                                              | Zloty                                             | niemiecka pisownia bez „ł”                               |
 | obiekt                                             | Motiv                                             | obrazek, który powstaje w kratce                         |
 
-Stopka „Feedback geben” prowadzi do angielskiego formularza, dopóki nie ma niemieckiego (pytanie 7).
+Stopka „Feedback geben” prowadzi do niemieckiego formularza (pytanie 7, GitHub 701). Jego teksty i napisy na banerze (`survey/`) też są do pokazania osobie znającej niemiecki.
 
 Do osoby znającej niemiecki, poza listą wyżej: czy „Gänge” to dobre słowo na alejki labiryntu, „Lineatur” na linie w szlaczkach, a „Stapel” na kupki pieniędzy.
