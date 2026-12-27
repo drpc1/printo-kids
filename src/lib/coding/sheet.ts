@@ -1,6 +1,15 @@
 import type { CodingLevelId } from "./levels.ts";
 
 /**
+ * The same start circle on the board of the game view, in board units: the side of a cell and its own line width. The
+ * share of the cell and the font size come from `CODING_SHEET`.
+ */
+export const CODING_BOARD = {
+  cell: 10,
+  startCircleStroke: 0.5,
+} as const;
+
+/**
  * How the "Kodowanie" card is drawn, in page units (mm on an A4 sheet). The page component, the thumbnail script, the
  * preview script and the tests all read these and nothing else, so none of them can drift from the printed card. The
  * values come from the accepted mockup (context/changes/coding-card/mockup.mts); the trial print decides (phase 4).
@@ -41,7 +50,10 @@ export const CODING_SHEET = {
   characterShare: 0.88,
   /** Share of the cell the start circle ("Start", no character) and the flag/targets use. */
   startCircleShare: 0.36,
+  /** Font size of the word in the start circle, as a share of the cell, when the word fits (`startTextSize`). */
   startTextShare: 0.22,
+  /** Line width of the start circle. */
+  startCircleStroke: 1,
   flagShare: 0.66,
   targetShare: 0.32,
   /** Colour tokens from global.css; the sheet never writes a hex. */

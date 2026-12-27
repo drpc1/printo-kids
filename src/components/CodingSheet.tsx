@@ -2,7 +2,7 @@ import { Arrow, CentredText, Flag, Picture, StartMarker } from "@/components/Cod
 import { PlainInstruction } from "@/components/PlainInstruction";
 import { CharacterInstruction } from "@/components/SpeechBand";
 import type { CodingCard } from "@/lib/coding/card";
-import { layoutCodingSheet } from "@/lib/coding/layout";
+import { layoutCodingSheet, startTextSize } from "@/lib/coding/layout";
 import { codingInstructionKey, codingLevelById, codingModeById } from "@/lib/coding/levels";
 import { CODING_SHEET } from "@/lib/coding/sheet";
 import { codingPlainInstruction } from "@/lib/sheet/card-instructions";
@@ -44,6 +44,7 @@ export function CodingSheet({
   const layout = layoutCodingSheet(card, instructionHeight);
   const grid = layout.grid;
   const start = layout.start;
+  const startWord = t(language, "sheet.label.start");
 
   return (
     <svg
@@ -98,12 +99,12 @@ export function CodingSheet({
       <StartMarker
         x={start.x}
         y={start.y}
-        label={t(language, "sheet.label.start")}
+        label={startWord}
         characterSrc={characterSrc}
         characterSize={start.characterSize}
         circleRadius={start.circleRadius}
-        textSize={start.textSize}
-        circleStroke={1}
+        textSize={startTextSize(startWord, grid.cell, sheet.startCircleStroke)}
+        circleStroke={sheet.startCircleStroke}
       />
       {card.mode === "zapisz" ? (
         <Flag

@@ -1,9 +1,9 @@
 ---
 change_id: portuguese-version
 title: Wersja portugalska (S-75)
-status: plan_reviewed
+status: implementing
 created: 2026-12-26
-updated: 2026-12-26
+updated: 2026-12-27
 issue: 703
 archived_at: null
 ---

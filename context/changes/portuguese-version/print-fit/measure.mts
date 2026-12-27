@@ -14,8 +14,8 @@ import type { LanguageId } from "../../../../src/i18n/languages.ts";
 import { MESSAGES, t, type PlainMessageKey } from "../../../../src/i18n/t.ts";
 import { CARD_KINDS } from "../../../../src/lib/cards.ts";
 import { layoutClockSheet } from "../../../../src/lib/clock/layout.ts";
-import { CLOCK_MODES, clockModeById, partOfDayKey, type PartOfDay } from "../../../../src/lib/clock/levels.ts";
-import { partOfDay } from "../../../../src/lib/clock/card.ts";
+import { CLOCK_MODES, clockModeById, type PartOfDay } from "../../../../src/lib/clock/levels.ts";
+import { partOfDayKey } from "../../../../src/lib/clock/card.ts";
 import { CLOCK_SHEET } from "../../../../src/lib/clock/sheet.ts";
 import {
   CODING_LEVELS,
@@ -311,8 +311,12 @@ const CLOCK_HOURS = [8, 14, 19, 23, 10, 16];
 const SMALL_HOURS = [1, 2, 3, 1, 2, 3];
 
 /** A word under a dial: to the margins and, on Połącz, to the dots. `layoutClockSheet` throws over a margin. */
-function measurePartOfDay(part: PartOfDay, text: string, hours: readonly number[] = CLOCK_HOURS): Measured[] {
-  return withText(partOfDayKey(part), text, () =>
+function measurePartOfDay(
+  part: PartOfDay | "smallHours",
+  text: string,
+  hours: readonly number[] = CLOCK_HOURS,
+): Measured[] {
+  return withText(`sheet.zegar.partOfDay.${part}`, text, () =>
     CLOCK_MODES.map((mode) => {
       const found = [SPEECH_BAND.characterSize, CLOCK_SHEET.plainInstructionSize].flatMap((height) => {
         const times = hours.slice(0, mode.dials).map((h) => ({ h, m: 30 }));
@@ -323,7 +327,8 @@ function measurePartOfDay(part: PartOfDay, text: string, hours: readonly number[
           DRAFT,
         );
         return layout.dials.flatMap((dial) => {
-          if (dial.partOfDay === null || partOfDay(times[dial.time].h) !== part) return [];
+          if (dial.partOfDay === null || partOfDayKey(times[dial.time].h) !== `sheet.zegar.partOfDay.${part}`)
+            return [];
           const half = estimatedTextWidth(dial.partOfDay.text, CLOCK_SHEET.partOfDaySize) / 2;
           const { x } = dial.partOfDay;
           const rooms = [x - half - INSET, PAGE_WIDTH - INSET - x - half];
@@ -387,7 +392,7 @@ function measure(key: string, text: string): Measured[] {
     return [tightest("ramka pod planszą", text, [{ worst: "każda plansza z kształtami", room }])];
   }
   if (key === SMALL_HOURS_KEY) {
-    return measurePartOfDay("night", text, SMALL_HOURS).map((one) => ({ ...one, needsPhase2: true }));
+    return measurePartOfDay("smallHours", text, SMALL_HOURS);
   }
   const part = /^sheet\.zegar\.partOfDay\.(\w+)$/.exec(key)?.[1];
   if (part !== undefined) return measurePartOfDay(part as PartOfDay, text);

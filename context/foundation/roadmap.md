@@ -50,8 +50,8 @@ Rodzic przedszkolaka wyczerpał darmowe karty o właściwej skali trudności, a 
 | F-04 | i18n-foundation              | (foundation) Aplikacja ma wybór języka, osobne adresy, strukturę tłumaczeń z czerwonym testem kompletności i zapisane decyzje o języku  | —             | MS-01        | done        |
 | S-72 | english-version              | Rodzic przełącza aplikację na angielski i drukuje każdy rodzaj karty po angielsku; głośnik czyta po angielsku                           | F-04          | MS-02        | in-progress |
 | S-73 | german-version               | Rodzic używa aplikacji i drukuje karty po niemiecku                                                                                     | S-72          | MS-02        | in-progress |
-| S-74 | spanish-version              | Rodzic używa aplikacji i drukuje karty po hiszpańsku                                                                                    | S-72          | MS-02        | proposed    |
-| S-75 | portuguese-version           | Rodzic używa aplikacji i drukuje karty po portugalsku                                                                                   | S-72          | MS-02        | proposed    |
+| S-74 | spanish-version              | Rodzic używa aplikacji i drukuje karty po hiszpańsku                                                                                    | S-72          | MS-02        | in-progress |
+| S-75 | portuguese-version           | Rodzic używa aplikacji i drukuje karty po portugalsku                                                                                   | S-72          | MS-02        | in-progress |
 | S-76 | french-version               | Rodzic używa aplikacji i drukuje karty po francusku                                                                                     | S-72          | MS-02        | proposed    |
 | S-77 | recorded-instructions        | Dziecko stuka głośnik w widoku gry i słyszy nagrane polecenie karty zamiast syntezy mowy                                                | F-04          | MS-03        | proposed    |
 | S-58 | sudoku-on-screen-parent-view | Rodzic po wyjściu z gry na ekranie widzi na stronie karty, jak poszło (kiedy rozwiązane, gdzie dziecko się myliło), bez zapisu          | —             | MS-04, US-43 | blocked     |
@@ -135,7 +135,7 @@ Foundations below assume these are present and do NOT re-scaffold them.
 - **Blockers:** Tłumaczenie sprawdza osoba znająca język (GitHub 702).
 - **Unknowns:** —
 - **Risk:** Wariant to hiszpański z Hiszpanii (decyzja użytkowniczki 2026-12-26). Słownictwo i głos muszą być z Hiszpanii, więc osoba sprawdzająca też.
-- **Status:** proposed
+- **Status:** in-progress
 
 ### S-75: Wersja portugalska
 
@@ -147,7 +147,7 @@ Foundations below assume these are present and do NOT re-scaffold them.
 - **Blockers:** Tłumaczenie sprawdza osoba znająca język (GitHub 703).
 - **Unknowns:** —
 - **Risk:** Wariant to portugalski z Portugalii (decyzja użytkowniczki 2026-12-26). Słownictwo i głos muszą być z Portugalii, więc osoba sprawdzająca też; naleciałości brazylijskie wychodzą dopiero po tłumaczeniu.
-- **Status:** proposed
+- **Status:** in-progress
 
 ### S-76: Wersja francuska
 

@@ -115,6 +115,7 @@ export const TEXTS: Readonly<Record<string, DraftText>> = {
   "sheet.zegar.partOfDay.afternoon": { text: "nachmittags", pl: "po południu" },
   "sheet.zegar.partOfDay.evening": { text: "abends", pl: "wieczorem" },
   "sheet.zegar.partOfDay.night": { text: "nachts", pl: "w nocy" },
+  "sheet.zegar.partOfDay.smallHours": { text: "nachts", pl: "w nocy" },
 
   // --- Instructions on the sheet --------------------------------------------------------------------------------------
   "sheet.symetria.instruction": {

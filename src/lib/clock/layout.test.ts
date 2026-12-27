@@ -5,10 +5,10 @@ import { t } from "../../i18n/t.ts";
 import { clockPlainInstruction } from "../sheet/card-instructions.ts";
 import { layoutPlainInstruction } from "../sheet/plain-instruction.ts";
 import { estimatedTextWidth, instructionBoxHeight } from "../sheet/speech.ts";
-import { hourAngle, minuteAngle, partOfDay, type ClockCard } from "./card.ts";
+import { hourAngle, minuteAngle, partOfDayKey, type ClockCard } from "./card.ts";
 import { generateClockCard } from "./generate.ts";
 import { drawDial, layoutClockSheet, polar, type ClockRect } from "./layout.ts";
-import { CLOCK_LEVELS, CLOCK_MODES, clockModeById, partOfDayKey, type ClockModeId } from "./levels.ts";
+import { CLOCK_LEVELS, CLOCK_MODES, clockModeById, type ClockModeId } from "./levels.ts";
 import { CLOCK_SHEET } from "./sheet.ts";
 
 const EPSILON = 1e-6;
@@ -95,7 +95,7 @@ void describe("layoutClockSheet", () => {
               extents.push(extent);
               assert.equal(dial.partOfDay !== null, h24);
               if (dial.partOfDay) {
-                assert.equal(dial.partOfDay.text, t(language, partOfDayKey(partOfDay(card.times[dial.time].h))));
+                assert.equal(dial.partOfDay.text, t(language, partOfDayKey(card.times[dial.time].h)));
                 const width = estimatedTextWidth(dial.partOfDay.text, SHEET.partOfDaySize);
                 const size = SHEET.partOfDaySize;
                 extents.push({

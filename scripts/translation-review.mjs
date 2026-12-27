@@ -16,7 +16,8 @@ import { PAGE_MESSAGES, pageText } from "../src/i18n/page-text.ts";
 import { localizedPath } from "../src/i18n/paths.ts";
 import { MESSAGES, t } from "../src/i18n/t.ts";
 import { CARD_KINDS } from "../src/lib/cards.ts";
-import { clockModeById, partOfDayKey } from "../src/lib/clock/levels.ts";
+import { partOfDayKey } from "../src/lib/clock/card.ts";
+import { CLOCK_HOURS_24, clockModeById } from "../src/lib/clock/levels.ts";
 import { codingModeById } from "../src/lib/coding/levels.ts";
 import { MATH_CROSSWORD_SHEET } from "../src/lib/math-crossword/sheet.ts";
 import { SEQUENCE_SHEET } from "../src/lib/sequence/sheet.ts";
@@ -74,11 +75,7 @@ const READ_FROM_SHEET = new Set([
 ]);
 
 // Printed captions that the game boards draw on the screen too.
-const ON_SCREEN_CAPTIONS = new Set([
-  "sheet.label.start",
-  "sheet.label.finish",
-  ...["morning", "afternoon", "evening", "night"].map(partOfDayKey),
-]);
+const ON_SCREEN_CAPTIONS = new Set(["sheet.label.start", "sheet.label.finish", ...CLOCK_HOURS_24.map(partOfDayKey)]);
 
 // Polish text that stays in `src` outside `messages/pl`, after a search for Polish letters and words (phase 7 §2).
 // None of it reaches a parent.

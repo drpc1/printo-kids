@@ -1,8 +1,7 @@
 import type { LanguageId } from "../../i18n/languages.ts";
 import { t } from "../../i18n/t.ts";
 import { estimatedTextWidth } from "../sheet/speech.ts";
-import { hourAngle, minuteAngle, partOfDay, type ClockCard, type ClockTime } from "./card.ts";
-import { partOfDayKey } from "./levels.ts";
+import { hourAngle, minuteAngle, partOfDayKey, type ClockCard, type ClockTime } from "./card.ts";
 import { CLOCK_SHEET } from "./sheet.ts";
 
 /** Slack for floating point error at the edge of the margin. */
@@ -197,7 +196,7 @@ function gridDials(
     let y = cy + radius + sheet.gapUnderDial;
     let label: ClockDialPlace["partOfDay"] = null;
     if (card.h24) {
-      label = { x: cx, y: y + sheet.partOfDaySize / 2, text: t(language, partOfDayKey(partOfDay(time.h))) };
+      label = { x: cx, y: y + sheet.partOfDaySize / 2, text: t(language, partOfDayKey(time.h)) };
       y += sheet.partOfDaySize + sheet.gridPartOfDayGap;
     }
     return {
@@ -240,7 +239,7 @@ function matchDials(
         ? {
             x: dialX,
             y: cy + radius + sheet.matchPartOfDayGap + sheet.partOfDaySize / 2,
-            text: t(language, partOfDayKey(partOfDay(time.h))),
+            text: t(language, partOfDayKey(time.h)),
           }
         : null,
       answer: null,
