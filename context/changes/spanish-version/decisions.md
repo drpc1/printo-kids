@@ -118,3 +118,27 @@ Zapas to najmniejszy z pomiarów, w nawiasie miejsce, w którym jest najciaśnie
 | `card.symetria.title`        | Simetría              | Symetria                                            | w porządku  | użytkowniczka, 2026-12-26 | do sprawdzenia    |
 | `card.szlaczki.title`        | Grafomotricidad       | Ćwiczenie ręki przed pisaniem (słowo z przedszkoli) | w porządku  | użytkowniczka, 2026-12-26 | do sprawdzenia    |
 | `card.zegar.title`           | El reloj              | Zegar                                               | w porządku  | użytkowniczka, 2026-12-26 | do sprawdzenia    |
+
+## Pozostałe teksty ekranu (faza 3)
+
+Szkic agenta według zasad powyżej. Całość jest w `src/i18n/messages/es/`. Użytkowniczka ogląda go w kroku 3.6, a osoba znająca hiszpański z Hiszpanii sprawdza w fazie 5. Osobno warto zapytać o te słowa:
+
+| Klucz                     | Tekst                        | Wątpliwość                                                                    |
+| ------------------------- | ---------------------------- | ----------------------------------------------------------------------------- |
+| `currency.pln.*`          | eslotis                      | forma słownikowa; w bankach bywa „zlotys”                                     |
+| `play.empty`              | sin rellenar                 | bez rodzaju, bo stoi przy „casilla”, „hora” i „minutos”; czy brzmi naturalnie |
+| `play.sudokuCellGiven`    | ya puesto                    | cyfra podana na planszy; czy lepiej „dado”                                    |
+| `play.dial`               | Reloj de agujas              | tarcza; zamiast „esfera”                                                      |
+| `mode.*.description`      | se escribe la hora…          | bezosobowo, żeby ominąć „el niño”                                             |
+| `levels.sekwencje.*`      | series                       | karta nazywa się „Secuencias”                                                 |
+| `levels.szlaczki.poziom4` | entre las líneas de la pauta | czy rodzic zna słowo „pauta” (liniatura)                                      |
+| `levels.niepasuje.*`      | despista, despistan          | myli, mylą; czy lepiej „engaña”                                               |
+| `money.level.*`           | la cantidad de piezas engaña | liczba sztuk myli; „piezas” czy „monedas y billetes”                          |
+| `skill.spostrzegawczosc`  | Observación                  | czy lepiej „Atención”                                                         |
+| `character.sowa`          | Búho                         | czy lepiej „Lechuza”                                                          |
+| `character.mis`           | Osito                        | czy lepiej „Osito de peluche”                                                 |
+| opisy kart                | el personaje lo celebra      | po polsku postać chwali dziecko; tak nie trzeba wybierać „le” albo „lo”       |
+
+- Stopka prowadzi do angielskiego formularza opinii (pytanie 8 z planu).
+- „Cómo funciona” nie nazywa Dnia Babci i Dziadka, Dnia Dziecka ani Dnia Pluszowego Misia, tylko podaje postacie i daty (pytanie 11). Zostały nazwy: San Valentín, Pascua, vuelta al cole, Halloween.
+- Tylko głos z Ameryki na urządzeniu: głośnik nim czyta (rekomendacja pytania 6).

@@ -2,10 +2,11 @@ import { languageTag, type LanguageId } from "./languages.ts";
 import { formatMessage, messageOf, type MessageArgs, type MessageParams } from "./message.ts";
 import { de } from "./messages/de.ts";
 import { en } from "./messages/en.ts";
+import { es } from "./messages/es.ts";
 import { pl, type MessageKey, type Messages } from "./messages/pl.ts";
 
 // One dictionary per language of the registry: a language without one does not compile.
-export const MESSAGES = { pl, en, de } satisfies Record<LanguageId, Messages>;
+export const MESSAGES = { pl, en, de, es } satisfies Record<LanguageId, Messages>;
 
 // Text under `key` in `language`, with {name} parameters filled in; a plural text picks its form by params.count.
 // The parameters come from the Polish text of the key, so a missing one does not compile.

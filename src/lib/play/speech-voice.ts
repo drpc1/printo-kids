@@ -31,7 +31,11 @@ function regionOf([, ...rest]: readonly string[]): string | undefined {
  * Chrome), then the common ones of other regions, which only count when the device has no British voice. German: voices
  * of Germany first (Katja, Hedda and Stefan on Windows; Seraphina, Amala, Conrad, Killian and Florian online; Anna,
  * Petra, Helena, Markus, Viktor, Yannick and Martin on Apple; "Google Deutsch" in Chrome), then the Austrian (Ingrid,
- * Michael, Jonas) and Swiss ones (Leni, Karsten, Jan).
+ * Michael, Jonas) and Swiss ones (Leni, Karsten, Jan). Spanish: voices of Spain first (Helena, Laura and Pablo on
+ * Windows; Elvira and Alvaro online; Mónica, Marisol and Jorge on Apple; "Google español" in Chrome, a man's), then
+ * the American ones (Sabina, Dalia, Paulina, Angelica, Paloma, Raul, Juan, Alonso). "Google español de Estados Unidos"
+ * is a woman's voice whose name starts with the man's, so it stands on the first list checked. Names are compared
+ * without accents (`genderRank`), so the lists have none.
  */
 const GENDER_NAMES: Record<LanguageId, { female: RegExp; male: RegExp }> = {
   pl: {
@@ -47,15 +51,22 @@ const GENDER_NAMES: Record<LanguageId, { female: RegExp; male: RegExp }> = {
     female: /\b(katja|hedda|seraphina|amala|anna|petra|helena|google deutsch|ingrid|leni)\b/i,
     male: /\b(stefan|conrad|killian|florian|markus|viktor|yannick|martin|michael|jonas|karsten|jan)\b/i,
   },
+  es: {
+    female:
+      /\b(helena|laura|elvira|monica|marisol|sabina|dalia|paulina|angelica|paloma|google espanol de estados unidos)\b/i,
+    male: /\b(pablo|alvaro|jorge|raul|juan|alonso|google espanol)\b/i,
+  },
 };
 
 /** 0 for a woman's voice, 1 for a voice of unknown gender, 2 for a man's voice. */
 function genderRank(voice: VoiceLike, language: LanguageId): number {
   const names = GENDER_NAMES[language];
-  if (names.female.test(voice.name)) {
+  // Without accents: "Mónica" may come composed or decomposed, and `\b` sees no edge at an accented letter ("Álvaro").
+  const name = voice.name.normalize("NFD").replace(/\p{M}/gu, "");
+  if (names.female.test(name)) {
     return 0;
   }
-  return names.male.test(voice.name) ? 2 : 1;
+  return names.male.test(name) ? 2 : 1;
 }
 
 /**

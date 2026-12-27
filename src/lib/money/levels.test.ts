@@ -153,6 +153,15 @@ void describe("moneyLevels", () => {
     assert.equal(german("trudny", "usd"), "Scheine bis 100 $, die Anzahl täuscht oft");
   });
 
+  void test("the Spanish descriptions write the sign after the list of values, as Polish does", () => {
+    const spanish = (id: "latwy" | "sredni" | "trudny", currency: "pln" | "eur" | "usd" | "gbp"): string =>
+      moneyLevelDescription("es", moneyLevelById(id, currency));
+    assert.equal(spanish("latwy", "eur"), "monedas de 1 y 2 €, montones pequeños, la cantidad de piezas no engaña");
+    assert.equal(spanish("latwy", "pln"), "monedas de 1, 2 y 5 zł, montones pequeños, la cantidad de piezas no engaña");
+    assert.equal(spanish("sredni", "eur"), "monedas de 1 y 2 €, billete de 5 €, la cantidad de piezas a veces engaña");
+    assert.equal(spanish("trudny", "eur"), "monedas y billetes de hasta 100 €, la cantidad de piezas engaña a menudo");
+  });
+
   void test("the default is średni and lookups work", () => {
     assert.equal(DEFAULT_MONEY_LEVEL_ID, "sredni");
     assert.deepEqual(MONEY_LEVEL_IDS, ["latwy", "sredni", "trudny"]);
