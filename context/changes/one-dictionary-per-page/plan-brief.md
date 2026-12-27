@@ -17,12 +17,12 @@ Rodzic widzi te same teksty i te same wydruki, a strona ładuje mniej danych. Ko
 
 ## Key Decisions Made
 
-| Decyzja                                     | Wybór                                                   | Dlaczego                                                    | Źródło   |
-| ------------------------------------------- | ------------------------------------------------------- | ----------------------------------------------------------- | -------- |
-| Skąd przeglądarka bierze teksty             | Serwer wpisuje je w stronę (propozycja, czeka na zgodę) | Bez dodatkowego żądania i czekania; prototyp działa         | Research |
-| Rozdzielenie serwera i przeglądarki         | Alias `#dictionaries` w `package.json`                  | `t()` zostaje synchroniczne wszędzie                        | Research |
-| Prośba o tekst innego języka w przeglądarce | Błąd z nazwą języka                                     | Testy to wykryją, a rodzic nie zobaczy tekstu w złym języku | Plan     |
-| Liczba faz                                  | Jedna                                                   | Części nie działają osobno                                  | Plan     |
+| Decyzja                                     | Wybór                                                | Dlaczego                                                    | Źródło   |
+| ------------------------------------------- | ---------------------------------------------------- | ----------------------------------------------------------- | -------- |
+| Skąd przeglądarka bierze teksty             | Serwer wpisuje je w stronę (zatwierdzone 2026-12-27) | Bez dodatkowego żądania i czekania; prototyp działa         | Research |
+| Rozdzielenie serwera i przeglądarki         | Alias `#dictionaries` w `package.json`               | `t()` zostaje synchroniczne wszędzie                        | Research |
+| Prośba o tekst innego języka w przeglądarce | Błąd z nazwą języka                                  | Testy to wykryją, a rodzic nie zobaczy tekstu w złym języku | Plan     |
+| Liczba faz                                  | Jedna                                                | Części nie działają osobno                                  | Plan     |
 
 ## Scope
 

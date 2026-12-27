@@ -1,7 +1,7 @@
 ---
 change_id: one-dictionary-per-page
 title: Strona wysyła do przeglądarki tylko słownik swojego języka
-status: implementing
+status: impl_reviewed
 created: 2026-12-27
 updated: 2026-12-27
 issue: null

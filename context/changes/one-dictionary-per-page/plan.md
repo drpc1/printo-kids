@@ -1,6 +1,6 @@
 # Tylko słownik języka strony: plan
 
-> Status: propozycja. Kod zmienia się dopiero po zgodzie użytkowniczki na sposób (wariant 1).
+> Status: sposób (wariant 1) zatwierdzony przez użytkowniczkę 2026-12-27.
 
 ## Overview
 
@@ -149,13 +149,13 @@ Brak danych do migracji. Wycofanie to cofnięcie jednego commitu.
 
 #### Automated
 
-- [ ] 1.1 Testy jednostkowe przechodzą: `npm test`
-- [ ] 1.2 Lint, zależności i typy przechodzą: `npm run lint`, `npm run depcruise`, `npx astro check`
-- [ ] 1.3 Build przechodzi, a pliki w `dist/client/_astro` nie zawierają tekstów słowników
-- [ ] 1.4 Miniatury bez zmian: `npm run thumbnails` i pusty `git status public/thumbnails`
-- [ ] 1.5 E2E na projektach CI i smoke na `npm run preview` przechodzą
-- [ ] 1.6 Usunięty klucz w `en` daje błąd typów i czerwony test kompletności (sprawdzone próbnie i cofnięte)
-- [ ] 1.7 Pomiar gzip przed i po oraz z próbnym piątym językiem zapisany w `research.md`
+- [x] 1.1 Testy jednostkowe przechodzą: `npm test` — beed697d
+- [x] 1.2 Lint, zależności i typy przechodzą: `npm run lint`, `npm run depcruise`, `npx astro check` — beed697d
+- [x] 1.3 Build przechodzi, a pliki w `dist/client/_astro` nie zawierają tekstów słowników — beed697d
+- [x] 1.4 Miniatury bez zmian: `npm run thumbnails` i pusty `git status public/thumbnails` — beed697d
+- [x] 1.5 E2E na projektach CI i smoke na `npm run preview` przechodzą — beed697d
+- [x] 1.6 Usunięty klucz w `en` daje błąd typów i czerwony test kompletności (sprawdzone próbnie i cofnięte) — beed697d
+- [x] 1.7 Pomiar gzip przed i po oraz z próbnym piątym językiem zapisany w `research.md` — beed697d
 
 #### Manual
 
