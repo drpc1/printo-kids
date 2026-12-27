@@ -301,7 +301,7 @@ Cały słownik, waluta, głos, miniatury i wpis w rejestrze w jednym PR, bo stan
 
 #### 1. Słowniki
 
-**File**: `src/i18n/messages/fr.ts`, `fr-pages.ts`, `src/i18n/messages/fr/*.ts` (te same moduły co `en`), `src/i18n/t.ts`, `src/i18n/page-text.ts`
+**File**: `src/i18n/messages/fr.ts`, `fr-pages.ts`, `src/i18n/messages/fr/*.ts` (te same moduły co `en`), `src/i18n/dictionaries.ts`, `src/i18n/page-text.ts`
 
 **Intent**: Pełny szkic wszystkich tekstów według zasad z fazy 1.
 

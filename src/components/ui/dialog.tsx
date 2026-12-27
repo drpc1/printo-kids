@@ -4,8 +4,6 @@ import { Dialog as DialogPrimitive } from "radix-ui";
 
 import { Button } from "@/components/ui/button";
 import { useScrollIndicator } from "@/hooks/useScrollIndicator";
-import { DEFAULT_LANGUAGE } from "@/i18n/languages";
-import { t } from "@/i18n/t";
 import { cn } from "@/lib/utils";
 
 function Dialog({ ...props }: React.ComponentProps<typeof DialogPrimitive.Root>) {
@@ -41,16 +39,20 @@ function DialogContent({
   className,
   children,
   showCloseButton = true,
-  closeLabel = t(DEFAULT_LANGUAGE, "dialog.close"),
+  closeLabel,
   header,
   ...props
 }: React.ComponentProps<typeof DialogPrimitive.Content> & {
-  showCloseButton?: boolean;
-  /** Accessible name of the close control; a page in another language passes its own. */
-  closeLabel?: string;
   /** Sits in the top band, on the same line as the close control, above the scrolling body. */
   header?: React.ReactNode;
-}) {
+} & (
+    | {
+        showCloseButton?: true;
+        /** Accessible name of the close control, in the language of the page. */
+        closeLabel: string;
+      }
+    | { showCloseButton: false; closeLabel?: undefined }
+  )) {
   const { bodyRef, trackRef, thumbRef } = useScrollIndicator();
   return (
     <DialogPortal data-slot="dialog-portal">
@@ -136,13 +138,11 @@ function DialogHeader({ className, ...props }: React.ComponentProps<"div">) {
 function DialogFooter({
   className,
   showCloseButton = false,
-  closeLabel = t(DEFAULT_LANGUAGE, "dialog.close"),
+  closeLabel,
   children,
   ...props
-}: React.ComponentProps<"div"> & {
-  showCloseButton?: boolean;
-  closeLabel?: string;
-}) {
+}: React.ComponentProps<"div"> &
+  ({ showCloseButton: true; closeLabel: string } | { showCloseButton?: false; closeLabel?: undefined })) {
   return (
     <div
       data-slot="dialog-footer"

@@ -5,9 +5,11 @@
 // on the screen, the Polish alias moves to the remembered language until "Polski" is chosen again, a blocked store
 // breaks nothing, the links of the profile window keep the page's language, the list works from the keyboard and beside
 // the profile window, and on a phone the switch keeps clear of the profile corner and "Wszystkie karty". The switch is
-// never printed. The proof slice (footer, "Wszystkie karty") is English on /en/… and Polish on /pl/….
+// never printed. A page carries the texts of its own language only, and no JavaScript file holds a dictionary
+// (one-dictionary-per-page). The proof slice (footer, "Wszystkie karty") is English on /en/… and Polish on /pl/….
 import { expect, test, type Locator, type Page } from "@playwright/test";
-import { LANGUAGES } from "../../src/i18n/languages.ts";
+import { MESSAGES } from "../../src/i18n/dictionaries.ts";
+import { DEFAULT_LANGUAGE, LANGUAGES, type LanguageId } from "../../src/i18n/languages.ts";
 import { t } from "../../src/i18n/t.ts";
 
 const LANGUAGE_KEY = "printo-kids:language";
@@ -69,6 +71,13 @@ async function expectTallRows(list: Locator): Promise<void> {
   }
 }
 
+/** The long plain texts of a dictionary that stand in the page as written: no quotes, parameters or escaped "<". */
+function longTexts(language: LanguageId): string[] {
+  return Object.values(MESSAGES[language]).filter(
+    (message): message is string => typeof message === "string" && message.length >= 20 && !/["\\{<]/.test(message),
+  );
+}
+
 function rememberedLanguage(page: Page): Promise<string | null> {
   return page.evaluate((key) => localStorage.getItem(key), LANGUAGE_KEY);
 }
@@ -119,6 +128,50 @@ test.describe("on desktop", () => {
       ]);
     }
   });
+
+  for (const { id, prefix } of [
+    ...LANGUAGES.map((language) => ({ id: language.id, prefix: `/${language.id}` })),
+    { id: DEFAULT_LANGUAGE, prefix: "" },
+  ]) {
+    test(`the pages at ${prefix}/ carry the texts of ${id} only, and no script holds a dictionary`, async ({
+      page,
+    }) => {
+      const own = longTexts(id);
+      const foreign = LANGUAGES.flatMap((language) => (language.id === id ? [] : longTexts(language.id))).filter(
+        (text) => !own.includes(text),
+      );
+      const errors: string[] = [];
+      page.on("pageerror", (error) => errors.push(error.message));
+      const scripts = new Map<string, Promise<string>>();
+      page.on("response", (response) => {
+        if (new URL(response.url()).pathname.endsWith(".js")) scripts.set(response.url(), response.text());
+      });
+
+      for (const path of ["/maze", "/", "/how-it-works"]) {
+        const response = await page.goto(prefix + path);
+        const html = (await response?.text()) ?? "";
+        await expect(page.locator("astro-island").getByRole("button").first()).toBeVisible();
+        expect(
+          own.filter((text) => !html.includes(text)),
+          `${path}: its own texts`,
+        ).toEqual([]);
+        expect(
+          foreign.filter((text) => html.includes(text)),
+          `${path}: texts of other languages`,
+        ).toEqual([]);
+      }
+
+      expect(scripts.size).toBeGreaterThan(0);
+      for (const [url, body] of scripts) {
+        const code = await body;
+        expect(
+          [...own, ...foreign].filter((text) => code.includes(text)),
+          url,
+        ).toEqual([]);
+      }
+      expect(errors).toEqual([]);
+    });
+  }
 
   test("the switch on /pl/maze lists the languages, moves to /en/maze, remembers English and the footer is in English", async ({
     page,

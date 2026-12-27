@@ -1,5 +1,7 @@
 ---
 import { env } from "cloudflare:workers";
+import { dictionaryOf } from "@/i18n/dictionaries";
+import type { PageTexts } from "@/i18n/dictionaries.browser";
 import { availableLanguages, DEFAULT_LANGUAGE } from "@/i18n/languages";
 import { webAnalyticsBeacon } from "@/lib/analytics";
 import { LANGUAGE_CHOICE_KEY } from "@/lib/language-choice";
@@ -22,6 +24,8 @@ const head = languageHead(Astro.locals.language, Astro.url.pathname, Astro.url.o
 const moveTo = Astro.locals.languagePrefixed
   ? []
   : available.filter((language) => language.id !== DEFAULT_LANGUAGE).map((language) => language.id);
+// The texts t() reads in the browser: the dictionary of this page's language and no other.
+const texts: PageTexts = { language: Astro.locals.language, messages: dictionaryOf(Astro.locals.language) };
 ---
 
 <!doctype html>
@@ -36,6 +40,10 @@ const moveTo = Astro.locals.languagePrefixed
         }
       } catch {}
     </script>}
+    {/* A classic script, not a module: an island may start before any module of the page has run. */}
+    <script is:inline define:vars={{ texts }}>
+      window.printoKidsTexts = texts;
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />

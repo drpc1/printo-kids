@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, test } from "node:test";
+import { MESSAGES } from "./dictionaries.ts";
 import { LANGUAGES, type LanguageId } from "./languages.ts";
 import { formatMessage, type Dictionary, type Message, type MessageArgs } from "./message.ts";
 import { dictionaryProblems } from "./messages-check.ts";
@@ -12,7 +13,7 @@ import { ES_MODULES } from "./messages/es.ts";
 import { PL_PAGE_MODULES } from "./messages/pl-pages.ts";
 import { PL_MODULES } from "./messages/pl.ts";
 import { PAGE_MESSAGES, pageText } from "./page-text.ts";
-import { MESSAGES, t } from "./t.ts";
+import { t } from "./t.ts";
 
 // Plural rules are checked on a sample that exists only here, and once on a real plural key of the app.
 const SAMPLE_PL = {
