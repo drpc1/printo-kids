@@ -1,11 +1,11 @@
 ---
 change_id: one-dictionary-per-page
 title: Strona wysyła do przeglądarki tylko słownik swojego języka
-status: impl_reviewed
+status: archived
 created: 2026-12-27
 updated: 2026-12-27
 issue: null
-archived_at: null
+archived_at: 2026-12-27T14:12:30Z
 ---
 
 ## Notes
