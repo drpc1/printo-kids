@@ -21,13 +21,14 @@ Kod: `src/lib/card-contract.ts`, `src/lib/sheet-state.ts`, `src/lib/card-engines
 
 ### Ustawienie → skutek dla karty (I-9)
 
-| Karta                        | Ustawienie                  | Rodzaj               | Skutek przy pokazanej karcie                                     |
-| ---------------------------- | --------------------------- | -------------------- | ---------------------------------------------------------------- |
-| wszystkie                    | poziom                      | treść                | nowa od razu (nonogram i dyktando wyłączają „Pokaż rozwiązanie") |
-| wszystkie                    | poziom                      | treść                | nowa od razu (nonogram i dyktando wyłączają „Pokaż rozwiązanie") |
-| Symetria, Nonogram, Dyktando | kategoria                   | treść                | nowa od razu (nonogram i dyktando wyłączają „Pokaż rozwiązanie") |
-| Sudoku                       | rozmiar, „Kształty / Cyfry" | treść                | nowa od razu                                                     |
-| Symetria, Sekwencje, Sudoku  | kolory                      | ozdoba               | ta sama karta                                                    |
-| Nonogram, Dyktando           | „Pokaż rozwiązanie"         | ozdoba (tylko ekran) | ta sama karta                                                    |
+| Karta                        | Ustawienie                  | Rodzaj               | Skutek przy pokazanej karcie                                      |
+| ---------------------------- | --------------------------- | -------------------- | ----------------------------------------------------------------- |
+| wszystkie                    | poziom                      | treść                | nowa od razu (nonogram i dyktando wyłączają „Pokaż rozwiązanie")  |
+| wszystkie                    | poziom                      | treść                | nowa od razu (nonogram i dyktando wyłączają „Pokaż rozwiązanie")  |
+| Symetria, Nonogram, Dyktando | kategoria                   | treść                | nowa od razu (nonogram i dyktando wyłączają „Pokaż rozwiązanie")  |
+| Sudoku                       | rozmiar, „Kształty / Cyfry" | treść                | nowa od razu                                                      |
+| Symetria, Sekwencje, Sudoku  | kolory                      | ozdoba               | ta sama karta                                                     |
+| Policz                       | „Odpowiedź”, kolory         | ozdoba               | ta sama karta (inne miejsce na odpowiedź i polecenie albo kolory) |
+| Nonogram, Dyktando           | „Pokaż rozwiązanie"         | ozdoba (tylko ekran) | ta sama karta                                                     |
 
 Bez karty (`idle`) zmiana treści nie generuje. Zmiana profilu idzie tą samą drogą: inny klucz treści daje nową kartę, sama inna postać nie. Nieudana nowa karta daje `unavailable` z przyczyną. Nowy rodzaj dopisuje `contentKey` w swoim spec i wiersze do tej tabeli. Pełna tabela per karta z kolumną „Dziś": `context/archive/2026-11-06-gh283-verified-card/plan.md`, Implementation Approach (do czasu archiwizacji: `context/changes/gh283-verified-card/plan.md`).
