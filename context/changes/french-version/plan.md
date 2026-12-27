@@ -624,7 +624,7 @@ Francuski to szósty słownik. Dziś każda wyspa ładuje słowniki wszystkich j
 
 #### Manual
 
-- [ ] 2.5 Pasek z ustawieniami i Kodowanie bez postaci po polsku i angielsku wyglądają jak przed zmianą
+- [x] 2.5 Pasek z ustawieniami i Kodowanie bez postaci po polsku i angielsku wyglądają jak przed zmianą — a865d067
 
 ### Phase 3: Francuski w rejestrze
 

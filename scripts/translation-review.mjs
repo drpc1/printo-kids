@@ -33,6 +33,7 @@ import { SUDOKU_SHEET } from "../src/lib/sudoku/sheet.ts";
 const REVIEWS = {
   en: { change: "english-version", issue: "S-72, GitHub 700" },
   de: { change: "german-version", issue: "S-73, GitHub 701" },
+  es: { change: "spanish-version", issue: "S-74, GitHub 702" },
 };
 
 const { values: options } = parseArgs({
@@ -105,6 +106,9 @@ const EXCEPTIONS = [
   ["Komentarze w całym `src`", "Cytują polskie napisy i pojęcia domeny."],
 ];
 
+// Cards whose texts are in the dictionary before the card is in the catalog, so they have no page yet.
+const CARDS_IN_PREPARATION = new Set(["policz"]);
+
 const CARD_BY_ID = new Map(CARD_KINDS.map((card) => [card.id, card]));
 
 function cardPath(id) {
@@ -118,7 +122,12 @@ const CATALOG = code(localizedPath(LANGUAGE, "/"));
 const HOW_IT_WORKS = code(localizedPath(LANGUAGE, "/how-it-works"));
 /** A button or a bar label by its name in the reviewed language. */
 const named = (key) => `„${t(LANGUAGE, key)}”`;
-const paths = (...ids) => ids.map((id) => code(cardPath(id))).join(", ");
+const paths = (...ids) =>
+  ids
+    .map((id) =>
+      CARDS_IN_PREPARATION.has(id) && !CARD_BY_ID.has(id) ? "karta w przygotowaniu, bez strony" : code(cardPath(id)),
+    )
+    .join(", ");
 
 const BAR_PAGES = {
   "bar.currency": ["pieniadze"],
@@ -153,6 +162,7 @@ function pageOf(key) {
       return `${CATALOG}, ${paths(second)}`;
     case "page":
       if (second === "home") return CATALOG;
+      if (second === "cardDescription") return "opis stron kart w wynikach wyszukiwarki";
       return second === "cardTitle" ? "tytuł karty przeglądarki na stronach kart" : paths(second);
     case "howItWorks":
       return HOW_IT_WORKS;
@@ -165,6 +175,7 @@ function pageOf(key) {
       return `widok gry (${named("play.open")}) na kartach na ekranie`;
     case "levels":
       return `${paths(second)}, ${HOW_IT_WORKS}`;
+    case "answer":
     case "mode":
       return paths(second);
     case "money":

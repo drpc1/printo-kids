@@ -62,4 +62,4 @@ Przegląd bez subagentów, w tej samej sesji co kod. Punkty 1 i 2 weszły w PR 7
 - **Location**: plan.md, Progress 2.1–2.5
 - **Detail**: Punkty Progress obejmują też kółko startu, więc zostają nieodhaczone.
 - **Fix**: Odhaczyć po zrobieniu punktu 3.
-- **Decision**: FIXED (2.1–2.4 odhaczone 2026-12-27; ręczne 2.5 czeka na użytkowniczkę)
+- **Decision**: FIXED (2.1–2.4 odhaczone 2026-12-27; ręczne 2.5 potwierdzone 2026-12-27)
