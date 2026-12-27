@@ -56,7 +56,7 @@ Rodzic przedszkolaka wyczerpał darmowe karty o właściwej skali trudności, a 
 | S-77 | recorded-instructions        | Dziecko stuka głośnik w widoku gry i słyszy nagrane polecenie karty zamiast syntezy mowy                                                                     | F-04          | MS-03               | proposed    |
 | S-58 | sudoku-on-screen-parent-view | Rodzic po wyjściu z gry na ekranie widzi na stronie karty, jak poszło (kiedy rozwiązane, gdzie dziecko się myliło), bez zapisu                               | —             | MS-04, US-43        | blocked     |
 | S-78 | clock-read-on-screen         | Dziecko wpisuje godzinę klawiaturą cyfr przy tarczy zegara (tryb Odczytaj) na ekranie i sprawdza ✓                                                           | —             | MS-05               | done        |
-| S-79 | count-card                   | Rodzic generuje i drukuje kartę „Policz” (jedna strona A4, jedna sprawdzalna odpowiedź) z poziomami, wyborem „Odpowiedź”, profilem i postacią przy poleceniu | —             | MS-06, US-54, US-55 | proposed    |
+| S-79 | count-card                   | Rodzic generuje i drukuje kartę „Policz” (jedna strona A4, jedna sprawdzalna odpowiedź) z poziomami, wyborem „Odpowiedź”, profilem i postacią przy poleceniu | —             | MS-06, US-54, US-55 | planning    |
 
 ## Streams
 
@@ -211,7 +211,7 @@ Foundations below assume these are present and do NOT re-scaffold them.
 - **Unknowns:**
   - Czy dziecko naprawdę liczy (nie stawia kropek po jednej za obrazek, nie zgaduje przy zakreślaniu), nie dolicza obrazka znad pola odpowiedzi i nie gubi się przy 20; próba na wydruku 1:1 (PRD Open Questions 33). — Owner: user. Block: no.
 - **Risk:** Rozłożenie obrazków bez stykania na Poziomie 4: losowe rozrzucanie z makiety nie zawsze mieści największe liczby, więc generator potrzebuje pewniejszego układania. Dwuznaczność odpowiedzi usuwa reguła identycznych obrazków, której pilnuje `CardSpec.problems`.
-- **Status:** proposed
+- **Status:** planning
 
 ## Backlog Handoff
 

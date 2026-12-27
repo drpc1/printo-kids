@@ -1,7 +1,7 @@
 ---
 change_id: count-card
 title: Karta „Policz” (S-79)
-status: preparing
+status: planned
 created: 2026-12-27
 updated: 2026-12-27
 archived_at: null
@@ -34,3 +34,9 @@ Pomiar 2026-12-27: rozrzucanie z `mockup.mts` na 60 ikonach „Który nie pasuje
 - Poziom 1, 5 obrazków w rzędzie: najgorsza ikona (babeczka) udaje się w ok. 21% prób. Poziom 2, 10 obrazków: najgorsza w ok. 81%. Powtarzanie prób wystarcza.
 - Poziom 3: 27 obrazków z makiety ok. 100%, największa suma (10 + 9 + 8 + 7 = 34) ok. 89%.
 - Poziom 4: 45 obrazków z makiety ok. 100%, największa suma (20 + 19 + 18 = 57) ok. 64%, a dla części zestawów ikon 0 z 20 prób. Plan ma wybrać: limit sumy, układanie na siatce z przesunięciem albo mniejszy obrazek.
+
+### Decyzje przy planowaniu, 2026-12-27
+
+- Trzy fazy: logika, strona z językami, wydruk próbny (`plan.md`).
+- S-79 bez issue na GitHubie; issue 722 bez zmian.
+- Układanie: siatka z losowym przesuwaniem (`placement-check.mts`); reguły PRD bez zmian.
