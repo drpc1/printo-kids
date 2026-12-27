@@ -591,7 +591,7 @@ Każda wyspa ładuje dziś słowniki wszystkich języków. Decyzja o ładowaniu 
 - [x] 3.1 Kompletność słownika, dopasowanie druku, waluta i głos: `npm test` — 6ba092e6
 - [x] 3.2 Typy, lint, zależności i build: `npx astro check`, `npm run lint`, `npm run depcruise`, `npm run build` — 6ba092e6
 - [x] 3.3 Miniatury pozostałych języków bez zmian po `npm run thumbnails` — 6ba092e6
-- [ ] 3.4 Istniejące e2e na projektach CI
+- [x] 3.4 Istniejące e2e na projektach CI — 6ba092e6
 - [x] 3.5 Rozmiar paczki przed i po zapisany w PR — 6ba092e6
 
 #### Manual
@@ -605,8 +605,8 @@ Każda wyspa ładuje dziś słowniki wszystkich języków. Decyzja o ładowaniu 
 #### Automated
 
 - [ ] 4.1 Pełne e2e na projektach CI, z `es` w tabeli języków
-- [ ] 4.2 Smoke zielony na `npm run preview`
-- [ ] 4.3 `npm test`, `npx astro check`, `npm run lint`
+- [x] 4.2 Smoke zielony na `npm run preview`
+- [x] 4.3 `npm test`, `npx astro check`, `npm run lint`
 
 #### Manual
 

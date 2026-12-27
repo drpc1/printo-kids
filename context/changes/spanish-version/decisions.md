@@ -142,3 +142,17 @@ Szkic agenta według zasad powyżej. Całość jest w `src/i18n/messages/es/`. U
 - Stopka prowadzi do angielskiego formularza opinii (pytanie 8 z planu).
 - „Cómo funciona” nie nazywa Dnia Babci i Dziadka, Dnia Dziecka ani Dnia Pluszowego Misia, tylko podaje postacie i daty (pytanie 11). Zostały nazwy: San Valentín, Pascua, vuelta al cole, Halloween.
 - Tylko głos z Ameryki na urządzeniu: głośnik nim czyta (rekomendacja pytania 6).
+
+## Próbny wydruk (faza 4)
+
+**Pomiar w przeglądarce** (2026-12-27, Chromium na Windows, druk do PDF): 67 arkuszy, czyli 16 kart bez postaci, z krabem (najszerszy rysunek, więc najwęższy dymek) i z własnym obrazkiem, pięć najciaśniejszych także na poziomie z najdłuższym poleceniem, oraz cztery karty zegara z „24 h”.
+
+- Każdy arkusz to jedna strona A4.
+- Żaden napis nie wchodzi w margines 10 mm po bokach. W labiryncie podpis stoi równo z marginesem.
+- Od napisu do krawędzi dymka jest co najmniej 11,8 mm (krzyżówka, krab).
+- „Inicio” mieści się w kółku Kodowania na Poziomie 4.
+- Na zegarze z „24 h” pojawiły się wszystkie cztery słowa, także „de la madrugada”.
+
+Układ polecenia bez postaci zmienił się w fazie 4 niemieckiego (szeroka czcionka Linuksa). Po hiszpańsku „Sigue las flechas…” stoi teraz w dwóch liniach, a krzyżówka ma czcionkę 6,6 zamiast 7 mm. Zapasy w tabeli „Teksty drukowane” są sprzed tej zmiany.
+
+**Na papierze**: czeka na użytkowniczkę (kroki 4.4 i 4.5).
