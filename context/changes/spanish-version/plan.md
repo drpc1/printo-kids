@@ -605,8 +605,8 @@ Każda wyspa ładuje dziś słowniki wszystkich języków. Decyzja o ładowaniu 
 #### Automated
 
 - [ ] 4.1 Pełne e2e na projektach CI, z `es` w tabeli języków
-- [x] 4.2 Smoke zielony na `npm run preview`
-- [x] 4.3 `npm test`, `npx astro check`, `npm run lint`
+- [x] 4.2 Smoke zielony na `npm run preview` — dfdce1c3
+- [x] 4.3 `npm test`, `npx astro check`, `npm run lint` — dfdce1c3
 
 #### Manual
 

@@ -44,7 +44,7 @@ Plan a wykonanie:
 - **Dimension**: Success Criteria
 - **Location**: src/lib/plain-instruction-cards.test.ts
 - **Detail**: PR 761 dodał do testu listę kart z dwiema liniami dla każdego języka, a PR 766 był sprawdzony przed jego scaleniem. Brakowało wpisu `es`, a miniatura krzyżówki miała starą czcionkę. Wydruki były poprawne.
-- **Fix**: Wpis `es` i nowa miniatura, osobny commit c4a38c3b. Przy następnym języku wciągnąć `main` tuż przed scaleniem.
+- **Fix**: Wpis `es` i nowa miniatura. Równolegle naprawił to PR 769, więc po scaleniu `main` zostaje jego wersja testu. Przy następnym języku wciągnąć `main` tuż przed scaleniem.
 - **Decision**: FIXED
 
 ### F2 — Lista obcych słów nie znajdzie polskiej „Mety” ani „ó”

@@ -23,8 +23,12 @@ const TWO_LINES: Record<LanguageId, readonly string[]> = {
   pl: ["krzyzowka"],
   en: ["krzyzowka", "nonogram sredni trudny", "odnajmniejszego"],
   de: ["krzyzowka", "nonogram sredni trudny", "odnajmniejszego"],
-  // Wykonaj has one sentence for every level. The crossword has a single sentence, so it gets a smaller font instead.
-  es: ["poziom1", "poziom2", "poziom3", "poziom4"].map((level) => `kodowanie ${level} wykonaj`),
+  es: [
+    "kodowanie poziom1 wykonaj",
+    "kodowanie poziom2 wykonaj",
+    "kodowanie poziom3 wykonaj",
+    "kodowanie poziom4 wykonaj",
+  ],
 };
 
 /** The same in every language: the sudoku is always set that way, the other two are too long everywhere. */
