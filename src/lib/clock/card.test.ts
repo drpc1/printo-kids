@@ -199,6 +199,13 @@ void describe("partOfDayKey", () => {
     }
   });
 
+  void test("Spanish has its own word past midnight, and one word for the afternoon and the evening", () => {
+    assert.deepEqual(
+      [2, 7, 15, 19, 23].map((hour) => t("es", partOfDayKey(hour))),
+      ["de la madrugada", "de la mañana", "de la tarde", "de la tarde", "de la noche"],
+    );
+  });
+
   // Otherwise a card with "24 h" would have two right answers: the same hands and word for h:mm and (h + 12):mm.
   void test("in every language h and h + 12 have different words wherever a card may show both", () => {
     const hours = CLOCK_HOURS_24.filter((hour) => CLOCK_HOURS_24.includes(hour + 12));

@@ -7,6 +7,8 @@ import { DE_PAGE_MODULES } from "./messages/de-pages.ts";
 import { DE_MODULES } from "./messages/de.ts";
 import { EN_PAGE_MODULES } from "./messages/en-pages.ts";
 import { EN_MODULES } from "./messages/en.ts";
+import { ES_PAGE_MODULES } from "./messages/es-pages.ts";
+import { ES_MODULES } from "./messages/es.ts";
 import { PL_PAGE_MODULES } from "./messages/pl-pages.ts";
 import { PL_MODULES } from "./messages/pl.ts";
 import { PAGE_MESSAGES, pageText } from "./page-text.ts";
@@ -42,6 +44,7 @@ const MODULES: Record<LanguageId, { app: Modules; pages: Modules }> = {
   pl: { app: PL_MODULES, pages: PL_PAGE_MODULES },
   en: { app: EN_MODULES, pages: EN_PAGE_MODULES },
   de: { app: DE_MODULES, pages: DE_PAGE_MODULES },
+  es: { app: ES_MODULES, pages: ES_PAGE_MODULES },
 };
 
 void describe("area modules of the dictionaries", () => {
@@ -184,6 +187,7 @@ void describe("t", () => {
     assert.equal(t("pl", "nav.allCards"), "Wszystkie karty");
     assert.equal(t("en", "nav.allCards"), "All cards");
     assert.equal(t("de", "nav.allCards"), "Alle Arbeitsblätter");
+    assert.equal(t("es", "nav.allCards"), "Todas las fichas");
     assert.equal(t("pl", "play.readInstruction"), "Przeczytaj polecenie");
     assert.equal(t("en", "footer.opensInNewTab"), "(opens in a new tab)");
   });
@@ -197,6 +201,8 @@ void describe("a plural text of the app", () => {
     assert.equal(t("en", "levels.sudoku.blanks", { count: 1, total: 36 }), "1 empty square out of 36");
     assert.equal(t("de", "levels.sudoku.blanks", { count: 22, total: 36 }), "22 leere Felder von 36");
     assert.equal(t("de", "levels.sudoku.blanks", { count: 1, total: 36 }), "1 leeres Feld von 36");
+    assert.equal(t("es", "levels.sudoku.blanks", { count: 22, total: 36 }), "22 casillas vacías de 36");
+    assert.equal(t("es", "levels.sudoku.blanks", { count: 1, total: 36 }), "1 casilla vacía de 36");
   });
 });
 
@@ -205,6 +211,7 @@ void describe("pageText", () => {
     assert.equal(pageText("pl", "page.labirynt.description"), "Wygeneruj labirynt i wydrukuj go na kartce A4.");
     assert.equal(pageText("en", "page.labirynt.description"), "Generate a maze and print it on A4 paper.");
     assert.equal(pageText("de", "page.labirynt.description"), "Erstelle ein Labyrinth und drucke es auf A4 aus.");
+    assert.equal(pageText("es", "page.labirynt.description"), "Genera un laberinto e imprímelo en A4.");
     assert.equal(pageText("en", "howItWorks.openCard", { title: "Maze" }), "Open Maze");
   });
 });

@@ -30,15 +30,15 @@ void describe("thumbnailOf", () => {
         assert.ok(existsSync(file), `${address} is missing: run npm run thumbnails`);
         // A set copied from another language would pass the check above.
         const svg = readFileSync(file, "utf8");
-        const words =
+        const has = (line: string): boolean =>
+          svg.includes(`>${line.replaceAll("<", "&lt;").replaceAll(">", "&gt;")}</text>`);
+        // The maze has two words, and needs both: "Meta" is Polish and Spanish, "Start" is Polish, English and German.
+        const drawn =
           id === "labirynt"
-            ? [t(language, "sheet.label.finish")]
+            ? has(t(language, "sheet.label.start")) && has(t(language, "sheet.label.finish"))
             : allInstructions(language)
                 .filter(({ card }) => card === id)
-                .map(({ plain }) => layoutPlainInstruction(plain).lines[0]);
-        const drawn = words.some((line) =>
-          svg.includes(`>${line.replaceAll("<", "&lt;").replaceAll(">", "&gt;")}</text>`),
-        );
+                .some(({ plain }) => has(layoutPlainInstruction(plain).lines[0]));
         assert.ok(drawn, `${address} has no text in ${language}: run npm run thumbnails`);
       }
     });
@@ -129,6 +129,7 @@ void describe("cardTitle", () => {
     assert.equal(cardTitle("pl", "pieniadze"), "Kto ma więcej");
     assert.equal(cardTitle("en", "pieniadze"), "Which has more");
     assert.equal(cardTitle("de", "pieniadze"), "Geld vergleichen");
+    assert.equal(cardTitle("es", "pieniadze"), "Dónde hay más dinero");
   });
 
   void test("throws for an unknown id", () => {

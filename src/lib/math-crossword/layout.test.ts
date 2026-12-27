@@ -30,9 +30,9 @@ function mulberry32(seed: number): () => number {
 }
 
 void describe("layoutMathCrosswordSheet", () => {
-  void test("the instruction box is 26 mm with a character and 7 mm without", () => {
+  void test("the instruction box is 26 mm with a character and 15.75 mm (two lines) without", () => {
     assert.equal(WITH_CHARACTER, 26);
-    assert.equal(WITHOUT_CHARACTER, 7);
+    assert.equal(WITHOUT_CHARACTER, 15.75);
   });
 
   for (const level of MATH_CROSSWORD_LEVELS) {

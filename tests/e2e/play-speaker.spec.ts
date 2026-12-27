@@ -9,8 +9,9 @@
 // the plan, decision 2026-12-20) and is gone without voices. The layout with the speaker is in the
 // *-on-screen-layout.spec.ts files. english-version (phase 6; S-72, GitHub 700): in every translated language
 // (translations.ts) the sudoku sentence is read by a voice of that language, and Polish voices alone give no speaker;
-// the other cards on /en/ are in english-play.spec.ts. clock-read-on-screen (phase 4; S-78): "Zegar" (Odczytaj, "24 h")
-// has a second, small speaker at the part of the day, which reads that word only, one text at a time in the view.
+// the other cards on /en/ are in english-play.spec.ts, and in the other languages in translated-phone.spec.ts.
+// clock-read-on-screen (phase 4; S-78): "Zegar" (Odczytaj, "24 h") has a second, small speaker at the part of the day,
+// which reads that word only, one text at a time in the view.
 import { expect, test, type Locator, type Page } from "@playwright/test";
 import { t } from "../../src/i18n/t.ts";
 import { cardTitle } from "../../src/lib/cards.ts";
