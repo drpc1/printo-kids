@@ -597,9 +597,9 @@ Każda wyspa ładuje dziś słowniki wszystkich języków. Decyzja o ładowaniu 
 
 #### Manual
 
-- [ ] 3.6 `/pt/`, `/pt/how-it-works` i trzy strony kart na telefonie 360 px i komputerze: nic nie wystaje
-- [ ] 3.7 Lista języków w przełączniku mieści się na 360 px
-- [ ] 3.8 Pozostałe języki wyglądają jak przed fazą
+- [x] 3.6 `/pt/`, `/pt/how-it-works` i trzy strony kart na telefonie 360 px i komputerze: nic nie wystaje — 2d2ae257
+- [x] 3.7 Lista języków w przełączniku mieści się na 360 px — 2d2ae257
+- [x] 3.8 Pozostałe języki wyglądają jak przed fazą — 2d2ae257
 
 ### Phase 4: Sprawdzenie w przeglądarce i na papierze
 
