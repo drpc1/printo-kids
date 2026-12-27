@@ -1,5 +1,5 @@
 // Provenance: clock-read-on-screen (S-78, phase 1). The rules of the on-screen "Zegar" game in the Odczytaj mode (US-53):
-// the two fields of a dial and their ranges, "gotowe" that leads on, the strip of dials, the check and the keyboard.
+// the two fields of a dial and their ranges, a full hour and "dalej" that lead on, the arrows, the strip of dials, the check and the keyboard.
 import assert from "node:assert/strict";
 import { describe, test } from "node:test";
 import type { ClockCard } from "./card.ts";
@@ -8,6 +8,9 @@ import { CLOCK_LEVELS, clockModeById } from "./levels.ts";
 import {
   acceptsDigit,
   canCheck,
+  canErase,
+  canFinish,
+  canTurn,
   checkPlay,
   eraseDigit,
   finishEntry,
@@ -17,6 +20,7 @@ import {
   tapDial,
   tapField,
   tapOutside,
+  turnDial,
   typeDigit,
   type ClockReadEntry,
   type ClockReadPlayState,
@@ -41,7 +45,7 @@ const DIGITS = ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9"];
 
 const entry = (hours: string, minutes: string): ClockReadEntry => ({ hours, minutes });
 
-/** Presses keys of the digit keypad: digits, "<" for the backspace and "." for "gotowe". */
+/** Presses keys of the digit keypad: digits, "<" for the backspace and "." for "dalej". */
 function keys(state: ClockReadPlayState, pressed: string): ClockReadPlayState {
   return Array.from(pressed).reduce(
     (now, key) => (key === "." ? finishEntry(now) : key === "<" ? eraseDigit(now) : typeDigit(now, key)),
@@ -54,7 +58,7 @@ function on(state: ClockReadPlayState): string {
   return DIGITS.filter((digit) => acceptsDigit(state, digit)).join("");
 }
 
-/** Every dial answered through the keypad, "gotowe" after each field. */
+/** Every dial answered through the keypad, "dalej" after each field (it does nothing where a full hour led on already). */
 function answered(card: ClockCard = CARD): ClockReadPlayState {
   return card.times.reduce((state, time) => keys(state, `${time.h}.${time.m}.`), startPlay(card));
 }
@@ -102,16 +106,15 @@ void describe("what a field takes", () => {
     const state = startPlay(CARD);
     assert.equal(on(state), "0123456789");
     assert.equal(on(keys(state, "1")), "012");
-    assert.equal(on(keys(state, "2")), "");
-    assert.equal(on(keys(state, "12")), "");
-    assert.equal(keys(state, "19").entries[0].hours, "1");
+    assert.equal(keys(state, "13").entries[0].hours, "1");
+    assert.equal(keys(state, "12").entries[0].hours, "12");
   });
 
   void test("the hour goes up to 23 with 24 h", () => {
     const state = startPlay(CARD_24);
     assert.equal(on(keys(state, "1")), "0123456789");
     assert.equal(on(keys(state, "2")), "0123");
-    assert.equal(on(keys(state, "3")), "");
+    assert.equal(keys(state, "24").entries[0].hours, "2");
     assert.equal(keys(state, "19").entries[0].hours, "19");
   });
 
@@ -164,14 +167,15 @@ void describe("ending an entry", () => {
   });
 
   void test("a tap on the selected field leaves no field selected", () => {
-    const state = tapField(keys(startPlay(CARD), "7"), "hours");
+    const state = tapField(keys(startPlay(CARD), "1"), "hours");
     assert.deepEqual([state.dial, state.part], [0, null]);
-    assert.equal(state.entries[0].hours, "7");
+    assert.equal(state.entries[0].hours, "1");
   });
 
   void test("the hour gets no zero and an empty field stays empty", () => {
-    assert.deepEqual(keys(startPlay(CARD), "7..").entries[0], entry("7", ""));
-    assert.deepEqual(keys(startPlay(CARD), "..").entries[0], entry("", ""));
+    assert.deepEqual(tapOutside(keys(startPlay(CARD), "7")).entries[0], entry("7", ""));
+    assert.deepEqual(tapOutside(keys(startPlay(CARD), "1")).entries[0], entry("1", ""));
+    assert.deepEqual(tapOutside(startPlay(CARD)).entries[0], entry("", ""));
   });
 
   void test("in a field selected again the first digit replaces the number, the backspace takes one digit", () => {
@@ -185,7 +189,77 @@ void describe("ending an entry", () => {
   });
 });
 
-void describe("gotowe leads on", () => {
+void describe("a full hour leads on by itself", () => {
+  const at = (state: ClockReadPlayState) => [state.dial, state.part];
+
+  void test("to the minutes once no digit can follow it; 1 waits, and with 24 h also 2", () => {
+    for (const [card, waiting, full] of [
+      [CARD, ["0", "1"], ["2", "9", "10", "12"]],
+      [CARD_24, ["0", "1", "2"], ["3", "9", "10", "19", "20", "23"]],
+    ] as const) {
+      for (const hour of waiting) {
+        assert.deepEqual(at(keys(startPlay(card), hour)), [0, "hours"], hour);
+      }
+      for (const hour of full) {
+        const state = keys(startPlay(card), hour);
+        assert.deepEqual(at(state), [0, "minutes"], hour);
+        assert.equal(state.entries[0].hours, hour);
+        assert.equal(state.replace, false);
+      }
+    }
+  });
+
+  void test("minutes already there wait to be replaced, and full minutes stay on view", () => {
+    const again = keys(tapDial(answeredBut({}), 0), "8");
+    assert.deepEqual([at(again), again.replace], [[0, "minutes"], true]);
+    assert.deepEqual(at(keys(startPlay(CARD), "730")), [0, "minutes"]);
+  });
+
+  void test("dalej after it does not jump over the empty minutes", () => {
+    const state = keys(startPlay(CARD), "7");
+    assert.equal(canFinish(state), false);
+    assert.equal(finishEntry(state), state);
+    assert.equal(canFinish(keys(state, "3")), true);
+    assert.equal(canFinish(startPlay(CARD)), true);
+    assert.equal(canFinish(tapOutside(state)), false);
+  });
+
+  void test("the backspace in empty minutes goes back to the hour, digit by digit", () => {
+    const state = keys(startPlay(CARD), "12");
+    assert.equal(canErase(state), true);
+    const back = eraseDigit(state);
+    assert.deepEqual([at(back), back.replace], [[0, "hours"], false]);
+    assert.equal(back.entries[0].hours, "12");
+    assert.equal(keys(back, "<1").entries[0].hours, "11");
+    assert.equal(canErase(startPlay(CARD)), false);
+    assert.equal(eraseDigit(startPlay(CARD)).part, "hours");
+    assert.equal(canErase(tapOutside(state)), false);
+  });
+});
+
+void describe("the arrows beside the dial", () => {
+  void test("show the previous and the next dial with its hour selected, ending the entry", () => {
+    const next = turnDial(keys(startPlay(CARD), "7.5"), 1);
+    assert.deepEqual([next.dial, next.part, next.entries[0].minutes], [1, "hours", "05"]);
+    const back = turnDial(next, -1);
+    assert.deepEqual([back.dial, back.part, back.replace], [0, "hours", true]);
+    assert.equal(turnDial(tapOutside(next), 1).part, "hours");
+  });
+
+  void test("are off at the ends and on a solved card", () => {
+    const first = startPlay(CARD);
+    const last = tapDial(first, 5);
+    assert.deepEqual([canTurn(first, -1), canTurn(first, 1)], [false, true]);
+    assert.deepEqual([canTurn(last, -1), canTurn(last, 1)], [true, false]);
+    assert.equal(turnDial(first, -1), first);
+    assert.equal(turnDial(last, 1), last);
+    const solved = checkPlay(answered(), CARD);
+    assert.equal(canTurn(solved, -1), false);
+    assert.equal(turnDial(solved, -1), solved);
+  });
+});
+
+void describe("dalej leads on", () => {
   void test("from the hour to the minutes, from the minutes to the next dial", () => {
     const minutes = keys(startPlay(CARD), "7.");
     assert.deepEqual([minutes.dial, minutes.part], [0, "minutes"]);
@@ -194,7 +268,7 @@ void describe("gotowe leads on", () => {
   });
 
   void test("skips finished dials, goes round and stops at the first empty field", () => {
-    let state = keys(startPlay(CARD), "7..");
+    let state = turnDial(keys(startPlay(CARD), "7"), 1);
     assert.deepEqual([state.dial, state.part], [1, "hours"]);
     state = keys(tapDial(state, 2), "3.00.");
     assert.deepEqual([state.dial, state.part], [3, "hours"]);
@@ -316,8 +390,8 @@ void describe("checking", () => {
     const hour = keys(checked, "4");
     assert.deepEqual(hour.wrong, [2]);
     assert.equal(hour.dirty, false);
-    assert.equal(hour.replace, false);
-    const minutes = tapOutside(keys(hour, ".5"));
+    assert.equal(hour.part, "minutes");
+    const minutes = tapOutside(keys(hour, "5"));
     assert.deepEqual(minutes.entries[2], entry("4", "05"));
     assert.deepEqual(minutes.wrong, [2]);
     assert.equal(minutes.dirty, false);
@@ -332,14 +406,14 @@ void describe("the keyboard", () => {
   void test("digits, Backspace and Delete write like the keypad; other keys do nothing", () => {
     const state = press(startPlay(CARD), "1", "2");
     assert.equal(state.entries[0].hours, "12");
-    assert.equal(press(state, "Backspace").entries[0].hours, "1");
-    assert.equal(press(state, "Delete").entries[0].hours, "1");
+    assert.equal(press(state, "Backspace", "Backspace").entries[0].hours, "1");
+    assert.equal(press(state, "Delete", "Delete").entries[0].hours, "1");
     assert.equal(press(state, "a"), state);
     assert.equal(press(state, " "), state);
   });
 
-  void test("Enter is gotowe with a field selected, otherwise it checks when the check is ready", () => {
-    assert.deepEqual(at(press(startPlay(CARD), "7", "Enter")), [0, "minutes"]);
+  void test("Enter is dalej with a field selected, otherwise it checks when the check is ready", () => {
+    assert.deepEqual(at(press(startPlay(CARD), "1", "Enter")), [0, "minutes"]);
     assert.equal(press(answered(), "Enter").solved, true);
     const empty = tapOutside(startPlay(CARD));
     assert.equal(press(empty, "Enter"), empty);
@@ -371,6 +445,6 @@ void describe("the child's work in progress", () => {
   void test("a digit in any field counts, an erased one does not", () => {
     assert.equal(playInProgress(keys(startPlay(CARD), "7")), true);
     assert.equal(playInProgress(keys(startPlay(CARD), ".5")), true);
-    assert.equal(playInProgress(keys(startPlay(CARD), "7<")), false);
+    assert.equal(playInProgress(keys(startPlay(CARD), "1<")), false);
   });
 });

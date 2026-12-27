@@ -15,7 +15,7 @@ export const howItWorks = {
   "howItWorks.onScreen.play":
     "The child taps the answers and checks the card with the ✓ button, and the chosen character praises a correct answer. The game saves nothing, neither in the profile nor on the device, and printing the card works as always.",
   "howItWorks.onScreen.speaker":
-    "If the browser has an English voice, there is a speaker button next to the exit arrow: one tap reads the card’s instruction aloud, a second tap stops it. There is still no text to read on the screen, and without an English voice there is no button.",
+    "If the browser has an English voice, there is a speaker button next to the exit arrow: one tap reads the card’s instruction aloud, a second tap stops it. On the ‘Clock’ card with 24-hour times, a small speaker also reads the part of the day, for example ‘in the morning’. Without an English voice there are no speaker buttons.",
   "howItWorks.onScreen.cards":
     "These cards carry the ‘{tag}’ tag on their thumbnail in the catalogue, and the ‘{switch}’ switch under the chips above the catalogue shows only them; it works together with the chosen skill. Today they are: {titles}.",
 
@@ -47,5 +47,5 @@ export const howItWorks = {
   "howItWorks.data.onDevice":
     "Profiles, card settings and your own picture stay in the browser on this device. The app has no accounts and does not send them to a server.",
   "howItWorks.data.speaker":
-    "The speaker reads the fixed sentence of the instruction in the browser’s voice. When the device has no local English voice, the browser may send that sentence to its voice service, and the sentence may reveal the card’s level and mode. The app does not pass on the profile, the name or any other settings.",
+    "The speaker reads the fixed sentence of the instruction in the browser’s voice. When the device has no local English voice, the browser may send that sentence to its voice service, and the sentence may reveal the card’s level and mode. The same goes for the part of the day on the ‘Clock’ card. The app does not pass on the profile, the name or any other settings.",
 } satisfies Translation<typeof source>;

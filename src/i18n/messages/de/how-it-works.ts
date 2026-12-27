@@ -15,7 +15,7 @@ export const howItWorks = {
   "howItWorks.onScreen.play":
     "Das Kind tippt die Antworten an und prüft das Arbeitsblatt mit der Taste ✓, und wenn alles stimmt, wird es von der gewählten Figur gelobt. Das Spiel speichert nichts, weder im Profil noch auf dem Gerät, und das Drucken funktioniert wie immer.",
   "howItWorks.onScreen.speaker":
-    "Wenn der Browser eine deutsche Stimme hat, gibt es neben dem Pfeil zum Beenden eine Lautsprechertaste: Einmal tippen liest die Aufgabe vor, noch einmal tippen stoppt das Vorlesen. Auf dem Bildschirm steht weiterhin kein Text zum Lesen, und ohne deutsche Stimme gibt es die Taste nicht.",
+    "Wenn der Browser eine deutsche Stimme hat, gibt es neben dem Pfeil zum Beenden eine Lautsprechertaste: Einmal tippen liest die Aufgabe vor, noch einmal tippen stoppt das Vorlesen. Auf dem Arbeitsblatt „Uhr“ mit 24-Stunden-Zeiten liest ein kleiner Lautsprecher auch die Tageszeit vor, zum Beispiel „morgens“. Ohne deutsche Stimme gibt es keine Lautsprechertasten.",
   "howItWorks.onScreen.cards":
     "Diese Arbeitsblätter sind in der Übersicht auf dem Vorschaubild mit „{tag}“ gekennzeichnet, und der Schalter „{switch}“ über der Übersicht zeigt nur sie; er lässt sich mit einer gewählten Fähigkeit kombinieren. Zurzeit sind das: {titles}.",
 
@@ -47,5 +47,5 @@ export const howItWorks = {
   "howItWorks.data.onDevice":
     "Profile, Einstellungen der Arbeitsblätter und das eigene Bild bleiben im Browser auf diesem Gerät. Die App hat keine Konten und sendet sie nicht an einen Server.",
   "howItWorks.data.speaker":
-    "Der Lautsprecher liest den festen Satz der Aufgabe mit der Stimme des Browsers vor. Hat das Gerät keine eigene deutsche Stimme, kann der Browser diesen Satz an seinen Sprachdienst senden, und der Satz kann Stufe und Modus des Arbeitsblatts verraten. Profil, Name und andere Einstellungen gibt die App nicht weiter.",
+    "Der Lautsprecher liest den festen Satz der Aufgabe mit der Stimme des Browsers vor. Hat das Gerät keine eigene deutsche Stimme, kann der Browser diesen Satz an seinen Sprachdienst senden, und der Satz kann Stufe und Modus des Arbeitsblatts verraten. Dasselbe gilt für die Tageszeit auf dem Arbeitsblatt „Uhr“. Profil, Name und andere Einstellungen gibt die App nicht weiter.",
 } satisfies Translation<typeof source>;

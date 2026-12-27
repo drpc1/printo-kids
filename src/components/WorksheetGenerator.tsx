@@ -174,7 +174,7 @@ function LevelChoiceControl({
           aria-label={t(language, "bar.choiceName", { label: t(language, "bar.level"), value })}
           className={cn("text-muted-foreground hover:text-foreground h-auto gap-1.5 px-2 py-1 text-base font-normal")}
         >
-          <span>{t(language, "bar.level")}:</span>
+          <span>{t(language, "bar.choiceLabel", { label: t(language, "bar.level") })}</span>
           {value}
           <ChevronDown className={cn("size-4")} aria-hidden />
         </Button>

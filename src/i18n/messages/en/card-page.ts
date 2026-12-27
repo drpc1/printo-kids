@@ -24,6 +24,7 @@ export const cardPage = {
     "There are no more different cards in the ‘{category}’ category at level ‘{level}’. Change the settings and try again.",
 
   "bar.choiceName": "{label}: {value}",
+  "bar.choiceLabel": "{label}:",
   "bar.level": "Level",
   "bar.chooseLevel": "Choose a level",
   "bar.nonogramLevel": "Nonogram level",

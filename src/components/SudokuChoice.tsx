@@ -43,7 +43,7 @@ export function SudokuChoice<Id extends string | number>({
           aria-label={t(language, "bar.choiceName", { label, value: selected.barLabel ?? selected.label })}
           className={cn("text-muted-foreground hover:text-foreground h-auto gap-1.5 px-2 py-1 text-base font-normal")}
         >
-          <span>{label}:</span>
+          <span>{t(language, "bar.choiceLabel", { label })}</span>
           {selected.barLabel ?? selected.label}
           <ChevronDown className={cn("size-4")} aria-hidden />
         </Button>
