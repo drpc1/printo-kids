@@ -158,6 +158,23 @@ module.exports = {
       }
     },
 
+    {
+      name: 'dictionaries-only-through-t',
+      comment:
+        "one-dictionary-per-page: the browser reads the texts of the page's language from the page, through t() and " +
+        "#dictionaries. A module that imports a dictionary itself ships it to every page. The server layout " +
+        "(.astro), the dictionaries' own files and tests may; importing the types is fine.",
+      severity: 'error',
+      from: {
+        path: '^src/',
+        pathNot: ['[.]astro$', '[.]test[.]ts$', '^src/i18n/(t|dictionaries|page-text)[.]ts$', '^src/i18n/messages/']
+      },
+      to: {
+        path: '^src/i18n/(dictionaries[.]ts$|messages/)',
+        dependencyTypesNot: ['type-only']
+      }
+    },
+
     // rules you might want to tweak for your specific situation:
     {
       name: 'not-to-test',

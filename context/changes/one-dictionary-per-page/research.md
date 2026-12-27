@@ -9,6 +9,7 @@ tags: [research, i18n, bundle, astro, cloudflare]
 status: complete
 last_updated: 2026-12-27
 last_updated_by: Claude Code
+last_updated_note: "Pomiar po wdrożeniu"
 ---
 
 # Research: jak wysyłać do przeglądarki tylko słownik języka strony
@@ -84,3 +85,35 @@ Build produkcyjny, `npm run preview`, bajty gzip. JS to skrypty z HTML i ich sta
 ## Znalezione obok
 
 `main` ma czerwone `ci` od scalenia PR 766 po PR 761: `src/lib/plain-instruction-cards.test.ts:22` nie ma wpisu `es`, więc padają `npm test` i `npx astro check`. To nie należy do tej zmiany, ale trzeba to naprawić przed jej bramkami.
+
+## Pomiar po wdrożeniu
+
+Ta sama metoda, `measure-page.mts`, bajty gzip (HTML i JS razem). Stan po zmianie w kodzie z fazy 1.
+
+| Strona             |   Przed |      Po | Zmiana |
+| ------------------ | ------: | ------: | -----: |
+| `/maze`            | 177 792 | 165 607 |  −6,9% |
+| `/en/maze`         | 177 648 | 165 116 |  −7,1% |
+| `/de/maze`         | 177 694 | 165 580 |  −6,8% |
+| `/how-it-works`    | 124 165 | 111 521 | −10,2% |
+| `/en/how-it-works` | 123 483 | 110 715 | −10,3% |
+| `/`                | 169 670 | 157 434 |  −7,2% |
+| `/money`           | 191 186 | 178 973 |  −6,4% |
+| `/sudoku`          | 191 802 | 179 610 |  −6,4% |
+
+Żaden plik w `dist/client/_astro` nie zawiera tekstu ze słowników. Jedyny wspólny napis, „Domy i budowle”, jest nazwą w `src/lib/odd-one-out/icons.ts` i był tam wcześniej.
+
+### Kolejny język
+
+Próbny piąty język (kopia angielskiego pod `fr`, w kopii poza repo) w rejestrze i w obu słownikach, bajty gzip razem:
+
+| Strona             | Cztery języki | Pięć języków | Różnica |
+| ------------------ | ------------: | -----------: | ------: |
+| `/maze`            |       165 607 |      165 642 |     +35 |
+| `/en/maze`         |       165 116 |      165 148 |     +32 |
+| `/de/maze`         |       165 580 |      165 612 |     +32 |
+| `/how-it-works`    |       111 521 |      111 557 |     +36 |
+| `/en/how-it-works` |       110 715 |      110 748 |     +33 |
+| `/`                |       157 434 |      157 474 |     +40 |
+
+To wpis w rejestrze, wiersz przełącznika i `hreflang`. Wcześniej język dokładał ok. 4 KB każdej stronie.

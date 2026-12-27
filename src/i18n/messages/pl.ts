@@ -13,7 +13,7 @@ import { sheet } from "./pl/sheet.ts";
 // The dictionary is composed of area modules; a key lives in exactly one of them (messages.test.ts checks it).
 // The prefix of a key says where the text appears: `sheet.<card>.<field>` is printed on the sheet,
 // `speech.<card>.<field>` is only spoken, any other prefix is only on the screen.
-// This dictionary reaches the browser with every island that calls t(), so a text only `.astro` markup reads goes
+// This dictionary is written into every page of its language (Layout.astro), so a text only `.astro` markup reads goes
 // into the page dictionary (`pl-pages.ts`, read with pageText()) and stays on the server.
 export const PL_MODULES = { common, catalog, cardPage, levels, characters, profile, play, sheet } as const;
 
