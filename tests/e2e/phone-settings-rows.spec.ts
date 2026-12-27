@@ -151,6 +151,7 @@ const CARD_PAGES: { path: string; label: string; controls: RegExp[]; prepare?: (
   { path: "/coding", label: "coding", controls: [/^Postać:/, /^Poziom:/, /^Tryb:/] },
   { path: "/size-order", label: "size-order", controls: [/^Postać:/, /^Poziom:/] },
   { path: "/number-maze", label: "number-maze", controls: [/^Postać:/, /^Poziom:/] },
+  { path: "/count", label: "count", controls: [/^Postać:/, /^Poziom:/, /^Odpowiedź:/] },
   { path: "/shadows", label: "shadows", controls: [/^Postać:/, /^Poziom:/] },
 ];
 

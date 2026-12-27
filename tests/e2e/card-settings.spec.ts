@@ -132,6 +132,15 @@ const CARDS: CardCase[] = [
     toggle: COLORS,
   },
   {
+    id: "policz",
+    path: "/count",
+    changes: [
+      { bar: "Poziom", option: "Poziom 2", shown: "2" },
+      { bar: "Odpowiedź", option: "Wpisz liczbę", shown: "Wpisz liczbę" },
+    ],
+    toggle: COLORS,
+  },
+  {
     id: "liczby",
     path: "/number-maze",
     changes: [{ bar: "Poziom", option: "Poziom 4", shown: "4" }],

@@ -1,0 +1,14 @@
+---
+import CountGenerator from "@/components/CountGenerator";
+import GeneratorShell from "@/components/GeneratorShell.astro";
+import Layout from "@/layouts/Layout.astro";
+import { cardPageTitle } from "@/lib/cards";
+
+const { language } = Astro.locals;
+---
+
+<Layout title={cardPageTitle(language, "policz")}>
+  <GeneratorShell card="policz">
+    <CountGenerator client:only="react" />
+  </GeneratorShell>
+</Layout>

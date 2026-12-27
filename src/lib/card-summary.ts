@@ -7,6 +7,7 @@ import type { ChildProfile } from "./child-profiles.ts";
 import { clockLevelById, clockModeById } from "./clock/levels.ts";
 import { codingLevelById, codingModeById } from "./coding/levels.ts";
 import { copyDrawingLevelById } from "./copy-drawing/levels.ts";
+import { countAnswerModeById, countLevelById } from "./count/levels.ts";
 import { dictationLevelById } from "./dictation/levels.ts";
 import { levelLabel, type LevelName } from "./level-text.ts";
 import { mathCrosswordLevelById } from "./math-crossword/levels.ts";
@@ -237,6 +238,20 @@ function summaryParts(language: LanguageId, cardId: string, profile: ChildProfil
       }
       const level = shadowsLevelById(settings.level);
       return { badge: badgeOf(language, level), level: levelLabel(language, level.name), extras: [] };
+    }
+    case "policz": {
+      const settings = cards.policz;
+      if (settings === undefined) {
+        return null;
+      }
+      const level = countLevelById(settings.level);
+      // "Odpowiedź" is listed only where the child has the choice (the row levels), also the default one.
+      const answer = level.mixed ? [] : [t(language, countAnswerModeById(settings.answerMode).labelKey)];
+      return {
+        badge: badgeOf(language, level),
+        level: levelLabel(language, level.name),
+        extras: [...answer, ...colorsExtra(language, settings.colors)],
+      };
     }
     default:
       return null;
