@@ -14,6 +14,7 @@ import { CLOCK_LEVELS, CLOCK_MODE_IDS } from "./clock/levels.ts";
 import { CODING_LEVELS, CODING_MODE_IDS } from "./coding/levels.ts";
 import { COPY_DRAWING_LEVELS } from "./copy-drawing/levels.ts";
 import { DICTATION_LEVELS } from "./dictation/levels.ts";
+import { COUNT_ANSWER_MODE_IDS, COUNT_LEVELS } from "./count/levels.ts";
 import { SIZE_ORDER_LEVELS } from "./size-order/levels.ts";
 import { NUMBER_MAZE_LEVELS } from "./number-maze/levels.ts";
 import { SHADOWS_LEVELS } from "./shadows/levels.ts";
@@ -368,6 +369,29 @@ const INVENTORY: Inventory = {
     base: { level: "latwy" },
     content: [{ level: "sredni" }, { level: "trudny" }],
     decoration: [],
+  },
+  // Only the level lays out the card; "Odpowiedź" and the colors keep the same pictures and are decoration.
+  policz: {
+    settingsList: COUNT_LEVELS.flatMap((level) =>
+      COUNT_ANSWER_MODE_IDS.flatMap((answerMode) => [
+        { level: level.id, answerMode, colors: false },
+        { level: level.id, answerMode, colors: true },
+      ]),
+    ),
+    label: (settings) => `${settings.level}/${settings.answerMode}/${String(settings.colors)}`,
+    mayExhaust: () => false,
+    usesPreviousKey: true,
+    base: { level: "poziom1", answerMode: "kropki", colors: false },
+    content: [
+      { level: "poziom2", answerMode: "kropki", colors: false },
+      { level: "poziom3", answerMode: "kropki", colors: false },
+      { level: "poziom4", answerMode: "kropki", colors: false },
+    ],
+    decoration: [
+      { level: "poziom1", answerMode: "zakresl", colors: false },
+      { level: "poziom1", answerMode: "wpisz", colors: false },
+      { level: "poziom1", answerMode: "kropki", colors: true },
+    ],
   },
 };
 

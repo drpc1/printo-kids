@@ -346,6 +346,26 @@ void describe("cardSummaries", () => {
     assert.equal(colored.detail, "trudny · kolory");
   });
 
+  void test('the count card shows its level, "Odpowiedź" on the row levels and colors', () => {
+    const fresh = byId(cardSummaries("pl", profile("lat5")), "policz");
+    assert.equal(fresh.used, false);
+    assert.equal(fresh.href, "/pl/count");
+
+    const rows = byId(
+      cardSummaries("pl", profile("lat5", { policz: { level: "poziom1", answerMode: "kropki", colors: false } })),
+      "policz",
+    );
+    assert.equal(rows.badge, "poz. 1");
+    assert.equal(rows.detail, "Poziom 1 · Narysuj kropki");
+
+    // The mixed levels have no choice of answer, so the remembered one is not listed.
+    const mixed = byId(
+      cardSummaries("pl", profile("lat5", { policz: { level: "poziom3", answerMode: "zakresl", colors: true } })),
+      "policz",
+    );
+    assert.equal(mixed.detail, "Poziom 3 · kolory");
+  });
+
   void test("the number-maze card shows its numbered level and nothing else, and is unused until the profile chose one", () => {
     const fresh = byId(cardSummaries("pl", profile("lat5")), "liczby");
     assert.equal(fresh.used, false);
@@ -412,6 +432,7 @@ const SAVED_SETTINGS: Readonly<Record<string, CardSettingsMap>> = {
   odnajmniejszego: { odnajmniejszego: defaultCardSettings("pl", "odnajmniejszego") },
   liczby: { liczby: defaultCardSettings("pl", "liczby") },
   cienie: { cienie: defaultCardSettings("pl", "cienie") },
+  policz: { policz: defaultCardSettings("pl", "policz") },
 };
 
 void describe("the card registry and summaryParts", () => {

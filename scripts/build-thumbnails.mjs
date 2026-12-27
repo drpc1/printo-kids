@@ -1,4 +1,4 @@
-// Builds the catalog thumbnails of the maze, symmetry, sudoku, sequence, nonogram, dictation, money, odd-one-out, copy-drawing, pattern-lines, math-crossword, clock, coding, size-order, number-maze and shadows cards from the real generators and the real
+// Builds the catalog thumbnails of the maze, symmetry, sudoku, sequence, nonogram, dictation, money, odd-one-out, copy-drawing, pattern-lines, math-crossword, clock, coding, size-order, number-maze, shadows and count cards from the real generators and the real
 // sheet layouts, one set per language of the registry (public/thumbnails/<language>/). Each card has its own fixed seed,
 // so re-running yields byte-identical files. Run: npm run thumbnails
 // Literal colors are allowed here: the output is a static public asset, not a page or component.
@@ -77,6 +77,7 @@ import {
   sequencePlainInstruction,
   shadowsPlainInstruction,
   sizeOrderPlainInstruction,
+  countPlainInstruction,
   sudokuPlainInstruction,
   symmetryPlainInstruction,
 } from "../src/lib/sheet/card-instructions.ts";
@@ -85,6 +86,15 @@ import { codingInstructionKey, codingLevelById, codingModeById } from "../src/li
 import { CODING_SHEET } from "../src/lib/coding/sheet.ts";
 import { generateSizeOrderCard } from "../src/lib/size-order/generate.ts";
 import { drawingBounds } from "../src/lib/size-order/drawings.ts";
+import { generateCountCard } from "../src/lib/count/generate.ts";
+import { iconSquare, layoutCountSheet } from "../src/lib/count/layout.ts";
+import {
+  countAnswerModeById,
+  countLevelById,
+  DEFAULT_COUNT_ANSWER_MODE,
+  DEFAULT_COUNT_LEVEL_ID,
+} from "../src/lib/count/levels.ts";
+import { COUNT_SHEET } from "../src/lib/count/sheet.ts";
 import { iconBounds, layoutSizeOrderSheet } from "../src/lib/size-order/layout.ts";
 import { DEFAULT_SIZE_ORDER_LEVEL_ID, sizeOrderLevelById } from "../src/lib/size-order/levels.ts";
 import { SIZE_ORDER_SHEET } from "../src/lib/size-order/sheet.ts";
@@ -1252,6 +1262,49 @@ function buildThumbnails(language) {
   const shadowsOutFile = outputFile(language, "cienie");
   writeFileSync(shadowsOutFile, shadowsLines.join("\n"));
   console.log(`Wrote ${shadowsOutFile} (${shadowsCard.pictures.length} pairs)`);
+
+  // Count card: the same elements CountSheet draws (src/components/CountSheet.tsx), in literal black and white at the
+  // default level (Poziom 1) with "Narysuj kropki" and without colors, positions from `layoutCountSheet`. The band
+  // holds the plain instruction (no character).
+  const COUNT_SEED = 20261227;
+  const COUNT = COUNT_SHEET;
+  const countCard = generateCountCard(mulberry32(COUNT_SEED), countLevelById(DEFAULT_COUNT_LEVEL_ID));
+  if (countCard === null) {
+    throw new Error(`Seed ${COUNT_SEED} did not produce a valid count card`);
+  }
+  const countAnswer = countAnswerModeById(DEFAULT_COUNT_ANSWER_MODE);
+  const countPlain = layoutPlainInstruction(countPlainInstruction(language, countAnswer.instructionKey));
+  const countLayout = layoutCountSheet(countCard, countAnswer.id);
+
+  const countLines = [
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${COUNT.pageWidth} ${COUNT.pageHeight}" width="${COUNT.pageWidth}" height="${COUNT.pageHeight}">`,
+    `<rect width="${COUNT.pageWidth}" height="${COUNT.pageHeight}" fill="#fff"/>`,
+    `<rect x="0.25" y="0.25" width="${COUNT.pageWidth - 0.5}" height="${COUNT.pageHeight - 0.5}" fill="none" stroke="#d4d4d8" stroke-width="0.5"/>`,
+    plainInstructionSvg(countPlain, COUNT.pageWidth, countLayout.band.y),
+  ];
+  for (const y of countLayout.dividers) {
+    countLines.push(
+      `<line x1="${COUNT.inset}" y1="${num(y)}" x2="${COUNT.pageWidth - COUNT.inset}" y2="${num(y)}" stroke="#ccc" stroke-width="${COUNT.rowDivider.stroke}" stroke-dasharray="${COUNT.rowDivider.dash} ${COUNT.rowDivider.dash}"/>`,
+    );
+  }
+  for (const picture of countLayout.pictures) {
+    const { cx, cy, size } = iconSquare(picture);
+    countLines.push(
+      `<g transform="translate(${num(cx - size / 2)} ${num(cy - size / 2)}) scale(${num(size / ICON_BOX)})">`,
+      ...iconById(picture.iconId).figures.map(oddFigure),
+      "</g>",
+    );
+  }
+  for (const box of countLayout.answers) {
+    countLines.push(
+      `<rect x="${num(box.x)}" y="${num(box.y)}" width="${box.width}" height="${box.height}" rx="${box.radius}" fill="none" stroke="#000" stroke-width="${COUNT.boxStroke}"/>`,
+    );
+  }
+  countLines.push("</svg>", "");
+
+  const countOutFile = outputFile(language, "policz");
+  writeFileSync(countOutFile, countLines.join("\n"));
+  console.log(`Wrote ${countOutFile} (${countLayout.pictures.length} pictures)`);
 }
 
 for (const { id } of LANGUAGES) {
