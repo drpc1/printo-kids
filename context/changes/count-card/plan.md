@@ -261,13 +261,13 @@ Brak: `cards.policz` w zapisanych profilach dostaje wartości domyślne przez `p
 
 #### Automated
 
-- [x] 1.1 Testy przechodzą, w tym reguły i układ na wielu ziarnach: `npm test`
-- [ ] 1.2 Lint, zależności, typy, build: `npm run lint`, `npm run depcruise`, `npx astro check`, `npm run build`
+- [x] 1.1 Testy przechodzą, w tym reguły i układ na wielu ziarnach: `npm test` — cb488d96
+- [x] 1.2 Lint, zależności, typy, build: `npm run lint`, `npm run depcruise`, `npx astro check`, `npm run build` — cb488d96
 
 #### Manual
 
-- [ ] 1.3 Użytkowniczka akceptuje podgląd z `preview.mts`, w tym rozrzucenie na Poziomie 4
-- [x] 1.4 `/10x-impl-review` przed PR fazy
+- [x] 1.3 Użytkowniczka akceptuje podgląd z `preview.mts`, w tym rozrzucenie na Poziomie 4 — cb488d96
+- [x] 1.4 `/10x-impl-review` przed PR fazy — cb488d96
 
 ### Phase 2: Strona, katalog, profil i języki
 

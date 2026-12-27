@@ -27,7 +27,7 @@ Przegląd zrobiła ta sama sesja, która pisała kod, bez dwóch subagentów ze 
 - `npm test`: przechodzi.
 - `npm run depcruise`: przechodzi.
 - `npm run lint`, `npx astro check`, `npm run build`: nie uruchomiły się lokalnie. Zasady kontroli aplikacji Windows (błąd 4551) blokują `@astrojs/compiler-binding-win32-x64-msvc`. Zastępczo: ESLint zmienionych plików bez wtyczek Astro i Prettiera (czysto), `tsc --noEmit` (błędy tylko w `src/middleware.ts`, typy wirtualne Astro). Pełny wynik daje CI na PR.
-- Ręczne 1.3 (akceptacja podglądu przez użytkowniczkę): otwarte.
+- Po przeglądzie: CI na PR drpc1/printo-kids#779 przeszło (pełny lint, `astro check`, build), a użytkowniczka zaakceptowała podgląd (1.3).
 
 ## Findings
 
