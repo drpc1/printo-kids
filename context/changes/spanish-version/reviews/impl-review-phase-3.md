@@ -71,4 +71,4 @@ Plan a wykonanie: §1–6 zgodne. Poza planem: głos `es` w `tests/e2e/speech-mo
 - **Location**: src/i18n/t.ts
 - **Detail**: Każda faza osobno mieści się w progu, ale od stanu sprzed niemieckiego (165 931 B) strona urosła o 5,1%. Portugalski i francuski dołożą po ok. 4 KB.
 - **Fix**: Zdecydować o ładowaniu jednego słownika przed fazą 3 następnego języka. To osobna zmiana.
-- **Decision**: FIXED w osobnej zmianie `context/changes/one-dictionary-per-page/` (decyzja użytkowniczki 2026-12-27)
+- **Decision**: FIXED w osobnej zmianie `context/archive/2026-12-27-one-dictionary-per-page/` (decyzja użytkowniczki 2026-12-27)
