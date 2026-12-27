@@ -59,6 +59,29 @@ Oprócz całej listy warto zapytać osobno:
 
 [texts-draft.json](texts-draft.json) ma wszystkie 420 kluczy słownika po francusku (stan `main` z 2026-12-27): teksty z tabeli niżej i tłumaczenie maszynowe pozostałych, według zasad z tego pliku. Powstał do wspólnego arkusza `context/changes/german-version/arkusz-4-jezyki.xlsx`. Nie sprawdziła go osoba znająca francuski. Faza 3 może z niego zbudować słownik; najpierw trzeba wpisać poprawki z arkusza i dodać klucze, które doszły później.
 
+Faza 3 zbudowała słownik z tego szkicu. Od tej chwili źródłem tekstów są pliki `src/i18n/messages/fr*`, a szkic zostaje jako ślad. Arkusz w repo nie miał jeszcze poprawek osoby sprawdzającej. Zmiany względem szkicu:
+
+- **`page.cardDescription`** zastąpił 16 osobnych zdań pod nagłówkiem karty. Nazwy kart w „Jak to działa” i w `bar.nonogramLevel` stoją w « », tak jak po polsku.
+- **`failure.exhausted*`**: „pour « {level} »” zamiast „au niveau « {level} »”, bo z numerem wychodziło „au niveau « Niveau 3 »”.
+- **`howItWorks.seasons.events`** nie nazywa świąt, które we Francji są innego dnia (babcia i dziadek, dzień dziecka) albo ich tam nie ma (dzień misia). Zostały postacie i daty.
+- **`age.teens`**: „en général pour les adolescents” zamiast „en général adolescents”.
+
+## Karta „Policz” (S-79)
+
+Doszła po fazie 1, więc tych tekstów nie wybierała użytkowniczka. Teksty z kartki zmierzone tak samo jak pozostałe, dymek z każdą postacią i własnym obrazkiem, prawdziwa czcionka w przeglądarce. Każdy bez postaci mieści się w jednej linii. Pozostałe klucze karty (`levels.policz.*`, `answer.policz.*`, `bar.answer`, `bar.chooseAnswer`) są w słowniku i nie mają limitu z kartki.
+
+| Klucz                                 | Tekst                                            | Najmniejszy zapas | Gdzie                    | Kto przyjął  | Osoba z Francji |
+| ------------------------------------- | ------------------------------------------------ | ----------------- | ------------------------ | ------------ | --------------- |
+| `sheet.policz.kropki.instruction`     | Compte les images. Dessine autant de points.     | 57,4 mm           | bez postaci              | rekomendacja | do sprawdzenia  |
+| `sheet.policz.zakresl.instruction`    | Compte les images. Entoure le bon nombre.        | 62,8 mm           | bez postaci              | rekomendacja | do sprawdzenia  |
+| `sheet.policz.wpisz.instruction`      | Compte les images. Écris combien il y en a.      | 63,9 mm           | bez postaci              | rekomendacja | do sprawdzenia  |
+| `sheet.policz.wymieszane.instruction` | Compte les images identiques. Écris leur nombre. | 46,6 mm           | bez postaci              | rekomendacja | do sprawdzenia  |
+| `card.policz.title`                   | Compter les images                               | 84,6 px           | nazwa w katalogu, 360 px | rekomendacja | do sprawdzenia  |
+
+`card.policz.title` i `card.policz.description` nie są jeszcze w słowniku: polski nie ma tych kluczy, dopóki strona karty nie wejdzie na `main`. Propozycja opisu:
+
+> L’enfant compte des images éparpillées et montre combien il y en a : en dessinant autant de points, en entourant un nombre parmi trois ou en écrivant le nombre. La fiche a quatre lignes, chacune avec une seule sorte d’image et une place pour la réponse, ou bien un seul cadre d’images mélangées et, en dessous, une image de chaque sorte avec une case vide pour le nombre. Le niveau change jusqu’à combien l’enfant compte et si les sortes sont mélangées ; « Réponse » se choisit aux niveaux avec des lignes, et avec les couleurs activées, les images sont en couleurs.
+
 ## Teksty
 
 Zapas to najmniejszy z pomiarów. Przy nazwach i umiejętnościach dotyczy najdłuższego słowa na telefonie 360 px. „0,0” przy labiryncie znaczy, że napis stoi równo ze ścianą. Osoba z Francji: **do sprawdzenia** przy każdym tekście.

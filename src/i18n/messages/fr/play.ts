@@ -1,0 +1,75 @@
+import type { Translation } from "../../message.ts";
+import type { play as source } from "../pl/play.ts";
+
+export const play = {
+  "play.open": "Résoudre à l’écran",
+  "play.title": "{title} à l’écran",
+  "play.readInstruction": "Lire la consigne",
+  "play.readWord": "Lire\u00a0: {word}",
+  "play.exit": "Quitter",
+  "play.leave.title": "Partie en cours. Quitter\u00a0?",
+  "play.leave.description": "La partie ne sera pas enregistrée.",
+  "play.leave.stay": "Rester",
+  "play.newCard": "Nouvelle fiche",
+  "play.newBoard": "Nouvelle grille",
+  "play.check": "Vérifier",
+  "play.eraser": "Gomme",
+
+  "play.card": "Fiche",
+  "play.board": "Grille",
+  "play.wholeBoard": "Grille entière",
+
+  "play.keypad": "Pavé numérique",
+  "play.keypad.erase": "Effacer",
+  "play.keypad.done": "Terminé",
+  "play.keypad.next": "Suivant",
+
+  "play.empty": "vide",
+  "play.row": "Ligne {row}",
+  "play.gridCell": "Ligne {row}, colonne {column}",
+  "play.numberCell": "{value}, ligne {row}, colonne {column}",
+  "play.sudokuCell": "Ligne {row}, colonne {column}\u00a0: {value}",
+  "play.sudokuCellGiven": "Ligne {row}, colonne {column}\u00a0: {value}, déjà donné",
+  "play.sequenceField": "Ligne {row}, case {field}\u00a0: {value}",
+  "play.field": "Case {number}",
+  "play.fieldWithValue": "Case {number}\u00a0: {value}",
+  "play.picture": "Image {number}",
+  "play.pictureInRow": "Image {row}.{position}",
+  "play.shadow": "Ombre {number}",
+  "play.dial": "Cadran {number}",
+  "play.previousDial": "Cadran précédent",
+  "play.nextDial": "Cadran suivant",
+  "play.digitalClock": "Horloge numérique {number}",
+  "play.clockHours": "Cadran {number}, heures\u00a0: {value}",
+  "play.clockMinutes": "Cadran {number}, minutes\u00a0: {value}",
+
+  "play.sign.less": "Plus petit que",
+  "play.sign.equal": "Égal à",
+  "play.sign.greater": "Plus grand que",
+
+  "play.arrow.right": "Flèche vers la droite",
+  "play.arrow.left": "Flèche vers la gauche",
+  "play.arrow.up": "Flèche vers le haut",
+  "play.arrow.down": "Flèche vers le bas",
+
+  "shape.circle": "rond",
+  "shape.square": "carré",
+  "shape.triangle": "triangle",
+  "shape.star": "étoile",
+  "shape.heart": "cœur",
+  "shape.cross": "croix",
+  "shape.arrow": "flèche",
+  "shape.diamond": "losange",
+  "shape.moon": "lune",
+  "shape.drop": "goutte",
+
+  "speech.pieniadze.instruction":
+    "Où y a-t-il le plus d’argent\u00a0? Mets le signe\u00a0: plus grand, plus petit ou égal.",
+  "speech.niepasuje.instruction": "Choisis l’intrus dans chaque ligne.",
+  "speech.odnajmniejszego.instruction":
+    "Range les images de la plus petite à la plus grande. Déplace-les avec ton doigt.",
+  "speech.liczby.byOne.instruction": "Passe ton doigt sur les nombres, dans l’ordre, du départ à l’arrivée.",
+  "speech.liczby.byTwo.instruction": "Compte de deux en deux, du départ à l’arrivée.",
+  "speech.liczby.byFive.instruction": "Compte de cinq en cinq, du départ à l’arrivée.",
+  "speech.kodowanie.wykonaj.instruction": "Trace le chemin que montrent les flèches.",
+} satisfies Translation<typeof source>;
