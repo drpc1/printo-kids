@@ -596,23 +596,23 @@ Każda wyspa ładuje dziś słowniki wszystkich języków. Decyzja o ładowaniu 
 
 #### Manual
 
-- [ ] 3.6 `/es/`, `/es/how-it-works` i trzy strony kart na telefonie 360 px i komputerze: nic nie wystaje
-- [ ] 3.7 Lista języków w przełączniku mieści się na 360 px
-- [ ] 3.8 Pozostałe języki wyglądają jak przed fazą
+- [x] 3.6 `/es/`, `/es/how-it-works` i trzy strony kart na telefonie 360 px i komputerze: nic nie wystaje — 6ba092e6
+- [x] 3.7 Lista języków w przełączniku mieści się na 360 px — 6ba092e6
+- [x] 3.8 Pozostałe języki wyglądają jak przed fazą — 6ba092e6
 
 ### Phase 4: Sprawdzenie w przeglądarce i na papierze
 
 #### Automated
 
-- [ ] 4.1 Pełne e2e na projektach CI, z `es` w tabeli języków
+- [x] 4.1 Pełne e2e na projektach CI, z `es` w tabeli języków — b1ea54e7
 - [x] 4.2 Smoke zielony na `npm run preview` — dfdce1c3
 - [x] 4.3 `npm test`, `npx astro check`, `npm run lint` — dfdce1c3
 
 #### Manual
 
-- [ ] 4.4 16 kart po hiszpańsku w Chrome: jedna strona A4, margines 10 mm, tekst w dymku, w linii i w kółku startu
-- [ ] 4.5 Trzy najciaśniejsze karty w Safari, Chrome iOS i Brave iOS
-- [ ] 4.6 Głośnik na iPhonie i Androidzie czyta na `/es/<karta>` po hiszpańsku, drugie stuknięcie przerywa; zanotowany region głosu
+- [x] 4.4 16 kart po hiszpańsku w Chrome: jedna strona A4, margines 10 mm, tekst w dymku, w linii i w kółku startu — b1ea54e7
+- [x] 4.5 Trzy najciaśniejsze karty w Safari, Chrome iOS i Brave iOS — b1ea54e7
+- [x] 4.6 Głośnik na iPhonie i Androidzie czyta na `/es/<karta>` po hiszpańsku, drugie stuknięcie przerywa; zanotowany region głosu — b1ea54e7
 
 ### Phase 5: Przegląd osoby znającej hiszpański
 
