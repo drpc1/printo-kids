@@ -37,6 +37,7 @@ export const sheet = {
   "sheet.zegar.partOfDay.afternoon": "de la tarde",
   "sheet.zegar.partOfDay.evening": "de la tarde",
   "sheet.zegar.partOfDay.night": "de la noche",
+  "sheet.zegar.partOfDay.smallHours": "de la madrugada",
 
   "sheet.kodowanie.zapisz.instruction": "Busca el camino más corto a la meta. Escribe una flecha por cada paso.",
   "sheet.kodowanie.zapisz.instructionGrouped":

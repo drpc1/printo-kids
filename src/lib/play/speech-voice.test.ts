@@ -247,3 +247,73 @@ void describe("pickVoice for German", () => {
     assert.equal(pickVoice([voice("AT", "DE-at", false), android], "de"), android);
   });
 });
+
+void describe("pickVoice for Spanish", () => {
+  void test("no Spanish voice gives no voice: a Catalan and a Portuguese one are not Spanish", () => {
+    assert.equal(pickVoice([], "es"), null);
+    assert.equal(pickVoice([voice("Montse", "ca-ES", true), voice("Joana", "pt-PT", true)], "es"), null);
+  });
+
+  void test("a voice of Spain wins over a Mexican one in either order", () => {
+    const monica = voice("Mónica", "es-ES", true);
+    const paulina = voice("Paulina", "es-MX", true);
+    assert.equal(pickVoice([paulina, monica], "es"), monica);
+    assert.equal(pickVoice([monica, paulina], "es"), monica);
+    const jorge = voice("Jorge", "es-ES", true);
+    assert.equal(pickVoice([paulina, jorge], "es"), jorge);
+  });
+
+  void test("an American voice serves Spanish when there is none of Spain", () => {
+    const paulina = voice("Paulina", "es-MX", true);
+    const google = voice("Google español de Estados Unidos", "es-US", false);
+    const latin = voice("Español", "es-419", true);
+    for (const only of [paulina, google, latin]) assert.equal(pickVoice([only], "es"), only, only.name);
+  });
+
+  void test("the device comes before the service: a local Mexican voice wins over a network one of Spain", () => {
+    const sabina = voice("Microsoft Sabina - Spanish (Mexico)", "es-MX", true);
+    const google = voice("Google español", "es-ES", false);
+    assert.equal(pickVoice([google, sabina], "es"), sabina);
+  });
+
+  void test("the known names of Windows, the online service and Apple: a woman's before a man's", () => {
+    const pairs = [
+      ["Microsoft Pablo - Spanish (Spain)", "Microsoft Helena - Spanish (Spain)"],
+      ["Microsoft Pablo - Spanish (Spain)", "Microsoft Laura - Spanish (Spain)"],
+      ["Microsoft Alvaro Online (Natural) - Spanish (Spain)", "Microsoft Elvira Online (Natural) - Spanish (Spain)"],
+      ["Álvaro", "Marisol"],
+      ["Jorge", "Mónica"],
+      ["Google español", "Mónica (mejorada)"],
+    ] as const;
+    for (const [man, woman] of pairs) {
+      const male = voice(man, "es-ES", true);
+      const female = voice(woman, "es-ES", true);
+      const unknown = voice("Español España", "es-ES", true);
+      assert.equal(pickVoice([male, unknown, female], "es"), female, woman);
+      assert.equal(pickVoice([male, unknown], "es"), unknown, man);
+    }
+  });
+
+  void test("Google español is a man's voice, Google español de Estados Unidos a woman's", () => {
+    const man = voice("Google español", "es-US", false);
+    const woman = voice("Google español de Estados Unidos", "es-US", false);
+    const unknown = voice("Español", "es-US", false);
+    assert.equal(pickVoice([man, unknown, woman], "es"), woman);
+    assert.equal(pickVoice([man, unknown], "es"), unknown);
+  });
+
+  void test("a name with a composed or a decomposed accent reads the same", () => {
+    const unknown = voice("Español España", "es-ES", true);
+    for (const form of ["NFC", "NFD"] as const) {
+      const monica = voice("Mónica".normalize(form), "es-ES", true);
+      assert.equal(pickVoice([unknown, monica], "es"), monica, form);
+      const alvaro = voice("Álvaro".normalize(form), "es-ES", true);
+      assert.equal(pickVoice([alvaro, unknown], "es"), unknown, form);
+    }
+  });
+
+  void test("lang is read with an underscore and any case", () => {
+    const android = voice("es_ES", "es_ES", false);
+    assert.equal(pickVoice([voice("MX", "ES-mx", false), android], "es"), android);
+  });
+});

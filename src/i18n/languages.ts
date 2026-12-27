@@ -15,6 +15,7 @@ export const LANGUAGES = [
   { id: "pl", tag: "pl", hreflang: "pl", nativeName: "Polski", inProduction: true },
   { id: "en", tag: "en-GB", hreflang: "en", nativeName: "English", inProduction: true },
   { id: "de", tag: "de-DE", hreflang: "de", nativeName: "Deutsch", inProduction: false },
+  { id: "es", tag: "es-ES", hreflang: "es", nativeName: "Español", inProduction: false },
 ] as const satisfies readonly LanguageEntry[];
 
 export type Language = (typeof LANGUAGES)[number];

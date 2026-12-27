@@ -40,9 +40,19 @@ export const LOCAL_GERMAN: MockVoice = {
   lang: "de-DE",
   localService: true,
 };
+export const LOCAL_SPANISH: MockVoice = {
+  name: "Microsoft Helena - Spanish (Spain)",
+  lang: "es-ES",
+  localService: true,
+};
 
 /** The voice the speaker of a page in the language picks. A new language adds a voice here. */
-export const PAGE_VOICE: Record<LanguageId, MockVoice> = { pl: LOCAL_POLISH, en: LOCAL_BRITISH, de: LOCAL_GERMAN };
+export const PAGE_VOICE: Record<LanguageId, MockVoice> = {
+  pl: LOCAL_POLISH,
+  en: LOCAL_BRITISH,
+  de: LOCAL_GERMAN,
+  es: LOCAL_SPANISH,
+};
 
 /** The speaker's accessible name on a Polish page; on another one it is `t(language, "play.readInstruction")`. */
 export const SPEAKER = "Przeczytaj polecenie";

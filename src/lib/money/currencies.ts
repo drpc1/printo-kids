@@ -18,7 +18,7 @@ export interface MoneyCurrency {
   symbol: string;
 }
 
-const DEFAULT_CURRENCY: Record<LanguageId, MoneyCurrencyId> = { pl: "pln", en: "gbp", de: "eur" };
+const DEFAULT_CURRENCY: Record<LanguageId, MoneyCurrencyId> = { pl: "pln", en: "gbp", de: "eur", es: "eur" };
 
 /** The currency of a page in `language` while neither the profile nor the last-used parameters have one. */
 export function defaultMoneyCurrency(language: LanguageId): MoneyCurrencyId {
