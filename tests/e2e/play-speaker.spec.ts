@@ -12,11 +12,13 @@
 // the other cards on /en/ are in english-play.spec.ts, and in the other languages in translated-phone.spec.ts.
 // clock-read-on-screen (phase 4; S-78): "Zegar" (Odczytaj, "24 h") has a second, small speaker at the part of the day,
 // which reads that word only, one text at a time in the view.
+// spanish-version (phase 4; S-74): with a Mexican voice alone the Spanish page still has its speaker.
 import { expect, test, type Locator, type Page } from "@playwright/test";
 import { t } from "../../src/i18n/t.ts";
 import { cardTitle } from "../../src/lib/cards.ts";
 import {
   LOCAL_ENGLISH,
+  LOCAL_MEXICAN,
   LOCAL_POLISH,
   mockSpeech,
   NETWORK_POLISH,
@@ -310,6 +312,20 @@ for (const { id, name } of TRANSLATIONS) {
     await expect(view.locator(SPEAKER_SELECTOR)).toHaveCount(0);
   });
 }
+
+test("/es/sudoku with a Mexican voice only: the speaker reads the Spanish sentence with it", async ({ page }) => {
+  const title = cardTitle("es", "sudoku");
+  const sentence = t("es", "sheet.sudoku.instruction");
+  const view = await openOther(
+    page,
+    { name: "Sudoku on /es/", path: "/es/sudoku", image: title, view: t("es", "play.title", { title }), sentence },
+    [LOCAL_POLISH, LOCAL_ENGLISH, LOCAL_MEXICAN],
+  );
+  await view.getByRole("button", { name: t("es", "play.readInstruction") }).click();
+  expect((await speechLog(page)).spoken).toEqual([
+    { text: sentence, voice: LOCAL_MEXICAN.name, lang: LOCAL_MEXICAN.lang },
+  ]);
+});
 
 test("a local Polish voice: a tap reads the Zapisz instruction, a second tap stops it", async ({ page }) => {
   await openCoding(page, [NETWORK_POLISH, LOCAL_ENGLISH, LOCAL_POLISH]);

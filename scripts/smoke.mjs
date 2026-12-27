@@ -20,6 +20,8 @@ const TRANSLATIONS = [
     catalog: "Wähle ein Arbeitsblatt und drucke es auf A4 aus.",
     card: "und drucke es auf A4 aus.",
   },
+  // The end of the sentence is common to both genders: "imprímela en A4." and "imprímelo en A4."
+  { id: "es", lang: "es-ES", catalog: "Elige un tipo de ficha e imprímela en A4.", card: " en A4." },
 ];
 
 async function request(path) {

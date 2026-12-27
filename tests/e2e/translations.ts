@@ -46,6 +46,19 @@ export const TRANSLATIONS: readonly TranslatedLanguage[] = [
       allowed: /\bzł(?![\p{L}])/giu,
     },
   },
+  {
+    id: "es",
+    name: "Spanish",
+    foreign: {
+      // Without "ó", a Spanish letter too.
+      letters: /[ąćęłńśźż]/i,
+      // Polish and English words, and a few German ones. "Meta", "color" and "Sudoku" are Spanish, so they are not here.
+      words:
+        /\b(generuj|drukuj|poziom|brak|wybierz|karta|plansza|zamknij|profil|start|tryb|rozmiar|waluta|kategoria|kolory|linie|cyfry|zapisz|wykonaj|odczytaj|dorysuj|gumka|obrazek|pole|puste|wiersz|kolumna|tarcza|zegar|gotowe|rano|wieczorem|generate|print|level|cards?|board|choose|close|mode|size|currency|category|colours?|colors|lines|numbers|digits|write|follow|read|draw|match|pictures?|character|none|easy|medium|row|column|box|empty|rubber|leave|check|done|finish|the|and|with|your|of|to|stufe|erstellen|drucken|figur|farben|und|mit)\b/i,
+      // The sign of the Polish currency; its Spanish name is "esloti".
+      allowed: /\bzł(?![\p{L}])/giu,
+    },
+  },
 ];
 
 /** The words of `texts` left in another language. */
