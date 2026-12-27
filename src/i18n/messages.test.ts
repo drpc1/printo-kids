@@ -10,6 +10,8 @@ import { EN_PAGE_MODULES } from "./messages/en-pages.ts";
 import { EN_MODULES } from "./messages/en.ts";
 import { ES_PAGE_MODULES } from "./messages/es-pages.ts";
 import { ES_MODULES } from "./messages/es.ts";
+import { PT_PAGE_MODULES } from "./messages/pt-pages.ts";
+import { PT_MODULES } from "./messages/pt.ts";
 import { PL_PAGE_MODULES } from "./messages/pl-pages.ts";
 import { PL_MODULES } from "./messages/pl.ts";
 import { PAGE_MESSAGES, pageText } from "./page-text.ts";
@@ -46,6 +48,7 @@ const MODULES: Record<LanguageId, { app: Modules; pages: Modules }> = {
   en: { app: EN_MODULES, pages: EN_PAGE_MODULES },
   de: { app: DE_MODULES, pages: DE_PAGE_MODULES },
   es: { app: ES_MODULES, pages: ES_PAGE_MODULES },
+  pt: { app: PT_MODULES, pages: PT_PAGE_MODULES },
 };
 
 void describe("area modules of the dictionaries", () => {
@@ -189,6 +192,7 @@ void describe("t", () => {
     assert.equal(t("en", "nav.allCards"), "All cards");
     assert.equal(t("de", "nav.allCards"), "Alle Arbeitsblätter");
     assert.equal(t("es", "nav.allCards"), "Todas las fichas");
+    assert.equal(t("pt", "nav.allCards"), "Todas as fichas");
     assert.equal(t("pl", "play.readInstruction"), "Przeczytaj polecenie");
     assert.equal(t("en", "footer.opensInNewTab"), "(opens in a new tab)");
   });
@@ -204,6 +208,9 @@ void describe("a plural text of the app", () => {
     assert.equal(t("de", "levels.sudoku.blanks", { count: 1, total: 36 }), "1 leeres Feld von 36");
     assert.equal(t("es", "levels.sudoku.blanks", { count: 22, total: 36 }), "22 casillas vacías de 36");
     assert.equal(t("es", "levels.sudoku.blanks", { count: 1, total: 36 }), "1 casilla vacía de 36");
+    assert.equal(t("pt", "levels.sudoku.blanks", { count: 22, total: 36 }), "22 casas vazias de 36");
+    assert.equal(t("pt", "levels.sudoku.blanks", { count: 1, total: 36 }), "1 casa vazia de 36");
+    assert.equal(t("pt", "levels.sudoku.blanks", { count: 0, total: 36 }), "0 casas vazias de 36");
   });
 });
 
@@ -224,6 +231,10 @@ void describe("pageText", () => {
     assert.equal(
       pageText("es", "page.cardDescription", { title: "Dictado gráfico" }),
       "Genera la ficha «Dictado gráfico» e imprímela en A4.",
+    );
+    assert.equal(
+      pageText("pt", "page.cardDescription", { title: "Ditado gráfico" }),
+      "Gere a ficha «Ditado gráfico» e imprima-a em A4.",
     );
     assert.equal(pageText("en", "howItWorks.openCard", { title: "Maze" }), "Open Maze");
   });

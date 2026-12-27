@@ -1,0 +1,75 @@
+import type { Translation } from "../../message.ts";
+import type { play as source } from "../pl/play.ts";
+
+export const play = {
+  "play.open": "Resolver no ecrã",
+  "play.title": "No ecrã: {title}",
+  "play.readInstruction": "Ler a instrução",
+  "play.readWord": "Ler: {word}",
+  "play.exit": "Sair",
+  "play.leave.title": "O jogo ainda não terminou. Sair?",
+  "play.leave.description": "O tabuleiro não será guardado.",
+  "play.leave.stay": "Continuar a jogar",
+  "play.newCard": "Ficha nova",
+  "play.newBoard": "Tabuleiro novo",
+  "play.check": "Verificar",
+  "play.eraser": "Borracha",
+
+  "play.card": "Ficha",
+  "play.board": "Tabuleiro",
+  "play.wholeBoard": "Tabuleiro completo",
+
+  "play.keypad": "Teclado numérico",
+  "play.keypad.erase": "Apagar",
+  "play.keypad.done": "Pronto",
+  "play.keypad.next": "Seguinte",
+
+  // It follows words of both genders and numbers ("casa", "horas", "minutos"), so it is not "vazia".
+  "play.empty": "por preencher",
+  "play.row": "Linha {row}",
+  "play.gridCell": "Linha {row}, coluna {column}",
+  "play.numberCell": "{value}, linha {row}, coluna {column}",
+  "play.sudokuCell": "Linha {row}, coluna {column}: {value}",
+  "play.sudokuCellGiven": "Linha {row}, coluna {column}: {value}, já preenchido",
+  "play.sequenceField": "Linha {row}, casa {field}: {value}",
+  "play.field": "Casa {number}",
+  "play.fieldWithValue": "Casa {number}: {value}",
+  "play.picture": "Imagem {number}",
+  "play.pictureInRow": "Imagem {row}.{position}",
+  "play.shadow": "Sombra {number}",
+  "play.dial": "Relógio de ponteiros {number}",
+  "play.previousDial": "Relógio anterior",
+  "play.nextDial": "Relógio seguinte",
+  "play.digitalClock": "Relógio digital {number}",
+  "play.clockHours": "Relógio de ponteiros {number}, horas: {value}",
+  "play.clockMinutes": "Relógio de ponteiros {number}, minutos: {value}",
+
+  "play.sign.less": "Menor do que",
+  "play.sign.equal": "Igual",
+  "play.sign.greater": "Maior do que",
+
+  "play.arrow.right": "Seta para a direita",
+  "play.arrow.left": "Seta para a esquerda",
+  "play.arrow.up": "Seta para cima",
+  "play.arrow.down": "Seta para baixo",
+
+  "shape.circle": "círculo",
+  "shape.square": "quadrado",
+  "shape.triangle": "triângulo",
+  "shape.star": "estrela",
+  "shape.heart": "coração",
+  "shape.cross": "cruz",
+  "shape.arrow": "seta",
+  "shape.diamond": "losango",
+  "shape.moon": "lua",
+  "shape.drop": "gota",
+
+  "speech.pieniadze.instruction": "Onde há mais dinheiro? Põe o sinal: maior, menor ou igual.",
+  "speech.niepasuje.instruction": "Escolhe em cada linha a imagem que não pertence ao grupo.",
+  "speech.odnajmniejszego.instruction": "Ordena as imagens da mais pequena à maior. Arrasta-as com o dedo.",
+  "speech.liczby.byOne.instruction": "Passa o dedo pelos números: um, dois, três e por aí fora, do início até à meta.",
+  "speech.liczby.byTwo.instruction": "Conta de dois em dois: dois, quatro, seis e por aí fora, do início até à meta.",
+  "speech.liczby.byFive.instruction":
+    "Conta de cinco em cinco: cinco, dez, quinze e por aí fora, do início até à meta.",
+  "speech.kodowanie.wykonaj.instruction": "Traça o caminho que as setas mostram.",
+} satisfies Translation<typeof source>;

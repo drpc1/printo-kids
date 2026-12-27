@@ -35,7 +35,11 @@ function regionOf([, ...rest]: readonly string[]): string | undefined {
  * Windows; Elvira and Alvaro online; Mónica, Marisol and Jorge on Apple; "Google español" in Chrome, a man's), then
  * the American ones (Sabina, Dalia, Paulina, Angelica, Paloma, Raul, Juan, Alonso). "Google español de Estados Unidos"
  * is a woman's voice whose name starts with the man's, so it stands on the first list checked. Names are compared
- * without accents (`genderRank`), so the lists have none.
+ * without accents (`genderRank`), so the lists have none. Portuguese: voices of Portugal first (Helia on Windows;
+ * Raquel and Duarte online; Joana, Catarina and Joaquim on Apple), then the Brazilian ones (Maria and Daniel on Windows;
+ * Francisca, Thalita and Antonio online; Luciana, Fernanda and Felipe on Apple; "Google português do Brasil", the only
+ * Portuguese voice of Chrome on a computer). Edge writes "ThalitaMultilingual" in one word, so that name has no edge
+ * after it.
  */
 const GENDER_NAMES: Record<LanguageId, { female: RegExp; male: RegExp }> = {
   pl: {
@@ -55,6 +59,11 @@ const GENDER_NAMES: Record<LanguageId, { female: RegExp; male: RegExp }> = {
     female:
       /\b(helena|laura|elvira|monica|marisol|sabina|dalia|paulina|angelica|paloma|google espanol de estados unidos)\b/i,
     male: /\b(pablo|alvaro|jorge|raul|juan|alonso|google espanol)\b/i,
+  },
+  pt: {
+    female:
+      /\b(?:(?:helia|raquel|joana|catarina|maria|francisca|luciana|fernanda|google portugues do brasil)\b|thalita)/i,
+    male: /\b(duarte|joaquim|daniel|antonio|felipe)\b/i,
   },
 };
 

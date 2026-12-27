@@ -45,6 +45,11 @@ export const LOCAL_SPANISH: MockVoice = {
   lang: "es-ES",
   localService: true,
 };
+export const LOCAL_PORTUGUESE: MockVoice = {
+  name: "Microsoft Helia - Portuguese (Portugal)",
+  lang: "pt-PT",
+  localService: true,
+};
 /** The only Spanish voice of a device from America: Spanish pages read with it (S-74, question 6 of the plan). */
 export const LOCAL_MEXICAN: MockVoice = {
   name: "Microsoft Sabina - Spanish (Mexico)",
@@ -58,6 +63,7 @@ export const PAGE_VOICE: Record<LanguageId, MockVoice> = {
   en: LOCAL_BRITISH,
   de: LOCAL_GERMAN,
   es: LOCAL_SPANISH,
+  pt: LOCAL_PORTUGUESE,
 };
 
 /** The speaker's accessible name on a Polish page; on another one it is `t(language, "play.readInstruction")`. */

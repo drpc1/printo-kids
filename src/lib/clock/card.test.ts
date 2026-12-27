@@ -206,6 +206,13 @@ void describe("partOfDayKey", () => {
     );
   });
 
+  void test("Portuguese has its own word past midnight, and one word for the evening and the night", () => {
+    assert.deepEqual(
+      [2, 7, 15, 19, 23].map((hour) => t("pt", partOfDayKey(hour))),
+      ["da madrugada", "da manhã", "da tarde", "da noite", "da noite"],
+    );
+  });
+
   // Otherwise a card with "24 h" would have two right answers: the same hands and word for h:mm and (h + 12):mm.
   void test("in every language h and h + 12 have different words wherever a card may show both", () => {
     const hours = CLOCK_HOURS_24.filter((hour) => CLOCK_HOURS_24.includes(hour + 12));

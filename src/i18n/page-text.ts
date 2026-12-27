@@ -4,6 +4,7 @@ import { dePages } from "./messages/de-pages.ts";
 import { enPages } from "./messages/en-pages.ts";
 import { esPages } from "./messages/es-pages.ts";
 import { plPages, type PageMessageKey, type PageMessages } from "./messages/pl-pages.ts";
+import { ptPages } from "./messages/pt-pages.ts";
 
 // One page dictionary per language of the registry: a language without one does not compile.
 export const PAGE_MESSAGES = {
@@ -11,6 +12,7 @@ export const PAGE_MESSAGES = {
   en: enPages,
   de: dePages,
   es: esPages,
+  pt: ptPages,
 } satisfies Record<LanguageId, PageMessages>;
 
 // t() for the page dictionary: a text only `.astro` markup reads on the server (descriptions, "Jak to działa").
