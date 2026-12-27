@@ -159,5 +159,5 @@ Brak danych do migracji. Wycofanie to cofnięcie jednego commitu.
 
 #### Manual
 
-- [ ] 1.8 Katalog, karta, gra i „Jak to działa” po polsku i angielsku działają na iPhonie w Safari, bez migania tekstu
-- [ ] 1.9 Przełącznik języka i powrót przyciskiem Wstecz pokazują właściwy język
+- [x] 1.8 Katalog, karta, gra i „Jak to działa” po polsku i angielsku działają na iPhonie w Safari, bez migania tekstu
+- [x] 1.9 Przełącznik języka i powrót przyciskiem Wstecz pokazują właściwy język
