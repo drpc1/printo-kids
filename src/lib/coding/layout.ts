@@ -45,7 +45,7 @@ export interface CodingSheetLayout {
   /** The grid; `cell` is the side of one cell. */
   grid: CodingRect & { cell: number; cols: number; rows: number };
   /** Centre of the start cell, and the side of the square the character is drawn in. */
-  start: CodingPoint & { characterSize: number; circleRadius: number; textSize: number };
+  start: CodingPoint & { characterSize: number; circleRadius: number };
   /** Centre of the goal cell; Zapisz draws the flag here, whose height is `flagSize`. */
   goal: CodingPoint & { flagSize: number };
   /** Wykonaj only; empty in Zapisz. */
@@ -59,6 +59,19 @@ interface Box {
   y0: number;
   x1: number;
   y1: number;
+}
+
+/**
+ * Font size of `word` in the start circle of a cell of side `cell` whose circle has a line of `circleStroke`: the usual
+ * size, or, for a longer word, the largest at which it stays inside the circle. The room is the chord of the circle,
+ * inside its line, at the top and bottom of the capital letters: `CentredText` centres them on the circle, so each is
+ * `baselineShift` of the font size away from its centre.
+ */
+export function startTextSize(word: string, cell: number, circleStroke: number): number {
+  const sheet = CODING_SHEET;
+  const radius = cell * sheet.startCircleShare - circleStroke / 2;
+  const halfWidth = (word.length * sheet.startLetterWidthRatio) / 2;
+  return Math.min(cell * sheet.startTextShare, radius / Math.hypot(sheet.baselineShift, halfWidth));
 }
 
 /**
@@ -161,7 +174,6 @@ export function layoutCodingSheet(card: CodingCard, instructionBoxHeight: number
       ...centreOf(card.start),
       characterSize: level.cell * sheet.characterShare,
       circleRadius: level.cell * sheet.startCircleShare,
-      textSize: level.cell * sheet.startTextShare,
     },
     goal: { ...centreOf(card.goal), flagSize: level.cell * sheet.flagShare },
     targets,

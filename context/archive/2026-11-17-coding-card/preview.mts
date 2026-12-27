@@ -121,12 +121,12 @@ function render(card: CodingCard, withCharacter: boolean): string {
   if (withCharacter) {
     out.push(
       `<rect x="${f(s.x - s.characterSize / 2)}" y="${f(s.y - s.characterSize / 2)}" width="${f(s.characterSize)}" height="${f(s.characterSize)}" fill="none" stroke="#777" stroke-width="0.3" stroke-dasharray="1.5 1.5"/>`,
-      text(s.x, s.y, s.textSize, "postać"),
+      text(s.x, s.y, g.cell * SHEET.startTextShare, "postać"),
     );
   } else {
     out.push(
       `<circle cx="${f(s.x)}" cy="${f(s.y)}" r="${f(s.circleRadius)}" fill="none" stroke="#000" stroke-width="1"/>`,
-      text(s.x, s.y, s.textSize, "Start", ' font-weight="bold"'),
+      text(s.x, s.y, g.cell * SHEET.startTextShare, "Start", ' font-weight="bold"'),
     );
   }
   if (card.mode === "zapisz") out.push(...flag(layout.goal.x, layout.goal.y, layout.goal.flagSize));

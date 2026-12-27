@@ -486,7 +486,7 @@ Brak danych do migracji: gra niczego nie zapisuje, a ustawienia karty się nie z
 #### Manual
 
 - [x] 2.5 Strona „Zegar” na telefonie: „Rozwiąż na ekranie” stoi w osobnym rzędzie pod Generuj i Drukuj, a karta jest widoczna
-- [ ] 2.6 Widok na telefonie w pionie i w poziomie wygląda jak zatwierdzona makieta
+- [x] 2.6 Widok na telefonie w pionie i w poziomie wygląda jak zatwierdzona makieta
 - [x] 2.7 Na Poziomie 5 minuty da się odczytać z tarczy na telefonie
 - [x] 2.8 Głośnik czyta „Która godzina? Wpisz pod zegarem.” na telefonie
 - [x] 2.9 `/10x-impl-review` fazy 2 jest zapisany w `reviews/`, a trafne uwagi poprawione przed PR — 4e883a8c
@@ -501,8 +501,8 @@ Brak danych do migracji: gra niczego nie zapisuje, a ustawienia karty się nie z
 
 #### Manual
 
-- [ ] 3.4 Dziecko rozwiązało na stagingu kartę na swoim poziomie, a wnioski są w `change.md`
-- [ ] 3.5 Safari na iPhonie i Chrome na Androidzie: gra działa w pionie i w poziomie bez przewijania
+- [x] 3.4 Dziecko rozwiązało na stagingu kartę na swoim poziomie, a wnioski są w `change.md`
+- [x] 3.5 Safari na iPhonie i Chrome na Androidzie: gra działa w pionie i w poziomie bez przewijania
 - [x] 3.6 `/10x-impl-review` fazy 3 jest zapisany w `reviews/`, a trafne uwagi poprawione przed PR — 181e80eb
 
 ### Phase 4: Poprawki po próbie na telefonie
@@ -516,6 +516,6 @@ Brak danych do migracji: gra niczego nie zapisuje, a ustawienia karty się nie z
 
 #### Manual
 
-- [ ] 4.5 Widok na telefonie w poziomie i na komputerze wygląda jak zatwierdzona makieta 2
-- [ ] 4.6 Głośnik przy porze dnia czyta słowo na telefonie
+- [x] 4.5 Widok na telefonie w poziomie i na komputerze wygląda jak zatwierdzona makieta 2
+- [x] 4.6 Głośnik przy porze dnia czyta słowo na telefonie
 - [x] 4.7 `/10x-impl-review` fazy 4 jest zapisany w `reviews/`, a trafne uwagi poprawione przed PR — c7b9cae6

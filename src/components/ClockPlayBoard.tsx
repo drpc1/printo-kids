@@ -3,8 +3,8 @@ import { CentredText, ClockDialFace } from "@/components/ClockDialFace";
 import { useLanguage } from "@/hooks/useLanguage";
 import type { LanguageId } from "@/i18n/languages";
 import { t } from "@/i18n/t";
-import { clockAnswerOf, clockKey, formatClockTime, partOfDay, type ClockCard } from "@/lib/clock/card";
-import { clockLevelById, partOfDayKey } from "@/lib/clock/levels";
+import { clockAnswerOf, clockKey, formatClockTime, partOfDayKey, type ClockCard } from "@/lib/clock/card";
+import { clockLevelById } from "@/lib/clock/levels";
 import { linkedDial, type ClockDot, type ClockPlayState, type ClockSide } from "@/lib/clock/play";
 import { CLOCK_SHEET } from "@/lib/clock/sheet";
 import { nearestLinkedFrom, type LineHitGeometry, type LineHitPoint } from "@/lib/connect-play/line-hit";
@@ -104,7 +104,7 @@ function BoardFaces({ card, language }: { card: ClockCard; language: LanguageId 
             {card.h24 ? (
               <g data-part-of-day>
                 <CentredText x={DIAL_RADIUS} y={cy + DIAL_RADIUS + PART_OF_DAY_TEXT * 0.7} size={PART_OF_DAY_TEXT}>
-                  {t(language, partOfDayKey(partOfDay(time.h)))}
+                  {t(language, partOfDayKey(time.h))}
                 </CentredText>
               </g>
             ) : null}

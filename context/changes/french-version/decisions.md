@@ -16,7 +16,7 @@ node --experimental-strip-types context/changes/french-version/print-fit/measure
 | --- | -------------- | ------------------------------------------------------------------------------------------------ |
 | 1   | Zwrot          | do dziecka „tu”, do rodzica „vous”, na przyciskach bezokolicznik                                 |
 | 2   | Nazwy kart     | tabela „Teksty”; nazwy czyta rodzic, więc nie mają trybu rozkazującego na „tu”                   |
-| 3   | Słowo na start | „Départ”, w parze z „Arrivée”. W kółku Kodowania mieści się dopiero po fazie 2                   |
+| 3   | Słowo na start | „Départ”, w parze z „Arrivée”. W kółku Kodowania ma mniejszą czcionkę                            |
 | 4   | Pory dnia      | „le matin”, „l’après-midi”, „le soir”, „la nuit”; „la nuit” także na nowym kluczu na godziny 0–4 |
 
 Przed wyborem nazw i poleceń warianty oceniło drugie AI. Po jego uwagach zmieniły się dwa polecenia: nonogram („Quelle image apparaît ?” zamiast „Quelle image se cache ?”) i Kodowanie Wykonaj („l’image” zamiast „la case”, bo dziecko zakreśla obrazek). Nie zastępuje to osoby z Francji.
@@ -33,12 +33,14 @@ Przed wyborem nazw i poleceń warianty oceniło drugie AI. Po jego uwagach zmien
 8. **Dziecko** to „l’enfant”. Bez słów z rodzajem dziecka („tout seul” / „toute seule”); zamiast nich „sans aide”.
 9. **Słownictwo**, do potwierdzenia: fiche (karta), quadrillage (kratka do rysowania), case (pole), ligne, colonne, bloc, départ, arrivée, aiguille (wskazówka), écran, fichier, „8 Mo” (8 MB). Na kratkę do rysowania zawsze „quadrillage”, nie „grille”.
 
-## Zależy od fazy 2
+## Zależało od fazy 2
 
-- **Kółko startu**: „Départ” jest dziś za szerokie. Po fazie 2, przy szacunku 0,55 na literę, ma 89–93% dzisiejszej czcionki i mieści się w prawdziwej pogrubionej czcionce z zapasem co najmniej 0,2 mm na kartce (Segoe UI i Arial). Czcionki telefonu sprawdzi wydruk w fazie 4.
-- **Prawdziwa szerokość „Départ”** do testu z fazy 2 jest w raporcie, w wierszu `sheet.label.start`.
-- **Twarda spacja**: łamanie dymka dziś ją gubi. Na miejsce łamania to nie wpływa.
-- **`sheet.zegar.partOfDay.smallHours`**: tego klucza jeszcze nie ma. Słowo zmierzono w miejscu `sheet.zegar.partOfDay.night`, przy godzinach 1–3.
+Faza 2 jest zrobiona: kod ma i kółko startu, i klucz na godziny po północy.
+
+- **Kółko startu**: „Départ” w zwykłym rozmiarze jest za szerokie. `startTextSize` liczy 0,55 na literę i daje mu 89–93% zwykłej czcionki, więc mieści się w prawdziwej pogrubionej czcionce z zapasem co najmniej 0,2 mm na kartce (Segoe UI i Arial). Czcionki telefonu sprawdzi wydruk w fazie 4.
+- **Prawdziwa szerokość „Départ”** (3,24 wielkości czcionki) jest w raporcie, w wierszu `sheet.label.start`, i w teście `src/lib/coding/layout.test.ts`.
+- **Twarda spacja**: łamanie dymka ją zachowuje.
+- **`sheet.zegar.partOfDay.smallHours`**: klucz jest w słownikach. Słowo zmierzono pod nim, przy godzinach 1–3.
 
 ## Do osoby z Francji
 

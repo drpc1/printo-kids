@@ -7,15 +7,17 @@ import { useLanguage } from "@/hooks/useLanguage";
 import type { WalkReplay } from "@/hooks/useWalkReplay";
 import { t } from "@/i18n/t";
 import { codingKey, type Cell, type CodingCard } from "@/lib/coding/card";
+import { startTextSize } from "@/lib/coding/layout";
 import { codingLevelById, type CodingLevel } from "@/lib/coding/levels";
 import { codingAnswer, doneFields, isGivenField, routeTarget, tapRoute, type CodingPlayState } from "@/lib/coding/play";
+import { CODING_BOARD, CODING_SHEET } from "@/lib/coding/sheet";
 import { cn } from "@/lib/utils";
 
 /**
  * Board units (values from the mockup, `context/changes/coding-on-screen/mockup.mts`): a grid cell of `CELL` from
  * (0, 0).
  */
-const CELL = 10;
+const CELL = CODING_BOARD.cell;
 const GRID_STROKE = 0.22;
 const FRAME_STROKE = 0.5;
 const FLAG_SHARE = 0.66;
@@ -24,9 +26,6 @@ const FLAG_OUTLINE_STROKE = 0.25;
 const PICTURE_SHARE = 0.32;
 const PICTURE_STROKE = 0.9;
 const CHARACTER_SHARE = 0.88;
-const START_CIRCLE_SHARE = 0.36;
-const START_CIRCLE_STROKE = 0.5;
-const START_TEXT_SIZE = 2.2;
 /** The child's route (Wykonaj): a thick, see-through line through the centres of its cells. */
 const ROUTE_WIDTH = 2.4;
 const ROUTE_OPACITY = 0.6;
@@ -311,6 +310,7 @@ export function CodingPlayBoard({
     },
   });
   const language = useLanguage();
+  const startWord = t(language, "sheet.label.start");
   const attach = useCallback(
     (node: SVGSVGElement | null) => {
       svgRef.current = node;
@@ -397,12 +397,12 @@ export function CodingPlayBoard({
         <StartMarker
           x={walkerCentre.x}
           y={walkerCentre.y}
-          label={t(language, "sheet.label.start")}
+          label={startWord}
           characterSrc={characterSrc}
           characterSize={CELL * CHARACTER_SHARE}
-          circleRadius={CELL * START_CIRCLE_SHARE}
-          textSize={START_TEXT_SIZE}
-          circleStroke={START_CIRCLE_STROKE}
+          circleRadius={CELL * CODING_SHEET.startCircleShare}
+          textSize={startTextSize(startWord, CELL, CODING_BOARD.startCircleStroke)}
+          circleStroke={CODING_BOARD.startCircleStroke}
         />
       </g>
       {follows && state.wrongFrom !== null ? (

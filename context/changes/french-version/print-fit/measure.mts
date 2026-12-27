@@ -5,8 +5,8 @@
 // into the dictionary of this process only, as one more language, and the app's own functions do the measuring. The
 // checks are those of the unit tests that will read these texts once the language is in the registry. Then a browser
 // measures the drawn letters. Writes report.md and index.html next to this file; a recommended text that does not fit
-// ends the run with exit code 1, after the report is written. Two places depend on later code: the word in the start
-// circle is measured in the font size phase 2 of the plan will give it, and the hours 1–3 have no key yet.
+// ends the run with exit code 1, after the report is written. “Phase 2” marks the two texts that
+// needed the code of phase 2: the word in the start circle (`startTextSize`) and the word of the hours 1–3.
 import { readFileSync, writeFileSync } from "node:fs";
 import { chromium } from "@playwright/test";
 import { format, resolveConfig } from "prettier";
@@ -14,8 +14,8 @@ import type { LanguageId } from "../../../../src/i18n/languages.ts";
 import { MESSAGES, t, type PlainMessageKey } from "../../../../src/i18n/t.ts";
 import { CARD_KINDS } from "../../../../src/lib/cards.ts";
 import { layoutClockSheet } from "../../../../src/lib/clock/layout.ts";
-import { CLOCK_MODES, clockModeById, partOfDayKey, type PartOfDay } from "../../../../src/lib/clock/levels.ts";
-import { partOfDay } from "../../../../src/lib/clock/card.ts";
+import { CLOCK_MODES, clockModeById, type PartOfDay } from "../../../../src/lib/clock/levels.ts";
+import { partOfDayKey } from "../../../../src/lib/clock/card.ts";
 import { CLOCK_SHEET } from "../../../../src/lib/clock/sheet.ts";
 import {
   CODING_LEVELS,
@@ -23,6 +23,7 @@ import {
   codingModeById,
   codingScreenInstructionKey,
 } from "../../../../src/lib/coding/levels.ts";
+import { startTextSize } from "../../../../src/lib/coding/layout.ts";
 import { CODING_SHEET } from "../../../../src/lib/coding/sheet.ts";
 import { MATH_CROSSWORD_SHEET } from "../../../../src/lib/math-crossword/sheet.ts";
 import { LEVELS as MAZE_LEVELS } from "../../../../src/lib/maze/levels.ts";
@@ -60,8 +61,7 @@ const MAZE_LABEL_SIZE = 7;
 const START_CIRCLE_STROKE = 1;
 /** The game board has its own units: a cell of 10 and this line width (CodingPlayBoard.tsx). */
 const BOARD = { name: "na ekranie", cell: 10, stroke: 0.5 };
-/** Phase 2 counts this width of a bold letter in the circle, and lets the word shrink to this share of today's size. */
-const CIRCLE_LETTER_RATIO = 0.55;
+/** Phase 2 lets the word in the circle shrink to this share of the usual size (layout.test.ts). */
 const MIN_CIRCLE_SHARE = 0.85;
 /** Catalog on a 360 px phone: two columns, 16 px gap and side margins. */
 const TITLE_COLUMN = 148;
@@ -93,10 +93,8 @@ function withText<T>(key: string, text: string, use: () => T): T {
 const wantedKeys = [
   ...Object.keys(MESSAGES.pl).filter((key) => /^(sheet|speech|skill)\./.test(key)),
   ...CARD_KINDS.map((kind) => kind.titleKey),
-  // Phase 2 adds this key to the dictionaries; the set keeps it single afterwards.
-  SMALL_HOURS_KEY,
 ];
-const missing = [...new Set(wantedKeys)].filter((key) => !(key in TEXTS));
+const missing = wantedKeys.filter((key) => !(key in TEXTS));
 const unknown = Object.keys(TEXTS).filter((key) => !(wantedKeys as string[]).includes(key));
 if (missing.length > 0 || unknown.length > 0) {
   throw new Error(`Keys without a text: ${missing.join(", ")}; texts without a key: ${unknown.join(", ")}`);
@@ -273,7 +271,7 @@ function measureLabel(end: "start" | "finish", key: string, text: string): Measu
 
 interface Circle {
   name: string;
-  /** Radius inside the line of the circle, today's font size and the size phase 2 of the plan will give `text`. */
+  /** Radius inside the line of the circle, the usual font size and the size the card gives `text`. */
   radius: number;
   today: number;
   size: number;
@@ -288,8 +286,7 @@ function circlesOf(text: string): Circle[] {
   return places.map(({ name, cell, stroke }) => {
     const radius = cell * CODING_SHEET.startCircleShare - stroke / 2;
     const today = cell * CODING_SHEET.startTextShare;
-    const halfWidth = (text.length * CIRCLE_LETTER_RATIO) / 2;
-    return { name, radius, today, size: Math.min(today, radius / Math.hypot(CODING_SHEET.baselineShift, halfWidth)) };
+    return { name, radius, today, size: startTextSize(text, cell, stroke) };
   });
 }
 
@@ -301,7 +298,7 @@ function measureCircle(text: string): Measured {
   const percent = Math.round(share(worst) * 100);
   return {
     place: "Kodowanie, w kółku (dzisiejsza czcionka)",
-    room: chord - text.length * CIRCLE_LETTER_RATIO * worst.today,
+    room: chord - text.length * CODING_SHEET.startLetterWidthRatio * worst.today,
     limit: chord,
     spare: null,
     worst: `${worst.name}; po fazie 2 czcionka ${percent}% dzisiejszej`,
@@ -316,8 +313,12 @@ const CLOCK_HOURS = [8, 14, 19, 23, 10, 16];
 const SMALL_HOURS = [1, 2, 3, 1, 2, 3];
 
 /** A word under a dial: to the margins and, on Połącz, to the dots. `layoutClockSheet` throws over a margin. */
-function measurePartOfDay(part: PartOfDay, text: string, hours: readonly number[] = CLOCK_HOURS): Measured[] {
-  return withText(partOfDayKey(part), text, () =>
+function measurePartOfDay(
+  part: PartOfDay | "smallHours",
+  text: string,
+  hours: readonly number[] = CLOCK_HOURS,
+): Measured[] {
+  return withText(`sheet.zegar.partOfDay.${part}`, text, () =>
     CLOCK_MODES.map((mode) => {
       const found = [SPEECH_BAND.characterSize, CLOCK_SHEET.plainInstructionSize].flatMap((height) => {
         const times = hours.slice(0, mode.dials).map((h) => ({ h, m: 30 }));
@@ -328,7 +329,8 @@ function measurePartOfDay(part: PartOfDay, text: string, hours: readonly number[
           DRAFT,
         );
         return layout.dials.flatMap((dial) => {
-          if (dial.partOfDay === null || partOfDay(times[dial.time].h) !== part) return [];
+          if (dial.partOfDay === null || partOfDayKey(times[dial.time].h) !== `sheet.zegar.partOfDay.${part}`)
+            return [];
           const half = estimatedTextWidth(dial.partOfDay.text, CLOCK_SHEET.partOfDaySize) / 2;
           const { x } = dial.partOfDay;
           const rooms = [x - half - INSET, PAGE_WIDTH - INSET - x - half];
@@ -392,7 +394,7 @@ function measure(key: string, text: string): Measured[] {
     return [tightest("ramka pod planszą", text, [{ worst: "każda plansza z kształtami", room }])];
   }
   if (key === SMALL_HOURS_KEY) {
-    return measurePartOfDay("night", text, SMALL_HOURS).map((one) => ({ ...one, needsPhase2: true }));
+    return measurePartOfDay("smallHours", text, SMALL_HOURS);
   }
   const part = /^sheet\.zegar\.partOfDay\.(\w+)$/.exec(key)?.[1];
   if (part !== undefined) return measurePartOfDay(part as PartOfDay, text);
@@ -599,7 +601,7 @@ const report = `# Teksty drukowane i czytane ${LANGUAGE.polishName}: pomiar (S-7
 
 Plik tworzy \`measure.mts\` z tekstów w \`texts.mts\`. Nie poprawiaj go ręcznie. Podgląd z wariantami: [index.html](index.html), decyzje: [decisions.md](../decisions.md).
 
-Kluczy: ${count(/^sheet\./)} \`sheet.*\`, ${count(/^speech\./)} \`speech.*\`, ${count(/^card\./)} nazw kart i ${count(/^skill\./)} umiejętności. Liczba \`sheet.*\` obejmuje jeden klucz, który doda faza 2 (\`${SMALL_HOURS_KEY}\`). Tekstów z wariantami: ${candidates.length}. Tekstów wybranych i rekomendowanych, które się nie mieszczą: ${failedAccepted.length}. Pozostałych wariantów, które się nie mieszczą: ${failures.length - failedAccepted.length}.
+Kluczy: ${count(/^sheet\./)} \`sheet.*\`, ${count(/^speech\./)} \`speech.*\`, ${count(/^card\./)} nazw kart i ${count(/^skill\./)} umiejętności. Liczba \`sheet.*\` obejmuje jeden klucz, który dodała faza 2 (\`${SMALL_HOURS_KEY}\`). Tekstów z wariantami: ${candidates.length}. Tekstów wybranych i rekomendowanych, które się nie mieszczą: ${failedAccepted.length}. Pozostałych wariantów, które się nie mieszczą: ${failures.length - failedAccepted.length}.
 
 - Litera \`a\` to tekst wybrany albo rekomendowany, \`b\` i \`c\` to pozostałe warianty.
 - Twarda spacja przed \`? : ;\` liczy się jak litera.

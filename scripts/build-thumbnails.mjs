@@ -62,7 +62,7 @@ import { drawDial, layoutClockSheet } from "../src/lib/clock/layout.ts";
 import { clockLevelById, clockModeById } from "../src/lib/clock/levels.ts";
 import { CLOCK_SHEET } from "../src/lib/clock/sheet.ts";
 import { generateCodingCard } from "../src/lib/coding/generate.ts";
-import { layoutCodingSheet } from "../src/lib/coding/layout.ts";
+import { layoutCodingSheet, startTextSize } from "../src/lib/coding/layout.ts";
 import {
   clockPlainInstruction,
   codingPlainInstruction,
@@ -1060,11 +1060,11 @@ function buildThumbnails(language) {
   }
   codingLines.push(
     `<rect x="${num(codingGrid.x)}" y="${num(codingGrid.y)}" width="${num(codingGrid.width)}" height="${num(codingGrid.height)}" fill="none" stroke="#000" stroke-width="${CODING.frameStroke}"/>`,
-    `<circle cx="${num(codingLayout.start.x)}" cy="${num(codingLayout.start.y)}" r="${num(codingLayout.start.circleRadius)}" fill="#fff" stroke="#000" stroke-width="1"/>`,
+    `<circle cx="${num(codingLayout.start.x)}" cy="${num(codingLayout.start.y)}" r="${num(codingLayout.start.circleRadius)}" fill="#fff" stroke="#000" stroke-width="${CODING.startCircleStroke}"/>`,
     codingText(
       codingLayout.start.x,
       codingLayout.start.y,
-      codingLayout.start.textSize,
+      startTextSize(t(language, "sheet.label.start"), codingGrid.cell, CODING.startCircleStroke),
       t(language, "sheet.label.start"),
       ' font-weight="bold"',
     ),

@@ -10,11 +10,11 @@ import {
   formatClockTime,
   hourAngle,
   minuteAngle,
-  partOfDay,
+  partOfDayKey,
   type ClockCard,
   type ClockTime,
 } from "@/lib/clock/card";
-import { clockLevelById, partOfDayKey } from "@/lib/clock/levels";
+import { clockLevelById } from "@/lib/clock/levels";
 import { canTurn, type ClockReadEntry, type ClockReadPart, type ClockReadPlayState } from "@/lib/clock/read-play";
 import { cn } from "@/lib/utils";
 
@@ -307,7 +307,7 @@ export function ClockReadPlayBoard({
           "play-wide:col-start-2 play-wide:row-start-2 play-wide:justify-self-start flex flex-none flex-col items-center",
         )}
       >
-        {card.h24 ? <PartOfDayWord word={t(language, partOfDayKey(partOfDay(time.h)))} /> : null}
+        {card.h24 ? <PartOfDayWord word={t(language, partOfDayKey(time.h))} /> : null}
         <div
           key={state.dial}
           data-answer-fields=""
