@@ -37,21 +37,5 @@ export const pages = {
   "card.zegar.description":
     "Je nach Modus liest das Kind die Uhrzeit von einem Zifferblatt mit Zeigern ab und schreibt sie unter die Uhr, zeichnet die Zeiger zu der Uhrzeit ein, die unter einem leeren Zifferblatt steht, oder verbindet ein Zifferblatt mit einer Digitaluhr. Auf dem Blatt sind Zifferblätter mit den Zahlen 1–12: sechs beim Ablesen und Einzeichnen, fünf beim Verbinden. Mit der Stufe ändern sich die Minuten, von vollen Stunden bis zu jeder Minute, und mit „24 h“ steht unter dem Zifferblatt die Tageszeit. In den Modi „Ablesen“ und „Verbinden“ kannst du auf „Am Bildschirm lösen“ tippen und dem Kind ein Handy, ein Tablet oder einen Computer geben. Beim Ablesen gibt das Kind Stunde und Minuten mit der Zifferntastatur ein; beim Verbinden tippt es auf ein Zifferblatt und danach auf die passende Digitaluhr, und dazwischen erscheint eine Linie. Es prüft das Arbeitsblatt mit der Taste ✓, und wenn alles stimmt, wird es von der Figur gelobt.",
 
-  "page.cienie.description": "Erstelle das Arbeitsblatt „Schatten“ und drucke es auf A4 aus.",
-  "page.dyktando.description": "Erstelle ein Zeichendiktat und drucke es auf A4 aus.",
-  "page.kodowanie.description":
-    "Erstelle ein Arbeitsblatt zum Programmieren von Wegen mit Pfeilen und drucke es auf A4 aus.",
-  "page.krzyzowka.description": "Erstelle ein Rechenrätsel und drucke es auf A4 aus.",
-  "page.pieniadze.description": "Erstelle das Arbeitsblatt „Geld vergleichen“ und drucke es auf A4 aus.",
-  "page.niepasuje.description": "Erstelle das Arbeitsblatt „Was passt nicht“ und drucke es auf A4 aus.",
-  "page.labirynt.description": "Erstelle ein Labyrinth und drucke es auf A4 aus.",
-  "page.liczby.description": "Erstelle ein Zahlenlabyrinth und drucke es auf A4 aus.",
-  "page.nonogram.description": "Erstelle ein Nonogramm und drucke es auf A4 aus.",
-  "page.odnajmniejszego.description": "Erstelle das Arbeitsblatt „Der Größe nach ordnen“ und drucke es auf A4 aus.",
-  "page.sekwencje.description": "Erstelle das Arbeitsblatt „Muster fortsetzen“ und drucke es auf A4 aus.",
-  "page.kopiuj.description": "Erstelle das Arbeitsblatt „Bild abzeichnen“ und drucke es auf A4 aus.",
-  "page.sudoku.description": "Erstelle ein Sudoku und drucke es auf A4 aus.",
-  "page.symetria.description": "Erstelle ein Arbeitsblatt zur Symmetrie und drucke es auf A4 aus.",
-  "page.szlaczki.description": "Erstelle ein Arbeitsblatt mit Schwungübungen und drucke es auf A4 aus.",
-  "page.zegar.description": "Erstelle ein Arbeitsblatt mit Uhren und drucke es auf A4 aus.",
+  "page.cardDescription": "Erstelle das Arbeitsblatt „{title}“ und drucke es auf A4 aus.",
 } satisfies Translation<typeof source>;

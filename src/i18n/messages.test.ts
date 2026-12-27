@@ -209,10 +209,22 @@ void describe("a plural text of the app", () => {
 
 void describe("pageText", () => {
   void test("returns the text of a page key in the given language, with its parameters", () => {
-    assert.equal(pageText("pl", "page.labirynt.description"), "Wygeneruj labirynt i wydrukuj go na kartce A4.");
-    assert.equal(pageText("en", "page.labirynt.description"), "Generate a maze and print it on A4 paper.");
-    assert.equal(pageText("de", "page.labirynt.description"), "Erstelle ein Labyrinth und drucke es auf A4 aus.");
-    assert.equal(pageText("es", "page.labirynt.description"), "Genera un laberinto e imprímelo en A4.");
+    assert.equal(
+      pageText("pl", "page.cardDescription", { title: "Dyktando graficzne" }),
+      "Wygeneruj kartę „Dyktando graficzne” i wydrukuj ją na kartce A4.",
+    );
+    assert.equal(
+      pageText("en", "page.cardDescription", { title: "Graphic dictation" }),
+      "Generate the ‘Graphic dictation’ card and print it on A4 paper.",
+    );
+    assert.equal(
+      pageText("de", "page.cardDescription", { title: "Zeichendiktat" }),
+      "Erstelle das Arbeitsblatt „Zeichendiktat“ und drucke es auf A4 aus.",
+    );
+    assert.equal(
+      pageText("es", "page.cardDescription", { title: "Dictado gráfico" }),
+      "Genera la ficha «Dictado gráfico» e imprímela en A4.",
+    );
     assert.equal(pageText("en", "howItWorks.openCard", { title: "Maze" }), "Open Maze");
   });
 });

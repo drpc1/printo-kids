@@ -162,7 +162,7 @@ Rejestracja karty, `/count`, arkusz, miniatury, teksty i testy przeglądarkowe.
 | Polecenie wpisz   | Count the pictures. Write how many there are.          | Zähle die Bilder. Schreibe die Anzahl auf.          | Cuenta los dibujos. Escribe cuántos hay.              |
 | Wymieszane        | Count the matching pictures. Write how many there are. | Zähle die gleichen Bilder. Schreibe die Anzahl auf. | Cuenta los dibujos iguales. Escribe cuántos hay.      |
 
-Opis karty (`card.policz.description`, US-05) mówi, co dziecko robi, co jest na kartce i co zmieniają poziom, „Odpowiedź” i kolory; `page.policz.description` jak przy innych kartach. Angielski jest na produkcji, więc użytkowniczka czyta teksty en przed PR.
+Opis karty (`card.policz.description`, US-05) mówi, co dziecko robi, co jest na kartce i co zmieniają poziom, „Odpowiedź” i kolory; zdanie pod nagłówkiem strony jest wspólne dla wszystkich kart (`page.cardDescription` z tytułem karty), więc nie ma własnego klucza. Angielski jest na produkcji, więc użytkowniczka czyta teksty en przed PR.
 
 #### 5. Miniatura i testy
 

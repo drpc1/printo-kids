@@ -29,7 +29,7 @@ export const cardPage = {
   "bar.choiceLabel": "{label}:",
   "bar.level": "Stufe",
   "bar.chooseLevel": "Stufe wählen",
-  "bar.nonogramLevel": "Stufe für das Nonogramm",
+  "bar.nonogramLevel": "Stufe für „Nonogramm“",
   "bar.copyDrawingLevel": "Stufe für „Bild abzeichnen“",
   "bar.category": "Kategorie",
   "bar.chooseCategory": "Kategorie wählen",

@@ -3,12 +3,12 @@
 
 const BASE_URL = process.env.BASE_URL ?? "http://localhost:4321";
 const CATALOG_SENTENCE = "Wybierz rodzaj karty i wydrukuj ją na kartce A4.";
-const HOME_SENTENCE = "Wygeneruj labirynt i wydrukuj go na kartce A4.";
-const SYMMETRY_SENTENCE = "Wygeneruj kartę symetrii i wydrukuj ją na kartce A4.";
-const SEQUENCE_SENTENCE = "Wygeneruj kartę sekwencji i wydrukuj ją na kartce A4.";
-const SUDOKU_SENTENCE = "Wygeneruj kartę sudoku i wydrukuj ją na kartce A4.";
-const NONOGRAM_SENTENCE = "Wygeneruj nonogram i wydrukuj go na kartce A4.";
-const DICTATION_SENTENCE = "Wygeneruj kartę dyktanda graficznego i wydrukuj ją na kartce A4.";
+const HOME_SENTENCE = "Wygeneruj kartę „Labirynt” i wydrukuj ją na kartce A4.";
+const SYMMETRY_SENTENCE = "Wygeneruj kartę „Symetria” i wydrukuj ją na kartce A4.";
+const SEQUENCE_SENTENCE = "Wygeneruj kartę „Sekwencje” i wydrukuj ją na kartce A4.";
+const SUDOKU_SENTENCE = "Wygeneruj kartę „Sudoku” i wydrukuj ją na kartce A4.";
+const NONOGRAM_SENTENCE = "Wygeneruj kartę „Nonogram” i wydrukuj ją na kartce A4.";
+const DICTATION_SENTENCE = "Wygeneruj kartę „Dyktando graficzne” i wydrukuj ją na kartce A4.";
 
 // Every language apart from Polish: the sentence of its catalog and a part of the sentence under the heading of every
 // card page. A new language adds a line here.
@@ -20,8 +20,7 @@ const TRANSLATIONS = [
     catalog: "Wähle ein Arbeitsblatt und drucke es auf A4 aus.",
     card: "und drucke es auf A4 aus.",
   },
-  // The end of the sentence is common to both genders: "imprímela en A4." and "imprímelo en A4."
-  { id: "es", lang: "es-ES", catalog: "Elige un tipo de ficha e imprímela en A4.", card: " en A4." },
+  { id: "es", lang: "es-ES", catalog: "Elige un tipo de ficha e imprímela en A4.", card: "e imprímela en A4." },
 ];
 
 async function request(path) {
