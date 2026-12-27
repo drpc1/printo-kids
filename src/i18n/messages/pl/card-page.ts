@@ -52,4 +52,7 @@ export const cardPage = {
   "bar.thisCardOnly": "Tylko na tę kartę",
   "bar.setFavorite": "Ustaw jako ulubioną {name}",
   "bar.saveProfileFailed": "Nie udało się zapisać profilu",
+
+  "bar.answer": "Odpowiedź",
+  "bar.chooseAnswer": "Wybierz odpowiedź",
 } as const satisfies Dictionary;

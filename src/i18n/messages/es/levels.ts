@@ -149,4 +149,15 @@ export const levels = {
   "category.zima": "Invierno",
   "category.wiosna": "Primavera",
   "category.lato": "Verano",
+
+  "levels.policz.poziom1": "hasta 5, una clase en cada fila",
+  "levels.policz.poziom2": "hasta 10, una clase en cada fila",
+  "levels.policz.poziom3": "hasta 10, cuatro clases mezcladas",
+  "levels.policz.poziom4": "hasta 20, tres clases mezcladas",
+  "answer.policz.kropki.name": "Dibujar puntos",
+  "answer.policz.kropki.description": "se dibuja el mismo número de puntos",
+  "answer.policz.zakresl.name": "Rodear el número",
+  "answer.policz.zakresl.description": "se elige uno de tres números",
+  "answer.policz.wpisz.name": "Escribir el número",
+  "answer.policz.wpisz.description": "se escribe el número",
 } satisfies Translation<typeof source>;

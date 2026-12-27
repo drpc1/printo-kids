@@ -50,4 +50,10 @@ export const sheet = {
   "sheet.kodowanie.zapisz.instruction": "Zapisz strzałkami najkrótszą drogę do mety. Jedna strzałka to jeden krok.",
   "sheet.kodowanie.zapisz.instructionGrouped": "Zapisz najkrótszą drogę do mety. Liczba kratek i strzałka.",
   "sheet.kodowanie.wykonaj.instruction": "Idź za strzałkami. Zakreśl, dokąd dojdziesz.",
+
+  // Policz: by the answer mode on levels 1-2; the last one on levels 3-4.
+  "sheet.policz.kropki.instruction": "Policz obrazki. Narysuj tyle samo kropek.",
+  "sheet.policz.zakresl.instruction": "Policz obrazki. Zakreśl, ile ich jest.",
+  "sheet.policz.wpisz.instruction": "Policz obrazki. Wpisz, ile ich jest.",
+  "sheet.policz.wymieszane.instruction": "Policz takie same obrazki. Wpisz, ile ich jest.",
 } as const satisfies Dictionary;
