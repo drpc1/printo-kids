@@ -280,9 +280,9 @@ Brak: `cards.policz` w zapisanych profilach dostaje wartości domyślne przez `p
 
 #### Manual
 
-- [ ] 2.5 Użytkowniczka sprawdza cztery poziomy, trzy „Odpowiedzi”, kolory i podgląd wydruku (jedna strona A4), z postacią i z „Brak”
-- [ ] 2.6 Miniatura, plakietka, podsumowanie w oknie profilu i opis w „Jak to działa” są poprawne
-- [ ] 2.7 Teksty angielskie zaakceptowane; de i es sprawdzone wzrokowo na karcie (układ, łamanie)
+- [x] 2.5 Użytkowniczka sprawdza cztery poziomy, trzy „Odpowiedzi”, kolory i podgląd wydruku (jedna strona A4), z postacią i z „Brak” — 768fa603
+- [x] 2.6 Miniatura, plakietka, podsumowanie w oknie profilu i opis w „Jak to działa” są poprawne — 768fa603
+- [x] 2.7 Teksty angielskie zaakceptowane; de i es sprawdzone wzrokowo na karcie (układ, łamanie) — 768fa603
 - [x] 2.8 `/10x-impl-review` przed PR fazy — 768fa603
 
 ### Phase 3: Wydruk próbny
