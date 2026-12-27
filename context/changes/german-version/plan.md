@@ -601,8 +601,8 @@ Każda wyspa ładuje dziś słowniki wszystkich języków. Trzeci słownik doło
 
 #### Manual
 
-- [ ] 4.4 16 kart po niemiecku w Chrome: jedna strona A4, margines 10 mm, tekst w dymku i w linii
-- [ ] 4.5 Trzy najciaśniejsze karty w Safari, Chrome iOS i Brave iOS
+- [x] 4.4 16 kart po niemiecku w Chrome: jedna strona A4, margines 10 mm, tekst w dymku i w linii — efb65467
+- [x] 4.5 Trzy najciaśniejsze karty w Safari, Chrome iOS i Brave iOS — efb65467
 - [ ] 4.6 Głośnik na iPhonie i Androidzie czyta po niemiecku, drugie stuknięcie przerywa
 
 ### Phase 5: Przegląd osoby znającej niemiecki
