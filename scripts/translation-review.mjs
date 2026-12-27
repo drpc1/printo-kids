@@ -2,6 +2,8 @@
 // one, with where it shows (screen, print, speaker) and the page to look for it on. For a language other than English
 // the English text stands between them, because the reviewer may not know Polish.
 // Run: node --experimental-strip-types scripts/translation-review.mjs [--language=en] [--out=path/to/sheet.md]
+//   [--rows=path/to/rows.json]
+// --rows also writes the same rows as data, for a spreadsheet the reviewer can fill in.
 // Without --out the sheet goes to the change folder of the language (REVIEWS), if it is still in context/changes.
 // Corrections go into src/i18n/messages/<language>/*.ts and the sheet is built again; do not edit the output by hand.
 import { existsSync, writeFileSync } from "node:fs";
@@ -23,15 +25,18 @@ import { codingModeById } from "../src/lib/coding/levels.ts";
 import { MATH_CROSSWORD_SHEET } from "../src/lib/math-crossword/sheet.ts";
 import { SEQUENCE_SHEET } from "../src/lib/sequence/sheet.ts";
 import { SHADOWS_SHEET } from "../src/lib/shadows/sheet.ts";
+import { layoutPlainInstruction } from "../src/lib/sheet/plain-instruction.ts";
+import { layoutSpeechBand } from "../src/lib/sheet/speech.ts";
 import { SUDOKU_SHEET } from "../src/lib/sudoku/sheet.ts";
 
 // The change that translates a language: its folder in context/changes and what the title of the sheet names.
 const REVIEWS = {
   en: { change: "english-version", issue: "S-72, GitHub 700" },
+  de: { change: "german-version", issue: "S-73, GitHub 701" },
 };
 
 const { values: options } = parseArgs({
-  options: { language: { type: "string", default: "en" }, out: { type: "string" } },
+  options: { language: { type: "string", default: "en" }, out: { type: "string" }, rows: { type: "string" } },
 });
 const LANGUAGE = options.language;
 const ENTRY = LANGUAGES.find((entry) => entry.id === LANGUAGE);
@@ -199,6 +204,46 @@ function shownIn(key) {
   return places.join(", ");
 }
 
+/** The smallest font of a printed instruction in mm (src/lib/sheet/plain-instruction.ts, speech.test.ts). */
+const MIN_SIZE = 5.5;
+const PAGE = { pageWidth: 210, inset: 10 };
+
+/** Whether `text` is printed whole: between the margins, and beside the widest drawing (an own picture). */
+function isPrintable(text) {
+  try {
+    layoutPlainInstruction({ ...PAGE, text, size: MIN_SIZE });
+  } catch {
+    return false;
+  }
+  const band = layoutSpeechBand({ ...PAGE, top: PAGE.inset, text, contentLeft: 0, contentRight: 0 });
+  return band.text.lines.length <= 2 && band.text.lines.every((line) => line.size >= MIN_SIZE);
+}
+
+/** The longest sentence, in letters, that still prints when `textOf` puts it into an instruction. */
+function longestSentence(textOf) {
+  let letters = 10;
+  while (isPrintable(textOf("abcd ".repeat(40).slice(0, letters).replace(/ $/, "e")))) letters += 1;
+  return letters - 1;
+}
+const ONE_SENTENCE = longestSentence((sentence) => `${sentence}.`) + 1;
+const TWO_SENTENCES = longestSentence((sentence) => `Abc. ${sentence}.`) + 1;
+
+// Printed captions have a place of their own on the card, so their limit is a number of letters.
+const CAPTION_LIMITS = { "sheet.label.": 6, "sheet.sudoku.use": 5, "sheet.zegar.partOfDay.": 13 };
+
+/** How long the printed text of `key` may be: letters of a caption, or of a sentence when it is alone and with another. */
+function limitOf(key) {
+  if (!key.startsWith("sheet.")) return null;
+  const caption = Object.entries(CAPTION_LIMITS).find(([start]) => key.startsWith(start));
+  return caption ? { caption: caption[1] } : { one: ONE_SENTENCE, two: TWO_SENTENCES };
+}
+
+function limitText(key) {
+  const limit = limitOf(key);
+  if (limit.caption !== undefined) return `do ${limit.caption} znaków`;
+  return `1 zdanie do ${limit.one} znaków albo 2 zdania do ${limit.two}`;
+}
+
 function cell(message) {
   const text =
     typeof message === "string"
@@ -210,16 +255,16 @@ function cell(message) {
 }
 
 /** The rows of `keys` with the text of every column; `messages` is the dictionary of each language. */
-function table(keys, messages) {
+function table(keys, messages, limits = false) {
   const heads = COLUMNS.map((id) => capitalized(polishName(id)));
   return [
     "<!-- prettier-ignore-start -->",
     "",
-    `| Klucz | ${heads.join(" | ")} | Gdzie widać | Strona |`,
-    `| --- | ${heads.map(() => "---").join(" | ")} | --- | --- |`,
+    `| Klucz | ${heads.join(" | ")} | Gdzie widać | Strona |${limits ? " Limit |" : ""}`,
+    `| --- | ${heads.map(() => "---").join(" | ")} | --- | --- |${limits ? " --- |" : ""}`,
     ...keys.map((key) => {
       const texts = COLUMNS.map((id) => cell(messages[id][key]));
-      return `| \`${key}\` | ${texts.join(" | ")} | ${shownIn(key)} | ${pageOf(key)} |`;
+      return `| \`${key}\` | ${texts.join(" | ")} | ${shownIn(key)} | ${pageOf(key)} |${limits ? ` ${limitText(key)} |` : ""}`;
     }),
     "",
     "<!-- prettier-ignore-end -->",
@@ -254,7 +299,7 @@ const { sheet: _printed, ...APP_AREAS } = PL_MODULES;
 
 const sections = [
   `## Zdania, które czyta głośnik (${spoken.length})\n\n${table(spoken, MESSAGES)}`,
-  `## Teksty drukowane na kartce (${printed.length})\n\nZdania z „głośnik” w kolumnie „Gdzie widać” są też w tabeli wyżej.\n\n${table(printed, MESSAGES)}`,
+  `## Teksty drukowane na kartce (${printed.length})\n\nZdania z „głośnik” w kolumnie „Gdzie widać” są też w tabeli wyżej. Limit liczy się dla najwęższego dymka i najszerszej czcionki.\n\n${table(printed, MESSAGES, true)}`,
   ...[
     [APP_AREAS, MESSAGES],
     [PL_PAGE_MODULES, PAGE_MESSAGES],
@@ -302,3 +347,29 @@ ${EXCEPTIONS.map(([where, what]) => `| ${where} | ${what} |`).join("\n")}
 const config = await resolveConfig(OUTPUT);
 writeFileSync(OUTPUT, await format(markdown, { ...config, parser: "markdown" }));
 console.log(`Wrote ${OUTPUT} (${total} texts)`);
+
+if (options.rows !== undefined) {
+  const row = (area, messages) => (key) => ({
+    key,
+    area,
+    texts: Object.fromEntries(COLUMNS.map((id) => [id, messages[id][key]])),
+    shownIn: shownIn(key),
+    page: pageOf(key),
+    limit: limitOf(key),
+  });
+  const rows = [
+    ...appKeys.filter((key) => key.startsWith("speech.")).map(row("speech", MESSAGES)),
+    ...printed.map(row("sheet", MESSAGES)),
+    ...[
+      [APP_AREAS, MESSAGES],
+      [PL_PAGE_MODULES, PAGE_MESSAGES],
+    ].flatMap(([modules, messages]) =>
+      Object.entries(modules).flatMap(([area, module]) =>
+        Object.keys(module).filter(isScreen).map(row(area, messages)),
+      ),
+    ),
+  ];
+  if (rows.length !== total) throw new Error(`The rows have ${rows.length} of ${total} texts`);
+  writeFileSync(resolve(options.rows), JSON.stringify(rows, null, 2));
+  console.log(`Wrote ${resolve(options.rows)}`);
+}
