@@ -73,7 +73,9 @@ Użytkowniczka wybrała regułę z dymka także bez postaci: najpierw każde zda
 - po angielsku: krzyżówka, nonogram i „Od najmniejszego” w dwóch liniach, pierwsza linia Kodowania (Poziomy 1–3) 6,5 zamiast 7 mm;
 - po niemiecku: krzyżówka, nonogram i „Od najmniejszego” w dwóch liniach; mniejsza czcionka w labiryncie liczbowym (Poziomy 5 i 6: 6 i 5,8 mm), w szlaczkach (Poziom 3: 6,5 mm) i w drugim zdaniu sudoku (6,2 mm).
 
-**Na papierze**: czeka na użytkowniczkę (kroki 4.4 i 4.5). Trzy najciaśniejsze karty: Sudoku 9×9, Nonogramm „schwer” (trudny), Zahlenlabyrinth „Stufe 6” (Labirynt liczbowy, Poziom 6).
+**Na papierze**: użytkowniczka potwierdziła wydruki (kroki 4.4 i 4.5, 2026-12-27). Trzy najciaśniejsze karty: Sudoku 9×9, Nonogramm „schwer” (trudny), Zahlenlabyrinth „Stufe 6” (Labirynt liczbowy, Poziom 6).
+
+**Głośnik** (krok 4.6, 2026-12-27): użytkowniczka sprawdziła niemiecki głośnik na iPhonie. Android nie jest sprawdzony, więc krok zostaje otwarty; nie zatrzymuje fazy 5. Na komputerze z Windows bez niemieckiego głosu głośnik jest w Chrome i Edge (głosy z internetu), a w Brave go nie ma, zgodnie z regułą.
 
 ## Do osoby znającej niemiecki
 
