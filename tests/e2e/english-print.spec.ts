@@ -1,17 +1,49 @@
 // Provenance: english-version (phase 4; S-72, GitHub 700), german-version (phase 1: every translated language)
-// Protects the printed sheets of every translated language (translations.ts; English today): every card draws its
+// Protects the printed sheets of every translated language (translations.ts): every card draws its
 // instruction (the maze its captions) in that language and stays one A4 page under print media, and the catalog shows
-// the thumbnails with words of that language. The texts are compared with its dictionary; whether they fit the bubble
-// and the margins is checked by the unit tests.
-import { expect, test, type Page } from "@playwright/test";
+// the thumbnails with words of that language. The texts are compared with its dictionary. No drawn word enters the 10 mm
+// margin at the sides, where a longer text grows, and on the cards with the longest instructions the bubble of the widest character holds the text as the
+// browser draws it; the unit tests check the same for every card and character, but only with an estimated text width.
+import { expect, test, type Locator, type Page } from "@playwright/test";
 import { localizedPath } from "../../src/i18n/paths.ts";
 import { t } from "../../src/i18n/t.ts";
-import { CARD_KINDS, thumbnailOf } from "../../src/lib/cards.ts";
+import { CARD_KINDS, thumbnailOf, type CardKindId } from "../../src/lib/cards.ts";
 import { allInstructions } from "../../src/lib/sheet/card-instructions.ts";
 import { TRANSLATIONS } from "./translations";
 
 const MM = 96 / 25.4;
 const A4 = { width: Math.round(210 * MM), height: Math.round(297 * MM) };
+
+const MARGIN_MM = 10;
+/** The captions of the maze end exactly at the margin, so their box differs from it by a fraction of a pixel. */
+const MARGIN_TOLERANCE_MM = 0.2;
+
+/** The cards whose instruction has the least room beside a character, on the level with the longest sentence. */
+const TIGHTEST: readonly { id: CardKindId; settings: Record<string, unknown> }[] = [
+  { id: "sudoku", settings: { size: 9, level: "sredni" } },
+  { id: "nonogram", settings: { level: "trudny" } },
+  { id: "liczby", settings: { level: "poziom6" } },
+  { id: "krzyzowka", settings: { level: "poziom7" } },
+  { id: "kodowanie", settings: { level: "poziom4", mode: "zapisz" } },
+];
+/** The drawing that fills most of its square, so it leaves the narrowest bubble (src/lib/sheet/character.ts). */
+const WIDEST_CHARACTER = "krab";
+
+/**
+ * The words of the sheet that enter the left or the right margin, with how far from the edge they are in mm. Only the
+ * sides: the browser's box of a text has empty room above the letters, so its top says nothing about the ink.
+ */
+function wordsInMargin(sheet: Locator): Promise<string[]> {
+  return sheet.evaluate((svg, margin) => {
+    const page = svg.getBoundingClientRect();
+    const mm = page.width / 210;
+    return [...svg.querySelectorAll("text")].flatMap((text) => {
+      const box = text.getBoundingClientRect();
+      const room = Math.min(box.left - page.left, page.right - box.right);
+      return room / mm < margin ? [`${text.textContent}: ${(room / mm).toFixed(1)} mm`] : [];
+    });
+  }, MARGIN_MM - MARGIN_TOLERANCE_MM);
+}
 
 /** Every word on the sheet in drawing order: an instruction that takes two lines reads as one sentence again. */
 async function sheetText(page: Page): Promise<string> {
@@ -53,6 +85,54 @@ for (const { id: language, name, foreign } of TRANSLATIONS) {
         expect(box?.height).toBeCloseTo(A4.height, -1);
         const pageHeight = await page.evaluate(() => document.documentElement.scrollHeight);
         expect(pageHeight).toBeLessThanOrEqual(A4.height + 1);
+        expect(await wordsInMargin(sheet)).toEqual([]);
+      });
+    }
+
+    for (const { id, settings } of TIGHTEST) {
+      test(`the bubble of the widest character holds the ${name} instruction of ${id}`, async ({ page }) => {
+        await page.addInitScript(
+          ([key, value]) => {
+            localStorage.setItem(key, value);
+          },
+          [
+            "printo-kids:last-used",
+            JSON.stringify({ character: WIDEST_CHARACTER, cards: { [id]: settings } }),
+          ] as const,
+        );
+        await page.goto(localizedPath(language, CARD_KINDS.find((kind) => kind.id === id)?.href ?? ""));
+        await page.getByRole("button", { name: t(language, "cardPage.generate"), exact: true }).click();
+        const sheet = page.locator("#worksheet-home svg").last();
+        await expect(sheet).toBeVisible();
+        await page.emulateMedia({ media: "print" });
+
+        // The band is the group with the character, the bubble and the lines of the instruction.
+        const band = await sheet.evaluate((svg, character) => {
+          const group = [...svg.querySelectorAll(`image[href="/characters/${character}.webp"]`)]
+            .map((image) => image.parentElement)
+            .find((parent) => parent?.querySelector(":scope > rect") !== null);
+          const bubble = group?.querySelector(":scope > rect")?.getBoundingClientRect();
+          const lines = [...(group?.querySelectorAll(":scope > text") ?? [])];
+          return {
+            words: lines.map((line) => line.textContent).join(" "),
+            outside: lines
+              .filter((line) => {
+                const box = line.getBoundingClientRect();
+                return (
+                  bubble === undefined ||
+                  box.left <= bubble.left ||
+                  box.right >= bubble.right ||
+                  box.top <= bubble.top ||
+                  box.bottom >= bubble.bottom
+                );
+              })
+              .map((line) => line.textContent),
+          };
+        }, WIDEST_CHARACTER);
+        const sentences = allInstructions(language).filter(({ card }) => card === id);
+        expect(sentences.map((sentence) => sentence.text)).toContain(band.words);
+        expect(band.outside).toEqual([]);
+        expect(await wordsInMargin(sheet)).toEqual([]);
       });
     }
 

@@ -2,8 +2,9 @@ import { instructionLines } from "./speech.ts";
 
 /**
  * The instruction of a card without a character: plain text at the top of the sheet, with no band and no bubble.
- * Page units are mm on an A4 sheet. It is one line when it fits between the margins and one line per sentence
- * when it does not, and the card's layout gets the height it takes through `PlainInstructionLayout.height`
+ * Page units are mm on an A4 sheet. The order is that of the speech bubble (`bubbleLines`): it is one line when it fits
+ * between the margins and one line per sentence when it does not, and a sentence still too wide gets a smaller font,
+ * down to `minSize`. The card's layout gets the height it takes through `PlainInstructionLayout.height`
  * (the same number every card already passes on as `instructionBoxHeight`).
  */
 export const PLAIN_INSTRUCTION = {
@@ -12,12 +13,15 @@ export const PLAIN_INSTRUCTION = {
   /** How far below a line's centre its baseline lies, in font sizes; no `dominant-baseline` (GitHub 371). */
   baselineShift: 0.36,
   /**
-   * Average width of a letter as a multiple of the font size, used to decide whether a line fits. Measured in the
-   * browser on 2026-11-23 (GitHub 427): the card instructions come to 0.45–0.50 of the font size per letter in Inter
-   * and the system sans-serif (Kodowanie 242 mm for 74 letters at 7 mm is 0.47). 0.50 leaves about 6% for fonts that
-   * run wider, e.g. on phones. The speech bubble keeps the 0.52 of `estimatedTextWidth`.
+   * Width of a letter as a multiple of the font size, used to decide whether a line fits. Set for the widest system font
+   * we know, DejaVu Sans on Linux: with 0.58 every line that is too wide in it is split or made smaller (GitHub 701).
+   * The width counts the letter spacing of the page, which the sheet inherits: 0.24 mm for every letter. The fonts of
+   * Windows and Android come to at most 0.53. The speech bubble keeps the 0.52 of `estimatedTextWidth`, whose padding
+   * takes the difference.
    */
-  widthRatio: 0.5,
+  widthRatio: 0.58,
+  /** The smallest font size of a line that had to shrink, the same as in the speech bubble. */
+  minSize: 5.5,
 } as const;
 
 /** Rough width of a plain instruction line in mm. */
@@ -39,14 +43,25 @@ export interface PlainInstructionInput {
 
 export interface PlainInstructionLayout {
   lines: string[];
+  /** The font size of the card's instruction; a line that is too wide has a smaller one in `sizes`. */
   size: number;
+  /** The font size of each line. */
+  sizes: number[];
   /** The height the instruction takes: `size` for one line, so a card that fits keeps its layout. */
   height: number;
   /** Where each line's baseline lies, measured from the top of the instruction. */
   baselines: number[];
 }
 
-/** Breaks the instruction into the lines it is drawn in; throws when a line is wider than the page between margins. */
+/** The font size a line is drawn in: `size`, or the largest 0.1 mm step that fits it into `width`. */
+function plainLineSize(line: string, size: number, width: number): number {
+  if (plainTextWidth(line, size) <= width) {
+    return size;
+  }
+  return Math.floor((width / plainTextWidth(line, 1)) * 10 + 1e-9) / 10;
+}
+
+/** Breaks the instruction into the lines it is drawn in; throws when a line does not fit even at `minSize`. */
 export function plainInstructionLines(input: PlainInstructionInput): string[] {
   const { text, lines, size, pageWidth, inset } = input;
   const width = pageWidth - 2 * inset;
@@ -60,22 +75,26 @@ export function plainInstructionLines(input: PlainInstructionInput): string[] {
   } else {
     throw new Error("A plain instruction needs `text` or `lines`");
   }
-  const tooWide = result.find((line) => !fits(line));
+  const tooWide = result.find((line) => plainLineSize(line, size, width) < Math.min(size, PLAIN_INSTRUCTION.minSize));
   if (tooWide !== undefined) {
-    throw new Error(`The instruction line "${tooWide}" is wider than the ${width} mm between the margins`);
+    throw new Error(
+      `The instruction line "${tooWide}" is wider than the ${width} mm between the margins at ${PLAIN_INSTRUCTION.minSize} mm`,
+    );
   }
   return result;
 }
 
 export function layoutPlainInstruction(input: PlainInstructionInput): PlainInstructionLayout {
   const lines = plainInstructionLines(input);
-  const { size } = input;
+  const { size, pageWidth, inset } = input;
+  const sizes = lines.map((line) => plainLineSize(line, size, pageWidth - 2 * inset));
   const gap = input.lineGap ?? size * (PLAIN_INSTRUCTION.lineHeightRatio - 1);
   const pitch = size + gap;
   return {
     lines,
     size,
+    sizes,
     height: lines.length * size + (lines.length - 1) * gap,
-    baselines: lines.map((_, index) => size / 2 + index * pitch + size * PLAIN_INSTRUCTION.baselineShift),
+    baselines: sizes.map((own, index) => size / 2 + index * pitch + own * PLAIN_INSTRUCTION.baselineShift),
   };
 }

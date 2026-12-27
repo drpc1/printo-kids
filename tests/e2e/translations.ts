@@ -1,7 +1,8 @@
 // Provenance: german-version (phase 1; S-73, GitHub 701)
 // The languages the shared specs walk apart from Polish, which has its own specs: english-cards.spec.ts (every card
-// page) and english-print.spec.ts (every printed sheet) run once for each of them. The names of buttons and windows
-// come from the dictionary with t(); what a language cannot get from there, its foreign words, is here.
+// page), english-print.spec.ts (every printed sheet) and translated-phone.spec.ts (the catalog and the game views on the
+// narrowest phone) run once for each of them. The names of buttons and windows come from the dictionary with t(); what a
+// language cannot get from there, its foreign words, is here.
 import { languageTag, type LanguageId } from "../../src/i18n/languages.ts";
 
 /** Words that must not show on a page of the language, because they were left in another one. */
@@ -31,6 +32,18 @@ export const TRANSLATIONS: readonly TranslatedLanguage[] = [
         /\b(generuj|drukuj|poziom|brak|wybierz|karta|zamknij|profil|meta|tryb|rozmiar|waluta|kategoria|kolory|linie|cyfry|zapisz|wykonaj|odczytaj|dorysuj|rano|wieczorem)\b/i,
       // The Polish currency keeps its own name in English.
       allowed: /\bzł(?:oty)?(?![\p{L}])/giu,
+    },
+  },
+  {
+    id: "de",
+    name: "German",
+    foreign: {
+      letters: /[ąćęłńóśźż]/i,
+      // Polish and English words. Those German shares with them ("Profil", "Start", "Linie", "Sudoku") are not here.
+      words:
+        /\b(generuj|drukuj|poziom|brak|wybierz|karta|plansza|zamknij|meta|tryb|rozmiar|waluta|kategoria|kolory|cyfry|zapisz|wykonaj|odczytaj|dorysuj|gumka|obrazek|pole|puste|wiersz|kolumna|tarcza|zegar|gotowe|rano|wieczorem|generate|print|level|cards?|board|choose|close|mode|size|currency|category|colou?rs?|lines|numbers|digits|write|follow|read|draw|match|pictures?|character|none|easy|medium|row|column|box|empty|rubber|leave|check|done|the|and|with|your|of|to)\b/i,
+      // The sign of the Polish currency; its German name is "Zloty".
+      allowed: /\bzł(?![\p{L}])/giu,
     },
   },
 ];
