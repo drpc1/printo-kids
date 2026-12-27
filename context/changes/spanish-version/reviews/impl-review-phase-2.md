@@ -60,7 +60,7 @@ Przegląd bez subagentów, zrobiony w sesji, która pisała fazę.
 - **Location**: src/i18n/messages/pl/sheet.ts (`sheet.zegar.partOfDay.smallHours`)
 - **Detail**: Klucz jest wymagany w każdym języku, a niemieckiego nie ma jeszcze na `main`. Jego PR musi po wciągnięciu `main` dodać „nachts”.
 - **Fix**: Ta faza wchodzi na `main` przed fazą 3 niemieckiego; napisane w opisie PR.
-- **Decision**: ACCEPTED
+- **Decision**: ACCEPTED. Później niemiecki wszedł na `main` pierwszy (#757), więc „nachts” jest dodane w tej fazie; nowego klucza potrzebują następne języki.
 
 ### F4 — Szerokość słowa to szacunek
 
