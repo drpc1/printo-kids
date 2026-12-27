@@ -25,7 +25,6 @@ import {
   codingScreenInstructionKey,
 } from "../../../../src/lib/coding/levels.ts";
 import { CODING_SHEET } from "../../../../src/lib/coding/sheet.ts";
-import { COUNT_SHEET } from "../../../../src/lib/count/sheet.ts";
 import { MATH_CROSSWORD_SHEET } from "../../../../src/lib/math-crossword/sheet.ts";
 import { LEVELS as MAZE_LEVELS } from "../../../../src/lib/maze/levels.ts";
 import { MONEY_SHEET } from "../../../../src/lib/money/sheet.ts";
@@ -191,12 +190,7 @@ function spareLetters(text: string, fits: (longer: string) => boolean): number {
 /** The cards that read `key`, with their layout input in the draft language. */
 const cardsOf = (key: string): CardInstruction[] => {
   const keys = allInstructions(KEYS);
-  const found = allInstructions(DRAFT).filter((_, index) => keys[index].text === key);
-  if (found.length > 0 || !key.startsWith("sheet.policz.")) return found;
-  // "Policz" has its texts and its sheet, but joins `allInstructions` only with phase 2 of S-79.
-  const text = t(DRAFT, key as PlainMessageKey);
-  const plain = { text, size: COUNT_SHEET.plainInstructionSize, pageWidth: PAGE_WIDTH, inset: INSET };
-  return [{ card: "policz", variant: null, text, plain } as CardInstruction];
+  return allInstructions(DRAFT).filter((_, index) => keys[index].text === key);
 };
 
 /** The lines without a character, or null when a line is too wide: `measurePlain` reports that. */
