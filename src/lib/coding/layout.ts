@@ -1,4 +1,3 @@
-import { estimatedTextWidth } from "../sheet/speech.ts";
 import { codingCommands, type CodingCard, type Dir, type TargetKind } from "./card.ts";
 import { codingLevelById } from "./levels.ts";
 import { CODING_SHEET } from "./sheet.ts";
@@ -71,7 +70,7 @@ interface Box {
 export function startTextSize(word: string, cell: number, circleStroke: number): number {
   const sheet = CODING_SHEET;
   const radius = cell * sheet.startCircleShare - circleStroke / 2;
-  const halfWidth = estimatedTextWidth(word, 1) / 2;
+  const halfWidth = (word.length * sheet.startLetterWidthRatio) / 2;
   return Math.min(cell * sheet.startTextShare, radius / Math.hypot(sheet.baselineShift, halfWidth));
 }
 
