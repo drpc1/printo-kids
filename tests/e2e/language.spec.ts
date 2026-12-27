@@ -53,7 +53,8 @@ async function openList(button: Locator, title: "Język" | "Language"): Promise<
 }
 
 function option(list: Locator, name: string): Locator {
-  return list.getByRole("link", { name, exact: true });
+  // A row reads "Polski (Polska)": the name of the language, then the country of its variant.
+  return list.getByRole("link", { name: new RegExp(`^${name} \\(`) });
 }
 
 /** Every row is a 44 px target. The laid-out height, because the window opens with a zoom. */
@@ -131,7 +132,12 @@ test.describe("on desktop", () => {
     expect(size.height).toBeGreaterThanOrEqual(44);
 
     const list = await openList(onPolish, "Język");
-    await expect(list.getByRole("link")).toHaveText(LANGUAGES.map((language) => language.nativeName));
+    // Alphabetically by the name of each language, not in the order of the registry.
+    await expect(list.getByRole("link")).toHaveText([
+      "Deutsch (Deutschland)",
+      "English (United Kingdom)",
+      "Polski (Polska)",
+    ]);
     await expect(list.getByRole("button", { name: "Zamknij", exact: true })).toBeVisible();
     await expect(option(list, "Polski")).toHaveAttribute("aria-current", "true");
     const toEnglish = option(list, "English");
@@ -227,7 +233,7 @@ test.describe("on desktop", () => {
     await button.focus();
     await page.keyboard.press("Enter");
     await expect(option(list, "Polski")).toBeFocused();
-    await page.keyboard.press("Tab");
+    await page.keyboard.press("Shift+Tab");
     await expect(option(list, "English")).toBeFocused();
     await page.keyboard.press("Enter");
     await expect(page).toHaveURL(/\/en\/maze$/);
