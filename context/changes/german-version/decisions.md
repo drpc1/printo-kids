@@ -75,6 +75,8 @@ Użytkowniczka wybrała regułę z dymka także bez postaci: najpierw każde zda
 
 **Na papierze**: czeka na użytkowniczkę (kroki 4.4 i 4.5). Trzy najciaśniejsze karty: Sudoku 9×9, Nonogramm „schwer” (trudny), Zahlenlabyrinth „Stufe 6” (Labirynt liczbowy, Poziom 6).
 
+**Głośnik** (krok 4.6, 2026-12-27): użytkowniczka sprawdziła niemiecki głośnik na iPhonie. Android nie jest sprawdzony, więc krok zostaje otwarty; nie zatrzymuje fazy 5. Na komputerze z Windows bez niemieckiego głosu głośnik jest w Chrome i Edge (głosy z internetu), a w Brave go nie ma, zgodnie z regułą.
+
 ## Do osoby znającej niemiecki
 
 Oprócz całej listy warto zapytać osobno:

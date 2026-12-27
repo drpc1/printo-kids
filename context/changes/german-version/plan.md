@@ -595,7 +595,7 @@ Każda wyspa ładuje dziś słowniki wszystkich języków. Trzeci słownik doło
 
 #### Automated
 
-- [ ] 4.1 Pełne e2e na projektach CI, z niemieckim w tabeli języków
+- [x] 4.1 Pełne e2e na projektach CI, z niemieckim w tabeli języków — efb65467
 - [x] 4.2 Smoke zielony na `npm run preview` — 9aa3e2c2
 - [x] 4.3 `npm test`, `npx astro check`, `npm run lint` — 9aa3e2c2
 
