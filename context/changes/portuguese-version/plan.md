@@ -589,11 +589,11 @@ Każda wyspa ładuje dziś słowniki wszystkich języków. Decyzja o ładowaniu 
 
 #### Automated
 
-- [x] 3.1 Kompletność słownika, dopasowanie druku, waluta i głos: `npm test`
-- [x] 3.2 Typy, lint, zależności i build: `npx astro check`, `npm run lint`, `npm run depcruise`, `npm run build`
-- [x] 3.3 Miniatury pozostałych języków bez zmian po `npm run thumbnails`
-- [x] 3.4 Istniejące e2e na projektach CI
-- [x] 3.5 Rozmiar paczki przed i po zapisany w PR
+- [x] 3.1 Kompletność słownika, dopasowanie druku, waluta i głos: `npm test` — a9a12cb7
+- [x] 3.2 Typy, lint, zależności i build: `npx astro check`, `npm run lint`, `npm run depcruise`, `npm run build` — a9a12cb7
+- [x] 3.3 Miniatury pozostałych języków bez zmian po `npm run thumbnails` — a9a12cb7
+- [x] 3.4 Istniejące e2e na projektach CI — ec7e882d
+- [x] 3.5 Rozmiar paczki przed i po zapisany w PR — ec7e882d
 
 #### Manual
 
