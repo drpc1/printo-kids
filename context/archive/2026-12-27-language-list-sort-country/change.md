@@ -1,11 +1,11 @@
 ---
 change_id: language-list-sort-country
 title: Lista języków alfabetycznie, z krajem wariantu w nawiasie
-status: impl_reviewed
+status: archived
 created: 2026-12-27
 updated: 2026-12-27
 issue: 767
-archived_at: null
+archived_at: 2026-12-27T14:26:04Z
 ---
 
 ## Notes
