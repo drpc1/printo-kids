@@ -12,6 +12,7 @@ const madeUp = {
   tag: "en-XX",
   hreflang: "xx",
   nativeName: "Xxxx",
+  nativeCountry: "Xxxx",
   inProduction: false,
 } as unknown as Language;
 const three: readonly Language[] = [...polishAndEnglish, madeUp];
@@ -22,50 +23,50 @@ function listOf(...args: Parameters<typeof languageSwitchTargets>): string[] {
 }
 
 void describe("languageSwitchTargets", () => {
-  void test("a page lists itself in every available language, its own included, in the order of the registry", () => {
-    const list = ["pl /pl/maze", "en /en/maze"];
+  void test("a page lists itself in every available language, its own included, alphabetically by its own name", () => {
+    const list = ["en /en/maze", "pl /pl/maze"];
     assert.deepEqual(listOf("pl", "/pl/maze", "", polishAndEnglish), list);
     assert.deepEqual(listOf("en", "/en/maze", "", polishAndEnglish), list);
   });
 
   void test("a third language is on the list of every page", () => {
-    const list = ["pl /pl/maze?a=1", "en /en/maze?a=1", "xx /xx/maze?a=1"];
+    const list = ["en /en/maze?a=1", "pl /pl/maze?a=1", "xx /xx/maze?a=1"];
     assert.deepEqual(listOf("pl", "/pl/maze", "?a=1", three), list);
     assert.deepEqual(listOf("en", "/en/maze", "?a=1", three), list);
     assert.deepEqual(listOf("pl", "/maze", "?a=1", three), list);
   });
 
   void test("the production host leaves out a language in preparation", () => {
-    assert.deepEqual(listOf("pl", "/pl/", "", languagesOn(PRODUCTION_HOSTNAME, three)), ["pl /pl/", "en /en/"]);
-    assert.deepEqual(listOf("pl", "/pl/", "", languagesOn("localhost", three)), ["pl /pl/", "en /en/", "xx /xx/"]);
+    assert.deepEqual(listOf("pl", "/pl/", "", languagesOn(PRODUCTION_HOSTNAME, three)), ["en /en/", "pl /pl/"]);
+    assert.deepEqual(listOf("pl", "/pl/", "", languagesOn("localhost", three)), ["en /en/", "pl /pl/", "xx /xx/"]);
   });
 
   void test("the Polish alias leads to the prefixed page of every language", () => {
-    assert.deepEqual(listOf("pl", "/maze", "", polishAndEnglish), ["pl /pl/maze", "en /en/maze"]);
-    assert.deepEqual(listOf("pl", "/", "", polishAndEnglish), ["pl /pl/", "en /en/"]);
+    assert.deepEqual(listOf("pl", "/maze", "", polishAndEnglish), ["en /en/maze", "pl /pl/maze"]);
+    assert.deepEqual(listOf("pl", "/", "", polishAndEnglish), ["en /en/", "pl /pl/"]);
     assert.deepEqual(listOf("pl", "/how-it-works", "", polishAndEnglish), [
-      "pl /pl/how-it-works",
       "en /en/how-it-works",
+      "pl /pl/how-it-works",
     ]);
   });
 
   void test("the home page keeps its slash and other pages drop a trailing one", () => {
     for (const pathname of ["/pl", "/pl/"]) {
-      assert.deepEqual(listOf("pl", pathname, "", polishAndEnglish), ["pl /pl/", "en /en/"], pathname);
+      assert.deepEqual(listOf("pl", pathname, "", polishAndEnglish), ["en /en/", "pl /pl/"], pathname);
     }
-    assert.deepEqual(listOf("pl", "/pl/maze/", "", polishAndEnglish), ["pl /pl/maze", "en /en/maze"]);
+    assert.deepEqual(listOf("pl", "/pl/maze/", "", polishAndEnglish), ["en /en/maze", "pl /pl/maze"]);
   });
 
   void test("the query is kept", () => {
     assert.deepEqual(listOf("pl", "/pl/maze", "?a=1&b=2", polishAndEnglish), [
-      "pl /pl/maze?a=1&b=2",
       "en /en/maze?a=1&b=2",
+      "pl /pl/maze?a=1&b=2",
     ]);
-    assert.deepEqual(listOf("en", "/en/", "?x", polishAndEnglish), ["pl /pl/?x", "en /en/?x"]);
+    assert.deepEqual(listOf("en", "/en/", "?x", polishAndEnglish), ["en /en/?x", "pl /pl/?x"]);
   });
 
   void test("an encoded address stays encoded", () => {
-    assert.deepEqual(listOf("pl", "/pl/100%25", "", polishAndEnglish), ["pl /pl/100%25", "en /en/100%25"]);
+    assert.deepEqual(listOf("pl", "/pl/100%25", "", polishAndEnglish), ["en /en/100%25", "pl /pl/100%25"]);
   });
 
   void test("a host with one language has no switch", () => {
