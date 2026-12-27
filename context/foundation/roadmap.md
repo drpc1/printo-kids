@@ -3,7 +3,7 @@ project: PrintoKids
 version: 1
 status: draft
 created: 2026-09-27
-updated: 2026-12-26
+updated: 2026-12-27
 prd_version: 9
 main_goal: quality
 top_blocker: decisions
@@ -55,7 +55,7 @@ Rodzic przedszkolaka wyczerpał darmowe karty o właściwej skali trudności, a 
 | S-76 | french-version               | Rodzic używa aplikacji i drukuje karty po francusku                                                                                     | S-72          | MS-02        | proposed    |
 | S-77 | recorded-instructions        | Dziecko stuka głośnik w widoku gry i słyszy nagrane polecenie karty zamiast syntezy mowy                                                | F-04          | MS-03        | proposed    |
 | S-58 | sudoku-on-screen-parent-view | Rodzic po wyjściu z gry na ekranie widzi na stronie karty, jak poszło (kiedy rozwiązane, gdzie dziecko się myliło), bez zapisu          | —             | MS-04, US-43 | blocked     |
-| S-78 | clock-read-on-screen         | Dziecko wpisuje godzinę klawiaturą cyfr przy tarczy zegara (tryb Odczytaj) na ekranie i sprawdza ✓                                      | —             | MS-05        | in-progress |
+| S-78 | clock-read-on-screen         | Dziecko wpisuje godzinę klawiaturą cyfr przy tarczy zegara (tryb Odczytaj) na ekranie i sprawdza ✓                                      | —             | MS-05        | done        |
 | S-79 | count-card                   | Rodzic generuje i drukuje kartę „Policz” (jedna strona A4, jedna sprawdzalna odpowiedź) z poziomami, profilem i postacią przy poleceniu | —             | MS-06        | blocked     |
 
 ## Streams
@@ -198,7 +198,7 @@ Foundations below assume these are present and do NOT re-scaffold them.
 - **Unknowns:**
   - Czy zdanie ekranowe głośnika różni się od kartkowego; czy pora dnia przy „24 h” zostaje w widoku gry bez tekstu; czy tag „Interaktywna” nie myli przy karcie z dwoma trybami (dawne pytanie 29, zamknięte 2026-12-14). — Owner: user. Block: no.
 - **Risk:** Pierwsza karta ekranowa z klawiaturą cyfr przy tarczy; układ pionowy i poziomy na telefonie wymaga makiety przed kodem, żeby klawiatura nie zasłaniała tarczy.
-- **Status:** in-progress
+- **Status:** done
 
 ### S-79: Karta „Policz”
 
@@ -362,3 +362,4 @@ Kolorowanki oraz działania na liczbach z dopiskiem waluty zostają poza tą lis
 - **S-68: Rodzic otwiera „Rozwiąż na ekranie” na stronie kodowania; w trybie Zapisz dziecko wstawia strzałki z palety (Poziom 4: polecenia „n →”) w pola pod kratką, w trybie Wykonaj stuka obrazek, do którego doszło. Sprawdza ✓, a po dobrym rozwiązaniu chwali je postać. Pola przykładu są polami podanymi.** — Archived 2026-12-20 → `context/archive/2026-12-15-coding-on-screen/`. Lesson: —.
 - **S-71: Zespół uruchamia Strykera na zakresie z ryzykiem gry na ekranie czterech kart z S-67–S-70 (`on-screen-clock`, `on-screen-coding`, `on-screen-number-maze`, `on-screen-math-crossword`) i przegląda ocalałe mutanty pojedynczo.** — Archived 2026-12-16 → `context/archive/2026-12-15-stryker-m8-on-screen-2/` (zakres `on-screen-coding` w `context/archive/2026-12-15-coding-on-screen/`). Lesson: —.
 - **S-60: Zespół ma `context/foundation/test-plan.md` zgodny ze stanem po M-8: gra na ekranie dziesięciu kart w mapie ryzyk §2 (dotyk na telefonach i małych planszach, sprawdzenie, brak zapisu, a od S-67–S-70 także kreska tarcza–zegar cyfrowy, porównanie drogi kodowania i labiryntu liczbowego, ucinanie drogi przy cofaniu, wpisywanie liczb klawiaturą cyfr), §5 (testy i e2e nowych kart) i §5a (zakresy Strykera z S-59 i S-71).** — Archived 2026-12-20 → `context/archive/2026-12-18-test-plan-m8/`. Lesson: —.
+- **S-78: Dziecko widzi na ekranie tarczę ze wskazówkami, wpisuje godzinę i minuty klawiaturą cyfr w dwa pola i sprawdza ✓; złe tarcze są wskazane bez dobrej odpowiedzi, po dobrym sprawdzeniu chwali postać, potem nowa plansza z tymi samymi ustawieniami (poziom, „24 h”); bez tekstu do czytania, głośnik czyta zdanie polecenia, gra niczego nie zapisuje; tryb Dorysuj zostaje do druku.** — Archived 2026-12-27 → `context/archive/2026-12-26-clock-read-on-screen/`. Lesson: —.
