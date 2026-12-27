@@ -155,4 +155,4 @@ Szkic agenta według zasad powyżej. Całość jest w `src/i18n/messages/es/`. U
 
 Układ polecenia bez postaci zmienił się w fazie 4 niemieckiego (szeroka czcionka Linuksa). Po hiszpańsku „Sigue las flechas…” stoi teraz w dwóch liniach, a krzyżówka ma czcionkę 6,6 zamiast 7 mm. Zapasy w tabeli „Teksty drukowane” są sprzed tej zmiany.
 
-**Na papierze**: czeka na użytkowniczkę (kroki 4.4 i 4.5).
+**Na papierze i na urządzeniach (2026-12-27)**: użytkowniczka zrobiła próby ręczne kroków 3.6–3.8 i 4.4–4.6 i uznała, że wszystko wygląda dobrze. Region głosu na telefonach nie został podany.
