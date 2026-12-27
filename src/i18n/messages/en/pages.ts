@@ -37,20 +37,5 @@ export const pages = {
   "card.zegar.description":
     "Depending on the mode, the child reads the time on a clock face with hands and writes it under the clock, draws the hands for the time given under an empty face, or draws a line from a clock face to a digital clock. The sheet has clock faces with the numbers 1–12: six for reading and drawing, five for matching. The level changes the minutes, from whole hours to every minute, and with ‘24 h’ switched on the time of day stands under the face. In reading and matching modes you can tap ‘Solve on screen’ and hand the child a phone, tablet or computer. When reading, the child types the hour and the minutes on a number keypad; when matching, the child taps a clock face, then its digital clock, and a line appears between them. They check the card with the ✓ button and the character praises a correct answer.",
 
-  "page.cienie.description": "Generate a ‘Shadows’ card and print it on A4 paper.",
-  "page.dyktando.description": "Generate a graphic dictation card and print it on A4 paper.",
-  "page.kodowanie.description": "Generate a card for coding a route with arrows and print it on A4 paper.",
-  "page.krzyzowka.description": "Generate a maths crossword and print it on A4 paper.",
-  "page.pieniadze.description": "Generate a ‘Which has more’ card and print it on A4 paper.",
-  "page.niepasuje.description": "Generate an ‘Odd one out’ card and print it on A4 paper.",
-  "page.labirynt.description": "Generate a maze and print it on A4 paper.",
-  "page.liczby.description": "Generate a ‘Number maze’ and print it on A4 paper.",
-  "page.nonogram.description": "Generate a nonogram and print it on A4 paper.",
-  "page.odnajmniejszego.description": "Generate a ‘Smallest to largest’ card and print it on A4 paper.",
-  "page.sekwencje.description": "Generate a sequences card and print it on A4 paper.",
-  "page.kopiuj.description": "Generate a ‘Copy the picture’ card and print it on A4 paper.",
-  "page.sudoku.description": "Generate a sudoku card and print it on A4 paper.",
-  "page.symetria.description": "Generate a symmetry card and print it on A4 paper.",
-  "page.szlaczki.description": "Generate a ‘Pre-writing patterns’ card and print it on A4 paper.",
-  "page.zegar.description": "Generate a card with clocks and print it on A4 paper.",
+  "page.cardDescription": "Generate the ‘{title}’ card and print it on A4 paper.",
 } satisfies Translation<typeof source>;

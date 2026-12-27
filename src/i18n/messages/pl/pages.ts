@@ -39,21 +39,7 @@ export const pages = {
   "card.zegar.description":
     "Dziecko odczytuje godzinę z tarczy ze wskazówkami i wpisuje ją pod zegarem, dorysowuje wskazówki do godziny podanej pod pustą tarczą albo łączy kreską tarczę z zegarem cyfrowym, zależnie od trybu. Na kartce są tarcze z liczbami 1–12: sześć przy odczytywaniu i dorysowywaniu, pięć przy łączeniu. Poziom zmienia minuty, od pełnych godzin po co minutę, a po włączeniu „24 h” pod tarczą stoi pora dnia. W trybach odczytywania i łączenia możesz stuknąć „Rozwiąż na ekranie” i podać dziecku telefon, tablet lub komputer. Przy odczytywaniu dziecko wpisuje godzinę i minuty klawiaturą cyfr, a przy łączeniu stuka tarczę, potem jej zegar cyfrowy, i między nimi pojawia się kreska. Kartę sprawdza przyciskiem ✓, a za dobre rozwiązanie chwali je postać.",
 
-  // The sentence under the heading of a card page (hidden once a card is shown).
-  "page.cienie.description": "Wygeneruj kartę „Cienie” i wydrukuj ją na kartce A4.",
-  "page.dyktando.description": "Wygeneruj kartę dyktanda graficznego i wydrukuj ją na kartce A4.",
-  "page.kodowanie.description": "Wygeneruj kartę z kodowaniem drogi strzałkami i wydrukuj ją na kartce A4.",
-  "page.krzyzowka.description": "Wygeneruj krzyżówkę matematyczną i wydrukuj ją na kartce A4.",
-  "page.pieniadze.description": "Wygeneruj kartę „Kto ma więcej” i wydrukuj ją na kartce A4.",
-  "page.niepasuje.description": "Wygeneruj kartę „Który nie pasuje” i wydrukuj ją na kartce A4.",
-  "page.labirynt.description": "Wygeneruj labirynt i wydrukuj go na kartce A4.",
-  "page.liczby.description": "Wygeneruj „Labirynt liczbowy” i wydrukuj go na kartce A4.",
-  "page.nonogram.description": "Wygeneruj nonogram i wydrukuj go na kartce A4.",
-  "page.odnajmniejszego.description": "Wygeneruj kartę „Od najmniejszego” i wydrukuj ją na kartce A4.",
-  "page.sekwencje.description": "Wygeneruj kartę sekwencji i wydrukuj ją na kartce A4.",
-  "page.kopiuj.description": "Wygeneruj kartę „Skopiuj obrazek” i wydrukuj ją na kartce A4.",
-  "page.sudoku.description": "Wygeneruj kartę sudoku i wydrukuj ją na kartce A4.",
-  "page.symetria.description": "Wygeneruj kartę symetrii i wydrukuj ją na kartce A4.",
-  "page.szlaczki.description": "Wygeneruj kartę „Szlaczki” i wydrukuj ją na kartce A4.",
-  "page.zegar.description": "Wygeneruj kartę z zegarami i wydrukuj ją na kartce A4.",
+  // The sentence under the heading of a card page (hidden once a card is shown). One text for every card, with the
+  // title from the catalog in quotation marks, so the cards cannot differ in how they are named.
+  "page.cardDescription": "Wygeneruj kartę „{title}” i wydrukuj ją na kartce A4.",
 } as const satisfies Dictionary;

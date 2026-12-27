@@ -111,7 +111,7 @@ test("a thumbnail leads to the English card page with an English heading and tit
   await expect(page).toHaveURL(/\/en\/maze$/);
   await expect(page).toHaveTitle("PrintoKids - Maze");
   await expect(page.getByRole("heading", { level: 1, name: "Maze", exact: true })).toBeVisible();
-  await expect(page.getByText("Generate a maze and print it on A4 paper.")).toBeVisible();
+  await expect(page.getByText("Generate the ‘Maze’ card and print it on A4 paper.")).toBeVisible();
 
   await page.goto("/en/math-crossword");
   await expect(page).toHaveTitle("PrintoKids - Maths crossword");

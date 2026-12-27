@@ -37,20 +37,5 @@ export const pages = {
   "card.zegar.description":
     "Según el modo, el niño lee la hora en un reloj de agujas y la escribe debajo, dibuja las agujas para la hora indicada debajo de un reloj vacío o une con una línea un reloj de agujas con uno digital. En la hoja hay relojes con los números del 1 al 12: seis para leer y dibujar, y cinco para unir. El nivel cambia los minutos, desde las horas en punto hasta minuto a minuto, y con «24 h» debajo del reloj aparece el momento del día. En los modos «Leer» y «Unir» puedes tocar «Resolver en pantalla» y darle al niño un móvil, una tableta o un ordenador. En «Leer», escribe la hora y los minutos con el teclado numérico; en «Unir», toca un reloj de agujas y después su reloj digital, y entre los dos aparece una línea. Comprueba la ficha con el botón ✓ y, si todo está bien, el personaje lo celebra.",
 
-  "page.cienie.description": "Genera la ficha «Sombras» e imprímela en A4.",
-  "page.dyktando.description": "Genera un dictado gráfico e imprímelo en A4.",
-  "page.kodowanie.description": "Genera una ficha de caminos con flechas e imprímela en A4.",
-  "page.krzyzowka.description": "Genera un crucigrama matemático e imprímelo en A4.",
-  "page.pieniadze.description": "Genera la ficha «Dónde hay más dinero» e imprímela en A4.",
-  "page.niepasuje.description": "Genera la ficha «Busca el intruso» e imprímela en A4.",
-  "page.labirynt.description": "Genera un laberinto e imprímelo en A4.",
-  "page.liczby.description": "Genera un laberinto numérico e imprímelo en A4.",
-  "page.nonogram.description": "Genera un nonograma e imprímelo en A4.",
-  "page.odnajmniejszego.description": "Genera la ficha «De menor a mayor» e imprímela en A4.",
-  "page.sekwencje.description": "Genera una ficha de secuencias e imprímela en A4.",
-  "page.kopiuj.description": "Genera la ficha «Copia el dibujo» e imprímela en A4.",
-  "page.sudoku.description": "Genera un sudoku e imprímelo en A4.",
-  "page.symetria.description": "Genera una ficha de simetría e imprímela en A4.",
-  "page.szlaczki.description": "Genera una ficha de grafomotricidad e imprímela en A4.",
-  "page.zegar.description": "Genera una ficha con relojes e imprímela en A4.",
+  "page.cardDescription": "Genera la ficha «{title}» e imprímela en A4.",
 } satisfies Translation<typeof source>;
