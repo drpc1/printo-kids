@@ -300,11 +300,11 @@ Brak. Ustawienia karty i zapisane profile się nie zmieniają.
 
 #### Automated
 
-- [x] 3.1 Mutacje się kończą, a wynik jest w `reviews/stryker-results.md`: `npm run mutate:on-screen-count`
-- [x] 3.2 Testy i lint są zielone: `npm test`, `npm run lint`
+- [x] 3.1 Mutacje się kończą, a wynik jest w `reviews/stryker-results.md`: `npm run mutate:on-screen-count` — ce8ecee3
+- [x] 3.2 Testy i lint są zielone: `npm test`, `npm run lint` — ce8ecee3
 
 #### Manual
 
 - [ ] 3.3 Safari na iPhonie i Chrome na Androidzie: gra działa w pionie i w poziomie bez przewijania
 - [ ] 3.4 Dziecko rozwiązało na stagingu kartę na swoim poziomie, a wnioski są w `change.md`
-- [x] 3.5 `/10x-impl-review` fazy 3 jest zapisany w `reviews/`, a trafne uwagi poprawione przed PR
+- [x] 3.5 `/10x-impl-review` fazy 3 jest zapisany w `reviews/`, a trafne uwagi poprawione przed PR — ce8ecee3
