@@ -42,6 +42,12 @@ export const play = {
   "play.digitalClock": "Digitaluhr {number}",
   "play.clockHours": "Zifferblatt {number}, Stunde: {value}",
   "play.clockMinutes": "Zifferblatt {number}, Minuten: {value}",
+  // "Policz": a row or, on the mixed levels, a kind of picture; {value} is the child's answer or "empty".
+  "play.count.row": "Reihe {number}: {value}",
+  "play.count.kind": "Sorte {number}: {value}",
+  "play.count.previousRow": "Vorige Reihe",
+  "play.count.nextRow": "Nächste Reihe",
+  "play.count.dots": "Feld für die Punkte",
 
   "play.sign.less": "Kleiner als",
   "play.sign.equal": "Gleich",
@@ -72,4 +78,6 @@ export const play = {
   "speech.liczby.byFive.instruction":
     "Zähle in Fünferschritten: fünf, zehn, fünfzehn und so weiter, vom Start zum Ziel.",
   "speech.kodowanie.wykonaj.instruction": "Zeichne den Weg, den die Pfeile zeigen.",
+  "speech.policz.kropki.instruction": "Zähle die Bilder. Setze genauso viele Punkte.",
+  "speech.policz.zakresl.instruction": "Zähle die Bilder. Wähle die richtige Zahl.",
 } satisfies Translation<typeof source>;

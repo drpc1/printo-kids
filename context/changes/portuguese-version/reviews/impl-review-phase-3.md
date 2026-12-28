@@ -62,7 +62,7 @@ Plan a wykonanie: §1–6 zgodne. Różnice: `countryShort: "PT"` w rejestrze i 
 - **Location**: context/changes/portuguese-version/decisions.md
 - **Detail**: Cztery polecenia „Policz” to szkic. Gdy urządzenie ma tylko głos brazylijski, głośnik nim czyta, zgodnie z rekomendacją planu.
 - **Fix**: Potwierdzić przy krokach 3.6–3.8.
-- **Decision**: PENDING
+- **Decision**: ACCEPTED (użytkowniczka, 2026-12-28: polecenia „Policz” w nowym brzmieniu, czytanie głosem brazylijskim)
 
 ### F4 — „Policz” w fazie 2 potrzebuje portugalskich wpisów
 

@@ -42,6 +42,12 @@ export const play = {
   "play.digitalClock": "Digital clock {number}",
   "play.clockHours": "Clock face {number}, hour: {value}",
   "play.clockMinutes": "Clock face {number}, minutes: {value}",
+  // "Policz": a row or, on the mixed levels, a kind of picture; {value} is the child's answer or "empty".
+  "play.count.row": "Row {number}: {value}",
+  "play.count.kind": "Kind {number}: {value}",
+  "play.count.previousRow": "Previous row",
+  "play.count.nextRow": "Next row",
+  "play.count.dots": "Box for the dots",
 
   "play.sign.less": "Less than",
   "play.sign.equal": "Equal to",
@@ -71,4 +77,6 @@ export const play = {
   "speech.liczby.byTwo.instruction": "Count in twos: two, four, six and so on, from start to finish.",
   "speech.liczby.byFive.instruction": "Count in fives: five, ten, fifteen and so on, from start to finish.",
   "speech.kodowanie.wykonaj.instruction": "Trace the route that the arrows show.",
+  "speech.policz.kropki.instruction": "Count the pictures. Put in the same number of dots.",
+  "speech.policz.zakresl.instruction": "Count the pictures. Choose how many there are.",
 } satisfies Translation<typeof source>;

@@ -43,6 +43,12 @@ export const play = {
   "play.digitalClock": "Reloj digital {number}",
   "play.clockHours": "Reloj de agujas {number}, hora: {value}",
   "play.clockMinutes": "Reloj de agujas {number}, minutos: {value}",
+  // "Policz": a row or, on the mixed levels, a kind of picture; {value} is the child's answer or "empty".
+  "play.count.row": "Fila {number}: {value}",
+  "play.count.kind": "Clase {number}: {value}",
+  "play.count.previousRow": "Fila anterior",
+  "play.count.nextRow": "Fila siguiente",
+  "play.count.dots": "Recuadro para los puntos",
 
   "play.sign.less": "Menor que",
   "play.sign.equal": "Igual",
@@ -73,4 +79,6 @@ export const play = {
   "speech.liczby.byFive.instruction":
     "Cuenta de cinco en cinco: cinco, diez, quince, y así desde el inicio hasta la meta.",
   "speech.kodowanie.wykonaj.instruction": "Traza el camino que indican las flechas.",
+  "speech.policz.kropki.instruction": "Cuenta los dibujos. Pon el mismo número de puntos.",
+  "speech.policz.zakresl.instruction": "Cuenta los dibujos. Elige cuántos hay.",
 } satisfies Translation<typeof source>;

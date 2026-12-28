@@ -266,22 +266,22 @@ export const TEXTS: Readonly<Record<string, DraftText>> = {
     pl: "Idź za strzałkami. Zakreśl obrazek, do którego dojdziesz.",
   },
 
-  // "Policz" (S-79) joined the cards after the choice of 2026-12-26, so these four are a draft of phase 3.
+  // "Policz" (S-79) joined the cards after the choice of 2026-12-26, so these four were accepted later, on 2026-12-28.
   "sheet.policz.kropki.instruction": {
-    text: "Conta as imagens. Desenha o mesmo número de pontos.",
-    pl: "Policz obrazki. Narysuj tę samą liczbę kropek.",
+    text: "Desenha um ponto por cada imagem.",
+    pl: "Narysuj jedną kropkę za każdy obrazek.",
   },
   "sheet.policz.zakresl.instruction": {
-    text: "Conta as imagens. Rodeia o número certo.",
-    pl: "Policz obrazki. Zakreśl właściwą liczbę.",
+    text: "Rodeia o número de imagens.",
+    pl: "Zakreśl liczbę obrazków.",
   },
   "sheet.policz.wpisz.instruction": {
-    text: "Conta as imagens. Escreve quantas são.",
-    pl: "Policz obrazki. Napisz, ile ich jest.",
+    text: "Escreve quantas imagens há.",
+    pl: "Napisz, ile jest obrazków.",
   },
   "sheet.policz.wymieszane.instruction": {
-    text: "Conta as imagens iguais. Escreve quantas são.",
-    pl: "Policz takie same obrazki. Napisz, ile ich jest.",
+    text: "Escreve quantas imagens há de cada tipo.",
+    pl: "Napisz, ile jest obrazków każdego rodzaju.",
   },
 
   // --- Sentences only the speaker of the game says: no digits, signs or ellipsis ----------------------------------------
