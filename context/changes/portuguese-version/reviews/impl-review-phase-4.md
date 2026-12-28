@@ -7,9 +7,9 @@
 - **Reviewed phases**: 4
 - **Date**: 2026-12-29
 - **Verdict**: APPROVED
-- **Findings**: 0 critical, 0 warnings, 3 observations
+- **Findings**: 0 critical, 1 warning, 3 observations
 
-Zmiany przeciw 9dd9b223. Przegląd bez subagentów, przez sesję, która pisała fazę. Faza dopisuje portugalski do wspólnych testów i smoke; kod aplikacji się nie zmienił.
+Zmiany przeciw 9dd9b223. Przegląd bez subagentów, przez sesję, która pisała fazę. Faza dopisuje portugalski do wspólnych testów i smoke; kod aplikacji zmienia tylko poprawka F4, dodana po czerwonym CI.
 
 Sprawdzone:
 
@@ -25,7 +25,7 @@ Każdy nowy test portugalski był czerwony na celowo zepsutym kodzie, w dwóch z
 | Dimension           | Verdict |
 | ------------------- | ------- |
 | Plan Adherence      | PASS    |
-| Scope Discipline    | PASS    |
+| Scope Discipline    | WARNING |
 | Safety & Quality    | PASS    |
 | Architecture        | PASS    |
 | Pattern Consistency | PASS    |
@@ -64,3 +64,13 @@ Papier (4.4, 4.5) i głośnik na telefonach (4.6) czekają na użytkowniczkę.
 - **Detail**: „Policz” doszła po napisaniu planu. Wspólne testy, smoke i pomiar wydruku obejmują ją na kartce i w grze, w każdym sposobie odpowiedzi.
 - **Fix**: Nic do zrobienia.
 - **Decision**: ACCEPTED
+
+### F4 — Polecenie Labiryntu liczbowego wychodziło z dymka na Linuksie
+
+- **Severity**: ⚠️ WARNING
+- **Impact**: 🔎 MEDIUM — real tradeoff; pause to reason through it
+- **Dimension**: Scope Discipline
+- **Location**: src/lib/sheet/speech.ts (`fitsBubble`)
+- **Detail**: Znalezione przez CI po otwarciu PR: 2258 testów zielonych, 1 czerwony. Lokalne e2e na Windows ma węższą czcionkę i było zielone.
+- **Fix**: Dymek liczy cyfry według ich prawdziwej szerokości, więc zdanie łamie się na dwie linie. Zmienia to też łamanie poleceń tej karty po hiszpańsku i francusku przy części postaci. Nowy test w `speech.test.ts` był czerwony na starym kodzie.
+- **Decision**: FIXED
