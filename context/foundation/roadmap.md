@@ -53,7 +53,7 @@ Rodzic przedszkolaka wyczerpał darmowe karty o właściwej skali trudności, a 
 | S-73 | german-version               | Rodzic używa aplikacji i drukuje karty po niemiecku                                                                                                          | S-72          | MS-02               | in-progress |
 | S-74 | spanish-version              | Rodzic używa aplikacji i drukuje karty po hiszpańsku                                                                                                         | S-72          | MS-02               | in-progress |
 | S-75 | portuguese-version           | Rodzic używa aplikacji i drukuje karty po portugalsku                                                                                                        | S-72          | MS-02               | in-progress |
-| S-76 | french-version               | Rodzic używa aplikacji i drukuje karty po francusku                                                                                                          | S-72          | MS-02               | proposed    |
+| S-76 | french-version               | Rodzic używa aplikacji i drukuje karty po francusku                                                                                                          | S-72          | MS-02               | in-progress |
 | S-77 | recorded-instructions        | Dziecko stuka głośnik w widoku gry i słyszy nagrane polecenie karty zamiast syntezy mowy                                                                     | F-04          | MS-03               | proposed    |
 | S-58 | sudoku-on-screen-parent-view | Rodzic po wyjściu z gry na ekranie widzi na stronie karty, jak poszło (kiedy rozwiązane, gdzie dziecko się myliło), bez zapisu                               | —             | MS-04, US-43        | blocked     |
 | S-78 | clock-read-on-screen         | Dziecko wpisuje godzinę klawiaturą cyfr przy tarczy zegara (tryb Odczytaj) na ekranie i sprawdza ✓                                                           | —             | MS-05               | done        |
@@ -161,7 +161,7 @@ Foundations below assume these are present and do NOT re-scaffold them.
 - **Blockers:** Tłumaczenie sprawdza osoba znająca język (GitHub 704).
 - **Unknowns:** —
 - **Risk:** Fundament (GitHub 699) wymienia w zakresie cztery języki, a issue francuski doszedł później; wariant (Francja) wystarczy zapisać w zmianie.
-- **Status:** proposed
+- **Status:** in-progress
 
 ### S-77: Nagrane polecenia w głośniku
 
@@ -232,19 +232,19 @@ Foundations below assume these are present and do NOT re-scaffold them.
 
 Issues na GitHubie kamienia M-9: #698–#705, #697 i #791. #697 i #705 leżą poza dawnym zestawem „roadmap-slice”; slice'y bez issue (S-79) dostają je przy planowaniu.
 
-| Roadmap ID | Change ID                    | Suggested issue title           | Ready for `/10x-plan` | Notes                                                                       |
-| ---------- | ---------------------------- | ------------------------------- | --------------------- | --------------------------------------------------------------------------- |
-| F-04       | i18n-foundation              | Wielojęzyczność: fundament      | yes                   | GitHub 699; `/10x-new i18n-foundation`, potem `/10x-research` i `/10x-plan` |
-| S-72       | english-version              | Wersja językowa: angielska      | no                    | GitHub 700; po F-04                                                         |
-| S-73       | german-version               | Wersja językowa: niemiecka      | no                    | GitHub 701; po S-72                                                         |
-| S-74       | spanish-version              | Wersja językowa: hiszpańska     | no                    | GitHub 702; po S-72; wariant: Hiszpania                                     |
-| S-75       | portuguese-version           | Wersja językowa: portugalska    | no                    | GitHub 703; po S-72; wariant: Portugalia                                    |
-| S-76       | french-version               | Wersja językowa: francuska      | no                    | GitHub 704; po S-72                                                         |
-| S-77       | recorded-instructions        | Głośnik: nagrane polecenia      | no                    | GitHub 698; po F-04                                                         |
-| S-58       | sudoku-on-screen-parent-view | „Jak poszło” po grze na ekranie | no                    | GitHub 705; blokuje test makiety z dzieckiem                                |
-| S-78       | clock-read-on-screen         | Zegar: tryb Odczytaj na ekranie | yes                   | GitHub 697; `/10x-new clock-read-on-screen`; nowa US i FR, makieta          |
-| S-79       | count-card                   | Karta „Policz”                  | yes                   | Brak issue; framing, makieta i zasady w PRD gotowe; `/10x-plan count-card`  |
-| S-80       | count-on-screen              | Karta „Policz” na ekranie       | yes                   | GitHub 791; makieta przyjęta, zasady w PRD; `/10x-plan count-on-screen`     |
+| Roadmap ID | Change ID                    | Suggested issue title           | Ready for `/10x-plan` | Notes                                                          |
+| ---------- | ---------------------------- | ------------------------------- | --------------------- | -------------------------------------------------------------- |
+| F-04       | i18n-foundation              | Wielojęzyczność: fundament      | no                    | GitHub 699; zrobione, w archiwum                               |
+| S-72       | english-version              | Wersja językowa: angielska      | no                    | GitHub 700; w toku; zostały próby, przegląd językowy i wydanie |
+| S-73       | german-version               | Wersja językowa: niemiecka      | no                    | GitHub 701; w toku                                             |
+| S-74       | spanish-version              | Wersja językowa: hiszpańska     | no                    | GitHub 702; w toku; wariant: Hiszpania                         |
+| S-75       | portuguese-version           | Wersja językowa: portugalska    | no                    | GitHub 703; w toku; wariant: Portugalia                        |
+| S-76       | french-version               | Wersja językowa: francuska      | no                    | GitHub 704; w toku; wariant: Francja                           |
+| S-77       | recorded-instructions        | Głośnik: nagrane polecenia      | no                    | GitHub 698; po F-04                                            |
+| S-58       | sudoku-on-screen-parent-view | „Jak poszło” po grze na ekranie | no                    | GitHub 705; blokuje test makiety z dzieckiem                   |
+| S-78       | clock-read-on-screen         | Zegar: tryb Odczytaj na ekranie | no                    | GitHub 697; zrobione, w archiwum                               |
+| S-79       | count-card                   | Karta „Policz”                  | no                    | Brak issue; w toku: wydruk 1:1 i próba z dzieckiem             |
+| S-80       | count-on-screen              | Karta „Policz” na ekranie       | no                    | GitHub 791; w toku: próba na telefonie i z dzieckiem           |
 
 ## Open Roadmap Questions
 
