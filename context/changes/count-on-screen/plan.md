@@ -272,13 +272,13 @@ Brak. Ustawienia karty i zapisane profile się nie zmieniają.
 
 #### Automated
 
-- [x] 1.1 Testy są zielone, w tym reguły gry: `npm test`
-- [x] 1.2 Lint, zależności i typy są zielone: `npm run lint`, `npm run depcruise`, `npx astro check`
+- [x] 1.1 Testy są zielone, w tym reguły gry: `npm test` — e532a868
+- [x] 1.2 Lint, zależności i typy są zielone: `npm run lint`, `npm run depcruise`, `npx astro check` — e532a868
 
 #### Manual
 
 - [ ] 1.3 Reguły w `play.ts` zgadzają się z US-56 punkt po punkcie
-- [x] 1.4 `/10x-impl-review` fazy 1 jest zapisany w `reviews/`, a trafne uwagi poprawione przed PR
+- [x] 1.4 `/10x-impl-review` fazy 1 jest zapisany w `reviews/`, a trafne uwagi poprawione przed PR — e532a868
 
 ### Phase 2: Widok gry
 
