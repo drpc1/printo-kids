@@ -652,9 +652,9 @@ Francuski to szósty słownik. Dziś każda wyspa ładuje słowniki wszystkich j
 
 #### Manual
 
-- [ ] 4.4 16 kart po francusku w Chrome: jedna strona A4, margines 10 mm, tekst w dymku, w linii i w kółku startu
-- [ ] 4.5 Trzy najciaśniejsze karty w Safari, Chrome iOS i Brave iOS
-- [ ] 4.6 Głośnik na iPhonie i Androidzie czyta na `/fr/<karta>` po francusku, drugie stuknięcie przerywa; zanotowany region głosu
+- [x] 4.4 16 kart po francusku w Chrome: jedna strona A4, margines 10 mm, tekst w dymku, w linii i w kółku startu — 69033a75
+- [x] 4.5 Trzy najciaśniejsze karty w Safari, Chrome iOS i Brave iOS — 69033a75
+- [x] 4.6 Głośnik na iPhonie i Androidzie czyta na `/fr/<karta>` po francusku, drugie stuknięcie przerywa; zanotowany region głosu — 69033a75
 
 ### Phase 5: Przegląd osoby znającej francuski
 
