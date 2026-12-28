@@ -41,4 +41,4 @@ Polskie zdania głośnika idą za poleceniami z kartki skróconymi do jednego zd
 
 ### Mutacje i próba, 2026-12-28
 
-Reguły gry są sprawdzone mutacjami (`reviews/stryker-results.md`). Próba na iPhonie, na Androidzie i z dzieckiem jeszcze się nie odbyła: listę kroków i pytań ma `proba.md`, a jej wnioski trafią tutaj i do PRD (Open Questions 33, część o ekranie).
+Reguły gry są sprawdzone mutacjami (`reviews/stryker-results.md`). Sprawdzone ręcznie i przyjęte: wygląd gry zgodny z makietą, głośnik, teksty we wszystkich językach oraz gra na iPhonie w Safari, w pionie i w poziomie. Zostają Android w Chrome i próba z dzieckiem: listę kroków i pytań ma `proba.md`, a wnioski trafią tutaj i do PRD (Open Questions 33, część o ekranie).
