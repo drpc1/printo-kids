@@ -54,3 +54,24 @@ export const line = (
 
 /** Gives a figure its natural color for the colored card; black-and-white drawing ignores it. */
 export const tinted = (crayon: IconCrayon, figure: IconFigure): IconFigure => ({ ...figure, crayon });
+
+/** A filled outline in its natural color. */
+export const fill = (crayon: IconCrayon, d: string): IconFigure => tinted(crayon, outline("ink", d));
+/** A line in its natural color. */
+export const pen = (crayon: IconCrayon, width: number, d: string): IconFigure =>
+  tinted(crayon, stroked("ink", width, d));
+/** A white line cut into the figure under it. */
+export const cut = (width: number, d: string): IconFigure => stroked("paper", width, d);
+/** A part lying on another one, set apart by a white line around it, so the two stay apart without colors too. */
+export const over = (crayon: IconCrayon, d: string, gap = 5): IconFigure[] => [cut(gap, d), fill(crayon, d)];
+/** A white part with an outline. */
+export const white = (crayon: IconCrayon, d: string, width = 3.6): IconFigure[] => [
+  outline("paper", d),
+  pen(crayon, width, d),
+];
+/** A wheel with a white ring around it. */
+export const wheel = (cx: number, cy: number, r: number): IconFigure[] => [
+  circle("paper", cx, cy, r + 3),
+  tinted("gray", circle("ink", cx, cy, r)),
+  circle("paper", cx, cy, r * 0.42),
+];

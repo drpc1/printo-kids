@@ -33,7 +33,7 @@ export const ICON_CATEGORY_NAMES: Record<IconCategory, string> = {
   ubrania: "Ubrania",
 };
 
-/** Every icon, category by category in `ICON_CATEGORIES` order (the hand-drawn ones of a category before the traced ones). */
+/** Every icon, category by category in `ICON_CATEGORIES` order. */
 export const ICONS: readonly Icon[] = [
   ...ZWIERZETA_ICONS,
   ...JEDZENIE_ICONS,
