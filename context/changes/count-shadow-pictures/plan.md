@@ -174,7 +174,7 @@ Karta nie jest zapisywana, profil się nie zmienia.
 
 #### Automated
 
-- [ ] 3.1 Skrypt miniatur przechodzi, a w diffie zmieniają się tylko miniatury „Policz”
+- [x] 3.1 Skrypt miniatur przechodzi, a w diffie zmieniają się tylko miniatury „Policz”
 
 #### Manual
 
