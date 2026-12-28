@@ -36,7 +36,7 @@ void describe("count levels", () => {
     assert.deepEqual(
       COUNT_ANSWER_MODES.map((mode) => [mode.id, MESSAGES.pl[mode.instructionKey]]),
       [
-        ["kropki", "Policz obrazki. Narysuj tyle samo kropek."],
+        ["kropki", "Narysuj tyle kropek, ile jest obrazków."],
         ["zakresl", "Policz obrazki. Zakreśl, ile ich jest."],
         ["wpisz", "Policz obrazki. Wpisz, ile ich jest."],
       ],

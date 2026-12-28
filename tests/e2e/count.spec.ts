@@ -66,7 +66,7 @@ test("the four levels draw their rows or their mixed field", async ({ page }) =>
 test("Odpowiedź and Kolory keep the same pictures in the same places", async ({ page }) => {
   const sheet = await open(page);
   const before = await places(sheet);
-  await expect(sheet).toContainText("Narysuj tyle samo");
+  await expect(sheet).toContainText("Narysuj tyle kropek");
 
   await choose(page, "Odpowiedź", "Zakreśl liczbę", "Zakreśl liczbę");
   await expect(sheet.locator("[data-choice]")).toHaveCount(12);
