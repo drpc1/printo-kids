@@ -83,4 +83,4 @@ Próg 5% z planu powstał, gdy każda wyspa ładowała słowniki wszystkich jęz
 - `npm test`: 3707 z 3708 przeszło, 1 pominięty (test pomijany też przed fazą), 0 czerwonych
 - `npx astro check`: 0 błędów; `npm run lint`, `npm run depcruise`, `npm run build`: zielone
 - e2e na projektach CI: 3640 testów, 1903 przeszły, 1737 pominiętych (warunki projektu), 0 czerwonych
-- Ręczne 3.6–3.8: czekają na użytkowniczkę
+- Ręczne 3.6–3.8: potwierdzone przez użytkowniczkę 2026-12-28
