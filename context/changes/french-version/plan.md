@@ -630,11 +630,11 @@ Francuski to szósty słownik. Dziś każda wyspa ładuje słowniki wszystkich j
 
 #### Automated
 
-- [x] 3.1 Kompletność słownika, typografia, dopasowanie druku, waluta i głos: `npm test`
-- [x] 3.2 Typy, lint, zależności i build: `npx astro check`, `npm run lint`, `npm run depcruise`, `npm run build`
-- [x] 3.3 Miniatury pozostałych języków bez zmian po `npm run thumbnails`
-- [x] 3.4 Istniejące e2e na projektach CI
-- [x] 3.5 Rozmiar paczki przed i po zapisany w PR
+- [x] 3.1 Kompletność słownika, typografia, dopasowanie druku, waluta i głos: `npm test` — bd4ad7e1
+- [x] 3.2 Typy, lint, zależności i build: `npx astro check`, `npm run lint`, `npm run depcruise`, `npm run build` — bd4ad7e1
+- [x] 3.3 Miniatury pozostałych języków bez zmian po `npm run thumbnails` — bd4ad7e1
+- [x] 3.4 Istniejące e2e na projektach CI — bd4ad7e1
+- [x] 3.5 Rozmiar paczki przed i po zapisany w PR — bd4ad7e1
 
 #### Manual
 
