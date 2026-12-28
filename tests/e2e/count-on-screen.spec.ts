@@ -107,12 +107,19 @@ async function expectSolved(page: Page): Promise<void> {
   await expect(game(page).locator("[data-wrong]")).toHaveCount(0);
 }
 
-/** Each drawn picture: its icon, its place relative to the first one of its group, and its colors. */
+/** Each drawn picture: its drawing, its place relative to the first one of its group, and how it looks. */
 function drawn(pictures: Locator): Promise<{ icon: string; dx: number; dy: number; look: string }[]> {
-  return pictures.evaluateAll((icons) => {
-    const placed = icons.map((icon) => {
-      const [x, y, scale] = (icon.getAttribute("transform") ?? "").match(/-?\d+(\.\d+)?(e-?\d+)?/g)?.map(Number) ?? [];
-      return { icon: icon.getAttribute("data-icon") ?? "", x, y, look: `${scale.toFixed(4)} ${icon.innerHTML}` };
+  return pictures.evaluateAll((drawings) => {
+    const placed = drawings.map((drawing) => {
+      const field = drawing.firstElementChild;
+      const [x, y, scale] =
+        (field?.getAttribute("transform") ?? "").match(/-?\d+(\.\d+)?(e-?\d+)?/g)?.map(Number) ?? [];
+      return {
+        icon: drawing.getAttribute("data-drawing") ?? "",
+        x,
+        y,
+        look: `${scale.toFixed(4)} ${field?.hasAttribute("data-shadow")} ${field?.innerHTML}`,
+      };
     });
     return placed.map(({ icon, x, y, look }) => {
       const first = placed.find((other) => other.icon === icon) ?? { x, y };
@@ -143,8 +150,8 @@ for (const { level, colors } of [
     page,
   }) => {
     const counts = await open(page, level, undefined, colors);
-    const paper = await drawn(page.locator("svg[data-card-key] [data-picture] [data-icon]"));
-    const onView = game(page).locator("[data-picture-field] [data-icon]");
+    const paper = await drawn(page.locator("svg[data-card-key] [data-picture] [data-drawing]"));
+    const onView = game(page).locator("[data-picture-field] [data-drawing]");
     if (level === 4) {
       expect(await drawn(onView)).toEqual(paper);
       return;
@@ -279,6 +286,10 @@ test("a counted picture goes faint and back, changes no answer, and leaving then
   const first = game(page).locator("[data-mark]").first();
   await first.click();
   await expect(first).toHaveAttribute("aria-pressed", "true");
+  const faint = game(page).locator("[data-picture-field] .opacity-30");
+  await expect(faint).toHaveCount(1);
+  await expect(faint).toHaveCSS("opacity", "0.3");
+  await expect(faint.locator("[data-drawing]")).toHaveCount(1);
   await expect(game(page).locator("[data-entry]:not([data-entry=''])")).toHaveCount(0);
   await expect(check(page)).toBeDisabled();
   expect(await wordsOnView(page)).toEqual([]);
@@ -288,6 +299,7 @@ test("a counted picture goes faint and back, changes no answer, and leaving then
   await ask.getByRole("button", { name: "Zostań" }).click();
   await first.click();
   await expect(first).toHaveAttribute("aria-pressed", "false");
+  await expect(faint).toHaveCount(0);
   await game(page).getByRole("button", { name: "Wyjdź" }).click();
   await expect(game(page)).toHaveCount(0);
   await expect(page.getByRole("img", { name: "Policz" })).toBeVisible();

@@ -1,27 +1,27 @@
-import { ICON_CATEGORIES, ICONS, iconsOfCategory, type Icon } from "../odd-one-out/icons.ts";
 import { pick, shuffle } from "../sequence/random.ts";
-import { countCardKey, iconSize, type CountCard, type CountChoices, type CountGroup } from "./card.ts";
+import { PICTURE_CATEGORIES } from "../shadows/categories.ts";
+import { countCardKey, pictureSize, type CountCard, type CountChoices, type CountGroup } from "./card.ts";
 import type { CountLevel, CountSize } from "./levels.ts";
+import { countPicturesOfCategory, showSameThing } from "./pictures.ts";
 import { placeSpots } from "./placement.ts";
 
 export type { CountCard, CountGroup } from "./card.ts";
 
 export const MAX_ATTEMPTS = 50;
 
-/** One icon per kind, never twice; on the mixed levels each from another category, so no two look alike. */
-function drawIcons(random: () => number, level: CountLevel): Icon[] {
-  if (!level.mixed) return shuffle(random, [...ICONS]).slice(0, level.kinds);
-  return shuffle(random, [...ICON_CATEGORIES])
-    .slice(0, level.kinds)
-    .map((category) => {
-      const icons = iconsOfCategory(category);
-      return icons[pick(random, icons.length)];
-    });
+/** One drawing per kind, each from another category and never a second drawing of a thing already taken. */
+function drawPictures(random: () => number, level: CountLevel): string[] {
+  const taken: string[] = [];
+  for (const category of shuffle(random, [...PICTURE_CATEGORIES]).slice(0, level.kinds)) {
+    const pool = countPicturesOfCategory(category.id).filter((id) => !taken.some((other) => showSameThing(id, other)));
+    taken.push(pool[pick(random, pool.length)]);
+  }
+  return taken;
 }
 
-function sizeOf(icon: Icon, level: CountLevel): CountSize {
-  const size = iconSize(icon.id, level.iconMm);
-  if (size === null) throw new Error(`count: unknown icon ${icon.id}`);
+function sizeOf(pictureId: string, level: CountLevel): CountSize {
+  const size = pictureSize(pictureId, level.pictureMm);
+  if (size === null) throw new Error(`count: unknown picture ${pictureId}`);
   return size;
 }
 
@@ -44,22 +44,22 @@ function drawAllChoices(random: () => number, level: CountLevel, counts: readonl
 function drawCard(random: () => number, level: CountLevel): CountCard {
   const range = Array.from({ length: level.max - level.min + 1 }, (_, index) => level.min + index);
   const counts = shuffle(random, range).slice(0, level.kinds);
-  const icons = drawIcons(random, level);
-  const sizes = icons.map((icon, index) => Array<CountSize>(counts[index]).fill(sizeOf(icon, level)));
+  const pictures = drawPictures(random, level);
+  const sizes = pictures.map((id, index) => Array<CountSize>(counts[index]).fill(sizeOf(id, level)));
 
   let groups: CountGroup[];
   if (level.mixed) {
     const spots = placeSpots(random, sizes.flat(), level.field, level.gapMm);
     let taken = 0;
-    groups = icons.map((icon, index) => {
+    groups = pictures.map((pictureId, index) => {
       const own = spots.slice(taken, taken + counts[index]);
       taken += counts[index];
-      return { iconId: icon.id, count: counts[index], spots: own, choices: null };
+      return { pictureId, count: counts[index], spots: own, choices: null };
     });
   } else {
     const choices = drawAllChoices(random, level, counts);
-    groups = icons.map((icon, index) => ({
-      iconId: icon.id,
+    groups = pictures.map((pictureId, index) => ({
+      pictureId,
       count: counts[index],
       spots: placeSpots(random, sizes[index], level.field, level.gapMm),
       choices: choices[index],
@@ -69,7 +69,7 @@ function drawCard(random: () => number, level: CountLevel): CountCard {
 }
 
 /**
- * Draws a card: a different number of pictures for every kind, the icons, and their places. The answer follows from
+ * Draws a card: a different number of pictures for every kind, the drawings, and their places. The answer follows from
  * the construction, so there is nothing to search; null only when the card equals the previous one `MAX_ATTEMPTS`
  * times.
  */

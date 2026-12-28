@@ -1,3 +1,7 @@
+// Makieta historyczna: rysuje kartę „Policz” z prostymi ikonami, sprzed zmiany count-shadow-pictures. Uruchomi się
+// na kodzie z commitu d21f53ee; nie jest sprawdzana typami.
+// eslint-disable-next-line @typescript-eslint/ban-ts-comment
+// @ts-nocheck
 // Podgląd karty „Policz” (S-79, faza 1) z prawdziwego generatora i układu, do akceptacji przed budową strony.
 // Pisze do tego folderu preview-*.png i jeden preview.pdf (A4, 1:1). Strona i arkusz produktu powstają w fazie 2.
 // Uruchom z katalogu repo:

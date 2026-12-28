@@ -1673,7 +1673,7 @@ Wartości poziomów i progi potwierdził wydruk użytkowniczki (Open Questions 2
 
 Kształt karty ustaliła użytkowniczka na makiecie (`context/changes/count-card/mockup.mts`). Aplikacja zawsze tworzy kartę, w której każda grupa do policzenia ma jedną odpowiedź z samej konstrukcji: liczbę ułożonych obrazków, bez solvera. Kartka to pionowy prostokąt A4 z poleceniem i zadaniem pod nim. Poziom wyznacza, co i do ilu dziecko liczy; „Odpowiedź” wyznacza, jak pokazuje wynik.
 
-Obrazek to ikona z karty „Który nie pasuje”. Wszystkie obrazki jednego rodzaju to ta sama ikona w tej samej wielkości, bez obrotu i odbicia. Rodzaj nie powtarza się na karcie. Na Poziomach 3–4 każdy rodzaj jest z innej kategorii ikon, żeby dziecko nie myliło podobnych sylwetek. Wielkość obrazka to jego dłuższy bok.
+Obrazek to rysunek z katalogu karty „Cienie”, z dziewięciu kategorii rysunków karty „Który nie pasuje”, bez 15 rysunków, których czarną sylwetkę trudno nazwać (lista w `src/lib/count/pictures.ts`; pozostałe karty mają je nadal). Wszystkie obrazki jednego rodzaju to ten sam rysunek w tej samej wielkości, bez obrotu i odbicia. Na każdym poziomie każdy rodzaj jest z innej kategorii, a dwa rysunki tej samej rzeczy z różnych kategorii (żółwie; wróbel wśród zwierząt i ptaki) nie stoją na jednej karcie; takie grupy wskazuje się jawnie, bo porównanie cieni ich nie wykrywa. Wielkość obrazka to jego dłuższy bok.
 
 | Poziom | Dziecko liczy                    | Liczby na karcie (startowe) | Układ                            | Obrazek (około) | Najmniejszy odstęp | Odpowiedź           |
 | ------ | -------------------------------- | --------------------------- | -------------------------------- | --------------- | ------------------ | ------------------- |
@@ -1696,7 +1696,7 @@ Trzy liczby do zakreślenia to trzy kolejne liczby, rosnąco, od 1 do największ
 
 Rzędy dzieli cienka przerywana szara linia, a miejsca na odpowiedź stoją przy prawym marginesie. Pole z wymieszanymi obrazkami ma ramkę; odpowiedzi stoją pod nią, poza polem.
 
-Kolory (US-55): osobne ustawienie rodzica, niezależne od poziomu, domyślnie wyłączone (czarne sylwetki z białymi detalami). Włączone: ikona ma swoje naturalne kolory, jak w regule kategorii karty „Który nie pasuje”; ramki i liczby zostają czarne. Ani przełącznik, ani „Odpowiedź” nie układają nowej karty.
+Kolory (US-55): osobne ustawienie rodzica, niezależne od poziomu, domyślnie wyłączone (czarne cienie rysunków, bez detali). Włączone: kolorowe rysunki, jak w regule kategorii karty „Który nie pasuje”; ramki i liczby zostają czarne. Ani przełącznik, ani „Odpowiedź” nie układają nowej karty.
 
 Reguły, które generator sprawdza: liczby są w zakresie poziomu i nie powtarzają się na karcie; w polu jest dokładnie tyle obrazków każdego rodzaju, ile wynosi odpowiedź; obrazki jednego rodzaju są identyczne, a rodzaje się nie powtarzają (na Poziomach 3–4 są też z różnych kategorii); dwa obrazki nie są bliżej niż najmniejszy odstęp poziomu; przy zakreślaniu dokładnie jedna z trzech liczb jest dobra; wszystko mieści się w swoich polach i na A4 z marginesem 10 mm. Karta, która łamie którąś z tych reguł, nie jest pokazana. Karta nie ma „Pokaż rozwiązanie” ani kategorii. Każde Generuj daje inne obrazki, inne liczby albo inne rozłożenie niż poprzednia karta. Wartości są startowe i zostają potwierdzone na wydruku (Open Questions 33). Wynikiem jest karta A4: zadanie zajmuje większą część strony i zachowuje margines co najmniej 10 mm.
 

@@ -1,7 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, test } from "node:test";
-import { ICONS } from "../odd-one-out/icons.ts";
-import { countCardKey, countCardProblems, iconSize, type CountCard, type CountGroup } from "./card.ts";
+import { countCardKey, countCardProblems, pictureSize, type CountCard, type CountGroup } from "./card.ts";
 import { generateCountCard } from "./generate.ts";
 import { countLevelById, type CountLevelId } from "./levels.ts";
 import { seeded } from "./test-random.ts";
@@ -21,7 +20,7 @@ function withGroup(c: CountCard, at: number, change: Partial<CountGroup>): Count
   return { ...c, groups: c.groups.map((group, index) => (index === at ? { ...group, ...change } : group)) };
 }
 
-/** A legal row card with chosen numbers: the generated card gives the icons and places. */
+/** A legal row card with chosen numbers: the generated card gives the drawings and places. */
 function rows(numbers: readonly [number, readonly [number, number, number]][]): CountCard {
   const c = card("poziom1");
   return {
@@ -58,21 +57,26 @@ void describe("countCardProblems", () => {
     assert.ok(codes(withGroup(c, 0, { spots: c.groups[0].spots.slice(1) })).includes("wrong-spot-count"));
   });
 
-  void test("icons: known, never twice, and of different categories when mixed", () => {
+  void test("drawings: known, not left out, and never twice", () => {
     const c = card("poziom3");
-    assert.ok(codes(withGroup(c, 0, { iconId: "nie-ma" })).includes("unknown-icon"));
-    assert.ok(codes(withGroup(c, 0, { iconId: c.groups[1].iconId })).includes("duplicate-icon"));
-    const other = ICONS.find((icon) => icon.id === c.groups[1].iconId);
-    assert.ok(other);
-    const sibling = ICONS.find((icon) => icon.category === other.category && icon.id !== other.id);
-    assert.ok(sibling);
-    assert.ok(codes(withGroup(c, 0, { iconId: sibling.id })).includes("duplicate-category"));
+    assert.ok(codes(withGroup(c, 0, { pictureId: "nie-ma" })).includes("unknown-picture"));
+    assert.ok(codes(withGroup(c, 0, { pictureId: "chatka" })).includes("unknown-picture"));
+    assert.ok(codes(withGroup(c, 0, { pictureId: c.groups[1].pictureId })).includes("duplicate-picture"));
   });
 
-  void test("two kinds of one category may share a card with rows", () => {
-    const [first, second] = ICONS.filter((icon) => icon.category === "zwierzeta");
-    const c = withGroup(withGroup(card("poziom1"), 0, { iconId: first.id }), 1, { iconId: second.id });
-    assert.ok(!codes(c).includes("duplicate-category"));
+  void test("every kind is of another category, with rows too", () => {
+    for (const id of ["poziom1", "poziom3"] as const) {
+      const c = withGroup(withGroup(card(id), 0, { pictureId: "kot" }), 1, { pictureId: "krolik" });
+      assert.ok(codes(c).includes("duplicate-category"), id);
+    }
+  });
+
+  void test("two drawings of one thing never share a card", () => {
+    const pair = (first: string, second: string) =>
+      codes(withGroup(withGroup(card("poziom1"), 0, { pictureId: first }), 1, { pictureId: second }));
+    assert.ok(pair("zolw", "morskie-kawaii-3").includes("same-thing-twice"));
+    assert.ok(pair("zwierzatka-6", "ptaki-1").includes("same-thing-twice"));
+    assert.ok(!pair("zolw", "ptaki-1").includes("same-thing-twice"));
   });
 
   void test("pictures stay in the field and keep the smallest gap", () => {
@@ -82,7 +86,7 @@ void describe("countCardProblems", () => {
     assert.ok(codes(withGroup(c, 0, { spots: [{ x: -1, y: 0 }, ...rest] })).includes("outside-field"));
 
     const level = countLevelById("poziom1");
-    const size = iconSize(c.groups[0].iconId, level.iconMm);
+    const size = pictureSize(c.groups[0].pictureId, level.pictureMm);
     assert.ok(size);
     const beside = (gap: number) =>
       withGroup(c, 0, {
@@ -134,11 +138,11 @@ void describe("countCardProblems", () => {
 });
 
 void describe("countCardKey", () => {
-  void test("changes with an icon, a number or a place, not with the numbers to circle", () => {
+  void test("changes with a drawing, a number or a place, not with the numbers to circle", () => {
     const c = card("poziom1");
     const [first, ...rest] = c.groups[0].spots;
     const key = countCardKey(c);
-    assert.notEqual(countCardKey(withGroup(c, 0, { iconId: "inna" })), key);
+    assert.notEqual(countCardKey(withGroup(c, 0, { pictureId: "inna" })), key);
     assert.notEqual(countCardKey(withGroup(c, 0, { count: 9 })), key);
     assert.notEqual(countCardKey(withGroup(c, 0, { spots: [{ x: first.x + 1, y: first.y }, ...rest] })), key);
     assert.equal(countCardKey(withGroup(c, 0, { choices: null })), key);

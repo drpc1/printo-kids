@@ -19,7 +19,7 @@ export interface CountLevel extends LevelTextSource {
   min: number;
   max: number;
   /** Longer side of a picture, mm. */
-  iconMm: number;
+  pictureMm: number;
   /** Smallest distance between two pictures, mm. */
   gapMm: number;
   /** Where the pictures lie: the field of one row, or the shared field. */
@@ -39,7 +39,7 @@ export const COUNT_LEVELS: readonly CountLevel[] = [
     kinds: 4,
     min: 2,
     max: 5,
-    iconMm: 21,
+    pictureMm: 21,
     gapMm: 4,
     field: { width: 98, height: 52.75 },
     dots: { width: 70, height: 40 },
@@ -52,7 +52,7 @@ export const COUNT_LEVELS: readonly CountLevel[] = [
     kinds: 4,
     min: 6,
     max: 10,
-    iconMm: 14,
+    pictureMm: 14,
     gapMm: 3,
     field: { width: 118, height: 52.75 },
     dots: { width: 62, height: 42 },
@@ -65,7 +65,7 @@ export const COUNT_LEVELS: readonly CountLevel[] = [
     kinds: 4,
     min: 4,
     max: 10,
-    iconMm: 19,
+    pictureMm: 19,
     gapMm: 3.5,
     field: { width: 180, height: 175 },
     dots: null,
@@ -78,7 +78,7 @@ export const COUNT_LEVELS: readonly CountLevel[] = [
     kinds: 3,
     min: 11,
     max: 20,
-    iconMm: 14,
+    pictureMm: 14,
     gapMm: 3.5,
     field: { width: 180, height: 175 },
     dots: null,

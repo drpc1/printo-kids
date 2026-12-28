@@ -1,6 +1,6 @@
-import { iconBounds } from "../odd-one-out/icon-bounds.ts";
-import { ICON_BOX, iconById } from "../odd-one-out/icons.ts";
-import { iconSize, type CountCard, type CountGroup } from "./card.ts";
+import type { PictureField } from "../shadows/layout.ts";
+import { PICTURE_BOX } from "../shadows/picture-format.ts";
+import { pictureBounds, pictureSize, type CountCard, type CountGroup } from "./card.ts";
 import { countLevelById, type CountAnswerMode, type CountLevel, type CountSize } from "./levels.ts";
 import { COUNT_SHEET } from "./sheet.ts";
 
@@ -13,7 +13,7 @@ export interface CountRect extends CountSize {
 }
 
 export interface CountPicture extends CountRect {
-  iconId: string;
+  pictureId: string;
   /** Index of the kind in the card. */
   group: number;
 }
@@ -49,27 +49,25 @@ export interface CountSheetLayout {
 }
 
 /**
- * The `ICON_BOX` square (centre and side, mm) to draw an icon in, so that its outline lands exactly on the picture:
- * the layout places outlines, while the icon is drawn from its whole square.
+ * The square to draw a drawing in, so that its outline lands exactly on the picture: the layout places outlines, while
+ * the drawing is drawn from its whole box.
  */
-export function iconSquare(picture: CountPicture): { cx: number; cy: number; size: number } {
-  const icon = iconById(picture.iconId);
-  if (icon === undefined) throw new Error(`count layout: unknown icon ${picture.iconId}`);
-  const bounds = iconBounds(icon);
+export function pictureField(picture: CountPicture): PictureField {
+  const bounds = pictureBounds(picture.pictureId);
+  if (bounds === null) throw new Error(`count layout: unknown picture ${picture.pictureId}`);
   const scale = picture.width / (bounds.x1 - bounds.x0);
-  const size = ICON_BOX * scale;
-  return { size, cx: picture.x - bounds.x0 * scale + size / 2, cy: picture.y - bounds.y0 * scale + size / 2 };
+  return { x: picture.x - bounds.x0 * scale, y: picture.y - bounds.y0 * scale, size: PICTURE_BOX * scale };
 }
 
-function pictureAt(iconId: string, side: number, group: number, at: (size: CountSize) => { x: number; y: number }) {
-  const size = iconSize(iconId, side);
-  if (size === null) throw new Error(`count layout: unknown icon ${iconId}`);
-  return { iconId, group, ...size, ...at(size) };
+function pictureAt(pictureId: string, side: number, group: number, at: (size: CountSize) => { x: number; y: number }) {
+  const size = pictureSize(pictureId, side);
+  if (size === null) throw new Error(`count layout: unknown picture ${pictureId}`);
+  return { pictureId, group, ...size, ...at(size) };
 }
 
 function picturesOf(group: CountGroup, index: number, level: CountLevel, left: number, top: number): CountPicture[] {
   return group.spots.map((spot) =>
-    pictureAt(group.iconId, level.iconMm, index, () => ({ x: left + spot.x, y: top + spot.y })),
+    pictureAt(group.pictureId, level.pictureMm, index, () => ({ x: left + spot.x, y: top + spot.y })),
   );
 }
 
@@ -120,7 +118,7 @@ function mixedTask(card: CountCard, level: CountLevel, top: number): Task {
       picturesOf(group, index, level, frame.x + pile.pad, frame.y + pile.pad),
     ),
     keys: card.groups.map((group, index) =>
-      pictureAt(group.iconId, answers.iconMm, index, (size) => ({
+      pictureAt(group.pictureId, answers.pictureMm, index, (size) => ({
         x: centre(index) - size.width / 2,
         y: stripTop + answers.iconBottom - size.height,
       })),

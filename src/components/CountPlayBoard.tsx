@@ -1,11 +1,11 @@
 import { memo, type CSSProperties, type MouseEvent, type PointerEvent, type ReactNode, type Ref } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import { IconPicture } from "@/components/OddOneOutPicture";
+import { CountDrawing } from "@/components/CountDrawing";
 import { WRONG_SYMBOL_MOTION } from "@/components/WrongCellMark";
 import { useLanguage } from "@/hooks/useLanguage";
 import { t } from "@/i18n/t";
-import { countCardKey, iconSize, type CountCard, type CountSpot } from "@/lib/count/card";
-import { iconSquare } from "@/lib/count/layout";
+import { countCardKey, pictureSize, type CountCard, type CountSpot } from "@/lib/count/card";
+import { pictureField } from "@/lib/count/layout";
 import { countLevelById, type CountLevel, type CountSize } from "@/lib/count/levels";
 import { canTurn, COUNT_DOT, type CountDot, type CountPlayEntry, type CountPlayState } from "@/lib/count/play";
 import { cn } from "@/lib/utils";
@@ -36,50 +36,61 @@ function keepFocus(event: PointerEvent<HTMLButtonElement>): void {
 
 /** One picture of the field, faint once the child has counted it. Only the marked one redraws after a tap. */
 const FieldPicture = memo(function FieldPicture({
-  iconId,
+  pictureId,
   spot,
   side,
   colors,
   marked,
 }: {
-  iconId: string;
+  pictureId: string;
   spot: CountSpot;
   side: number;
   colors: boolean;
   marked: boolean;
 }) {
-  const size = iconSize(iconId, side);
+  const size = pictureSize(pictureId, side);
   if (size === null) {
     return null;
   }
   return (
     <g className={cn("transition-opacity duration-100 motion-reduce:transition-none", marked && "opacity-30")}>
-      <IconPicture iconId={iconId} {...iconSquare({ iconId, group: 0, ...spot, ...size })} colors={colors} />
+      <CountDrawing
+        pictureId={pictureId}
+        field={pictureField({ pictureId, group: 0, ...spot, ...size })}
+        colors={colors}
+      />
     </g>
   );
 });
 
+/** Room around the drawing in the strip (its side is 10), so the outline is not cut at the edge. */
+const STRIP_PAD = 0.2;
+
 /** The picture of a group alone, for its place in the strip. */
 const GroupPicture = memo(function GroupPicture({
-  iconId,
+  pictureId,
   colors,
   mixed,
 }: {
-  iconId: string;
+  pictureId: string;
   colors: boolean;
   mixed: boolean;
 }) {
-  const size = iconSize(iconId, 10);
+  const size = pictureSize(pictureId, 10);
   if (size === null) {
     return null;
   }
   return (
     <svg
-      viewBox={`0 0 ${size.width} ${size.height}`}
+      viewBox={`${-STRIP_PAD} ${-STRIP_PAD} ${size.width + 2 * STRIP_PAD} ${size.height + 2 * STRIP_PAD}`}
       aria-hidden
       className={cn("play-upright-roomy:size-11 size-8 flex-none", mixed && "play-short:size-[26px]")}
     >
-      <IconPicture iconId={iconId} {...iconSquare({ iconId, group: 0, x: 0, y: 0, ...size })} colors={colors} />
+      <CountDrawing
+        pictureId={pictureId}
+        field={pictureField({ pictureId, group: 0, x: 0, y: 0, ...size })}
+        colors={colors}
+      />
     </svg>
   );
 });
@@ -144,7 +155,7 @@ function CountPlayStrip({
         "play-wide:max-w-none play-upright-roomy:max-w-[600px]",
       )}
     >
-      {card.groups.map(({ iconId }, group) => {
+      {card.groups.map(({ pictureId }, group) => {
         const entry = state.entries[group];
         const value = answered(state, entry);
         const shown = group === state.group && !state.solved;
@@ -178,7 +189,7 @@ function CountPlayStrip({
               wrong && shown && "ring-primary ring-[3px]",
             )}
           >
-            <GroupPicture iconId={iconId} colors={colors} mixed={mixed} />
+            <GroupPicture pictureId={pictureId} colors={colors} mixed={mixed} />
             <span
               className={cn(
                 "text-primary flex size-[34px] flex-none items-center justify-center rounded-lg text-[21px] leading-none font-bold",
@@ -216,8 +227,8 @@ function PictureField({
   const level = countLevelById(card.levelId);
   const box = framedField(level);
   const pad = level.gapMm / 2;
-  const pictures = card.groups.flatMap(({ iconId, spots }, group) =>
-    level.mixed || group === state.group ? spots.map((spot, picture) => ({ iconId, spot, group, picture })) : [],
+  const pictures = card.groups.flatMap(({ pictureId, spots }, group) =>
+    level.mixed || group === state.group ? spots.map((spot, picture) => ({ pictureId, spot, group, picture })) : [],
   );
   const percent = (part: number, whole: number) => `${(100 * part) / whole}%`;
   return (
@@ -245,19 +256,19 @@ function PictureField({
             stroke="var(--border)"
             strokeWidth={FRAME}
           />
-          {pictures.map(({ iconId, spot, group, picture }) => (
+          {pictures.map(({ pictureId, spot, group, picture }) => (
             <FieldPicture
               key={`${group}-${picture}`}
-              iconId={iconId}
+              pictureId={pictureId}
               spot={spot}
-              side={level.iconMm}
+              side={level.pictureMm}
               colors={colors}
               marked={state.marks[group][picture]}
             />
           ))}
         </svg>
-        {pictures.map(({ iconId, spot, group, picture }, index) => {
-          const size = iconSize(iconId, level.iconMm);
+        {pictures.map(({ pictureId, spot, group, picture }, index) => {
+          const size = pictureSize(pictureId, level.pictureMm);
           return size === null ? null : (
             <button
               key={`${group}-${picture}`}

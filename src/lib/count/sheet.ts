@@ -34,7 +34,7 @@ export const COUNT_SHEET = {
   /** The mixed field: its frame, the space inside it and below it. */
   pile: { radius: 3, pad: 5, gapBelow: 6 },
   /** The strip under the mixed field: a picture of every kind (it shows what to count) and a box for its number. */
-  answers: { height: 52, iconMm: 19, iconBottom: 20, boxTop: 25, box: { width: 28, height: 26 } },
+  answers: { height: 52, pictureMm: 19, iconBottom: 20, boxTop: 25, box: { width: 28, height: 26 } },
   /** How far below a text's centre its baseline lies, in font sizes; no `dominant-baseline` (GitHub 371). */
   baselineShift: 0.36,
 } as const;

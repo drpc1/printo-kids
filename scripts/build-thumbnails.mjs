@@ -85,9 +85,9 @@ import { layoutPlainInstruction } from "../src/lib/sheet/plain-instruction.ts";
 import { codingInstructionKey, codingLevelById, codingModeById } from "../src/lib/coding/levels.ts";
 import { CODING_SHEET } from "../src/lib/coding/sheet.ts";
 import { generateSizeOrderCard } from "../src/lib/size-order/generate.ts";
-import { drawingBounds } from "../src/lib/size-order/drawings.ts";
+import { drawingBounds } from "../src/lib/shadows/bounds.ts";
 import { generateCountCard } from "../src/lib/count/generate.ts";
-import { iconSquare, layoutCountSheet } from "../src/lib/count/layout.ts";
+import { pictureField, layoutCountSheet } from "../src/lib/count/layout.ts";
 import {
   countAnswerModeById,
   countLevelById,
@@ -1264,7 +1264,7 @@ function buildThumbnails(language) {
   console.log(`Wrote ${shadowsOutFile} (${shadowsCard.pictures.length} pairs)`);
 
   // Count card: the same elements CountSheet draws (src/components/CountSheet.tsx), in literal black and white at the
-  // default level (Poziom 1) with "Narysuj kropki" and without colors, positions from `layoutCountSheet`. The band
+  // default level (Poziom 1) with "Narysuj kropki" and without colors (black shadows of the drawings), positions from `layoutCountSheet`. The band
   // holds the plain instruction (no character).
   const COUNT_SEED = 20261227;
   const COUNT = COUNT_SHEET;
@@ -1287,12 +1287,18 @@ function buildThumbnails(language) {
       `<line x1="${COUNT.inset}" y1="${num(y)}" x2="${COUNT.pageWidth - COUNT.inset}" y2="${num(y)}" stroke="#ccc" stroke-width="${COUNT.rowDivider.stroke}" stroke-dasharray="${COUNT.rowDivider.dash} ${COUNT.rowDivider.dash}"/>`,
     );
   }
-  for (const picture of countLayout.pictures) {
-    const { cx, cy, size } = iconSquare(picture);
+  // Every drawing once, then a use per picture: an image drawing is embedded as a data URI and would repeat otherwise.
+  countLines.push("<defs>");
+  for (const { pictureId } of countCard.groups) {
     countLines.push(
-      `<g transform="translate(${num(cx - size / 2)} ${num(cy - size / 2)}) scale(${num(size / ICON_BOX)})">`,
-      ...iconById(picture.iconId).figures.map(oddFigure),
-      "</g>",
+      `<g id="${pictureId}">${shadowsPictureSvg(pictureId, { x: 0, y: 0, size: PICTURE_BOX }, true)}</g>`,
+    );
+  }
+  countLines.push("</defs>");
+  for (const picture of countLayout.pictures) {
+    const { x, y, size } = pictureField(picture);
+    countLines.push(
+      `<use href="#${picture.pictureId}" transform="translate(${num(x)} ${num(y)}) scale(${num(size / PICTURE_BOX)})"/>`,
     );
   }
   for (const box of countLayout.answers) {

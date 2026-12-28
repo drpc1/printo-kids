@@ -1,3 +1,7 @@
+// Makieta historyczna: rysuje kartę „Policz” z prostymi ikonami, sprzed zmiany count-shadow-pictures. Uruchomi się
+// na kodzie z commitu d21f53ee; nie jest sprawdzana typami.
+// eslint-disable-next-line @typescript-eslint/ban-ts-comment
+// @ts-nocheck
 // Makieta „Policz” na ekranie (S-80): wkłada karty z prawdziwego generatora do makieta-szablon.html, zapisuje makieta.html,
 // a potem mierzy ją i robi zrzuty w zrzuty/. Uruchom z katalogu repo:
 //   node --experimental-strip-types context/changes/count-on-screen/makieta.mts
