@@ -291,9 +291,9 @@ Brak. Ustawienia karty i zapisane profile się nie zmieniają.
 
 #### Manual
 
-- [ ] 2.5 Widok na telefonie w pionie i w poziomie oraz na komputerze wygląda jak przyjęta makieta
-- [ ] 2.6 Głośnik czyta właściwe zdanie przy każdej „Odpowiedzi” i na Poziomach 3–4
-- [ ] 2.7 Teksty angielskie są zaakceptowane; pozostałe języki sprawdzone wzrokowo
+- [x] 2.5 Widok na telefonie w pionie i w poziomie oraz na komputerze wygląda jak przyjęta makieta
+- [x] 2.6 Głośnik czyta właściwe zdanie przy każdej „Odpowiedzi” i na Poziomach 3–4
+- [x] 2.7 Teksty angielskie są zaakceptowane; pozostałe języki sprawdzone wzrokowo
 - [x] 2.8 `/10x-impl-review` fazy 2 jest zapisany w `reviews/`, a trafne uwagi poprawione przed PR — 17eca354
 
 ### Phase 3: Mutacje i próba
