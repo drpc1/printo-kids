@@ -30,7 +30,7 @@ const TWO_LINES: Record<LanguageId, readonly string[]> = {
     "kodowanie poziom4 wykonaj",
     "policz kropki",
   ],
-  pt: ["odnajmniejszego"],
+  pt: ["odnajmniejszego", "policz kropki"],
 };
 
 /** The same in every language: the sudoku is always set that way, the other two are too long everywhere. */

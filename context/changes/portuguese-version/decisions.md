@@ -125,7 +125,7 @@ Karta doszła po wyborze z 2026-12-26 (S-79). To szkic agenta. Użytkowniczka je
 | `sheet.policz.wymieszane.instruction` | Conta as imagens iguais. Escreve quantas são.       | 74,6 mm       | 43,8 mm             | czeka na użytkowniczkę | do sprawdzenia     |
 
 - „Rodeia o número certo” (zakreśl właściwą liczbę), bo dosłowne „Rodeia quantas são” brzmi niejasno.
-- Nazwa i opis karty (`card.policz.*`) powstają w fazie 2 karty „Policz”. Propozycja nazwy: „Conta as imagens”.
+- Nazwa karty (`card.policz.title`): „Conta as imagens”, mieści się w kolumnie katalogu na 360 px. Opis (`card.policz.description`) jest w `pt/pages.ts`. Oba to szkic, do sprawdzenia tak jak polecenia.
 
 ## Pozostałe teksty ekranu (faza 3)
 
