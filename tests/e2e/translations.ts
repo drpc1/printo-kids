@@ -72,6 +72,21 @@ export const TRANSLATIONS: readonly TranslatedLanguage[] = [
       allowed: /\bzł(?![\p{L}])/giu,
     },
   },
+  {
+    id: "pt",
+    name: "Portuguese",
+    foreign: {
+      // Without "ó", a Portuguese letter too; with the Spanish letters and marks Portuguese does not have.
+      letters: /[ąćęłńśźżñ¿¡]/i,
+      // Polish, English, Spanish and Brazilian words, and a few German and French ones. "Meta", "Nonograma" and
+      // "Sudoku" are Portuguese too, so they are not here. The ends of a word are checked by letters, because `\b` does
+      // not see the end of "você".
+      words:
+        /(?<!\p{L})(generuj|drukuj|poziom|brak|wybierz|karta|plansza|zamknij|profil|start|tryb|rozmiar|waluta|kategoria|kolory|linie|cyfry|zapisz|wykonaj|odczytaj|dorysuj|gumka|obrazek|pole|puste|wiersz|kolumna|tarcza|zegar|gotowe|rano|wieczorem|generate|print|level|cards?|board|choose|close|mode|size|currency|category|colou?rs?|lines|numbers|digits|write|follow|read|draw|match|pictures?|character|none|easy|medium|row|column|box|empty|rubber|leave|check|done|finish|the|and|with|your|of|to|nivel|elige|dibujo|dibuja|imagen|hoja|lápiz|cuadrícula|cerrar|generar|siguiente|telas?|celular|celulares|arquivos?|você|vocês|usuário|salvar|baixar|stufe|erstellen|drucken|figur|farben|und|mit|niveau|fiche|imprimer|dessin|avec)(?!\p{L})/iu,
+      // The sign of the Polish currency; its Portuguese name is "zlótis".
+      allowed: /\bzł(?![\p{L}])/giu,
+    },
+  },
 ];
 
 /** The words of `texts` left in another language. */

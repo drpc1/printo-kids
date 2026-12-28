@@ -14,10 +14,12 @@
 // which reads that word only, one text at a time in the view.
 // spanish-version (phase 4; S-74): with a Mexican voice alone the Spanish page still has its speaker.
 // french-version (phase 4; S-76): the same with a Canadian voice alone on the French page.
+// portuguese-version (phase 4; S-75): the same with a Brazilian voice alone on the Portuguese page.
 import { expect, test, type Locator, type Page } from "@playwright/test";
 import { t } from "../../src/i18n/t.ts";
 import { cardTitle } from "../../src/lib/cards.ts";
 import {
+  LOCAL_BRAZILIAN,
   LOCAL_CANADIAN,
   LOCAL_ENGLISH,
   LOCAL_MEXICAN,
@@ -351,6 +353,7 @@ for (const { id, name } of TRANSLATIONS) {
 const OTHER_REGIONS = [
   { id: "es", name: "Spanish", region: "Mexican", voice: LOCAL_MEXICAN },
   { id: "fr", name: "French", region: "Canadian", voice: LOCAL_CANADIAN },
+  { id: "pt", name: "Portuguese", region: "Brazilian", voice: LOCAL_BRAZILIAN },
 ] as const;
 
 for (const { id, name, region, voice } of OTHER_REGIONS) {

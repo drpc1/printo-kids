@@ -27,6 +27,7 @@ const TRANSLATIONS = [
     catalog: "Choisissez une fiche et imprimez-la au format A4.",
     card: "et imprimez-la au format A4.",
   },
+  { id: "pt", lang: "pt-PT", catalog: "Escolha um tipo de ficha e imprima-a em A4.", card: "e imprima-a em A4." },
 ];
 
 async function request(path) {
