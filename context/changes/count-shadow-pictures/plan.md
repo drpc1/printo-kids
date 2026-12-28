@@ -157,7 +157,7 @@ Karta nie jest zapisywana, profil się nie zmienia.
 
 #### Automated
 
-- [ ] 1.1 `npm run lint`, `npm run depcruise`, `npm test`, `npx astro check` przechodzą
+- [x] 1.1 `npm run lint`, `npm run depcruise`, `npm test`, `npx astro check` przechodzą
 
 ### Phase 2: „Policz” z rysunkami
 

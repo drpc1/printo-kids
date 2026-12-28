@@ -1,11 +1,7 @@
 import { pick, shuffle } from "../sequence/random.ts";
 import { ICON_CATEGORIES, iconsOfCategory, type Icon } from "./icons.ts";
-import {
-  MIN_PICTURE_SHADOW_DIFFERENCE,
-  PICTURE_CATEGORIES,
-  picturesOfCategory,
-  pictureShadowDifference,
-} from "./pictures.ts";
+import { PICTURE_CATEGORIES, picturesOfCategory } from "../shadows/categories.ts";
+import { MIN_PICTURE_SHADOW_DIFFERENCE, pictureShadowDifference } from "./pictures.ts";
 import { rulesFor, type OddOneOutLevel, type OddRule } from "./levels.ts";
 import {
   loners,

@@ -26,13 +26,13 @@ import {
 import { keepsGap, placeSpots } from "../../../src/lib/count/placement.ts";
 import { COUNT_SHEET } from "../../../src/lib/count/sheet.ts";
 import { seeded } from "../../../src/lib/count/test-random.ts";
-import { PICTURE_CATEGORIES, picturesOfCategory } from "../../../src/lib/odd-one-out/pictures.ts";
+import { PICTURE_CATEGORIES, picturesOfCategory } from "../../../src/lib/shadows/categories.ts";
 import { pick, shuffle } from "../../../src/lib/sequence/random.ts";
 import { PICTURE_BOX } from "../../../src/lib/shadows/picture-format.ts";
 import { shadowPictureById } from "../../../src/lib/shadows/families.ts";
 import { characterContentLeft, characterContentRight, characterSheetSrc } from "../../../src/lib/sheet/character.ts";
 import { layoutSpeechBand, SPEECH_BAND } from "../../../src/lib/sheet/speech.ts";
-import { drawingBounds } from "../../../src/lib/size-order/drawings.ts";
+import { drawingBounds } from "../../../src/lib/shadows/bounds.ts";
 
 const OUT = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(OUT, "../../..");

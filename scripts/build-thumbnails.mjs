@@ -85,7 +85,7 @@ import { layoutPlainInstruction } from "../src/lib/sheet/plain-instruction.ts";
 import { codingInstructionKey, codingLevelById, codingModeById } from "../src/lib/coding/levels.ts";
 import { CODING_SHEET } from "../src/lib/coding/sheet.ts";
 import { generateSizeOrderCard } from "../src/lib/size-order/generate.ts";
-import { drawingBounds } from "../src/lib/size-order/drawings.ts";
+import { drawingBounds } from "../src/lib/shadows/bounds.ts";
 import { generateCountCard } from "../src/lib/count/generate.ts";
 import { iconSquare, layoutCountSheet } from "../src/lib/count/layout.ts";
 import {

@@ -2,7 +2,7 @@ import { PictureInField } from "@/components/ShadowPicture";
 import { iconById, type IconFigure } from "@/lib/odd-one-out/icons";
 import { PICTURE_BOX } from "@/lib/shadows/picture-format";
 import { shadowPictureById } from "@/lib/shadows/families";
-import { drawingBounds } from "@/lib/size-order/drawings";
+import { drawingBounds } from "@/lib/shadows/bounds";
 import { iconBounds } from "@/lib/size-order/layout";
 import { SIZE_ORDER_SHEET } from "@/lib/size-order/sheet";
 import type { SizeOrderPicture } from "@/lib/size-order/types";

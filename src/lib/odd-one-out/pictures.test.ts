@@ -5,13 +5,8 @@ import { describe, test } from "node:test";
 import { SHADOW_FAMILIES } from "../shadows/families.ts";
 import { generateOddOneOutCard } from "./generate.ts";
 import { oddOneOutLevelById } from "./levels.ts";
-import {
-  PICTURE_CATEGORIES,
-  pictureCategoryOf,
-  picturesOfCategory,
-  pictureShadowDifference,
-  MIN_PICTURE_SHADOW_DIFFERENCE,
-} from "./pictures.ts";
+import { PICTURE_CATEGORIES, pictureCategoryOf, picturesOfCategory } from "../shadows/categories.ts";
+import { pictureShadowDifference, MIN_PICTURE_SHADOW_DIFFERENCE } from "./pictures.ts";
 import { oddOneOutCardProblems, oddOneOutRowProblems, type OddItem, type OddRow } from "./rules.ts";
 
 function pic(id: string, size: "big" | "small" = "big"): OddItem {

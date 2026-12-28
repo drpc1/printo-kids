@@ -1,7 +1,8 @@
 // Pomiar: które rysunki puli „Policz” są do siebie podobne jako czarne cienie. Nie jest kodem produktu.
 //   node --experimental-strip-types context/changes/count-shadow-pictures/measure.mts
-import { PICTURE_CATEGORIES, pictureShadowDifference, picturesOfCategory, MIN_PICTURE_SHADOW_DIFFERENCE } from "../../../src/lib/odd-one-out/pictures.ts";
-import { drawingBounds } from "../../../src/lib/size-order/drawings.ts";
+import { PICTURE_CATEGORIES, picturesOfCategory } from "../../../src/lib/shadows/categories.ts";
+import { pictureShadowDifference, MIN_PICTURE_SHADOW_DIFFERENCE } from "../../../src/lib/odd-one-out/pictures.ts";
+import { drawingBounds } from "../../../src/lib/shadows/bounds.ts";
 import { MASK_SIZE, shadowMask, shadowDifference } from "../../../src/lib/shadows/raster.ts";
 import { shadowPictureById } from "../../../src/lib/shadows/families.ts";
 
