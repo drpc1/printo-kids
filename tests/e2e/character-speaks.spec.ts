@@ -33,7 +33,7 @@ const CARDS: CardCase[] = [
   // The sentence of the default level (Poziom 1); Poziomy 5 and 6 count in twos and fives.
   { path: "/number-maze", sheet: "Labirynt liczbowy", sentence: "Idź po liczbach" },
   // The sentence of the default answer (Narysuj kropki) on the default level.
-  { path: "/count", sheet: "Policz", sentence: "Policz obrazki." },
+  { path: "/count", sheet: "Policz", sentence: "Narysuj tyle kropek" },
   { path: "/shadows", sheet: "Cienie", sentence: "Połącz każdy obrazek z jego cieniem." },
 ];
 
