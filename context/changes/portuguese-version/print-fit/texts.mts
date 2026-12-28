@@ -94,6 +94,7 @@ export const TEXTS: Readonly<Record<string, DraftText>> = {
     pl: "Według wielkości",
     options: [{ text: "Do mais pequeno ao maior", pl: "Od najmniejszego do największego" }],
   },
+  "card.policz.title": { text: "Conta as imagens", pl: "Policz obrazki" },
   "card.sekwencje.title": { text: "Sequências", pl: "Sekwencje" },
   "card.kopiuj.title": { text: "Copia o desenho", pl: "Skopiuj rysunek" },
   "card.sudoku.title": { text: "Sudoku", pl: "Sudoku" },
@@ -263,6 +264,24 @@ export const TEXTS: Readonly<Record<string, DraftText>> = {
   "sheet.kodowanie.wykonaj.instruction": {
     text: "Segue as setas. Rodeia a imagem a que chegas.",
     pl: "Idź za strzałkami. Zakreśl obrazek, do którego dojdziesz.",
+  },
+
+  // "Policz" (S-79) joined the cards after the choice of 2026-12-26, so these four are a draft of phase 3.
+  "sheet.policz.kropki.instruction": {
+    text: "Conta as imagens. Desenha o mesmo número de pontos.",
+    pl: "Policz obrazki. Narysuj tę samą liczbę kropek.",
+  },
+  "sheet.policz.zakresl.instruction": {
+    text: "Conta as imagens. Rodeia o número certo.",
+    pl: "Policz obrazki. Zakreśl właściwą liczbę.",
+  },
+  "sheet.policz.wpisz.instruction": {
+    text: "Conta as imagens. Escreve quantas são.",
+    pl: "Policz obrazki. Napisz, ile ich jest.",
+  },
+  "sheet.policz.wymieszane.instruction": {
+    text: "Conta as imagens iguais. Escreve quantas são.",
+    pl: "Policz takie same obrazki. Napisz, ile ich jest.",
   },
 
   // --- Sentences only the speaker of the game says: no digits, signs or ellipsis ----------------------------------------

@@ -513,7 +513,7 @@ test("the skill chips narrow the catalog, keep a card under both its skills and 
 
   // "Kto ma więcej" has two skills, so it stays under "Liczby" too.
   await group.getByRole("button", { name: "Liczby" }).click();
-  expect(await shown()).toEqual(["Krzyżówka matematyczna", "Kto ma więcej", "Labirynt liczbowy"]);
+  expect(await shown()).toEqual(["Krzyżówka matematyczna", "Kto ma więcej", "Labirynt liczbowy", "Policz"]);
 
   await all.click();
   await expect(page.locator("a[data-card-title]:visible")).toHaveCount(total);

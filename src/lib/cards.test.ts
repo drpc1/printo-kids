@@ -32,7 +32,7 @@ void describe("thumbnailOf", () => {
         const svg = readFileSync(file, "utf8");
         const has = (line: string): boolean =>
           svg.includes(`>${line.replaceAll("<", "&lt;").replaceAll(">", "&gt;")}</text>`);
-        // The maze has two words, and needs both: "Meta" is Polish and Spanish, "Start" is Polish, English and German.
+        // The maze has two words, and needs both: "Meta" is Polish, Spanish and Portuguese, "Start" is Polish, English and German.
         const drawn =
           id === "labirynt"
             ? has(t(language, "sheet.label.start")) && has(t(language, "sheet.label.finish"))
@@ -68,6 +68,7 @@ void describe("cardsInCatalogOrder", () => {
         "Clock",
         "Coding",
         "Copy the picture",
+        "Counting",
         "Graphic dictation",
         "Maths crossword",
         "Maze",
@@ -103,6 +104,7 @@ void describe("cardsInCatalogOrder", () => {
         "Uhr",
         "Was passt nicht",
         "Wege programmieren",
+        "Zählen",
         "Zahlenlabyrinth",
         "Zeichendiktat",
       ],
@@ -130,6 +132,7 @@ void describe("cardTitle", () => {
     assert.equal(cardTitle("en", "pieniadze"), "Which has more");
     assert.equal(cardTitle("de", "pieniadze"), "Geld vergleichen");
     assert.equal(cardTitle("es", "pieniadze"), "Dónde hay más dinero");
+    assert.equal(cardTitle("pt", "pieniadze"), "Quem tem mais");
   });
 
   void test("throws for an unknown id", () => {
@@ -161,7 +164,7 @@ void describe("card skills", () => {
     );
 
   void test("assigns the skills decided on 2026-11-22", () => {
-    assert.deepEqual(titlesWith("liczby"), ["Krzyżówka matematyczna", "Kto ma więcej", "Labirynt liczbowy"]);
+    assert.deepEqual(titlesWith("liczby"), ["Krzyżówka matematyczna", "Kto ma więcej", "Labirynt liczbowy", "Policz"]);
     assert.deepEqual(titlesWith("logika"), [
       "Kodowanie",
       "Który nie pasuje",

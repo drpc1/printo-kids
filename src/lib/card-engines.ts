@@ -5,6 +5,8 @@ import type { CardEngine, CardKindId } from "./card-contract.ts";
 import type { CardSettingsId, CardSettingsOf } from "./card-settings.ts";
 import type { ClockCard } from "./clock/card.ts";
 import { clockEngine } from "./clock/engine.ts";
+import type { CountCard } from "./count/card.ts";
+import { countEngine } from "./count/engine.ts";
 import type { CodingCard } from "./coding/card.ts";
 import { codingEngine } from "./coding/engine.ts";
 import type { CopyDrawingCard } from "./copy-drawing/card.ts";
@@ -52,6 +54,7 @@ interface CardTypeMap {
   odnajmniejszego: SizeOrderCard;
   liczby: NumberMazeCard;
   cienie: ShadowsCard;
+  policz: CountCard;
 }
 
 // The card kinds and the settings ids are one union: a kind with settings but no engine (or the reverse) fails here.
@@ -75,4 +78,5 @@ export const CARD_ENGINES = {
   odnajmniejszego: sizeOrderEngine,
   liczby: numberMazeEngine,
   cienie: shadowsEngine,
+  policz: countEngine,
 } satisfies { [K in CardKindId]: CardEngine<CardSettingsOf<K>, CardTypeMap[K]> };

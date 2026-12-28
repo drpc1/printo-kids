@@ -187,7 +187,13 @@ test.describe("on desktop", () => {
 
     const list = await openList(onPolish, "Język");
     // Alphabetically by the name of each language, not in the order of the registry.
-    await expect(list.getByRole("link")).toHaveText(["Deutsch (DE)", "English (UK)", "Español (ES)", "Polski (PL)"]);
+    await expect(list.getByRole("link")).toHaveText([
+      "Deutsch (DE)",
+      "English (UK)",
+      "Español (ES)",
+      "Polski (PL)",
+      "Português (PT)",
+    ]);
     await expect(list.getByRole("button", { name: "Zamknij", exact: true })).toBeVisible();
     await expect(option(list, "Polski")).toHaveAttribute("aria-current", "true");
     const toEnglish = option(list, "English");
@@ -283,7 +289,7 @@ test.describe("on desktop", () => {
     await button.focus();
     await page.keyboard.press("Enter");
     await expect(option(list, "Polski")).toBeFocused();
-    // Back from Polski, the last row, over Español.
+    // Back from Polski over Español.
     await page.keyboard.press("Shift+Tab");
     await page.keyboard.press("Shift+Tab");
     await expect(option(list, "English")).toBeFocused();

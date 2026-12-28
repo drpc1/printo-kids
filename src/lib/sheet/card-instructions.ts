@@ -5,6 +5,8 @@ import { CLOCK_SHEET } from "../clock/sheet.ts";
 import { CODING_LEVELS, CODING_MODES, codingInstructionKey } from "../coding/levels.ts";
 import { CODING_SHEET } from "../coding/sheet.ts";
 import { COPY_DRAWING_SHEET } from "../copy-drawing/sheet.ts";
+import { COUNT_ANSWER_MODES } from "../count/levels.ts";
+import { COUNT_SHEET } from "../count/sheet.ts";
 import { DICTATION_SHEET } from "../dictation/sheet.ts";
 import { MATH_CROSSWORD_SHEET } from "../math-crossword/sheet.ts";
 import { MONEY_SHEET } from "../money/sheet.ts";
@@ -53,6 +55,12 @@ export const copyDrawingPlainInstruction = (language: LanguageId): PlainInstruct
   text: t(language, COPY_DRAWING_SHEET.instructionKey),
   size: COPY_DRAWING_SHEET.plainInstructionSize,
   ...page(COPY_DRAWING_SHEET),
+});
+
+export const countPlainInstruction = (language: LanguageId, key: PlainMessageKey): PlainInstructionInput => ({
+  text: t(language, key),
+  size: COUNT_SHEET.plainInstructionSize,
+  ...page(COUNT_SHEET),
 });
 
 export const dictationPlainInstruction = (language: LanguageId): PlainInstructionInput => ({
@@ -175,6 +183,10 @@ export function allInstructions(language: LanguageId): CardInstruction[] {
       { variant: "sredni trudny", key: NONOGRAM_SHEET.instructionKey },
     ]),
     one("odnajmniejszego", null, SIZE_ORDER_SHEET.instructionKey, sizeOrderPlainInstruction(language)),
+    ...varied("policz", countPlainInstruction, [
+      ...COUNT_ANSWER_MODES.map((mode) => ({ variant: mode.id, key: mode.instructionKey })),
+      { variant: "wymieszane", key: COUNT_SHEET.mixedInstructionKey },
+    ]),
     one("sekwencje", null, SEQUENCE_SHEET.instructionKey, sequencePlainInstruction(language)),
     one("kopiuj", null, COPY_DRAWING_SHEET.instructionKey, copyDrawingPlainInstruction(language)),
     one("sudoku", null, SUDOKU_SHEET.instructionKey, sudokuPlainInstruction(language)),

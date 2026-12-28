@@ -4,6 +4,7 @@ import type { CardKindId } from "./cards.ts";
 import { CLOCK_LEVELS } from "./clock/levels.ts";
 import { CODING_LEVELS } from "./coding/levels.ts";
 import { COPY_DRAWING_LEVELS } from "./copy-drawing/levels.ts";
+import { COUNT_LEVELS } from "./count/levels.ts";
 import { DICTATION_LEVELS } from "./dictation/levels.ts";
 import { LEVELS as MAZE_LEVELS } from "./maze/levels.ts";
 import { levelLabel, levelOption, type LevelOption, type LevelTextSource } from "./level-text.ts";
@@ -83,6 +84,7 @@ const LEVEL_GROUPS: Record<CardKindId, (language: LanguageId) => readonly CardLe
   kodowanie: single(CODING_LEVELS),
   krzyzowka: single(MATH_CROSSWORD_LEVELS),
   pieniadze: moneyGroups,
+  policz: single(COUNT_LEVELS),
   niepasuje: single(ODD_ONE_OUT_LEVELS),
   labirynt: single(MAZE_LEVELS),
   liczby: single(NUMBER_MAZE_LEVELS),

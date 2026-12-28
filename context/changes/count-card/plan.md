@@ -273,17 +273,17 @@ Brak: `cards.policz` w zapisanych profilach dostaje wartości domyślne przez `p
 
 #### Automated
 
-- [ ] 2.1 Testy jednostkowe: `npm test`
-- [ ] 2.2 Lint, zależności, typy, build: `npm run lint`, `npm run depcruise`, `npx astro check`, `npm run build`
-- [ ] 2.3 E2E na czterech projektach Chromium z własnym portem: `E2E_PORT=4399 npx playwright test --project=chromium --project=phone-360 --project=pixel-7 --project=tablet-768`
-- [ ] 2.4 Smoke na zbudowanym podglądzie: `BASE_URL=http://localhost:4399 npm run smoke`
+- [x] 2.1 Testy jednostkowe: `npm test` — 768fa603
+- [x] 2.2 Lint, zależności, typy, build: `npm run lint`, `npm run depcruise`, `npx astro check`, `npm run build` — 768fa603
+- [x] 2.3 E2E na czterech projektach Chromium z własnym portem: `E2E_PORT=4399 npx playwright test --project=chromium --project=phone-360 --project=pixel-7 --project=tablet-768` — 768fa603
+- [x] 2.4 Smoke na zbudowanym podglądzie: `BASE_URL=http://localhost:4399 npm run smoke` — 768fa603
 
 #### Manual
 
-- [ ] 2.5 Użytkowniczka sprawdza cztery poziomy, trzy „Odpowiedzi”, kolory i podgląd wydruku (jedna strona A4), z postacią i z „Brak”
-- [ ] 2.6 Miniatura, plakietka, podsumowanie w oknie profilu i opis w „Jak to działa” są poprawne
-- [ ] 2.7 Teksty angielskie zaakceptowane; de i es sprawdzone wzrokowo na karcie (układ, łamanie)
-- [ ] 2.8 `/10x-impl-review` przed PR fazy
+- [x] 2.5 Użytkowniczka sprawdza cztery poziomy, trzy „Odpowiedzi”, kolory i podgląd wydruku (jedna strona A4), z postacią i z „Brak” — 768fa603
+- [x] 2.6 Miniatura, plakietka, podsumowanie w oknie profilu i opis w „Jak to działa” są poprawne — 768fa603
+- [x] 2.7 Teksty angielskie zaakceptowane; de i es sprawdzone wzrokowo na karcie (układ, łamanie) — 768fa603
+- [x] 2.8 `/10x-impl-review` przed PR fazy — 768fa603
 
 ### Phase 3: Wydruk próbny
 
