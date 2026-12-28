@@ -17,7 +17,7 @@ Slice S-79 (M-9, MS-06), bez issue na GitHubie. Karta do druku „Policz”: jed
 - Przełącznik „Kolory” jest, domyślnie wyłączony, nie układa nowej karty.
 - „Takie same” na Poziomach 3–4 znaczy identyczne obrazki, także na Poziomie 4 (zastępuje sygnał „zależy od poziomu” z `frame.md`).
 - Zdania poleceń jak na makiecie; wersja „Policz obrazki w rzędzie.” odrzucona.
-- Polecenie „Narysuj kropki” po polsku zmienione po obejrzeniu na stagingu na „Narysuj tyle kropek, ile jest obrazków.” (użytkowniczka, 2026-12-28): „tyle samo kropek” nie mówiło, tyle samo co czego. Pozostałe języki bez zmian. Dymek 6,2 mm, bez postaci jedna linia.
+- Polecenia po polsku zmienione po obejrzeniu na stagingu (użytkowniczka, 2026-12-28), każde jednym zdaniem: „Narysuj tyle kropek, ile jest obrazków.”, „Zakreśl, ile jest obrazków.”, „Wpisz, ile jest obrazków.”, „Wpisz, ile jest obrazków każdego rodzaju.”. Pozostałe języki bez zmian. Zastępują zdania z makiety.
 - Wygląd makiety zaakceptowany po dodaniu wspólnej ramki przy zakreślaniu. Próby z dzieckiem jeszcze nie opisano (PRD Open Questions 33).
 
 ### Przyjęte przy pisaniu PRD, bez osobnego pytania

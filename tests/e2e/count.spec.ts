@@ -96,7 +96,7 @@ test("a level change draws new pictures, and Odpowiedź leaves the bar on the mi
   await choose(page, "Poziom", "Poziom 3", "3");
   expect(await places(sheet)).not.toEqual(before);
   await expect(page.getByRole("button", { name: /^Odpowiedź:/ })).toHaveCount(0);
-  await expect(sheet).toContainText("Policz takie same");
+  await expect(sheet).toContainText("obrazków każdego rodzaju");
   await expect(sheet.locator("[data-choice]")).toHaveCount(0);
 
   await choose(page, "Poziom", "Poziom 1", "1");

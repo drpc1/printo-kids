@@ -37,8 +37,8 @@ void describe("count levels", () => {
       COUNT_ANSWER_MODES.map((mode) => [mode.id, MESSAGES.pl[mode.instructionKey]]),
       [
         ["kropki", "Narysuj tyle kropek, ile jest obrazków."],
-        ["zakresl", "Policz obrazki. Zakreśl, ile ich jest."],
-        ["wpisz", "Policz obrazki. Wpisz, ile ich jest."],
+        ["zakresl", "Zakreśl, ile jest obrazków."],
+        ["wpisz", "Wpisz, ile jest obrazków."],
       ],
     );
   });
