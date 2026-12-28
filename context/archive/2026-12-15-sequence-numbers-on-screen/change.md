@@ -1,10 +1,10 @@
 ---
 change_id: sequence-numbers-on-screen
 title: Sekwencje na ekranie: stałe, widoczne liczby do wyboru
-status: impl_reviewed
+status: archived
 created: 2026-12-15
-updated: 2026-12-18
-archived_at: null
+updated: 2026-12-28
+archived_at: 2026-12-28T22:28:58Z
 ---
 
 ## Notes
