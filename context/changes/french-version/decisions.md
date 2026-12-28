@@ -53,7 +53,9 @@ Oprócz całej listy warto zapytać osobno:
 - czy „Colorie selon les nombres” i „selon les repères” brzmią naturalnie;
 - czy „Chiffres ou points.” bez czasownika jest w porządku w poleceniu dla dziecka;
 - czy „Entoure l’image où tu arrives” brzmi naturalnie;
-- czy dzieci znają „·” i „:” jako znaki mnożenia i dzielenia.
+- czy dzieci znają „·” i „:” jako znaki mnożenia i dzielenia;
+- czy w opisach poziomów „Kto ma więcej” lepiej „pièces de 1 et 2 €” niż „pièces : 1 et 2 €”;
+- czy „Compter les images” i polecenia karty „Policz” brzmią naturalnie.
 
 ## Szkic całego słownika
 
@@ -78,9 +80,17 @@ Doszła po fazie 1, więc tych tekstów nie wybierała użytkowniczka. Teksty z 
 | `sheet.policz.wymieszane.instruction` | Compte les images identiques. Écris leur nombre. | 46,6 mm           | bez postaci              | rekomendacja | do sprawdzenia  |
 | `card.policz.title`                   | Compter les images                               | 84,6 px           | nazwa w katalogu, 360 px | rekomendacja | do sprawdzenia  |
 
-`card.policz.title` i `card.policz.description` nie są jeszcze w słowniku: polski nie ma tych kluczy, dopóki strona karty nie wejdzie na `main`. Propozycja opisu:
+Nazwa i opis weszły do słownika razem z rejestrem. Opis nie był mierzony, bo nie ma limitu:
 
 > L’enfant compte des images éparpillées et montre combien il y en a : en dessinant autant de points, en entourant un nombre parmi trois ou en écrivant le nombre. La fiche a quatre lignes, chacune avec une seule sorte d’image et une place pour la réponse, ou bien un seul cadre d’images mélangées et, en dessous, une image de chaque sorte avec une case vide pour le nombre. Le niveau change jusqu’à combien l’enfant compte et si les sortes sont mélangées ; « Réponse » se choisit aux niveaux avec des lignes, et avec les couleurs activées, les images sont en couleurs.
+
+## Polecenia w dwóch liniach
+
+Po fazie 1 karty bez postaci zaczęły liczyć litery szerzej (GitHub 761), więc cztery polecenia stoją teraz w dwóch liniach, zdanie pod zdaniem: nonogram, „Od najmniejszego”, „Kto ma więcej” i Kodowanie Wykonaj. W innych językach też tak bywa. Zapas „bez postaci” w tabeli niżej jest z fazy 1, dla jednej linii; aktualny jest w [print-fit/report.md](print-fit/report.md). Lista jest w `TWO_LINES.fr` w `src/lib/plain-instruction-cards.test.ts`.
+
+## Głos z Kanady
+
+Pytanie 5 planu nie dostało odpowiedzi, więc obowiązuje rekomendacja: gdy urządzenie ma tylko głos kanadyjski, głośnik czyta nim.
 
 ## Teksty
 

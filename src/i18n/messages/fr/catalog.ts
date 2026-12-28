@@ -27,6 +27,7 @@ export const catalog = {
   "card.liczby.title": "Labyrinthe des nombres",
   "card.nonogram.title": "Nonogramme",
   "card.odnajmniejszego.title": "Ranger par taille",
+  "card.policz.title": "Compter les images",
   "card.sekwencje.title": "Suites logiques",
   "card.kopiuj.title": "Dessin sur quadrillage",
   "card.sudoku.title": "Sudoku",

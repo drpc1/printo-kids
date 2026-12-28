@@ -213,6 +213,13 @@ void describe("partOfDayKey", () => {
     );
   });
 
+  void test("French has a word for the evening, and one for the night before and past midnight", () => {
+    assert.deepEqual(
+      [2, 7, 15, 19, 23].map((hour) => t("fr", partOfDayKey(hour))),
+      ["la nuit", "le matin", "l’après-midi", "le soir", "la nuit"],
+    );
+  });
+
   // Otherwise a card with "24 h" would have two right answers: the same hands and word for h:mm and (h + 12):mm.
   void test("in every language h and h + 12 have different words wherever a card may show both", () => {
     const hours = CLOCK_HOURS_24.filter((hour) => CLOCK_HOURS_24.includes(hour + 12));

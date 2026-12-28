@@ -391,3 +391,93 @@ void describe("pickVoice for Portuguese", () => {
     }
   }
 });
+
+void describe("pickVoice for French", () => {
+  void test("no French voice gives no voice: a Spanish and a Catalan one are not French", () => {
+    assert.equal(pickVoice([], "fr"), null);
+    assert.equal(pickVoice([voice("Mónica", "es-ES", true), voice("Montse", "ca-ES", true)], "fr"), null);
+  });
+
+  void test("a voice of France wins over a Canadian one in either order, a man's too", () => {
+    const thomas = voice("Thomas", "fr-FR", true);
+    const amelie = voice("Amélie", "fr-CA", true);
+    assert.equal(pickVoice([amelie, thomas], "fr"), thomas);
+    assert.equal(pickVoice([thomas, amelie], "fr"), thomas);
+    const marie = voice("Marie", "fr-FR", true);
+    assert.equal(pickVoice([amelie, thomas, marie], "fr"), marie);
+  });
+
+  void test("a Canadian, Belgian or Swiss voice serves French when there is none of France", () => {
+    const others = [voice("Amélie", "fr-CA", true), voice("Aude", "fr-BE", true), voice("Ariane", "fr-CH", false)];
+    for (const only of others) assert.equal(pickVoice([only], "fr"), only, only.name);
+  });
+
+  void test("the device comes before the service: a local Canadian voice wins over the network Google français", () => {
+    const caroline = voice("Microsoft Caroline - French (Canada)", "fr-CA", true);
+    const google = voice("Google français", "fr-FR", false);
+    assert.equal(pickVoice([google, caroline], "fr"), caroline);
+    assert.equal(pickVoice([google], "fr"), google);
+  });
+
+  void test("the known names of France: a woman's before a man's", () => {
+    const pairs = [
+      ["Microsoft Paul - French (France)", "Microsoft Hortense - French (France)"],
+      ["Microsoft Paul - French (France)", "Microsoft Hortence - French (France)"],
+      ["Microsoft Paul - French (France)", "Microsoft Julie - French (France)"],
+      ["Microsoft Henri Online (Natural) - French (France)", "Microsoft Denise Online (Natural) - French (France)"],
+      ["Microsoft Henri Online (Natural) - French (France)", "Microsoft Éloïse Online (Natural) - French (France)"],
+      [
+        "Microsoft RemyMultilingual Online (Natural) - French (France)",
+        "Microsoft VivienneMultilingual Online (Natural) - French (France)",
+      ],
+      ["Rémy", "Google français"],
+      ["Thomas", "Audrey"],
+      // One accented letter, and a letter with the accent as a sign of its own.
+      ["Thomas", "Aurélie".normalize("NFC")],
+      ["Thomas", "Aurélie".normalize("NFD")],
+    ] as const;
+    expectOrder(pairs, "fr-FR");
+  });
+
+  void test("the known names of Canada, Belgium and Switzerland: a woman's before a man's", () => {
+    expectOrder(
+      [
+        ["Microsoft Claude - French (Canada)", "Microsoft Caroline - French (Canada)"],
+        ["Antoine", "Sylvie"],
+        ["Jean", "Chantal"],
+        ["Thierry", "Amélie"],
+        ["Nicolas", "Amélie"],
+      ],
+      "fr-CA",
+    );
+    expectOrder(
+      [
+        ["Gérard", "Charline"],
+        ["Gérard", "Aude"],
+      ],
+      "fr-BE",
+    );
+    expectOrder(
+      [
+        ["Fabrice", "Ariane"],
+        ["Guillaume", "Ariane"],
+      ],
+      "fr-CH",
+    );
+  });
+
+  void test("lang is read with an underscore and any case", () => {
+    const android = voice("fr_FR", "fr_FR", false);
+    assert.equal(pickVoice([voice("CA", "FR-ca", false), android], "fr"), android);
+  });
+
+  function expectOrder(pairs: readonly (readonly [man: string, woman: string])[], lang: string): void {
+    for (const [man, woman] of pairs) {
+      const male = voice(man, lang, true);
+      const female = voice(woman, lang, true);
+      const unknown = voice("Français", lang, true);
+      assert.equal(pickVoice([male, unknown, female], "fr"), female, woman);
+      assert.equal(pickVoice([male, unknown], "fr"), unknown, man);
+    }
+  }
+});

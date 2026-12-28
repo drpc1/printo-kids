@@ -31,6 +31,7 @@ export const TEXTS: Readonly<Record<string, DraftText>> = {
   "card.liczby.title": { text: "Labyrinthe des nombres", pl: "Labirynt liczb" },
   "card.nonogram.title": { text: "Nonogramme", pl: "Nonogram" },
   "card.odnajmniejszego.title": { text: "Ranger par taille", pl: "Układanie według wielkości" },
+  "card.policz.title": { text: "Compter les images", pl: "Liczenie obrazków" },
   "card.sekwencje.title": { text: "Suites logiques", pl: "Ciągi logiczne" },
   "card.kopiuj.title": { text: "Dessin sur quadrillage", pl: "Rysunek na kratce" },
   "card.sudoku.title": { text: "Sudoku", pl: "Sudoku" },
@@ -218,6 +219,24 @@ export const TEXTS: Readonly<Record<string, DraftText>> = {
     text: "Où y a-t-il le plus d’argent\u00a0? Mets le signe\u00a0: plus grand, plus petit ou égal.",
     pl: "Gdzie jest najwięcej pieniędzy? Wstaw znak: większe, mniejsze albo równe.",
   },
+  // --- Policz (S-79), added in phase 3; nobody has chosen these yet ---------------------------------------------------
+  "sheet.policz.kropki.instruction": {
+    text: "Compte les images. Dessine autant de points.",
+    pl: "Policz obrazki. Narysuj tyle samo kropek.",
+  },
+  "sheet.policz.zakresl.instruction": {
+    text: "Compte les images. Entoure le bon nombre.",
+    pl: "Policz obrazki. Zakreśl właściwą liczbę.",
+  },
+  "sheet.policz.wpisz.instruction": {
+    text: "Compte les images. Écris combien il y en a.",
+    pl: "Policz obrazki. Napisz, ile ich jest.",
+  },
+  "sheet.policz.wymieszane.instruction": {
+    text: "Compte les images identiques. Écris leur nombre.",
+    pl: "Policz takie same obrazki. Napisz ich liczbę.",
+  },
+
   "speech.niepasuje.instruction": {
     text: "Choisis l’intrus dans chaque ligne.",
     pl: "Wybierz intruza w każdym rzędzie.",

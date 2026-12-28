@@ -133,6 +133,7 @@ void describe("cardTitle", () => {
     assert.equal(cardTitle("de", "pieniadze"), "Geld vergleichen");
     assert.equal(cardTitle("es", "pieniadze"), "Dónde hay más dinero");
     assert.equal(cardTitle("pt", "pieniadze"), "Quem tem mais");
+    assert.equal(cardTitle("fr", "pieniadze"), "Comparer des sommes d’argent");
   });
 
   void test("throws for an unknown id", () => {
