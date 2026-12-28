@@ -94,6 +94,7 @@ export const TEXTS: Readonly<Record<string, DraftText>> = {
     pl: "Według wielkości",
     options: [{ text: "Do mais pequeno ao maior", pl: "Od najmniejszego do największego" }],
   },
+  "card.policz.title": { text: "Conta as imagens", pl: "Policz obrazki" },
   "card.sekwencje.title": { text: "Sequências", pl: "Sekwencje" },
   "card.kopiuj.title": { text: "Copia o desenho", pl: "Skopiuj rysunek" },
   "card.sudoku.title": { text: "Sudoku", pl: "Sudoku" },
