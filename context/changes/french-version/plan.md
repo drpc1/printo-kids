@@ -638,9 +638,9 @@ Francuski to szósty słownik. Dziś każda wyspa ładuje słowniki wszystkich j
 
 #### Manual
 
-- [ ] 3.6 `/fr/`, `/fr/how-it-works` i trzy strony kart na telefonie 360 px i komputerze: nic nie wystaje
-- [ ] 3.7 Lista sześciu języków w przełączniku mieści się na 360 px i na niskim telefonie
-- [ ] 3.8 Pozostałe języki wyglądają jak przed fazą
+- [x] 3.6 `/fr/`, `/fr/how-it-works` i trzy strony kart na telefonie 360 px i komputerze: nic nie wystaje — bd4ad7e1
+- [x] 3.7 Lista sześciu języków w przełączniku mieści się na 360 px i na niskim telefonie — bd4ad7e1
+- [x] 3.8 Pozostałe języki wyglądają jak przed fazą — bd4ad7e1
 
 ### Phase 4: Sprawdzenie w przeglądarce i na papierze
 
