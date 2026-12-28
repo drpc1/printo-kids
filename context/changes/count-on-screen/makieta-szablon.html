@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Makieta: „Policz” na ekranie (S-80)</title>
+<!--
+  Klikalna makieta, jeden plik bez zależności. Powstaje z makieta-szablon.html przez makieta.mts (karty z prawdziwego generatora).
+  Bez parametrów: lista wariantów. Parametry: level = 1..4, mode = kropki | zakresl | wpisz (Poziomy 1-2),
+  state = start | mid | wrong | praise. Strzałka wyjścia wraca do listy.
+-->
+<style>
+  :root {
+    --background: oklch(0.9621 0.0074 80.721);
+    --foreground: oklch(0.329 0.0147 71.555);
+    --card: oklch(1 0 0);
+    --primary: oklch(0.5284 0.0483 135.7039);
+    --primary-foreground: oklch(0.9621 0.0074 80.721);
+    --muted-foreground: oklch(0.4563 0.0149 75.2202);
+    --destructive: oklch(0.5143 0.1132 25.9362);
+    --border: oklch(0.8436 0.0177 84.5903);
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--background); color: var(--foreground); font-family: ui-sans-serif, system-ui, sans-serif; }
+  button { font: inherit; color: inherit; -webkit-tap-highlight-color: transparent; cursor: pointer; padding: 0; }
+  button:disabled { cursor: default; }
+
+  .menu { max-width: 640px; margin: 0 auto; padding: 24px 16px; }
+  .menu h1 { font-size: 22px; } .menu h2 { font-size: 17px; margin: 22px 0 8px; }
+  .menu p { line-height: 1.5; }
+  .menu a { display: block; padding: 14px 16px; margin: 8px 0; border: 2px solid var(--border); border-radius: 14px; background: var(--card); color: inherit; text-decoration: none; font-weight: 600; }
+
+  .game { position: fixed; inset: 0; display: grid; gap: 8px; padding: 6px; touch-action: manipulation; user-select: none; -webkit-user-select: none;
+    grid-template-columns: minmax(0, 1fr); justify-items: center;
+    grid-template-rows: auto auto minmax(0, 1fr) auto auto auto; grid-template-areas: "corner" "strip" "field" "answer" "keys" "check"; }
+  .game.mixed { grid-template-rows: auto minmax(0, 1fr) auto auto auto; grid-template-areas: "corner" "field" "strip" "keys" "check"; }
+  .corner { grid-area: corner; display: flex; gap: 16px; justify-self: start; }
+  .corner button { width: 44px; height: 44px; border: 0; background: none; display: flex; align-items: center; justify-content: center; }
+  .corner button:first-child { color: var(--muted-foreground); }
+  .corner svg { width: 34px; height: 34px; }
+
+  /* Obrazki do policzenia. Stuknięcie odhacza policzony obrazek; to tylko pomoc, ✓ tego nie sprawdza. */
+  .field { grid-area: field; width: 100%; height: 100%; min-height: 0; display: flex; align-items: center; justify-content: center; }
+  .field svg { display: block; width: 100%; height: 100%; }
+  .pic { cursor: pointer; } .pic .ink { transition: opacity .12s; }
+  .pic.on .ink { opacity: .28; }
+
+  /* Rzędy karty: obrazek i podana odpowiedź. Na Poziomach 3-4 to od razu pola odpowiedzi. */
+  .strip { grid-area: strip; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 6px; width: min(100%, 440px); }
+  .tile { min-width: 0; height: 68px; border: 3px solid transparent; border-radius: 14px; background: none; display: flex; align-items: center; justify-content: center; gap: 6px; }
+  .tile .pict { width: 32px; height: 32px; flex: none; }
+  .tile .slot { width: 34px; height: 34px; border: 2px dashed var(--border); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 21px; color: var(--primary); flex: none; }
+  .tile .slot.has { border-style: solid; border-color: transparent; }
+  .tile .slot svg { width: 100%; height: 100%; }
+  .tile.now { border-color: var(--primary); background: var(--card); }
+  .tile.wrong { border-color: var(--destructive); }
+  .tile.wrong.now { box-shadow: 0 0 0 3px var(--primary); }
+  .mixed .tile { height: 76px; flex-direction: row; background: var(--card); border-color: var(--border); }
+  .mixed .tile.now { border-color: var(--primary); } .mixed .tile.wrong { border-color: var(--destructive); }
+  .mixed .tile .pict { width: 34px; height: 34px; }
+  .mixed .tile .slot { width: 36px; height: 48px; font-size: 27px; border: 0; }
+
+  .answer { grid-area: answer; display: flex; align-items: center; justify-content: center; gap: 8px; width: min(100%, 440px); }
+  .turn { width: 44px; height: 44px; flex: none; border-radius: 99px; border: 3px solid var(--border); background: var(--card); display: flex; align-items: center; justify-content: center; }
+  .turn svg { width: 60%; height: 60%; } .turn:disabled { opacity: .35; }
+  .body { flex: 1; min-width: 0; display: flex; justify-content: center; gap: 8px; border-radius: 18px; }
+  .body.wrong { outline: 4px solid var(--destructive); outline-offset: 3px; }
+  .choice { flex: 1; min-width: 0; max-width: 96px; height: 84px; border: 3px solid var(--border); border-radius: 18px; background: var(--card); font-size: 42px; font-weight: 700; }
+  .choice.on { border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary); color: var(--primary); }
+  .number { width: 108px; height: 72px; border: 3px solid var(--primary); box-shadow: 0 0 0 3px var(--primary); border-radius: 12px; background: var(--card); color: var(--primary); font-size: 44px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+  .caret { width: 3px; height: 55%; background: var(--primary); margin-left: 3px; }
+  .dots { width: 100%; height: 168px; border: 3px solid var(--foreground); border-radius: 14px; background: var(--card); position: relative; cursor: pointer; }
+  .dots i { position: absolute; width: 26px; height: 26px; margin: -13px 0 0 -13px; border-radius: 99px; background: var(--primary); }
+
+  .keypad { grid-area: keys; display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; width: min(100%, 400px); }
+  .key { height: 56px; border: 3px solid var(--border); border-radius: 16px; background: var(--card); font-size: 26px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+  .key svg { width: 32px; height: 32px; } .key:disabled { opacity: .35; }
+  .round { grid-area: check; width: 64px; height: 64px; border: 0; border-radius: 99px; background: var(--primary); color: var(--primary-foreground); display: flex; align-items: center; justify-content: center; }
+  .round svg { width: 50%; height: 50%; } .round:disabled { opacity: .25; }
+  .praise { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 84px; color: var(--primary); pointer-events: none; }
+
+  /* Niski telefon w pionie: na Poziomach 3-4 ✓ staje obok pól, żeby obrazki nie malały. */
+  @media (orientation: portrait) and (max-height: 720px) {
+    .game.mixed { grid-template-columns: minmax(0, 1fr) 64px; grid-template-rows: auto minmax(0, 1fr) auto auto; grid-template-areas: "corner corner" "field field" "strip check" "keys keys"; align-items: center; }
+    .mixed .tile { gap: 2px; height: 72px; } .mixed .tile .pict { width: 26px; height: 26px; } .mixed .tile .slot { width: 32px; font-size: 24px; }
+  }
+  /* Telefon w poziomie i komputer: po lewej obrazki, po prawej wszystko, czym się odpowiada. */
+  @media (orientation: landscape) and (min-aspect-ratio: 5/4) {
+    .game, .game.mixed { --panel: 342px; column-gap: clamp(8px, 2vw, 20px); grid-template-columns: 44px minmax(0, 1fr) var(--panel); align-content: center; align-items: center; justify-content: center;
+      grid-template-rows: auto auto auto; grid-template-areas: "corner field strip" "corner field answer" "corner field keys"; row-gap: clamp(8px, 3vh, 20px); }
+    .game.mixed { grid-template-areas: "corner field strip" "corner field keys" "corner field check"; }
+    .game.dotmode, .game.choicemode { grid-template-rows: auto auto; grid-template-areas: "corner field strip" "corner field answer"; }
+    .corner { flex-direction: column; align-self: start; position: fixed; top: 6px; left: 6px; }
+    .field { height: min(100dvh - 12px, 900px); }
+    .strip, .answer, .keypad { width: 100%; }
+    .game:not(.mixed) .answer { padding-right: 72px; } .game:not(.mixed) .round { grid-area: answer; justify-self: end; }
+    .choice { height: 72px; font-size: 36px; } .dots { height: clamp(150px, 48vh, 220px); } .body { gap: 6px; }
+  }
+  @media (orientation: landscape) and (min-aspect-ratio: 5/4) and (min-width: 1000px) and (min-height: 560px) {
+    .game, .game.mixed { --panel: 440px; }
+    .choice { height: 92px; font-size: 46px; max-width: none; } .key { height: 68px; font-size: 30px; }
+  }
+  /* Tablet w pionie. */
+  @media (orientation: portrait) and (min-width: 700px) {
+    .strip, .answer { width: min(100%, 600px); } .choice { max-width: 140px; height: 110px; font-size: 56px; } .dots { height: 280px; } .dots i { width: 34px; height: 34px; margin: -17px 0 0 -17px; }
+    .turn { width: 56px; height: 56px; } .keypad { width: 480px; } .key { height: 68px; font-size: 30px; } .tile { height: 84px; } .tile .pict { width: 44px; height: 44px; }
+  }
+</style>
+</head>
+<body>
+<script>
+const DATA = /*DATA*/null;
+const params = new URLSearchParams(location.search);
+const svg = (paths, width = 2) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${width}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths}</svg>`;
+const ICONS = {
+  back: svg('<path d="m12 19-7-7 7-7"/><path d="M19 12H5"/>'),
+  speaker: svg('<path d="M11 4.7a.7.7 0 0 0-1.2-.5L6.4 7.6A1.4 1.4 0 0 1 5.4 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.4a1.4 1.4 0 0 1 1 .4l3.4 3.4a.7.7 0 0 0 1.2-.5z"/><path d="M16 9a5 5 0 0 1 0 6"/><path d="M19.4 18.4a9 9 0 0 0 0-12.8"/>', 2.5),
+  erase: svg('<path d="M10 5a2 2 0 0 0-1.3.5l-5.6 5.8a1 1 0 0 0 0 1.4l5.6 5.8A2 2 0 0 0 10 19h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2z"/><path d="m12 9 6 6"/><path d="m18 9-6 6"/>'),
+  check: svg('<path d="M20 6 9 17l-5-5"/>'),
+  left: svg('<path d="m15 18-6-6 6-6"/>', 2.5), right: svg('<path d="m9 18 6-6-6-6"/>', 2.5),
+  next: svg('<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>'),
+};
+const SPEECH = {
+  kropki: "Policz obrazki. Stuknij tyle samo kropek.",
+  zakresl: "Policz obrazki. Stuknij, ile ich jest.",
+  wpisz: "Policz obrazki. Wpisz, ile ich jest.",
+  mixed: "Policz takie same obrazki. Wpisz, ile ich jest.",
+};
+const NAMES = { kropki: "Narysuj kropki", zakresl: "Zakreśl liczbę", wpisz: "Wpisz liczbę" };
+
+if (!params.has("level")) {
+  const link = (level, mode, text) => `<a href="?level=${level}&mode=${mode}">${text}</a>`;
+  document.body.innerHTML = `<main class="menu"><h1>„Policz” na ekranie: makieta</h1>
+    <p>Stuknij wariant. Strzałka w rogu gry wraca do tej listy. Obrazki można odhaczać stuknięciem.</p>
+    ${[1, 2].map(l => `<h2>Poziom ${l}: ${l === 1 ? "do 5" : "do 10"}, jeden rodzaj w rzędzie</h2>${Object.keys(NAMES).map(m => link(l, m, NAMES[m])).join("")}`).join("")}
+    <h2>Poziom 3: do 10, cztery rodzaje wymieszane</h2>${link(3, "wpisz", "Wpisz liczbę")}
+    <h2>Poziom 4: do 20, trzy rodzaje wymieszane</h2>${link(4, "wpisz", "Wpisz liczbę")}</main>`;
+} else {
+  const level = Number(params.get("level")), info = DATA[level], mixed = info.mixed;
+  const mode = mixed ? "wpisz" : params.get("mode") ?? "kropki";
+  let round = 0, s;
+  const start = () => ({ card: info.cards[round % info.cards.length], now: 0, marks: new Set(), wrong: [], dirty: false, solved: false, replace: false,
+    entries: info.cards[round % info.cards.length].groups.map(() => (mode === "kropki" ? [] : "")) });
+  s = start();
+  const valueOf = i => (mode === "kropki" ? s.entries[i].length : Number(s.entries[i]));
+  const filled = i => s.entries[i].length > 0;
+  const canCheck = () => !s.solved && s.dirty && s.entries.every((_, i) => filled(i));
+  const write = value => { s.replace = false; s.entries[s.now] = value; s.dirty = true; s.wrong = s.wrong.filter(i => i !== s.now); };
+  /** Po powrocie do pola z liczbą pierwsza cyfra zaczyna ją od nowa. */
+  const digit = d => { const e = s.replace ? "" : s.entries[s.now]; if (e.length < 2 && !(e === "" && d === "0")) write(e + d); };
+  const erase = () => { if (filled(s.now)) write(s.entries[s.now].slice(0, -1)); };
+  /** Strzałka klawiatury: następny rząd bez odpowiedzi albo zły. */
+  const onward = () => { const n = s.entries.length; for (let k = 1; k < n; k += 1) { const i = (s.now + k) % n; if (!filled(i) || s.wrong.includes(i)) { go(i); return; } } };
+  const go = i => { s.now = i; s.replace = mode === "wpisz" && filled(i); };
+  function check() {
+    if (!canCheck()) return;
+    s.wrong = s.card.groups.flatMap((g, i) => (valueOf(i) === g.count ? [] : [i])); s.dirty = false;
+    if (s.wrong.length) go(s.wrong[0]); else s.solved = true;
+  }
+  /** Kropki do stanu na zrzucie: luźna siatka, jak stawiałoby je dziecko. */
+  const someDots = n => Array.from({ length: n }, (_, k) => ({ x: .14 + (k % 5) * .18 + (k % 2) * .02, y: .24 + Math.floor(k / 5) * .42 + (k % 3) * .05 }));
+  const put = (i, n) => { s.entries[i] = mode === "kropki" ? someDots(n) : String(n); s.dirty = true; };
+  const state = params.get("state");
+  if (state === "mid") { put(0, s.card.groups[0].count); s.now = 1; if (mode !== "zakresl") put(1, mixed ? 1 : Math.max(1, s.card.groups[1].count - 1)); s.card.pictures.forEach((p, i) => { if (p.group === s.now && s.marks.size < 3) s.marks.add(i); }); }
+  if (state === "wrong" || state === "praise") { s.card.groups.forEach((g, i) => put(i, g.count)); if (state === "wrong") put(1, mode === "zakresl" ? s.card.groups[1].choices.find(c => c !== s.card.groups[1].count) : s.card.groups[1].count - 1); check(); }
+
+  const miniDots = dots => `<svg viewBox="0 0 34 34">${dots.map(d => `<circle cx="${(d.x * 32 + 1).toFixed(1)}" cy="${(d.y * 32 + 1).toFixed(1)}" r="3" fill="currentColor"/>`).join("")}</svg>`;
+  function pictures() {
+    const { width, height, gap } = info, own = s.card.pictures.map((p, i) => ({ ...p, i })).filter(p => mixed || p.group === s.now), pad = gap / 2;
+    return `<svg viewBox="${-pad - .5} ${-pad - .5} ${width + 2 * pad + 1} ${height + 2 * pad + 1}"><rect x="${-pad}" y="${-pad}" width="${width + 2 * pad}" height="${height + 2 * pad}" rx="4" fill="var(--card)" stroke="var(--border)" stroke-width=".8"/>
+      ${own.map(p => `<g class="pic${s.marks.has(p.i) ? " on" : ""}" data-pic="${p.i}"><rect class="hit" x="${p.x - pad}" y="${p.y - pad}" width="${p.width + 2 * pad}" height="${p.height + 2 * pad}" fill="transparent"/><g class="ink" transform="translate(${p.x} ${p.y}) scale(${p.width / DATA.icons[p.icon].width})">${DATA.icons[p.icon].svg}</g></g>`).join("")}</svg>`;
+  }
+  const keyIcon = id => { const c = DATA.icons[id]; return `<svg class="pict" viewBox="0 0 ${c.width} ${c.height}">${c.svg}</svg>`; };
+  function answer() {
+    if (mixed) return "";
+    const g = s.card.groups[s.now], e = s.entries[s.now], n = s.card.groups.length;
+    const body = mode === "zakresl" ? g.choices.map(c => `<button class="choice${e === String(c) ? " on" : ""}" data-choice="${c}">${c}</button>`).join("")
+      : mode === "wpisz" ? `<div class="number">${e}${s.solved ? "" : '<span class="caret"></span>'}</div>`
+      : `<div class="dots" data-dots role="button" aria-label="Pole na kropki">${e.map(d => `<i style="left:${d.x * 100}%;top:${d.y * 100}%"></i>`).join("")}</div>`;
+    return `<div class="answer"><button class="turn" data-turn="-1" aria-label="Poprzedni rząd" ${s.solved || s.now === 0 ? "disabled" : ""}>${ICONS.left}</button><div class="body${s.wrong.includes(s.now) ? " wrong" : ""}">${body}</div><button class="turn" data-turn="1" aria-label="Następny rząd" ${s.solved || s.now === n - 1 ? "disabled" : ""}>${ICONS.right}</button></div>`;
+  }
+  function draw() {
+    const e = s.entries[s.now];
+    document.body.innerHTML = `<div class="game${mixed ? " mixed" : ""}${mode === "kropki" ? " dotmode" : mode === "zakresl" ? " choicemode" : ""}">
+      <div class="corner"><button data-exit aria-label="Wyjdź">${ICONS.back}</button><button data-say aria-label="Przeczytaj polecenie">${ICONS.speaker}</button></div>
+      <div class="strip">${s.card.groups.map((g, i) => `<button class="tile${i === s.now && !s.solved ? " now" : ""}${s.wrong.includes(i) ? " wrong" : ""}" data-tile="${i}">${keyIcon(g.icon)}<span class="slot${filled(i) ? " has" : ""}">${mode === "kropki" ? miniDots(s.entries[i]) : s.entries[i]}</span></button>`).join("")}</div>
+      <div class="field">${pictures()}</div>${answer()}
+      ${mode === "wpisz" ? `<div class="keypad">${["1","2","3","4","5","erase","6","7","8","9","0","next"].map(k => { const off = s.solved || (k === "erase" ? e === "" : k === "next" ? false : (e.length > 1 && !s.replace) || ((e === "" || s.replace) && k === "0"));
+        return `<button class="key" data-key="${k}" ${off ? "disabled" : ""}>${k === "erase" ? ICONS.erase : k === "next" ? ICONS.next : k}</button>`; }).join("")}</div>` : ""}
+      ${s.solved ? `<button class="round" data-new aria-label="Nowa karta">${ICONS.next}</button>` : `<button class="round" data-check aria-label="Sprawdź" ${canCheck() ? "" : "disabled"}>${ICONS.check}</button>`}
+      ${s.solved ? '<div class="praise">★ ★ ★</div>' : ""}</div>`;
+  }
+  document.addEventListener("click", event => {
+    const at = event.target.closest("[data-pic],[data-dots],button"); if (!at) return; const d = at.dataset;
+    if ("exit" in d) { location.search = ""; return; }
+    if ("say" in d) { if ("speechSynthesis" in window) { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(SPEECH[mixed ? "mixed" : mode]); u.lang = "pl"; speechSynthesis.speak(u); } return; }
+    if ("new" in d) { round += 1; s = start(); draw(); return; }
+    if (s.solved) return;
+    if (d.pic) { const i = Number(d.pic); if (s.marks.has(i)) s.marks.delete(i); else s.marks.add(i); }
+    else if ("dots" in d) {
+      const box = at.getBoundingClientRect(), size = at.querySelector("i")?.offsetWidth ?? 26, clamp = (v, max) => Math.min(max - size / 2 - 4, Math.max(size / 2 + 4, v));
+      const x = clamp(event.clientX - box.left, box.width), y = clamp(event.clientY - box.top, box.height);
+      const dots = s.entries[s.now], hit = dots.findIndex(p => Math.hypot(p.x * box.width - x, p.y * box.height - y) < size * 1.15);
+      write(hit === -1 ? [...dots, { x: x / box.width, y: y / box.height }] : dots.filter((_, k) => k !== hit));
+    }
+    else if (d.tile) go(Number(d.tile));
+    else if (d.turn) go(s.now + Number(d.turn));
+    else if (d.choice) write(d.choice);
+    else if (d.key) { if (d.key === "erase") erase(); else if (d.key === "next") onward(); else digit(d.key); }
+    else if ("check" in d) check();
+    draw();
+  });
+  document.addEventListener("keydown", e => { if (s.solved) return; if (mode === "wpisz" && /^[0-9]$/.test(e.key)) digit(e.key); else if (mode === "wpisz" && e.key === "Backspace") erase(); else return; e.preventDefault(); draw(); });
+  draw();
+}
+</script>
+</body>
+</html>
