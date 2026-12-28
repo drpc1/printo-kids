@@ -155,4 +155,4 @@ Szkic agenta według zasad powyżej. Całość jest w `src/i18n/messages/pt/`. U
 
 - Stopka prowadzi do angielskiego formularza opinii (pytanie 7 z planu).
 - „Como funciona” nie nazywa Dnia Matki, Ojca, Babci i Dziadka ani Pluszowego Misia, tylko podaje postacie i daty (pytanie 10). Zostały nazwy: Dia dos Namorados, Páscoa, Dia da Criança (w Portugalii 1 czerwca, do potwierdzenia), regresso às aulas, Halloween.
-- Tylko głos brazylijski na urządzeniu: głośnik nim czyta. To rekomendacja pytania 5; użytkowniczka jeszcze jej nie potwierdziła.
+- Tylko głos brazylijski na urządzeniu: głośnik nim czyta (użytkowniczka, 2026-12-28; pytanie 5 z planu). Docelowo mają to rozwiązać nagrania (S-77).
