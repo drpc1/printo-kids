@@ -1,4 +1,6 @@
-// Provenance: english-version (phase 4; S-72, GitHub 700), german-version (phase 1: every translated language)
+// Provenance: english-version (phase 4; S-72, GitHub 700), german-version (phase 1: every translated language),
+// french-version (phase 4; S-76, GitHub 704: two more tight cards, "Kodowanie" without a character on one page,
+// and its start word inside the line of the circle, on the sheet and in the game)
 // Protects the printed sheets of every translated language (translations.ts): every card draws its
 // instruction (the maze its captions) in that language and stays one A4 page under print media, and the catalog shows
 // the thumbnails with words of that language. The texts are compared with its dictionary. No drawn word enters the 10 mm
@@ -7,12 +9,16 @@
 import { expect, test, type Locator, type Page } from "@playwright/test";
 import { localizedPath } from "../../src/i18n/paths.ts";
 import { t } from "../../src/i18n/t.ts";
-import { CARD_KINDS, thumbnailOf, type CardKindId } from "../../src/lib/cards.ts";
+import { CARD_KINDS, cardTitle, thumbnailOf, type CardKindId } from "../../src/lib/cards.ts";
+import { CODING_SHEET } from "../../src/lib/coding/sheet.ts";
 import { allInstructions } from "../../src/lib/sheet/card-instructions.ts";
 import { TRANSLATIONS } from "./translations";
 
 const MM = 96 / 25.4;
 const A4 = { width: Math.round(210 * MM), height: Math.round(297 * MM) };
+
+/** The usual size of the start word as a share of the radius of its circle. */
+const USUAL_WORD = CODING_SHEET.startTextShare / CODING_SHEET.startCircleShare;
 
 const MARGIN_MM = 10;
 /** The captions of the maze end exactly at the margin, so their box differs from it by a fraction of a pixel. */
@@ -25,6 +31,8 @@ const TIGHTEST: readonly { id: CardKindId; settings: Record<string, unknown> }[]
   { id: "liczby", settings: { level: "poziom6" } },
   { id: "krzyzowka", settings: { level: "poziom7" } },
   { id: "kodowanie", settings: { level: "poziom4", mode: "zapisz" } },
+  { id: "odnajmniejszego", settings: {} },
+  { id: "szlaczki", settings: { level: "poziom3" } },
 ];
 /** The drawing that fills most of its square, so it leaves the narrowest bubble (src/lib/sheet/character.ts). */
 const WIDEST_CHARACTER = "krab";
@@ -43,6 +51,23 @@ function wordsInMargin(sheet: Locator): Promise<string[]> {
       return room / mm < margin ? [`${text.textContent}: ${(room / mm).toFixed(1)} mm`] : [];
     });
   }, MARGIN_MM - MARGIN_TOLERANCE_MM);
+}
+
+/**
+ * The room between the corners of the capital letters and the line of the start circle, in units of the drawing, for a
+ * word drawn smaller than usual so that it fits; 1 for a word of the usual size. A capital letter reaches 0.36 of the
+ * font size above and below the centre (`baselineShift`).
+ */
+function shrunkWordRoom(text: SVGElement | HTMLElement, usualShare: number): number {
+  const circle = text.parentElement?.querySelector("circle");
+  const numberOf = (element: Element | null | undefined, name: string) => Number(element?.getAttribute(name));
+  const size = numberOf(text, "font-size");
+  const radius = numberOf(circle, "r");
+  if (size / radius > usualShare - 0.001) {
+    return 1;
+  }
+  const width = (text as SVGTextElement).getComputedTextLength();
+  return radius - numberOf(circle, "stroke-width") / 2 - Math.hypot(width / 2, 0.36 * size);
 }
 
 /** Every word on the sheet in drawing order: an instruction that takes two lines reads as one sentence again. */
@@ -136,7 +161,9 @@ for (const { id: language, name, foreign } of TRANSLATIONS) {
       });
     }
 
-    test(`the start circle of kodowanie holds the ${name} word on the smallest cells`, async ({ page }) => {
+    test(`the start circle of kodowanie holds the ${name} word on the smallest cells and in the game`, async ({
+      page,
+    }) => {
       await page.addInitScript(() => {
         const cards = { kodowanie: { level: "poziom4", mode: "zapisz" } };
         localStorage.setItem("printo-kids:last-used", JSON.stringify({ character: "none", cards }));
@@ -153,6 +180,21 @@ for (const { id: language, name, foreign } of TRANSLATIONS) {
         return circle === undefined ? null : Math.min(box.left - circle.left, circle.right - box.right);
       });
       expect(room).toBeGreaterThan(0);
+      expect(await word.evaluate(shrunkWordRoom, USUAL_WORD)).toBeGreaterThan(0);
+      const pageHeight = await page.evaluate(() => document.documentElement.scrollHeight);
+      expect(pageHeight).toBeLessThanOrEqual(A4.height + 1);
+      expect(await wordsInMargin(sheet)).toEqual([]);
+      await page.emulateMedia({ media: null });
+
+      await page.getByRole("button", { name: t(language, "play.open"), exact: true }).click();
+      const onBoard = page
+        .getByRole("dialog", {
+          name: t(language, "play.title", { title: cardTitle(language, "kodowanie") }),
+          exact: true,
+        })
+        .getByText(t(language, "sheet.label.start"), { exact: true });
+      await expect(onBoard).toBeVisible();
+      expect(await onBoard.evaluate(shrunkWordRoom, USUAL_WORD)).toBeGreaterThan(0);
     });
 
     test(`/${language}/: the catalog shows the ${name} thumbnail of every card and the pictures load`, async ({

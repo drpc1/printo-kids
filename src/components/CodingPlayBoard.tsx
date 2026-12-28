@@ -7,7 +7,6 @@ import { useLanguage } from "@/hooks/useLanguage";
 import type { WalkReplay } from "@/hooks/useWalkReplay";
 import { t } from "@/i18n/t";
 import { codingKey, type Cell, type CodingCard } from "@/lib/coding/card";
-import { startTextSize } from "@/lib/coding/layout";
 import { codingLevelById, type CodingLevel } from "@/lib/coding/levels";
 import { codingAnswer, doneFields, isGivenField, routeTarget, tapRoute, type CodingPlayState } from "@/lib/coding/play";
 import { CODING_BOARD, CODING_SHEET } from "@/lib/coding/sheet";
@@ -401,7 +400,7 @@ export function CodingPlayBoard({
           characterSrc={characterSrc}
           characterSize={CELL * CHARACTER_SHARE}
           circleRadius={CELL * CODING_SHEET.startCircleShare}
-          textSize={startTextSize(startWord, CELL, CODING_BOARD.startCircleStroke)}
+          cell={CELL}
           circleStroke={CODING_BOARD.startCircleStroke}
         />
       </g>
