@@ -13,10 +13,12 @@
 // clock-read-on-screen (phase 4; S-78): "Zegar" (Odczytaj, "24 h") has a second, small speaker at the part of the day,
 // which reads that word only, one text at a time in the view.
 // spanish-version (phase 4; S-74): with a Mexican voice alone the Spanish page still has its speaker.
+// french-version (phase 4; S-76): the same with a Canadian voice alone on the French page.
 import { expect, test, type Locator, type Page } from "@playwright/test";
 import { t } from "../../src/i18n/t.ts";
 import { cardTitle } from "../../src/lib/cards.ts";
 import {
+  LOCAL_CANADIAN,
   LOCAL_ENGLISH,
   LOCAL_MEXICAN,
   LOCAL_POLISH,
@@ -345,19 +347,33 @@ for (const { id, name } of TRANSLATIONS) {
   });
 }
 
-test("/es/sudoku with a Mexican voice only: the speaker reads the Spanish sentence with it", async ({ page }) => {
-  const title = cardTitle("es", "sudoku");
-  const sentence = t("es", "sheet.sudoku.instruction");
-  const view = await openOther(
+/** Devices with no voice of the page's own country: a voice of another country reads. */
+const OTHER_REGIONS = [
+  { id: "es", name: "Spanish", region: "Mexican", voice: LOCAL_MEXICAN },
+  { id: "fr", name: "French", region: "Canadian", voice: LOCAL_CANADIAN },
+] as const;
+
+for (const { id, name, region, voice } of OTHER_REGIONS) {
+  test(`/${id}/sudoku with a ${region} voice only: the speaker reads the ${name} sentence with it`, async ({
     page,
-    { name: "Sudoku on /es/", path: "/es/sudoku", image: title, view: t("es", "play.title", { title }), sentence },
-    [LOCAL_POLISH, LOCAL_ENGLISH, LOCAL_MEXICAN],
-  );
-  await view.getByRole("button", { name: t("es", "play.readInstruction") }).click();
-  expect((await speechLog(page)).spoken).toEqual([
-    { text: sentence, voice: LOCAL_MEXICAN.name, lang: LOCAL_MEXICAN.lang },
-  ]);
-});
+  }) => {
+    const title = cardTitle(id, "sudoku");
+    const sentence = t(id, "sheet.sudoku.instruction");
+    const view = await openOther(
+      page,
+      {
+        name: `Sudoku on /${id}/`,
+        path: `/${id}/sudoku`,
+        image: title,
+        view: t(id, "play.title", { title }),
+        sentence,
+      },
+      [LOCAL_POLISH, LOCAL_ENGLISH, voice],
+    );
+    await view.getByRole("button", { name: t(id, "play.readInstruction") }).click();
+    expect((await speechLog(page)).spoken).toEqual([{ text: sentence, voice: voice.name, lang: voice.lang }]);
+  });
+}
 
 test("a local Polish voice: a tap reads the Zapisz instruction, a second tap stops it", async ({ page }) => {
   await openCoding(page, [NETWORK_POLISH, LOCAL_ENGLISH, LOCAL_POLISH]);

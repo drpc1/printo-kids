@@ -59,6 +59,19 @@ export const TRANSLATIONS: readonly TranslatedLanguage[] = [
       allowed: /\bzł(?![\p{L}])/giu,
     },
   },
+  {
+    id: "fr",
+    name: "French",
+    foreign: {
+      letters: /[ąćęłńóśźż]/i,
+      // Polish and English words, and a few German, Spanish and Portuguese ones. "Profil", "mode", "image", "points"
+      // and "Sudoku" are French too, so they are not here.
+      words:
+        /\b(generuj|drukuj|poziom|brak|wybierz|karta|plansza|zamknij|start|meta|tryb|rozmiar|waluta|kategoria|kolory|linie|cyfry|zapisz|wykonaj|odczytaj|dorysuj|gumka|obrazek|pole|puste|wiersz|kolumna|tarcza|zegar|gotowe|rano|wieczorem|generate|print|level|cards?|board|choose|close|size|currency|category|colou?rs?|lines|numbers|digits|write|follow|read|draw|match|pictures?|character|none|easy|medium|row|column|box|empty|rubber|leave|check|done|finish|the|and|with|your|of|to|stufe|erstellen|drucken|figur|farben|und|mit|nivel|ficha|imprimir|generar|gerar|cerrar|fechar)\b/i,
+      // The sign of the Polish currency; its French name is "zlotys".
+      allowed: /\bzł(?![\p{L}])/giu,
+    },
+  },
 ];
 
 /** The words of `texts` left in another language. */

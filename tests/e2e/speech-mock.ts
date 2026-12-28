@@ -62,6 +62,13 @@ export const LOCAL_MEXICAN: MockVoice = {
   localService: true,
 };
 
+/** The only French voice of a device from Canada: French pages read with it (S-76, question 5 of the plan). */
+export const LOCAL_CANADIAN: MockVoice = {
+  name: "Microsoft Caroline - French (Canada)",
+  lang: "fr-CA",
+  localService: true,
+};
+
 /** The voice the speaker of a page in the language picks. A new language adds a voice here. */
 export const PAGE_VOICE: Record<LanguageId, MockVoice> = {
   pl: LOCAL_POLISH,

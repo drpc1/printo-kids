@@ -37,7 +37,7 @@ Przed wyborem nazw i poleceń warianty oceniło drugie AI. Po jego uwagach zmien
 
 Faza 2 jest zrobiona: kod ma i kółko startu, i klucz na godziny po północy.
 
-- **Kółko startu**: „Départ” w zwykłym rozmiarze jest za szerokie. `startTextSize` liczy 0,55 na literę i daje mu 89–93% zwykłej czcionki, więc mieści się w prawdziwej pogrubionej czcionce z zapasem co najmniej 0,2 mm na kartce (Segoe UI i Arial). Czcionki telefonu sprawdzi wydruk w fazie 4.
+- **Kółko startu**: „Départ” w zwykłym rozmiarze jest za szerokie. `startTextSize` liczy 0,55 na literę i daje mu 89–93% zwykłej czcionki. Faza 4 pokazała, że to nie wystarczało: słowo dziedziczyło ze strony odstęp 0,24 mm na literę i wchodziło na linię kółka. Szczegóły w „Próbny wydruk (faza 4)”.
 - **Prawdziwa szerokość „Départ”** (3,24 wielkości czcionki) jest w raporcie, w wierszu `sheet.label.start`, i w teście `src/lib/coding/layout.test.ts`.
 - **Twarda spacja**: łamanie dymka ją zachowuje.
 - **`sheet.zegar.partOfDay.smallHours`**: klucz jest w słownikach. Słowo zmierzono pod nim, przy godzinach 1–3.
@@ -91,6 +91,41 @@ Po fazie 1 karty bez postaci zaczęły liczyć litery szerzej (GitHub 761), wię
 ## Głos z Kanady
 
 Pytanie 5 planu nie dostało odpowiedzi, więc obowiązuje rekomendacja: gdy urządzenie ma tylko głos kanadyjski, głośnik czyta nim.
+
+## Próbny wydruk (faza 4)
+
+**Pomiar w przeglądarce** (2026-12-28, Chromium na Windows, druk do PDF): 86 arkuszy. To 17 kart bez postaci, z krabem (najszerszy rysunek, więc najwęższy dymek) i z własnym obrazkiem, najciaśniejsze także na poziomie z najdłuższym poleceniem, Kodowanie bez postaci na Poziomach 1–4 w obu trybach i dziewięć zegarów z „24 h”.
+
+- Każdy arkusz to jedna strona A4.
+- Po bokach żaden napis nie jest bliżej brzegu kartki niż 11,2 mm (dyktando bez postaci).
+- Od napisu do krawędzi dymka jest co najmniej 12 mm (symetria, własny obrazek).
+- Na zegarach z „24 h” pojawiły się wszystkie cztery słowa.
+
+**Znaleziony błąd: „Départ” wchodziło na linię kółka startu** w Kodowaniu bez postaci, na kartce i mocniej w grze. Strona ma odstęp między literami, a rysunek kartki dziedziczy go jako stałe 0,24 mm na literę. Pomiar z fazy 1 i test układu go nie liczyły. Słowo, które dostaje mniejszą czcionkę, jest teraz pisane bez tego odstępu i czcionką Arial (na Linuksie Liberation Sans, te same szerokości). Rozmiar się nie zmienił. Dotyczy też „Inicio” i „Início”. „Start” po polsku, angielsku i niemiecku wygląda jak przedtem.
+
+| Poziom 4, najmniejsze kratki    | Przed | Po   | Wnętrze kółka |
+| ------------------------------- | ----- | ---- | ------------- |
+| kartka, od środka do rogu słowa | 6,58  | 5,75 | 5,98 mm       |
+| gra, w jednostkach planszy      | 4,00  | 3,22 | 3,35          |
+
+**Do wydruku na papierze (kroki 4.4 i 4.5).** Status: czeka na użytkowniczkę.
+
+W Chrome, wszystkie 17 kart, z postacią i bez niej. Na każdej: jedna strona A4, margines 10 mm, cały tekst w dymku albo w linii. Szczególnie:
+
+| Karta (adres)                              | Ustawienia                              | Na co patrzeć                             |
+| ------------------------------------------ | --------------------------------------- | ----------------------------------------- |
+| Déplacements codés (`/fr/coding`)          | bez postaci, Poziomy 1–4                | „Départ” wewnątrz kółka, nie dotyka linii |
+| Ranger par taille (`/fr/size-order`)       | bez postaci, z postacią, własny obrazek | polecenie w dwóch liniach nad zadaniem    |
+| Graphisme et frises (`/fr/patterns`)       | Poziom 3, jw.                           | polecenie w dymku                         |
+| Dessin fléché (`/fr/dictation`)            | jw.                                     | najbliżej marginesu                       |
+| Labyrinthe des nombres (`/fr/number-maze`) | Poziomy 5 i 6, z postacią               | polecenie w dymku                         |
+| Nonogramme (`/fr/nonogram`)                | trudny, bez postaci                     | polecenie w dwóch liniach                 |
+| Lire l’heure (`/fr/clock`)                 | „24 h”, aż trafi się 1:00–3:59 i 23     | „la nuit” pod tarczą                      |
+| Compter les images (`/fr/count`)           | Poziom 1, trzy sposoby odpowiedzi       | karta doszła po planie                    |
+
+Telefon: „Ranger par taille”, „Graphisme et frises” na Poziomie 3 i „Déplacements codés” bez postaci, osobno w Safari, Chrome iOS i Brave iOS (`lessons.md`).
+
+Głośnik (krok 4.6): na iPhonie i Androidzie `/fr/sudoku`, „Résoudre à l’écran”, stuknięcie czyta po francusku, drugie przerywa. Zapisać, z jakiego kraju jest głos.
 
 ## Teksty
 

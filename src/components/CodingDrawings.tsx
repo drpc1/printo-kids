@@ -1,4 +1,5 @@
 import type { Dir, TargetKind } from "@/lib/coding/card";
+import { startTextSize } from "@/lib/coding/layout";
 import { CODING_SHEET } from "@/lib/coding/sheet";
 
 /**
@@ -9,6 +10,8 @@ import { CODING_SHEET } from "@/lib/coding/sheet";
  */
 
 const FONT = "ui-sans-serif, system-ui, sans-serif";
+/** For a word with no room to spare: Arial and its stand-ins (Liberation Sans on Linux) have the same narrow letters. */
+const COMPACT_FONT = `Arial, ${FONT}`;
 const INK = CODING_SHEET.colors.ink;
 const PAPER = CODING_SHEET.colors.paper;
 
@@ -22,6 +25,7 @@ export function CentredText({
   size,
   fill = INK,
   bold = false,
+  compact = false,
   children,
 }: {
   x: number;
@@ -29,6 +33,8 @@ export function CentredText({
   size: number;
   fill?: string;
   bold?: boolean;
+  /** Narrow letters, without the letter spacing the drawing inherits from the page (0.24 of its units a letter). */
+  compact?: boolean;
   children: string;
 }) {
   return (
@@ -36,9 +42,10 @@ export function CentredText({
       x={x}
       y={y + size * CODING_SHEET.baselineShift}
       fill={fill}
-      fontFamily={FONT}
+      fontFamily={compact ? COMPACT_FONT : FONT}
       fontSize={size}
       fontWeight={bold ? "bold" : undefined}
+      letterSpacing={compact ? 0 : undefined}
       textAnchor="middle"
     >
       {children}
@@ -182,7 +189,7 @@ export function StartMarker({
   characterSrc,
   characterSize,
   circleRadius,
-  textSize,
+  cell,
   circleStroke,
 }: {
   x: number;
@@ -192,7 +199,8 @@ export function StartMarker({
   characterSrc: string | null;
   characterSize: number;
   circleRadius: number;
-  textSize: number;
+  /** Side of the cell the circle stands in. */
+  cell: number;
   circleStroke: number;
 }) {
   if (characterSrc !== null) {
@@ -208,10 +216,11 @@ export function StartMarker({
       />
     );
   }
+  const textSize = startTextSize(label, cell, circleStroke);
   return (
     <g data-start>
       <circle cx={x} cy={y} r={circleRadius} fill={PAPER} stroke={INK} strokeWidth={circleStroke} />
-      <CentredText x={x} y={y} size={textSize} bold>
+      <CentredText x={x} y={y} size={textSize} bold compact={textSize < cell * CODING_SHEET.startTextShare}>
         {label}
       </CentredText>
     </g>

@@ -2,7 +2,7 @@ import { Arrow, CentredText, Flag, Picture, StartMarker } from "@/components/Cod
 import { PlainInstruction } from "@/components/PlainInstruction";
 import { CharacterInstruction } from "@/components/SpeechBand";
 import type { CodingCard } from "@/lib/coding/card";
-import { layoutCodingSheet, startTextSize } from "@/lib/coding/layout";
+import { layoutCodingSheet } from "@/lib/coding/layout";
 import { codingInstructionKey, codingLevelById, codingModeById } from "@/lib/coding/levels";
 import { CODING_SHEET } from "@/lib/coding/sheet";
 import { codingPlainInstruction } from "@/lib/sheet/card-instructions";
@@ -103,7 +103,7 @@ export function CodingSheet({
         characterSrc={characterSrc}
         characterSize={start.characterSize}
         circleRadius={start.circleRadius}
-        textSize={startTextSize(startWord, grid.cell, sheet.startCircleStroke)}
+        cell={grid.cell}
         circleStroke={sheet.startCircleStroke}
       />
       {card.mode === "zapisz" ? (
