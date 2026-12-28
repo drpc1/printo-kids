@@ -1,7 +1,7 @@
 // Provenance: german-version (phase 4; S-73, GitHub 701)
 // Protects the translated languages (translations.ts) on the narrowest phone, 360 px, where long words do the most
 // harm. The catalog of each: titles, tags and thumbnails stay in their column and the chips on the screen. The game
-// views of each, apart from English, which has its own english-play.spec.ts: every one of the ten cards opens, has no
+// views of each, apart from English, which has its own english-play.spec.ts: every one of the eleven cards opens, has no
 // foreign word, its button labels fit, and the speaker reads the instruction of that language in a voice of that
 // language, while voices of other languages alone give no speaker. The sentences are written out for every language in
 // src/lib/play/screen-instructions.test.ts, so here they come from the dictionary.
@@ -50,6 +50,10 @@ const GAMES: readonly Game[] = [
   { card: "liczby", settings: { level: "poziom1" }, sentence: "speech.liczby.byOne.instruction" },
   { card: "liczby", settings: { level: "poziom5" }, sentence: "speech.liczby.byTwo.instruction" },
   { card: "liczby", settings: { level: "poziom6" }, sentence: "speech.liczby.byFive.instruction" },
+  { card: "policz", settings: { answerMode: "kropki" }, sentence: "speech.policz.kropki.instruction" },
+  { card: "policz", settings: { answerMode: "zakresl" }, sentence: "speech.policz.zakresl.instruction" },
+  { card: "policz", settings: { level: "poziom2", answerMode: "wpisz" }, sentence: "sheet.policz.wpisz.instruction" },
+  { card: "policz", settings: { level: "poziom4" }, sentence: "sheet.policz.wymieszane.instruction" },
 ];
 
 function pathOf(card: CardKindId): string {

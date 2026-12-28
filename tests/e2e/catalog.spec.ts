@@ -528,6 +528,7 @@ const ON_SCREEN_CARDS = [
   "Który nie pasuje",
   "Labirynt liczbowy",
   "Od najmniejszego",
+  "Policz",
   "Sekwencje",
   "Sudoku",
   "Zegar",

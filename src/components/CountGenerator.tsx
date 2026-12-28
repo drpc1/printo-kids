@@ -2,6 +2,7 @@ import { useState } from "react";
 import { CardPage } from "@/components/CardPage";
 import { CharacterChoiceControl } from "@/components/CharacterChoiceControl";
 import { CountAnswerChoice } from "@/components/CountAnswerChoice";
+import { CountPlay } from "@/components/CountPlay";
 import { CountSheet } from "@/components/CountSheet";
 import { LevelChoice } from "@/components/LevelChoice";
 import { SettingToggle } from "@/components/SettingToggle";
@@ -27,6 +28,7 @@ import {
  * The "Policz" card page: Generuj, the character, level, "Odpowiedź" (row levels only) and Kolory controls, the card,
  * Drukuj, and the shared profile corner. Only the level lays out a new card; "Odpowiedź" and the colors keep the same
  * pictures in the same places, so they are only remembered. The card has no "Pokaż rozwiązanie": the parent counts.
+ * "Rozwiąż na ekranie" opens the card on the page as a game, with the same "Odpowiedź" and colors.
  */
 export default function CountGenerator() {
   const language = useLanguage();
@@ -34,6 +36,7 @@ export default function CountGenerator() {
   const { profiles, activeId, ask, waitingForChild } = visit;
   const [levelOpen, setLevelOpen] = useState(false);
   const [answerOpen, setAnswerOpen] = useState(false);
+  const [playing, setPlaying] = useState(false);
   const [sheet, setSheet] = useState<SheetState<CountCard>>({ kind: "idle", failure: null });
   const memory = useCardSettings("policz", visit, handleProfileSwitch);
   const { level: levelId, answerMode, colors } = memory.settings;
@@ -99,53 +102,71 @@ export default function CountGenerator() {
   );
 
   return (
-    <CardPage
-      profiles={profiles}
-      activeId={activeId}
-      ask={ask}
-      waitingForChild={waitingForChild}
-      barCharacter={bar.character}
-      corner={memory.corner}
-      newProfileCards={memory.newProfileCards}
-      note={memory.note ?? favorite.note}
-      sheetShown={view.kind !== "idle"}
-      generateFailed={view.failure !== null}
-      failedText={
-        view.failure === null
-          ? undefined
-          : failureReason(language, view.failure, {
-              levelLabel: levelLabel(language, countLevelById(levelId).name),
-            })
-      }
-      onGenerate={handleGenerate}
-      printDisabled={view.kind !== "showing"}
-      printedBefore={view.printed}
-      onRegenerate={handleGenerate}
-      onPrinted={() => {
-        setSheet(markPrinted);
-      }}
-      controls={
-        <>
-          {characterControl}
-          {levelControl}
-          {answerControl}
-          {colorsControl}
-        </>
-      }
-      sheet={
-        <>
-          {view.verified !== null ? (
-            <CountSheet
-              card={view.verified.card}
-              cardKey={view.verified.key}
-              answerMode={answerMode}
-              colors={colors}
-              characterId={bar.character}
-              characterSrc={bar.characterSrc}
-            />
-          ) : null}
-        </>
-      }
-    />
+    <>
+      <CardPage
+        profiles={profiles}
+        activeId={activeId}
+        ask={ask}
+        waitingForChild={waitingForChild}
+        barCharacter={bar.character}
+        corner={memory.corner}
+        newProfileCards={memory.newProfileCards}
+        note={memory.note ?? favorite.note}
+        sheetShown={view.kind !== "idle"}
+        generateFailed={view.failure !== null}
+        failedText={
+          view.failure === null
+            ? undefined
+            : failureReason(language, view.failure, {
+                levelLabel: levelLabel(language, countLevelById(levelId).name),
+              })
+        }
+        onGenerate={handleGenerate}
+        printDisabled={view.kind !== "showing"}
+        printedBefore={view.printed}
+        onRegenerate={handleGenerate}
+        onPrinted={() => {
+          setSheet(markPrinted);
+        }}
+        onPlay={() => {
+          setPlaying(true);
+        }}
+        playDisabled={view.kind !== "showing" || waitingForChild}
+        controls={
+          <>
+            {characterControl}
+            {levelControl}
+            {answerControl}
+            {colorsControl}
+          </>
+        }
+        sheet={
+          <>
+            {view.verified !== null ? (
+              <CountSheet
+                card={view.verified.card}
+                cardKey={view.verified.key}
+                answerMode={answerMode}
+                colors={colors}
+                characterId={bar.character}
+                characterSrc={bar.characterSrc}
+              />
+            ) : null}
+          </>
+        }
+      />
+      {playing ? (
+        <CountPlay
+          card={view.kind === "showing" && view.verified !== null ? view.verified.card : null}
+          answerMode={answerMode}
+          colors={colors}
+          characterSrc={bar.characterSrc}
+          onNewCard={handleGenerate}
+          onClose={() => {
+            setPlaying(false);
+          }}
+        />
+      ) : null}
+    </>
   );
 }

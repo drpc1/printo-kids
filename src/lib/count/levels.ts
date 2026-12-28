@@ -103,6 +103,8 @@ export interface CountAnswerModeInfo {
   labelKey: PlainMessageKey;
   descriptionKey: PlainMessageKey;
   instructionKey: PlainMessageKey;
+  /** What the speaker of the game view reads: its own sentence where the game differs from the paper. */
+  screenInstructionKey: PlainMessageKey;
 }
 
 export const DEFAULT_COUNT_ANSWER_MODE: CountAnswerMode = "kropki";
@@ -113,18 +115,21 @@ export const COUNT_ANSWER_MODES: readonly CountAnswerModeInfo[] = [
     labelKey: "answer.policz.kropki.name",
     descriptionKey: "answer.policz.kropki.description",
     instructionKey: "sheet.policz.kropki.instruction",
+    screenInstructionKey: "speech.policz.kropki.instruction",
   },
   {
     id: "zakresl",
     labelKey: "answer.policz.zakresl.name",
     descriptionKey: "answer.policz.zakresl.description",
     instructionKey: "sheet.policz.zakresl.instruction",
+    screenInstructionKey: "speech.policz.zakresl.instruction",
   },
   {
     id: "wpisz",
     labelKey: "answer.policz.wpisz.name",
     descriptionKey: "answer.policz.wpisz.description",
     instructionKey: "sheet.policz.wpisz.instruction",
+    screenInstructionKey: "sheet.policz.wpisz.instruction",
   },
 ];
 

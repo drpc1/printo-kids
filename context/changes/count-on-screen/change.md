@@ -34,3 +34,7 @@ Zmierzone boki obrazków (dłuższy bok największego na karcie, px):
 | komputer 1280 × 720       | 152      | 84       | 75       | 55       |
 
 Na telefonie pole stuknięcia obrazka na Poziomach 2–4 jest mniejsze niż wspólne 56 px. Dotyczy to tylko odhaczania, a przyciski odpowiedzi mają co najmniej 51 px.
+
+### Widok gry, 2026-12-28
+
+Polskie zdania głośnika idą za poleceniami z kartki skróconymi do jednego zdania (GitHub 793): „Postaw tyle kropek, ile jest obrazków.” i „Wybierz, ile jest obrazków.”. Francuski jest już w rejestrze, więc ma te same klucze co inne języki. Przy „Narysuj kropki” w poziomie ✓ stoi pod polem, a nie obok, żeby pole było większe. Różnice względem planu opisuje `reviews/impl-review-phase-2.md`.

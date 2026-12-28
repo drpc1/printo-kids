@@ -267,6 +267,7 @@ void describe("cards on screen", () => {
         "Który nie pasuje",
         "Labirynt liczbowy",
         "Od najmniejszego",
+        "Policz",
         "Sekwencje",
         "Sudoku",
         "Zegar",

@@ -51,6 +51,12 @@ export const play = {
   "play.digitalClock": "Zegar cyfrowy {number}",
   "play.clockHours": "Tarcza {number}, godzina: {value}",
   "play.clockMinutes": "Tarcza {number}, minuty: {value}",
+  // "Policz": a row or, on the mixed levels, a kind of picture; {value} is the child's answer or "puste".
+  "play.count.row": "Rząd {number}: {value}",
+  "play.count.kind": "Rodzaj {number}: {value}",
+  "play.count.previousRow": "Poprzedni rząd",
+  "play.count.nextRow": "Następny rząd",
+  "play.count.dots": "Pole na kropki",
 
   "play.sign.less": "Mniejsze niż",
   "play.sign.equal": "Równe",
@@ -81,4 +87,6 @@ export const play = {
   "speech.liczby.byTwo.instruction": "Licz co dwa: dwa, cztery, sześć i dalej, od startu do mety.",
   "speech.liczby.byFive.instruction": "Licz co pięć: pięć, dziesięć, piętnaście i dalej, od startu do mety.",
   "speech.kodowanie.wykonaj.instruction": "Poprowadź drogę zgodnie ze strzałkami.",
+  "speech.policz.kropki.instruction": "Postaw tyle kropek, ile jest obrazków.",
+  "speech.policz.zakresl.instruction": "Wybierz, ile jest obrazków.",
 } as const satisfies Dictionary;
