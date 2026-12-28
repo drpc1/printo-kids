@@ -139,7 +139,7 @@ Szkic agenta według zasad powyżej. Całość jest w `src/i18n/messages/es/`. U
 | `character.mis`           | Osito                        | czy lepiej „Osito de peluche”                                                 |
 | opisy kart                | el personaje lo celebra      | po polsku postać chwali dziecko; tak nie trzeba wybierać „le” albo „lo”       |
 
-- Stopka prowadzi do angielskiego formularza opinii (pytanie 8 z planu).
+- Stopka „Danos tu opinión” prowadzi do hiszpańskiego formularza opinii (pytanie 8 z planu, GitHub 702). Jego teksty (`survey/form-texts.md`) i napisy na banerze (`survey/`) też ma zobaczyć osoba znająca hiszpański.
 - „Cómo funciona” nie nazywa Dnia Babci i Dziadka, Dnia Dziecka ani Dnia Pluszowego Misia, tylko podaje postacie i daty (pytanie 11). Zostały nazwy: San Valentín, Pascua, vuelta al cole, Halloween.
 - Tylko głos z Ameryki na urządzeniu: głośnik nim czyta (rekomendacja pytania 6).
 
