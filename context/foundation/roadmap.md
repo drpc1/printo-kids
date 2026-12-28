@@ -58,7 +58,7 @@ Rodzic przedszkolaka wyczerpał darmowe karty o właściwej skali trudności, a 
 | S-58 | sudoku-on-screen-parent-view | Rodzic po wyjściu z gry na ekranie widzi na stronie karty, jak poszło (kiedy rozwiązane, gdzie dziecko się myliło), bez zapisu                               | —             | MS-04, US-43        | blocked     |
 | S-78 | clock-read-on-screen         | Dziecko wpisuje godzinę klawiaturą cyfr przy tarczy zegara (tryb Odczytaj) na ekranie i sprawdza ✓                                                           | —             | MS-05               | done        |
 | S-79 | count-card                   | Rodzic generuje i drukuje kartę „Policz” (jedna strona A4, jedna sprawdzalna odpowiedź) z poziomami, wyborem „Odpowiedź”, profilem i postacią przy poleceniu | —             | MS-06, US-54, US-55 | in-progress |
-| S-80 | count-on-screen              | Dziecko liczy obrazki karty „Policz” na ekranie, podaje, ile ich jest, i sprawdza ✓                                                                          | S-79          | MS-07               | proposed    |
+| S-80 | count-on-screen              | Dziecko liczy obrazki karty „Policz” na ekranie, podaje, ile ich jest, i sprawdza ✓                                                                          | S-79          | MS-07, US-56        | in-progress |
 
 ## Streams
 
@@ -69,7 +69,7 @@ Navigation aid — groups items that share a Prerequisites chain. Canonical orde
 | A      | Języki         | `F-04` → `S-72` → `S-73` → `S-74` → `S-75` → `S-76` | Najpierw fundament i angielski (jakość), potem pozostałe języki tym samym wzorcem; S-73–S-76 mogą iść równolegle po S-72.               |
 | B      | Głośnik        | `S-77`                                              | Dołącza do strumienia A w F-04 (język głosu i struktura zdań); nagrania per język dochodzą po tłumaczeniach.                            |
 | C      | Gra na ekranie | `S-58` → `S-78`                                     | Podsumowanie dla rodzica i Zegar Odczytaj dotykają widoku gry; niezależne od języków, ich teksty idą przez F-04, gdy wejdzie wcześniej. |
-| D      | Karta „Policz” | `S-79` → `S-80`                                     | Najpierw druk i próba z dzieckiem, potem wersja na ekranie; S-80 dotyka też widoku gry ze strumienia C.                                 |
+| D      | Karta „Policz” | `S-79` → `S-80`                                     | Wersja na ekranie nie czeka na wydruk próbny S-79; S-80 dotyka też widoku gry ze strumienia C.                                          |
 
 ## Baseline
 
@@ -219,34 +219,32 @@ Foundations below assume these are present and do NOT re-scaffold them.
 
 - **Outcome:** Dziecko widzi na ekranie obrazki karty „Policz” z paska rodzica, podaje, ile ich jest, i sprawdza ✓; złe odpowiedzi są wskazane bez dobrej liczby, po dobrym sprawdzeniu chwali postać, potem nowa plansza z tymi samymi ustawieniami; bez tekstu do czytania, głośnik czyta zdanie polecenia, gra niczego nie zapisuje; karta ma tag „Interaktywna”.
 - **Change ID:** count-on-screen
-- **PRD refs:** MS-07; Business Logic „Karty na ekranie” (zasady wspólne) i „Karta „Policz””; nowa US i FR powstają w zmianie
+- **PRD refs:** MS-07, US-56, FR-069, Business Logic „Karty na ekranie” i „Karta „Policz””
 - **Prerequisites:** S-79
 - **Parallel with:** S-73, S-74, S-75, S-76, S-77, S-58
 - **Blockers:** —
 - **Unknowns:**
-  - Które „Odpowiedzi” ma ekran i czym dziecko odpowiada: stuknięcie jednej z trzech liczb, klawiatura cyfr, a przy „Narysuj kropki” dokładanie kropek stuknięciem albo ukryte „Rozwiąż na ekranie”. — Owner: user. Block: yes (makieta).
-  - Czy na ekran wchodzą wszystkie cztery poziomy; wymieszane obrazki Poziomów 3–4 mogą być za małe na telefonie. — Owner: user. Block: yes (makieta).
-  - Czy dziecko może odhaczać policzone obrazki stuknięciem, jak palcem albo ołówkiem na kartce. — Owner: user. Block: no.
-- **Risk:** Mało opcji i natychmiastowe ✓ ułatwiają zgadywanie zamiast liczenia; próba wydruku z dzieckiem (PRD Open Questions 33) powinna to pokazać przed zamknięciem zakresu. Nowe zdanie głośnika trzeba dodać w każdym języku i do listy nagrań S-77.
-- **Status:** proposed
+  - Czy obrazki Poziomu 4 (ok. 25–30 px na telefonie) da się policzyć i odhaczyć palcem (PRD Open Questions 33). — Owner: user. Block: no.
+- **Risk:** Mało opcji i natychmiastowe ✓ ułatwiają zgadywanie zamiast liczenia; pokaże to próba z dzieckiem (PRD Open Questions 33). Wydruk próbny S-79 nie blokuje tego kawałka. Nowe zdanie głośnika trzeba dodać w każdym języku i do listy nagrań S-77.
+- **Status:** in-progress
 
 ## Backlog Handoff
 
 Issues na GitHubie kamienia M-9: #698–#705, #697 i #791. #697 i #705 leżą poza dawnym zestawem „roadmap-slice”; slice'y bez issue (S-79) dostają je przy planowaniu.
 
-| Roadmap ID | Change ID                    | Suggested issue title           | Ready for `/10x-plan` | Notes                                                                                       |
-| ---------- | ---------------------------- | ------------------------------- | --------------------- | ------------------------------------------------------------------------------------------- |
-| F-04       | i18n-foundation              | Wielojęzyczność: fundament      | yes                   | GitHub 699; `/10x-new i18n-foundation`, potem `/10x-research` i `/10x-plan`                 |
-| S-72       | english-version              | Wersja językowa: angielska      | no                    | GitHub 700; po F-04                                                                         |
-| S-73       | german-version               | Wersja językowa: niemiecka      | no                    | GitHub 701; po S-72                                                                         |
-| S-74       | spanish-version              | Wersja językowa: hiszpańska     | no                    | GitHub 702; po S-72; wariant: Hiszpania                                                     |
-| S-75       | portuguese-version           | Wersja językowa: portugalska    | no                    | GitHub 703; po S-72; wariant: Portugalia                                                    |
-| S-76       | french-version               | Wersja językowa: francuska      | no                    | GitHub 704; po S-72                                                                         |
-| S-77       | recorded-instructions        | Głośnik: nagrane polecenia      | no                    | GitHub 698; po F-04                                                                         |
-| S-58       | sudoku-on-screen-parent-view | „Jak poszło” po grze na ekranie | no                    | GitHub 705; blokuje test makiety z dzieckiem                                                |
-| S-78       | clock-read-on-screen         | Zegar: tryb Odczytaj na ekranie | yes                   | GitHub 697; `/10x-new clock-read-on-screen`; nowa US i FR, makieta                          |
-| S-79       | count-card                   | Karta „Policz”                  | yes                   | Brak issue; framing, makieta i zasady w PRD gotowe; `/10x-plan count-card`                  |
-| S-80       | count-on-screen              | Karta „Policz” na ekranie       | no                    | GitHub 791; po próbie z dzieckiem w S-79; `/10x-new count-on-screen`, makieta, nowa US i FR |
+| Roadmap ID | Change ID                    | Suggested issue title           | Ready for `/10x-plan` | Notes                                                                       |
+| ---------- | ---------------------------- | ------------------------------- | --------------------- | --------------------------------------------------------------------------- |
+| F-04       | i18n-foundation              | Wielojęzyczność: fundament      | yes                   | GitHub 699; `/10x-new i18n-foundation`, potem `/10x-research` i `/10x-plan` |
+| S-72       | english-version              | Wersja językowa: angielska      | no                    | GitHub 700; po F-04                                                         |
+| S-73       | german-version               | Wersja językowa: niemiecka      | no                    | GitHub 701; po S-72                                                         |
+| S-74       | spanish-version              | Wersja językowa: hiszpańska     | no                    | GitHub 702; po S-72; wariant: Hiszpania                                     |
+| S-75       | portuguese-version           | Wersja językowa: portugalska    | no                    | GitHub 703; po S-72; wariant: Portugalia                                    |
+| S-76       | french-version               | Wersja językowa: francuska      | no                    | GitHub 704; po S-72                                                         |
+| S-77       | recorded-instructions        | Głośnik: nagrane polecenia      | no                    | GitHub 698; po F-04                                                         |
+| S-58       | sudoku-on-screen-parent-view | „Jak poszło” po grze na ekranie | no                    | GitHub 705; blokuje test makiety z dzieckiem                                |
+| S-78       | clock-read-on-screen         | Zegar: tryb Odczytaj na ekranie | yes                   | GitHub 697; `/10x-new clock-read-on-screen`; nowa US i FR, makieta          |
+| S-79       | count-card                   | Karta „Policz”                  | yes                   | Brak issue; framing, makieta i zasady w PRD gotowe; `/10x-plan count-card`  |
+| S-80       | count-on-screen              | Karta „Policz” na ekranie       | yes                   | GitHub 791; makieta przyjęta, zasady w PRD; `/10x-plan count-on-screen`     |
 
 ## Open Roadmap Questions
 
