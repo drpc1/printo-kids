@@ -25,7 +25,7 @@ void describe("LANGUAGES", () => {
     }
   });
 
-  void test("Polish and English are ready for production, German, Spanish and Portuguese are in preparation", () => {
+  void test("Polish and English are ready for production, German, Spanish, Portuguese and French are in preparation", () => {
     assert.deepEqual(LANGUAGES, [
       { id: "pl", tag: "pl", hreflang: "pl", nativeName: "Polski", countryShort: "PL", inProduction: true },
       {
@@ -46,6 +46,7 @@ void describe("LANGUAGES", () => {
       },
       { id: "es", tag: "es-ES", hreflang: "es", nativeName: "Español", countryShort: "ES", inProduction: false },
       { id: "pt", tag: "pt-PT", hreflang: "pt", nativeName: "Português", countryShort: "PT", inProduction: false },
+      { id: "fr", tag: "fr-FR", hreflang: "fr", nativeName: "Français", countryShort: "FR", inProduction: false },
     ]);
   });
 
@@ -106,6 +107,7 @@ void describe("languageTag", () => {
     assert.equal(languageTag("de"), "de-DE");
     assert.equal(languageTag("es"), "es-ES");
     assert.equal(languageTag("pt"), "pt-PT");
+    assert.equal(languageTag("fr"), "fr-FR");
     for (const language of LANGUAGES) assert.equal(languageOfTag(languageTag(language.id)), language.id);
   });
 });
@@ -122,7 +124,7 @@ void describe("languageOfTag", () => {
   });
 
   void test("an unknown tag, another tag of a known language and no tag read as the default language", () => {
-    for (const tag of ["xx", "en", "en-US", "de", "de-AT", "es", "es-MX", "pt", "pt-BR", "", "x"]) {
+    for (const tag of ["xx", "en", "en-US", "de", "de-AT", "es", "es-MX", "pt", "pt-BR", "fr", "fr-CA", "", "x"]) {
       assert.equal(languageOfTag(tag), DEFAULT_LANGUAGE, tag);
     }
   });

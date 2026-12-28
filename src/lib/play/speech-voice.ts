@@ -39,7 +39,10 @@ function regionOf([, ...rest]: readonly string[]): string | undefined {
  * Raquel and Duarte online; Joana, Catarina and Joaquim on Apple), then the Brazilian ones (Maria and Daniel on Windows;
  * Francisca, Thalita and Antonio online; Luciana, Fernanda and Felipe on Apple; "Google português do Brasil", the only
  * Portuguese voice of Chrome on a computer). Edge writes "ThalitaMultilingual" in one word, so that name has no edge
- * after it.
+ * after it. French: voices of France first (Hortense, Julie and Paul on Windows; Denise, Eloise, Vivienne, Henri and Remy
+ * online; Audrey, Aurélie, Marie and Thomas on Apple; "Google français" in Chrome), then the Canadian (Sylvie, Caroline,
+ * Amélie, Chantal, Antoine, Jean, Thierry, Claude, Nicolas), Belgian (Charline, Aude, Gerard) and Swiss ones (Ariane,
+ * Fabrice, Guillaume). Some lists write "Hortence", and Edge writes "VivienneMultilingual" and "RemyMultilingual".
  */
 const GENDER_NAMES: Record<LanguageId, { female: RegExp; male: RegExp }> = {
   pl: {
@@ -64,6 +67,11 @@ const GENDER_NAMES: Record<LanguageId, { female: RegExp; male: RegExp }> = {
     female:
       /\b(?:(?:helia|raquel|joana|catarina|maria|francisca|luciana|fernanda|google portugues do brasil)\b|thalita)/i,
     male: /\b(duarte|joaquim|daniel|antonio|felipe)\b/i,
+  },
+  fr: {
+    female:
+      /\b(?:(?:horten[sc]e|julie|denise|eloise|audrey|aurelie|marie|google francais|sylvie|caroline|amelie|chantal|charline|aude|ariane)\b|vivienne)/i,
+    male: /\b(?:(?:paul|henri|thomas|antoine|jean|thierry|claude|nicolas|gerard|fabrice|guillaume)\b|remy)/i,
   },
 };
 

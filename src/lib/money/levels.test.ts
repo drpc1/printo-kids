@@ -174,6 +174,17 @@ void describe("moneyLevels", () => {
     assert.equal(portuguese("trudny", "eur"), "moedas e notas até 100 €, a quantidade de peças engana muitas vezes");
   });
 
+  void test("the French descriptions write the sign after the list of values, behind a no-break space", () => {
+    const french = (id: "latwy" | "sredni" | "trudny", currency: "pln" | "eur" | "usd" | "gbp"): string =>
+      moneyLevelDescription("fr", moneyLevelById(id, currency));
+    assert.equal(french("latwy", "eur"), "pièces\u00a0: 1 et 2\u00a0€, petits tas, le nombre de pièces ne trompe pas");
+    assert.equal(
+      french("sredni", "eur"),
+      "pièces\u00a0: 1 et 2\u00a0€, billet\u00a0: 5\u00a0€, le nombre de pièces trompe parfois",
+    );
+    assert.equal(french("trudny", "eur"), "pièces et billets jusqu’à 100\u00a0€, leur nombre trompe souvent");
+  });
+
   void test("the default is średni and lookups work", () => {
     assert.equal(DEFAULT_MONEY_LEVEL_ID, "sredni");
     assert.deepEqual(MONEY_LEVEL_IDS, ["latwy", "sredni", "trudny"]);

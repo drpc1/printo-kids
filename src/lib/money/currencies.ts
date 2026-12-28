@@ -24,6 +24,7 @@ const DEFAULT_CURRENCY: Record<LanguageId, MoneyCurrencyId> = {
   de: "eur",
   es: "eur",
   pt: "eur",
+  fr: "eur",
 };
 
 /** The currency of a page in `language` while neither the profile nor the last-used parameters have one. */
