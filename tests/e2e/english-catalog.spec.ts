@@ -14,6 +14,7 @@ const ENGLISH_TITLES = [
   "Clock",
   "Coding",
   "Copy the picture",
+  "Counting",
   "Graphic dictation",
   "Maths crossword",
   "Maze",

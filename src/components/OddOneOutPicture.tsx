@@ -75,7 +75,8 @@ export function OddOneOutPicture({
   );
 }
 
-function IconPicture({
+/** An object icon drawn from its whole square of side `size`, centred on (cx, cy). */
+export function IconPicture({
   iconId,
   cx,
   cy,

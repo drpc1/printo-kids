@@ -1,3 +1,5 @@
+import { iconBounds } from "../odd-one-out/icon-bounds.ts";
+import { ICON_BOX, iconById } from "../odd-one-out/icons.ts";
 import { iconSize, type CountCard, type CountGroup } from "./card.ts";
 import { countLevelById, type CountAnswerMode, type CountLevel, type CountSize } from "./levels.ts";
 import { COUNT_SHEET } from "./sheet.ts";
@@ -44,6 +46,19 @@ export interface CountSheetLayout {
   answers: CountFrame[];
   /** The numbers to circle ("Zakreśl"). */
   numbers: CountNumber[];
+}
+
+/**
+ * The `ICON_BOX` square (centre and side, mm) to draw an icon in, so that its outline lands exactly on the picture:
+ * the layout places outlines, while the icon is drawn from its whole square.
+ */
+export function iconSquare(picture: CountPicture): { cx: number; cy: number; size: number } {
+  const icon = iconById(picture.iconId);
+  if (icon === undefined) throw new Error(`count layout: unknown icon ${picture.iconId}`);
+  const bounds = iconBounds(icon);
+  const scale = picture.width / (bounds.x1 - bounds.x0);
+  const size = ICON_BOX * scale;
+  return { size, cx: picture.x - bounds.x0 * scale + size / 2, cy: picture.y - bounds.y0 * scale + size / 2 };
 }
 
 function pictureAt(iconId: string, side: number, group: number, at: (size: CountSize) => { x: number; y: number }) {

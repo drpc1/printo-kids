@@ -15,6 +15,14 @@ import {
   type ClockLevelId,
   type ClockModeId,
 } from "./clock/levels.ts";
+import {
+  COUNT_ANSWER_MODE_IDS,
+  COUNT_LEVEL_IDS,
+  DEFAULT_COUNT_ANSWER_MODE,
+  DEFAULT_COUNT_LEVEL_ID,
+  type CountAnswerMode,
+  type CountLevelId,
+} from "./count/levels.ts";
 import { COPY_DRAWING_LEVELS, DEFAULT_COPY_DRAWING_LEVEL_ID, type CopyDrawingLevelId } from "./copy-drawing/levels.ts";
 import { DEFAULT_DICTATION_LEVEL_ID, DICTATION_LEVELS, type DictationLevelId } from "./dictation/levels.ts";
 import { DEFAULT_LEVEL_ID, LEVELS, type LevelId } from "./maze/levels.ts";
@@ -92,6 +100,13 @@ export interface SizeOrderSettings {
   colors: boolean;
 }
 
+/** "Policz" (S-79): the level lays out a new card; "Odpowiedź" (row levels only) and colors do not. */
+export interface CountSettings {
+  level: CountLevelId;
+  answerMode: CountAnswerMode;
+  colors: boolean;
+}
+
 /** "Cienie" (S-47): the level is the only setting; it lays out a new card. */
 export interface ShadowsSettings {
   level: ShadowsLevelId;
@@ -161,6 +176,7 @@ export interface CardSettingsMap {
   odnajmniejszego?: SizeOrderSettings;
   liczby?: NumberMazeSettings;
   cienie?: ShadowsSettings;
+  policz?: CountSettings;
 }
 
 export type CardSettingsId = keyof CardSettingsMap;
@@ -182,6 +198,7 @@ export const CARD_SETTINGS_IDS: readonly CardSettingsId[] = [
   "odnajmniejszego",
   "liczby",
   "cienie",
+  "policz",
 ];
 
 type StoredCards = { [K in CardSettingsId]-?: NonNullable<CardSettingsMap[K]> };
@@ -210,6 +227,7 @@ const DEFAULTS: StoredCards = {
   odnajmniejszego: { level: DEFAULT_SIZE_ORDER_LEVEL_ID, colors: false },
   liczby: { level: DEFAULT_NUMBER_MAZE_LEVEL_ID },
   cienie: { level: DEFAULT_SHADOWS_LEVEL_ID },
+  policz: { level: DEFAULT_COUNT_LEVEL_ID, answerMode: DEFAULT_COUNT_ANSWER_MODE, colors: false },
 };
 
 export function defaultCardSettings<K extends CardSettingsId>(language: LanguageId, cardId: K): CardSettingsOf<K> {
@@ -314,6 +332,9 @@ function fieldValue(cardId: CardSettingsId, field: string, value: unknown, fallb
   if (field === "category") {
     return OBJECT_CATEGORY_CHOICE_IDS.some((id) => id === value) ? value : fallback;
   }
+  if (field === "answerMode") {
+    return COUNT_ANSWER_MODE_IDS.some((id) => id === value) ? value : fallback;
+  }
   if (field === "size") {
     return SUDOKU_SIZES.some((size) => size.id === value) ? value : fallback;
   }
@@ -364,6 +385,8 @@ function levelIds(cardId: CardSettingsId): readonly string[] {
       return NUMBER_MAZE_LEVEL_IDS;
     case "cienie":
       return SHADOWS_LEVELS.map((level) => level.id);
+    case "policz":
+      return COUNT_LEVEL_IDS;
   }
 }
 

@@ -26,6 +26,7 @@ export const catalog = {
   "card.liczby.title": "Number maze",
   "card.nonogram.title": "Nonogram",
   "card.odnajmniejszego.title": "Smallest to largest",
+  "card.policz.title": "Counting",
   "card.sekwencje.title": "Sequences",
   "card.kopiuj.title": "Copy the picture",
   "card.sudoku.title": "Sudoku",

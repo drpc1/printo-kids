@@ -68,6 +68,7 @@ void describe("cardsInCatalogOrder", () => {
         "Clock",
         "Coding",
         "Copy the picture",
+        "Counting",
         "Graphic dictation",
         "Maths crossword",
         "Maze",
@@ -103,6 +104,7 @@ void describe("cardsInCatalogOrder", () => {
         "Uhr",
         "Was passt nicht",
         "Wege programmieren",
+        "Zählen",
         "Zahlenlabyrinth",
         "Zeichendiktat",
       ],
@@ -162,7 +164,7 @@ void describe("card skills", () => {
     );
 
   void test("assigns the skills decided on 2026-11-22", () => {
-    assert.deepEqual(titlesWith("liczby"), ["Krzyżówka matematyczna", "Kto ma więcej", "Labirynt liczbowy"]);
+    assert.deepEqual(titlesWith("liczby"), ["Krzyżówka matematyczna", "Kto ma więcej", "Labirynt liczbowy", "Policz"]);
     assert.deepEqual(titlesWith("logika"), [
       "Kodowanie",
       "Który nie pasuje",

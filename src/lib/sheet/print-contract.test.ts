@@ -42,6 +42,9 @@ const CLOCK_SHEET = "src/components/ClockSheet.tsx";
 const CODING_PAGE = "src/pages/coding.astro";
 const CODING_GENERATOR = "src/components/CodingGenerator.tsx";
 const CODING_SHEET = "src/components/CodingSheet.tsx";
+const COUNT_PAGE = "src/pages/count.astro";
+const COUNT_GENERATOR = "src/components/CountGenerator.tsx";
+const COUNT_SHEET_COMPONENT = "src/components/CountSheet.tsx";
 const SIZE_ORDER_PAGE = "src/pages/size-order.astro";
 const SIZE_ORDER_GENERATOR = "src/components/SizeOrderGenerator.tsx";
 const SIZE_ORDER_SHEET_COMPONENT = "src/components/SizeOrderSheet.tsx";
@@ -549,6 +552,34 @@ void describe("print contract", () => {
     const page = readRepoFile(SIZE_ORDER_PAGE);
     assert.match(page, /<GeneratorShell\b/);
     assert.match(page, /<SizeOrderGenerator\s+client:only="react"\s*\/>/);
+    assert.equal(page.includes("@page"), false);
+  });
+
+  void test("the printed count SVG is 210mm wide and 297mm tall with overflow hidden", () => {
+    const svgClass = svgClassName(readRepoFile(COUNT_SHEET_COMPONENT));
+
+    for (const token of [
+      "print:w-[210mm]",
+      "print:h-[297mm]",
+      "print:overflow-hidden",
+      "print:block",
+      "print:max-h-[297mm]",
+      "print:ring-0",
+    ]) {
+      assert.ok(svgClass.includes(token), token);
+    }
+  });
+
+  void test("the count card has no answer on screen, so neither its sheet nor its generator hides anything in print", () => {
+    assert.deepEqual(classNamesContaining(readRepoFile(COUNT_SHEET_COMPONENT), "print:hidden"), []);
+    assert.deepEqual(classNamesContaining(readRepoFile(COUNT_GENERATOR), "print:hidden"), []);
+    assertCardPageShell(readRepoFile(COUNT_GENERATOR));
+  });
+
+  void test("the count page lives under /count, uses the shared shell, and has no @page of its own", () => {
+    const page = readRepoFile(COUNT_PAGE);
+    assert.match(page, /<GeneratorShell\b/);
+    assert.match(page, /<CountGenerator\s+client:only="react"\s*\/>/);
     assert.equal(page.includes("@page"), false);
   });
 

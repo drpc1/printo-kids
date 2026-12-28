@@ -65,6 +65,19 @@ void describe("defaultCardSettings", () => {
     assert.deepEqual(parseCardSettings({}), {});
   });
 
+  void test('the count card drops unknown values and keeps "Odpowiedź" on a mixed level', () => {
+    assert.deepEqual(parseCardSettings({ policz: { level: "poziom3", answerMode: "zakresl", colors: true } }), {
+      policz: { level: "poziom3", answerMode: "zakresl", colors: true },
+    });
+    assert.deepEqual(parseCardSettings({ policz: { level: "latwy", answerMode: "odczytaj", colors: "tak" } }), {
+      policz: { level: "poziom1", answerMode: "kropki", colors: false },
+    });
+    assert.deepEqual(parseCardSettings({ policz: 3 }), {});
+    assert.deepEqual(withCardSettings("pl", {}, "policz", { level: "poziom4" }), {
+      policz: { level: "poziom4", answerMode: "kropki", colors: false },
+    });
+  });
+
   void test("the coding card reads a stored level and mode, and drops an unknown mode (also a clock one)", () => {
     assert.deepEqual(parseCardSettings({ kodowanie: { level: "poziom4", mode: "wykonaj" } }), {
       kodowanie: { level: "poziom4", mode: "wykonaj" },

@@ -3,7 +3,9 @@ import { describe, test } from "node:test";
 import { SPEECH_BAND } from "../sheet/speech.ts";
 import type { CountCard } from "./card.ts";
 import { generateCountCard } from "./generate.ts";
-import { layoutCountSheet, type CountRect } from "./layout.ts";
+import { iconBounds } from "../odd-one-out/icon-bounds.ts";
+import { ICON_BOX, iconById } from "../odd-one-out/icons.ts";
+import { iconSquare, layoutCountSheet, type CountRect } from "./layout.ts";
 import { COUNT_ANSWER_MODE_IDS, COUNT_LEVELS, countLevelById, type CountLevelId } from "./levels.ts";
 import { COUNT_SHEET } from "./sheet.ts";
 import { seeded } from "./test-random.ts";
@@ -21,6 +23,28 @@ const overlap = (a: CountRect, b: CountRect) =>
   b.y < a.y + a.height - 1e-9;
 
 void describe("layoutCountSheet", () => {
+  void test("an icon drawn from its square lands exactly on the picture", () => {
+    for (const level of COUNT_LEVELS) {
+      for (const picture of layoutCountSheet(card(level.id), "wpisz").pictures) {
+        const icon = iconById(picture.iconId);
+        assert.ok(icon);
+        const bounds = iconBounds(icon);
+        const { cx, cy, size } = iconSquare(picture);
+        const scale = size / ICON_BOX;
+        const drawn = [cx - size / 2 + bounds.x0 * scale, cy - size / 2 + bounds.y0 * scale];
+        const sides = [(bounds.x1 - bounds.x0) * scale, (bounds.y1 - bounds.y0) * scale];
+        for (const [made, wanted] of [
+          [drawn[0], picture.x],
+          [drawn[1], picture.y],
+          [sides[0], picture.width],
+          [sides[1], picture.height],
+        ]) {
+          assert.ok(Math.abs(made - wanted) < 1e-6, `${picture.iconId}: ${made} != ${wanted}`);
+        }
+      }
+    }
+  });
+
   void test("the band has the height of the shared character size", () => {
     assert.equal(COUNT_SHEET.bandHeight, SPEECH_BAND.characterSize);
   });

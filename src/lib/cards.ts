@@ -117,6 +117,13 @@ export const CARD_KINDS = [
     onScreen: true,
   },
   {
+    id: "policz",
+    titleKey: "card.policz.title",
+    descriptionKey: "card.policz.description",
+    href: "/count",
+    skills: ["liczby"],
+  },
+  {
     id: "sekwencje",
     titleKey: "card.sekwencje.title",
     descriptionKey: "card.sekwencje.description",
