@@ -287,7 +287,7 @@ Brak. Ustawienia karty i zapisane profile się nie zmieniają.
 - [x] 2.1 Testy są zielone, w tym kompletność słowników: `npm test` — 17eca354
 - [x] 2.2 Lint, zależności, typy i build są zielone: `npm run lint`, `npm run depcruise`, `npx astro check`, `npm run build` — 17eca354
 - [x] 2.3 E2E gry są zielone na czterech projektach Chromium z wolnym `E2E_PORT`: `npx playwright test count-on-screen` — 17eca354
-- [ ] 2.4 Regresja jest zielona: `npx playwright test count play-speaker catalog how-it-works phone-layout translated-phone language english`
+- [x] 2.4 Regresja jest zielona: `npx playwright test count play-speaker catalog how-it-works phone-layout translated-phone language english` — 17eca354
 
 #### Manual
 
@@ -300,11 +300,11 @@ Brak. Ustawienia karty i zapisane profile się nie zmieniają.
 
 #### Automated
 
-- [ ] 3.1 Mutacje się kończą, a wynik jest w `reviews/stryker-results.md`: `npm run mutate:on-screen-count`
-- [ ] 3.2 Testy i lint są zielone: `npm test`, `npm run lint`
+- [x] 3.1 Mutacje się kończą, a wynik jest w `reviews/stryker-results.md`: `npm run mutate:on-screen-count`
+- [x] 3.2 Testy i lint są zielone: `npm test`, `npm run lint`
 
 #### Manual
 
 - [ ] 3.3 Safari na iPhonie i Chrome na Androidzie: gra działa w pionie i w poziomie bez przewijania
 - [ ] 3.4 Dziecko rozwiązało na stagingu kartę na swoim poziomie, a wnioski są w `change.md`
-- [ ] 3.5 `/10x-impl-review` fazy 3 jest zapisany w `reviews/`, a trafne uwagi poprawione przed PR
+- [x] 3.5 `/10x-impl-review` fazy 3 jest zapisany w `reviews/`, a trafne uwagi poprawione przed PR

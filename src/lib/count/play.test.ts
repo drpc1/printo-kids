@@ -252,7 +252,9 @@ void describe("Policz on screen: dots", () => {
           full = next === state;
           state = next;
         }
-        const { length } = state.entries[0].dots;
+        const { dots } = state.entries[0];
+        const { length } = dots;
+        assert.ok(dots.every(({ x, y }) => x > 0 && y > 0 && x < field.width && y < field.height));
         assert.ok(length > largest, `${card.levelId}, seed ${seed}: only ${length} dots fit`);
       }
     }
@@ -301,6 +303,20 @@ void describe("Policz on screen: numbers", () => {
     assert.equal(canErase(empty), false);
     assert.equal(eraseDigit(empty), empty);
   });
+
+  void test("only a group shown with a number waits to be started over", () => {
+    const start = startPlay(ROWS, "wpisz");
+    assert.equal(start.replace, false);
+    const typed = digits(start, "1");
+    // An empty field shows the caret, not the grey of a number to replace.
+    const second = turnGroup(typed, 1);
+    assert.equal(second.replace, false);
+    assert.equal(turnGroup(second, -1).replace, true);
+    // A tap on the field being typed in changes nothing, so "1" goes on to "12".
+    assert.equal(tapGroup(typed, 0), typed);
+    // Nor does a solved card show a number as waiting.
+    assert.equal(checkPlay(answered(ROWS, "wpisz"), ROWS).replace, false);
+  });
 });
 
 void describe("Policz on screen: from group to group", () => {
@@ -324,6 +340,7 @@ void describe("Policz on screen: from group to group", () => {
 
   void test("dalej leads to the next group with no answer, going round, and is off when there is none", () => {
     const third = digits(tapGroup(startPlay(ROWS, "wpisz"), 2), "3");
+    assert.equal(canGoOn(third), true);
     assert.equal(goOn(third).group, 3);
     const round = goOn(digits(goOn(third), "4"));
     assert.equal(round.group, 0);
@@ -380,7 +397,9 @@ void describe("Policz on screen: the keyboard and leaving", () => {
     for (const digit of `${count}9`) state = pressKey(state, MIXED, digit);
     assert.equal(state.entries[0].text, String(count));
     assert.equal(pressKey(state, MIXED, "Backspace").entries[0].text, String(count)[0]);
+    assert.equal(pressKey(state, MIXED, "Delete").entries[0].text, String(count)[0]);
     assert.equal(pressKey(state, MIXED, "ArrowRight").group, 1);
+    assert.equal(pressKey(pressKey(state, MIXED, "ArrowRight"), MIXED, "ArrowLeft").group, 0);
     assert.equal(pressKey(state, MIXED, "ArrowLeft"), state);
     assert.equal(pressKey(state, MIXED, "a"), state);
 
@@ -390,6 +409,10 @@ void describe("Policz on screen: the keyboard and leaving", () => {
       for (const digit of String(MIXED.groups[group].count)) state = pressKey(state, MIXED, digit);
     }
     assert.equal(pressKey(state, MIXED, "Enter").solved, true);
+
+    // "Zakreśl liczbę" has no digits to take back: the chosen number stays.
+    const chosen = chooseNumber(startPlay(ROWS, "zakresl"), 2);
+    assert.equal(pressKey(chosen, ROWS, "Backspace"), chosen);
   });
 
   void test("leaving asks only when an answer or a mark would be lost", () => {
