@@ -191,6 +191,7 @@ test.describe("on desktop", () => {
       "Deutsch (DE)",
       "English (UK)",
       "Español (ES)",
+      "Français (FR)",
       "Polski (PL)",
       "Português (PT)",
     ]);
@@ -289,7 +290,8 @@ test.describe("on desktop", () => {
     await button.focus();
     await page.keyboard.press("Enter");
     await expect(option(list, "Polski")).toBeFocused();
-    // Back from Polski over Español.
+    // Back from Polski over Français and Español.
+    await page.keyboard.press("Shift+Tab");
     await page.keyboard.press("Shift+Tab");
     await page.keyboard.press("Shift+Tab");
     await expect(option(list, "English")).toBeFocused();

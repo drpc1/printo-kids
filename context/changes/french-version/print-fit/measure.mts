@@ -159,7 +159,7 @@ function measureBubble(text: string): Omit<Measured, "spare" | "place"> {
   return worst ?? all.reduce((a, b) => (b.room < a.room ? b : a));
 }
 
-/** The cards whose plain instruction must take two lines, as in plain-instruction-cards.test.ts. */
+/** The cards whose plain instruction always takes two lines; since GitHub 761 any other may take one or two. */
 const isTwoLines = ({ card, variant }: CardInstruction): boolean =>
   card === "sudoku" || card === "dyktando" || (card === "kodowanie" && variant?.endsWith("zapisz") === true);
 
@@ -170,7 +170,8 @@ function measurePlain(instruction: CardInstruction): Omit<Measured, "spare" | "p
     const longest = Math.max(...lines.map((line) => line.length));
     // The layout has the same estimate; the room is only for the reader of the report.
     const room = PAGE_WIDTH - 2 * INSET - longest * size * 0.5;
-    const problems = lines.length === wanted ? [] : [`linii: ${lines.length}, a karta musi mieć ${wanted}`];
+    const problems =
+      lines.length >= wanted && lines.length <= 2 ? [] : [`linii: ${lines.length}, a karta musi mieć ${wanted}`];
     return { worst: `linii: ${lines.length}`, room, limit: PAGE_WIDTH - 2 * INSET, problems, lines };
   } catch (error) {
     return { worst: "–", room: -1, limit: PAGE_WIDTH - 2 * INSET, problems: [(error as Error).message], lines: [] };

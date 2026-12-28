@@ -66,7 +66,7 @@ test("the four levels draw their rows or their mixed field", async ({ page }) =>
 test("Odpowiedź and Kolory keep the same pictures in the same places", async ({ page }) => {
   const sheet = await open(page);
   const before = await places(sheet);
-  await expect(sheet).toContainText("Narysuj tyle samo");
+  await expect(sheet).toContainText("Narysuj tyle kropek");
 
   await choose(page, "Odpowiedź", "Zakreśl liczbę", "Zakreśl liczbę");
   await expect(sheet.locator("[data-choice]")).toHaveCount(12);
@@ -96,7 +96,7 @@ test("a level change draws new pictures, and Odpowiedź leaves the bar on the mi
   await choose(page, "Poziom", "Poziom 3", "3");
   expect(await places(sheet)).not.toEqual(before);
   await expect(page.getByRole("button", { name: /^Odpowiedź:/ })).toHaveCount(0);
-  await expect(sheet).toContainText("Policz takie same");
+  await expect(sheet).toContainText("obrazków każdego rodzaju");
   await expect(sheet.locator("[data-choice]")).toHaveCount(0);
 
   await choose(page, "Poziom", "Poziom 1", "1");

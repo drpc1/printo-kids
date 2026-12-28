@@ -53,11 +53,44 @@ Oprócz całej listy warto zapytać osobno:
 - czy „Colorie selon les nombres” i „selon les repères” brzmią naturalnie;
 - czy „Chiffres ou points.” bez czasownika jest w porządku w poleceniu dla dziecka;
 - czy „Entoure l’image où tu arrives” brzmi naturalnie;
-- czy dzieci znają „·” i „:” jako znaki mnożenia i dzielenia.
+- czy dzieci znają „·” i „:” jako znaki mnożenia i dzielenia;
+- czy w opisach poziomów „Kto ma więcej” lepiej „pièces de 1 et 2 €” niż „pièces : 1 et 2 €”;
+- czy „Compter les images” i polecenia karty „Policz” brzmią naturalnie.
 
 ## Szkic całego słownika
 
 [texts-draft.json](texts-draft.json) ma wszystkie 420 kluczy słownika po francusku (stan `main` z 2026-12-27): teksty z tabeli niżej i tłumaczenie maszynowe pozostałych, według zasad z tego pliku. Powstał do wspólnego arkusza `context/changes/german-version/arkusz-4-jezyki.xlsx`. Nie sprawdziła go osoba znająca francuski. Faza 3 może z niego zbudować słownik; najpierw trzeba wpisać poprawki z arkusza i dodać klucze, które doszły później.
+
+Faza 3 zbudowała słownik z tego szkicu. Od tej chwili źródłem tekstów są pliki `src/i18n/messages/fr*`, a szkic zostaje jako ślad. Arkusz w repo nie miał jeszcze poprawek osoby sprawdzającej. Zmiany względem szkicu:
+
+- **`page.cardDescription`** zastąpił 16 osobnych zdań pod nagłówkiem karty. Nazwy kart w „Jak to działa” i w `bar.nonogramLevel` stoją w « », tak jak po polsku.
+- **`failure.exhausted*`**: „pour « {level} »” zamiast „au niveau « {level} »”, bo z numerem wychodziło „au niveau « Niveau 3 »”.
+- **`howItWorks.seasons.events`** nie nazywa świąt, które we Francji są innego dnia (babcia i dziadek, dzień dziecka) albo ich tam nie ma (dzień misia). Zostały postacie i daty.
+- **`age.teens`**: „en général pour les adolescents” zamiast „en général adolescents”.
+
+## Karta „Policz” (S-79)
+
+Doszła po fazie 1, więc tych tekstów nie wybierała użytkowniczka. Teksty z kartki zmierzone tak samo jak pozostałe, dymek z każdą postacią i własnym obrazkiem, prawdziwa czcionka w przeglądarce. Każdy bez postaci mieści się w jednej linii. Pozostałe klucze karty (`levels.policz.*`, `answer.policz.*`, `bar.answer`, `bar.chooseAnswer`) są w słowniku i nie mają limitu z kartki.
+
+| Klucz                                 | Tekst                                            | Najmniejszy zapas | Gdzie                    | Kto przyjął  | Osoba z Francji |
+| ------------------------------------- | ------------------------------------------------ | ----------------- | ------------------------ | ------------ | --------------- |
+| `sheet.policz.kropki.instruction`     | Compte les images. Dessine autant de points.     | 57,4 mm           | bez postaci              | rekomendacja | do sprawdzenia  |
+| `sheet.policz.zakresl.instruction`    | Compte les images. Entoure le bon nombre.        | 62,8 mm           | bez postaci              | rekomendacja | do sprawdzenia  |
+| `sheet.policz.wpisz.instruction`      | Compte les images. Écris combien il y en a.      | 63,9 mm           | bez postaci              | rekomendacja | do sprawdzenia  |
+| `sheet.policz.wymieszane.instruction` | Compte les images identiques. Écris leur nombre. | 46,6 mm           | bez postaci              | rekomendacja | do sprawdzenia  |
+| `card.policz.title`                   | Compter les images                               | 84,6 px           | nazwa w katalogu, 360 px | rekomendacja | do sprawdzenia  |
+
+Nazwa i opis weszły do słownika razem z rejestrem. Opis nie był mierzony, bo nie ma limitu:
+
+> L’enfant compte des images éparpillées et montre combien il y en a : en dessinant autant de points, en entourant un nombre parmi trois ou en écrivant le nombre. La fiche a quatre lignes, chacune avec une seule sorte d’image et une place pour la réponse, ou bien un seul cadre d’images mélangées et, en dessous, une image de chaque sorte avec une case vide pour le nombre. Le niveau change jusqu’à combien l’enfant compte et si les sortes sont mélangées ; « Réponse » se choisit aux niveaux avec des lignes, et avec les couleurs activées, les images sont en couleurs.
+
+## Polecenia w dwóch liniach
+
+Po fazie 1 karty bez postaci zaczęły liczyć litery szerzej (GitHub 761), więc cztery polecenia stoją teraz w dwóch liniach, zdanie pod zdaniem: nonogram, „Od najmniejszego”, „Kto ma więcej” i Kodowanie Wykonaj. W innych językach też tak bywa. Zapas „bez postaci” w tabeli niżej jest z fazy 1, dla jednej linii; aktualny jest w [print-fit/report.md](print-fit/report.md). Lista jest w `TWO_LINES.fr` w `src/lib/plain-instruction-cards.test.ts`.
+
+## Głos z Kanady
+
+Pytanie 5 planu nie dostało odpowiedzi, więc obowiązuje rekomendacja: gdy urządzenie ma tylko głos kanadyjski, głośnik czyta nim.
 
 ## Teksty
 

@@ -3,6 +3,7 @@ import { formatMessage, messageOf, type MessageArgs, type MessageParams } from "
 import { dePages } from "./messages/de-pages.ts";
 import { enPages } from "./messages/en-pages.ts";
 import { esPages } from "./messages/es-pages.ts";
+import { frPages } from "./messages/fr-pages.ts";
 import { plPages, type PageMessageKey, type PageMessages } from "./messages/pl-pages.ts";
 import { ptPages } from "./messages/pt-pages.ts";
 
@@ -13,6 +14,7 @@ export const PAGE_MESSAGES = {
   de: dePages,
   es: esPages,
   pt: ptPages,
+  fr: frPages,
 } satisfies Record<LanguageId, PageMessages>;
 
 // t() for the page dictionary: a text only `.astro` markup reads on the server (descriptions, "Jak to działa").

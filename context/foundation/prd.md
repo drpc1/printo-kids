@@ -1684,13 +1684,13 @@ Obrazek to ikona z karty „Który nie pasuje”. Wszystkie obrazki jednego rodz
 
 Liczby na jednej karcie się nie powtarzają. Opisy poziomów w UI (startowe): Poziom 1 „do 5, jeden rodzaj w rzędzie”, Poziom 2 „do 10, jeden rodzaj w rzędzie”, Poziom 3 „do 10, cztery rodzaje wymieszane”, Poziom 4 „do 20, trzy rodzaje wymieszane”. Domyślny jest Poziom 1.
 
-| „Odpowiedź”               | Dla dziecka, które           | Miejsce na odpowiedź w rzędzie                | Polecenie                                   | Opis w liście (startowy)               |
-| ------------------------- | ---------------------------- | --------------------------------------------- | ------------------------------------------- | -------------------------------------- |
-| Narysuj kropki (domyślna) | nie zna cyfr                 | puste pole, 70 × 40 mm (Poziom 2: 62 × 42 mm) | „Policz obrazki. Narysuj tyle samo kropek.” | „dziecko rysuje tyle samo kropek”      |
-| Zakreśl liczbę            | zna cyfry, ale ich nie pisze | trzy liczby w jednej ramce 62 × 28 mm         | „Policz obrazki. Zakreśl, ile ich jest.”    | „dziecko wybiera jedną z trzech liczb” |
-| Wpisz liczbę              | pisze cyfry                  | puste pole 32 × 28 mm                         | „Policz obrazki. Wpisz, ile ich jest.”      | „dziecko pisze liczbę”                 |
+| „Odpowiedź”               | Dla dziecka, które           | Miejsce na odpowiedź w rzędzie                | Polecenie                                 | Opis w liście (startowy)               |
+| ------------------------- | ---------------------------- | --------------------------------------------- | ----------------------------------------- | -------------------------------------- |
+| Narysuj kropki (domyślna) | nie zna cyfr                 | puste pole, 70 × 40 mm (Poziom 2: 62 × 42 mm) | „Narysuj tyle kropek, ile jest obrazków.” | „dziecko rysuje tyle samo kropek”      |
+| Zakreśl liczbę            | zna cyfry, ale ich nie pisze | trzy liczby w jednej ramce 62 × 28 mm         | „Zakreśl, ile jest obrazków.”             | „dziecko wybiera jedną z trzech liczb” |
+| Wpisz liczbę              | pisze cyfry                  | puste pole 32 × 28 mm                         | „Wpisz, ile jest obrazków.”               | „dziecko pisze liczbę”                 |
 
-Na Poziomach 3–4 polecenie to „Policz takie same obrazki. Wpisz, ile ich jest.”, a pole na liczbę ma 28 × 26 mm i stoi pod obrazkiem swojego rodzaju (ok. 19 mm).
+Na Poziomach 3–4 polecenie to „Wpisz, ile jest obrazków każdego rodzaju.”, a pole na liczbę ma 28 × 26 mm i stoi pod obrazkiem swojego rodzaju (ok. 19 mm).
 
 Trzy liczby do zakreślenia to trzy kolejne liczby, rosnąco, od 1 do największej liczby poziomu, a wśród nich liczba obrazków w rzędzie. Dobra liczba nie stoi we wszystkich rzędach na tym samym miejscu. Liczby mają ok. 13 mm wysokości czcionki i dość miejsca wokół, żeby zakreślić jedną bez dotykania sąsiedniej.
 
