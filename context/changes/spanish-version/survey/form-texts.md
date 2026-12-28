@@ -2,7 +2,7 @@
 
 **Żadnego z tych tekstów nie sprawdziła jeszcze osoba znająca hiszpański z Hiszpanii.**
 
-Kopia niemieckiego formularza: te same pytania, typy i ustawienia. Baner: `banner-es.png` (`colour-cards.mjs`, potem `render-banner.mjs`).
+Te same pytania, typy i ustawienia co w pozostałych językach (formularz: https://forms.gle/QWviDUk44HSxWSxG9). Baner: `banner-es.png` (`colour-cards.mjs`, potem `render-banner.mjs`).
 
 | Miejsce | Po polsku                                                                                                                   | Po hiszpańsku                                                                                                                                                    |
 | ------- | --------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -25,6 +25,7 @@ Kopia niemieckiego formularza: te same pytania, typy i ustawienia. Baner: `banne
 | ------------------------------ | ---------------------- |
 | Z których kart korzystałaś/eś? | ¿Qué fichas has usado? |
 | Który nie pasuje               | Busca el intruso       |
+| Policz                         | Contar                 |
 | Skopiuj obrazek                | Copia el dibujo        |
 | Krzyżówka matematyczna         | Crucigrama matemático  |
 | Od najmniejszego               | De menor a mayor       |
