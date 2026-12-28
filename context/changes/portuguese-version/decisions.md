@@ -115,16 +115,17 @@ Zapas to najmniejszy z pomiarów szacunkiem układu. Przy nazwach dotyczy najdł
 
 ## „Policz” (faza 3)
 
-Karta doszła po wyborze z 2026-12-26 (S-79). To szkic agenta. Użytkowniczka jeszcze go nie przyjęła, a osoba z Portugalii ma go sprawdzić. Zmierzone tym samym skryptem co reszta.
+Karta doszła po wyborze z 2026-12-26 (S-79). Polecenia zaproponował agent, a użytkowniczka przyjęła je 2026-12-28; osoba z Portugalii ma je jeszcze sprawdzić. Zmierzone tym samym skryptem co reszta.
 
-| Klucz                                 | Tekst                                               | Zapas w dymku | Zapas bez postaci   | Kto przyjął            | Osoba z Portugalii |
-| ------------------------------------- | --------------------------------------------------- | ------------- | ------------------- | ---------------------- | ------------------ |
-| `sheet.policz.kropki.instruction`     | Conta as imagens. Desenha o mesmo número de pontos. | 45,6 mm       | 82,8 mm, dwie linie | czeka na użytkowniczkę | do sprawdzenia     |
-| `sheet.policz.zakresl.instruction`    | Conta as imagens. Rodeia o número certo.            | 81,1 mm       | 60,0 mm             | czeka na użytkowniczkę | do sprawdzenia     |
-| `sheet.policz.wpisz.instruction`      | Conta as imagens. Escreve quantas são.              | 87,5 mm       | 66,5 mm             | czeka na użytkowniczkę | do sprawdzenia     |
-| `sheet.policz.wymieszane.instruction` | Conta as imagens iguais. Escreve quantas são.       | 74,6 mm       | 43,8 mm             | czeka na użytkowniczkę | do sprawdzenia     |
+| Klucz                                 | Tekst                                    | Zapas w dymku | Zapas bez postaci | Kto przyjął               | Osoba z Portugalii |
+| ------------------------------------- | ---------------------------------------- | ------------- | ----------------- | ------------------------- | ------------------ |
+| `sheet.policz.kropki.instruction`     | Desenha um ponto por cada imagem.        | 45,6 mm       | 82,8 mm           | użytkowniczka, 2026-12-28 | do sprawdzenia     |
+| `sheet.policz.zakresl.instruction`    | Rodeia o número de imagens.              | 65,0 mm       | 102,3 mm          | użytkowniczka, 2026-12-28 | do sprawdzenia     |
+| `sheet.policz.wpisz.instruction`      | Escreve quantas imagens há.              | 65,0 mm       | 102,3 mm          | użytkowniczka, 2026-12-28 | do sprawdzenia     |
+| `sheet.policz.wymieszane.instruction` | Escreve quantas imagens há de cada tipo. | 23,0 mm       | 60,0 mm           | użytkowniczka, 2026-12-28 | do sprawdzenia     |
 
-- „Rodeia o número certo” (zakreśl właściwą liczbę), bo dosłowne „Rodeia quantas são” brzmi niejasno.
+- Każde polecenie to jedno zdanie, które mówi, co policzyć i czego dotyczy odpowiedź. Zastąpiły szkic z dwóch zdań („Conta as imagens. …”): „o mesmo número” i „o número certo” nie mówiły, czego liczba, a „as imagens iguais” nie mówiło, że każdy rodzaj liczy się osobno.
+- „Um ponto por cada imagem” (jedna kropka za każdy obrazek) zamiast dosłownego „tantos pontos quantas as imagens”, które brzmi ciężko.
 - Nazwa karty (`card.policz.title`): „Conta as imagens”, mieści się w kolumnie katalogu na 360 px. Opis (`card.policz.description`) jest w `pt/pages.ts`. Oba to szkic, do sprawdzenia tak jak polecenia.
 
 ## Pozostałe teksty ekranu (faza 3)
