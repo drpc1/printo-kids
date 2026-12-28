@@ -30,7 +30,7 @@ const TWO_LINES: Record<LanguageId, readonly string[]> = {
     "kodowanie poziom4 wykonaj",
     "policz kropki",
   ],
-  pt: ["odnajmniejszego", "policz kropki"],
+  pt: ["odnajmniejszego"],
   fr: [
     "kodowanie poziom1 wykonaj",
     "kodowanie poziom2 wykonaj",

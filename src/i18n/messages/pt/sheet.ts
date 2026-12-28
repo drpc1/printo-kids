@@ -45,8 +45,8 @@ export const sheet = {
   "sheet.kodowanie.wykonaj.instruction": "Segue as setas. Rodeia a imagem a que chegas.",
 
   // Policz: by the answer mode on levels 1-2; the last one on levels 3-4.
-  "sheet.policz.kropki.instruction": "Conta as imagens. Desenha o mesmo número de pontos.",
-  "sheet.policz.zakresl.instruction": "Conta as imagens. Rodeia o número certo.",
-  "sheet.policz.wpisz.instruction": "Conta as imagens. Escreve quantas são.",
-  "sheet.policz.wymieszane.instruction": "Conta as imagens iguais. Escreve quantas são.",
+  "sheet.policz.kropki.instruction": "Desenha um ponto por cada imagem.",
+  "sheet.policz.zakresl.instruction": "Rodeia o número de imagens.",
+  "sheet.policz.wpisz.instruction": "Escreve quantas imagens há.",
+  "sheet.policz.wymieszane.instruction": "Escreve quantas imagens há de cada tipo.",
 } satisfies Translation<typeof source>;
