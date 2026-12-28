@@ -1,7 +1,21 @@
-import { circle, ellipse, rect, polygon, outline, stroked, tinted } from "./helpers.ts";
+import {
+  circle,
+  ellipse,
+  rect,
+  polygon,
+  outline,
+  stroked,
+  line,
+  tinted,
+  fill,
+  pen,
+  cut,
+  over,
+  wheel,
+} from "./helpers.ts";
 import type { Icon } from "./types.ts";
 
-/** The icons of the category "kosmos": the hand-drawn ones first, then the traced ones. */
+/** The icons of the category "kosmos". */
 export const KOSMOS_ICONS: readonly Icon[] = [
   {
     id: "rakieta",
@@ -20,14 +34,19 @@ export const KOSMOS_ICONS: readonly Icon[] = [
     name: "auto",
     category: "kosmos",
     figures: [
-      tinted("red", rect("ink", 4, 46, 92, 26, { rx: 7 })),
-      tinted("red", polygon("ink", 22, 48, 34, 22, 66, 22, 80, 48)),
-      polygon("paper", 29, 45, 38, 27, 48, 27, 48, 45),
-      polygon("paper", 52, 45, 52, 27, 62, 27, 73, 45),
-      tinted("gray", circle("ink", 27, 74, 13)),
-      tinted("gray", circle("ink", 73, 74, 13)),
-      circle("paper", 27, 74, 5),
-      circle("paper", 73, 74, 5),
+      fill(
+        "red",
+        "M 3 62 C 3 52 9 48 19 46 L 31 30 C 33 27 36 26 40 26 L 61 26 C 65 26 68 27 71 30 L 84 46 C 93 47 97 51 97 58 L 97 68 C 97 71 95 72 92 72 L 8 72 C 5 72 3 71 3 68 Z",
+      ),
+      outline("paper", "M 28 45 L 37 33 C 38 32 39 32 40 32 L 48 32 L 48 45 Z"),
+      outline("paper", "M 53 32 L 62 32 C 64 32 65 33 66 34 L 76 45 L 53 45 Z"),
+      cut(2.4, "M 50.5 49 L 50.5 71"),
+      cut(2.4, "M 55 54 L 62 54"),
+      cut(2.4, "M 36 54 L 43 54"),
+      circle("paper", 90, 56, 5.4),
+      tinted("yellow", circle("ink", 90.6, 56, 3.4)),
+      ...wheel(24, 72, 10),
+      ...wheel(75, 72, 10),
     ],
   },
   {
@@ -35,10 +54,17 @@ export const KOSMOS_ICONS: readonly Icon[] = [
     name: "samolot",
     category: "kosmos",
     figures: [
-      tinted("blue", ellipse("ink", 50, 50, 46, 9)),
-      tinted("blue", polygon("ink", 38, 50, 60, 50, 44, 8, 34, 8)),
-      tinted("blue", polygon("ink", 38, 50, 60, 50, 44, 92, 34, 92)),
-      tinted("blue", polygon("ink", 82, 48, 98, 26, 98, 50)),
+      fill("red", "M 46 44 L 60 44 L 72 20 C 73 18 72 17 70 17 L 64 17 C 63 17 62 17 61 18 Z"),
+      ...over("orange", "M 72 46 L 86 21 C 87 19 88 18 90 18 L 95 18 C 97 18 98 19 97.5 21 L 92 50 Z", 4),
+      ...over(
+        "blue",
+        "M 3 53 C 4 46 14 40 28 40 L 78 40 C 86 40 93 42 96 46 C 97 48 96 50 94 52 C 88 60 78 65 66 65 L 24 65 C 12 65 3 61 3 53 Z",
+        4,
+      ),
+      outline("paper", "M 13 49 C 16 46 20 45 25 45 L 25 51 L 11 51 Z"),
+      ...[34, 43, 52, 61, 70].map((x) => rect("paper", x, 45, 4.6, 6.4, { rx: 2 })),
+      ...over("red", "M 38 57 L 58 57 L 80 83 C 81 85 80 86 78 86 L 71 86 C 69 86 68 86 67 85 Z", 5),
+      ...over("orange", "M 80 48 L 90 48 L 98 57 C 99 58 98 59 97 59 L 92 59 Z", 3),
     ],
   },
   {
@@ -46,10 +72,23 @@ export const KOSMOS_ICONS: readonly Icon[] = [
     name: "łódka",
     category: "kosmos",
     figures: [
-      tinted("brown", polygon("ink", 6, 64, 94, 64, 78, 88, 22, 88)),
-      tinted("brown", rect("ink", 47, 6, 6, 58)),
-      tinted("red", polygon("ink", 56, 10, 56, 58, 88, 58)),
-      tinted("yellow", polygon("ink", 44, 22, 44, 58, 18, 58)),
+      tinted("brown", line("ink", 4, 50, 5, 50, 67)),
+      fill("yellow", "M 45 14 L 45 62 L 11 62 C 28 50 40 34 45 14 Z"),
+      fill("red", "M 55 9 C 74 23 85 44 87 62 L 55 62 Z"),
+      cut(2.6, "M 30 45 L 46 45"),
+      cut(2.6, "M 22 54 L 46 54"),
+      cut(2.6, "M 54 28 L 74 28"),
+      cut(2.6, "M 54 45 L 84 45"),
+      fill("brown", "M 7 67 L 93 67 C 91 79 84 87 75 87 L 25 87 C 16 87 9 79 7 67 Z"),
+      cut(2.6, "M 9 73.5 L 91 73.5"),
+      circle("paper", 34, 80, 2.4),
+      circle("paper", 50, 80, 2.4),
+      circle("paper", 66, 80, 2.4),
+      pen(
+        "blue",
+        3.2,
+        "M 4 94 Q 11.7 89 19.3 94 Q 27 99 34.7 94 Q 42.3 89 50 94 Q 57.7 99 65.3 94 Q 73 89 80.7 94 Q 88.3 99 96 94",
+      ),
     ],
   },
   {
@@ -89,18 +128,19 @@ export const KOSMOS_ICONS: readonly Icon[] = [
     name: "ciężarówka",
     category: "kosmos",
     figures: [
-      {
-        kind: "path",
-        d: "M 4.3 19.3 L 3.3 20.3 3.3 40.3 L 3.3 60.4 4.5 61.5 C 5.5 62.4 6 62.6 7 62.6 C 8.3 62.6 8.5 63 7.8 64 C 6.9 65.2 7.1 71.2 8.1 72.3 C 9.1 73.2 13.4 73.6 13.6 72.7 C 13.7 72.5 13.9 71.6 14.1 70.6 C 14.7 68.2 16 65.7 17.5 64.4 C 25 57.6 35.9 61.2 38 71.1 L 38.3 73 51.5 73 L 64.6 73.1 64.8 71.8 C 65.2 69.5 66.4 66.6 67.6 65.3 C 74.6 57.4 86.7 60.7 89.1 71.2 L 89.5 73 92.3 73 C 94.9 73.1 95.1 73.1 96 72.3 L 97 71.5 97 68.1 L 97 64.6 95.8 63.4 L 94.6 62.2 94.5 55.2 L 94.4 48.1 90.1 39.6 C 83.6 26.8 84.6 27.5 72.6 27.5 L 64.6 27.5 63.6 28.4 L 62.6 29.3 62.5 45.9 L 62.3 62.5 60.8 62.5 L 59.2 62.5 59.1 41.2 L 58.9 19.8 58.2 19.1 L 57.4 18.3 31.4 18.3 L 5.3 18.3 4.3 19.3 M 70.2 32.4 C 68 32.7 67.7 33.6 67.8 39.5 C 67.9 47.7 67.4 47.4 78 47.1 C 89.1 46.8 88.6 47.4 84.5 39.2 C 82.6 35.3 81.4 33.2 80.8 32.9 C 80 32.3 72.9 32 70.2 32.4",
-        tone: "ink",
-        crayon: "blue",
-      },
-      {
-        kind: "path",
-        d: "M 22.3 64.9 C 15.4 68.1 15.2 77.7 21.8 81.3 C 23.3 82.1 28.6 82.1 30.1 81.3 C 40.3 75.8 32.8 60 22.3 64.9 M 73.4 64.8 C 64.4 69 67.3 82.1 77.1 82.1 C 86.5 82.1 89.5 69.4 81.1 65 C 79.3 64.1 75.1 63.9 73.4 64.8 M 24.2 69.7 C 19.6 72.2 23.2 78.8 27.8 76.6 C 30.7 75.2 30.7 71 27.8 69.6 C 26.4 69 25.6 69 24.2 69.7 M 75.4 69.6 C 71.6 71.2 72.8 77.1 76.9 77.1 C 81.1 77.1 82.6 71.6 78.8 69.7 C 77.4 69 76.9 69 75.4 69.6",
-        tone: "ink",
-        crayon: "gray",
-      },
+      tinted("orange", rect("ink", 2, 17, 60, 45, { rx: 3 })),
+      cut(2.6, "M 9 27 L 55 27"),
+      cut(2.6, "M 9 35 L 55 35"),
+      cut(2.6, "M 9 43 L 55 43"),
+      cut(2.6, "M 9 51 L 55 51"),
+      fill("blue", "M 66 28 L 80 28 C 84 28 86 30 88 34 L 94 47 C 97 48 98 51 98 54 L 98 71 L 66 71 Z"),
+      outline("paper", "M 72 34 L 79 34 C 81 34 82 35 83 37 L 88 48 L 72 48 Z"),
+      cut(2.4, "M 72 54 L 77 54"),
+      ellipse("paper", 94.5, 58, 2, 3),
+      tinted("gray", rect("ink", 2, 65, 61, 7, { rx: 1.5 })),
+      ...wheel(19, 73, 9.5),
+      ...wheel(43, 73, 9.5),
+      ...wheel(81, 73, 9.5),
     ],
   },
   {

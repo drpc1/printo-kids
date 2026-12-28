@@ -1,19 +1,39 @@
-import { circle, ellipse, rect, polygon, outline, stroked, tinted } from "./helpers.ts";
+import { circle, ellipse, rect, polygon, outline, stroked, tinted, fill, pen, cut, over, white } from "./helpers.ts";
 import type { Icon } from "./types.ts";
 
-/** The icons of the category "zwierzeta": the hand-drawn ones first, then the traced ones. */
+const FISH = "M 4 52 C 12 34 28 27 42 27 C 58 27 68 38 76 50 C 68 62 58 73 42 73 C 28 73 12 68 4 52 Z";
+
+const CAT_HEAD =
+  "M 14 7 C 24 10 33 16 40 23 C 46 21 54 21 60 23 C 67 16 76 10 86 7 C 91 19 92 32 90 43 C 94 52 94 60 91 67 C 85 85 68 94 50 94 C 32 94 15 85 9 67 C 6 60 6 52 10 43 C 8 32 9 19 14 7 Z";
+
+/** The icons of the category "zwierzeta". */
 export const ZWIERZETA_ICONS: readonly Icon[] = [
   {
     id: "kot",
     name: "kot",
     category: "zwierzeta",
     figures: [
-      tinted("brown", polygon("ink", 20, 44, 28, 6, 48, 30)),
-      tinted("brown", polygon("ink", 80, 44, 72, 6, 52, 30)),
-      tinted("brown", circle("ink", 50, 56, 34)),
-      ellipse("paper", 37, 50, 5, 7),
-      ellipse("paper", 63, 50, 5, 7),
-      polygon("paper", 45, 63, 55, 63, 50, 69),
+      fill("orange", CAT_HEAD),
+      outline("paper", "M 19 18 C 25 21 30 25 34 29 C 27 32 22 36 18 41 C 16 33 16 25 19 18 Z"),
+      outline("paper", "M 81 18 C 75 21 70 25 66 29 C 73 32 78 36 82 41 C 84 33 84 25 81 18 Z"),
+      cut(3.6, "M 50 27 L 50 41"),
+      cut(3.6, "M 40 29 L 42 39"),
+      cut(3.6, "M 60 29 L 58 39"),
+      cut(2.6, "M 10 60 L 27 64"),
+      cut(2.6, "M 90 60 L 73 64"),
+      cut(2.6, "M 13 73 L 28 71"),
+      cut(2.6, "M 87 73 L 72 71"),
+      ellipse("paper", 33, 53, 8, 9),
+      ellipse("paper", 67, 53, 8, 9),
+      tinted("brown", ellipse("ink", 34, 54, 3.8, 6.4)),
+      tinted("brown", ellipse("ink", 66, 54, 3.8, 6.4)),
+      circle("paper", 35.3, 51, 1.5),
+      circle("paper", 67.3, 51, 1.5),
+      ellipse("paper", 42, 74, 10, 8.5),
+      ellipse("paper", 58, 74, 10, 8.5),
+      fill("brown", "M 44.5 65 C 47 63.5 53 63.5 55.5 65 C 55 69 52 71 50 72 C 48 71 45 69 44.5 65 Z"),
+      pen("brown", 2.4, "M 50 71 C 50 78 44 79 40 76"),
+      pen("brown", 2.4, "M 50 71 C 50 78 56 79 60 76"),
     ],
   },
   {
@@ -21,9 +41,20 @@ export const ZWIERZETA_ICONS: readonly Icon[] = [
     name: "ryba",
     category: "zwierzeta",
     figures: [
-      tinted("yellow", ellipse("ink", 42, 50, 34, 22)),
-      tinted("yellow", polygon("ink", 66, 50, 96, 26, 96, 74)),
-      circle("paper", 27, 44, 5),
+      fill("yellow", "M 70 50 C 78 45 86 30 96 25 C 91 40 91 60 96 75 C 86 70 78 55 70 50 Z"),
+      cut(2.6, "M 82 50 L 90 50"),
+      cut(2.6, "M 81 44 L 88 38"),
+      cut(2.6, "M 81 56 L 88 62"),
+      fill("yellow", "M 28 34 C 34 15 54 12 66 20 C 61 26 61 32 64 40 Z"),
+      fill("yellow", "M 38 66 C 40 80 50 87 61 84 C 57 77 57 71 60 64 Z"),
+      ...over("orange", FISH),
+      cut(3, "M 31 31 C 39 43 39 57 31 69"),
+      cut(2.6, "M 45 37 C 50 40 50 45 45 48"),
+      cut(2.6, "M 45 52 C 50 55 50 60 45 63"),
+      cut(2.6, "M 57 44 C 62 47 62 53 57 56"),
+      circle("paper", 20, 46, 5),
+      tinted("brown", circle("ink", 19.5, 46, 2.3)),
+      cut(2.4, "M 6 56 C 10 59 14 59 17 57"),
     ],
   },
   {
@@ -45,14 +76,24 @@ export const ZWIERZETA_ICONS: readonly Icon[] = [
     name: "królik",
     category: "zwierzeta",
     figures: [
-      tinted("gray", ellipse("ink", 38, 26, 9, 24)),
-      tinted("gray", ellipse("ink", 62, 26, 9, 24)),
-      tinted("gray", circle("ink", 50, 66, 28)),
-      ellipse("paper", 38, 22, 3.5, 15),
-      ellipse("paper", 62, 22, 3.5, 15),
-      circle("paper", 40, 60, 4.5),
-      circle("paper", 60, 60, 4.5),
-      ellipse("paper", 50, 73, 5, 3.5),
+      ...white("brown", "M 40 46 C 24 36 15 11 25 5 C 40 1 49 24 48 44 Z", 4),
+      ...white("brown", "M 60 46 C 76 36 85 11 75 5 C 60 1 51 24 52 44 Z", 4),
+      fill("gray", "M 39 37 C 29 29 23 15 27 11 C 35 11 41 24 42 36 Z"),
+      fill("gray", "M 61 37 C 71 29 77 15 73 11 C 65 11 59 24 58 36 Z"),
+      ...white("brown", "M 50 38 C 70 38 85 50 84 66 C 83 84 68 95 50 95 C 32 95 17 84 16 66 C 15 50 30 38 50 38 Z", 4),
+      tinted("brown", ellipse("ink", 35, 61, 4.6, 6.4)),
+      tinted("brown", ellipse("ink", 65, 61, 4.6, 6.4)),
+      circle("paper", 36.6, 58.4, 1.7),
+      circle("paper", 66.6, 58.4, 1.7),
+      pen("brown", 2.2, "M 22 71 L 34 73"),
+      pen("brown", 2.2, "M 78 71 L 66 73"),
+      pen("brown", 2.2, "M 24 80 L 35 78.5"),
+      pen("brown", 2.2, "M 76 80 L 65 78.5"),
+      ...white("brown", "M 45 77 L 55 77 L 54.5 86 L 45.5 86 Z", 2.2),
+      pen("brown", 2, "M 50 77 L 50 86"),
+      fill("orange", "M 43.5 66 C 46 64 54 64 56.5 66 C 56 70 52.5 72 50 73 C 47.5 72 44 70 43.5 66 Z"),
+      pen("brown", 2.4, "M 50 72.5 C 50 79 44 80 39.5 76.5"),
+      pen("brown", 2.4, "M 50 72.5 C 50 79 56 80 60.5 76.5"),
     ],
   },
   {

@@ -1,18 +1,27 @@
-import { circle, rect, polygon, outline, stroked, tinted } from "./helpers.ts";
+import { circle, ellipse, polygon, stroked, tinted, fill, cut, over } from "./helpers.ts";
 import type { Icon } from "./types.ts";
 
-/** The icons of the category "jedzenie": the hand-drawn ones first, then the traced ones. */
+/** The icons of the category "jedzenie". */
 export const JEDZENIE_ICONS: readonly Icon[] = [
   {
     id: "marchewka",
     name: "marchewka",
     category: "jedzenie",
     figures: [
-      tinted("orange", polygon("ink", 34, 30, 66, 30, 50, 98)),
-      tinted("green", polygon("ink", 44, 32, 30, 4, 50, 26)),
-      tinted("green", polygon("ink", 50, 32, 50, 2, 56, 26)),
-      tinted("green", polygon("ink", 56, 32, 70, 4, 50, 26)),
-      stroked("paper", 3, "M38,46 L48,46 M52,60 L60,60 M42,72 L50,72"),
+      fill("green", "M 47 34 C 32 32 22 21 23 9 C 37 9 47 20 47 34 Z"),
+      fill("green", "M 53 34 C 68 32 78 21 77 9 C 63 9 53 20 53 34 Z"),
+      ...over("green", "M 50 35 C 39 26 40 11 50 2 C 60 11 61 26 50 35 Z", 4),
+      cut(2.2, "M 50 13 L 50 28"),
+      ...over(
+        "orange",
+        "M 27 43 C 28 30 42 32 50 34 C 58 32 72 30 73 43 C 73 62 61 84 52 96 C 51 98 49 98 48 96 C 39 84 27 62 27 43 Z",
+        4,
+      ),
+      cut(2.8, "M 27 47 L 43 47"),
+      cut(2.8, "M 73 56 L 57 56"),
+      cut(2.8, "M 32 65 L 46 65"),
+      cut(2.8, "M 66 74 L 54 74"),
+      cut(2.8, "M 41 82 L 48 82"),
     ],
   },
   {
@@ -31,9 +40,15 @@ export const JEDZENIE_ICONS: readonly Icon[] = [
     name: "banan",
     category: "jedzenie",
     figures: [
-      // The mockup's thick banana: about 21 units across in the middle.
-      tinted("yellow", outline("ink", "M6,30 Q48,112 94,30 L84,20 Q50,80 18,20 Z")),
-      tinted("brown", rect("ink", 84, 16, 8, 12, { rx: 2, rotate: 30 })),
+      fill(
+        "yellow",
+        "M 74 15 C 78 40 66 62 42 71 C 30 76 17 76 8 72 C 5 78 7 86 13 89 C 36 99 68 92 84 69 C 95 53 94 32 87 14 Z",
+      ),
+      cut(2.8, "M 81 20 C 87 44 77 66 55 78 C 41 85 28 85 18 81"),
+      cut(2.2, "M 86 40 C 86 50 82 60 76 67"),
+      cut(2.2, "M 34 90 C 42 91 50 89 57 86"),
+      ...over("brown", "M 73 4 C 77 2 83 2 87 3 L 88 13 C 84 16 78 17 74 16 Z", 3),
+      ...over("brown", "M 8 71 C 4 77 5 86 11 89 C 15 86 16 78 14 73 Z", 3),
     ],
   },
   {
@@ -85,12 +100,19 @@ export const JEDZENIE_ICONS: readonly Icon[] = [
     name: "ser",
     category: "jedzenie",
     figures: [
-      {
-        kind: "path",
-        d: "M 50.8 8.9 C 49.7 9.8 46.8 12.2 44.2 14.3 L 39.5 18.2 40.6 19.6 C 44.7 25.4 37.3 30.8 29.5 27.6 C 28.1 27 28.3 26.9 19.8 33.8 C 8.4 42.9 6.3 44.7 6.6 45.1 C 6.8 45.3 8.7 45.1 12.2 44.4 C 20.6 42.7 40.6 38.8 54.6 36.1 C 67.5 33.7 75.2 32.2 82 30.9 C 85.7 30.2 90.1 29.3 91.8 29 C 95.7 28.3 95.7 28.2 92.2 24.7 C 83.1 15.3 69.3 9 54.9 7.6 L 52.8 7.4 50.8 8.9 M 60.1 18.7 C 55 20.7 54.4 23.8 58.8 25.8 C 65.4 28.7 72.9 22.7 66.5 19.5 C 64.9 18.7 61.3 18.3 60.1 18.7 M 85.1 33.8 C 61.6 38.4 54.5 39.8 31.4 44.3 C 19.5 46.6 8.2 48.9 6.3 49.3 L 3 50 3.1 56 L 3.2 62 4.7 62.6 C 10.3 64.7 11.9 71.4 7.9 75.6 C 7.1 76.4 4.2 77.9 3.4 77.9 C 3.1 77.9 3 79.4 3 84.4 L 3 90.9 4 91.8 C 5.3 92.9 5.3 92.9 27.5 88.5 L 29.6 88.1 29.9 86.4 C 31 78.2 40.8 75.9 44.8 82.9 C 45.3 83.9 46 84.8 46.2 84.8 C 46.4 84.8 50.8 83.9 55.9 83 C 69.8 80.3 78.1 78.6 82.1 77.9 C 94 75.6 95.2 75.3 96.1 74.3 L 97 73.3 97 53.3 C 97 34.3 97 33.3 96.4 32.8 C 95.5 32 94.2 32.1 85.1 33.8 M 78.3 42.1 C 72.5 44.4 72 52.3 77.5 54.9 C 84.2 58 90.4 50 85.9 44.1 C 84.4 42.2 80.7 41.3 78.3 42.1 M 47.6 54.4 C 44.3 56.2 44.6 61.3 48.1 62.7 C 52.3 64.4 56 60.1 53.8 56.2 C 52.5 53.9 50 53.2 47.6 54.4 M 25.4 58.4 C 22.7 59.8 23.8 63.9 26.8 63.9 C 29.5 63.9 30.7 60.8 28.8 59 C 27.8 57.9 26.5 57.7 25.4 58.4 M 67.5 65.4 C 67.1 65.6 66.4 66.3 66.2 66.8 C 63.8 71.4 70.2 75 72.9 70.6 C 74.9 67.3 71 63.5 67.5 65.4",
-        tone: "ink",
-        crayon: "yellow",
-      },
+      fill("yellow", "M 6 43 L 50 10 C 52 8.5 54 8.5 56 9 C 76 12 90 22 95 34 Z"),
+      ellipse("paper", 58, 20, 8, 4),
+      ellipse("paper", 40, 30, 6, 3),
+      ellipse("paper", 74, 28, 5, 2.6),
+      fill("orange", "M 6 49 L 95 40 L 95 76 C 95 78 94 79 92 79.3 L 9 90 C 7 90 6 89 6 87 Z"),
+      circle("paper", 26, 62, 7),
+      circle("paper", 50, 74, 5),
+      circle("paper", 72, 56, 8.5),
+      circle("paper", 46, 55, 3.4),
+      circle("paper", 86, 71, 3.6),
+      circle("paper", 15, 79, 3.6),
+      circle("paper", 32, 87, 6),
+      circle("paper", 95, 53, 4),
     ],
   },
   {

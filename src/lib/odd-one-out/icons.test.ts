@@ -99,11 +99,11 @@ void describe("ICONS", () => {
     );
   });
 
-  void test("the six replaced icons are gone and the 25 traced and 16 seasonal ones are in the catalog", () => {
+  void test("the six replaced icons are gone and the 41 added later are in the catalog", () => {
     for (const id of ["ptak", "jablko", "gruszka", "lisc", "grzyb", "kwiat"]) {
       assert.equal(iconById(id), undefined, id);
     }
-    const traced = {
+    const added = {
       zwierzeta: ["kaczka", "pies", "krowa", "slon", "pszczola", "biedronka", "bocian", "pingwin"],
       jedzenie: ["truskawka", "arbuz", "ser", "babeczka", "pizza", "pisanka"],
       przyroda: ["szyszka", "zoladz", "slonecznik", "stokrotka", "chmura", "tulipan", "balwanek", "platek"],
@@ -111,7 +111,7 @@ void describe("ICONS", () => {
       budowle: ["kosciol", "wiatrak", "zamek", "pagoda", "blok", "iglo"],
       ubrania: ["czapka", "rekawiczka", "szalik", "but", "kalosze", "kurtka", "sukienka", "skarpetka"],
     };
-    for (const [category, ids] of Object.entries(traced)) {
+    for (const [category, ids] of Object.entries(added)) {
       for (const id of ids) {
         assert.equal(iconById(id)?.category, category, id);
       }

@@ -1,35 +1,55 @@
-import { rect, polygon, outline, line, tinted } from "./helpers.ts";
-import type { IconFigure, Icon } from "./types.ts";
+import { circle, rect, polygon, outline, line, tinted, fill, cut, over } from "./helpers.ts";
+import type { Icon } from "./types.ts";
 
-const SKYSCRAPER_WINDOWS: IconFigure[] = [0, 1, 2, 3, 4, 5].flatMap((row) =>
-  [0, 1, 2].map((column) => rect("paper", 34 + column * 12, 10 + row * 13, 8, 8)),
-);
+const windowRow = (y: number) =>
+  [18, 34, 55, 71].flatMap((x) => [
+    rect("paper", x, y, 12, 13, { rx: 1 }),
+    tinted("blue", rect("ink", x + 2.5, y + 2.5, 7, 8)),
+  ]);
 
-/** The icons of the category "budowle": the hand-drawn ones first, then the traced ones. */
+/** The icons of the category "budowle". */
 export const BUDOWLE_ICONS: readonly Icon[] = [
   {
     id: "domek",
     name: "domek",
     category: "budowle",
     figures: [
-      tinted("red", polygon("ink", 50, 6, 4, 46, 96, 46)),
-      tinted("orange", rect("ink", 16, 44, 68, 50)),
-      rect("paper", 42, 64, 16, 30),
-      rect("paper", 24, 54, 12, 12),
-      rect("paper", 64, 54, 12, 12),
+      tinted("brown", rect("ink", 70, 9, 12, 24)),
+      ...over("red", "M 47 7 C 49 5.5 51 5.5 53 7 L 96 43 C 98 46 97 48 94 48 L 6 48 C 3 48 2 46 4 43 Z"),
+      cut(2.4, "M 14 42 L 86 42"),
+      circle("paper", 50, 28, 7),
+      tinted("blue", circle("ink", 50, 28, 4.4)),
+      tinted("yellow", rect("ink", 12, 51, 76, 45)),
+      rect("paper", 19, 59, 28, 25),
+      ...[21.5, 34.2].flatMap((x) => [61.5, 72.7].map((y) => tinted("blue", rect("ink", x, y, 10.3, 8.8)))),
+      rect("paper", 56, 59, 23, 37),
+      tinted("brown", rect("ink", 58.8, 61.8, 17.4, 34.2)),
+      circle("paper", 72, 80, 1.8),
     ],
   },
   {
     id: "wieza",
-    name: "wieża zamku",
+    name: "wieża",
     category: "budowle",
     figures: [
-      tinted("gray", rect("ink", 22, 28, 56, 68)),
-      tinted("gray", rect("ink", 22, 12, 13, 18)),
-      tinted("gray", rect("ink", 43.5, 12, 13, 18)),
-      tinted("gray", rect("ink", 65, 12, 13, 18)),
-      outline("paper", "M40,96 L40,78 A10,10 0 0 1 60,78 L60,96 Z"),
-      rect("paper", 45, 42, 10, 16, { rx: 5 }),
+      tinted("brown", line("ink", 3, 50, 3, 50, 20)),
+      fill("red", "M 52.5 3 L 72 8.5 L 52.5 14 Z"),
+      fill("gray", "M 21 19 L 33 19 L 33 26 L 43 26 L 43 19 L 57 19 L 57 26 L 67 26 L 67 19 L 79 19 L 79 39 L 21 39 Z"),
+      fill("gray", "M 27 42 L 73 42 L 75 97 L 25 97 Z"),
+      outline("paper", "M 44 61 L 44 53 C 44 46 56 46 56 53 L 56 61 Z"),
+      outline("paper", "M 37 97 L 37 82 C 37 66 63 66 63 82 L 63 97 Z"),
+      fill("brown", "M 40 97 L 40 82 C 40 70 60 70 60 82 L 60 97 Z"),
+      cut(2, "M 50 73 L 50 97"),
+      ...[
+        "M 29 50 L 37 50",
+        "M 63 57 L 72 57",
+        "M 28 66 L 35 66",
+        "M 65 71 L 73 71",
+        "M 27 82 L 33 82",
+        "M 67 87 L 73 87",
+        "M 28 32 L 38 32",
+        "M 60 32 L 70 32",
+      ].map((d) => cut(2.4, d)),
     ],
   },
   {
@@ -60,7 +80,19 @@ export const BUDOWLE_ICONS: readonly Icon[] = [
     id: "wiezowiec",
     name: "wieżowiec",
     category: "budowle",
-    figures: [tinted("blue", rect("ink", 28, 4, 44, 92)), ...SKYSCRAPER_WINDOWS, rect("paper", 44, 84, 12, 12)],
+    figures: [
+      tinted("gray", line("ink", 2.6, 50, 1, 50, 12)),
+      tinted("blue", rect("ink", 42, 9, 16, 8)),
+      tinted("blue", rect("ink", 36, 19.5, 28, 10)),
+      tinted("blue", rect("ink", 30, 32, 40, 65)),
+      cut(2.6, "M 40 24.5 L 60 24.5"),
+      ...[38, 48, 58, 68, 78].flatMap((y) => [35, 46, 57].map((x) => rect("paper", x, y, 8, 5.6))),
+      rect("paper", 44.5, 87, 11, 10),
+      tinted("orange", rect("ink", 8, 56, 19, 41)),
+      tinted("gray", rect("ink", 73, 46, 19, 51)),
+      ...[62, 71, 80].flatMap((y) => [11.5, 19].map((x) => rect("paper", x, y, 4.6, 5))),
+      ...[52, 61, 70, 79].flatMap((y) => [76.5, 84].map((x) => rect("paper", x, y, 4.6, 5))),
+    ],
   },
   {
     id: "kosciol",
@@ -137,12 +169,21 @@ export const BUDOWLE_ICONS: readonly Icon[] = [
     name: "blok",
     category: "budowle",
     figures: [
-      {
-        kind: "path",
-        d: "M 19.8 3.6 C 19.3 4.2 19.2 7.9 19.2 50.6 L 19.2 97 31.3 97 L 43.3 97 43.3 88.3 C 43.3 77.3 42.7 78.3 50 78.3 C 57.3 78.3 56.7 77.3 56.7 88.3 L 56.7 97 68.7 97 L 80.8 97 80.8 50.6 C 80.8 6 80.8 4.1 80.2 3.6 C 79.2 2.7 20.6 2.7 19.8 3.6 M 31.6 14.1 C 30 14.4 29.9 14.7 29.9 20.4 C 29.9 27.3 29.7 27.1 36.7 27.1 C 43.4 27.1 43 27.5 43 20.4 C 43 15.6 42.9 14.7 42.4 14.3 C 41.8 13.8 33.7 13.6 31.6 14.1 M 57.9 14.1 C 56.7 14.8 56.7 15 56.7 20.4 C 56.7 27.3 56.4 27.1 63.5 27.1 C 70.2 27.1 70.1 27.3 70.1 20.4 C 70.1 13.7 70.4 14.1 63.7 13.9 C 59.9 13.7 58.3 13.8 57.9 14.1 M 30.5 36 C 29.6 36.9 29.7 46.9 30.6 47.8 C 31.5 48.7 41.6 48.9 42.4 48 C 43.2 47.2 43.2 36.8 42.4 36 C 42 35.5 41 35.4 36.5 35.4 C 31.9 35.4 30.9 35.5 30.5 36 M 57.2 36 C 56.8 36.4 56.7 37.4 56.7 41.8 C 56.7 48.9 56.3 48.5 63.4 48.5 C 70.5 48.5 70.1 48.9 70.1 42 C 70.1 35 70.5 35.4 63.4 35.4 C 58.7 35.4 57.7 35.5 57.2 36 M 30.5 57.4 C 29.9 57.9 29.7 68.3 30.2 69.1 C 30.8 70 32.1 70.2 36.7 70.2 C 43.4 70.2 43 70.7 43 63.6 C 43 56.3 43.5 56.9 36.5 56.9 C 31.9 56.9 30.9 56.9 30.5 57.4 M 57.2 57.6 C 56.7 58.4 56.4 68.3 56.9 69.1 C 57.9 70.6 67.8 70.8 69.2 69.4 C 70.4 68.3 70.5 58.7 69.4 57.5 C 68.3 56.4 58 56.5 57.2 57.6",
-        tone: "ink",
-        crayon: "gray",
-      },
+      tinted("brown", rect("ink", 20, 5, 8, 11)),
+      tinted("brown", rect("ink", 70, 5, 8, 11)),
+      tinted("red", rect("ink", 7, 13, 86, 8, { rx: 1.5 })),
+      tinted("yellow", rect("ink", 11, 23.5, 78, 73.5)),
+      ...windowRow(29),
+      ...windowRow(48),
+      rect("paper", 18, 68, 12, 13, { rx: 1 }),
+      tinted("blue", rect("ink", 20.5, 70.5, 7, 8)),
+      rect("paper", 71, 68, 12, 13, { rx: 1 }),
+      tinted("blue", rect("ink", 73.5, 70.5, 7, 8)),
+      rect("paper", 38, 71, 24, 26),
+      tinted("brown", rect("ink", 41, 74, 8, 23)),
+      tinted("brown", rect("ink", 51, 74, 8, 23)),
+      circle("paper", 47, 86, 1.1),
+      circle("paper", 53, 86, 1.1),
     ],
   },
   {
