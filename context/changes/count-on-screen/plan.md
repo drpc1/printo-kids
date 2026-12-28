@@ -277,7 +277,7 @@ Brak. Ustawienia karty i zapisane profile się nie zmieniają.
 
 #### Manual
 
-- [ ] 1.3 Reguły w `play.ts` zgadzają się z US-56 punkt po punkcie
+- [x] 1.3 Reguły w `play.ts` zgadzają się z US-56 punkt po punkcie
 - [x] 1.4 `/10x-impl-review` fazy 1 jest zapisany w `reviews/`, a trafne uwagi poprawione przed PR — e532a868
 
 ### Phase 2: Widok gry

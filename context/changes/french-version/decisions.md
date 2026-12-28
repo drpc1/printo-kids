@@ -108,7 +108,7 @@ Pytanie 5 planu nie dostało odpowiedzi, więc obowiązuje rekomendacja: gdy urz
 | kartka, od środka do rogu słowa | 6,58  | 5,75 | 5,98 mm       |
 | gra, w jednostkach planszy      | 4,00  | 3,22 | 3,35          |
 
-**Do wydruku na papierze (kroki 4.4 i 4.5).** Status: czeka na użytkowniczkę.
+**Do wydruku na papierze (kroki 4.4 i 4.5).** Status: zrobione, 2026-12-28. Użytkowniczka zrobiła próby kroków 4.4–4.6 i uznała, że wszystko jest dobrze. Kraju głosu na telefonach nie podała.
 
 W Chrome, wszystkie 17 kart, z postacią i bez niej. Na każdej: jedna strona A4, margines 10 mm, cały tekst w dymku albo w linii. Szczególnie:
 
