@@ -31,7 +31,7 @@ Każdy francuski test był czerwony na celowo zepsutym kodzie: polskie teksty w 
 | Pattern Consistency | PASS    |
 | Success Criteria    | PASS    |
 
-Papier (4.4, 4.5) i głośnik na telefonach (4.6) czekają na użytkowniczkę.
+Papier (4.4, 4.5) i głośnik na telefonach (4.6): użytkowniczka potwierdziła 2026-12-28.
 
 ## Findings
 
