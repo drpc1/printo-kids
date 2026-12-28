@@ -284,9 +284,9 @@ Brak. Ustawienia karty i zapisane profile się nie zmieniają.
 
 #### Automated
 
-- [ ] 2.1 Testy są zielone, w tym kompletność słowników: `npm test`
-- [ ] 2.2 Lint, zależności, typy i build są zielone: `npm run lint`, `npm run depcruise`, `npx astro check`, `npm run build`
-- [ ] 2.3 E2E gry są zielone na czterech projektach Chromium z wolnym `E2E_PORT`: `npx playwright test count-on-screen`
+- [x] 2.1 Testy są zielone, w tym kompletność słowników: `npm test` — 17eca354
+- [x] 2.2 Lint, zależności, typy i build są zielone: `npm run lint`, `npm run depcruise`, `npx astro check`, `npm run build` — 17eca354
+- [x] 2.3 E2E gry są zielone na czterech projektach Chromium z wolnym `E2E_PORT`: `npx playwright test count-on-screen` — 17eca354
 - [ ] 2.4 Regresja jest zielona: `npx playwright test count play-speaker catalog how-it-works phone-layout translated-phone language english`
 
 #### Manual
@@ -294,7 +294,7 @@ Brak. Ustawienia karty i zapisane profile się nie zmieniają.
 - [ ] 2.5 Widok na telefonie w pionie i w poziomie oraz na komputerze wygląda jak przyjęta makieta
 - [ ] 2.6 Głośnik czyta właściwe zdanie przy każdej „Odpowiedzi” i na Poziomach 3–4
 - [ ] 2.7 Teksty angielskie są zaakceptowane; pozostałe języki sprawdzone wzrokowo
-- [ ] 2.8 `/10x-impl-review` fazy 2 jest zapisany w `reviews/`, a trafne uwagi poprawione przed PR
+- [x] 2.8 `/10x-impl-review` fazy 2 jest zapisany w `reviews/`, a trafne uwagi poprawione przed PR — 17eca354
 
 ### Phase 3: Mutacje i próba
 

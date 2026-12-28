@@ -1820,10 +1820,10 @@ Zdanie, które czyta głośnik (decyzja 2026-12-20, GitHub 683). Karta, na któr
 | Labirynt liczbowy, Poziomy 1–4 | „Prowadź palcem po liczbach: jeden, dwa, trzy i dalej, od startu do mety.”          |
 | Labirynt liczbowy, Poziom 5    | „Licz co dwa: dwa, cztery, sześć i dalej, od startu do mety.”                       |
 | Labirynt liczbowy, Poziom 6    | „Licz co pięć: pięć, dziesięć, piętnaście i dalej, od startu do mety.”              |
-| Policz, Narysuj kropki         | „Policz obrazki. Postaw tyle samo kropek.”                                          |
-| Policz, Zakreśl liczbę         | „Policz obrazki. Wybierz, ile ich jest.”                                            |
-| Policz, Wpisz liczbę           | z kartki: „Policz obrazki. Wpisz, ile ich jest.”                                    |
-| Policz, Poziomy 3–4            | z kartki: „Policz takie same obrazki. Wpisz, ile ich jest.”                         |
+| Policz, Narysuj kropki         | „Postaw tyle kropek, ile jest obrazków.”                                            |
+| Policz, Zakreśl liczbę         | „Wybierz, ile jest obrazków.”                                                       |
+| Policz, Wpisz liczbę           | z kartki: „Wpisz, ile jest obrazków.”                                               |
+| Policz, Poziomy 3–4            | z kartki: „Wpisz, ile jest obrazków każdego rodzaju.”                               |
 
 ### Wersje językowe
 

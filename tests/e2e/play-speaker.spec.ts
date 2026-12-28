@@ -5,7 +5,7 @@
 // reading, and so does nothing on the board. Without a Polish voice there is no speaker; a voice list that comes late
 // (Chrome sends `voiceschanged`, Safari may send nothing) still brings it. Enter still checks the board
 // after a tap on it, and the game saves nothing. Phase 1 covers "Kodowanie" (Zapisz and Wykonaj) in depth; phase 2
-// checks the other nine game views: the speaker is there with a Polish voice, reads the card's sentence (the table of
+// checks the other ten game views: the speaker is there with a Polish voice, reads the card's sentence (the table of
 // the plan, decision 2026-12-20) and is gone without voices. The layout with the speaker is in the
 // *-on-screen-layout.spec.ts files. english-version (phase 6; S-72, GitHub 700): in every translated language
 // (translations.ts) the sudoku sentence is read by a voice of that language, and Polish voices alone give no speaker;
@@ -185,6 +185,38 @@ const OTHER_CARDS: readonly OtherCard[] = [
     view: "Labirynt liczbowy na ekranie",
     bar: ["Poziom", "Poziom 5", "5"],
     sentence: "Licz co dwa: dwa, cztery, sześć i dalej, od startu do mety.",
+  },
+  {
+    name: "Policz Narysuj kropki",
+    path: "/count",
+    image: "Policz",
+    view: "Policz na ekranie",
+    bar: ["Odpowiedź", "Narysuj kropki", "Narysuj kropki"],
+    sentence: "Postaw tyle kropek, ile jest obrazków.",
+  },
+  {
+    name: "Policz Zakreśl liczbę",
+    path: "/count",
+    image: "Policz",
+    view: "Policz na ekranie",
+    bar: ["Odpowiedź", "Zakreśl liczbę", "Zakreśl liczbę"],
+    sentence: "Wybierz, ile jest obrazków.",
+  },
+  {
+    name: "Policz Wpisz liczbę",
+    path: "/count",
+    image: "Policz",
+    view: "Policz na ekranie",
+    bar: ["Odpowiedź", "Wpisz liczbę", "Wpisz liczbę"],
+    sentence: "Wpisz, ile jest obrazków.",
+  },
+  {
+    name: "Policz Poziom 3",
+    path: "/count",
+    image: "Policz",
+    view: "Policz na ekranie",
+    bar: ["Poziom", "Poziom 3", "3"],
+    sentence: "Wpisz, ile jest obrazków każdego rodzaju.",
   },
 ];
 

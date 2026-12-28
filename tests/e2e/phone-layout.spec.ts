@@ -659,7 +659,9 @@ test("the size-order page keeps Kolory, Generuj, Drukuj and Profil apart with co
   }
 });
 
-test("the count page keeps Odpowiedź, Kolory, Generuj, Drukuj and Profil apart", async ({ page }) => {
+test("the count page keeps Odpowiedź, Kolory, Generuj, Drukuj, Rozwiąż na ekranie and Profil apart", async ({
+  page,
+}) => {
   await page.goto("/count");
   await page.getByRole("button", { name: "Generuj" }).click();
   await expect(page.getByRole("img", { name: "Policz" })).toBeVisible();
@@ -672,6 +674,7 @@ test("the count page keeps Odpowiedź, Kolory, Generuj, Drukuj and Profil apart"
     kolory: await viewportBox(page.getByRole("switch", { name: "Kolory" })),
     generuj: await viewportBox(page.getByRole("button", { name: "Generuj" })),
     drukuj: await viewportBox(page.getByRole("button", { name: "Drukuj" })),
+    graj: await viewportBox(page.getByRole("button", { name: "Rozwiąż na ekranie" })),
     profil: await viewportBox(page.getByRole("button", { name: "Profil", exact: true })),
   };
   const names = Object.keys(boxes) as (keyof typeof boxes)[];

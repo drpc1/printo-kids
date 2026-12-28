@@ -42,6 +42,12 @@ export const play = {
   "play.digitalClock": "Horloge numérique {number}",
   "play.clockHours": "Cadran {number}, heures\u00a0: {value}",
   "play.clockMinutes": "Cadran {number}, minutes\u00a0: {value}",
+  // "Policz": a row or, on the mixed levels, a kind of picture; {value} is the child's answer or "empty".
+  "play.count.row": "Ligne {number}\u00a0: {value}",
+  "play.count.kind": "Sorte {number}\u00a0: {value}",
+  "play.count.previousRow": "Ligne précédente",
+  "play.count.nextRow": "Ligne suivante",
+  "play.count.dots": "Case pour les points",
 
   "play.sign.less": "Plus petit que",
   "play.sign.equal": "Égal à",
@@ -72,4 +78,6 @@ export const play = {
   "speech.liczby.byTwo.instruction": "Compte de deux en deux, du départ à l’arrivée.",
   "speech.liczby.byFive.instruction": "Compte de cinq en cinq, du départ à l’arrivée.",
   "speech.kodowanie.wykonaj.instruction": "Trace le chemin que montrent les flèches.",
+  "speech.policz.kropki.instruction": "Compte les images. Mets autant de points.",
+  "speech.policz.zakresl.instruction": "Compte les images. Choisis le bon nombre.",
 } satisfies Translation<typeof source>;

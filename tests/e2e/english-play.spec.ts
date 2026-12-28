@@ -1,5 +1,5 @@
 // Provenance: english-version (phase 6; S-72, GitHub 700)
-// Protects the game views on /en/, on a 360 px phone: every one of the ten cards opens from "Solve on screen", names the
+// Protects the game views on /en/, on a 360 px phone: every one of the eleven cards opens from "Solve on screen", names the
 // view, its fields and its buttons in English, leaves through the "Game in progress" question, and has a speaker that
 // reads the English sentence in a British voice (speech-mock.ts). A Polish voice alone gives no speaker. The rules of
 // the games and the Polish names are in the *-on-screen.spec.ts files, the speaker in depth in play-speaker.spec.ts.
@@ -27,8 +27,8 @@ const POLISH_WORDS =
 interface GameCard {
   path: string;
   title: string;
-  /** Bar choice made before Generate: the bar button, the option. */
-  bar?: readonly [string, string];
+  /** Bar choice made before Generate: the bar button, the option, and what the bar then shows when it is shorter. */
+  bar?: readonly [string, string, string?];
   /** Names that must be in the view: the board and one of its fields or tools. */
   names: readonly RegExp[];
   sentence: string;
@@ -154,9 +154,28 @@ const CARDS: readonly GameCard[] = [
       await view.press("ArrowRight");
     },
   },
+  {
+    path: "/en/count",
+    title: "Counting",
+    names: [/^Card$/, /^Row 1: empty$/, /^Picture 1$/, /^Previous row$/, /^Next row$/, /^Box for the dots$/],
+    sentence: "Count the pictures. Put in the same number of dots.",
+    move: async (view) => {
+      await view.getByRole("button", { name: "Box for the dots" }).click();
+    },
+  },
+  {
+    path: "/en/count",
+    title: "Counting",
+    bar: ["Level", "Level 4", "4"],
+    names: [/^Card$/, /^Kind 1: empty$/, /^Picture 1$/, /^Number keypad$/, /^Next$/],
+    sentence: "Count the matching pictures. Write how many there are.",
+    move: async (view) => {
+      await view.getByRole("button", { name: "7", exact: true }).click();
+    },
+  },
 ];
 
-/** The page, and the bar choice when there is one: the clock has two games on one page. */
+/** The page, and the bar choice when there is one: some pages have two games. */
 function labelOf(card: GameCard): string {
   return card.bar === undefined ? card.path : `${card.path} (${card.bar[1]})`;
 }
@@ -165,10 +184,10 @@ async function openGame(page: Page, card: GameCard, voices: readonly MockVoice[]
   await mockSpeech(page, voices);
   await page.goto(card.path);
   if (card.bar !== undefined) {
-    const [bar, option] = card.bar;
+    const [bar, option, shown = option] = card.bar;
     await page.getByRole("button", { name: new RegExp(`^${bar}:`) }).click();
     await page.getByRole("button", { name: new RegExp(`^${option}(?=\\s|$)`) }).click();
-    await expect(page.getByRole("button", { name: `${bar}: ${option}` })).toBeVisible();
+    await expect(page.getByRole("button", { name: `${bar}: ${shown}` })).toBeVisible();
   }
   await page.getByRole("button", { name: "Generate", exact: true }).click();
   await page.getByRole("button", { name: "Solve on screen", exact: true }).click();

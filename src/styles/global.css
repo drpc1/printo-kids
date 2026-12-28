@@ -6,6 +6,9 @@
 @custom-variant play-wide (@media (orientation: landscape) and (min-aspect-ratio: 5/4));
 /* The same layout on a computer or a tablet, with room for larger parts ("Zegar" Odczytaj). Wins over play-wide. */
 @custom-variant play-roomy (@media (orientation: landscape) and (min-aspect-ratio: 5/4) and (min-width: 1000px) and (min-height: 560px));
+/* A short phone held upright, and a tablet held upright ("Policz" on screen). */
+@custom-variant play-short (@media (orientation: portrait) and (max-height: 720px));
+@custom-variant play-upright-roomy (@media (orientation: portrait) and (min-width: 700px) and (min-height: 900px));
 
 :root {
   --background: oklch(0.9621 0.0074 80.721);

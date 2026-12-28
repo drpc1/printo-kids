@@ -1,3 +1,6 @@
+import type { PlainMessageKey } from "../../i18n/t.ts";
+import { countAnswerModeById, type CountAnswerMode, type CountLevel } from "./levels.ts";
+
 /**
  * How the "Policz" card is drawn, in page units (mm on an A4 sheet). The page component, the thumbnail script, the
  * preview script and the tests read these and `levels.ts`, so none of them can drift from the printed card. The values
@@ -35,3 +38,8 @@ export const COUNT_SHEET = {
   /** How far below a text's centre its baseline lies, in font sizes; no `dominant-baseline` (GitHub 371). */
   baselineShift: 0.36,
 } as const;
+
+/** The sentence the speaker of the game view reads. On the mixed levels the child writes a number, as on the paper. */
+export function countScreenInstructionKey(level: CountLevel, answerMode: CountAnswerMode): PlainMessageKey {
+  return level.mixed ? COUNT_SHEET.mixedInstructionKey : countAnswerModeById(answerMode).screenInstructionKey;
+}

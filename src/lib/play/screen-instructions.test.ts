@@ -10,6 +10,8 @@ import { MESSAGES } from "../../i18n/dictionaries.ts";
 import { t, type PlainMessageKey } from "../../i18n/t.ts";
 import { clockModeById } from "../clock/levels.ts";
 import { CODING_LEVELS, codingInstructionKey, codingModeById, codingScreenInstructionKey } from "../coding/levels.ts";
+import { countAnswerModeById, countLevelById } from "../count/levels.ts";
+import { COUNT_SHEET, countScreenInstructionKey } from "../count/sheet.ts";
 import { MATH_CROSSWORD_SHEET } from "../math-crossword/sheet.ts";
 import { MONEY_SHEET } from "../money/sheet.ts";
 import { NUMBER_MAZE_LEVELS } from "../number-maze/levels.ts";
@@ -238,13 +240,72 @@ const SPOKEN: readonly Spoken[] = [
             },
     screen: true,
   })),
+  {
+    name: "Policz Narysuj kropki",
+    speaker: countScreenInstructionKey(countLevelById("poziom1"), "kropki"),
+    paper: countAnswerModeById("kropki").instructionKey,
+    expected: {
+      pl: "Postaw tyle kropek, ile jest obrazków.",
+      en: "Count the pictures. Put in the same number of dots.",
+      de: "Zähle die Bilder. Setze genauso viele Punkte.",
+      es: "Cuenta los dibujos. Pon el mismo número de puntos.",
+      pt: "Conta as imagens. Põe o mesmo número de pontos.",
+      fr: "Compte les images. Mets autant de points.",
+    },
+    screen: true,
+  },
+  {
+    name: "Policz Zakreśl liczbę",
+    speaker: countScreenInstructionKey(countLevelById("poziom2"), "zakresl"),
+    paper: countAnswerModeById("zakresl").instructionKey,
+    expected: {
+      pl: "Wybierz, ile jest obrazków.",
+      en: "Count the pictures. Choose how many there are.",
+      de: "Zähle die Bilder. Wähle die richtige Zahl.",
+      es: "Cuenta los dibujos. Elige cuántos hay.",
+      pt: "Conta as imagens. Escolhe o número certo.",
+      fr: "Compte les images. Choisis le bon nombre.",
+    },
+    screen: true,
+  },
+  {
+    name: "Policz Wpisz liczbę",
+    speaker: countScreenInstructionKey(countLevelById("poziom2"), "wpisz"),
+    paper: countAnswerModeById("wpisz").instructionKey,
+    expected: {
+      pl: "Wpisz, ile jest obrazków.",
+      en: "Count the pictures. Write how many there are.",
+      de: "Zähle die Bilder. Schreibe die Anzahl auf.",
+      es: "Cuenta los dibujos. Escribe cuántos hay.",
+      pt: "Conta as imagens. Escreve quantas são.",
+      fr: "Compte les images. Écris combien il y en a.",
+    },
+    screen: false,
+  },
+  // On the mixed levels the child types a number, whatever "Odpowiedź" the profile remembers.
+  {
+    name: "Policz Poziom 4",
+    speaker: countScreenInstructionKey(countLevelById("poziom4"), "kropki"),
+    paper: COUNT_SHEET.mixedInstructionKey,
+    expected: {
+      pl: "Wpisz, ile jest obrazków każdego rodzaju.",
+      en: "Count the matching pictures. Write how many there are.",
+      de: "Zähle die gleichen Bilder. Schreibe die Anzahl auf.",
+      es: "Cuenta los dibujos iguales. Escribe cuántos hay.",
+      pt: "Conta as imagens iguais. Escreve quantas são.",
+      fr: "Compte les images identiques. Écris leur nombre.",
+    },
+    screen: false,
+  },
 ];
 
 void describe("the sentences the speaker of the game view reads", () => {
-  void test("ten cards, with every level of the number maze and every level and mode of the coding card and both modes of the clock", () => {
-    const cards = new Set(SPOKEN.map((line) => line.name.replace(/ (Poziom \d|Odczytaj|Połącz).*$/, "")));
-    assert.equal(cards.size, 10);
-    assert.equal(SPOKEN.length, 9 + CODING_LEVELS.length * 2 + NUMBER_MAZE_LEVELS.length);
+  void test("eleven cards, with every level of the number maze, every level and mode of the coding card, both modes of the clock and every answer of Policz", () => {
+    const cards = new Set(
+      SPOKEN.map((line) => line.name.replace(/ (Poziom \d|Odczytaj|Połącz|Narysuj|Zakreśl|Wpisz).*$/, "")),
+    );
+    assert.equal(cards.size, 11);
+    assert.equal(SPOKEN.length, 13 + CODING_LEVELS.length * 2 + NUMBER_MAZE_LEVELS.length);
   });
 
   for (const { id: language } of LANGUAGES) {
