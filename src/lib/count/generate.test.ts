@@ -1,9 +1,9 @@
 import assert from "node:assert/strict";
 import { describe, test } from "node:test";
-import { iconById } from "../odd-one-out/icons.ts";
-import { countCardKey, countCardProblems, iconSize } from "./card.ts";
+import { countCardKey, countCardProblems, pictureSize } from "./card.ts";
 import { generateCountCard } from "./generate.ts";
 import { COUNT_LEVELS, countLevelById } from "./levels.ts";
+import { countPictureCategory, showSameThing } from "./pictures.ts";
 import { seeded } from "./test-random.ts";
 
 const SEEDS = 200;
@@ -22,14 +22,14 @@ void describe("generateCountCard", () => {
           at,
         );
         assert.equal(new Set(counts).size, counts.length, at);
-        assert.equal(new Set(card.groups.map((group) => group.iconId)).size, level.kinds, at);
-        if (level.mixed) {
-          const categories = card.groups.map((group) => iconById(group.iconId)?.category);
-          assert.equal(new Set(categories).size, level.kinds, at);
-        }
+        const ids = card.groups.map((group) => group.pictureId);
+        const categories = ids.map(countPictureCategory);
+        assert.ok(!categories.includes(undefined), at);
+        assert.equal(new Set(categories).size, level.kinds, at);
+        assert.ok(!ids.some((id) => ids.some((other) => showSameThing(id, other))), at);
 
         const boxes = card.groups.flatMap((group, row) => {
-          const size = iconSize(group.iconId, level.iconMm);
+          const size = pictureSize(group.pictureId, level.pictureMm);
           assert.ok(size);
           assert.equal(group.spots.length, group.count, at);
           return group.spots.map((spot) => ({ ...spot, ...size, field: level.mixed ? 0 : row }));

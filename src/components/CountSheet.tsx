@@ -1,11 +1,11 @@
-import { IconPicture } from "@/components/OddOneOutPicture";
+import { CountDrawing } from "@/components/CountDrawing";
 import { PlainInstruction } from "@/components/PlainInstruction";
 import { CharacterInstruction } from "@/components/SpeechBand";
 import { useLanguage } from "@/hooks/useLanguage";
 import { t } from "@/i18n/t";
 import { cardTitle } from "@/lib/cards";
 import type { CountCard } from "@/lib/count/card";
-import { iconSquare, layoutCountSheet, type CountFrame } from "@/lib/count/layout";
+import { pictureField, layoutCountSheet, type CountFrame } from "@/lib/count/layout";
 import { countAnswerModeById, countLevelById, type CountAnswerMode } from "@/lib/count/levels";
 import { COUNT_SHEET } from "@/lib/count/sheet";
 import { countPlainInstruction } from "@/lib/sheet/card-instructions";
@@ -97,12 +97,12 @@ export function CountSheet({
       {layout.pile !== null ? <Frame frame={layout.pile} /> : null}
       {layout.pictures.map((picture, index) => (
         <g key={index} data-picture={picture.group}>
-          <IconPicture iconId={picture.iconId} {...iconSquare(picture)} colors={colors} />
+          <CountDrawing pictureId={picture.pictureId} field={pictureField(picture)} colors={colors} />
         </g>
       ))}
       {layout.keys.map((picture) => (
         <g key={picture.group} data-key-picture={picture.group}>
-          <IconPicture iconId={picture.iconId} {...iconSquare(picture)} colors={colors} />
+          <CountDrawing pictureId={picture.pictureId} field={pictureField(picture)} colors={colors} />
         </g>
       ))}
       {layout.answers.map((answer, index) => (

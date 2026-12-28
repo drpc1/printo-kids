@@ -53,10 +53,10 @@ function knownBad(): readonly Bad[] {
       expectedCode: "duplicate-count",
     },
     {
-      name: "the same icon twice",
-      card: withTwo(first, { ...second, iconId: first.iconId }),
+      name: "the same drawing twice",
+      card: withTwo(first, { ...second, pictureId: first.pictureId }),
       settings,
-      expectedCode: "duplicate-icon",
+      expectedCode: "duplicate-picture",
     },
     {
       name: "numbers to circle without the answer",

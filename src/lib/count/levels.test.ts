@@ -12,7 +12,7 @@ void describe("count levels", () => {
         level.kinds,
         level.min,
         level.max,
-        level.iconMm,
+        level.pictureMm,
         level.gapMm,
       ]),
       [

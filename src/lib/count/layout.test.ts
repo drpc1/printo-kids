@@ -1,11 +1,10 @@
 import assert from "node:assert/strict";
 import { describe, test } from "node:test";
 import { SPEECH_BAND } from "../sheet/speech.ts";
-import type { CountCard } from "./card.ts";
+import { PICTURE_BOX } from "../shadows/picture-format.ts";
+import { pictureBounds, type CountCard } from "./card.ts";
 import { generateCountCard } from "./generate.ts";
-import { iconBounds } from "../odd-one-out/icon-bounds.ts";
-import { ICON_BOX, iconById } from "../odd-one-out/icons.ts";
-import { iconSquare, layoutCountSheet, type CountRect } from "./layout.ts";
+import { pictureField, layoutCountSheet, type CountRect } from "./layout.ts";
 import { COUNT_ANSWER_MODE_IDS, COUNT_LEVELS, countLevelById, type CountLevelId } from "./levels.ts";
 import { COUNT_SHEET } from "./sheet.ts";
 import { seeded } from "./test-random.ts";
@@ -23,15 +22,14 @@ const overlap = (a: CountRect, b: CountRect) =>
   b.y < a.y + a.height - 1e-9;
 
 void describe("layoutCountSheet", () => {
-  void test("an icon drawn from its square lands exactly on the picture", () => {
+  void test("a drawing drawn in its square lands exactly on the picture", () => {
     for (const level of COUNT_LEVELS) {
       for (const picture of layoutCountSheet(card(level.id), "wpisz").pictures) {
-        const icon = iconById(picture.iconId);
-        assert.ok(icon);
-        const bounds = iconBounds(icon);
-        const { cx, cy, size } = iconSquare(picture);
-        const scale = size / ICON_BOX;
-        const drawn = [cx - size / 2 + bounds.x0 * scale, cy - size / 2 + bounds.y0 * scale];
+        const bounds = pictureBounds(picture.pictureId);
+        assert.ok(bounds);
+        const { x, y, size } = pictureField(picture);
+        const scale = size / PICTURE_BOX;
+        const drawn = [x + bounds.x0 * scale, y + bounds.y0 * scale];
         const sides = [(bounds.x1 - bounds.x0) * scale, (bounds.y1 - bounds.y0) * scale];
         for (const [made, wanted] of [
           [drawn[0], picture.x],
@@ -39,7 +37,7 @@ void describe("layoutCountSheet", () => {
           [sides[0], picture.width],
           [sides[1], picture.height],
         ]) {
-          assert.ok(Math.abs(made - wanted) < 1e-6, `${picture.iconId}: ${made} != ${wanted}`);
+          assert.ok(Math.abs(made - wanted) < 1e-6, `${picture.pictureId}: ${made} != ${wanted}`);
         }
       }
     }
@@ -138,7 +136,7 @@ void describe("layoutCountSheet", () => {
         assert.ok(picture.y + picture.height <= pile.y + pile.height);
       }
       for (const [index, key] of layout.keys.entries()) {
-        assert.equal(key.iconId, c.groups[index].iconId);
+        assert.equal(key.pictureId, c.groups[index].pictureId);
         assert.equal(Math.max(key.width, key.height), 19);
         assert.ok(key.y > pile.y + pile.height);
         assert.ok(layout.answers[index].y > key.y + key.height);

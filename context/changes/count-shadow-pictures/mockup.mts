@@ -121,7 +121,7 @@ function draw(level: CountLevel, seed: number): Group[] {
       const pool = picturesOfCategory(id);
       return pool[pick(random, pool.length)].id;
     });
-  const sizes = ids.map((id, index) => Array<CountSize>(counts[index]).fill(sizeOf(id, level.iconMm)));
+  const sizes = ids.map((id, index) => Array<CountSize>(counts[index]).fill(sizeOf(id, level.pictureMm)));
   const fields = level.mixed ? [sizes.flat()] : sizes;
   const placed = fields.map((field) => {
     const spots = placeSpots(random, field, level.field, level.gapMm);
@@ -143,18 +143,18 @@ function sheetSvg(level: CountLevel, groups: Group[], mode: CountAnswerMode, cha
   const key = level.mixed ? S.mixedInstructionKey : countAnswerModeById(mode).instructionKey;
   const parts = [band(t("pl", key), character)];
   const put = (group: Group, left: number, top: number) =>
-    group.spots.map((spot) => drawingSvg(group.id, left + spot.x, top + spot.y, level.iconMm, colors));
+    group.spots.map((spot) => drawingSvg(group.id, left + spot.x, top + spot.y, level.pictureMm, colors));
   if (level.mixed) {
     const stripTop = S.pageHeight - S.inset - S.answers.height;
     const width = RIGHT - S.inset;
     parts.push(frame(S.inset, TOP, width, stripTop - S.pile.gapBelow - TOP, S.pile.radius));
     groups.forEach((group, index) => {
       const centre = S.inset + (width / groups.length) * (index + 0.5);
-      const size = sizeOf(group.id, S.answers.iconMm);
+      const size = sizeOf(group.id, S.answers.pictureMm);
       const { box } = S.answers;
       parts.push(
         ...put(group, S.inset + S.pile.pad, TOP + S.pile.pad),
-        drawingSvg(group.id, centre - size.width / 2, stripTop + S.answers.iconBottom - size.height, S.answers.iconMm, colors),
+        drawingSvg(group.id, centre - size.width / 2, stripTop + S.answers.iconBottom - size.height, S.answers.pictureMm, colors),
         frame(centre - box.width / 2, stripTop + S.answers.boxTop, box.width, box.height, S.boxRadius),
       );
     });

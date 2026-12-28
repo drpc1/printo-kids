@@ -24,11 +24,15 @@ async function choose(page: Page, bar: string, option: string, shown: string): P
   await expect(page.getByRole("button", { name: `${bar}: ${shown}` })).toBeVisible();
 }
 
-/** Where every picture lies: the transform of each drawn icon, in drawing order. */
+/** Where every picture lies: the drawing and the transform of its field, in drawing order. */
 async function places(sheet: Locator): Promise<string[]> {
   return sheet
-    .locator("[data-picture] [data-icon]")
-    .evaluateAll((icons) => icons.map((icon) => `${icon.getAttribute("data-icon")} ${icon.getAttribute("transform")}`));
+    .locator("[data-picture] [data-drawing]")
+    .evaluateAll((drawings) =>
+      drawings.map(
+        (drawing) => `${drawing.getAttribute("data-drawing")} ${drawing.firstElementChild?.getAttribute("transform")}`,
+      ),
+    );
 }
 
 /** How many pictures of each kind lie on the sheet, in the order of the card. */
@@ -82,9 +86,11 @@ test("Odpowiedź and Kolory keep the same pictures in the same places", async ({
   await expect(sheet.locator("[data-choice]")).toHaveCount(0);
   expect(await places(sheet)).toEqual(before);
 
-  const ink = await sheet.locator("[data-picture]").first().innerHTML();
+  // Colors off: every picture is the black shadow of its drawing; on: the drawing itself.
+  const shadows = sheet.locator("[data-picture] [data-shadow]");
+  await expect(shadows).toHaveCount(before.length);
   await page.getByRole("switch", { name: "Kolory" }).click();
-  await expect.poll(() => sheet.locator("[data-picture]").first().innerHTML()).not.toBe(ink);
+  await expect(shadows).toHaveCount(0);
   expect(await places(sheet)).toEqual(before);
 });
 

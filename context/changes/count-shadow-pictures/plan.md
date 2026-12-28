@@ -163,12 +163,12 @@ Karta nie jest zapisywana, profil się nie zmienia.
 
 #### Automated
 
-- [ ] 2.1 `npm run lint`, `npm run depcruise`, `npm test`, `npx astro check`, `npm run build` przechodzą
-- [ ] 2.2 E2E „Policz” przechodzą na projektach Chromium z własnym `E2E_PORT`
+- [x] 2.1 `npm run lint`, `npm run depcruise`, `npm test`, `npx astro check`, `npm run build` przechodzą
+- [x] 2.2 E2E „Policz” przechodzą na projektach Chromium z własnym `E2E_PORT`
 
 #### Manual
 
-- [ ] 2.3 Obejrzany wydruk (PDF) czterech poziomów i gra na szerokości telefonu, w kolorze i bez
+- [x] 2.3 Obejrzany wydruk (PDF) czterech poziomów i gra na szerokości telefonu, w kolorze i bez
 
 ### Phase 3: Miniatury i dokumenty
 

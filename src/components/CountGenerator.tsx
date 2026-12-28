@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { CardPage } from "@/components/CardPage";
 import { CharacterChoiceControl } from "@/components/CharacterChoiceControl";
 import { CountAnswerChoice } from "@/components/CountAnswerChoice";
@@ -23,6 +23,7 @@ import {
   sheetView,
   type SheetState,
 } from "@/lib/sheet-state";
+import { shadowPictureById } from "@/lib/shadows/families";
 
 /**
  * The "Policz" card page: Generuj, the character, level, "Odpowiedź" (row levels only) and Kolory controls, the card,
@@ -41,6 +42,19 @@ export default function CountGenerator() {
   const memory = useCardSettings("policz", visit, handleProfileSwitch);
   const { level: levelId, answerMode, colors } = memory.settings;
   const view = sheetView(sheet, countSpec.contentKey(memory.settings));
+
+  // A drawing may be an image (the colored one and its black shadow, which the Kolory switch swaps), so both are loaded
+  // ahead of Drukuj and of the game view for the drawings of the card on the sheet.
+  const shownCard = view.verified?.card;
+  useEffect(() => {
+    for (const { pictureId } of shownCard?.groups ?? []) {
+      const raster = shadowPictureById(pictureId)?.raster;
+      if (raster !== undefined) {
+        new Image().src = raster.image;
+        new Image().src = raster.shadow;
+      }
+    }
+  }, [shownCard]);
 
   function handleGenerate(): void {
     setSheet(generateSheet(sheet, countEngine, memory.settings, Math.random));
