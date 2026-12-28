@@ -32,7 +32,7 @@ milestone_status: open
   - MS-04: „Jak poszło”: podsumowanie dla rodzica po grze na ekranie, bez zapisu (GitHub 705, dawne S-58; PRD Open Questions 25).
   - MS-05: Zegar w trybie Odczytaj na ekranie z klawiaturą cyfr (GitHub 697).
   - MS-06: Nowa karta do druku „Policz” (prośba użytkowniczki 2026-12-21; US-54, US-55; bez issue).
-  - MS-07: Karta „Policz” na ekranie (decyzja użytkowniczki 2026-12-28; bez issue).
+  - MS-07: Karta „Policz” na ekranie (decyzja użytkowniczki 2026-12-28; GitHub 791).
 
 ## Vision recap
 
@@ -232,7 +232,7 @@ Foundations below assume these are present and do NOT re-scaffold them.
 
 ## Backlog Handoff
 
-Issues na GitHubie kamienia M-9: #698–#705 i #697. #697 i #705 leżą poza dawnym zestawem „roadmap-slice”; slice'y bez issue (S-79, S-80) dostają je przy planowaniu.
+Issues na GitHubie kamienia M-9: #698–#705, #697 i #791. #697 i #705 leżą poza dawnym zestawem „roadmap-slice”; slice'y bez issue (S-79) dostają je przy planowaniu.
 
 | Roadmap ID | Change ID                    | Suggested issue title           | Ready for `/10x-plan` | Notes                                                                                       |
 | ---------- | ---------------------------- | ------------------------------- | --------------------- | ------------------------------------------------------------------------------------------- |
@@ -246,7 +246,7 @@ Issues na GitHubie kamienia M-9: #698–#705 i #697. #697 i #705 leżą poza daw
 | S-58       | sudoku-on-screen-parent-view | „Jak poszło” po grze na ekranie | no                    | GitHub 705; blokuje test makiety z dzieckiem                                                |
 | S-78       | clock-read-on-screen         | Zegar: tryb Odczytaj na ekranie | yes                   | GitHub 697; `/10x-new clock-read-on-screen`; nowa US i FR, makieta                          |
 | S-79       | count-card                   | Karta „Policz”                  | yes                   | Brak issue; framing, makieta i zasady w PRD gotowe; `/10x-plan count-card`                  |
-| S-80       | count-on-screen              | Karta „Policz” na ekranie       | no                    | Brak issue; po próbie z dzieckiem w S-79; `/10x-new count-on-screen`, makieta, nowa US i FR |
+| S-80       | count-on-screen              | Karta „Policz” na ekranie       | no                    | GitHub 791; po próbie z dzieckiem w S-79; `/10x-new count-on-screen`, makieta, nowa US i FR |
 
 ## Open Roadmap Questions
 
