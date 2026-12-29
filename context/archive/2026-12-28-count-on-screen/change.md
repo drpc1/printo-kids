@@ -1,11 +1,11 @@
 ---
 change_id: count-on-screen
 title: Karta „Policz” na ekranie
-status: implemented
+status: archived
 created: 2026-12-28
 updated: 2026-12-29
 issue: 791
-archived_at: null
+archived_at: 2026-12-29T21:47:26Z
 ---
 
 ## Notes
