@@ -1,5 +1,5 @@
 import { PictureInField } from "@/components/ShadowPicture";
-import { shadowPictureById } from "@/lib/shadows/families";
+import { cardDrawingById } from "@/lib/drawings/catalog";
 import { groupLayout, iconSize, shapeDrawSize } from "@/lib/odd-one-out/layout";
 import { iconById, ICON_BOX, type IconFigure, type IconTone } from "@/lib/odd-one-out/icons";
 import type { OddItem } from "@/lib/odd-one-out/rules";
@@ -29,7 +29,7 @@ export function OddOneOutPicture({
   colors: boolean;
 }) {
   if (item.picture != null) {
-    const picture = shadowPictureById(item.picture);
+    const picture = cardDrawingById(item.picture);
     if (picture === undefined) {
       return null;
     }

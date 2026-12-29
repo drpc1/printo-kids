@@ -1,5 +1,5 @@
 import { pick, shuffle } from "../sequence/random.ts";
-import { PICTURE_CATEGORIES } from "../shadows/categories.ts";
+import { PICTURE_CATEGORIES } from "../drawings/categories.ts";
 import { countCardKey, pictureSize, type CountCard, type CountChoices, type CountGroup } from "./card.ts";
 import type { CountLevel, CountSize } from "./levels.ts";
 import { countPicturesOfCategory, showSameThing } from "./pictures.ts";

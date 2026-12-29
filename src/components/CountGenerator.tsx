@@ -23,7 +23,7 @@ import {
   sheetView,
   type SheetState,
 } from "@/lib/sheet-state";
-import { shadowPictureById } from "@/lib/shadows/families";
+import { cardDrawingById } from "@/lib/drawings/catalog";
 
 /**
  * The "Policz" card page: Generuj, the character, level, "Odpowiedź" (row levels only) and Kolory controls, the card,
@@ -48,7 +48,7 @@ export default function CountGenerator() {
   const shownCard = view.verified?.card;
   useEffect(() => {
     for (const { pictureId } of shownCard?.groups ?? []) {
-      const raster = shadowPictureById(pictureId)?.raster;
+      const raster = cardDrawingById(pictureId)?.raster;
       if (raster !== undefined) {
         new Image().src = raster.image;
         new Image().src = raster.shadow;

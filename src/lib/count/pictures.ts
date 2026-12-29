@@ -1,14 +1,8 @@
 /**
- * The drawings the "Policz" card counts: the categories of the shadows catalog (`shadows/categories.ts`) without the
+ * The drawings the "Policz" card counts: the categories of the card drawings (`drawings/categories.ts`) without the
  * drawings left out of this card, and the drawings of different categories that show the same thing.
  */
-import { pictureCategoryOf, picturesOfCategory, type PictureCategory } from "../shadows/categories.ts";
-
-/**
- * Flat drawings of things the card already has in a richer drawing: the cat, the dog, the rabbit, the turtle, the
- * strawberry, the cherries, the banana, the hat, the kettle and the castle.
- */
-const FLAT_DOUBLES = ["kot", "pies", "krolik", "zolw", "truskawka", "wisnie", "banan", "kapelusz", "czajnik", "zamek"];
+import { pictureCategoryOf, picturesOfCategory, type PictureCategory } from "../drawings/categories.ts";
 
 /** Drawings whose black shadow is hard to name. */
 const UNCLEAR_SHADOWS = [
@@ -18,19 +12,13 @@ const UNCLEAR_SHADOWS = [
   "chrzaszcze-9",
   "morskie-kawaii-4",
   "morskie-kawaii-9",
-  "arbuz",
   "owoce-lata-5",
-  "chatka",
-  "stodola",
-  "igloo",
-  "domek-plaski",
-  "szklanka",
   "czajniki-6",
   "konewki-9",
 ];
 
 /** Left out of this card only; the other cards still draw them. */
-export const COUNT_EXCLUDED_PICTURES: readonly string[] = [...UNCLEAR_SHADOWS, ...FLAT_DOUBLES];
+export const COUNT_EXCLUDED_PICTURES: readonly string[] = UNCLEAR_SHADOWS;
 
 /**
  * Drawings that show one thing although their categories differ: the turtles, and the sparrow that stands among the

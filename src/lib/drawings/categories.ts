@@ -1,9 +1,9 @@
 /**
- * The families of the catalog grouped into categories that do not overlap (no fish among animals). The cards that draw
+ * The families of the card drawings (`catalog.ts`) grouped into categories that do not overlap (no fish among animals). The cards that draw
  * their pictures from the catalog by category read them here. Families that fit no category stay out.
  */
-import { SHADOW_FAMILIES } from "./families.ts";
-import type { ShadowPicture } from "./picture-format.ts";
+import type { ShadowPicture } from "../shadows/picture-format.ts";
+import { CARD_FAMILIES } from "./catalog.ts";
 
 export type PictureCategory =
   "zwierzeta" | "ptaki-owady" | "morze" | "pojazdy" | "ubrania" | "jedzenie" | "rosliny" | "budowle" | "naczynia";
@@ -11,7 +11,7 @@ export type PictureCategory =
 export interface PictureCategoryInfo {
   id: PictureCategory;
   name: string;
-  /** Ids of the families (`SHADOW_FAMILIES`) whose pictures belong to the category. */
+  /** Ids of the families (`CARD_FAMILIES`) whose pictures belong to the category. */
   familyIds: readonly string[];
 }
 
@@ -37,7 +37,7 @@ const POOLS = new Map<PictureCategory, readonly ShadowPicture[]>(
   PICTURE_CATEGORIES.map((info) => [
     info.id,
     info.familyIds.flatMap((familyId) => {
-      const family = SHADOW_FAMILIES.find((candidate) => candidate.id === familyId);
+      const family = CARD_FAMILIES.find((candidate) => candidate.id === familyId);
       if (family === undefined) {
         throw new Error(`Picture category ${info.id}: unknown family ${familyId}`);
       }
@@ -63,7 +63,7 @@ export function picturesOfCategory(id: PictureCategory): readonly ShadowPicture[
   return POOLS.get(id) ?? [];
 }
 
-/** The category of a picture of the shadows catalog, or undefined when the picture is outside the rule. */
+/** The category of a card drawing, or undefined when the picture is outside the rule. */
 export function pictureCategoryOf(pictureId: string): PictureCategory | undefined {
   return CATEGORY_OF.get(pictureId);
 }

@@ -1,7 +1,7 @@
 ---
 change_id: redraw-flat-pictures
 title: Nowe rysunki zamiast płaskich w Policz, Który nie pasuje i Od najmniejszego
-status: implementing
+status: impl_reviewed
 created: 2026-12-29
 updated: 2026-12-29
 issue: null

@@ -119,8 +119,8 @@ Profile nie zapisują id rysunków, więc migracji nie ma (sprawdzić w fazie 2)
 
 #### Automated
 
-- [ ] 2.1 Testy, lint, depcruise, astro check, build
-- [ ] 2.2 e2e czterech kart
+- [x] 2.1 Testy, lint, depcruise, astro check, build
+- [x] 2.2 e2e czterech kart
 
 #### Manual
 

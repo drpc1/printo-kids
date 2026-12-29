@@ -1,6 +1,6 @@
 import { SUDOKU_SHAPES, type SudokuShapeId } from "../sudoku/shapes.ts";
 import { iconById } from "./icons.ts";
-import { pictureCategoryOf } from "../shadows/categories.ts";
+import { pictureCategoryOf } from "../drawings/categories.ts";
 import { MIN_PICTURE_SHADOW_DIFFERENCE, pictureShadowDifference } from "./pictures.ts";
 import { rulesFor, type OddOneOutLevel, type OddOneOutLevelId, type OddRule } from "./levels.ts";
 

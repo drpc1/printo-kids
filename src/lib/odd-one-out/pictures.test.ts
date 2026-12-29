@@ -5,7 +5,7 @@ import { describe, test } from "node:test";
 import { SHADOW_FAMILIES } from "../shadows/families.ts";
 import { generateOddOneOutCard } from "./generate.ts";
 import { oddOneOutLevelById } from "./levels.ts";
-import { PICTURE_CATEGORIES, pictureCategoryOf, picturesOfCategory } from "../shadows/categories.ts";
+import { PICTURE_CATEGORIES, pictureCategoryOf, picturesOfCategory } from "../drawings/categories.ts";
 import { pictureShadowDifference, MIN_PICTURE_SHADOW_DIFFERENCE } from "./pictures.ts";
 import { oddOneOutCardProblems, oddOneOutRowProblems, type OddItem, type OddRow } from "./rules.ts";
 
@@ -59,28 +59,28 @@ void describe("picture categories", () => {
 
 void describe("oddOneOutRowProblems: rows of pictures", () => {
   void test("one fruit among clothes is a clear row", () => {
-    const items = [pic("koszulka"), pic("spodnie"), pic("jablko"), pic("sukienka")];
+    const items = [pic("koszulka-2"), pic("spodnie-2"), pic("jablko-2"), pic("sukienka-2")];
     assert.deepEqual(oddOneOutRowProblems(categoryRow(2, ...items), false), []);
     assert.deepEqual(oddOneOutRowProblems(categoryRow(2, ...items), true), []);
   });
 
   void test("sizes in pairs are a distractor, not an answer", () => {
-    const items = [pic("koszulka", "small"), pic("spodnie"), pic("jablko", "small"), pic("sukienka")];
+    const items = [pic("koszulka-2", "small"), pic("spodnie-2"), pic("jablko-2", "small"), pic("sukienka-2")];
     assert.deepEqual(oddOneOutRowProblems(categoryRow(2, ...items), false), []);
   });
 
   void test("an icon among pictures is a mixed row", () => {
-    const items = [pic("koszulka"), pic("spodnie"), pic("jablko"), icon("kot")];
+    const items = [pic("koszulka-2"), pic("spodnie-2"), pic("jablko-2"), icon("kot")];
     assert.ok(oddOneOutRowProblems(categoryRow(2, ...items), false).includes("mixed-sources"));
   });
 
   void test("two pictures from the odd category are not a clear row", () => {
-    const items = [pic("koszulka"), pic("spodnie"), pic("jablko"), pic("gruszka")];
+    const items = [pic("koszulka-2"), pic("spodnie-2"), pic("jablko-2"), pic("gruszka-2")];
     assert.ok(oddOneOutRowProblems(categoryRow(2, ...items), false).includes("category-row"));
   });
 
   void test("the same picture twice is not a clear row", () => {
-    const items = [pic("koszulka"), pic("koszulka"), pic("jablko"), pic("spodnie")];
+    const items = [pic("koszulka-2"), pic("koszulka-2"), pic("jablko-2"), pic("spodnie-2")];
     assert.ok(oddOneOutRowProblems(categoryRow(2, ...items), false).includes("category-row"));
   });
 
@@ -90,21 +90,21 @@ void describe("oddOneOutRowProblems: rows of pictures", () => {
         .flatMap((left, index, all) => all.slice(index + 1).map((right) => [left, right] as const))
         .find(([left, right]) => pictureShadowDifference(left.id, right.id) < MIN_PICTURE_SHADOW_DIFFERENCE) ?? [];
     assert.ok(first !== undefined && second !== undefined, "the catalog has a close pair among vehicles");
-    const items = [pic(first.id), pic(second.id), pic("kubek"), pic("auta-1")];
+    const items = [pic(first.id), pic(second.id), pic("kubek-2"), pic("auta-1")];
     assert.ok(oddOneOutRowProblems(categoryRow(2, ...items), false).includes("similar-shadows"));
   });
 
   void test("a picture outside the rule or a group of pictures is a broken item", () => {
     assert.ok(
-      oddOneOutRowProblems(categoryRow(1, pic("koszulka"), pic("nie-ma-takiego")), false).includes("item-kind"),
+      oddOneOutRowProblems(categoryRow(1, pic("koszulka-2"), pic("nie-ma-takiego")), false).includes("item-kind"),
     );
-    const group: OddItem = { shape: null, icon: null, picture: "koszulka", size: "big", count: 2, crayon: null };
-    assert.ok(oddOneOutRowProblems(categoryRow(0, group, pic("spodnie")), false).includes("item-kind"));
+    const group: OddItem = { shape: null, icon: null, picture: "koszulka-2", size: "big", count: 2, crayon: null };
+    assert.ok(oddOneOutRowProblems(categoryRow(0, group, pic("spodnie-2")), false).includes("item-kind"));
   });
 
   void test("a picture with a crayon is a broken item", () => {
-    const colored: OddItem = { ...pic("koszulka"), crayon: "red" };
-    assert.ok(oddOneOutRowProblems(categoryRow(0, colored, pic("spodnie")), true).includes("item-kind"));
+    const colored: OddItem = { ...pic("koszulka-2"), crayon: "red" };
+    assert.ok(oddOneOutRowProblems(categoryRow(0, colored, pic("spodnie-2")), true).includes("item-kind"));
   });
 });
 

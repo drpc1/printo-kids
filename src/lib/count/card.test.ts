@@ -66,7 +66,7 @@ void describe("countCardProblems", () => {
 
   void test("every kind is of another category, with rows too", () => {
     for (const id of ["poziom1", "poziom3"] as const) {
-      const c = withGroup(withGroup(card(id), 0, { pictureId: "mis" }), 1, { pictureId: "mysz" });
+      const c = withGroup(withGroup(card(id), 0, { pictureId: "mis-2" }), 1, { pictureId: "mysz-2" });
       assert.ok(codes(c).includes("duplicate-category"), id);
     }
   });

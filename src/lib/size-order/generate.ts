@@ -33,7 +33,7 @@ function mixedHeights(random: () => number, level: SizeOrderLevel): number[] {
 }
 
 /**
- * Draws a card: one picture per row from three sources (icons, sudoku shapes, drawings of the "Cienie" catalog) with at
+ * Draws a card: one picture per row from three sources (icons, sudoku shapes, card drawings) with at
  * least one of each, the rest drawn from the sources in equal shares (the drawings are far more numerous, so by count
  * they would swamp the card). No picture twice and no two drawings of one family; the sizes in a mixed order and one
  * crayon per row, the next row in another crayon. The answer follows from the construction, so there is nothing to
