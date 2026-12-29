@@ -306,5 +306,5 @@ Brak. Ustawienia karty i zapisane profile się nie zmieniają.
 #### Manual
 
 - [ ] 3.3 Safari na iPhonie i Chrome na Androidzie: gra działa w pionie i w poziomie bez przewijania
-- [ ] 3.4 Dziecko rozwiązało na stagingu kartę na swoim poziomie, a wnioski są w `change.md`
+- [x] 3.4 Dziecko rozwiązało na stagingu kartę na swoim poziomie, a wnioski są w `change.md`
 - [x] 3.5 `/10x-impl-review` fazy 3 jest zapisany w `reviews/`, a trafne uwagi poprawione przed PR — ce8ecee3

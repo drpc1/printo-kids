@@ -41,4 +41,8 @@ Polskie zdania głośnika idą za poleceniami z kartki skróconymi do jednego zd
 
 ### Mutacje i próba, 2026-12-28
 
-Reguły gry są sprawdzone mutacjami (`reviews/stryker-results.md`). Sprawdzone ręcznie i przyjęte: wygląd gry zgodny z makietą, głośnik, teksty we wszystkich językach oraz gra na iPhonie w Safari, w pionie i w poziomie. Zostają Android w Chrome i próba z dzieckiem: listę kroków i pytań ma `proba.md`, a wnioski trafią tutaj i do PRD (Open Questions 33, część o ekranie).
+Reguły gry są sprawdzone mutacjami (`reviews/stryker-results.md`). Sprawdzone ręcznie i przyjęte: wygląd gry zgodny z makietą, głośnik, teksty we wszystkich językach oraz gra na iPhonie w Safari, w pionie i w poziomie. Zostaje Android w Chrome (kroki w `proba.md`).
+
+### Próba z dzieckiem, 2026-12-29
+
+Dziecko rozwiązało kartę. Przy małych liczbach liczyło obrazki, przy większych zgadywało. Wiek, poziom, „Odpowiedź” i to, czy obrazki Poziomu 4 da się policzyć i odhaczyć palcem, nie są zapisane, więc ta część pytania 33 w PRD zostaje otwarta. Zasady gry się nie zmieniają: to jedna próba, a złe sprawdzenie i tak nie podaje dobrej liczby.

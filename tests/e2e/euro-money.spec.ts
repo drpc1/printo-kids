@@ -1,8 +1,8 @@
 // Provenance: german-version (phase 4; S-73, GitHub 701), spanish-version (phase 4; S-74, GitHub 702),
-// french-version (phase 4; S-76, GitHub 704)
-// Protects the money card of the languages that start in euro: /de/money, /es/money and /fr/money
-// without a remembered currency draw a card in euro (black drawing with the € sign, pictures with the colours on) and list euro first, a remembered
-// currency wins over the language of the page, and a visit does not write one. The same for pounds is in
+// french-version (phase 4; S-76, GitHub 704), portuguese-version (phase 4; S-75, GitHub 703)
+// Protects the money card of the languages that start in euro: /de/money, /es/money, /fr/money and /pt/money
+// without a remembered currency draw a card in euro (black drawing with the € sign, pictures with the colours on) and
+// list euro first, a remembered currency wins over the language of the page, and a visit does not write one. The same for pounds is in
 // english-money.spec.ts, the Polish defaults are in money.spec.ts.
 import { expect, test, type Locator, type Page } from "@playwright/test";
 import { t } from "../../src/i18n/t.ts";
@@ -15,7 +15,7 @@ function button(page: Page, name: string): Locator {
 }
 
 /** The languages whose pages start in euro. A new one adds its id here. */
-const EURO_LANGUAGES = ["de", "es", "fr"] as const;
+const EURO_LANGUAGES = ["de", "es", "fr", "pt"] as const;
 
 type EuroLanguage = (typeof EURO_LANGUAGES)[number];
 

@@ -163,6 +163,18 @@ void describe("bubble lines (decision 2026-12-24)", () => {
     ]);
   });
 
+  void test("digits take more room than letters, so a row of numbers breaks sooner than words of the same length", () => {
+    // 49 letters are 158.0 mm; seven digits add 1.6 mm (in the wide font of Linux the line ran out of the bubble).
+    const room = 159;
+    const numbers = "Conta de 5 em 5: 5, 10, 15… do início até à meta.";
+    assert.deepEqual(bubbleLines(numbers, room), [
+      { text: "Conta de 5 em 5: 5, 10, 15…", size: 6.2 },
+      { text: "do início até à meta.", size: 6.2 },
+    ]);
+    const words = numbers.replace(/\d/g, "a");
+    assert.deepEqual(bubbleLines(words, room), [{ text: words, size: 6.2 }]);
+  });
+
   void test("without a clause to break after, the two lines are as even as the words allow", () => {
     assert.deepEqual(
       bubbleLines("aaaaaaaaa bbbbbbbbb ccccccccc ddddddddd eeeeeeeee fffffffff.", OWN_IMAGE_ROOM).map(

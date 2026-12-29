@@ -29,6 +29,8 @@ export const SPEECH_BAND = {
   baselineShift: 0.36,
   /** Average width of a letter as a multiple of the font size, used to check that a line fits the bubble. */
   letterWidthRatio: 0.52,
+  /** Width of a digit, as in Arial: wider than the average letter, so a row of numbers needs more room. */
+  digitWidthRatio: 0.556,
 } as const;
 
 export interface SpeechRect {
@@ -82,9 +84,16 @@ export function estimatedTextWidth(line: string, size: number): number {
   return line.length * size * SPEECH_BAND.letterWidthRatio;
 }
 
+/** Whether a line fits `maxWidth` at `textSize`, with its digits counted at their own width. */
+function fitsBubble(line: string, maxWidth: number): boolean {
+  const digits = line.replace(/\D/g, "").length;
+  const extra = digits * (SPEECH_BAND.digitWidthRatio - SPEECH_BAND.letterWidthRatio) * SPEECH_BAND.textSize;
+  return estimatedTextWidth(line, SPEECH_BAND.textSize) + extra <= maxWidth;
+}
+
 /** The font size of a line: `textSize`, or when the line is too wide the largest 0.1 mm step that leaves the reserve. */
 function bubbleLineSize(line: string, maxWidth: number): number {
-  if (estimatedTextWidth(line, SPEECH_BAND.textSize) <= maxWidth) {
+  if (fitsBubble(line, maxWidth)) {
     return SPEECH_BAND.textSize;
   }
   return Math.floor(((maxWidth - SPEECH_BAND.shrunkReserve) / estimatedTextWidth(line, 1)) * 10 + 1e-9) / 10;
@@ -101,9 +110,7 @@ function breakSentence(sentence: string, maxWidth: number): string[] {
     lines: [words.slice(0, index + 1).join(" "), words.slice(index + 1).join(" ")],
     afterClause: /[,;:…]$/.test(words[index]) && !/^\d/.test(next),
   }));
-  const fitting = pairs.filter(({ lines }) =>
-    lines.every((line) => estimatedTextWidth(line, SPEECH_BAND.textSize) <= maxWidth),
-  );
+  const fitting = pairs.filter(({ lines }) => lines.every((line) => fitsBubble(line, maxWidth)));
   if (fitting.length === 0) {
     return [sentence];
   }
@@ -122,10 +129,7 @@ function breakSentence(sentence: string, maxWidth: number): string[] {
 export function bubbleLines(text: string, maxWidth: number): BubbleLine[] {
   const sentences = instructionLines(text);
   const [first] = sentences;
-  const lines =
-    sentences.length === 1 && estimatedTextWidth(first, SPEECH_BAND.textSize) > maxWidth
-      ? breakSentence(first, maxWidth)
-      : sentences;
+  const lines = sentences.length === 1 && !fitsBubble(first, maxWidth) ? breakSentence(first, maxWidth) : sentences;
   return lines.map((line) => ({ text: line, size: bubbleLineSize(line, maxWidth) }));
 }
 
