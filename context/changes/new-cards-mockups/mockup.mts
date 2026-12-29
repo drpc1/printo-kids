@@ -1,3 +1,7 @@
+// Makieta historyczna sprzed zmiany redraw-flat-pictures; uruchomi się na kodzie z commitu 2f461455, nie jest
+// sprawdzana typami.
+// eslint-disable-next-line @typescript-eslint/ban-ts-comment
+// @ts-nocheck
 // Próbne kartki nowych kart: „Waga” (dwa poziomy), „Splątane sznurki”, „Budowle z klocków”, „Brakujący kawałek”.
 // Nie jest kodem produktu. Pisze do tego folderu *.png (A4, 150 dpi).
 // Uruchom z katalogu repo:
@@ -10,7 +14,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { build } from "esbuild";
 import sharp from "sharp";
 import { seeded } from "../../../src/lib/count/test-random.ts";
-import { drawingBounds } from "../../../src/lib/drawings/bounds.ts";
+import { drawingBounds } from "../../../src/lib/shadows/bounds.ts";
 import { shadowPictureById } from "../../../src/lib/shadows/families.ts";
 import { PICTURE_BOX } from "../../../src/lib/shadows/picture-format.ts";
 import { characterContentLeft, characterContentRight, characterSheetSrc } from "../../../src/lib/sheet/character.ts";
