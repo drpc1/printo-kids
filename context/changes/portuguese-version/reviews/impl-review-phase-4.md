@@ -7,9 +7,9 @@
 - **Reviewed phases**: 4
 - **Date**: 2026-12-29
 - **Verdict**: APPROVED
-- **Findings**: 0 critical, 1 warning, 3 observations
+- **Findings**: 0 critical, 2 warnings, 3 observations
 
-Zmiany przeciw 9dd9b223. Przegląd bez subagentów, przez sesję, która pisała fazę. Faza dopisuje portugalski do wspólnych testów i smoke; kod aplikacji zmienia tylko poprawka F4, dodana po czerwonym CI.
+Zmiany przeciw 9dd9b223. Przegląd bez subagentów, przez sesję, która pisała fazę. Faza dopisuje portugalski do wspólnych testów i smoke; kod aplikacji zmieniają tylko poprawki F4 i F5, dodane po czerwonym CI.
 
 Sprawdzone:
 
@@ -74,3 +74,13 @@ Papier (4.4, 4.5) i głośnik na telefonach (4.6) czekają na użytkowniczkę.
 - **Detail**: Znalezione przez CI po otwarciu PR: 2258 testów zielonych, 1 czerwony. Lokalne e2e na Windows ma węższą czcionkę i było zielone.
 - **Fix**: Dymek liczy cyfry według ich prawdziwej szerokości, więc zdanie łamie się na dwie linie. Zmienia to też łamanie poleceń tej karty po hiszpańsku i francusku przy części postaci. Nowy test w `speech.test.ts` był czerwony na starym kodzie.
 - **Decision**: FIXED
+
+### F5 — Polecenie Kodowania wychodziło z dymka w szerokiej czcionce
+
+- **Severity**: ⚠️ WARNING
+- **Impact**: 🔎 MEDIUM — real tradeoff; pause to reason through it
+- **Dimension**: Scope Discipline
+- **Location**: src/components/SpeechBand.tsx
+- **Detail**: Poziomy 1–3, tryb Zapisz. Znalezione przy pomiarze do F4; e2e sprawdzało w dymku tylko Poziom 4.
+- **Fix**: Zmniejszona linia dymka nie ma odstępu między literami. Zmienia to też zmniejszone linie po angielsku, francusku, niemiecku i polsku. Test dymków mierzy w szerokiej czcionce także na Windows; dla Poziomu 1 był czerwony na starym kodzie.
+- **Decision**: FIXED (zgoda użytkowniczki, 2026-12-29)
