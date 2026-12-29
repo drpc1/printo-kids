@@ -1,6 +1,4 @@
-import { drawingBounds, type DrawingBounds } from "../shadows/bounds.ts";
-import { shadowPictureById } from "../shadows/families.ts";
-import { PICTURE_LINE_WIDTH } from "../shadows/picture-format.ts";
+import { drawingBounds, type DrawingBounds } from "../drawings/bounds.ts";
 import type { CountLevel, CountLevelId, CountSize } from "./levels.ts";
 import { countPictureCategory, showSameThing } from "./pictures.ts";
 import { keepsGap, type CountSpot } from "./placement.ts";
@@ -27,15 +25,9 @@ export interface CountCard {
   groups: readonly CountGroup[];
 }
 
-/**
- * The box of everything a drawing puts on paper, in its 100×100 drawing box; null for an unknown drawing. A vector
- * drawing adds its outline around the shapes the mask sees; an image has the outline in its pixels.
- */
+/** The box of everything a drawing puts on paper, in its 100×100 drawing box; null for an unknown drawing. */
 export function pictureBounds(pictureId: string): DrawingBounds | null {
-  const bounds = drawingBounds(pictureId);
-  if (bounds === null || shadowPictureById(pictureId)?.raster !== undefined) return bounds;
-  const line = PICTURE_LINE_WIDTH;
-  return { x0: bounds.x0 - line, y0: bounds.y0 - line, x1: bounds.x1 + line, y1: bounds.y1 + line };
+  return drawingBounds(pictureId);
 }
 
 /** Width and height of a drawing whose longer side is `side`; null for an unknown drawing. */

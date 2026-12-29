@@ -1,3 +1,7 @@
+// Makieta historyczna sprzed zmiany redraw-flat-pictures; uruchomi się na kodzie z commitu 2b9649d0, nie jest
+// sprawdzana typami.
+// eslint-disable-next-line @typescript-eslint/ban-ts-comment
+// @ts-nocheck
 // Pomiar: które rysunki puli „Policz” są do siebie podobne jako czarne cienie. Nie jest kodem produktu.
 //   node --experimental-strip-types context/changes/count-shadow-pictures/measure.mts
 import { PICTURE_CATEGORIES, picturesOfCategory } from "../../../src/lib/shadows/categories.ts";

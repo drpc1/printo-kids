@@ -1,8 +1,8 @@
 import { PictureInField } from "@/components/ShadowPicture";
 import { iconById, type IconFigure } from "@/lib/odd-one-out/icons";
 import { PICTURE_BOX } from "@/lib/shadows/picture-format";
-import { shadowPictureById } from "@/lib/shadows/families";
-import { drawingBounds } from "@/lib/shadows/bounds";
+import { cardDrawingById } from "@/lib/drawings/catalog";
+import { drawingBounds } from "@/lib/drawings/bounds";
 import { iconBounds } from "@/lib/size-order/layout";
 import { SIZE_ORDER_SHEET } from "@/lib/size-order/sheet";
 import type { SizeOrderPicture } from "@/lib/size-order/types";
@@ -119,7 +119,7 @@ function DrawingPicture({
   height: number;
   colors: boolean;
 }) {
-  const picture = shadowPictureById(drawingId);
+  const picture = cardDrawingById(drawingId);
   const bounds = drawingBounds(drawingId);
   if (picture === undefined || bounds === null) {
     return null;

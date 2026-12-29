@@ -1,27 +1,24 @@
 /**
- * The drawings the "Policz" card counts: the categories of the shadows catalog (`shadows/categories.ts`) without the
- * drawings whose black shadow is hard to name, and the drawings of different categories that show the same thing.
+ * The drawings the "Policz" card counts: the categories of the card drawings (`drawings/categories.ts`) without the
+ * drawings left out of this card, and the drawings of different categories that show the same thing.
  */
-import { pictureCategoryOf, picturesOfCategory, type PictureCategory } from "../shadows/categories.ts";
+import { pictureCategoryOf, picturesOfCategory, type PictureCategory } from "../drawings/categories.ts";
 
-/** Left out of this card only; the other cards still draw them. */
-export const COUNT_EXCLUDED_PICTURES: readonly string[] = [
+/** Drawings whose black shadow is hard to name. */
+const UNCLEAR_SHADOWS = [
   "zwierzatka-3",
   "zwierzatka-5",
   "zwierzatka-9",
   "chrzaszcze-9",
   "morskie-kawaii-4",
   "morskie-kawaii-9",
-  "arbuz",
   "owoce-lata-5",
-  "chatka",
-  "stodola",
-  "igloo",
-  "domek-plaski",
-  "szklanka",
   "czajniki-6",
   "konewki-9",
 ];
+
+/** Left out of this card only; the other cards still draw them. */
+export const COUNT_EXCLUDED_PICTURES: readonly string[] = UNCLEAR_SHADOWS;
 
 /**
  * Drawings that show one thing although their categories differ: the turtles, and the sparrow that stands among the
@@ -29,7 +26,7 @@ export const COUNT_EXCLUDED_PICTURES: readonly string[] = [
  * drawing of the catalog has to be added here by eye.
  */
 export const COUNT_SAME_THING: readonly (readonly string[])[] = [
-  ["zolw", "morskie-kawaii-3", "morskie-wydluzone-4"],
+  ["morskie-kawaii-3", "morskie-wydluzone-4"],
   ["zwierzatka-6", ...Array.from({ length: 9 }, (_, index) => `ptaki-${index + 1}`)],
 ];
 

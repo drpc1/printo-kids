@@ -66,7 +66,7 @@ void describe("countCardProblems", () => {
 
   void test("every kind is of another category, with rows too", () => {
     for (const id of ["poziom1", "poziom3"] as const) {
-      const c = withGroup(withGroup(card(id), 0, { pictureId: "kot" }), 1, { pictureId: "krolik" });
+      const c = withGroup(withGroup(card(id), 0, { pictureId: "mis-2" }), 1, { pictureId: "mysz-2" });
       assert.ok(codes(c).includes("duplicate-category"), id);
     }
   });
@@ -74,9 +74,9 @@ void describe("countCardProblems", () => {
   void test("two drawings of one thing never share a card", () => {
     const pair = (first: string, second: string) =>
       codes(withGroup(withGroup(card("poziom1"), 0, { pictureId: first }), 1, { pictureId: second }));
-    assert.ok(pair("zolw", "morskie-kawaii-3").includes("same-thing-twice"));
+    assert.ok(pair("morskie-kawaii-3", "morskie-wydluzone-4").includes("same-thing-twice"));
     assert.ok(pair("zwierzatka-6", "ptaki-1").includes("same-thing-twice"));
-    assert.ok(!pair("zolw", "ptaki-1").includes("same-thing-twice"));
+    assert.ok(!pair("morskie-kawaii-3", "ptaki-1").includes("same-thing-twice"));
   });
 
   void test("pictures stay in the field and keep the smallest gap", () => {

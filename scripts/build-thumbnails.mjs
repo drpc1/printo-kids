@@ -85,7 +85,8 @@ import { layoutPlainInstruction } from "../src/lib/sheet/plain-instruction.ts";
 import { codingInstructionKey, codingLevelById, codingModeById } from "../src/lib/coding/levels.ts";
 import { CODING_SHEET } from "../src/lib/coding/sheet.ts";
 import { generateSizeOrderCard } from "../src/lib/size-order/generate.ts";
-import { drawingBounds } from "../src/lib/shadows/bounds.ts";
+import { drawingBounds } from "../src/lib/drawings/bounds.ts";
+import { cardDrawingById } from "../src/lib/drawings/catalog.ts";
 import { generateCountCard } from "../src/lib/count/generate.ts";
 import { pictureField, layoutCountSheet } from "../src/lib/count/layout.ts";
 import {
@@ -215,7 +216,7 @@ function shadowShapeSvg(shape, color, pad) {
 }
 
 function shadowsPictureSvg(id, field, shadow) {
-  const picture = shadowPictureById(id);
+  const picture = cardDrawingById(id) ?? shadowPictureById(id);
   if (picture === undefined) {
     throw new Error(`Unknown shadows picture ${id}`);
   }

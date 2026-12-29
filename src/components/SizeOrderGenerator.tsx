@@ -19,7 +19,7 @@ import {
   type SheetState,
 } from "@/lib/sheet-state";
 import { levelLabel, levelOption, levelOptions } from "@/lib/level-text";
-import { shadowPictureById } from "@/lib/shadows/families";
+import { cardDrawingById } from "@/lib/drawings/catalog";
 import type { SizeOrderCard } from "@/lib/size-order/card";
 import { sizeOrderEngine, sizeOrderSpec } from "@/lib/size-order/engine";
 import { SIZE_ORDER_LEVELS, sizeOrderLevelById, type SizeOrderLevelId } from "@/lib/size-order/levels";
@@ -47,7 +47,7 @@ export default function SizeOrderGenerator() {
   const shownCard = view.verified?.card;
   useEffect(() => {
     for (const row of shownCard?.rows ?? []) {
-      const raster = row.picture.kind === "drawing" ? shadowPictureById(row.picture.id)?.raster : undefined;
+      const raster = row.picture.kind === "drawing" ? cardDrawingById(row.picture.id)?.raster : undefined;
       if (raster !== undefined) {
         new Image().src = raster.image;
         new Image().src = raster.shadow;

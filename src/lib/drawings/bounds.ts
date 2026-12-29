@@ -1,6 +1,6 @@
-import { shadowPictureById } from "./families.ts";
-import { PICTURE_BOX } from "./picture-format.ts";
-import { MASK_SIZE, shadowMask } from "./raster.ts";
+import { PICTURE_BOX } from "../shadows/picture-format.ts";
+import { MASK_SIZE, shadowMask } from "../shadows/raster.ts";
+import { cardDrawingById } from "./catalog.ts";
 
 /** A box in the drawing box. */
 export interface DrawingBounds {
@@ -19,7 +19,7 @@ const BOUNDS = new Map<string, DrawingBounds | null>();
 export function drawingBounds(id: string): DrawingBounds | null {
   const cached = BOUNDS.get(id);
   if (cached !== undefined) return cached;
-  const picture = shadowPictureById(id);
+  const picture = cardDrawingById(id);
   let bounds: DrawingBounds | null = null;
   if (picture !== undefined) {
     const cell = PICTURE_BOX / MASK_SIZE;

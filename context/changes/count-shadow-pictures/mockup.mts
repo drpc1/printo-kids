@@ -1,3 +1,7 @@
+// Makieta historyczna sprzed zmiany redraw-flat-pictures; uruchomi się na kodzie z commitu 2b9649d0, nie jest
+// sprawdzana typami.
+// eslint-disable-next-line @typescript-eslint/ban-ts-comment
+// @ts-nocheck
 // Próbne kartki „Policz” z rysunkami karty „Cienie” zamiast prostych ikon. Nie jest kodem produktu.
 // Pisze do tego folderu:
 //   probne-kartki.pdf i probne-*.png: cztery poziomy, każdy w kolorze i bez koloru (ta sama karta),

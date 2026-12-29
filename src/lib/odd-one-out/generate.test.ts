@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { describe, test } from "node:test";
 import { generateOddOneOutCard, type OddItem, type OddOneOutCard } from "./generate.ts";
 import { iconById } from "./icons.ts";
-import { pictureCategoryOf } from "../shadows/categories.ts";
+import { pictureCategoryOf } from "../drawings/categories.ts";
 import { ODD_ONE_OUT_LEVELS, rulesFor, type OddOneOutLevel } from "./levels.ts";
 import { CONFUSABLE_SHAPES, ODD_SHAPES, oddOneOutCardProblems } from "./rules.ts";
 import { cpuClock } from "../cpu-clock.ts";

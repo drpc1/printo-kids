@@ -20,10 +20,10 @@ milestone_status: open
 
 ## Milestone
 
-**M-9: Wersje językowe, nagrane polecenia, „Jak poszło” i dwie karty** — Status: open
+**M-9: Wersje językowe, nagrane polecenia, „Jak poszło” i pięć kart** — Status: open
 
-- **Intent:** Rodzic używa PrintoKids w pięciu językach (PL, EN, DE, ES, PT; francuski w tym samym kamieniu): interfejs, karty z tym, co drukuje się na kartce, i głośnik z nagranymi poleceniami zamiast syntezy mowy. Obok tego rodzic po grze na ekranie widzi, jak poszło, bez zapisu, a katalog dostaje dwie karty: Zegar w trybie Odczytaj na ekranie i „Policz” do druku i na ekranie. Druk A4 z marginesem 10 mm zostaje bez zmian w każdym języku.
-- **Source materials:** opis użytkowniczki (2026-12-21) i kamień M-9 na GitHubie (issues #698–#705), plus #697 i dwie karty dodane w rozmowie; bez nowego PRD (nowe US i FR powstają w zmianach, zgodnie z AGENTS.md).
+- **Intent:** Rodzic używa PrintoKids w pięciu językach (PL, EN, DE, ES, PT; francuski w tym samym kamieniu): interfejs, karty z tym, co drukuje się na kartce, i głośnik z nagranymi poleceniami zamiast syntezy mowy. Obok tego rodzic po grze na ekranie widzi, jak poszło, bez zapisu, a katalog dostaje pięć kart: Zegar w trybie Odczytaj na ekranie, „Policz” do druku i na ekranie oraz „Brakujący element”, „Sklepik” i „Znajdź różnice” do druku. Druk A4 z marginesem 10 mm zostaje bez zmian w każdym języku.
+- **Source materials:** opis użytkowniczki (2026-12-21) i kamień M-9 na GitHubie (issues #698–#705), plus #697 i pięć kart dodanych w rozmowie; bez nowego PRD (nowe US i FR powstają w zmianach, zgodnie z AGENTS.md).
 - **Done when:** every F-NN and S-NN below is `done`. Sekcje „Po tym kamieniu” i „Parked” nie wliczają się. GitHub M-10 (#706–#708) i M-11 (#709–#714) to następne kamienie.
 - **Scope anchors:**
   - MS-01: Wielojęzyczność, fundament: wybór języka zapamiętany na urządzeniu, adresy i `lang`/`hreflang`, struktura tłumaczeń z testem kompletności, reguły zależne od języka (liczby i waluty, zegar 12/24 h, dyktando, odmiana, długość tekstu na A4), język głosu głośnika (GitHub 699).
@@ -33,6 +33,9 @@ milestone_status: open
   - MS-05: Zegar w trybie Odczytaj na ekranie z klawiaturą cyfr (GitHub 697).
   - MS-06: Nowa karta do druku „Policz” (prośba użytkowniczki 2026-12-21; US-54, US-55; bez issue).
   - MS-07: Karta „Policz” na ekranie (decyzja użytkowniczki 2026-12-28; GitHub 791).
+  - MS-08: Nowa karta do druku „Brakujący element” (decyzja użytkowniczki 2026-12-29 po szkicu; GitHub 818; US i FR powstają w zmianie).
+  - MS-09: Nowa karta do druku „Sklepik” (decyzja użytkowniczki 2026-12-29: umiejętność „Czas i pieniądze” ma najmniej kart; ceny wchodzą do zakresu, grosze i reszta nie; GitHub 819; US i FR powstają w zmianie).
+  - MS-10: Nowa karta do druku „Znajdź różnice” (decyzja użytkowniczki 2026-12-29; GitHub 820; US i FR powstają w zmianie).
 
 ## Vision recap
 
@@ -59,17 +62,23 @@ Rodzic przedszkolaka wyczerpał darmowe karty o właściwej skali trudności, a 
 | S-78 | clock-read-on-screen         | Dziecko wpisuje godzinę klawiaturą cyfr przy tarczy zegara (tryb Odczytaj) na ekranie i sprawdza ✓                                                           | —             | MS-05               | done        |
 | S-79 | count-card                   | Rodzic generuje i drukuje kartę „Policz” (jedna strona A4, jedna sprawdzalna odpowiedź) z poziomami, wyborem „Odpowiedź”, profilem i postacią przy poleceniu | —             | MS-06, US-54, US-55 | in-progress |
 | S-80 | count-on-screen              | Dziecko liczy obrazki karty „Policz” na ekranie, podaje, ile ich jest, i sprawdza ✓                                                                          | S-79          | MS-07, US-56        | done        |
+| S-81 | missing-piece                | Rodzic generuje i drukuje kartę „Brakujący element”: dziecko wskazuje, który z czterech kawałków pasuje do dziury w obrazku                                  | —             | MS-08               | proposed    |
+| S-82 | shop-card                    | Rodzic generuje i drukuje kartę „Sklepik”: dziecko łączy rzecz z ceną z kupką pieniędzy, która jest tyle warta                                               | —             | MS-09               | proposed    |
+| S-83 | find-differences             | Rodzic generuje i drukuje kartę „Znajdź różnice”: dziecko zakreśla miejsca, którymi różnią się dwa obrazki                                                   | —             | MS-10               | blocked     |
 
 ## Streams
 
 Navigation aid — groups items that share a Prerequisites chain. Canonical ordering still lives in the dependency graph below.
 
-| Stream | Theme          | Chain                                               | Note                                                                                                                                    |
-| ------ | -------------- | --------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
-| A      | Języki         | `F-04` → `S-72` → `S-73` → `S-74` → `S-75` → `S-76` | Najpierw fundament i angielski (jakość), potem pozostałe języki tym samym wzorcem; S-73–S-76 mogą iść równolegle po S-72.               |
-| B      | Głośnik        | `S-77`                                              | Dołącza do strumienia A w F-04 (język głosu i struktura zdań); nagrania per język dochodzą po tłumaczeniach.                            |
-| C      | Gra na ekranie | `S-58` → `S-78`                                     | Podsumowanie dla rodzica i Zegar Odczytaj dotykają widoku gry; niezależne od języków, ich teksty idą przez F-04, gdy wejdzie wcześniej. |
-| D      | Karta „Policz” | `S-79` → `S-80`                                     | Wersja na ekranie nie czeka na wydruk próbny S-79; S-80 dotyka też widoku gry ze strumienia C.                                          |
+| Stream | Theme                     | Chain                                               | Note                                                                                                                                    |
+| ------ | ------------------------- | --------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| A      | Języki                    | `F-04` → `S-72` → `S-73` → `S-74` → `S-75` → `S-76` | Najpierw fundament i angielski (jakość), potem pozostałe języki tym samym wzorcem; S-73–S-76 mogą iść równolegle po S-72.               |
+| B      | Głośnik                   | `S-77`                                              | Dołącza do strumienia A w F-04 (język głosu i struktura zdań); nagrania per język dochodzą po tłumaczeniach.                            |
+| C      | Gra na ekranie            | `S-58` → `S-78`                                     | Podsumowanie dla rodzica i Zegar Odczytaj dotykają widoku gry; niezależne od języków, ich teksty idą przez F-04, gdy wejdzie wcześniej. |
+| D      | Karta „Policz”            | `S-79` → `S-80`                                     | Wersja na ekranie nie czeka na wydruk próbny S-79; S-80 dotyka też widoku gry ze strumienia C.                                          |
+| E      | Karta „Brakujący element” | `S-81`                                              | Tylko do druku; niezależna od pozostałych strumieni, jej teksty dochodzą w każdym języku kamienia.                                      |
+| F      | Karta „Sklepik”           | `S-82`                                              | Tylko do druku; bierze pieniądze i waluty z „Kto ma więcej”, jej teksty dochodzą w każdym języku kamienia.                              |
+| G      | Karta „Znajdź różnice”    | `S-83`                                              | Tylko do druku; czeka na wygenerowanie obrazków, nie blokuje pozostałych kart.                                                          |
 
 ## Baseline
 
@@ -228,9 +237,51 @@ Foundations below assume these are present and do NOT re-scaffold them.
 - **Risk:** Mało opcji i natychmiastowe ✓ ułatwiają zgadywanie zamiast liczenia; pokaże to próba z dzieckiem (PRD Open Questions 33). Wydruk próbny S-79 nie blokuje tego kawałka. Nowe zdanie głośnika trzeba dodać w każdym języku i do listy nagrań S-77.
 - **Status:** done
 
+### S-81: Karta „Brakujący element”
+
+- **Outcome:** Rodzic otwiera z katalogu kartę „Brakujący element”, wybiera poziom, generuje i drukuje ją jako jedną stronę A4: w obrazku brakuje kwadratowego kawałka, a dziecko zakreśla pasujący spośród czterech; pasuje dokładnie jeden. Profil pamięta pasek, postać stoi przy poleceniu, karta ma miniaturę i opis w „Jak to działa”.
+- **Change ID:** missing-piece
+- **PRD refs:** MS-08; US, FR i Business Logic powstają w zmianie
+- **Prerequisites:** —
+- **Parallel with:** S-73, S-74, S-75, S-76, S-77, S-58
+- **Blockers:** —
+- **Unknowns:**
+  - Czy karta drukuje się zawsze w kolorze, jak „Cienie”? Bez koloru część błędnych kawałków różni się za słabo. — Owner: user. Block: no.
+  - Co wyznacza poziom (propozycja: liczba kawałków obrazka i podobieństwo błędnych odpowiedzi, np. ten sam fragment innej lokomotywy). — Owner: user. Block: no.
+- **Risk:** Pusty albo mało charakterystyczny kawałek dałby więcej niż jedną dobrą odpowiedź, więc generator musi porównywać kawałki i odrzucać zbyt podobne. Rysunki rastrowe mają 400 × 400 px i na obrazku ok. 9 cm mogą być nieostre; rozstrzygnie wydruk 1:1.
+- **Status:** proposed
+
+### S-82: Karta „Sklepik”
+
+- **Outcome:** Rodzic otwiera z katalogu kartę „Sklepik”, wybiera poziom i walutę, generuje i drukuje ją jako jedną stronę A4: rzeczy mają ceny, a dziecko łączy każdą z kupką pieniędzy, która jest dokładnie tyle warta; każda cena ma jedną pasującą kupkę. Profil pamięta pasek, postać stoi przy poleceniu, karta ma miniaturę i opis w „Jak to działa”.
+- **Change ID:** shop-card
+- **PRD refs:** MS-09; US, FR i Business Logic powstają w zmianie
+- **Prerequisites:** —
+- **Parallel with:** S-73, S-74, S-75, S-76, S-77, S-58, S-81
+- **Blockers:** —
+- **Unknowns:**
+  - Co wyznacza poziom (propozycja: wysokość cen, liczba sztuk w kupce, a na trudnym jedna kupka bez pary). — Owner: user. Block: no.
+  - Czy ceny mają pasować do rzeczy (kubek tańszy niż rower), czy wystarczy dowolna kwota. — Owner: user. Block: no.
+- **Risk:** Dwie kupki o tej samej wartości dałyby dwie odpowiedzi, więc generator pilnuje różnych sum. Karta jest blisko „Kto ma więcej”; odróżnia ją cena i dodawanie do konkretnej kwoty.
+- **Status:** proposed
+
+### S-83: Karta „Znajdź różnice”
+
+- **Outcome:** Rodzic otwiera z katalogu kartę „Znajdź różnice”, wybiera poziom, generuje i drukuje ją jako jedną stronę A4: dwa obrazki różnią się w kilku miejscach, a dziecko je zakreśla; lista różnic jest znana i sprawdzalna. Profil pamięta pasek, postać stoi przy poleceniu, karta ma miniaturę i opis w „Jak to działa”.
+- **Change ID:** find-differences
+- **PRD refs:** MS-10; US, FR i Business Logic powstają w zmianie
+- **Prerequisites:** —
+- **Parallel with:** S-73, S-74, S-75, S-76, S-77, S-58, S-81, S-82
+- **Blockers:** Obrazki do karty nie są jeszcze wygenerowane (próba `find-differences-spike`, prompt w GitHub 722).
+- **Unknowns:**
+  - Sceny rastrowe z łatkami (próba) czy sceny SVG (GitHub 722)? — Owner: user. Block: yes.
+  - Ile scen na start i ile różnic na poziomach? — Owner: user. Block: no.
+- **Risk:** Narzędzie do obrazków zmienia przy okazji inne szczegóły sceny, więc każda różnica musi być wycięta i sprawdzona. Mało scen szybko się powtórzy. Obrazki powstają przed wydaniem; w aplikacji nie ma AI.
+- **Status:** blocked
+
 ## Backlog Handoff
 
-Issues na GitHubie kamienia M-9: #698–#705, #697 i #791. #697 i #705 leżą poza dawnym zestawem „roadmap-slice”; slice'y bez issue (S-79) dostają je przy planowaniu.
+Issues na GitHubie kamienia M-9: #698–#705, #697, #791 i #818–#820. #697 i #705 leżą poza dawnym zestawem „roadmap-slice”; slice'y bez issue (S-79) dostają je przy planowaniu.
 
 | Roadmap ID | Change ID                    | Suggested issue title           | Ready for `/10x-plan` | Notes                                                          |
 | ---------- | ---------------------------- | ------------------------------- | --------------------- | -------------------------------------------------------------- |
@@ -245,6 +296,9 @@ Issues na GitHubie kamienia M-9: #698–#705, #697 i #791. #697 i #705 leżą po
 | S-78       | clock-read-on-screen         | Zegar: tryb Odczytaj na ekranie | no                    | GitHub 697; zrobione, w archiwum                               |
 | S-79       | count-card                   | Karta „Policz”                  | no                    | Brak issue; w toku: wydruk 1:1 i próba z dzieckiem             |
 | S-80       | count-on-screen              | Karta „Policz” na ekranie       | no                    | GitHub 791; zrobione, w archiwum                               |
+| S-81       | missing-piece                | Karta „Brakujący element”       | yes                   | GitHub 818; szkic w context/changes/new-cards-mockups          |
+| S-82       | shop-card                    | Karta „Sklepik”                 | yes                   | GitHub 819; szkic w context/changes/new-cards-mockups          |
+| S-83       | find-differences             | Karta „Znajdź różnice”          | no                    | GitHub 820; czeka na obrazki                                   |
 
 ## Open Roadmap Questions
 
@@ -266,7 +320,7 @@ Issues na GitHubie kamienia M-9: #698–#705, #697 i #791. #697 i #705 leżą po
 - **Podpowiedzi w trakcie gry (np. powtórki w rzędzie)** — Why parked: PRD §Non-Goals (M-8).
 - **Licznik rozwiązanych kart, czas, punkty, rankingi** — Why parked: PRD §Non-Goals (M-8); użytkowniczka chce wiedzieć, jak poszło, a nie ile kart (S-58).
 - **„Zacznij od nowa” w oknie profilu (FR-032)** — Why parked: nice-to-have; to samo da się zrobić paskiem każdej karty.
-- **Pieniądze: grosze, banknoty powyżej 20 zł, ceny, reszta i „Ułóż dokładnie tę kwotę”** — Why parked: PRD §Non-Goals (2026-11-01); ostatnie czeka na regułę z jednym układem.
+- **Pieniądze: grosze, reszta i „Ułóż dokładnie tę kwotę”** — Why parked: PRD §Non-Goals (2026-11-01); ceny weszły do M-9 jako S-82; ostatnie czeka na regułę z jednym układem.
 - **Ocena rysunku dziecka przez aplikację** — Why parked: PRD §Non-Goals; kopiowanie i szlaczki znają wzór, nie rozpoznają rysunku.
 - **Postać jako treść zadania (obrysy postaci na kratce)** — Why parked: PRD Po MVP; postać jest ozdobą przy poleceniu.
 - **Samouczek przy pierwszym wejściu i okno pomocy** — Why parked: PRD §Non-Goals; pomoc to podpowiedzi w miejscu wyboru i strona „Jak to działa”.
@@ -282,8 +336,8 @@ Nie wlicza się do „Done when” M-9.
 - **Kolejne karty na ekranie** (PRD „Po MVP”, Business Logic „Karty na ekranie”) — docelowo więcej kart, ale nie wszystkie. Już w M-8: „Kto ma więcej”, „Który nie pasuje”, „Od najmniejszego”, Sekwencje, „Cienie” (S-61–S-65) oraz Zegar w trybie Połącz, Kodowanie, Labirynt liczbowy i Krzyżówka matematyczna (S-67–S-70). Pozostali kandydaci (karty bez umiejętności „Rysowanie”): Nonogram (Zegar w trybie Odczytaj jest w M-9 jako S-78); każdy z makietą, gdy wstawia się inaczej niż stuknięciem w pole.
 - **Przeciąganie symboli we wszystkich kartach na ekranie** — drugi sposób wstawiania obok stuknięć, po teście z dzieckiem (decyzja 2026-12-04); w M-8 zostaje poza zakresem (PRD §Non-Goals).
 - **Obrysy postaci na kratce** — warunek dla „Połącz kropki” i „Nonogram i dyktando postaci”.
-- **Rysunki wektorowe do kart obrazkowych** — warunek dla „Połącz kropki” i „Znajdź różnice”.
-- **Połącz kropki**, **Znajdź różnice**, **Nonogram i dyktando postaci**, **Pieniądze, ciąg dalszy** — nowe karty do druku z PRD „Po MVP”.
+- **Rysunki wektorowe do kart obrazkowych** — warunek dla „Połącz kropki”; „Znajdź różnice” weszło do M-9 jako S-83.
+- **Połącz kropki**, **Nonogram i dyktando postaci**, **Pieniądze, ciąg dalszy** — nowe karty do druku z PRD „Po MVP”.
 - **Okna świąt w UK** — postacie wydarzeń i ich okna dat są polskie w obu językach (np. Dzień Matki i Dzień Babci wypadają w UK kiedy indziej); wersja angielska dostałaby daty brytyjskie (S-72, decyzja 2026-12-21).
 - **Piramidy liczbowe**, **Futoshiki** (rozważone 2026-11-18) — kandydaci na karty do druku; „Policz” wszedł do M-9 jako S-79.
 

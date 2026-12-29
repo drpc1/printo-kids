@@ -2,6 +2,7 @@
 // Wycina pozy z arkuszy użytkowniczki dla Poziomu 4 karty „Cienie” (zmiana shadows-poses-families), usuwa tło,
 // zapisuje obrazek i czarny cień jako PNG w public/shadows/ i maskę cienia 64×64 jako dane w kodzie.
 // Nie jest kodem produktu; uruchamia się ręcznie, gdy dochodzą nowe rysunki (panele Poziomu 2 najpierw przycina scripts/shadows-panels.mjs):
+// Trzeci argument "karty" tnie arkusze CARD_SHEETS do public/drawings/.
 //   node scripts/shadows-cutout.mjs <katalog z arkuszami koty.jpg, balwanki.jpg, rakiety.jpg, stracharze.jpg>
 // Pozy numeruje w kolejności czytania (wiersz po wierszu). `drop` pomija pozę z arkusza (np. psa z arkusza kotów),
 // `rotate` obraca pozę (stopnie, zgodnie z ruchem wskazówek), `noses` dorysowuje czubek rakiecie ze ściętym szczytem, `flip` odbija pozę w poziomie, `joins` łączy odcięte części rysunku, `cuts` rozcina stykające się rysunki pionową linią [x, y0, y1] albo odcinkiem [x0, y0, x1, y1] (piksele arkusza).
@@ -191,8 +192,46 @@ const FAMILY_SHEETS = [
   { family: "kapelusze", label: "kapelusze", file: "lato-L4.jpg", drop: [], cuts: [], whiten: true, floor: 0.025 },
   { family: "kraby", label: "kraby", file: "lato-L5.jpg", drop: [], cuts: [], whiten: true, floor: 0.025 },
 ];
+// Rysunki kart „Policz”, „Który nie pasuje” i „Od najmniejszego” (zmiana redraw-flat-pictures), arkusze w
+// context/changes/redraw-flat-pictures/arkusze/. `ids` to id zastępowanych płaskich rysunków w kolejności czytania
+// arkusza (null pomija rysunek); `holes` to punkty (piksele arkusza) w otworach, np. w uchu kubka.
+const CARD_SHEETS = [
+  {
+    family: "warzywa",
+    file: "warzywa.webp",
+    ids: ["marchewka", "pomidor", "papryka", "brokul", "cebula", "baklazan", "kukurydza", "rzodkiewka"],
+  },
+  { family: "mis-owoce", file: "mis-owoce.webp", ids: ["mis", "gruszka", "cytryna", "pomarancza"] },
+  {
+    family: "ubrania",
+    file: "ubrania.webp",
+    ids: ["koszulka", "spodnie", "sukienka", "czapka", "skarpeta", "rekawiczka", null],
+  },
+  {
+    family: "kwiaty",
+    file: "kwiaty.webp",
+    ids: ["tulipan", "stokrotka", "slonecznik", "roza", "dzwonek", "mak", "zonkil", "lawenda"],
+  },
+  {
+    family: "naczynia",
+    file: "naczynia.webp",
+    ids: ["kubek-stozek", "filizanka", "kubek-dwa-uszy", "dzbanek", "garnuszek"],
+    holes: [
+      [318, 215],
+      [745, 205],
+      [905, 208],
+      [1170, 208],
+      [315, 590],
+      [735, 625],
+    ],
+  },
+  { family: "domy", file: "domy.webp", ids: ["domek-komin", null, "domek-wieza"] },
+  { family: "rozne", file: "mysz-slimak.png", ids: ["jablko", "mysz", "slimak", "kubek"], holes: [[872, 750]] },
+  { family: "kamienica-szalik", file: "kamienica-szalik.webp", ids: ["kamienica", "szalik"] },
+].map((sheet) => ({ label: sheet.family, drop: [], cuts: [], floor: 0, ...sheet }));
 const ONLY = process.env.ONLY?.split(","); // tylko te rodziny; dane idą wtedy do pliku OUT (do wklejenia do pliku danych)
-const SHEETS = (GROUP === "pozy" ? POSE_SHEETS : FAMILY_SHEETS).filter(
+const CARDS = GROUP === "karty";
+const SHEETS = (CARDS ? CARD_SHEETS : GROUP === "pozy" ? POSE_SHEETS : FAMILY_SHEETS).filter(
   (sheet) => ONLY === undefined || ONLY.includes(sheet.family),
 );
 const DATA_FILE = GROUP === "pozy" ? "pozy-z-arkuszy.data.ts" : "rodziny-z-arkuszy.data.ts";
@@ -204,7 +243,7 @@ if (!sourceDir) {
   process.exit(1);
 }
 const ROOT = resolve(import.meta.dirname, "..");
-const PUBLIC = resolve(ROOT, "public/shadows");
+const PUBLIC = resolve(ROOT, CARDS ? "public/drawings" : "public/shadows");
 mkdirSync(PUBLIC, { recursive: true });
 
 /** Praca na pikselach w przeglądarce: znajduje pozy arkusza i zwraca je jako PNG (obrazek, cień) z maską. */
@@ -464,7 +503,7 @@ async function cutSheet(page, bytes, config) {
           if (y < h - 1) push(x, y + 1);
         }
         // `holes`: białe wnętrza otoczone rysunkiem, większe niż 3% wycinka (dziura wianka), też są tłem, więc cień ma dziurę
-        if (config.holes) {
+        if (config.holes === true) {
           const seen = new Uint8Array(w * h);
           const white = (k) => crop[k * 4] >= 238 && crop[k * 4 + 1] >= 238 && crop[k * 4 + 2] >= 238;
           for (let s0 = 0; s0 < w * h; s0++) {
@@ -482,6 +521,23 @@ async function cutSheet(page, bytes, config) {
             if (comp.length > 0.03 * w * h) for (const k of comp) bg[k] = 1;
           }
         }
+        // `holes` jako punkty: biel wokół każdego punktu jest tłem (ucho kubka)
+        if (Array.isArray(config.holes))
+          for (const [hx, hy] of config.holes) {
+            const x = hx - c.x0;
+            const y = hy - c.y0;
+            if (x < 0 || y < 0 || x >= w || y >= h) continue;
+            push(x, y);
+            while (stack.length) {
+              const k = stack.pop();
+              const kx = k % w;
+              const ky = (k - kx) / w;
+              if (kx > 0) push(kx - 1, ky);
+              if (kx < w - 1) push(kx + 1, ky);
+              if (ky > 0) push(kx, ky - 1);
+              if (ky < h - 1) push(kx, ky + 1);
+            }
+          }
         // `sticker`: resztki naklejkowej linii (drobne kropki obok rysunku) są tłem, a biała szczelina między nogami też, żeby cień miał przerwę między nogami
         if (config.sticker) {
           const seen = new Uint8Array(w * h);
@@ -724,6 +780,33 @@ for (const sheet of SHEETS) {
 }
 
 // pliki PNG i dane
+if (CARDS) {
+  const save = (name, url) => writeFileSync(resolve(PUBLIC, name), Buffer.from(url.split(",")[1], "base64"));
+  const data = [];
+  for (const sheet of families) {
+    if (sheet.kept.length !== sheet.ids.filter(Boolean).length && sheet.kept.length !== sheet.ids.length)
+      throw new Error(`${sheet.family}: ${sheet.kept.length} rysunków, oczekiwano ${sheet.ids.length}`);
+    for (const pose of sheet.kept) {
+      const replaces = sheet.ids[pose.source - 1];
+      if (!replaces) continue;
+      const id = `${replaces}-2`;
+      save(`${id}.png`, pose.picture);
+      save(`${id}-cien.png`, pose.shadow);
+      data.push("  {", `    id: "${id}",`, `    replaces: "${replaces}",`, `    mask: "${pose.mask}",`, "  },");
+    }
+  }
+  const out = process.env.OUT ?? resolve(ROOT, "src/lib/drawings/pictures.data.ts");
+  mkdirSync(resolve(out, ".."), { recursive: true });
+  const head = [
+    "// Wygenerowane przez scripts/shadows-cutout.mjs (zmiana redraw-flat-pictures); nie edytować ręcznie.",
+    "// `replaces` to id płaskiego rysunku z katalogu „Cienie”, który ten obrazek zastępuje w trzech kartach.",
+    "export const CARD_DRAWING_DATA = [",
+  ];
+  writeFileSync(out, [...head, ...data, "] as const;", ""].join("\n"));
+  console.log(`rysunków kart: ${data.length / 5}`);
+  await browser.close();
+  process.exit(0);
+}
 const lines = [
   `// Wygenerowane przez scripts/shadows-cutout.mjs (zmiana ${CHANGE}); nie edytować ręcznie.`,
   "// Maska to 64×64 bity cienia (1 = cień) jako 1024 znaki szesnastkowe, wiersz po wierszu, w pudełku 100×100.",
