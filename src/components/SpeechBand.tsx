@@ -4,7 +4,8 @@ import { layoutSpeechBand, SPEECH_BAND, type SpeechBandLayout } from "@/lib/shee
 /**
  * The top of a card where the character stands and says the instruction. It is SVG for the card's own page: the
  * character is a colored image, the bubble is an outline with a tail pointing at the character, and the text sits
- * in it line by line. The colors are the screen tokens, so the sheet stays black and white apart from the character.
+ * in it line by line. A line the layout had to shrink is drawn without the letter spacing the drawing inherits from the
+ * page (0.24 mm a letter, which the layout does not count), so it stays in the bubble in a wide font too. The colors are the screen tokens, so the sheet stays black and white apart from the character.
  */
 export function SpeechBand({ layout, characterSrc }: { layout: SpeechBandLayout; characterSrc: string }) {
   const { character, bubble, tail, text } = layout;
@@ -47,6 +48,7 @@ export function SpeechBand({ layout, characterSrc }: { layout: SpeechBandLayout;
           fill="var(--foreground)"
           fontFamily="ui-sans-serif, system-ui, sans-serif"
           fontSize={line.size}
+          letterSpacing={line.size < SPEECH_BAND.textSize ? 0 : undefined}
           textAnchor="middle"
         >
           {line.text}
