@@ -3,7 +3,7 @@ import { describe, test } from "node:test";
 import { ICONS } from "../odd-one-out/icons.ts";
 import { SPEECH_BAND } from "../sheet/speech.ts";
 import { generateSizeOrderCard } from "./generate.ts";
-import { drawingBounds } from "../shadows/bounds.ts";
+import { drawingBounds } from "../drawings/bounds.ts";
 import { DRAWING_IDS } from "./drawings.ts";
 import { iconBounds, layoutSizeOrderSheet, pictureAspect } from "./layout.ts";
 import { SIZE_ORDER_LEVELS } from "./levels.ts";

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, test } from "node:test";
 import { pictureShadowDifference, MIN_PICTURE_SHADOW_DIFFERENCE } from "../odd-one-out/pictures.ts";
-import { PICTURE_CATEGORIES, picturesOfCategory } from "../shadows/categories.ts";
+import { PICTURE_CATEGORIES, picturesOfCategory } from "../drawings/categories.ts";
 import { pictureBounds } from "./card.ts";
 import {
   COUNT_EXCLUDED_PICTURES,
@@ -14,12 +14,12 @@ import {
 const pool = PICTURE_CATEGORIES.flatMap(({ id }) => countPicturesOfCategory(id).map((picture) => ({ picture, id })));
 
 void describe("the drawings of the count card", () => {
-  void test("are the drawings of the categories without the fifteen left out", () => {
+  void test("are the drawings of the categories without those left out", () => {
     const all = PICTURE_CATEGORIES.flatMap(({ id }) => picturesOfCategory(id).map((picture) => picture.id));
-    assert.equal(COUNT_EXCLUDED_PICTURES.length, 15);
+    assert.equal(COUNT_EXCLUDED_PICTURES.length, 9);
     assert.ok(COUNT_EXCLUDED_PICTURES.every((id) => all.includes(id)));
-    assert.equal(pool.length, all.length - 15);
-    assert.equal(pool.length, 267);
+    assert.equal(pool.length, all.length - 9);
+    assert.equal(pool.length, 257);
     for (const id of COUNT_EXCLUDED_PICTURES) assert.equal(countPictureCategory(id), undefined, id);
   });
 
@@ -41,9 +41,9 @@ void describe("the drawings of the count card", () => {
     for (const group of COUNT_SAME_THING) {
       for (const id of group) assert.ok(countPictureCategory(id), id);
     }
-    assert.ok(showSameThing("zolw", "morskie-wydluzone-4"));
+    assert.ok(showSameThing("morskie-kawaii-3", "morskie-wydluzone-4"));
     assert.ok(showSameThing("ptaki-7", "zwierzatka-6"));
-    assert.ok(!showSameThing("zolw", "zwierzatka-6"));
-    assert.ok(!showSameThing("zolw", "zolw"));
+    assert.ok(!showSameThing("morskie-kawaii-3", "zwierzatka-6"));
+    assert.ok(!showSameThing("ptaki-1", "ptaki-1"));
   });
 });

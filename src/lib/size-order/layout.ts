@@ -1,6 +1,6 @@
 import { iconBounds } from "../odd-one-out/icon-bounds.ts";
 import { iconById } from "../odd-one-out/icons.ts";
-import { drawingBounds } from "../shadows/bounds.ts";
+import { drawingBounds } from "../drawings/bounds.ts";
 import type { SizeOrderCard, SizeOrderPicture } from "./types.ts";
 import { sizeOrderLevelById, type SizeOrderLevel } from "./levels.ts";
 import { SIZE_ORDER_SHEET } from "./sheet.ts";

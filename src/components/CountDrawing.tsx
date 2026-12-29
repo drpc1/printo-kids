@@ -1,5 +1,5 @@
 import { PictureInField } from "@/components/ShadowPicture";
-import { shadowPictureById } from "@/lib/shadows/families";
+import { cardDrawingById } from "@/lib/drawings/catalog";
 import type { PictureField } from "@/lib/shadows/layout";
 
 /** One drawing of the "Policz" card in its field: in color with colors on, as its black shadow without. */
@@ -12,7 +12,7 @@ export function CountDrawing({
   field: PictureField;
   colors: boolean;
 }) {
-  const picture = shadowPictureById(pictureId);
+  const picture = cardDrawingById(pictureId);
   if (picture === undefined) {
     return null;
   }
