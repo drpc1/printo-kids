@@ -21,15 +21,15 @@ iPhone w Safari i Android w Chrome, każdy w pionie i w poziomie.
 
 Poziom i „Odpowiedź” dobierz do dziecka. Włącz grę, puść głośnik i nie podpowiadaj.
 
-| Pytanie                                                                            | Odpowiedź |
-| ---------------------------------------------------------------------------------- | --------- |
-| Wiek, poziom, „Odpowiedź”, urządzenie                                              |           |
-| Czy wie, co robić, po samym głośniku?                                              |           |
-| Czy liczy (palcem, głosem), czy zgaduje?                                           |           |
-| Czy odhacza obrazki samo, po pokazaniu, czy wcale? Czy odhaczanie nie myli?        |           |
-| Czy rozumie bordową ramkę i wraca do złego rzędu?                                  |           |
-| Czy umie zdjąć kropkę albo zmienić liczbę?                                         |           |
-| Na Poziomach 3–4: czy wie, który rodzaj właśnie liczy? Czy obrazki nie są za małe? |           |
-| Czy chce następną kartę?                                                           |           |
+| Pytanie                                                                            | Odpowiedź                                          |
+| ---------------------------------------------------------------------------------- | -------------------------------------------------- |
+| Wiek, poziom, „Odpowiedź”, urządzenie                                              |                                                    |
+| Czy wie, co robić, po samym głośniku?                                              |                                                    |
+| Czy liczy (palcem, głosem), czy zgaduje?                                           | przy małych liczbach liczy, przy większych zgaduje |
+| Czy odhacza obrazki samo, po pokazaniu, czy wcale? Czy odhaczanie nie myli?        |                                                    |
+| Czy rozumie bordową ramkę i wraca do złego rzędu?                                  |                                                    |
+| Czy umie zdjąć kropkę albo zmienić liczbę?                                         |                                                    |
+| Na Poziomach 3–4: czy wie, który rodzaj właśnie liczy? Czy obrazki nie są za małe? |                                                    |
+| Czy chce następną kartę?                                                           |                                                    |
 
 Pytanie z PRD, na które to odpowiada: czy trzy liczby zachęcają do zgadywania i czy Poziom 4 da się policzyć na telefonie. Część o wydruku zostaje przy S-79.
