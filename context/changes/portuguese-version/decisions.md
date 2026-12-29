@@ -34,10 +34,12 @@ node --experimental-strip-types context/changes/portuguese-version/print-fit/mea
 7. **Pory dnia**: „da manhã” (6–10), „da tarde” (13–16), „da noite” (19–20 i 23), propozycja „da madrugada” (1–3).
 8. **Polecenie** ma najwyżej dwa zdania, bez skrótów z kropką. Zdanie głośnika nie ma cyfr ani znaków `< > = … →`.
 
-## Zależy od fazy 2
+## Po fazie 2
 
-- **Kółko startu**: „Início” jest dziś według szacunku za szerokie o najwyżej 0,7 mm. Mieści się przy czcionce 94–98% dzisiejszej.
-- **`sheet.zegar.partOfDay.smallHours`**: tego klucza jeszcze nie ma. Słowo zmierzono w miejscu `sheet.zegar.partOfDay.night`, przy godzinach 1–3.
+Faza 2 jest zrobiona, a faza 4 sprawdziła ją na zbudowanej stronie:
+
+- **Kółko startu**: „Início” mieści się w kółku na wszystkich poziomach (tabela w „Próbny wydruk (faza 4)”). Zapas „−0,7 mm” w tabeli „Teksty” to szacunek sprzed fazy 2.
+- **`sheet.zegar.partOfDay.smallHours`**: klucz jest w słowniku, a „da madrugada” pojawia się na kartce.
 
 ## Do osoby z Portugalii
 
@@ -156,3 +158,45 @@ Szkic agenta według zasad powyżej. Całość jest w `src/i18n/messages/pt/`. U
 - Stopka prowadzi do angielskiego formularza opinii (pytanie 7 z planu).
 - „Como funciona” nie nazywa Dnia Matki, Ojca, Babci i Dziadka ani Pluszowego Misia, tylko podaje postacie i daty (pytanie 10). Zostały nazwy: Dia dos Namorados, Páscoa, Dia da Criança (w Portugalii 1 czerwca, do potwierdzenia), regresso às aulas, Halloween.
 - Tylko głos brazylijski na urządzeniu: głośnik nim czyta (użytkowniczka, 2026-12-28; pytanie 5 z planu). Docelowo mają to rozwiązać nagrania (S-77).
+
+## Próbny wydruk (faza 4)
+
+**Pomiar w przeglądarce** (2026-12-28, Chromium na Windows, druk do PDF): 131 arkuszy. To 17 kart bez postaci, z krabem (najszerszy rysunek, więc najwęższy dymek) i z własnym obrazkiem, karty z kilkoma poleceniami w każdym z nich, Kodowanie na Poziomach 1–4 w obu trybach i 20 zegarów z „24 h”.
+
+- Każdy arkusz to jedna strona A4.
+- Każde polecenie ze słownika pojawiło się na jakiejś kartce.
+- Po bokach żaden napis nie jest bliżej brzegu kartki niż 11,2 mm (dyktando). Podpis mety w labiryncie stoi równo z marginesem 10 mm, jak w każdym języku.
+- Od napisu do krawędzi dymka, licząc także górę i dół, jest co najmniej 2,7 mm.
+- Na zegarach z „24 h” pojawiły się wszystkie cztery słowa: „da manhã”, „da tarde”, „da noite” i „da madrugada”.
+- „Início” mieści się w kółku startu. Poprawka z francuskiej fazy 4 wystarcza:
+
+| Kodowanie bez postaci | Od środka do rogu słowa | Wnętrze kółka |
+| --------------------- | ----------------------- | ------------- |
+| Poziom 1              | 9,42 mm                 | 11,74 mm      |
+| Poziom 2              | 7,97 mm                 | 9,94 mm       |
+| Poziom 3              | 5,95 mm                 | 7,42 mm       |
+| Poziom 4              | 4,80 mm                 | 5,98 mm       |
+
+**Znaleziony w CI błąd: „Conta de 5 em 5: 5, 10, 15… do início até à meta.” wychodziło z dymka** kraba w szerszej czcionce Linuksa (Labirynt liczbowy, Poziom 6). Układ liczył cyfrę jak przeciętną literę, więc zostawiał to zdanie w jednej linii z zapasem 0,9 mm. Dymek liczy teraz cyfry według ich szerokości w Arialu i łamie zdanie po wielokropku. Przy części postaci na dwie linie przechodzą też inne polecenia Labiryntu liczbowego po portugalsku, hiszpańsku i francusku. Polski, angielski i niemiecki bez zmian.
+
+**Ryzyko, które zostaje:** „Desenha com setas o caminho mais curto até à meta.” (Kodowanie, Poziomy 1–3, z krabem) według pomiaru w Verdanie wychodzi z dymka o 2,7 mm z każdej strony, a w Segoe UI ma 8,3 mm zapasu. Dotyczy komputerów z tak szeroką czcionką systemową, np. z Linuksem. Testy e2e sprawdzają w dymku tylko Poziom 4.
+
+**Do wydruku na papierze (kroki 4.4 i 4.5).** Status: czeka na użytkowniczkę.
+
+W Chrome, wszystkie 17 kart, z postacią i bez niej. Na każdej: jedna strona A4, margines 10 mm, cały tekst w dymku albo w linii. Szczególnie:
+
+| Karta (adres)                            | Ustawienia                                    | Na co patrzeć                             |
+| ---------------------------------------- | --------------------------------------------- | ----------------------------------------- |
+| Programação com setas (`/pt/coding`)     | bez postaci, Poziomy 1–4, tryb „Escrever”     | „Início” wewnątrz kółka, nie dotyka linii |
+| Programação com setas (`/pt/coding`)     | z postacią i z własnym obrazkiem              | polecenie w dymku, dwa zdania             |
+| Por ordem de tamanho (`/pt/size-order`)  | bez postaci, z postacią, własny obrazek       | całe polecenie nad zadaniem               |
+| Contas cruzadas (`/pt/math-crossword`)   | Poziom 7, jw.                                 | polecenie w dymku i w linii               |
+| Grafismos (`/pt/patterns`)               | Poziom 3, bez postaci                         | polecenie w jednej linii                  |
+| Ditado gráfico (`/pt/dictation`)         | jw.                                           | najbliżej marginesu                       |
+| Labirinto de números (`/pt/number-maze`) | Poziomy 5 i 6, z postacią                     | polecenie w dymku                         |
+| Relógio (`/pt/clock`)                    | „24 h”, aż trafi się 1:00–3:59 i 23           | „da madrugada”, a przy 23 „da noite”      |
+| Conta as imagens (`/pt/count`)           | Poziom 1, trzy sposoby odpowiedzi, i Poziom 4 | karta doszła po planie                    |
+
+Telefon: „Programação com setas” bez postaci, „Por ordem de tamanho” i „Contas cruzadas”, osobno w Safari, Chrome iOS i Brave iOS (`lessons.md`).
+
+Głośnik (krok 4.6): na iPhonie i Androidzie `/pt/sudoku`, „Resolver no ecrã”, stuknięcie czyta po portugalsku, drugie przerywa. Zapisać, z jakiego kraju jest głos.

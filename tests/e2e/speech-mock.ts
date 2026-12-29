@@ -69,6 +69,13 @@ export const LOCAL_CANADIAN: MockVoice = {
   localService: true,
 };
 
+/** The only Portuguese voice of many computers: Portuguese pages read with it (S-75, question 5 of the plan). */
+export const LOCAL_BRAZILIAN: MockVoice = {
+  name: "Microsoft Maria - Portuguese (Brazil)",
+  lang: "pt-BR",
+  localService: true,
+};
+
 /** The voice the speaker of a page in the language picks. A new language adds a voice here. */
 export const PAGE_VOICE: Record<LanguageId, MockVoice> = {
   pl: LOCAL_POLISH,
