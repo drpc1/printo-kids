@@ -1,9 +1,9 @@
 ---
 change_id: count-on-screen
 title: Karta „Policz” na ekranie
-status: implementing
+status: implemented
 created: 2026-12-28
-updated: 2026-12-28
+updated: 2026-12-29
 issue: 791
 archived_at: null
 ---
@@ -41,7 +41,7 @@ Polskie zdania głośnika idą za poleceniami z kartki skróconymi do jednego zd
 
 ### Mutacje i próba, 2026-12-28
 
-Reguły gry są sprawdzone mutacjami (`reviews/stryker-results.md`). Sprawdzone ręcznie i przyjęte: wygląd gry zgodny z makietą, głośnik, teksty we wszystkich językach oraz gra na iPhonie w Safari, w pionie i w poziomie. Zostaje Android w Chrome (kroki w `proba.md`).
+Reguły gry są sprawdzone mutacjami (`reviews/stryker-results.md`). Sprawdzone ręcznie i przyjęte: wygląd gry zgodny z makietą, głośnik, teksty we wszystkich językach oraz gra na iPhonie w Safari i na Androidzie w Chrome, w pionie i w poziomie.
 
 ### Próba z dzieckiem, 2026-12-29
 
