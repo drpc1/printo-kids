@@ -179,7 +179,7 @@ Szkic agenta według zasad powyżej. Całość jest w `src/i18n/messages/pt/`. U
 
 **Znaleziony w CI błąd: „Conta de 5 em 5: 5, 10, 15… do início até à meta.” wychodziło z dymka** kraba w szerszej czcionce Linuksa (Labirynt liczbowy, Poziom 6). Układ liczył cyfrę jak przeciętną literę, więc zostawiał to zdanie w jednej linii z zapasem 0,9 mm. Dymek liczy teraz cyfry według ich szerokości w Arialu i łamie zdanie po wielokropku. Przy części postaci na dwie linie przechodzą też inne polecenia Labiryntu liczbowego po portugalsku, hiszpańsku i francusku. Polski, angielski i niemiecki bez zmian.
 
-**Ryzyko, które zostaje:** „Desenha com setas o caminho mais curto até à meta.” (Kodowanie, Poziomy 1–3, z krabem) według pomiaru w Verdanie wychodzi z dymka o 2,7 mm z każdej strony, a w Segoe UI ma 8,3 mm zapasu. Dotyczy komputerów z tak szeroką czcionką systemową, np. z Linuksem. Testy e2e sprawdzają w dymku tylko Poziom 4.
+**Tak samo „Desenha com setas o caminho mais curto até à meta.”** (Kodowanie, Poziomy 1–3, z krabem) wychodziło w szerokiej czcionce o 2,7 mm z każdej strony, a w Segoe UI miało 8,3 mm zapasu. Linia, którą dymek musi zmniejszyć, jest teraz pisana bez odstępu między literami, jak słowo w kółku startu. Rozmiar liter i podział na linie się nie zmieniły. Dotyczy to też zmniejszonych linii w Kodowaniu po angielsku i francusku oraz w sudoku po niemiecku i polsku (po polsku tylko przy jednej postaci). Test najciaśniejszych dymków mierzy teraz w szerokiej czcionce i obejmuje Poziom 1.
 
 **Do wydruku na papierze (kroki 4.4 i 4.5).** Status: czeka na użytkowniczkę.
 

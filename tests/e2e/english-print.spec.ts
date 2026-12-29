@@ -1,6 +1,7 @@
 // Provenance: english-version (phase 4; S-72, GitHub 700), german-version (phase 1: every translated language),
 // french-version (phase 4; S-76, GitHub 704: two more tight cards, "Kodowanie" without a character on one page,
-// and its start word inside the line of the circle, on the sheet and in the game)
+// and its start word inside the line of the circle, on the sheet and in the game),
+// portuguese-version (phase 4; S-75, GitHub 703: the bubbles in a wide font, as on Linux)
 // Protects the printed sheets of every translated language (translations.ts): every card draws its
 // instruction (the maze its captions) in that language and stays one A4 page under print media, and the catalog shows
 // the thumbnails with words of that language. The texts are compared with its dictionary. No drawn word enters the 10 mm
@@ -25,17 +26,20 @@ const MARGIN_MM = 10;
 const MARGIN_TOLERANCE_MM = 0.2;
 
 /** The cards whose instruction has the least room beside a character, on the level with the longest sentence. */
-const TIGHTEST: readonly { id: CardKindId; settings: Record<string, unknown> }[] = [
+const TIGHTEST: readonly { id: CardKindId; settings: Record<string, unknown> & { level?: string } }[] = [
   { id: "sudoku", settings: { size: 9, level: "sredni" } },
   { id: "nonogram", settings: { level: "trudny" } },
   { id: "liczby", settings: { level: "poziom6" } },
   { id: "krzyzowka", settings: { level: "poziom7" } },
+  { id: "kodowanie", settings: { level: "poziom1", mode: "zapisz" } },
   { id: "kodowanie", settings: { level: "poziom4", mode: "zapisz" } },
   { id: "odnajmniejszego", settings: {} },
   { id: "szlaczki", settings: { level: "poziom3" } },
 ];
 /** The drawing that fills most of its square, so it leaves the narrowest bubble (src/lib/sheet/character.ts). */
 const WIDEST_CHARACTER = "krab";
+/** Wide letters of almost the same width on Windows and macOS (Verdana) and on Linux (DejaVu Sans). */
+const WIDE_FONT = '#worksheet-home svg text { font-family: Verdana, "DejaVu Sans" !important; }';
 
 /**
  * The words of the sheet that enter the left or the right margin, with how far from the edge they are in mm. Only the
@@ -115,7 +119,10 @@ for (const { id: language, name, foreign } of TRANSLATIONS) {
     }
 
     for (const { id, settings } of TIGHTEST) {
-      test(`the bubble of the widest character holds the ${name} instruction of ${id}`, async ({ page }) => {
+      const card = [id, settings.level].filter((part) => part !== undefined).join(" ");
+      test(`the bubble of the widest character holds the ${name} instruction of ${card} in a wide font`, async ({
+        page,
+      }) => {
         await page.addInitScript(
           ([key, value]) => {
             localStorage.setItem(key, value);
@@ -129,6 +136,7 @@ for (const { id: language, name, foreign } of TRANSLATIONS) {
         await page.getByRole("button", { name: t(language, "cardPage.generate"), exact: true }).click();
         const sheet = page.locator("#worksheet-home svg").last();
         await expect(sheet).toBeVisible();
+        await page.addStyleTag({ content: WIDE_FONT });
         await page.emulateMedia({ media: "print" });
 
         // The band is the group with the character, the bubble and the lines of the instruction.
