@@ -10,7 +10,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { build } from "esbuild";
 import sharp from "sharp";
 import { seeded } from "../../../src/lib/count/test-random.ts";
-import { drawingBounds } from "../../../src/lib/shadows/bounds.ts";
+import { drawingBounds } from "../../../src/lib/drawings/bounds.ts";
 import { shadowPictureById } from "../../../src/lib/shadows/families.ts";
 import { PICTURE_BOX } from "../../../src/lib/shadows/picture-format.ts";
 import { characterContentLeft, characterContentRight, characterSheetSrc } from "../../../src/lib/sheet/character.ts";
