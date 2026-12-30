@@ -1,3 +1,7 @@
+// Makieta historyczna sprzed zmiany replace-simple-icons; uruchomi się na kodzie z commitu 7b1ba72f, nie jest
+// sprawdzana typami.
+// eslint-disable-next-line @typescript-eslint/ban-ts-comment
+// @ts-nocheck
 // Podgląd karty „Od najmniejszego” (S-48, faza 1): rysuje karty z prawdziwych modułów produktu (poziomy, generator,
 // układ, stałe druku) w skali 1:1 (A4, 210 × 297 mm). Trzy poziomy, każdy bez kolorów i z kolorami (ta sama karta,
 // bo kolory jej nie zmieniają), z postacią (kółko i dymek z pasa postaci) albo bez niej (samo polecenie).

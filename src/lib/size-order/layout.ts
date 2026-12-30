@@ -1,26 +1,16 @@
-import { iconBounds } from "../odd-one-out/icon-bounds.ts";
-import { iconById } from "../odd-one-out/icons.ts";
 import { drawingBounds } from "../drawings/bounds.ts";
 import type { SizeOrderCard, SizeOrderPicture } from "./types.ts";
 import { sizeOrderLevelById, type SizeOrderLevel } from "./levels.ts";
 import { SIZE_ORDER_SHEET } from "./sheet.ts";
 
-export { iconBounds, type Bounds } from "../odd-one-out/icon-bounds.ts";
-
 /** Slack for floating point error at the edge of the margin. */
 const EPSILON = 1e-6;
 
-/** Width over height of a picture: a shape is square, an icon or drawing is as wide as its ink. Null if unknown. */
+/** Width over height of a picture: a shape is square, a drawing is as wide as its shadow. Null if unknown. */
 export function pictureAspect(picture: SizeOrderPicture): number | null {
   if (picture.kind === "shape") return 1;
-  if (picture.kind === "drawing") {
-    const b = drawingBounds(picture.id);
-    return b === null ? null : (b.x1 - b.x0) / (b.y1 - b.y0);
-  }
-  const icon = iconById(picture.id);
-  if (icon === undefined) return null;
-  const b = iconBounds(icon);
-  return (b.x1 - b.x0) / (b.y1 - b.y0);
+  const b = drawingBounds(picture.id);
+  return b === null ? null : (b.x1 - b.x0) / (b.y1 - b.y0);
 }
 
 export interface SizeOrderGeometry {
@@ -28,7 +18,7 @@ export interface SizeOrderGeometry {
   areaTop: number;
   rowHeight: number;
   slotWidth: number;
-  /** Height of the tallest picture before a wide icon shrinks the row. */
+  /** Height of the tallest picture before a wide drawing shrinks the row. */
   tallest: number;
 }
 
@@ -41,7 +31,7 @@ export function sizeOrderGeometry(level: SizeOrderLevel, instructionBoxHeight: n
   return { areaTop, rowHeight, slotWidth, tallest };
 }
 
-/** The tallest picture of a row: a wide icon shrinks the whole row so its largest copy fits the slot. */
+/** The tallest picture of a row: a wide drawing shrinks the whole row so its largest copy fits the slot. */
 export function rowTallestMm(picture: SizeOrderPicture, geometry: SizeOrderGeometry): number | null {
   const aspect = pictureAspect(picture);
   if (aspect === null) return null;

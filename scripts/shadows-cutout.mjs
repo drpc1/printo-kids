@@ -2,13 +2,14 @@
 // Wycina pozy z arkuszy użytkowniczki dla Poziomu 4 karty „Cienie” (zmiana shadows-poses-families), usuwa tło,
 // zapisuje obrazek i czarny cień jako PNG w public/shadows/ i maskę cienia 64×64 jako dane w kodzie.
 // Nie jest kodem produktu; uruchamia się ręcznie, gdy dochodzą nowe rysunki (panele Poziomu 2 najpierw przycina scripts/shadows-panels.mjs):
-// Trzeci argument "karty" tnie arkusze CARD_SHEETS do public/drawings/.
+// Trzeci argument "karty" tnie arkusze CARD_SHEETS do public/drawings/, a "ikony" arkusze ICON_SHEETS tamże.
 //   node scripts/shadows-cutout.mjs <katalog z arkuszami koty.jpg, balwanki.jpg, rakiety.jpg, stracharze.jpg>
 // Pozy numeruje w kolejności czytania (wiersz po wierszu). `drop` pomija pozę z arkusza (np. psa z arkusza kotów),
 // `rotate` obraca pozę (stopnie, zgodnie z ruchem wskazówek), `noses` dorysowuje czubek rakiecie ze ściętym szczytem, `flip` odbija pozę w poziomie, `joins` łączy odcięte części rysunku, `cuts` rozcina stykające się rysunki pionową linią [x, y0, y1] albo odcinkiem [x0, y0, x1, y1] (piksele arkusza).
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { chromium } from "@playwright/test";
+import sharp from "sharp";
 
 const SIZE = 400; // bok PNG
 const MASK = 64; // bok maski, jak w src/lib/shadows/raster.ts
@@ -229,9 +230,51 @@ const CARD_SHEETS = [
   { family: "rozne", file: "mysz-slimak.png", ids: ["jablko", "mysz", "slimak", "kubek"], holes: [[872, 750]] },
   { family: "kamienica-szalik", file: "kamienica-szalik.webp", ids: ["kamienica", "szalik"] },
 ].map((sheet) => ({ label: sheet.family, drop: [], cuts: [], floor: 0, ...sheet }));
+// Rysunki, które zastąpiły proste ikony bez odpowiednika w katalogu (zmiana replace-simple-icons), arkusze w
+// context/changes/replace-simple-icons/arkusze/; `ids` to id ikony.
+const ICON_SHEETS = [
+  {
+    family: "jedzenie-przyroda",
+    file: "jedzenie-przyroda.webp",
+    ids: ["ser", "babeczka", "pizza", "pisanka", "szyszka", "zoladz", "chmura", "platek"],
+    holes: [
+      [991, 1595],
+      [1055, 1595],
+      [959, 1666],
+      [1084, 1666],
+      [991, 1736],
+      [1055, 1736],
+    ],
+  },
+  {
+    family: "maszyny",
+    file: "maszyny.webp",
+    ids: ["traktor", "ciezarowka", "ufo", "planeta", "kurtka", "iglo"],
+    holes: [
+      [324, 337],
+      [424, 324],
+      [464, 456],
+      [661, 1123],
+      [250, 1298],
+    ],
+  },
+  { family: "budowle", file: "budowle.webp", ids: ["latarnia", "wiezowiec", "kosciol", "wiatrak", "pagoda", "blok"] },
+].map((sheet) => ({ label: sheet.family, drop: [], cuts: [], floor: 0, ...sheet }));
+// Białe szczegóły w czarnej sylwetce tych rysunków, których sam obrys trudno nazwać: piksel obrazka, dla którego `rule`
+// jest prawdą, staje się w cieniu przezroczysty (`grow` pogrubia linie, `fill` to
+// największa czarna plamka zamieniana na biel, `rects` dodaje prostokąty w pikselach PNG).
+// Maska zostaje pełna, bo opisuje obrys.
+const luminance = (r, g, b) => 0.3 * r + 0.59 * g + 0.11 * b;
+const SHADOW_DETAILS = {
+  ser: { rule: (r, g, b) => luminance(r, g, b) < 172, fill: 900 },
+  pisanka: { rule: (r, g, b) => r > 170 && g > 140 && g - b > 16 },
+  iglo: { rule: (r, g, b) => luminance(r, g, b) < 178, grow: 1 },
+  blok: { rule: (r, _g, b) => b > r + 12 && b > 110, rects: [[186, 300, 29, 46]] },
+};
 const ONLY = process.env.ONLY?.split(","); // tylko te rodziny; dane idą wtedy do pliku OUT (do wklejenia do pliku danych)
-const CARDS = GROUP === "karty";
-const SHEETS = (CARDS ? CARD_SHEETS : GROUP === "pozy" ? POSE_SHEETS : FAMILY_SHEETS).filter(
+const ICONS = GROUP === "ikony";
+const CARDS = GROUP === "karty" || ICONS;
+const SHEETS = (ICONS ? ICON_SHEETS : CARDS ? CARD_SHEETS : GROUP === "pozy" ? POSE_SHEETS : FAMILY_SHEETS).filter(
   (sheet) => ONLY === undefined || ONLY.includes(sheet.family),
 );
 const DATA_FILE = GROUP === "pozy" ? "pozy-z-arkuszy.data.ts" : "rodziny-z-arkuszy.data.ts";
@@ -722,6 +765,45 @@ async function cutSheet(page, bytes, config) {
   );
 }
 
+/** Czarna sylwetka z wyciętymi szczegółami (`SHADOW_DETAILS`), jako PNG. */
+async function detailedShadow(picture, shadow, { rule, grow = 0, fill = 60, rects = [] }) {
+  const pixels = (png) => sharp(png).ensureAlpha().raw().toBuffer();
+  const [color, black] = await Promise.all([pixels(picture), pixels(shadow)]);
+  const around = (k) => [k - 1, k + 1, k - SIZE, k + SIZE];
+  // wnętrze: bez pasa przy brzegu, żeby kontur rysunku nie zjadł obrysu
+  let inside = Uint8Array.from({ length: SIZE * SIZE }, (_, k) => (black[k * 4 + 3] >= 128 ? 1 : 0));
+  for (let round = 0; round < 9; round++)
+    inside = inside.map((on, k) => (on && around(k).every((n) => inside[n]) ? 1 : 0));
+  let cut = inside.map((on, k) => (on && rule(color[k * 4], color[k * 4 + 1], color[k * 4 + 2]) ? 1 : 0));
+  for (let round = 0; round < grow; round++)
+    cut = cut.map((on, k) => (on || (inside[k] && around(k).some((n) => cut[n])) ? 1 : 0));
+  // drobne plamki przyjmują kolor otoczenia (cień w dziurze sera, przebłysk w szybie)
+  const seen = new Uint8Array(SIZE * SIZE);
+  for (let start = 0; start < SIZE * SIZE; start++) {
+    if (seen[start]) continue;
+    const value = cut[start];
+    const spot = [start];
+    seen[start] = 1;
+    for (const k of spot)
+      for (const n of around(k))
+        if (n >= 0 && n < SIZE * SIZE && !seen[n] && cut[n] === value) {
+          seen[n] = 1;
+          spot.push(n);
+        }
+    if (spot.length < (value ? 12 : fill)) for (const k of spot) cut[k] = 1 - value;
+  }
+  for (const [x, y, w, h] of rects) for (let yy = y; yy < y + h; yy++) cut.fill(1, yy * SIZE + x, yy * SIZE + x + w);
+  const soft = await sharp(Buffer.from(cut.map((on) => on * 255)), { raw: { width: SIZE, height: SIZE, channels: 1 } })
+    .blur(0.9)
+    .extractChannel(0)
+    .raw()
+    .toBuffer();
+  for (let k = 0; k < SIZE * SIZE; k++) black[k * 4 + 3] = Math.round((black[k * 4 + 3] * (255 - soft[k])) / 255);
+  return sharp(black, { raw: { width: SIZE, height: SIZE, channels: 4 } })
+    .png()
+    .toBuffer();
+}
+
 const unhex = (hex) => {
   const bits = [];
   for (const ch of hex) {
@@ -792,16 +874,30 @@ if (CARDS) {
       const id = `${replaces}-2`;
       save(`${id}.png`, pose.picture);
       save(`${id}-cien.png`, pose.shadow);
+      if (ICONS && SHADOW_DETAILS[replaces]) {
+        const [picture, shadow] = [`${id}.png`, `${id}-cien.png`].map((name) => resolve(PUBLIC, name));
+        writeFileSync(
+          shadow,
+          await detailedShadow(readFileSync(picture), readFileSync(shadow), SHADOW_DETAILS[replaces]),
+        );
+      }
       data.push("  {", `    id: "${id}",`, `    replaces: "${replaces}",`, `    mask: "${pose.mask}",`, "  },");
     }
   }
-  const out = process.env.OUT ?? resolve(ROOT, "src/lib/drawings/pictures.data.ts");
+  const out =
+    process.env.OUT ?? resolve(ROOT, "src/lib/drawings", ICONS ? "icon-pictures.data.ts" : "pictures.data.ts");
   mkdirSync(resolve(out, ".."), { recursive: true });
-  const head = [
-    "// Wygenerowane przez scripts/shadows-cutout.mjs (zmiana redraw-flat-pictures); nie edytować ręcznie.",
-    "// `replaces` to id płaskiego rysunku z katalogu „Cienie”, który ten obrazek zastępuje w trzech kartach.",
-    "export const CARD_DRAWING_DATA = [",
-  ];
+  const head = ICONS
+    ? [
+        "// Wygenerowane przez scripts/shadows-cutout.mjs (zmiana replace-simple-icons); nie edytować ręcznie.",
+        "// `replaces` to id prostej ikony, którą ten obrazek zastąpił.",
+        "export const ICON_DRAWING_DATA = [",
+      ]
+    : [
+        "// Wygenerowane przez scripts/shadows-cutout.mjs (zmiana redraw-flat-pictures); nie edytować ręcznie.",
+        "// `replaces` to id płaskiego rysunku z katalogu „Cienie”, który ten obrazek zastępuje w trzech kartach.",
+        "export const CARD_DRAWING_DATA = [",
+      ];
   writeFileSync(out, [...head, ...data, "] as const;", ""].join("\n"));
   console.log(`rysunków kart: ${data.length / 5}`);
   await browser.close();

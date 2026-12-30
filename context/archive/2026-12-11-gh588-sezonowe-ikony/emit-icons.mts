@@ -1,3 +1,7 @@
+// Makieta historyczna sprzed zmiany replace-simple-icons; uruchomi się na kodzie z commitu 7b1ba72f, nie jest
+// sprawdzana typami.
+// eslint-disable-next-line @typescript-eslint/ban-ts-comment
+// @ts-nocheck
 // One-off: writes the 16 approved icons of icons-traced.json into the icon catalog (appends to the category files,
 // creates icons/ubrania.ts). Run once from the repo root: node --experimental-strip-types context/changes/gh588-sezonowe-ikony/emit-icons.mts
 import fs from "node:fs";

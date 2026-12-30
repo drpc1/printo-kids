@@ -62,7 +62,7 @@ void describe("sizeOrderCardProblems", () => {
     assert.ok(codes(rows(first, { ...second, picture: first.picture }, ...rest)).includes("duplicate-picture"));
     assert.ok(codes(rows(first, { ...second, crayon: first.crayon }, ...rest)).includes("crayon-repeated"));
     assert.ok(
-      codes(rows({ ...first, picture: { kind: "icon", id: "nope" } }, second, ...rest)).includes("unknown-picture"),
+      codes(rows({ ...first, picture: { kind: "drawing", id: "nope" } }, second, ...rest)).includes("unknown-picture"),
     );
     assert.ok(codes(rows({ ...first, crayon: "gray" as never }, second, ...rest)).includes("unknown-crayon"));
     assert.ok(!codes(c).includes("unknown-crayon"));
@@ -107,30 +107,30 @@ void describe("sizeOrderCardProblems", () => {
     assert.ok(codes(unknown).includes("unknown-picture"));
   });
 
-  void test("a card of shapes only misses an icon, a card of icons only misses a shape", () => {
+  void test("a card of shapes only misses a drawing, a card of drawings only misses a shape", () => {
     const c = card("sredni");
     const shapeIds = ["circle", "square", "triangle", "heart"] as const;
     const shapes: SizeOrderCard = {
       ...c,
       rows: c.rows.map((row, i) => ({ ...row, picture: { kind: "shape", id: shapeIds[i] } })),
     };
-    assert.ok(codes(shapes).includes("missing-icon"));
-    const icons: SizeOrderCard = {
+    assert.ok(codes(shapes).includes("missing-drawing"));
+    const drawings: SizeOrderCard = {
       ...c,
-      rows: c.rows.map((row, i) => ({ ...row, picture: { kind: "icon", id: ICONS[i].id } })),
+      rows: c.rows.map((row, i) => ({ ...row, picture: { kind: "drawing", id: ICONS[i].drawing } })),
     };
-    assert.ok(codes(icons).includes("missing-shape"));
+    assert.ok(codes(drawings).includes("missing-shape"));
   });
 
-  void test("a row too wide for a visible step on paper is refused, most icons still fit", () => {
+  void test("a row too wide for a visible step on paper is refused, most everyday objects still fit", () => {
     const c = card("trudny");
     const variants = ICONS.map((icon): SizeOrderCard => ({
       ...c,
-      rows: [{ ...c.rows[0], picture: { kind: "icon", id: icon.id } }, ...c.rows.slice(1)],
+      rows: [{ ...c.rows[0], picture: { kind: "drawing", id: icon.drawing } }, ...c.rows.slice(1)],
     }));
     const refused = variants.filter((candidate) => codes(candidate).includes("step-too-small-mm"));
-    assert.ok(refused.length >= 1, "at least one icon is too wide for the hard level");
-    assert.ok(refused.length < variants.length / 2, "most icons still fit");
+    assert.ok(refused.length >= 1, "at least one is too wide for the hard level");
+    assert.ok(refused.length < variants.length / 2, "most still fit");
   });
 });
 
