@@ -39,7 +39,7 @@ import { layoutMoneySheet, layoutPile } from "../src/lib/money/layout.ts";
 import { DEFAULT_MONEY_LEVEL_ID, moneyLevelById } from "../src/lib/money/levels.ts";
 import { MONEY_SHEET } from "../src/lib/money/sheet.ts";
 import { generateOddOneOutCard } from "../src/lib/odd-one-out/generate.ts";
-import { ICON_BOX, iconById } from "../src/lib/odd-one-out/icons.ts";
+import { itemDrawing } from "../src/lib/odd-one-out/rules.ts";
 import { groupLayout, iconSize, layoutOddOneOutSheet, shapeDrawSize } from "../src/lib/odd-one-out/layout.ts";
 import { DEFAULT_ODD_ONE_OUT_LEVEL_ID, oddOneOutLevelById } from "../src/lib/odd-one-out/levels.ts";
 import { ODD_ONE_OUT_SHEET } from "../src/lib/odd-one-out/sheet.ts";
@@ -96,7 +96,7 @@ import {
   DEFAULT_COUNT_LEVEL_ID,
 } from "../src/lib/count/levels.ts";
 import { COUNT_SHEET } from "../src/lib/count/sheet.ts";
-import { iconBounds, layoutSizeOrderSheet } from "../src/lib/size-order/layout.ts";
+import { layoutSizeOrderSheet } from "../src/lib/size-order/layout.ts";
 import { DEFAULT_SIZE_ORDER_LEVEL_ID, sizeOrderLevelById } from "../src/lib/size-order/levels.ts";
 import { SIZE_ORDER_SHEET } from "../src/lib/size-order/sheet.ts";
 import { generateNumberMazeCard } from "../src/lib/number-maze/generate.ts";
@@ -154,39 +154,6 @@ function plainInstructionSvg(layout, pageWidth, top) {
 
 function label(anchor) {
   return `<text x="${num(anchor.x)}" y="${num(anchor.y)}" fill="#000" font-family="ui-sans-serif, system-ui, sans-serif" font-size="${SHEET_LABEL_SIZE}" text-anchor="${anchor.textAnchor}" dominant-baseline="middle">${anchor.text}</text>`;
-}
-
-// The figures of the vector icons, in literal black and white.
-const ODD_TONE = { ink: "#000", paper: "#fff" };
-
-function oddFigure(figure) {
-  const color = ODD_TONE[figure.tone];
-  switch (figure.kind) {
-    case "circle":
-      return `<circle cx="${figure.cx}" cy="${figure.cy}" r="${figure.r}" fill="${color}"/>`;
-    case "ellipse": {
-      const turn = figure.rotate === undefined ? "" : ` transform="rotate(${figure.rotate} ${figure.cx} ${figure.cy})"`;
-      return `<ellipse cx="${figure.cx}" cy="${figure.cy}" rx="${figure.rx}" ry="${figure.ry}" fill="${color}"${turn}/>`;
-    }
-    case "rect": {
-      const turn =
-        figure.rotate === undefined
-          ? ""
-          : ` transform="rotate(${figure.rotate} ${figure.x + figure.width / 2} ${figure.y + figure.height / 2})"`;
-      const round = figure.rx === undefined ? "" : ` rx="${figure.rx}"`;
-      return `<rect x="${figure.x}" y="${figure.y}" width="${figure.width}" height="${figure.height}"${round} fill="${color}"${turn}/>`;
-    }
-    case "polygon":
-      return `<polygon points="${figure.points.map((point) => point.join(",")).join(" ")}" fill="${color}"/>`;
-    case "path":
-      return figure.strokeWidth === undefined
-        ? `<path d="${figure.d}" fill="${color}" fill-rule="evenodd"/>`
-        : `<path d="${figure.d}" fill="none" stroke="${color}" stroke-width="${figure.strokeWidth}" stroke-linecap="round" stroke-linejoin="round"/>`;
-    case "line":
-      return `<line x1="${figure.x1}" y1="${figure.y1}" x2="${figure.x2}" y2="${figure.y2}" stroke="${color}" stroke-width="${figure.strokeWidth}" stroke-linecap="round"/>`;
-    default:
-      throw new Error(`Unknown icon figure ${figure.kind}`);
-  }
 }
 
 // Pictures of the "Cienie" catalog, shared by the size-order card (its drawing rows) and the shadows card: the picture
@@ -764,14 +731,10 @@ function buildThumbnails(language) {
     row.items.forEach((item, itemIndex) => {
       const { cx, cy } = rowLayout.slots[itemIndex];
       const scale = item.size === "small" ? oddLevel.smallRatio : 1;
-      if (item.icon !== null) {
-        const icon = iconById(item.icon);
+      const drawing = itemDrawing(item);
+      if (drawing !== undefined) {
         const size = iconSize(oddSheet.slot, scale);
-        oddLines.push(
-          `<g transform="translate(${num(cx - size / 2)} ${num(cy - size / 2)}) scale(${num(size / ICON_BOX)})">`,
-          ...icon.figures.map(oddFigure),
-          "</g>",
-        );
+        oddLines.push(shadowsPictureSvg(drawing, { x: cx - size / 2, y: cy - size / 2, size }, true));
         return;
       }
       const group = groupLayout(item.count, oddSheet.slot, scale);
@@ -1145,16 +1108,7 @@ function buildThumbnails(language) {
       );
     }
     rowLayout.slots.forEach((slot) => {
-      if (row.picture.kind === "icon") {
-        const icon = iconById(row.picture.id);
-        const bounds = iconBounds(icon);
-        const factor = slot.height / (bounds.y1 - bounds.y0);
-        sizeLines.push(
-          `<g transform="translate(${num(slot.cx - ((bounds.x0 + bounds.x1) / 2) * factor)} ${num(rowLayout.baseline - bounds.y1 * factor)}) scale(${num(factor)})">`,
-          ...icon.figures.map(oddFigure),
-          "</g>",
-        );
-      } else if (row.picture.kind === "drawing") {
+      if (row.picture.kind === "drawing") {
         // Without colors a drawing is its black shadow, as tall as the slot (its shadow's box), on the baseline.
         const bounds = drawingBounds(row.picture.id);
         if (bounds === null) {

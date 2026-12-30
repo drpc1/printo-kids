@@ -1,4 +1,3 @@
-import { ICONS } from "../odd-one-out/icons.ts";
 import { ODD_CRAYONS } from "../odd-one-out/rules.ts";
 import { drawingById, drawingFamilyId } from "./drawings.ts";
 import { SPEECH_BAND } from "../sheet/speech.ts";
@@ -61,7 +60,6 @@ export function sizeOrderCardProblems(card: SizeOrderCard, level: SizeOrderLevel
 
   const keys = card.rows.map((row) => pictureKey(row.picture));
   if (new Set(keys).size !== keys.length) problems.push("duplicate-picture");
-  if (!card.rows.some((row) => row.picture.kind === "icon")) problems.push("missing-icon");
   if (!card.rows.some((row) => row.picture.kind === "shape")) problems.push("missing-shape");
   if (!card.rows.some((row) => row.picture.kind === "drawing")) problems.push("missing-drawing");
   const families = card.rows.flatMap((row) =>
@@ -70,7 +68,6 @@ export function sizeOrderCardProblems(card: SizeOrderCard, level: SizeOrderLevel
   if (new Set(families).size !== families.length) problems.push("duplicate-family");
   const known = card.rows.every((row) => {
     const { kind, id } = row.picture;
-    if (kind === "icon") return ICONS.some((icon) => icon.id === id);
     if (kind === "drawing") return drawingById(id) !== undefined;
     return (SUDOKU_SHAPES as readonly string[]).includes(id);
   });
@@ -80,7 +77,7 @@ export function sizeOrderCardProblems(card: SizeOrderCard, level: SizeOrderLevel
   }
   if (card.rows.some((row) => !ODD_CRAYONS.includes(row.crayon))) problems.push("unknown-crayon");
 
-  // After layout the step must still be visible: a wide icon shrinks its row, and the gap shrinks with it. Measured
+  // After layout the step must still be visible: a wide drawing shrinks its row, and the gap shrinks with it. Measured
   // with the character band, the smaller of the two layouts, so it holds without a character too.
   if (known) {
     const geometry = sizeOrderGeometry(level, SPEECH_BAND.characterSize);

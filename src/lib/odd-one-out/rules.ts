@@ -27,7 +27,7 @@ export const MAX_COUNT = 6;
 export interface OddItem {
   /** Null for an icon. */
   shape: SudokuShapeId | null;
-  /** Id of the icon (`icons.ts`), null for a shape. */
+  /** Id of the icon (`icons.ts`), null for a shape. Shown by its drawing, like a picture. */
   icon: string | null;
   /**
    * Id of a picture of the shadows catalog (`pictures.ts`), only in a category row; null or missing for a shape or an
@@ -37,7 +37,7 @@ export interface OddItem {
   size: "big" | "small";
   /** Shapes in the group, 1 to 6. An icon is always 1. */
   count: number;
-  /** Null without colors, and always null for an icon or a picture (they take their own look: an icon its fixed crayons, a picture its own colors). */
+  /** Null without colors, and always null for an icon or a picture (a drawing has its own colors). */
   crayon: OddCrayon | null;
 }
 
@@ -97,6 +97,14 @@ export function rowKey(row: OddRow): string {
 /** A row without regard to the order of its pictures: the same pictures shuffled count as the same row. */
 export function rowContentKey(row: OddRow): string {
   return `${row.rule}:${row.items.map(itemKey).sort().join("|")}`;
+}
+
+/** The drawing that shows an icon or a picture; undefined for a shape, an unknown icon or a picture outside the rule. */
+export function itemDrawing(item: OddItem): string | undefined {
+  if (item.picture != null) {
+    return pictureCategoryOf(item.picture) === undefined ? undefined : item.picture;
+  }
+  return item.icon === null ? undefined : iconById(item.icon)?.drawing;
 }
 
 /** True when two of the pictures have shadows closer than the bar of the rule: black, they would read as one. */
@@ -194,11 +202,8 @@ export function oddOneOutRowProblems(row: OddRow, colors: boolean): readonly Odd
     if (pictures.length > 0 && icons.length > 0) {
       problems.add("mixed-sources");
     }
-    if (
-      pictures.length === items.length &&
-      pictures.every((item) => pictureCategoryOf(item.picture ?? "") !== undefined) &&
-      hasSimilarShadows(pictures.map((item) => item.picture ?? ""))
-    ) {
+    const drawings = items.map(itemDrawing).filter((id) => id !== undefined);
+    if (drawings.length === items.length && hasSimilarShadows(drawings)) {
       problems.add("similar-shadows");
     }
     if (shapes || !distinct || counts.length !== 2 || !counts.includes(1) || !counts.includes(items.length - 1)) {

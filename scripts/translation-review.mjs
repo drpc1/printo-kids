@@ -95,7 +95,7 @@ const EXCEPTIONS = [
   ["`src/lib/clock/engine.ts`", "Nazwy przypadków `knownBad` (dane testu żywotności) z nazwą trybu („Połącz”)."],
   ["`src/lib/clock/play.ts`", "Komunikat błędu programisty z id trybu („Połącz”)."],
   [
-    "`src/lib/odd-one-out/icons.ts`, `icons/*.ts`, `pictures.ts`",
+    "`src/lib/odd-one-out/icons.ts`, `pictures.ts`",
     `Wewnętrzne nazwy ikon i kategorii rysunków; widok nazywa obrazek numerem („${t(LANGUAGE, "play.pictureInRow", { row: 1, position: 1 })}”).`,
   ],
   ["`src/lib/pattern-lines/patterns.ts`", "Wewnętrzne nazwy wzorów szlaczków."],

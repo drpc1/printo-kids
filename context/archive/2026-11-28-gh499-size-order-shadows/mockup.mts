@@ -1,3 +1,7 @@
+// Makieta historyczna sprzed zmiany replace-simple-icons; uruchomi się na kodzie z commitu 7b1ba72f, nie jest
+// sprawdzana typami.
+// eslint-disable-next-line @typescript-eslint/ban-ts-comment
+// @ts-nocheck
 // Makieta GitHub 499: „Od najmniejszego” z rysunkami katalogu „Cienie” jako trzecim źródłem (obok ikon i kształtów).
 // Kopia makiety S-48; wyłączone kolory: czarna sylwetka (cień), włączone: oryginalne kolory rysunku.
 // Dawny opis: Makieta karty „Od najmniejszego” (S-48). Pisze pliki SVG A4 i mockups.html do tego folderu

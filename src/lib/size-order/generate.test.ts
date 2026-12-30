@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, test } from "node:test";
 import { isOrdered, pictureKey, sizeOrderCardKey, sizeOrderCardProblems } from "./card.ts";
+import { ICONS } from "../odd-one-out/icons.ts";
 import { drawingFamilyId } from "./drawings.ts";
 import { generateSizeOrderCard } from "./generate.ts";
 import { SIZE_ORDER_LEVELS } from "./levels.ts";
@@ -15,6 +16,7 @@ function mulberry32(seed: number): () => number {
   };
 }
 
+const EVERYDAY = new Set(ICONS.map((icon) => icon.drawing));
 const SEEDS = Array.from({ length: 300 }, (_, index) => index + 1);
 
 void describe("generateSizeOrderCard", () => {
@@ -35,12 +37,20 @@ void describe("generateSizeOrderCard", () => {
       }
     });
 
-    void test(`${level.id}: icons, shapes and drawings are mixed, no picture twice, no family twice, neighbouring rows in other crayons`, () => {
+    void test(`${level.id}: everyday objects, shapes and drawings are mixed, no picture twice, no family twice, neighbouring rows in other crayons`, () => {
       for (const seed of SEEDS) {
         const card = generateSizeOrderCard(mulberry32(seed), level);
         assert.ok(card);
-        const kinds = new Set(card.rows.map((row) => row.picture.kind));
-        assert.equal(kinds.size, 3, `seed ${seed}`);
+        const drawings = card.rows.filter((row) => row.picture.kind === "drawing");
+        assert.ok(
+          card.rows.some((row) => row.picture.kind === "shape"),
+          `seed ${seed}: no shape`,
+        );
+        assert.ok(drawings.length >= 2, `seed ${seed}: an everyday object and a drawing`);
+        assert.ok(
+          drawings.some((row) => EVERYDAY.has(row.picture.id)),
+          `seed ${seed}: no everyday object`,
+        );
         const families = card.rows.flatMap((row) =>
           row.picture.kind === "drawing" ? [drawingFamilyId(row.picture.id)] : [],
         );
@@ -59,6 +69,7 @@ void describe("generateSizeOrderCard", () => {
       assert.ok(card);
       for (const row of card.rows) if (row.picture.kind === "drawing") seen.add(row.picture.id);
     }
+    for (const id of EVERYDAY) assert.ok(seen.has(id), `${id} never shows`);
     assert.ok(seen.size >= 100, `${seen.size} different drawings in ${SEEDS.length} cards`);
   });
 

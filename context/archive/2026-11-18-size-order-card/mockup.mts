@@ -1,3 +1,7 @@
+// Makieta historyczna sprzed zmiany replace-simple-icons; uruchomi się na kodzie z commitu 7b1ba72f, nie jest
+// sprawdzana typami.
+// eslint-disable-next-line @typescript-eslint/ban-ts-comment
+// @ts-nocheck
 // Makieta karty „Od najmniejszego” (S-48) przed planem. Pisze pliki SVG A4 i mockups.html do tego folderu
 // z prawdziwych ikon karty „Który nie pasuje” (src/lib/odd-one-out/icons.ts) i kształtów sudoku (sudokuShapePath),
 // wymieszanych na karcie (decyzja użytkowniczki 2026-11-18).

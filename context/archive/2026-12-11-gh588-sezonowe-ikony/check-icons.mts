@@ -1,3 +1,7 @@
+// Makieta historyczna sprzed zmiany replace-simple-icons; uruchomi się na kodzie z commitu 7b1ba72f, nie jest
+// sprawdzana typami.
+// eslint-disable-next-line @typescript-eslint/ban-ts-comment
+// @ts-nocheck
 // Checks icons-traced.json: figure shape, path data, 100 box, allowed crayons, ids. Warns about parts that are too thin
 // for ~15 mm (share of the black silhouette lost by an opening of radius 1.5 units) and about data size.
 // Exits non-zero when a check (not a warning) fails. Not part of the product build.

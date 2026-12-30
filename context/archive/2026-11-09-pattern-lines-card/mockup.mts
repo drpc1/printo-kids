@@ -1,3 +1,7 @@
+// Makieta historyczna sprzed zmiany replace-simple-icons; uruchomi się na kodzie z commitu 7b1ba72f, nie jest
+// sprawdzana typami.
+// eslint-disable-next-line @typescript-eslint/ban-ts-comment
+// @ts-nocheck
 // Makieta karty „Szlaczki” (S-36), wersje 3–5: obrazki startu i celu (materiał do issue o kategoriach, nie S-36). Pisze pliki SVG A4 i mockups-v4.html
 // do tego folderu. Wzory to jawne krzywe (linia, fala, zygzak, łuki, schodki, pętle, łuk z kreską); każdy rząd ma
 // losowaną wysokość i długość okresu. Na każdym rzędzie stoi obrazek startu i obrazek celu (ikony karty „Który nie

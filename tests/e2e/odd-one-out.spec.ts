@@ -195,24 +195,20 @@ test("Generuj, Drukuj and the Profil corner do not cover each other and stay on 
   expect(boxes.drukuj.height).toBeGreaterThanOrEqual(44);
 });
 
-// Provenance: odd-one-out-kolorowe-ikony (GitHub 557). With Kolory on, an icon of a category row is never drawn in the
-// plain foreground ink (a black object); with Kolory off it is. The source of a category row is random, so the test
-// draws cards on the hardest level until one has an icon row.
-async function iconFills(sheet: Locator): Promise<string[][]> {
+// Provenance: odd-one-out-kolorowe-ikony (GitHub 557), replace-simple-icons. With Kolory on, an icon of a category row is
+// its colored drawing; with Kolory off it is the black copy. Both files have to load, or the row prints empty. The source
+// of a category row is random, so the test draws cards on the hardest level until one has an icon row.
+async function iconFiles(sheet: Locator): Promise<string[]> {
   return sheet
-    .locator("g[data-icon]")
-    .evaluateAll((groups) =>
-      groups.map((group) =>
-        Array.from(group.children).map((figure) => figure.getAttribute("fill") ?? figure.getAttribute("stroke") ?? ""),
-      ),
-    );
+    .locator("g[data-icon] image")
+    .evaluateAll((images) => images.map((image) => image.getAttribute("href") ?? ""));
 }
 
-async function drawUntilIcons(page: Page, sheet: Locator): Promise<string[][]> {
+async function drawUntilIcons(page: Page, sheet: Locator): Promise<string[]> {
   for (let attempt = 0; attempt < 40; attempt += 1) {
-    const icons = await iconFills(sheet);
-    if (icons.length > 0) {
-      return icons;
+    const files = await iconFiles(sheet);
+    if (files.length > 0) {
+      return files;
     }
     await page.getByRole("button", { name: "Generuj" }).click();
     await expect(sheet.locator("g[data-row]")).toHaveCount(6);
@@ -220,30 +216,21 @@ async function drawUntilIcons(page: Page, sheet: Locator): Promise<string[][]> {
   throw new Error("no category row of icons in 40 cards");
 }
 
-test("with Kolory on no icon is black, with Kolory off icons are black", async ({ page }) => {
+test("with Kolory on icons are colored drawings, with Kolory off their black copies", async ({ page }) => {
   const sheet = await generate(page);
   await chooseLevel(page, "trudny");
   const colors = page.getByRole("switch", { name: "Kolory" });
 
-  await colors.click();
-  await expect(colors).toBeChecked();
-  await expect(sheet.locator("g[data-row]")).toHaveCount(6);
-  for (const fills of await drawUntilIcons(page, sheet)) {
-    expect(fills, "colored icon").not.toContain("var(--foreground)");
-    expect(
-      fills.some((fill) => fill.startsWith("var(--symmetry-")),
-      "colored icon has a crayon",
-    ).toBe(true);
-  }
-
-  await colors.click();
-  await expect(colors).not.toBeChecked();
-  await expect(sheet.locator("g[data-row]")).toHaveCount(6);
-  for (const fills of await drawUntilIcons(page, sheet)) {
-    expect(
-      fills.some((fill) => fill.startsWith("var(--symmetry-")),
-      "plain icon has no crayon",
-    ).toBe(false);
-    expect(fills, "plain icon is black").toContain("var(--foreground)");
+  for (const on of [true, false]) {
+    await colors.click();
+    await expect(colors).toBeChecked({ checked: on });
+    await expect(sheet.locator("g[data-row]")).toHaveCount(6);
+    const files = await drawUntilIcons(page, sheet);
+    expect(files.length).toBeGreaterThanOrEqual(6);
+    for (const file of files) {
+      expect(file.endsWith("-cien.png"), file).toBe(!on);
+      const response = await page.request.get(file);
+      expect(response.headers()["content-type"], file).toBe("image/png");
+    }
   }
 });

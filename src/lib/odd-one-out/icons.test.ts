@@ -1,82 +1,10 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
-import path from "node:path";
 import { describe, test } from "node:test";
-import { fileURLToPath } from "node:url";
-import {
-  ICON_BOX,
-  ICON_CATEGORIES,
-  ICON_CATEGORY_NAMES,
-  ICON_CRAYONS,
-  ICONS,
-  iconById,
-  iconsOfCategory,
-  type IconFigure,
-} from "./icons.ts";
+import { cardDrawingById } from "../drawings/catalog.ts";
+import { ICON_DRAWING_DATA } from "../drawings/icon-pictures.data.ts";
+import { ICON_CATEGORIES, ICON_CATEGORY_NAMES, ICONS, iconById, iconsOfCategory } from "./icons.ts";
 import { ODD_ONE_OUT_LEVELS } from "./levels.ts";
-
-const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../..");
-
-/** The coordinates a figure certainly reaches (rotation included). Curves of a path are checked at their end points. */
-function reach(figure: IconFigure): { x: number; y: number }[] {
-  switch (figure.kind) {
-    case "circle":
-      return [
-        { x: figure.cx - figure.r, y: figure.cy - figure.r },
-        { x: figure.cx + figure.r, y: figure.cy + figure.r },
-      ];
-    case "ellipse": {
-      // A turned ellipse reaches at most its longer radius in every direction.
-      const rx = figure.rotate === undefined ? figure.rx : Math.max(figure.rx, figure.ry);
-      const ry = figure.rotate === undefined ? figure.ry : rx;
-      return [
-        { x: figure.cx - rx, y: figure.cy - ry },
-        { x: figure.cx + rx, y: figure.cy + ry },
-      ];
-    }
-    case "rect": {
-      if (figure.rotate === undefined) {
-        return [
-          { x: figure.x, y: figure.y },
-          { x: figure.x + figure.width, y: figure.y + figure.height },
-        ];
-      }
-      const cx = figure.x + figure.width / 2;
-      const cy = figure.y + figure.height / 2;
-      const radius = Math.hypot(figure.width, figure.height) / 2;
-      return [
-        { x: cx - radius, y: cy - radius },
-        { x: cx + radius, y: cy + radius },
-      ];
-    }
-    case "polygon":
-      return figure.points.map(([x, y]) => ({ x, y }));
-    case "line":
-      return [
-        { x: figure.x1, y: figure.y1 },
-        { x: figure.x2, y: figure.y2 },
-      ];
-    case "path": {
-      const points: { x: number; y: number }[] = [];
-      // A command letter may be followed by several argument groups (an implicit repetition: "L 1 2 3 4" is two lines,
-      // "C a b c d e f g h i j k l" two curves), so every group is checked, not only the last one of the command.
-      const ARITY: Record<string, number> = { M: 2, L: 2, Q: 4, C: 6, A: 7 };
-      for (const match of figure.d.matchAll(/([MLQCAZ])([^MLQCAZ]*)/g)) {
-        if (match[1] === "Z") {
-          continue;
-        }
-        const numbers = (match[2].match(/-?\d+(?:\.\d+)?/g) ?? []).map(Number);
-        const arity = ARITY[match[1]];
-        assert.ok(numbers.length > 0 && numbers.length % arity === 0, `${match[1]} takes groups of ${arity} numbers`);
-        // Every group ends in its last pair: M and L have one pair, Q two, C three, A radii, flags and one pair.
-        for (let end = arity; end <= numbers.length; end += arity) {
-          points.push({ x: numbers[end - 2], y: numbers[end - 1] });
-        }
-      }
-      return points;
-    }
-  }
-}
+import { MIN_PICTURE_SHADOW_DIFFERENCE, pictureShadowDifference } from "./pictures.ts";
 
 void describe("ICONS", () => {
   void test("six categories with 12, 9, 10, 10, 11 and 8 icons, 60 in all", () => {
@@ -136,75 +64,28 @@ void describe("ICONS", () => {
     assert.equal(iconById("nie ma"), undefined);
   });
 
-  void test("every icon has a silhouette and every figure stays inside the 100 × 100 box", () => {
+  void test("every icon has a drawing of its own, an image in color and in black", () => {
+    assert.equal(new Set(ICONS.map((icon) => icon.drawing)).size, ICONS.length);
     for (const icon of ICONS) {
-      assert.ok(
-        icon.figures.some((figure) => figure.tone === "ink"),
-        icon.id,
-      );
-      for (const figure of icon.figures) {
-        const points = reach(figure);
-        assert.ok(points.length > 0, `${icon.id} ${figure.kind}`);
-        for (const { x, y } of points) {
-          assert.ok(
-            Number.isFinite(x) && Number.isFinite(y) && x >= 0 && y >= 0 && x <= ICON_BOX && y <= ICON_BOX,
-            `${icon.id} ${figure.kind} reaches ${x},${y}`,
-          );
-        }
+      assert.ok(cardDrawingById(icon.drawing)?.raster, icon.id);
+    }
+  });
+
+  void test("the twenty drawings made for the icons stand for the icon they were made for", () => {
+    assert.equal(ICON_DRAWING_DATA.length, 20);
+    for (const { id, replaces } of ICON_DRAWING_DATA) {
+      assert.equal(iconById(replaces)?.drawing, id);
+    }
+  });
+
+  void test("no two icons read as one in black, so any of them can share a row", () => {
+    ICONS.forEach((left, index) => {
+      for (const right of ICONS.slice(index + 1)) {
+        assert.ok(
+          pictureShadowDifference(left.drawing, right.drawing) >= MIN_PICTURE_SHADOW_DIFFERENCE,
+          `${left.id} and ${right.id}`,
+        );
       }
-    }
-  });
-
-  void test("every icon has a crayon on its ink figures, taken from the allowed list", () => {
-    for (const icon of ICONS) {
-      const ink = icon.figures.filter((figure) => figure.tone === "ink");
-      assert.ok(
-        ink.some((figure) => figure.crayon !== undefined),
-        icon.id,
-      );
-      for (const figure of ink) {
-        assert.ok(figure.crayon !== undefined && ICON_CRAYONS.includes(figure.crayon), icon.id + " " + figure.kind);
-      }
-    }
-  });
-
-  void test("polygons have three points or more and strokes have a width", () => {
-    for (const icon of ICONS) {
-      for (const figure of icon.figures) {
-        if (figure.kind === "polygon") {
-          assert.ok(figure.points.length >= 3, icon.id);
-        }
-        if (figure.kind === "path" && figure.strokeWidth !== undefined) {
-          assert.ok(figure.strokeWidth > 0, icon.id);
-        }
-        if (figure.kind === "line") {
-          assert.ok(figure.strokeWidth > 0, icon.id);
-        }
-      }
-    }
-  });
-
-  void test("the data holds no SVG text", () => {
-    assert.ok(!JSON.stringify(ICONS).includes("<"));
-  });
-
-  void test("a traced icon has a path with holes, and every renderer draws a filled path even-odd", () => {
-    // A hole of a traced icon is a second sub-path inside the outline; it stays a hole only with fill-rule evenodd.
-    const withHoles = ICONS.filter((icon) =>
-      icon.figures.some((figure) => figure.kind === "path" && (figure.d.match(/M/g) ?? []).length > 1),
-    );
-    assert.ok(withHoles.length > 0);
-    for (const file of ["src/components/OddOneOutPicture.tsx", "src/components/SizeOrderRowPicture.tsx"]) {
-      const filled = readFileSync(path.join(repoRoot, file), "utf8")
-        .split("\n")
-        .filter((row) => row.includes("<path d={figure.d} fill={color}"));
-      assert.equal(filled.length, 1, file);
-      assert.ok(filled[0].includes(`fillRule="evenodd"`), file);
-    }
-    const thumbnails = readFileSync(path.join(repoRoot, "scripts/build-thumbnails.mjs"), "utf8")
-      .split("\n")
-      .filter((row) => row.includes('<path d="${figure.d}" fill="${color}"'));
-    assert.equal(thumbnails.length, 1);
-    assert.ok(thumbnails[0].includes(`fill-rule="evenodd"`));
+    });
   });
 });

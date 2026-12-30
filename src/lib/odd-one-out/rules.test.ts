@@ -6,6 +6,7 @@ import type { SudokuShapeId } from "../sudoku/shapes.ts";
 import { oddOneOutLevelById } from "./levels.ts";
 import {
   ODD_CRAYONS,
+  itemDrawing,
   oddOneOutCardProblems,
   oddOneOutRowProblems,
   type OddCrayon,
@@ -151,6 +152,13 @@ void describe("oddOneOutRowProblems: bad rows", () => {
     const problems = oddOneOutRowProblems(row("category", 3, ...items), false);
     assert.ok(problems.includes("category-row"));
     assert.ok(problems.includes("ambiguous-row"));
+  });
+
+  void test("the drawing of an item: an icon's own, a picture itself, none for a shape or an unknown id", () => {
+    assert.equal(itemDrawing(icon("ser")), "ser-2");
+    assert.equal(itemDrawing({ ...icon("ser"), icon: null, picture: "auta-1" }), "auta-1");
+    assert.equal(itemDrawing(shape("circle")), undefined);
+    assert.equal(itemDrawing(icon("nie ma")), undefined);
   });
 
   void test("a category row that repeats an icon", () => {
