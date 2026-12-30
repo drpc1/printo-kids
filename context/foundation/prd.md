@@ -82,6 +82,8 @@ Dodane 2026-11-29 (M-8; framing `context/changes/interactive-cards-sudoku/frame.
 - Rodzic może wybrać poziom karty „Cienie” (Poziom 1–4: od zupełnie różnych rzeczy przez warianty jednej rzeczy różniące się szczegółem po jedną rzecz w różnych pozach); profil sam pamięta poziom (2026-11-20, S-47; Poziom 4 z pozami 2026-11-22, GitHub 452).
 - Rodzic może wygenerować kartę „Policz”, na której dziecko liczy obrazki i pokazuje wynik kropkami, zakreśloną albo wpisaną liczbą, zobaczyć jej podgląd i wydrukować ją jako jedną stronę A4, także z telefonu.
 - Rodzic może wybrać poziom karty „Policz” (Poziom 1–4: do 5, do 10, do 10 z wymieszanymi rodzajami, do 20 z wymieszanymi rodzajami), na Poziomach 1–2 sposób odpowiedzi, i włączyć kolory; profil sam pamięta pasek.
+- Rodzic może wygenerować kartę „Sklepik”, na której dziecko łączy kreską cenę każdego towaru z kupką pieniędzy, która jest dokładnie tyle warta, zobaczyć jej podgląd i wydrukować ją jako jedną stronę A4, także z telefonu.
+- Rodzic może wybrać poziom karty „Sklepik” (Poziom 1–4: ceny do 5 bez dodawania, do 10, do 20 i do 50) i walutę oraz włączyć kolory; profil sam pamięta pasek.
 - Rodzic może dać dziecku sudoku do rozwiązania na ekranie telefonu, tabletu albo komputera, bez drukowania: dziecko wstawia kształty albo cyfry stuknięciem, bez rysowania, sprawdza planszę przyciskiem ✓, a za dobre rozwiązanie chwali je postać (2026-11-29, M-8).
 - Rodzic może dać dziecku na ekranie także karty „Kto ma więcej”, „Który nie pasuje”, „Od najmniejszego”, Sekwencje i „Cienie”: dziecko odpowiada stuknięciem (znak, obrazek, symbol z palety, połączenie kropek) albo przeciągnięciem obrazków w rzędzie („Od najmniejszego”), sprawdza kartę przyciskiem ✓, a za dobre rozwiązanie chwali je postać (2026-12-02, M-8; US-44–US-48).
 - Rodzic widzi w katalogu, które karty dziecko rozwiąże na ekranie, po tagu „Interaktywna” na miniaturze i może zawęzić katalog przełącznikiem „Interaktywne karty”, razem z wybraną umiejętnością (2026-12-02, M-8; przełącznik zamiast chipa 2026-12-05).
@@ -1017,6 +1019,40 @@ Dodane 2026-11-29 (M-8; framing `context/changes/interactive-cards-sudoku/frame.
 - Na komputerze działa też klawiatura: cyfry i Backspace jak klawiatura cyfr, Enter jak „dalej”, a gdy wszystko jest wpisane, sprawdza; strzałki w lewo i w prawo przechodzą między rzędami albo rodzajami.
 - Karta ma tag „Interaktywna”, a jej wiersz na stronie „Jak to działa” wspomina o ekranie.
 
+### US-57: Rodzic generuje kartę „Sklepik” do druku
+
+> M-9, S-82. Kształt karty jest na makiecie (`context/changes/shop-card/`); wartości w Business Logic są startowe i zostają potwierdzone na wydruku (Open Questions 34).
+
+- **Given** rodzic otworzył z katalogu stronę „Sklepik”
+- **When** uruchomi generowanie
+- **Then** otrzymuje gotową do wydruku kartę A4: po lewej towary z metkami, po prawej kupki pieniędzy w innej kolejności; dziecko łączy kreską cenę z kupką, która jest dokładnie tyle warta
+
+#### Acceptance Criteria
+
+- Kartka ma jedno polecenie („Ile zapłacisz? Połącz cenę z potrzebnymi pieniędzmi.”), przy którym stoi wybrana postać (US-21), a pod nim tyle samo towarów i kupek. Nie ma kupki bez pary.
+- Odpowiedź jest jedna: ceny na karcie się nie powtarzają, a każda kupka jest warta dokładnie tyle, ile jedna z cen. Aplikacja zna pary i potrafi je sprawdzić; karta, która łamie reguły, nie jest pokazana.
+- Żadna kupka nie stoi w rzędzie swojego towaru.
+- Cena pasuje do towaru: każdy towar ma przedział cen osobno w każdej walucie. Towary na karcie są różne; pojazdy, dinozaury i roboty to zabawki.
+- Towary nie mają na kartce nazw. Karta nie ma kategorii, działów sklepu ani „Pokaż rozwiązanie”: rodzic sprawdza wynik, licząc pieniądze.
+- Każde Generuj daje nową kartę: inne towary, ceny, kupki albo inną kolejność niż poprzednia karta.
+- Karta zajmuje większą część strony A4, nie przekracza marginesu 10 mm i drukuje się jako jedna strona. Domyślnie druk jest czarny; po włączeniu kolorów (US-58) towary i pieniądze drukują się w kolorach. Postać przy poleceniu drukuje się zawsze w kolorze (US-21).
+- Te same warunki na telefonie co w US-04: Generuj i Drukuj nie nachodzą na siebie, karta mieści się na A4 w szerokości i w długości, podgląd zostaje. Przeglądarki jak w US-04, w tym Brave.
+
+### US-58: Rodzic wybiera poziom i walutę karty „Sklepik” i włącza kolory
+
+- **Given** rodzic jest na stronie „Sklepik”
+- **When** wybierze poziom (Poziom 1–4) albo walutę, albo włączy kolory
+- **Then** karta ma ceny i kupki zgodne z poziomem i walutą, a towary i pieniądze mają kolory po włączeniu kolorów
+
+#### Acceptance Criteria
+
+- Poziom 1 jest dla dziecka, które zna cyfry, ale jeszcze nie dodaje: kupka to same jedynki albo jedna sztuka warta 2 lub 5, a towary to drobiazgi. Od Poziomu 2 dziecko dodaje kilka sztuk.
+- Poziomy to numery bez wieku pod opisem: Poziom 1 „ceny do 5, jeszcze bez dodawania”, Poziom 2 „ceny do 10”, Poziom 3 „ceny do 20”, Poziom 4 „ceny do 50”. Domyślny jest Poziom 1.
+- Waluta to osobny wybór na pasku: złote, euro, dolary albo funty, z tą samą walutą domyślną języka strony co w „Kto ma więcej”. Wybór na jednej karcie nie zmienia drugiej. Grosze, centy, pensy i reszta nie występują.
+- Zmiana poziomu albo waluty przy pokazanej karcie od razu układa nową kartę (US-22).
+- Kolory to osobny przełącznik na pasku, niezależny od poziomu, domyślnie wyłączony. Wyłączone: towary to czarne cienie rysunków, a pieniądze czarny kontur. Włączone: kolorowe rysunki i kolorowe pieniądze. Przełącznik zostawia tę samą kartę.
+- Profil i ostatnie parametry pamiętają poziom, walutę i kolory (US-08).
+
 ## Functional Requirements
 
 ### Generator i druk
@@ -1177,6 +1213,13 @@ Dodane 2026-11-29 (M-8; framing `context/changes/interactive-cards-sudoku/frame.
 - FR-068: Rodzic może wybrać poziom karty „Policz” (Poziom 1–4: do 5, do 10, do 10 i do 20 z wymieszanymi rodzajami), na Poziomach 1–2 „Odpowiedź” (narysuj kropki, zakreśl liczbę, wpisz liczbę), i włączyć kolory; „Odpowiedź” i kolory nie zmieniają obrazków do policzenia. Priority: must-have
   > Socrates: Counter-argument considered: sposób odpowiedzi mógłby wynikać z poziomu, bez drugiej kontrolki. Resolution: revised; dziecko, które liczy do 10, może nie znać cyfr albo znać je i jeszcze nie pisać, więc „Odpowiedź” jest osobnym wyborem.
 
+### Sklepik
+
+- FR-070: Rodzic może wygenerować kartę „Sklepik”, na której dziecko łączy kreską cenę każdego towaru z kupką pieniędzy, która jest dokładnie tyle warta, z jedną sprawdzalną odpowiedzią i ceną pasującą do towaru, zobaczyć jej podgląd i wydrukować ją jako jedną stronę A4, także na telefonie. Priority: must-have
+  > Socrates: Counter-argument considered: jedna kupka bez pary nie pozwoliłaby zgadnąć ostatniej pary. Resolution: kept bez niej; ćwiczy się samo łączenie, jak w „Cieniach” i „Zegarze”, a niepołączona kupka wygląda na błąd karty.
+- FR-071: Rodzic może wybrać poziom karty „Sklepik” (Poziom 1–4: ceny do 5 bez dodawania, do 10, do 20 i do 50) i walutę (złote, euro, dolary, funty) oraz włączyć kolory; kolory nie zmieniają karty. Priority: must-have
+  > Socrates: Counter-argument considered: karta mogłaby zaczynać od dodawania monet, jak „Kto ma więcej”. Resolution: revised; dziecko, które zna cyfry, ale jeszcze nie dodaje, nie miałoby wtedy żadnej karty o pieniądzach.
+
 ### Karty na ekranie
 
 - FR-053: Rodzic może dać dziecku kartę sudoku do rozwiązania na ekranie telefonu, tabletu albo komputera, bez drukowania: dziecko wstawia symbole stuknięciem (symbol, potem pola, albo pole, potem symbol), wykorzystane symbole zamieniają się w puste pola, sprawdza planszę przyciskiem ✓ przy pełnej planszy, a po dobrym rozwiązaniu chwali je postać; gra niczego nie zapisuje. Priority: must-have
@@ -1230,6 +1273,7 @@ Dodane 2026-11-29 (M-8; framing `context/changes/interactive-cards-sudoku/frame.
 - „Labirynt liczbowy” (2026-11-20, S-49) spełnia te same granice co labirynt: generowanie do 5 sekund (także Poziom 4 z drogą przez 50 kratek na 8×9), jedna strona A4, margines co najmniej 10 mm, czarny druk bez drogi na kartce, te same przeglądarki na komputerze i na telefonie, w tym Brave.
 - „Cienie” (2026-11-20, S-47) spełniają te same granice co labirynt: generowanie do 5 sekund, jedna strona A4, margines co najmniej 10 mm, obrazki w kolorze i czarne cienie, bez kresek odpowiedzi na kartce, te same przeglądarki na komputerze i na telefonie, w tym Brave. Obrazki tej karty drukują się w kolorze bez przełącznika, jak postać.
 - Karta „Policz” spełnia te same granice co labirynt: generowanie do 5 sekund (także Poziom 4 z rozłożeniem wszystkich obrazków bez stykania), jedna strona A4, margines co najmniej 10 mm, czarny druk bez odpowiedzi na kartce (z włączonymi kolorami obrazki w kolorach), te same przeglądarki na komputerze i na telefonie, w tym Brave.
+- Karta „Sklepik” spełnia te same granice co labirynt: generowanie do 5 sekund w każdej walucie, jedna strona A4, margines co najmniej 10 mm, czarny druk bez odpowiedzi na kartce (z włączonymi kolorami towary i pieniądze w kolorach), te same przeglądarki na komputerze i na telefonie, w tym Brave.
 - Postać przy poleceniu (US-21) jest jedynym elementem, który drukuje się w kolorze niezależnie od przełącznika kolorów karty.
 - Lokalne profile dzieci, zapamiętane w nich ustawienia kart i ostatnie parametry pozostają dostępne między wizytami do czasu usunięcia ich przez rodzica albo wyczyszczenia danych przeglądarki.
 - Dane profili dzieci, zapamiętane w nich ustawienia kart, ostatnie parametry i zapamiętany język nie opuszczają urządzenia; aplikacja nie przekazuje ich nikomu. Wyjątkiem jest zdanie głośnika w widoku gry, które może zdradzić poziom i tryb karty, i słowo pory dnia w „Zegarze” (punkt niżej). Licznik odsłon to osobna sprawa: na produkcji (nie na stagingu) strony ładują zewnętrzny skrypt Cloudflare Web Analytics, a przeglądarka wysyła mu dane odsłony, m.in. adres strony i adres IP; skrypt nie dostaje od aplikacji profili ani ustawień (`src/lib/analytics.ts`, GitHub 271). Formularz opinii ze stopki (US-22) jest zewnętrzny i anonimowy; rodzic wypełnia go sam, a aplikacja nic do niego nie przekazuje.
@@ -1700,17 +1744,38 @@ Kolory (US-55): osobne ustawienie rodzica, niezależne od poziomu, domyślnie wy
 
 Reguły, które generator sprawdza: liczby są w zakresie poziomu i nie powtarzają się na karcie; w polu jest dokładnie tyle obrazków każdego rodzaju, ile wynosi odpowiedź; obrazki jednego rodzaju są identyczne, a rodzaje się nie powtarzają (na Poziomach 3–4 są też z różnych kategorii); dwa obrazki nie są bliżej niż najmniejszy odstęp poziomu; przy zakreślaniu dokładnie jedna z trzech liczb jest dobra; wszystko mieści się w swoich polach i na A4 z marginesem 10 mm. Karta, która łamie którąś z tych reguł, nie jest pokazana. Karta nie ma „Pokaż rozwiązanie” ani kategorii. Każde Generuj daje inne obrazki, inne liczby albo inne rozłożenie niż poprzednia karta. Wartości są startowe i zostają potwierdzone na wydruku (Open Questions 33). Wynikiem jest karta A4: zadanie zajmuje większą część strony i zachowuje margines co najmniej 10 mm.
 
+### Karta „Sklepik”
+
+Aplikacja zawsze tworzy kartę, w której każda cena ma dokładnie jedną kupkę tej wartości. Kartka to pionowy prostokąt A4 z poleceniem „Ile zapłacisz? Połącz cenę z potrzebnymi pieniędzmi.” i rzędami pod nim. W rzędzie po lewej stoi towar z metką, na której jest cena zapisana tak jak w języku strony („5 zł”, „5 $”, a po angielsku „$5”), a po prawej kupka pieniędzy w ramce. Kropki po wewnętrznych stronach zostawiają środek kartki wolny na kreskę.
+
+Towar to rzecz z jawnej listy rzeczy, które da się kupić, z rysunkiem z katalogu rysunków (`src/lib/drawings/`) albo narysowanym tylko dla tej karty. Każdy towar ma przedział cen w pełnych jednostkach, osobno w złotych, euro, dolarach i funtach. Ceny są przybliżone i mają nie dziwić rodzica. Kupka, monety i banknoty są takie jak w karcie „Kto ma więcej”, tylko większe; dolar nie ma nominału 2 ani monet.
+
+| Poziom | Dziecko               | Par | Ceny  | Kupka                                        | Pieniądze większe |
+| ------ | --------------------- | --- | ----- | -------------------------------------------- | ----------------- |
+| 1      | zna cyfry, nie dodaje | 4   | 1–5   | same jedynki albo jedna sztuka warta 2 lub 5 | 1,5 raza          |
+| 2      | dodaje do 10          | 4   | 2–10  | 2–5 sztuk z nominałów 1, 2, 5                | 1,5 raza          |
+| 3      | dodaje do 20          | 5   | 8–20  | 2–6 sztuk z nominałów 1, 2, 5, 10            | 1,2 raza          |
+| 4      | dodaje do 50          | 5   | 15–50 | 2–6 sztuk z nominałów 1, 2, 5, 10, 20        | 1,2 raza          |
+
+Wartości są startowe. Na Poziomie 1 co najmniej jedna kupka to jedna sztuka warta więcej niż 1, żeby dziecko zobaczyło, że jedna moneta może być warta 5, a co najmniej dwie to kilka jedynek. Towary Poziomu 1 to drobiazgi: owoce, warzywa, pieczywo, słodycze, lody, drobne przybory szkolne i drobne zabawki.
+
+Towary na karcie są wymieszane: najwyżej jeden z rodziny rysunków i najwyżej jeden tego samego rodzaju (kapelusz albo lody bywają w kilku rodzinach). Cienie każdych dwóch towarów na karcie różnią się co najmniej o ten sam próg co w karcie „Który nie pasuje”.
+
+Kolory (US-58): osobne ustawienie rodzica, niezależne od poziomu, domyślnie wyłączone (towary jako czarne cienie, pieniądze czarnym konturem). Włączone: kolorowe rysunki towarów i kolorowe pieniądze; metki, ramki i ceny zostają czarne. Przełącznik nie układa nowej karty.
+
+Reguły, które generator sprawdza: liczba par, ceny, nominały i liczba sztuk są zgodne z poziomem i walutą; kupka jest warta tyle, ile jej cena, a ceny się nie powtarzają; cena mieści się w przedziale towaru, a na Poziomie 1 towar jest drobiazgiem; towary są z różnych rodzin i różnych rodzajów, a ich cienie się różnią; Poziom 1 ma pojedynczą sztukę i kupki jedynek, bez dodawania; żadna kupka nie stoi w rzędzie swojego towaru; kupka mieści się w ramce, a wszystko na A4 z marginesem 10 mm. Karta, która łamie którąś z tych reguł, nie jest pokazana. W dolarach nie ma cen 39 i 49, bo wymagałyby więcej niż sześciu banknotów. Każde Generuj daje inną kartę niż poprzednia.
+
 ### Umiejętności kart
 
 Dodane 2026-11-22 (S-43, GitHub 374). Każdy rodzaj karty ma jedną albo dwie umiejętności („Co dziś ćwiczymy?”); pokazują je miniatury katalogu i chipy nad nim. Zasada: umiejętność pasuje, gdy rodzic się nie zdziwi (stąd Zegar i „Od najmniejszego” poza „Liczbami”). Nazwa pojęcia to „umiejętność”, nie „kategoria” (to kategoria obiektów), „tag” ani „filtr”. W kodzie: `CARD_SKILLS`, `CardKind.skills`. Chipy są w kolejności alfabetycznej po „Wszystkie”; nowa umiejętność wpada w swoje miejsce alfabetu.
 
-| Umiejętność      | Karty                                                                 |
-| ---------------- | --------------------------------------------------------------------- |
-| Czas i pieniądze | Kto ma więcej, Zegar                                                  |
-| Liczby           | Krzyżówka matematyczna, Kto ma więcej, Labirynt liczbowy, Policz      |
-| Logika           | Kodowanie, Który nie pasuje, Labirynt, Nonogram, Sekwencje, Sudoku    |
-| Rysowanie        | Dyktando graficzne, Labirynt, Skopiuj obrazek, Symetria, Szlaczki     |
-| Spostrzegawczość | Cienie, Który nie pasuje, Od najmniejszego, Skopiuj obrazek, Symetria |
+| Umiejętność      | Karty                                                                     |
+| ---------------- | ------------------------------------------------------------------------- |
+| Czas i pieniądze | Kto ma więcej, Sklepik, Zegar                                             |
+| Liczby           | Krzyżówka matematyczna, Kto ma więcej, Labirynt liczbowy, Policz, Sklepik |
+| Logika           | Kodowanie, Który nie pasuje, Labirynt, Nonogram, Sekwencje, Sudoku        |
+| Rysowanie        | Dyktando graficzne, Labirynt, Skopiuj obrazek, Symetria, Szlaczki         |
+| Spostrzegawczość | Cienie, Który nie pasuje, Od najmniejszego, Skopiuj obrazek, Symetria     |
 
 Filtr: jeden wybór, „Wszystkie” domyślne, bez zapamiętywania w profilu, w ostatnich parametrach i w adresie.
 
@@ -1718,7 +1783,7 @@ Tag „Interaktywna” (2026-12-02, M-8): to znacznik wersji na ekranie, nie umi
 
 ### Poziomy
 
-Ustalone 2026-10-26: żadna karta nie nazywa poziomów wiekiem. Karty z trzema poziomami mają łatwy / średni / trudny (nonogram, dyktando graficzne; sudoku ma dodatkowo osobny wybór rozmiaru). Karty z większą liczbą poziomów mają własną skalę „Poziom 1…N”, od najłatwiejszego: labirynt 1–6, symetria 1–4, sekwencje 1–4, szlaczki 1–4, krzyżówka matematyczna 1–7 (od M-6, 2026-11-13, S-40; bez wieku pod opisem), zegar 1–5 (od 2026-11-15; bez wieku pod opisem), kodowanie 1–4 (od M-7, 2026-11-17, S-42; bez wieku pod opisem). Od M-5 łatwy / średni / trudny mają też „Kto ma więcej”, „Który nie pasuje” i „Skopiuj obrazek”; żadna z czterech nowych kart nie ma wieku pod opisem. Od M-7 łatwy / średni / trudny ma też „Od najmniejszego” (2026-11-18, S-48), bez wieku pod opisem. Tak samo „Cienie” (2026-11-20, S-47), bez wieku pod opisem; od 2026-11-22 (GitHub 452) „Cienie” mają Poziom 1–4, bo doszedł czwarty poziom z pozami. „Labirynt liczbowy” ma Poziom 1–6 (od M-7, 2026-11-20, S-49), bez wieku pod opisem; jego numery nie są porównywalne z poziomami labiryntu. „Policz” ma Poziom 1–4, bez wieku pod opisem. Numery i nazwy nie są porównywalne między kartami.
+Ustalone 2026-10-26: żadna karta nie nazywa poziomów wiekiem. Karty z trzema poziomami mają łatwy / średni / trudny (nonogram, dyktando graficzne; sudoku ma dodatkowo osobny wybór rozmiaru). Karty z większą liczbą poziomów mają własną skalę „Poziom 1…N”, od najłatwiejszego: labirynt 1–6, symetria 1–4, sekwencje 1–4, szlaczki 1–4, krzyżówka matematyczna 1–7 (od M-6, 2026-11-13, S-40; bez wieku pod opisem), zegar 1–5 (od 2026-11-15; bez wieku pod opisem), kodowanie 1–4 (od M-7, 2026-11-17, S-42; bez wieku pod opisem). Od M-5 łatwy / średni / trudny mają też „Kto ma więcej”, „Który nie pasuje” i „Skopiuj obrazek”; żadna z czterech nowych kart nie ma wieku pod opisem. Od M-7 łatwy / średni / trudny ma też „Od najmniejszego” (2026-11-18, S-48), bez wieku pod opisem. Tak samo „Cienie” (2026-11-20, S-47), bez wieku pod opisem; od 2026-11-22 (GitHub 452) „Cienie” mają Poziom 1–4, bo doszedł czwarty poziom z pozami. „Labirynt liczbowy” ma Poziom 1–6 (od M-7, 2026-11-20, S-49), bez wieku pod opisem; jego numery nie są porównywalne z poziomami labiryntu. „Policz” i „Sklepik” mają Poziom 1–4, bez wieku pod opisem. Numery i nazwy nie są porównywalne między kartami.
 
 Każdy wiersz listy poziomów ma nazwę, pół zdania o tym, co zmienia poziom, i, przy labiryncie, symetrii, sekwencjach i dyktandzie, typowy wiek pod opisem; wiersz ma trzy linie, np. „Poziom 1” / „duża kratka, podpowiedź przy osi” / „zwykle ok. 4 lata”. Sudoku i nonogram nie mają wieku. Zapisane identyfikatory poziomów mogą zostać w danych; zmienia się etykieta, więc zapisane profile i ostatnie parametry wczytują się bez migracji.
 
@@ -1745,6 +1810,7 @@ Profil dziecka zawiera imię, ulubioną postać i ustawienia każdego rodzaju ka
 | Labirynt liczbowy      | poziom                                      |
 | Cienie                 | poziom                                      |
 | Policz                 | poziom, „Odpowiedź”, kolory                 |
+| Sklepik                | poziom, waluta, kolory                      |
 
 Zasady:
 
@@ -1757,6 +1823,7 @@ Zasady:
 - Podsumowanie zegara w oknie profilu to poziom i tryb, a przy włączonym 24 h także „24 h”, np. „Zegar: Poziom 2 · Odczytaj” albo „Zegar: Poziom 4 · Połącz · 24 h”. Tryb stoi zawsze, także domyślny, bo zmienia całe zadanie; plakietka w katalogu to sam poziom („poz. 4”) (decyzja 2026-11-16, S-41).
 - Podsumowanie kodowania w oknie profilu to poziom i tryb, np. „Kodowanie: Poziom 2 · Zapisz”, jak w zegarze; plakietka w katalogu to sam poziom („poz. 2”) (decyzja 2026-11-17, S-42; kształt okna profilu przy 16 kartach przebudowuje S-52).
 - Podsumowanie karty „Policz” w oknie profilu to poziom i „Odpowiedź”, np. „Policz: Poziom 1 · Narysuj kropki”, a na Poziomach 3–4, gdzie wyboru nie ma, sam poziom; plakietka w katalogu to sam poziom („poz. 1”).
+- Podsumowanie karty „Sklepik” w oknie profilu to poziom, waluta i „kolory”, gdy są włączone, jak w „Kto ma więcej”; plakietka w katalogu to sam poziom („poz. 1”).
 - „Pokaż rozwiązanie” w nonogramie, dyktandzie i krzyżówce matematycznej nie jest zapamiętywane i zawsze startuje wyłączone.
 - Zgodność wstecz: dawne pole poziomu w profilu i w ostatnich parametrach zostaje poziomem labiryntu; dawna postać profilu zostaje ulubioną, a dawna postać ostatnich parametrów ostatnio użytą postacią.
 
@@ -1862,6 +1929,7 @@ Wygenerowane karty nie są zapisywane; ich cykl życia kończy się po wydruku a
 - Trzecia karta M-7 (2026-11-20) to „Labirynt liczbowy” (US-39–US-40, FR-049–FR-050; S-49). Nie obejmuje skosów, startu i mety w innych miejscach niż rogi, liczenia wstecz, liczb ujemnych, działań w kratkach (np. „3 + 4”), kolorów, kategorii, obrazków w kratkach ani „Pokaż rozwiązanie”.
 - Czwarta karta M-7 (2026-11-20) to „Cienie” (US-41–US-42, FR-051–FR-052; S-47). Nie obejmuje kategorii obrazków, przełącznika „Kolory” (obrazki są zawsze w kolorze), cieni obróconych, odbitych albo w innej wielkości niż obrazek, sylwetek z katalogu szablonów, ikon z „Który nie pasuje”, cieni postaci z katalogu ani „Pokaż rozwiązanie”.
 - Nowa karta M-9 to „Policz”: do druku (US-54–US-55, FR-067–FR-068; S-79) i na ekranie (US-56, FR-069; S-80). Nie obejmuje porównywania liczebności („więcej / mniej”), działań, liczenia powyżej 20, liczenia różnych rysunków jednej rzeczy, nazw rzeczy w poleceniu, układu kropek jak na kostce, wyboru „Odpowiedzi” na Poziomach 3–4, kategorii obrazków ani „Pokaż rozwiązanie”.
+- „Sklepik” (US-57–US-58, FR-070–FR-071; S-82) należy do M-9 i jest tylko do druku. Nie obejmuje groszy, centów i pensów, reszty, kwoty „ułóż dokładnie tę kwotę”, kupki bez pary, nazw towarów na kartce, wyboru działu sklepu, wersji na ekranie ani „Pokaż rozwiązanie”.
 - Kamień M-8 (2026-11-29) zaczyna od sudoku na ekranie (US-43, FR-053), a od 2026-12-02 obejmuje też „Kto ma więcej”, „Który nie pasuje”, „Od najmniejszego”, Sekwencje i „Cienie” (US-44–US-48, FR-054–FR-058), a od 2026-12-14 Zegar w trybie Połącz, Kodowanie, „Labirynt liczbowy” i Krzyżówkę matematyczną (US-49–US-52, FR-060–FR-063). Zegar w trybie Odczytaj (US-53, FR-066) i „Policz” na ekranie (US-56, FR-069) należą do M-9. Kamień M-8 nie obejmuje innych kart na ekranie (Zegara w trybie Dorysuj, Nonogramu), trybu na stronie głównej, w którym dziecko samo wybiera kartę, nagranych głosów, wyboru głosu, tempa i głośności przez rodzica ani czytania polecenia bez stuknięcia w głośnik (głośnik czyta je syntezą mowy przeglądarki, Business Logic „Karty na ekranie”), podpowiedzi w trakcie gry poza szarzeniem wykorzystanego symbolu (np. pokazywania powtórek w rzędzie), przeciągania symboli (wyjątki: obrazki rzędu w „Od najmniejszego”, US-46, od 2026-12-05, i prowadzenie drogi palcem w „Labiryncie liczbowym”, US-51, od 2026-12-14), zapisu trwającej gry i wyników, licznika rozwiązanych kart, czasu, punktów ani rankingów.
 - Kamień M-5 nie obejmuje groszy i centów, banknotu 200 €, monet dolarowych, cen i reszty w „Kto ma więcej”, kwoty „ułóż dokładnie tę kwotę” ani oceny rysunku dziecka na kartach „Skopiuj obrazek” i szlaczki (decyzja 2026-11-01).
 - MVP nie używa LLM do generowania ani oceniania kart — rezultat podlega jawnym regułom algorytmicznym.
@@ -1897,7 +1965,7 @@ Pozostałe typy nie mają kolejności. Następny typ dostaje US i FR dopiero prz
 - **Połącz kropki.** Ponumerowane kropki na obrysie rysunku; dziecko łączy je po kolei i odkrywa obiekt. Poziomy: liczba kropek (do 10, 20, 50), liczenie co 2 albo wstecz. Odpowiedź jest jedna, bo kolejność numerów wyznacza linię. Czeka na rysunki wektorowe albo obrysy postaci.
 - **Znajdź różnice.** Dwa takie same rysunki obok siebie, różniące się w kilku szczegółach; dziecko zakreśla różnice. Poziom wyznacza liczba i wielkość różnic; różnice się nie stykają, żeby dwie nie wyglądały jak jedna. Czeka na rysunki wektorowe.
 - **Nonogram i dyktando postaci.** Po rozwiązaniu widać postać zamiast obiektu z szablonów. Czeka na obrysy postaci. Nonogram i dyktando z obiektami z szablonów są już w zakresie (FR-024, FR-026). Z makiety: pełna postać w dyktandzie to 32–64 polecenia, więc pasuje do poziomu trudnego; łatwy potrzebuje prostszych obrysów.
-- **Pieniądze, ciąg dalszy.** Jedna kupka i cena („czy wystarczy?”), grosze, reszta. „Ułóż dokładnie tę kwotę” czeka na regułę, która zostawia jeden układ. Wymaga pierwszej wersji „Kto ma więcej” (M-5).
+- **Pieniądze, ciąg dalszy.** Pytanie „czy wystarczy?”, grosze, reszta. Ceny i odliczona kwota są już w karcie „Sklepik”. „Ułóż dokładnie tę kwotę” czeka na regułę, która zostawia jeden układ. Wymaga pierwszej wersji „Kto ma więcej” (M-5).
 - **Kolejne karty na ekranie.** Docelowo więcej kart, ale nie wszystkie, ma wersję na ekranie (decyzja użytkowniczki 2026-11-29; Business Logic „Karty na ekranie”). Kandydaci według kryterium (wstawienie odpowiedzi na papierze jest kosztem, nie ćwiczoną umiejętnością) to karty bez umiejętności „Rysowanie”: Sekwencje i Nonogram (rysowanie kształtów, zamalowywanie wielu kratek), „Kto ma więcej” i „Od najmniejszego” (wpisanie znaku, cyfry albo kropek), „Który nie pasuje” (zakreślenie), Krzyżówka matematyczna i Kodowanie (wpisanie liczb, strzałek), Labirynt liczbowy i „Cienie” (prowadzenie linii) oraz Zegar (tryby Odczytaj i Połącz; Dorysuj ćwiczy rysowanie wskazówek). W M-8 są Sekwencje, „Kto ma więcej”, „Od najmniejszego”, „Który nie pasuje”, „Cienie” (US-44–US-48) oraz Zegar w trybie Połącz, Kodowanie, Labirynt liczbowy i Krzyżówka matematyczna (US-49–US-52), a w M-9 Zegar w trybie Odczytaj (US-53) i „Policz” (US-56). Zostaje Nonogram. Każda wchodzi osobnym kawałkiem, z makietą, gdy wstawia się w niej inaczej niż stuknięciem w pole (linia, droga, klawiatura cyfr). Karty z „Rysowaniem” (Dyktando graficzne, Labirynt, Skopiuj obrazek, Symetria, Szlaczki) zostają tylko do druku.
 
 Poza tą listą zostają kolorowanki oraz działania na liczbach z dopiskiem waluty.
@@ -1937,3 +2005,4 @@ Poza tą listą zostają kolorowanki oraz działania na liczbach z dopiskiem wal
 31. ~~„Labirynt liczbowy” na ekranie: co pokazuje złe sprawdzenie (pierwsza kratka poza dobrą drogą czy każda zła), czy drogę da się też prowadzić palcem i czy Poziomy 4 i 6 mieszczą się na telefonie z polem stuknięcia ok. 56 px?~~ — Zamknięte 2026-12-14; pełna treść i uzasadnienie: `context/archive/prd-closed-open-questions.md` (pytanie 31).
 32. ~~Krzyżówka matematyczna na ekranie: jak wygląda klawiatura cyfr i które poziomy mają grę na telefonie (Poziom 7 daje pole ok. 25–30 px)?~~ — Zamknięte 2026-12-14; pełna treść i uzasadnienie: `context/archive/prd-closed-open-questions.md` (pytanie 32).
 33. **Czy karta „Policz” działa z dzieckiem i czy jej startowe wartości (liczby, wielkość obrazków, pola odpowiedzi) mu pasują?** — Owner: user. Block: no. Do sprawdzenia na wydruku w skali 1:1: czy przy „Narysuj kropki” dziecko liczy, czy stawia kropkę za każdy obrazek bez liczenia; czy przy „Zakreśl liczbę” liczy, czy zgaduje; czy na Poziomach 3–4 dolicza obrazek, który stoi nad polem odpowiedzi; czy nie gubi się przy 20 obrazkach jednego rodzaju. Na ekranie (US-56): czy obrazki Poziomu 4 (ok. 25–30 px na telefonie) da się policzyć i odhaczyć palcem oraz co z tym, że dziecko przy małych liczbach liczy, a przy większych zgaduje, bo ✓ odpowiada od razu (jedna próba).
+34. **Czy karta „Sklepik” działa z dzieckiem i czy jej startowe wartości (ceny, liczba sztuk, wielkość pieniędzy, lista towarów) mu pasują?** — Owner: user. Block: no. Do sprawdzenia na wydruku w skali 1:1: czy dziecko, które nie dodaje, samo rozwiąże Poziom 1; czy nie liczy monety 5 zł jako jednej sztuki; czy pojazdy, dinozaury i roboty czyta jako zabawki; czy bez kolorów poznaje towary po cieniu.

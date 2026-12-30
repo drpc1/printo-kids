@@ -2,7 +2,8 @@
 // Wycina pozy z arkuszy użytkowniczki dla Poziomu 4 karty „Cienie” (zmiana shadows-poses-families), usuwa tło,
 // zapisuje obrazek i czarny cień jako PNG w public/shadows/ i maskę cienia 64×64 jako dane w kodzie.
 // Nie jest kodem produktu; uruchamia się ręcznie, gdy dochodzą nowe rysunki (panele Poziomu 2 najpierw przycina scripts/shadows-panels.mjs):
-// Trzeci argument "karty" tnie arkusze CARD_SHEETS do public/drawings/.
+// Trzeci argument "karty" tnie arkusze CARD_SHEETS do public/drawings/, a "sklepik" arkusze SHOP_SHEETS karty „Sklepik”.
+// IMAGES zmienia katalog obrazków (np. próbka do akceptacji w folderze zmiany), OUT plik danych.
 //   node scripts/shadows-cutout.mjs <katalog z arkuszami koty.jpg, balwanki.jpg, rakiety.jpg, stracharze.jpg>
 // Pozy numeruje w kolejności czytania (wiersz po wierszu). `drop` pomija pozę z arkusza (np. psa z arkusza kotów),
 // `rotate` obraca pozę (stopnie, zgodnie z ruchem wskazówek), `noses` dorysowuje czubek rakiecie ze ściętym szczytem, `flip` odbija pozę w poziomie, `joins` łączy odcięte części rysunku, `cuts` rozcina stykające się rysunki pionową linią [x, y0, y1] albo odcinkiem [x0, y0, x1, y1] (piksele arkusza).
@@ -229,9 +230,90 @@ const CARD_SHEETS = [
   { family: "rozne", file: "mysz-slimak.png", ids: ["jablko", "mysz", "slimak", "kubek"], holes: [[872, 750]] },
   { family: "kamienica-szalik", file: "kamienica-szalik.webp", ids: ["kamienica", "szalik"] },
 ].map((sheet) => ({ label: sheet.family, drop: [], cuts: [], floor: 0, ...sheet }));
+// Towary karty „Sklepik” (zmiana shop-card): rysunki tylko dla niej, więc bez `replaces`.
+const SHOP_SHEETS = [
+  {
+    family: "owoce-lody",
+    file: "owoce-lody.webp",
+    ids: ["banan", "truskawki", "arbuz", "borowki", "ananas", "lody-galki", "lody-krecone", "lod-patyk"],
+  },
+  {
+    family: "szkola",
+    file: "szkola.webp",
+    ids: ["olowek", "ekierka", "klej", null, "pedzelek", "nozyczki", "ksiazka", "plecak"],
+    holes: [
+      [475, 236],
+      [752, 543],
+      [831, 597],
+      [517, 721],
+      [587, 806],
+    ],
+  },
+  {
+    family: "zabawki",
+    file: "zabawki.webp",
+    ids: ["autko", "woz-strazacki", "tyranozaur", "stegozaur", "zaglowka", "robot", "wiaderko", "pilka-nozna"],
+    holes: [
+      [182, 165],
+      [239, 168],
+      [451, 103],
+      [468, 103],
+      [479, 116],
+      [495, 115],
+      [506, 128],
+      [522, 127],
+      [532, 140],
+      [549, 140],
+      [560, 152],
+      [576, 152],
+      [501, 500],
+      [459, 567],
+      [567, 571],
+      [245, 745],
+    ],
+  },
+  {
+    family: "dom-ogrod",
+    file: "dom-ogrod.webp",
+    ids: ["kaktus-okragly", "kaktus-wysoki", "konewka", "roslinka", "lampka", "parasol", "lotka"],
+    holes: [
+      [858, 123],
+      [935, 185],
+      [789, 203],
+    ],
+  },
+  { family: "kredki", file: "kredki.webp", ids: ["kredki"] },
+  {
+    family: "piekarnia",
+    file: "piekarnia.webp",
+    ids: ["chleb", "bulka", "rogalik", "paczek", "lizak", "czekolada", "miod", "tort"],
+    holes: [[191, 511]],
+  },
+  {
+    family: "zabawki-2",
+    file: "zabawki-2.webp",
+    ids: ["klocki", "baczek", "jojo", "skakanka", "latawiec", "bebenek", "lalka", "hulajnoga"],
+    holes: [
+      [897, 96],
+      [193, 148],
+      [192, 202],
+      [219, 471],
+      [175, 439],
+      [160, 502],
+      [177, 520],
+    ],
+  },
+  {
+    family: "ubrania",
+    file: "ubrania.webp",
+    ids: ["trampki", "kalosze", "sweter", "kurtka", "kapcie", "pizama", "spodenki", "pasek"],
+    holes: [[505, 826]],
+  },
+].map((sheet) => ({ label: sheet.family, drop: [], cuts: [], floor: 0, ...sheet }));
 const ONLY = process.env.ONLY?.split(","); // tylko te rodziny; dane idą wtedy do pliku OUT (do wklejenia do pliku danych)
-const CARDS = GROUP === "karty";
-const SHEETS = (CARDS ? CARD_SHEETS : GROUP === "pozy" ? POSE_SHEETS : FAMILY_SHEETS).filter(
+const SHOP = GROUP === "sklepik";
+const CARDS = GROUP === "karty" || SHOP;
+const SHEETS = (SHOP ? SHOP_SHEETS : CARDS ? CARD_SHEETS : GROUP === "pozy" ? POSE_SHEETS : FAMILY_SHEETS).filter(
   (sheet) => ONLY === undefined || ONLY.includes(sheet.family),
 );
 const DATA_FILE = GROUP === "pozy" ? "pozy-z-arkuszy.data.ts" : "rodziny-z-arkuszy.data.ts";
@@ -243,7 +325,7 @@ if (!sourceDir) {
   process.exit(1);
 }
 const ROOT = resolve(import.meta.dirname, "..");
-const PUBLIC = resolve(ROOT, CARDS ? "public/drawings" : "public/shadows");
+const PUBLIC = resolve(ROOT, process.env.IMAGES ?? (CARDS ? "public/drawings" : "public/shadows"));
 mkdirSync(PUBLIC, { recursive: true });
 
 /** Praca na pikselach w przeglądarce: znajduje pozy arkusza i zwraca je jako PNG (obrazek, cień) z maską. */
@@ -783,6 +865,7 @@ for (const sheet of SHEETS) {
 if (CARDS) {
   const save = (name, url) => writeFileSync(resolve(PUBLIC, name), Buffer.from(url.split(",")[1], "base64"));
   const data = [];
+  let count = 0;
   for (const sheet of families) {
     if (sheet.kept.length !== sheet.ids.filter(Boolean).length && sheet.kept.length !== sheet.ids.length)
       throw new Error(`${sheet.family}: ${sheet.kept.length} rysunków, oczekiwano ${sheet.ids.length}`);
@@ -792,18 +875,27 @@ if (CARDS) {
       const id = `${replaces}-2`;
       save(`${id}.png`, pose.picture);
       save(`${id}-cien.png`, pose.shadow);
-      data.push("  {", `    id: "${id}",`, `    replaces: "${replaces}",`, `    mask: "${pose.mask}",`, "  },");
+      data.push("  {", `    id: "${id}",`);
+      if (!SHOP) data.push(`    replaces: "${replaces}",`);
+      data.push(`    mask: "${pose.mask}",`, "  },");
+      count++;
     }
   }
-  const out = process.env.OUT ?? resolve(ROOT, "src/lib/drawings/pictures.data.ts");
+  const out =
+    process.env.OUT ?? resolve(ROOT, SHOP ? "src/lib/shop/pictures.data.ts" : "src/lib/drawings/pictures.data.ts");
   mkdirSync(resolve(out, ".."), { recursive: true });
-  const head = [
-    "// Wygenerowane przez scripts/shadows-cutout.mjs (zmiana redraw-flat-pictures); nie edytować ręcznie.",
-    "// `replaces` to id płaskiego rysunku z katalogu „Cienie”, który ten obrazek zastępuje w trzech kartach.",
-    "export const CARD_DRAWING_DATA = [",
-  ];
+  const head = SHOP
+    ? [
+        "// Wygenerowane przez scripts/shadows-cutout.mjs (zmiana shop-card); nie edytować ręcznie.",
+        "export const SHOP_DRAWING_DATA = [",
+      ]
+    : [
+        "// Wygenerowane przez scripts/shadows-cutout.mjs (zmiana redraw-flat-pictures); nie edytować ręcznie.",
+        "// `replaces` to id płaskiego rysunku z katalogu „Cienie”, który ten obrazek zastępuje w trzech kartach.",
+        "export const CARD_DRAWING_DATA = [",
+      ];
   writeFileSync(out, [...head, ...data, "] as const;", ""].join("\n"));
-  console.log(`rysunków kart: ${data.length / 5}`);
+  console.log(`rysunków kart: ${count}`);
   await browser.close();
   process.exit(0);
 }
