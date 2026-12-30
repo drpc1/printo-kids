@@ -1,10 +1,10 @@
 ---
 change_id: simple-icons-refresh
 title: 18 prostych ikon narysowanych od nowa
-status: implementing
+status: archived
 created: 2026-12-28
-updated: 2026-12-28
-archived_at: null
+updated: 2026-12-30
+archived_at: 2026-12-30T00:24:57Z
 ---
 
 ## Notes
