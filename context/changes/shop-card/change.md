@@ -42,3 +42,5 @@ Po akceptacji użytkowniczka dołożyła trzy pluszaki: kapibarę, leniwca i pan
 Po scaleniu `main` (2026-12-31) kurtka „Sklepiku” nazywa się `kurtka-zimowa-2`, bo `kurtka-2` to już inny rysunek w `public/drawings/`.
 
 Faza 2 (2026-12-31): logika karty w `src/lib/shop/`. Rodzaj `sklepik` jest w silniku rzutowany na `CardKindId`, jak w „Cieniach”; faza 3 dopisuje go do `CARD_KINDS` i usuwa rzutowanie (`engine.ts`). Obie czapki mają `id` „czapka”, więc towar szuka się po rysunku (`goodOfPicture`). Podgląd z generatora: `podglad.mts` (`podglad-*.png`, `podglad.pdf`).
+
+Po podglądzie z generatora (2026-12-31) użytkowniczka uznała, że na łączenie kropek jest mało miejsca: towar i metka przesunęły się w lewo, rysunek ma najwyżej 38 mm zamiast 42, odstęp między kropkami urósł z 24 do 32,5 mm. Kupki bez zmian. Obowiązują wartości z `src/lib/shop/sheet.ts`, nie z makiety.

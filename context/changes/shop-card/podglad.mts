@@ -1,5 +1,5 @@
 // Podgląd kart „Sklepiku” z prawdziwego generatora i układu z `src/lib/shop/` (faza 2), do porównania z makietą.
-// Nie jest kodem produktu. Pisze podglad.pdf (A4, 1:1) i podglad-*.png.
+// Nie jest kodem produktu. Pisze podglad-v2.pdf (A4, 1:1) i podglad-*.png.
 //   node --experimental-strip-types context/changes/shop-card/podglad.mts
 import { seeded } from "../../../src/lib/count/test-random.ts";
 import { moneyCurrencyById, type MoneyCurrencyId } from "../../../src/lib/money/currencies.ts";
@@ -79,4 +79,4 @@ add("poziom-3", "poziom3", "pln", 13, false);
 add("poziom-4", "poziom4", "pln", 14, true);
 add("dolary-poziom-1", "poziom1", "usd", 15, true);
 add("funty-poziom-4", "poziom4", "gbp", 16, true);
-await save("podglad.pdf", sheets, 600);
+await save("podglad-v2.pdf", sheets, 600);

@@ -16,26 +16,26 @@ export const SHOP_SHEET = {
   /** Font size of the plain instruction when no character stands in the band. */
   plainInstructionSize: 6.5,
   /** The picture of a good: centre, largest side, and the height a row keeps free around it. */
-  pictureCx: 32,
-  pictureMaxSize: 42,
+  pictureCx: 30,
+  pictureMaxSize: 38,
   pictureRowSpace: 7,
   /** The price tag: a rectangle with a pointed left end, a hole and the price. */
-  tagLeft: 55,
-  tagRight: 89,
+  tagLeft: 50,
+  tagRight: 82,
   tagPoint: 6,
   tagHeight: 16,
   tagCorner: 2,
   tagStroke: 0.6,
-  tagHoleCx: 60.5,
+  tagHoleCx: 55.5,
   tagHoleRadius: 1.1,
-  priceCx: 75.5,
+  priceCx: 69.5,
   /** The baseline of the price, below the centre of the row. */
   priceBaseline: 3,
   priceFontSize: 8.5,
   /** The dot next to the tag, the dot next to the frame and the space between that dot and the frame. */
-  dotLeftCx: 94.5,
+  dotLeftCx: 87,
   dotRadius: 1.8,
-  frameDotGap: 5.5,
+  frameDotGap: 4.5,
   /** The pile frame stands at the right margin. */
   frameWidth: 76,
   /** Space between two frames. */
