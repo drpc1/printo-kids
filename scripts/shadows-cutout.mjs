@@ -231,7 +231,7 @@ const CARD_SHEETS = [
   { family: "kamienica-szalik", file: "kamienica-szalik.webp", ids: ["kamienica", "szalik"] },
 ].map((sheet) => ({ label: sheet.family, drop: [], cuts: [], floor: 0, ...sheet }));
 // Rysunki, które zastąpiły proste ikony bez odpowiednika w katalogu (zmiana replace-simple-icons), arkusze w
-// context/changes/replace-simple-icons/arkusze/; `ids` to id ikony.
+// context/archive/2026-12-29-replace-simple-icons/arkusze/; `ids` to id ikony.
 const ICON_SHEETS = [
   {
     family: "jedzenie-przyroda",

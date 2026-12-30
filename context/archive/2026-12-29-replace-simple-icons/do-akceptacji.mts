@@ -1,5 +1,5 @@
 // Arkusz do akceptacji: nowe rysunki w kolorze i jako sylwetka, duże i małe. Nie jest kodem produktu.
-// Uruchom z katalogu repo: node --experimental-strip-types context/changes/replace-simple-icons/do-akceptacji.mts
+// Uruchom z katalogu repo: node --experimental-strip-types context/archive/2026-12-29-replace-simple-icons/do-akceptacji.mts
 import { Buffer } from "node:buffer";
 import { fileURLToPath } from "node:url";
 import sharp, { type OverlayOptions } from "sharp";

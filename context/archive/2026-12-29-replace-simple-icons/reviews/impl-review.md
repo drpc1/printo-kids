@@ -64,4 +64,4 @@ Wydruk próbny na papierze nie jest zrobiony i zostaje do sprawdzenia przez uży
 - **Location**: public/drawings/ i `arbuz` w src/lib/odd-one-out/icons.ts
 - **Detail**: Bez kolorów arbuz wygląda jak zaokrąglony trójkąt. Plik jest wspólny z „Cieniami”, więc białe pestki wymagałyby osobnej kopii.
 - **Fix**: Osobna kopia z białymi pestkami, jeśli wydruk pokaże, że arbuz jest nieczytelny.
-- **Decision**: PENDING
+- **Decision**: DEFERRED (rozstrzygnie wydruk próbny)
