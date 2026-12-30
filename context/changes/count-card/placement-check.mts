@@ -1,3 +1,7 @@
+// Makieta historyczna sprzed zmiany replace-simple-icons; uruchomi się na kodzie z commitu 7b1ba72f, nie jest
+// sprawdzana typami.
+// eslint-disable-next-line @typescript-eslint/ban-ts-comment
+// @ts-nocheck
 // Pomiar do planu S-79: układanie „siatka, potem potrząśnięcie”. Nie jest kodem produktu.
 // Start: obrazki w losowych komórkach siatki (zawsze legalny). Potem losowe przesunięcia, przyjmowane tylko wtedy,
 // gdy obrazek zostaje w polu i nie zbliża się do innych bardziej niż odstęp poziomu.

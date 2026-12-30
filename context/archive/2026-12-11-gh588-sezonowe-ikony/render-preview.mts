@@ -1,3 +1,7 @@
+// Makieta historyczna sprzed zmiany replace-simple-icons; uruchomi się na kodzie z commitu 7b1ba72f, nie jest
+// sprawdzana typami.
+// eslint-disable-next-line @typescript-eslint/ban-ts-comment
+// @ts-nocheck
 // Renders the previews of the traced icons (icons-traced.json) for approval: preview-<kategoria>.png (today's icons on
 // top, the new ones below, each in colour and in black) and preview-rzedy.png (category rows as on the card at 15 and
 // 25 mm, in colour and in black). Black = every ink figure black on white. Not part of the product build.

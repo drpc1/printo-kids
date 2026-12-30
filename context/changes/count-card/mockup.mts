@@ -1,3 +1,7 @@
+// Makieta historyczna sprzed zmiany replace-simple-icons; uruchomi się na kodzie z commitu 7b1ba72f, nie jest
+// sprawdzana typami.
+// eslint-disable-next-line @typescript-eslint/ban-ts-comment
+// @ts-nocheck
 // Makieta karty „Policz” (S-79) przed US i FR. Nie jest kodem produktu. Pisze do tego folderu mockup-*.png
 // i jeden mockup.pdf (A4, 1:1) z prawdziwych ikon „Który nie pasuje” i pasa postaci z produktu.
 // Poziom mówi, co dziecko liczy: 1 do 5 i 2 do 10 (jeden rodzaj w rzędzie), 3 do 10 i 4 do 20 (rodzaje wymieszane,

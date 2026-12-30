@@ -95,7 +95,7 @@ export const GOODS: readonly Good[] = [
   good("spodnie", "ubrania", ["spodnie-2"], [40, 90], [12, 30], [12, 30], [10, 25]),
   good("sukienka", "ubrania", ["sukienka-2"], [45, 100], [15, 35], [15, 35], [12, 30]),
   good("sweter", "ubrania", ["sweter-2"], [40, 90], [15, 35], [15, 35], [12, 30]),
-  good("kurtka", "ubrania", ["kurtka-2"], [80, 200], [25, 60], [25, 60], [20, 50]),
+  good("kurtka", "ubrania", ["kurtka-zimowa-2"], [80, 200], [25, 60], [25, 60], [20, 50]),
   good("piżama", "ubrania", ["pizama-2"], [35, 80], [12, 25], [12, 25], [10, 22]),
   good("spodenki", "ubrania", ["spodenki-2"], [25, 60], [8, 20], [8, 20], [7, 18]),
   good("pasek", "ubrania", ["pasek-2"], [20, 50], [8, 18], [8, 18], [6, 15]),

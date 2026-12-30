@@ -1,5 +1,5 @@
 import { pick, shuffle } from "../sequence/random.ts";
-import { ICON_CATEGORIES, iconsOfCategory, type Icon } from "./icons.ts";
+import { ICON_CATEGORIES, iconsOfCategory } from "./icons.ts";
 import { PICTURE_CATEGORIES, picturesOfCategory } from "../drawings/categories.ts";
 import { MIN_PICTURE_SHADOW_DIFFERENCE, pictureShadowDifference } from "./pictures.ts";
 import { rulesFor, type OddOneOutLevel, type OddRule } from "./levels.ts";
@@ -41,23 +41,32 @@ function plainItem(): OddItem {
   return { shape: "circle", icon: null, size: "big", count: 1, crayon: null };
 }
 
+/** One thing of a category: its id in its source, and the drawing that shows it. */
+interface Entry {
+  id: string;
+  drawing: string;
+}
+
+const pictureEntries = (category: (typeof PICTURE_CATEGORIES)[number]): Entry[] =>
+  picturesOfCategory(category.id).map(({ id }) => ({ id, drawing: id }));
+
 /**
- * `count` pictures of a category in random order whose shadows all differ from each other and from `chosen` by the bar
- * of the rule, or null when the category cannot give that many.
+ * `count` entries in random order whose shadows all differ from each other and from `chosen` by the bar of the rule,
+ * or null when there are not that many.
  */
-function distinctPictures(
+function distinctEntries(
   random: () => number,
-  category: (typeof PICTURE_CATEGORIES)[number],
+  entries: readonly Entry[],
   count: number,
-  chosen: readonly string[],
-): string[] | null {
-  const taken: string[] = [];
-  for (const picture of shuffle(random, [...picturesOfCategory(category.id)])) {
+  chosen: readonly Entry[],
+): Entry[] | null {
+  const taken: Entry[] = [];
+  for (const entry of shuffle(random, [...entries])) {
     const apart = [...chosen, ...taken].every(
-      (other) => pictureShadowDifference(picture.id, other) >= MIN_PICTURE_SHADOW_DIFFERENCE,
+      (other) => pictureShadowDifference(entry.drawing, other.drawing) >= MIN_PICTURE_SHADOW_DIFFERENCE,
     );
     if (apart) {
-      taken.push(picture.id);
+      taken.push(entry);
       if (taken.length === count) {
         return taken;
       }
@@ -66,44 +75,28 @@ function distinctPictures(
   return null;
 }
 
-/** A category row of pictures of the shadows catalog: n - 1 from one category, one from another. */
-function pictureCategoryRow(random: () => number, level: OddOneOutLevel, odd: number): OddItem[] | null {
-  const [major, minor] = shuffle(random, [...PICTURE_CATEGORIES]);
-  const many = distinctPictures(random, major, level.itemCount - 1, []);
-  const one = many === null ? null : distinctPictures(random, minor, 1, many);
+/** A category row: n - 1 things of one category, one of another. */
+function categoryRow(random: () => number, level: OddOneOutLevel, odd: number): OddItem[] | null {
+  // The row is all icons or all pictures, never both: the two sources have different categories, and a cat among the
+  // icons belongs elsewhere than a cat among the pictures.
+  const source = random() < 0.5 ? "picture" : "icon";
+  const [major, minor] =
+    source === "picture"
+      ? shuffle(random, [...PICTURE_CATEGORIES]).map(pictureEntries)
+      : shuffle(random, [...ICON_CATEGORIES]).map(iconsOfCategory);
+  const many = distinctEntries(random, major, level.itemCount - 1, []);
+  const one = many === null ? null : distinctEntries(random, minor, 1, many);
   if (many === null || one === null) {
     return null;
   }
   let next = 0;
+  // A drawing has its own colors (black without colors), so size is the only feature that can vary in pairs.
   const sizes = level.distractors > 0 ? inPairs(random, SIZES, level.itemCount) : null;
-  return Array.from({ length: level.itemCount }, (_, index) => ({
-    shape: null,
-    icon: null,
-    picture: index === odd ? one[0] : many[next++],
-    size: sizes === null ? "big" : sizes[index],
-    count: 1,
-    crayon: null,
-  }));
-}
-
-function categoryRow(random: () => number, level: OddOneOutLevel, odd: number): OddItem[] | null {
-  // The row is all icons or all pictures, never both: a different look would point at one picture by itself.
-  if (random() < 0.5) {
-    return pictureCategoryRow(random, level, odd);
-  }
-  const [major, minor] = shuffle(random, [...ICON_CATEGORIES]);
-  const many = shuffle(random, [...iconsOfCategory(major)]).slice(0, level.itemCount - 1);
-  const one: Icon = iconsOfCategory(minor)[pick(random, iconsOfCategory(minor).length)];
-  let next = 0;
-  // An icon has its own fixed crayons (black without colors), so size is the only feature that can vary in pairs.
-  const sizes = level.distractors > 0 ? inPairs(random, SIZES, level.itemCount) : null;
-  return Array.from({ length: level.itemCount }, (_, index) => ({
-    shape: null,
-    icon: (index === odd ? one : many[next++]).id,
-    size: sizes === null ? "big" : sizes[index],
-    count: 1,
-    crayon: null,
-  }));
+  return Array.from({ length: level.itemCount }, (_, index) => {
+    const { id } = index === odd ? one[0] : many[next++];
+    const look = { shape: null, size: sizes === null ? "big" : sizes[index], count: 1, crayon: null } as const;
+    return source === "picture" ? { ...look, icon: null, picture: id } : { ...look, icon: id };
+  });
 }
 
 function shapeRow(random: () => number, level: OddOneOutLevel, rule: OddRule, colors: boolean, odd: number): OddItem[] {

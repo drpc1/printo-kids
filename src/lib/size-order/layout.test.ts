@@ -1,11 +1,10 @@
 import assert from "node:assert/strict";
 import { describe, test } from "node:test";
-import { ICONS } from "../odd-one-out/icons.ts";
 import { SPEECH_BAND } from "../sheet/speech.ts";
 import { generateSizeOrderCard } from "./generate.ts";
 import { drawingBounds } from "../drawings/bounds.ts";
 import { DRAWING_IDS } from "./drawings.ts";
-import { iconBounds, layoutSizeOrderSheet, pictureAspect } from "./layout.ts";
+import { layoutSizeOrderSheet, pictureAspect } from "./layout.ts";
 import { SIZE_ORDER_LEVELS } from "./levels.ts";
 import { SIZE_ORDER_SHEET } from "./sheet.ts";
 
@@ -25,26 +24,7 @@ const EPS = 1e-6;
 // With a character the band is 26 mm; without one the plain instruction line.
 const BANDS = [SPEECH_BAND.characterSize, SHEET.plainInstructionSize];
 
-void describe("iconBounds", () => {
-  void test("every icon has a positive box and an aspect", () => {
-    for (const icon of ICONS) {
-      const b = iconBounds(icon);
-      assert.ok(b.x1 > b.x0 && b.y1 > b.y0, icon.id);
-      assert.ok(pictureAspect({ kind: "icon", id: icon.id }));
-    }
-  });
-
-  void test("an arc counts with its whole curve, so a cap drawn as an arc is as tall as it looks (the turtle, the UFO)", () => {
-    // The shell of the turtle and the dome of the UFO are arcs: the end points alone put the top at the arc's base.
-    const top = (id: string) => {
-      const icon = ICONS.find((candidate) => candidate.id === id);
-      assert.ok(icon, id);
-      return iconBounds(icon).y0;
-    };
-    assert.ok(Math.abs(top("zolw") - 30) < 0.5, "turtle shell top");
-    assert.ok(Math.abs(top("ufo") - 28) < 0.5, "UFO dome top");
-  });
-
+void describe("pictureAspect", () => {
   void test("every drawing of the catalog has a box and an aspect, an unknown one has none", () => {
     for (const id of DRAWING_IDS) {
       const b = drawingBounds(id);
@@ -54,9 +34,8 @@ void describe("iconBounds", () => {
     assert.equal(pictureAspect({ kind: "drawing", id: "nope" }), null);
   });
 
-  void test("a shape is square, an unknown icon has no aspect", () => {
+  void test("a shape is square", () => {
     assert.equal(pictureAspect({ kind: "shape", id: "heart" }), 1);
-    assert.equal(pictureAspect({ kind: "icon", id: "nope" }), null);
   });
 });
 
@@ -110,7 +89,7 @@ void describe("layoutSizeOrderSheet", () => {
     assert.ok(card);
     const bad = {
       ...card,
-      rows: [{ ...card.rows[0], picture: { kind: "icon" as const, id: "nope" } }, ...card.rows.slice(1)],
+      rows: [{ ...card.rows[0], picture: { kind: "drawing" as const, id: "nope" } }, ...card.rows.slice(1)],
     };
     assert.throws(() => layoutSizeOrderSheet(bad, 26));
   });

@@ -38,3 +38,5 @@ Druga partia przyszła 2026-12-30: kredki poprawione, 24 nowe rysunki wycięte (
 Użytkowniczka zaakceptowała makietę, ceny i zasady w PRD 2026-12-30, razem z zapisem ceny zależnym od języka strony. Co to zmienia w fazach 2–4: `plan.md`, „Ustalenia z fazy 1”.
 
 Po akceptacji użytkowniczka dołożyła trzy pluszaki: kapibarę, leniwca i pandę (`arkusze/pluszaki.webp`, rodzina `pluszaki`). Lista ma 81 towarów, a rysunków tylko dla „Sklepiku” jest 58.
+
+Po scaleniu `main` (2026-12-31) kurtka „Sklepiku” nazywa się `kurtka-zimowa-2`, bo `kurtka-2` to już inny rysunek w `public/drawings/`.

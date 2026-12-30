@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import type { RememberNote } from "@/hooks/useCardSettings";
 import type { ProfileCornerHandlers } from "@/hooks/useChildProfileVisit";
 import { useLanguage } from "@/hooks/useLanguage";
+import { useSheetPicturesReady } from "@/hooks/useSheetPicturesReady";
 import { t } from "@/i18n/t";
 import type { CardSettingsMap } from "@/lib/card-settings";
 import type { ChildProfile } from "@/lib/child-profiles";
@@ -77,6 +78,8 @@ export function CardPage({
   const language = useLanguage();
   const failed = failedText ?? t(language, "cardPage.failed");
   const [reprintOpen, setReprintOpen] = useState(false);
+  const [root, setRoot] = useState<HTMLDivElement | null>(null);
+  const picturesReady = useSheetPicturesReady(root, sheet);
   const onPrintedRef = useRef(onPrinted);
   useEffect(() => {
     onPrintedRef.current = onPrinted;
@@ -122,6 +125,7 @@ export function CardPage({
   // Every window.print() runs synchronously inside the click that asked for it. Safari (iOS and macOS) blocks a print
   // called outside a user gesture ("Automatyczne drukowanie w witrynie zostało zablokowane"), so nothing here prints
   // from an effect or after a render. Marking the card first is a plain state update and does not end the gesture.
+  // For the same reason a click cannot wait for the pictures of the card: Drukuj is off until they are loaded.
   function printNow(): void {
     onPrintedRef.current?.();
     window.print();
@@ -165,7 +169,7 @@ export function CardPage({
   );
 
   return (
-    <div className={cn("flex w-full flex-col items-center gap-4")}>
+    <div ref={setRoot} className={cn("flex w-full flex-col items-center gap-4")}>
       <ProfileCorner
         profiles={profiles}
         activeId={activeId}
@@ -212,7 +216,7 @@ export function CardPage({
               type="button"
               variant="default"
               onClick={handlePrint}
-              disabled={printDisabled}
+              disabled={printDisabled || !picturesReady}
               className={cn(ACTION_BUTTON_CLASS, "flex-1 sm:ml-auto sm:flex-none")}
             >
               <Printer aria-hidden />
