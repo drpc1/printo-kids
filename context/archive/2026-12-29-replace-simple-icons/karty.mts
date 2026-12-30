@@ -1,5 +1,5 @@
 // Zrzuty gotowych kart z działającej strony, w kolorze i w czerni. Nie jest kodem produktu.
-// Uruchom z katalogu repo, gdy strona działa: node --experimental-strip-types context/changes/replace-simple-icons/karty.mts http://localhost:4397
+// Uruchom z katalogu repo, gdy strona działa: node --experimental-strip-types context/archive/2026-12-29-replace-simple-icons/karty.mts http://localhost:4397
 import { Buffer } from "node:buffer";
 import { fileURLToPath } from "node:url";
 import { chromium } from "@playwright/test";

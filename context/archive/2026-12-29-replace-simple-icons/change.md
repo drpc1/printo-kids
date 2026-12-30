@@ -1,11 +1,11 @@
 ---
 change_id: replace-simple-icons
 title: Rysunki zamiast 60 prostych ikon w Od najmniejszego i Który nie pasuje
-status: impl_reviewed
+status: archived
 created: 2026-12-29
 updated: 2026-12-30
 issue: null
-archived_at: null
+archived_at: 2026-12-30T22:28:27Z
 ---
 
 ## Notes
