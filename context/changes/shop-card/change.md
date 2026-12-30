@@ -36,3 +36,5 @@ Więcej towarów (użytkowniczka, 2026-12-30): druga partia 24 rysunków (`promp
 Druga partia przyszła 2026-12-30: kredki poprawione, 24 nowe rysunki wycięte (razem 55 w `rysunki/`), lista ma 78 towarów. Aktualne pliki do druku to `makieta-v2.pdf` i `cennik-v2.pdf`; pliki bez „v2” są nieaktualne. Hulajnoga i kurtka są w złotych droższe niż 50 zł, więc pojawiają się tylko w euro, dolarach i funtach (Poziom 4). Beżowa czapka z „Cieni” ustąpiła nowej niebieskiej.
 
 Użytkowniczka zaakceptowała makietę, ceny i zasady w PRD 2026-12-30, razem z zapisem ceny zależnym od języka strony. Co to zmienia w fazach 2–4: `plan.md`, „Ustalenia z fazy 1”.
+
+Po akceptacji użytkowniczka dołożyła trzy pluszaki: kapibarę, leniwca i pandę (`arkusze/pluszaki.webp`, rodzina `pluszaki`). Lista ma 81 towarów, a rysunków tylko dla „Sklepiku” jest 58.

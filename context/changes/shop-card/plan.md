@@ -122,8 +122,8 @@ Użytkowniczka ocenia wygląd czterech poziomów i cennik, zanim powstanie kod. 
 
 Zaakceptowane przez użytkowniczkę 2026-12-30. Tam, gdzie różnią się od opisu faz 2–4, obowiązują one.
 
-- **Towary**: 78 rodzajów z `towary.mts` (nie 48), z cenami z tej listy. Zostają wymieszane, bez wyboru sklepu.
-- **Rysunki**: 55 jest narysowanych tylko dla „Sklepiku”, reszta pochodzi z `src/lib/drawings/catalog.ts`. `node scripts/shadows-cutout.mjs context/changes/shop-card/arkusze sklepik` zapisuje obrazki do `public/drawings/`, a maski do `src/lib/shop/pictures.data.ts`. Wzór połączenia obu źródeł: `rysunki.mts`. Pozostałe karty się nie zmieniają.
+- **Towary**: 81 rodzajów z `towary.mts` (nie 48), z cenami z tej listy. Zostają wymieszane, bez wyboru sklepu.
+- **Rysunki**: 58 jest narysowanych tylko dla „Sklepiku”, reszta pochodzi z `src/lib/drawings/catalog.ts`. `node scripts/shadows-cutout.mjs context/changes/shop-card/arkusze sklepik` zapisuje obrazki do `public/drawings/`, a maski do `src/lib/shop/pictures.data.ts`. Wzór połączenia obu źródeł: `rysunki.mts`. Pozostałe karty się nie zmieniają.
 - **Rodziny**: nowe rysunki mają rodziny z `towary.mts` (np. `pieczywo`, `slodycze`, `zabawki`, `buty`), więc test „rysunek należy do swojej rodziny” dotyczy tylko rysunków z katalogu.
 - **Poza zakresem cen**: hulajnoga i kurtka są w złotych droższe niż 50, więc na kartach w złotych ich nie ma. Test nie wymaga, żeby każdy towar pojawiał się w każdej walucie.
 - **Cena na metce**: zapis zależny od języka strony, jak w fazie 3 („$5” po angielsku, „5 $” po polsku).
@@ -327,15 +327,15 @@ Nowy klucz `sklepik` w ustawieniach jest opcjonalny, więc starsze profile wczyt
 
 #### Automated
 
-- [x] 1.1 Skrypt makiety kończy się bez błędu i zapisuje cztery poziomy
-- [x] 1.2 `uklad-check.mts` układa każdy poziom w każdej walucie, a jedyne ceny bez kupki to 39 i 49 $
-- [x] 1.3 Typy i format: `npx astro check`, `npx prettier --check` na zmienionych plikach
+- [x] 1.1 Skrypt makiety kończy się bez błędu i zapisuje cztery poziomy — f135c0bd
+- [x] 1.2 `uklad-check.mts` układa każdy poziom w każdej walucie, a jedyne ceny bez kupki to 39 i 49 $ — f135c0bd
+- [x] 1.3 Typy i format: `npx astro check`, `npx prettier --check` na zmienionych plikach — f135c0bd
 
 #### Manual
 
-- [x] 1.4 Użytkowniczka drukuje makietę w skali 1:1 i akceptuje cztery poziomy, rozmiar pieniędzy i polecenie
-- [x] 1.5 Użytkowniczka akceptuje listę towarów, ceny w czterech walutach i czytelność cieni
-- [x] 1.6 Użytkowniczka akceptuje brzmienie zasad w PRD
+- [x] 1.4 Użytkowniczka drukuje makietę w skali 1:1 i akceptuje cztery poziomy, rozmiar pieniędzy i polecenie — f135c0bd
+- [x] 1.5 Użytkowniczka akceptuje listę towarów, ceny w czterech walutach i czytelność cieni — f135c0bd
+- [x] 1.6 Użytkowniczka akceptuje brzmienie zasad w PRD — f135c0bd
 
 ### Phase 2: Logika karty
 

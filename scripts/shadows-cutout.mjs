@@ -309,6 +309,7 @@ const SHOP_SHEETS = [
     ids: ["trampki", "kalosze", "sweter", "kurtka", "kapcie", "pizama", "spodenki", "pasek"],
     holes: [[505, 826]],
   },
+  { family: "pluszaki", file: "pluszaki.webp", ids: ["kapibara", "leniwiec", "panda"] },
 ].map((sheet) => ({ label: sheet.family, drop: [], cuts: [], floor: 0, ...sheet }));
 const ONLY = process.env.ONLY?.split(","); // tylko te rodziny; dane idą wtedy do pliku OUT (do wklejenia do pliku danych)
 const SHOP = GROUP === "sklepik";
