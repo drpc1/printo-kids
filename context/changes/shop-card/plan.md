@@ -341,9 +341,9 @@ Nowy klucz `sklepik` w ustawieniach jest opcjonalny, więc starsze profile wczyt
 
 #### Automated
 
-- [ ] 2.1 Testy jednostkowe: `npm test`
-- [ ] 2.2 Lint, zależności i typy: `npm run lint`, `npm run depcruise`, `npx astro check`
-- [ ] 2.3 Karta w każdej walucie i na każdym poziomie powstaje w mniej niż 5 s czasu CPU, bez wyczerpania prób na 500 ziarnach
+- [x] 2.1 Testy jednostkowe: `npm test`
+- [x] 2.2 Lint, zależności i typy: `npm run lint`, `npm run depcruise`, `npx astro check`
+- [x] 2.3 Karta w każdej walucie i na każdym poziomie powstaje w mniej niż 5 s czasu CPU, bez wyczerpania prób na 500 ziarnach
 
 #### Manual
 

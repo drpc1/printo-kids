@@ -3,7 +3,7 @@ change_id: shop-card
 title: Karta „Sklepik” do druku (S-82)
 status: implementing
 created: 2026-12-29
-updated: 2026-12-30
+updated: 2026-12-31
 issue: 819
 archived_at: null
 ---
@@ -40,3 +40,5 @@ Użytkowniczka zaakceptowała makietę, ceny i zasady w PRD 2026-12-30, razem z 
 Po akceptacji użytkowniczka dołożyła trzy pluszaki: kapibarę, leniwca i pandę (`arkusze/pluszaki.webp`, rodzina `pluszaki`). Lista ma 81 towarów, a rysunków tylko dla „Sklepiku” jest 58.
 
 Po scaleniu `main` (2026-12-31) kurtka „Sklepiku” nazywa się `kurtka-zimowa-2`, bo `kurtka-2` to już inny rysunek w `public/drawings/`.
+
+Faza 2 (2026-12-31): logika karty w `src/lib/shop/`. Rodzaj `sklepik` jest w silniku rzutowany na `CardKindId`, jak w „Cieniach”; faza 3 dopisuje go do `CARD_KINDS` i usuwa rzutowanie (`engine.ts`). Obie czapki mają `id` „czapka”, więc towar szuka się po rysunku (`goodOfPicture`). Podgląd z generatora: `podglad.mts` (`podglad-*.png`, `podglad.pdf`).
