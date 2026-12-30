@@ -1,10 +1,11 @@
 ---
 change_id: print-waits-for-pictures
 title: Drukuj czeka na obrazki karty
-status: impl_reviewed
+status: archived
 created: 2026-12-30
 updated: 2026-12-30
 issue: null
+archived_at: 2026-12-30T22:08:41Z
 ---
 
 ## Notes
