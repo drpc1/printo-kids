@@ -1,11 +1,11 @@
 ---
 change_id: count-shadow-pictures
 title: Karta „Policz” z rysunkami z „Cieni” zamiast prostych ikon
-status: impl_reviewed
+status: archived
 created: 2026-12-28
-updated: 2026-12-28
+updated: 2026-12-30
 issue: null
-archived_at: null
+archived_at: 2026-12-29T23:18:03Z
 ---
 
 ## Notes

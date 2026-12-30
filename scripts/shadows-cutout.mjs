@@ -194,7 +194,7 @@ const FAMILY_SHEETS = [
   { family: "kraby", label: "kraby", file: "lato-L5.jpg", drop: [], cuts: [], whiten: true, floor: 0.025 },
 ];
 // Rysunki kart „Policz”, „Który nie pasuje” i „Od najmniejszego” (zmiana redraw-flat-pictures), arkusze w
-// context/changes/redraw-flat-pictures/arkusze/. `ids` to id zastępowanych płaskich rysunków w kolejności czytania
+// context/archive/2026-12-29-redraw-flat-pictures/arkusze/. `ids` to id zastępowanych płaskich rysunków w kolejności czytania
 // arkusza (null pomija rysunek); `holes` to punkty (piksele arkusza) w otworach, np. w uchu kubka.
 const CARD_SHEETS = [
   {

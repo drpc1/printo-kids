@@ -61,7 +61,7 @@ Rodzic przedszkolaka wyczerpał darmowe karty o właściwej skali trudności, a 
 | S-58 | sudoku-on-screen-parent-view | Rodzic po wyjściu z gry na ekranie widzi na stronie karty, jak poszło (kiedy rozwiązane, gdzie dziecko się myliło), bez zapisu                               | —             | MS-04, US-43        | blocked     |
 | S-78 | clock-read-on-screen         | Dziecko wpisuje godzinę klawiaturą cyfr przy tarczy zegara (tryb Odczytaj) na ekranie i sprawdza ✓                                                           | —             | MS-05               | done        |
 | S-79 | count-card                   | Rodzic generuje i drukuje kartę „Policz” (jedna strona A4, jedna sprawdzalna odpowiedź) z poziomami, wyborem „Odpowiedź”, profilem i postacią przy poleceniu | —             | MS-06, US-54, US-55 | in-progress |
-| S-80 | count-on-screen              | Dziecko liczy obrazki karty „Policz” na ekranie, podaje, ile ich jest, i sprawdza ✓                                                                          | S-79          | MS-07, US-56        | in-progress |
+| S-80 | count-on-screen              | Dziecko liczy obrazki karty „Policz” na ekranie, podaje, ile ich jest, i sprawdza ✓                                                                          | S-79          | MS-07, US-56        | done        |
 | S-81 | missing-piece                | Rodzic generuje i drukuje kartę „Brakujący element”: dziecko wskazuje, który z czterech kawałków pasuje do dziury w obrazku                                  | —             | MS-08               | proposed    |
 | S-82 | shop-card                    | Rodzic generuje i drukuje kartę „Sklepik”: dziecko łączy rzecz z ceną z kupką pieniędzy, która jest tyle warta                                               | —             | MS-09               | proposed    |
 | S-83 | find-differences             | Rodzic generuje i drukuje kartę „Znajdź różnice”: dziecko zakreśla miejsca, którymi różnią się dwa obrazki                                                   | —             | MS-10               | blocked     |
@@ -235,7 +235,7 @@ Foundations below assume these are present and do NOT re-scaffold them.
 - **Unknowns:**
   - Czy obrazki Poziomu 4 (ok. 25–30 px na telefonie) da się policzyć i odhaczyć palcem (PRD Open Questions 33). — Owner: user. Block: no.
 - **Risk:** Mało opcji i natychmiastowe ✓ ułatwiają zgadywanie zamiast liczenia; pokaże to próba z dzieckiem (PRD Open Questions 33). Wydruk próbny S-79 nie blokuje tego kawałka. Nowe zdanie głośnika trzeba dodać w każdym języku i do listy nagrań S-77.
-- **Status:** in-progress
+- **Status:** done
 
 ### S-81: Karta „Brakujący element”
 
@@ -295,7 +295,7 @@ Issues na GitHubie kamienia M-9: #698–#705, #697, #791 i #818–#820. #697 i #
 | S-58       | sudoku-on-screen-parent-view | „Jak poszło” po grze na ekranie | no                    | GitHub 705; blokuje test makiety z dzieckiem                   |
 | S-78       | clock-read-on-screen         | Zegar: tryb Odczytaj na ekranie | no                    | GitHub 697; zrobione, w archiwum                               |
 | S-79       | count-card                   | Karta „Policz”                  | no                    | Brak issue; w toku: wydruk 1:1 i próba z dzieckiem             |
-| S-80       | count-on-screen              | Karta „Policz” na ekranie       | no                    | GitHub 791; w toku: próba na telefonie i z dzieckiem           |
+| S-80       | count-on-screen              | Karta „Policz” na ekranie       | no                    | GitHub 791; zrobione, w archiwum                               |
 | S-81       | missing-piece                | Karta „Brakujący element”       | yes                   | GitHub 818; szkic w context/changes/new-cards-mockups          |
 | S-82       | shop-card                    | Karta „Sklepik”                 | yes                   | GitHub 819; szkic w context/changes/new-cards-mockups          |
 | S-83       | find-differences             | Karta „Znajdź różnice”          | no                    | GitHub 820; czeka na obrazki                                   |
@@ -433,3 +433,4 @@ Kolorowanki oraz działania na liczbach z dopiskiem waluty zostają poza tą lis
 - **S-71: Zespół uruchamia Strykera na zakresie z ryzykiem gry na ekranie czterech kart z S-67–S-70 (`on-screen-clock`, `on-screen-coding`, `on-screen-number-maze`, `on-screen-math-crossword`) i przegląda ocalałe mutanty pojedynczo.** — Archived 2026-12-16 → `context/archive/2026-12-15-stryker-m8-on-screen-2/` (zakres `on-screen-coding` w `context/archive/2026-12-15-coding-on-screen/`). Lesson: —.
 - **S-60: Zespół ma `context/foundation/test-plan.md` zgodny ze stanem po M-8: gra na ekranie dziesięciu kart w mapie ryzyk §2 (dotyk na telefonach i małych planszach, sprawdzenie, brak zapisu, a od S-67–S-70 także kreska tarcza–zegar cyfrowy, porównanie drogi kodowania i labiryntu liczbowego, ucinanie drogi przy cofaniu, wpisywanie liczb klawiaturą cyfr), §5 (testy i e2e nowych kart) i §5a (zakresy Strykera z S-59 i S-71).** — Archived 2026-12-20 → `context/archive/2026-12-18-test-plan-m8/`. Lesson: —.
 - **S-78: Dziecko widzi na ekranie tarczę ze wskazówkami, wpisuje godzinę i minuty klawiaturą cyfr w dwa pola i sprawdza ✓; złe tarcze są wskazane bez dobrej odpowiedzi, po dobrym sprawdzeniu chwali postać, potem nowa plansza z tymi samymi ustawieniami (poziom, „24 h”); bez tekstu do czytania, głośnik czyta zdanie polecenia, gra niczego nie zapisuje; tryb Dorysuj zostaje do druku.** — Archived 2026-12-27 → `context/archive/2026-12-26-clock-read-on-screen/`. Lesson: —.
+- **S-80: Dziecko widzi na ekranie obrazki karty „Policz” z paska rodzica, podaje, ile ich jest, i sprawdza ✓; złe odpowiedzi są wskazane bez dobrej liczby, po dobrym sprawdzeniu chwali postać, potem nowa plansza z tymi samymi ustawieniami; bez tekstu do czytania, głośnik czyta zdanie polecenia, gra niczego nie zapisuje; karta ma tag „Interaktywna”.** — Archived 2026-12-29 → `context/archive/2026-12-28-count-on-screen/`. Lesson: —.

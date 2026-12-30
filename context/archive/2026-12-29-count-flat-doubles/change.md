@@ -1,11 +1,11 @@
 ---
 change_id: count-flat-doubles
 title: „Policz” bez płaskich dubli bogatszych rysunków
-status: impl_reviewed
+status: archived
 created: 2026-12-29
-updated: 2026-12-29
+updated: 2026-12-30
 issue: null
-archived_at: null
+archived_at: 2026-12-29T23:18:33Z
 ---
 
 ## Notes
