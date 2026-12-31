@@ -60,6 +60,19 @@ Koło, Serce, Sześciany i Duży sześcian są od Poziomu 2. Na Poziomie 1 pasek
 
 Gałąź: `claude/maze-shapes` od `main`, po scaleniu „Sklepiku”, bo obie zmiany dotykają `card-settings.ts`, `card-engines.test.ts`, słowników i PRD. Każda faza to osobny PR, a przed każdym PR jest `/10x-impl-review`.
 
+## Sesje, modele i rozumowanie
+
+Każda faza idzie w osobnej sesji i w osobnym worktree od świeżego `main`, po kolei: następna rusza po scaleniu PR poprzedniej i po jej próbach ręcznych. Sesja wczytuje tylko swoją fazę (AGENTS.md, „Reading files”), kończy kryteria automatyczne, robi `/10x-impl-review` i dopiero wtedy otwiera PR.
+
+| Faza                      | Model      | Rozumowanie | Dlaczego tyle wystarczy                                                                               |
+| ------------------------- | ---------- | ----------- | ----------------------------------------------------------------------------------------------------- |
+| 1. Reguły i losowanie     | Opus 5.6   | high        | Geometria pięciu kształtów i kontrola jednej drogi. Błąd tutaj przechodzi do wszystkich dalszych faz. |
+| 2. Kartka A4              | Opus 5.6   | medium      | Układ w milimetrach i ocena obrazu, ale wzory i wygląd są gotowe w makiecie.                          |
+| 3. Pasek i zapamiętywanie | Sonnet 5.6 | medium      | Praca według gotowych wzorów: `ClockModeChoice`, słowniki, e2e innych kart.                           |
+| 4. Próby i domknięcie     | Sonnet 5.6 | medium      | Uruchomienie Strykera, ocena mutantów pojedynczo i dokumenty; próby robi człowiek.                    |
+
+Gdy sesja na Sonnet utknie na tym samym błędzie po dwóch próbach, przejdź na Opus 5.6 z tym samym poziomem rozumowania zamiast podnosić sam poziom.
+
 ## Critical Implementation Details
 
 - **Wspólny bok:** boki sąsiadów wychodzą z różnych obliczeń i różnią się na dalekich miejscach po przecinku. Klucz z samego zaokrąglenia czasem rozdziela jeden bok na dwa, a wtedy między polami staje podwójna ściana. Trzeba porównywać z tolerancją (makieta sprawdza też sąsiednie kratki klucza). W kole, gdy liczba pól w pierścieniu się podwaja, zewnętrzny łuk pola to dwa osobne boki.

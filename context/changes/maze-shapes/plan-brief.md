@@ -56,7 +56,7 @@ Nowe kształty to graf: pole ma listę boków, a wspólny bok łączy sąsiadów
 | 4. Próby i domknięcie     | Wydruk, dziecko, testy mutacyjne, dokumenty                     | Dziecko może nie rozumieć sześcianów        |
 
 **Prerequisites:** scalony „Sklepik”, próbny wydruk makiety.
-**Estimated effort:** cztery sesje, po jednej na fazę, plus wydruk i próba z dzieckiem.
+**Estimated effort:** cztery osobne sesje, po jednej na fazę, plus wydruk i próba z dzieckiem. Fazy 1–2: Opus 5.6 (rozumowanie high, potem medium); fazy 3–4: Sonnet 5.6 (medium).
 
 ## Open Risks & Assumptions
 
