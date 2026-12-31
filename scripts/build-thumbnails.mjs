@@ -11,7 +11,7 @@ import { shopPlainInstruction } from "../src/lib/sheet/card-instructions.ts";
 import { generateShopCard } from "../src/lib/shop/generate.ts";
 import { layoutShopSheet, shopPileArea, shopTagPath } from "../src/lib/shop/layout.ts";
 import { DEFAULT_SHOP_LEVEL, shopLevelById } from "../src/lib/shop/levels.ts";
-import { shopDrawingById } from "../src/lib/shop/pictures.ts";
+import { shopSheetPicture } from "../src/lib/shop/pictures.ts";
 import { SHOP_SHEET } from "../src/lib/shop/sheet.ts";
 import { t } from "../src/i18n/t.ts";
 import { mazeEngine } from "../src/lib/maze/engine.ts";
@@ -1307,7 +1307,7 @@ function buildThumbnails(language) {
   shopLayout.rows.forEach((row, index) => {
     const { pictureId, price } = shopCard.goods[index];
     shopLines.push(
-      shadowsPictureSvg(pictureId, row.picture, true, shopDrawingById(pictureId)),
+      shadowsPictureSvg(pictureId, row.picture, false, shopSheetPicture(pictureId, false)),
       `<path d="${shopTagPath(row)}" ${shopLine}/>`,
       `<circle cx="${row.tagHole.cx}" cy="${num(row.tagHole.cy)}" r="${SHOP.tagHoleRadius}" ${shopLine}/>`,
       `<text x="${row.price.x}" y="${num(row.price.y)}" fill="#000" font-family="ui-sans-serif, system-ui, sans-serif" font-size="${SHOP.priceFontSize}" font-weight="600" text-anchor="middle">${writeMoneyValues(language, shopCard.currency, [price])}</text>`,

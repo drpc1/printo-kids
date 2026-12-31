@@ -1,11 +1,12 @@
 // The price list of "Sklepik": every picture exists and stands in its family, and every range is a range.
 import assert from "node:assert/strict";
+import { existsSync } from "node:fs";
 import { describe, test } from "node:test";
 import { familyOfCardDrawing } from "../drawings/catalog.ts";
 import { MONEY_CURRENCY_IDS } from "../money/currencies.ts";
 import { GOODS, goodOfPicture } from "./goods.ts";
 import { SHOP_DRAWING_DATA } from "./pictures.data.ts";
-import { shopDrawingById } from "./pictures.ts";
+import { shopDrawingById, shopSheetPicture } from "./pictures.ts";
 
 const OWN = new Set<string>(SHOP_DRAWING_DATA.map(({ id }) => id));
 
@@ -19,6 +20,14 @@ void describe("shop goods", () => {
         assert.ok(shopDrawingById(id), `${good.id}: no drawing ${id}`);
         assert.equal(goodOfPicture(id), good, id);
       }
+    }
+  });
+
+  void test("every picture has its gray copy for a card without colors (scripts/shop-gray.mjs)", () => {
+    for (const id of GOODS.flatMap((good) => good.pictureIds)) {
+      const gray = shopSheetPicture(id, false)?.raster?.image;
+      assert.ok(gray?.endsWith("-szary.png"), id);
+      assert.ok(existsSync(new URL(`../../../public${gray}`, import.meta.url)), `no file ${gray}`);
     }
   });
 

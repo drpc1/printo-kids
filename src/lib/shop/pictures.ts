@@ -16,6 +16,18 @@ export function shopDrawingById(id: string): ShadowPicture | undefined {
   return OWN.get(id) ?? cardDrawingById(id);
 }
 
+/** The gray copy of a drawing, shown when colors are off (made by scripts/shop-gray.mjs). */
+export function shopGrayImage(raster: { image: string }): string {
+  return raster.image.replace(/\.png$/, "-szary.png");
+}
+
+/** The drawing as the sheet shows it: in colors, or as its gray copy. */
+export function shopSheetPicture(id: string, colors: boolean): ShadowPicture | undefined {
+  const picture = shopDrawingById(id);
+  if (colors || picture?.raster === undefined) return picture;
+  return { ...picture, raster: { ...picture.raster, image: shopGrayImage(picture.raster) } };
+}
+
 const masks = new Map<string, boolean[]>();
 const differences = new Map<string, number>();
 
