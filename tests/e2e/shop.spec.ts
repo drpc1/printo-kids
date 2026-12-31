@@ -1,7 +1,7 @@
 // Provenance: shop-card (S-82, US-57, US-58, FR-070, FR-071)
 // Protects the "Sklepik" page: a parent gets from the catalog to a card where every price has one pile, a new level or
 // currency lays out a new card while "Kolory" keeps it, the currency follows the language of the page until the parent
-// picks one, the bar comes back after a reload, and on a phone Generuj and Drukuj do not cover each other. It does not
+// picks one, the bar comes back after a reload, and on a phone Generuj, Drukuj and Profil do not cover each other. It does not
 // prove the printed page; the trial print in the plan does.
 import { expect, test, type Locator, type Page } from "@playwright/test";
 
@@ -158,7 +158,7 @@ test("the level, the currency and the colors come back after a reload, apart fro
   await expect(page.getByRole("button", { name: "Waluta: zł" })).toBeVisible();
 });
 
-test("Generuj and Drukuj do not cover each other and the page does not scroll sideways", async ({ page }) => {
+test("Generuj, Drukuj and Profil do not cover each other and the page does not scroll sideways", async ({ page }) => {
   await open(page);
   await generate(page);
 
@@ -169,13 +169,19 @@ test("Generuj and Drukuj do not cover each other and the page does not scroll si
   expect(widths.scroll).toBeLessThanOrEqual(widths.inner);
   const generateBox = await page.getByRole("button", { name: "Generuj" }).boundingBox();
   const printBox = await page.getByRole("button", { name: "Drukuj" }).boundingBox();
-  if (generateBox === null || printBox === null) {
+  const profileBox = await page.getByRole("button", { name: "Profil", exact: true }).boundingBox();
+  if (generateBox === null || printBox === null || profileBox === null) {
     throw new Error("a button has no box");
   }
-  const apart =
-    generateBox.x + generateBox.width <= printBox.x ||
-    printBox.x + printBox.width <= generateBox.x ||
-    generateBox.y + generateBox.height <= printBox.y ||
-    printBox.y + printBox.height <= generateBox.y;
-  expect(apart).toBe(true);
+  const boxes = [generateBox, printBox, profileBox];
+  for (const [index, first] of boxes.entries()) {
+    for (const second of boxes.slice(index + 1)) {
+      const apart =
+        first.x + first.width <= second.x ||
+        second.x + second.width <= first.x ||
+        first.y + first.height <= second.y ||
+        second.y + second.height <= first.y;
+      expect(apart).toBe(true);
+    }
+  }
 });

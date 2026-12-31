@@ -180,7 +180,7 @@ function pageOf(key) {
       return paths(second);
     case "money":
     case "currency":
-      return `${paths("pieniadze")}, ${HOW_IT_WORKS}`;
+      return `${paths("pieniadze", "sklepik")}, ${HOW_IT_WORKS}`;
     case "level":
     case "age":
       return `pasek ${named("bar.level")} na stronach kart`;

@@ -9,7 +9,7 @@ import { LANGUAGES } from "../src/i18n/languages.ts";
 import { writeMoneyValues } from "../src/lib/money/write-values.ts";
 import { shopPlainInstruction } from "../src/lib/sheet/card-instructions.ts";
 import { generateShopCard } from "../src/lib/shop/generate.ts";
-import { layoutShopSheet, shopPileArea } from "../src/lib/shop/layout.ts";
+import { layoutShopSheet, shopPileArea, shopTagPath } from "../src/lib/shop/layout.ts";
 import { DEFAULT_SHOP_LEVEL, shopLevelById } from "../src/lib/shop/levels.ts";
 import { shopDrawingById } from "../src/lib/shop/pictures.ts";
 import { SHOP_SHEET } from "../src/lib/shop/sheet.ts";
@@ -1306,13 +1306,9 @@ function buildThumbnails(language) {
   const shopLine = `fill="#fff" stroke="#000" stroke-width="${SHOP.tagStroke}" stroke-linejoin="round"`;
   shopLayout.rows.forEach((row, index) => {
     const { pictureId, price } = shopCard.goods[index];
-    const { x, y, width, height } = row.tag;
-    const corner = SHOP.tagCorner;
-    const tip = x + SHOP.tagPoint;
-    const tag = `M ${x} ${num(row.cy)} L ${tip} ${num(y)} H ${x + width - corner} Q ${x + width} ${num(y)} ${x + width} ${num(y + corner)} V ${num(y + height - corner)} Q ${x + width} ${num(y + height)} ${x + width - corner} ${num(y + height)} H ${tip} Z`;
     shopLines.push(
       shadowsPictureSvg(pictureId, row.picture, true, shopDrawingById(pictureId)),
-      `<path d="${tag}" ${shopLine}/>`,
+      `<path d="${shopTagPath(row)}" ${shopLine}/>`,
       `<circle cx="${row.tagHole.cx}" cy="${num(row.tagHole.cy)}" r="${SHOP.tagHoleRadius}" ${shopLine}/>`,
       `<text x="${row.price.x}" y="${num(row.price.y)}" fill="#000" font-family="ui-sans-serif, system-ui, sans-serif" font-size="${SHOP.priceFontSize}" font-weight="600" text-anchor="middle">${writeMoneyValues(language, shopCard.currency, [price])}</text>`,
       `<circle cx="${row.dotLeft.cx}" cy="${num(row.dotLeft.cy)}" r="${shopLayout.dotRadius}" fill="#000"/>`,

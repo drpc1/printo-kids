@@ -66,6 +66,24 @@ export function pileFits(pile: readonly number[], currency: MoneyCurrencyId, lev
   return fitsFrame(pile, currency, level, rowHeight(level, SHOP_SHEET.bandHeight) - SHOP_SHEET.rowGap);
 }
 
+/** The price tag as an SVG path: a rectangle with rounded right corners and a pointed left end. */
+export function shopTagPath({ tag, cy }: ShopRowLayout): string {
+  const { x, y, width, height } = tag;
+  const right = x + width;
+  const bottom = y + height;
+  const corner = SHOP_SHEET.tagCorner;
+  return [
+    `M ${x} ${cy}`,
+    `L ${x + SHOP_SHEET.tagPoint} ${y}`,
+    `H ${right - corner}`,
+    `Q ${right} ${y} ${right} ${y + corner}`,
+    `V ${bottom - corner}`,
+    `Q ${right} ${bottom} ${right - corner} ${bottom}`,
+    `H ${x + SHOP_SHEET.tagPoint}`,
+    "Z",
+  ].join(" ");
+}
+
 /**
  * Places the instruction and the pairs: rows spread evenly from under the instruction to the bottom margin, the good
  * and its price tag on the left, the pile of `pileOrder` on the right, a dot on the inner side of each. Throws when

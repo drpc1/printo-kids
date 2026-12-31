@@ -9,29 +9,11 @@ import { writeMoneyValues } from "@/lib/money/write-values";
 import { shopPlainInstruction } from "@/lib/sheet/card-instructions";
 import { layoutPlainInstruction } from "@/lib/sheet/plain-instruction";
 import { instructionBoxHeight } from "@/lib/sheet/speech";
-import { layoutShopSheet, shopPileArea, type ShopRowLayout } from "@/lib/shop/layout";
+import { layoutShopSheet, shopPileArea, shopTagPath } from "@/lib/shop/layout";
 import { shopDrawingById } from "@/lib/shop/pictures";
 import { SHOP_SHEET } from "@/lib/shop/sheet";
 import type { ShopCard } from "@/lib/shop/types";
 import { cn } from "@/lib/utils";
-
-/** The price tag: a rectangle with rounded right corners and a pointed left end. */
-function tagPath({ tag, cy }: ShopRowLayout): string {
-  const { x, y, width, height } = tag;
-  const right = x + width;
-  const bottom = y + height;
-  const corner = SHOP_SHEET.tagCorner;
-  return [
-    `M ${x} ${cy}`,
-    `L ${x + SHOP_SHEET.tagPoint} ${y}`,
-    `H ${right - corner}`,
-    `Q ${right} ${y} ${right} ${y + corner}`,
-    `V ${bottom - corner}`,
-    `Q ${right} ${bottom} ${right - corner} ${bottom}`,
-    `H ${x + SHOP_SHEET.tagPoint}`,
-    "Z",
-  ].join(" ");
-}
 
 /**
  * The A4 sheet of "Sklepik": the instruction, then one row per pair with the good and its price tag on the left, a pile
@@ -87,7 +69,7 @@ export function ShopSheet({
           <g key={index} data-row={index}>
             {picture !== undefined ? <PictureInField picture={picture} field={row.picture} shadow={!colors} /> : null}
             <path
-              d={tagPath(row)}
+              d={shopTagPath(row)}
               fill="var(--card)"
               stroke="var(--foreground)"
               strokeWidth={sheet.tagStroke}
