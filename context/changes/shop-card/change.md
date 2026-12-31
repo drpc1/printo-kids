@@ -1,7 +1,7 @@
 ---
 change_id: shop-card
 title: Karta „Sklepik” do druku (S-82)
-status: impl_reviewed
+status: implementing
 created: 2026-12-29
 updated: 2026-12-31
 issue: 819

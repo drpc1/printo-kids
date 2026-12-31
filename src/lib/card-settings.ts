@@ -36,6 +36,8 @@ import { DEFAULT_MONEY_LEVEL_ID, MONEY_LEVEL_IDS, type MoneyLevelId } from "./mo
 import { DEFAULT_NONOGRAM_SIZE_ID, NONOGRAM_SIZES, type NonogramSizeId } from "./nonogram/sizes.ts";
 import { DEFAULT_ODD_ONE_OUT_LEVEL_ID, ODD_ONE_OUT_LEVELS, type OddOneOutLevelId } from "./odd-one-out/levels.ts";
 import { DEFAULT_SHADOWS_LEVEL_ID, SHADOWS_LEVELS, type ShadowsLevelId } from "./shadows/levels.ts";
+import { DEFAULT_SHOP_LEVEL, SHOP_LEVEL_IDS } from "./shop/levels.ts";
+import type { ShopSettings } from "./shop/types.ts";
 import { DEFAULT_NUMBER_MAZE_LEVEL_ID, NUMBER_MAZE_LEVEL_IDS, type NumberMazeLevelId } from "./number-maze/levels.ts";
 import { DEFAULT_SIZE_ORDER_LEVEL_ID, SIZE_ORDER_LEVELS, type SizeOrderLevelId } from "./size-order/levels.ts";
 import {
@@ -88,6 +90,9 @@ export interface MoneySettings {
  * of this card is saved: the page fills it with the currency of its language (`cardSettingsOf`).
  */
 export type StoredMoneySettings = Omit<MoneySettings, "currency"> & Partial<Pick<MoneySettings, "currency">>;
+
+/** "Sklepik" (S-82): its currency is its own, not the one of "Kto ma więcej"; stored like that one. */
+export type StoredShopSettings = Omit<ShopSettings, "currency"> & Partial<Pick<ShopSettings, "currency">>;
 
 export interface OddOneOutSettings {
   level: OddOneOutLevelId;
@@ -177,6 +182,7 @@ export interface CardSettingsMap {
   liczby?: NumberMazeSettings;
   cienie?: ShadowsSettings;
   policz?: CountSettings;
+  sklepik?: StoredShopSettings;
 }
 
 export type CardSettingsId = keyof CardSettingsMap;
@@ -199,17 +205,18 @@ export const CARD_SETTINGS_IDS: readonly CardSettingsId[] = [
   "liczby",
   "cienie",
   "policz",
+  "sklepik",
 ];
 
 type StoredCards = { [K in CardSettingsId]-?: NonNullable<CardSettingsMap[K]> };
 
 /** The settings as a page uses them: like the stored ones, with the currency always there. */
-type FullCards = Omit<StoredCards, "pieniadze"> & { pieniadze: MoneySettings };
+type FullCards = Omit<StoredCards, "pieniadze" | "sklepik"> & { pieniadze: MoneySettings; sklepik: ShopSettings };
 
 /** The settings of one card, every field present. */
 export type CardSettingsOf<K extends CardSettingsId> = FullCards[K];
 
-/** The money card has no currency here: its default depends on the language of the page. */
+/** A card with money has no currency here: its default depends on the language of the page. */
 const DEFAULTS: StoredCards = {
   labirynt: { level: DEFAULT_LEVEL_ID },
   symetria: { level: DEFAULT_SYMMETRY_LEVEL_ID, colors: false, category: DEFAULT_OBJECT_CATEGORY_ID },
@@ -228,7 +235,13 @@ const DEFAULTS: StoredCards = {
   liczby: { level: DEFAULT_NUMBER_MAZE_LEVEL_ID },
   cienie: { level: DEFAULT_SHADOWS_LEVEL_ID },
   policz: { level: DEFAULT_COUNT_LEVEL_ID, answerMode: DEFAULT_COUNT_ANSWER_MODE, colors: false },
+  sklepik: { level: DEFAULT_SHOP_LEVEL, colors: false },
 };
+
+/** The cards whose currency follows the language of the page until the parent picks one. */
+function hasCurrency(cardId: CardSettingsId): boolean {
+  return cardId === "pieniadze" || cardId === "sklepik";
+}
 
 export function defaultCardSettings<K extends CardSettingsId>(language: LanguageId, cardId: K): CardSettingsOf<K> {
   return cardSettingsOf(language, {}, cardId);
@@ -244,7 +257,7 @@ export function cardSettingsOf<K extends CardSettingsId>(
   cardId: K,
 ): CardSettingsOf<K> {
   const settings = { ...(map[cardId] ?? DEFAULTS[cardId]) };
-  if (cardId === "pieniadze") {
+  if (hasCurrency(cardId)) {
     const money = settings as StoredMoneySettings;
     money.currency ??= defaultMoneyCurrency(language);
   }
@@ -265,7 +278,7 @@ export function withCardSettings<K extends CardSettingsId>(
 /**
  * Reads the stored `cards` field of a profile or of the last-used parameters. Anything unreadable becomes the
  * default of that one field; a card that is absent stays absent, so the page starts from its defaults. So does the
- * currency of the money card: its default depends on the language of the page, which a stored record does not know.
+ * currency of a card with money: its default depends on the language of the page, which a stored record does not know.
  */
 export function parseCardSettings(raw: unknown): CardSettingsMap {
   if (!isRecord(raw)) {
@@ -318,7 +331,7 @@ function parseCard<K extends CardSettingsId>(cardId: K, stored: Record<string, u
   for (const [field, fallback] of Object.entries(DEFAULTS[cardId])) {
     parsed[field] = fieldValue(cardId, field, stored[field], fallback);
   }
-  if (cardId === "pieniadze" && MONEY_CURRENCY_IDS.includes(stored.currency as MoneyCurrencyId)) {
+  if (hasCurrency(cardId) && MONEY_CURRENCY_IDS.includes(stored.currency as MoneyCurrencyId)) {
     parsed.currency = stored.currency;
   }
 
@@ -387,6 +400,8 @@ function levelIds(cardId: CardSettingsId): readonly string[] {
       return SHADOWS_LEVELS.map((level) => level.id);
     case "policz":
       return COUNT_LEVEL_IDS;
+    case "sklepik":
+      return SHOP_LEVEL_IDS;
   }
 }
 

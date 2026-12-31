@@ -200,7 +200,7 @@ test.describe("English profile corner and catalog badges", () => {
     await expect(summary.getByRole("list", { name: "Cards with this profile’s settings" })).toContainText(
       "MazeLevel 1 ›",
     );
-    await summary.getByText("Default (16)", { exact: true }).click();
+    await summary.getByText("Default (17)", { exact: true }).click();
     await expect(summary.getByRole("list", { name: "Cards with default settings" })).toBeVisible();
     expect(await summary.innerText()).not.toMatch(POLISH_LETTERS);
     await summary.getByRole("button", { name: "Close", exact: true }).click();
@@ -269,7 +269,7 @@ test.describe("English profile corner and catalog badges", () => {
     const summary = page.getByRole("dialog", { name: "Ania", exact: true });
     const used = summary.getByRole("list", { name: "Cards with this profile’s settings" });
     await expect(used).toContainText("Sudoku9×9 · easy · shapes · colours ›");
-    await expect(summary.getByText("Default (15)", { exact: true })).toBeVisible();
+    await expect(summary.getByText("Default (16)", { exact: true })).toBeVisible();
     expect(await summary.innerText()).not.toMatch(POLISH_LETTERS);
   });
 });

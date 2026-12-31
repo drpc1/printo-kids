@@ -1,20 +1,10 @@
 // "Sklepik" as a card kind: `shopSpec` wraps `shopCardProblems`, `shopEngine` wraps the generator. Running out of
 // attempts is `CardExhausted`; the engine never returns null.
-import {
-  CardExhausted,
-  VerifiedCard,
-  type CardEngine,
-  type CardKindId,
-  type CardProblem,
-  type CardSpec,
-} from "../card-contract.ts";
+import { CardExhausted, VerifiedCard, type CardEngine, type CardProblem, type CardSpec } from "../card-contract.ts";
 import { shopCardKey, shopCardProblems, type ShopCard, type ShopSettings } from "./card.ts";
 import { generateShopCard, MAX_ATTEMPTS } from "./generate.ts";
 import { goodOfPicture } from "./goods.ts";
 import { shopLevelById } from "./levels.ts";
-
-// The kind enters `CARD_KINDS` with the page (phase 3), which removes this cast.
-const KIND = "sklepik" as unknown as CardKindId;
 
 type Bad = CardSpec<ShopSettings, ShopCard>["knownBad"][number];
 
@@ -83,7 +73,7 @@ function knownBad(): readonly Bad[] {
 let knownBadCache: readonly Bad[] | undefined;
 
 export const shopSpec: CardSpec<ShopSettings, ShopCard> = {
-  kind: KIND,
+  kind: "sklepik",
   problems: shopProblems,
   keyOf: shopCardKey,
   contentKey: (settings) => `${settings.currency}:${settings.level}`,

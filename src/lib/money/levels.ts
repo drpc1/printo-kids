@@ -1,8 +1,9 @@
-import { languageTag, type LanguageId } from "../../i18n/languages.ts";
+import type { LanguageId } from "../../i18n/languages.ts";
 import { t } from "../../i18n/t.ts";
 import { levelBarLabel, levelLabel, type LevelName, type LevelOption } from "../level-text.ts";
 import { pieceKind, PIECES, type MoneyCurrencyId } from "./currencies.ts";
 import { MAX_NOTES, MAX_NOTES_WITHOUT_COINS, MAX_PIECES, MONEY_SHEET } from "./sheet.ts";
+import { writeMoneyValues } from "./write-values.ts";
 
 /** The levels of the "Kto ma więcej" card. The card does not name its levels after an age. */
 export type MoneyLevelId = "latwy" | "sredni" | "trudny";
@@ -65,19 +66,11 @@ const MISLEADING: Record<MoneyLevelId, { min: number; max: number }> = {
   trudny: { min: 3, max: 5 },
 };
 
-/** Values with the sign of their currency, as the language writes them: "1, 2 i 5 zł", "€1 and €2". */
-function writeValues(language: LanguageId, currency: MoneyCurrencyId, values: readonly number[]): string {
-  const joined = new Intl.ListFormat(languageTag(language), { type: "conjunction" }).format(
-    values.map((value) => t(language, `money.value.${currency}`, { value })),
-  );
-  return t(language, `money.list.${currency}`, { values: joined });
-}
-
 /** Half a sentence about what changes, composed from the nominals of the level. */
 export function moneyLevelDescription(language: LanguageId, level: MoneyLevel): string {
   const { id, currency, nominals } = level;
   if (id === "trudny") {
-    const amount = writeValues(language, currency, nominals.slice(-1));
+    const amount = writeMoneyValues(language, currency, nominals.slice(-1));
     return PIECES[currency].some((piece) => piece.kind === "coin")
       ? t(language, "money.level.trudnyCoinsAndNotes", { amount })
       : t(language, "money.level.trudnyNotes", { amount });
@@ -88,7 +81,7 @@ export function moneyLevelDescription(language: LanguageId, level: MoneyLevel): 
       return [];
     }
     const form = values.length === 1 ? "one" : "many";
-    return [t(language, `money.${kind}.${form}`, { values: writeValues(language, currency, values) })];
+    return [t(language, `money.${kind}.${form}`, { values: writeMoneyValues(language, currency, values) })];
   });
   return t(language, `money.level.${id}`, { pieces: parts.join(", ") });
 }

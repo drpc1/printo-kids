@@ -12,11 +12,12 @@ import { dictationLevelById } from "./dictation/levels.ts";
 import { levelLabel, type LevelName } from "./level-text.ts";
 import { mathCrosswordLevelById } from "./math-crossword/levels.ts";
 import { levelById } from "./maze/levels.ts";
-import { defaultMoneyCurrency, moneyCurrencyById } from "./money/currencies.ts";
+import { defaultMoneyCurrency, moneyCurrencyById, type MoneyCurrencyId } from "./money/currencies.ts";
 import { moneyLevelById } from "./money/levels.ts";
 import { nonogramSizeById } from "./nonogram/sizes.ts";
 import { numberMazeLevelById } from "./number-maze/levels.ts";
 import { shadowsLevelById } from "./shadows/levels.ts";
+import { shopLevelById } from "./shop/levels.ts";
 import { sizeOrderLevelById } from "./size-order/levels.ts";
 import { oddOneOutLevelById } from "./odd-one-out/levels.ts";
 import { patternLinesHasGuides, patternLinesLevelById } from "./pattern-lines/levels.ts";
@@ -130,13 +131,22 @@ function summaryParts(language: LanguageId, cardId: string, profile: ChildProfil
       }
       const settings = cardSettingsOf(language, cards, "pieniadze");
       const level = moneyLevelById(settings.level, settings.currency);
-      // The default currency of the page's language goes without a sign.
-      const currency =
-        settings.currency === defaultMoneyCurrency(language) ? [] : [moneyCurrencyById(settings.currency).symbol];
       return {
         badge: badgeOf(language, level),
         level: levelLabel(language, level.name),
-        extras: [...currency, ...colorsExtra(language, settings.colors)],
+        extras: [...currencyExtra(language, settings.currency), ...colorsExtra(language, settings.colors)],
+      };
+    }
+    case "sklepik": {
+      if (cards.sklepik === undefined) {
+        return null;
+      }
+      const settings = cardSettingsOf(language, cards, "sklepik");
+      const level = shopLevelById(settings.level);
+      return {
+        badge: badgeOf(language, level),
+        level: levelLabel(language, level.name),
+        extras: [...currencyExtra(language, settings.currency), ...colorsExtra(language, settings.colors)],
       };
     }
     case "niepasuje": {
@@ -271,6 +281,11 @@ function sudokuParts(language: LanguageId, settings: CardSettingsMap["sudoku"]):
   const symbols = sudokuHasSymbolChoice(settings.size) ? [t(language, symbolsKey)] : [];
   const colors = colorsExtra(language, settings.symbols === "shapes" && settings.colors);
   return { badge: head, level: head, extras: [...symbols, ...colors] };
+}
+
+/** The default currency of the page's language goes without a sign. */
+function currencyExtra(language: LanguageId, currency: MoneyCurrencyId): string[] {
+  return currency === defaultMoneyCurrency(language) ? [] : [moneyCurrencyById(currency).symbol];
 }
 
 function colorsExtra(language: LanguageId, colors: boolean): string[] {

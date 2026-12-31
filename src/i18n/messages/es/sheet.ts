@@ -49,4 +49,6 @@ export const sheet = {
   "sheet.policz.zakresl.instruction": "Cuenta los dibujos. Rodea cuántos hay.",
   "sheet.policz.wpisz.instruction": "Cuenta los dibujos. Escribe cuántos hay.",
   "sheet.policz.wymieszane.instruction": "Cuenta los dibujos iguales. Escribe cuántos hay.",
+  // "Sklepik": one instruction for every level.
+  "sheet.sklepik.instruction": "¿Cuánto pagas? Une cada precio con el dinero que necesitas.",
 } satisfies Translation<typeof source>;

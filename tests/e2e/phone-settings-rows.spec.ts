@@ -153,6 +153,7 @@ const CARD_PAGES: { path: string; label: string; controls: RegExp[]; prepare?: (
   { path: "/number-maze", label: "number-maze", controls: [/^Postać:/, /^Poziom:/] },
   { path: "/count", label: "count", controls: [/^Postać:/, /^Poziom:/, /^Odpowiedź:/] },
   { path: "/shadows", label: "shadows", controls: [/^Postać:/, /^Poziom:/] },
+  { path: "/shop", label: "shop", controls: [/^Postać:/, /^Waluta:/, /^Poziom:/] },
 ];
 
 for (const card of CARD_PAGES) {

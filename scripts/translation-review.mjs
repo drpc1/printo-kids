@@ -130,7 +130,7 @@ const paths = (...ids) =>
     .join(", ");
 
 const BAR_PAGES = {
-  "bar.currency": ["pieniadze"],
+  "bar.currency": ["pieniadze", "sklepik"],
   "bar.mode": ["zegar", "kodowanie"],
   "bar.chooseMode": ["zegar", "kodowanie"],
   "bar.h24": ["zegar"],

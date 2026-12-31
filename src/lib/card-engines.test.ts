@@ -22,6 +22,7 @@ import { MATH_CROSSWORD_LEVELS } from "./math-crossword/levels.ts";
 import { LEVELS } from "./maze/levels.ts";
 import { MONEY_CURRENCY_IDS } from "./money/currencies.ts";
 import { MONEY_LEVEL_IDS } from "./money/levels.ts";
+import { SHOP_LEVEL_IDS } from "./shop/levels.ts";
 import { ODD_ONE_OUT_LEVELS } from "./odd-one-out/levels.ts";
 import { PATTERN_LINES_LEVELS } from "./pattern-lines/levels.ts";
 import { NONOGRAM_SIZES } from "./nonogram/sizes.ts";
@@ -247,6 +248,21 @@ const INVENTORY: Inventory = {
       { level: MONEY_LEVEL_IDS[0], currency: "eur", colors: false },
     ],
     decoration: [{ level: MONEY_LEVEL_IDS[0], currency: "pln", colors: true }],
+  },
+  // The currency of "Sklepik" is its own; colors only change how the same card is drawn.
+  sklepik: {
+    settingsList: MONEY_CURRENCY_IDS.flatMap((currency) =>
+      SHOP_LEVEL_IDS.map((level) => ({ level, currency, colors: false })),
+    ),
+    label: (settings) => `${settings.currency}/${settings.level}`,
+    mayExhaust: () => false,
+    usesPreviousKey: true,
+    base: { level: SHOP_LEVEL_IDS[0], currency: "pln", colors: false },
+    content: [
+      { level: SHOP_LEVEL_IDS[1], currency: "pln", colors: false },
+      { level: SHOP_LEVEL_IDS[0], currency: "eur", colors: false },
+    ],
+    decoration: [{ level: SHOP_LEVEL_IDS[0], currency: "pln", colors: true }],
   },
   // Colors are part of the task here (the color rule), so they change the content, and nothing is only decoration.
   niepasuje: {

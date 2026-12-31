@@ -17,6 +17,7 @@ import { ODD_ONE_OUT_LEVELS } from "./odd-one-out/levels.ts";
 import { PATTERN_LINES_LEVELS } from "./pattern-lines/levels.ts";
 import { SEQUENCE_LEVELS } from "./sequence/levels.ts";
 import { SHADOWS_LEVELS } from "./shadows/levels.ts";
+import { SHOP_LEVELS } from "./shop/levels.ts";
 import { SIZE_ORDER_LEVELS } from "./size-order/levels.ts";
 import { SUDOKU_LEVELS, SUDOKU_SIZES, sudokuLevelDescription } from "./sudoku/levels.ts";
 import { SYMMETRY_LEVELS } from "./symmetry/levels.ts";
@@ -85,6 +86,7 @@ const LEVEL_GROUPS: Record<CardKindId, (language: LanguageId) => readonly CardLe
   krzyzowka: single(MATH_CROSSWORD_LEVELS),
   pieniadze: moneyGroups,
   policz: single(COUNT_LEVELS),
+  sklepik: single(SHOP_LEVELS),
   niepasuje: single(ODD_ONE_OUT_LEVELS),
   labirynt: single(MAZE_LEVELS),
   liczby: single(NUMBER_MAZE_LEVELS),
