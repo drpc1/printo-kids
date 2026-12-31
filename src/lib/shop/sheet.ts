@@ -1,7 +1,8 @@
 /**
  * How the "Sklepik" card is drawn, in page units (mm on an A4 sheet). Values from the mockup accepted on 2026-12-30
- * (context/changes/shop-card/makieta.mts); the trial print decides (phase 4). Horizontal positions count from the left
- * edge of the page.
+ * (context/changes/shop-card/makieta.mts), except the left column: on 2026-12-31 the picture got smaller and moved left
+ * with the tag, so the dots stand 32.5 mm apart instead of 24. The trial print decides (phase 4). Horizontal positions
+ * count from the left edge of the page.
  */
 export const SHOP_SHEET = {
   /** A4 portrait. */

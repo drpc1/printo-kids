@@ -47,7 +47,8 @@ void describe("shop layout", () => {
               assert.ok(row.frame.y >= SHOP_SHEET.inset + box + SHOP_SHEET.bandGap);
               assert.ok(picture.x + picture.width < row.tag.x);
               assert.ok(row.tag.x + row.tag.width < row.dotLeft.cx - layout.dotRadius);
-              assert.ok(row.dotLeft.cx + layout.dotRadius < row.dotRight.cx - layout.dotRadius);
+              // Room for the child's line: 24 mm of the mockup was too tight (decision 2026-12-31).
+              assert.ok(row.dotRight.cx - row.dotLeft.cx >= 30);
               assert.ok(row.dotRight.cx + layout.dotRadius < row.frame.x);
               for (const next of layout.rows.slice(index + 1, index + 2))
                 assert.ok(row.frame.y + row.frame.height < next.frame.y);

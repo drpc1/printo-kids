@@ -127,6 +127,7 @@ Zaakceptowane przez użytkowniczkę 2026-12-30. Tam, gdzie różnią się od opi
 - **Rodziny**: nowe rysunki mają rodziny z `towary.mts` (np. `pieczywo`, `slodycze`, `zabawki`, `buty`), więc test „rysunek należy do swojej rodziny” dotyczy tylko rysunków z katalogu.
 - **Poza zakresem cen**: hulajnoga i kurtka są w złotych droższe niż 50, więc na kartach w złotych ich nie ma. Test nie wymaga, żeby każdy towar pojawiał się w każdej walucie.
 - **Cena na metce**: zapis zależny od języka strony, jak w fazie 3 („$5” po angielsku, „5 $” po polsku).
+- **Miejsce na kreskę** (zmiana z 2026-12-31, po podglądzie z fazy 2): kropki dzieli 32,5 mm, a nie 24 mm jak na makiecie; rysunek ma najwyżej 38 mm, a towar i metka stoją bliżej lewej krawędzi. Obowiązują wartości z `src/lib/shop/sheet.ts`.
 
 ## Phase 2: Logika karty
 

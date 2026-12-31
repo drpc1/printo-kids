@@ -1760,7 +1760,7 @@ Towar to rzecz z jawnej listy rzeczy, które da się kupić, z rysunkiem z katal
 
 Wartości są startowe. Na Poziomie 1 co najmniej jedna kupka to jedna sztuka warta więcej niż 1, żeby dziecko zobaczyło, że jedna moneta może być warta 5, a co najmniej dwie to kilka jedynek. Towary Poziomu 1 to drobiazgi: owoce, warzywa, pieczywo, słodycze, lody, drobne przybory szkolne i drobne zabawki.
 
-Towary na karcie są wymieszane: najwyżej jeden z rodziny rysunków i najwyżej jeden tego samego rodzaju (kapelusz albo lody bywają w kilku rodzinach). Cienie każdych dwóch towarów na karcie różnią się co najmniej o ten sam próg co w karcie „Który nie pasuje”.
+Towary na karcie są wymieszane: najwyżej jeden z rodziny rysunków i najwyżej jeden tego samego rodzaju (czapka jest w dwóch rodzinach). Cienie każdych dwóch towarów na karcie różnią się co najmniej o ten sam próg co w karcie „Który nie pasuje”.
 
 Kolory (US-58): osobne ustawienie rodzica, niezależne od poziomu, domyślnie wyłączone (towary jako czarne cienie, pieniądze czarnym konturem). Włączone: kolorowe rysunki towarów i kolorowe pieniądze; metki, ramki i ceny zostają czarne. Przełącznik nie układa nowej karty.
 

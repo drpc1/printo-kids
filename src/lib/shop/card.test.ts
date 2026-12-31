@@ -138,6 +138,14 @@ void describe("shop card rules", () => {
 
   void test("5: Level 1 has a single piece worth more than 1", () => {
     expect(level1(replaced(LEVEL1, 0, { price: 5, pile: [1, 1, 1, 1, 1] })), ["no-single-piece"]);
+    // A single 1 is not enough: the child has to see one piece worth more than 1.
+    const rows = [
+      { goodId: "banan", price: 1, pile: [1] },
+      { goodId: "gruszka", price: 2, pile: [1, 1] },
+      LEVEL1[1],
+      LEVEL1[2],
+    ];
+    expect(level1(rows), ["no-single-piece"]);
   });
 
   void test("5: Level 1 has two piles of several ones", () => {
