@@ -155,7 +155,7 @@ Szkic agenta według zasad powyżej. Całość jest w `src/i18n/messages/pt/`. U
 | `card.krzyzowka.description`       | umas palavras cruzadas de contas | nazwa karty to „Contas cruzadas”                                                  |
 | opisy kart                         | a personagem dá-lhe os parabéns  | postać chwali dziecko                                                             |
 
-- Stopka prowadzi do angielskiego formularza opinii (pytanie 7 z planu).
+- Stopka prowadzi do portugalskiego formularza opinii (pytanie 7 z planu). Jego teksty (`survey/form-texts.md`) i napisy na banerze (`survey/`) też ma zobaczyć osoba znająca portugalski z Portugalii.
 - „Como funciona” nie nazywa Dnia Matki, Ojca, Babci i Dziadka ani Pluszowego Misia, tylko podaje postacie i daty (pytanie 10). Zostały nazwy: Dia dos Namorados, Páscoa, Dia da Criança (w Portugalii 1 czerwca, do potwierdzenia), regresso às aulas, Halloween.
 - Tylko głos brazylijski na urządzeniu: głośnik nim czyta (użytkowniczka, 2026-12-28; pytanie 5 z planu). Docelowo mają to rozwiązać nagrania (S-77).
 
