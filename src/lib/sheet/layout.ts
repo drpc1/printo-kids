@@ -53,7 +53,14 @@ export interface SheetLayout {
 }
 
 /** A caption under or over the middle of its column, or flush with the outer wall when the margin is too close. */
-function placeLabel(text: string, center: number, y: number, size: number, left: number, right: number): SheetAnchor {
+export function placeLabel(
+  text: string,
+  center: number,
+  y: number,
+  size: number,
+  left: number,
+  right: number,
+): SheetAnchor {
   const half = estimatedTextWidth(text, size) / 2;
   if (center - half - left < LABEL_RESERVE) {
     return { x: left, y, text, textAnchor: "start" };

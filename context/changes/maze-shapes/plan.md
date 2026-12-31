@@ -156,6 +156,8 @@ Nowe kształty istnieją w logice, są losowane i sprawdzane, a ustawienia umiej
 - Makieta wydrukowana 1:1 (Koło, Serce, Sześciany i Duży sześcian na Poziomach 2 i 3) jest czytelna, a jasne cienie nie zlewają się ze ścianami na drukarce czarno-białej
 - Zapis reguł w PRD zgadza się z decyzjami w `plan-brief.md`
 
+**Decyzja 2026-12-31**: wydruk z punktu 1.11 przechodzi na koniec fazy 2 i dotyczy prawdziwych kart z generatora (`wydruk-faza-2.pdf`), a nie makiety. Punkt czeka na ocenę użytkowniczki.
+
 **Implementation Note**: Po tej fazie zatrzymaj się na potwierdzenie prób ręcznych. Jeśli wydruk pokaże, że któryś kształt jest nieczytelny, usuń go z listy przed fazą 2.
 
 ---
@@ -368,11 +370,11 @@ Nie ma migracji. Zapis bez `shape` czyta się jako Kwadraty. Po wycofaniu zmiany
 
 #### Automated
 
-- [ ] 2.1 Testy układu: ściany i napisy każdego kształtu, poziomu i języka mieszczą się w marginesach 10 mm
-- [ ] 2.2 Testy układu: prostokąt znaku nie przecina żadnej ściany, a labirynt stoi w tym samym miejscu z postacią i bez niej
-- [ ] 2.3 Testy układu: pas nad znakiem równa się pasowi pod „Meta”, a w Kole pasowi pod labiryntem
-- [ ] 2.4 Test napisu: „Meta” w środku Koła mieści się w kole na każdym poziomie i w każdym języku
-- [ ] 2.5 `npm test`, `npm run lint`, `npm run depcruise`, `npx astro check` i `npm run build` są zielone
+- [x] 2.1 Testy układu: ściany i napisy każdego kształtu, poziomu i języka mieszczą się w marginesach 10 mm
+- [x] 2.2 Testy układu: prostokąt znaku nie przecina żadnej ściany, a labirynt stoi w tym samym miejscu z postacią i bez niej
+- [x] 2.3 Testy układu: pas nad znakiem równa się pasowi pod „Meta”, a w Kole pasowi pod labiryntem
+- [x] 2.4 Test napisu: „Meta” w środku Koła mieści się w kole na każdym poziomie i w każdym języku
+- [x] 2.5 `npm test`, `npm run lint`, `npm run depcruise`, `npx astro check` i `npm run build` są zielone
 
 #### Manual
 
