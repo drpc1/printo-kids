@@ -95,7 +95,7 @@ void describe("recordBarCharacter", () => {
 
     assert.deepEqual(readLastUsed(storage, ["none", "kot", "wlasne"]), {
       character: "kot",
-      cards: { labirynt: { level: "lat6" } },
+      cards: { labirynt: { level: "lat6", shape: "kwadraty" } },
     });
   });
 

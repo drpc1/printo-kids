@@ -9,7 +9,7 @@ import type { LevelId } from "./maze/levels.ts";
 import { defaultMoneyCurrency, MONEY_CURRENCIES, type MoneyCurrencyId } from "./money/currencies.ts";
 
 function profile(level: LevelId | null, cards: CardSettingsMap = {}): ChildProfile {
-  const withMaze: CardSettingsMap = level === null ? cards : { labirynt: { level }, ...cards };
+  const withMaze: CardSettingsMap = level === null ? cards : { labirynt: { level, shape: "kwadraty" }, ...cards };
   return { id: "p1", name: "Ania", character: "none", cards: withMaze };
 }
 
@@ -504,7 +504,7 @@ void describe("profileCardGroups", () => {
   });
 
   void test("the maze moves to used once its level is stored", () => {
-    const chosen = profileCardGroups("pl", profile(null, { labirynt: { level: "lat6" } }));
+    const chosen = profileCardGroups("pl", profile(null, { labirynt: { level: "lat6", shape: "kwadraty" } }));
     assert.deepEqual(
       chosen.used.map((summary) => summary.id),
       ["labirynt"],

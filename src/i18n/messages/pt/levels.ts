@@ -21,6 +21,18 @@ export const levels = {
   "levels.labirynt.lat6": "corredores estreitos, caminho longo com curvas",
   "levels.labirynt.lat7": "corredores muito estreitos, caminho muito longo",
   "levels.labirynt.nastolatek": "os corredores mais estreitos, início e meta nos cantos",
+  "mazeShape.kwadraty.label": "Quadrados",
+  "mazeShape.kwadraty.description": "labirinto retangular de quadrados",
+  "mazeShape.plaster.label": "Favo de mel",
+  "mazeShape.plaster.description": "casas como num favo de mel",
+  "mazeShape.kolo.label": "Círculo",
+  "mazeShape.kolo.description": "início na borda, meta no centro",
+  "mazeShape.serce.label": "Coração",
+  "mazeShape.serce.description": "início no recorte de cima, meta na ponta",
+  "mazeShape.szesciany.label": "Cubos",
+  "mazeShape.szesciany.description": "caminho pelas faces de cubos pequenos",
+  "mazeShape.duzyszescian.label": "Cubo grande",
+  "mazeShape.duzyszescian.description": "caminho por três faces de um cubo",
 
   // The size of a grid is told by its "quadrados": "casas grandes" alone reads as "big houses".
   "levels.symetria.lat4": "quadrados grandes, com ajuda junto ao eixo",

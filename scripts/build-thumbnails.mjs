@@ -273,7 +273,7 @@ function moneyPileSvg(values, area, currency) {
  */
 function buildThumbnails(language) {
   const level = levelById(LEVEL_ID);
-  const maze = mazeEngine.generate({ level: LEVEL_ID }, mulberry32(SEED), null).card;
+  const maze = mazeEngine.generate({ level: LEVEL_ID, shape: "kwadraty" }, mulberry32(SEED), null).card;
 
   const sheet = layoutSheet({
     pageWidth: PAGE_WIDTH,

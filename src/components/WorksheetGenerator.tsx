@@ -16,6 +16,7 @@ import { levelBarLabel, levelLabel } from "@/lib/level-text";
 import { mazeEngine, mazeSpec } from "@/lib/maze/engine";
 import type { Maze } from "@/lib/maze/generate";
 import { levelById, type Level, type LevelId } from "@/lib/maze/levels";
+import { isShapedMaze, type MazeCard } from "@/lib/maze/shaped";
 import {
   characterContentLeft,
   characterName,
@@ -52,7 +53,7 @@ export default function WorksheetGenerator() {
   const [character, setCharacter] = useState(visitStart.character);
   const [ownImageHref, setOwnImageHref] = useState(visitStart.ownImageHref ?? null);
   const favorite = useFavoriteCharacter(visit, { character, ownImageHref });
-  const [sheet, setSheet] = useState<SheetState<Maze>>({ kind: "idle", failure: null });
+  const [sheet, setSheet] = useState<SheetState<MazeCard>>({ kind: "idle", failure: null });
   const [choiceOpen, setChoiceOpen] = useState(false);
   const [levelOpen, setLevelOpen] = useState(false);
   const catalogChoice = characterRow(character === OWN_IMAGE_ID ? "none" : character);
@@ -60,7 +61,7 @@ export default function WorksheetGenerator() {
   const barThumb = character === OWN_IMAGE_ID ? ownImageHref : catalogChoice.src;
 
   function handleGenerate(): void {
-    setSheet(generateSheet(sheet, mazeEngine, { level }, Math.random));
+    setSheet(generateSheet(sheet, mazeEngine, memory.settings, Math.random));
   }
 
   function handleProfileSwitch(next: LabiryntSettings): void {
@@ -102,6 +103,7 @@ export default function WorksheetGenerator() {
 
   const sheetLevel = levelById(level);
   const view = sheetView(sheet, mazeSpec.contentKey(memory.settings));
+  const card = view.verified?.card ?? null;
   const levelControl = (
     <LevelChoiceControl level={sheetLevel} open={levelOpen} onOpenChange={setLevelOpen} onSelect={handleLevelSelect} />
   );
@@ -144,8 +146,9 @@ export default function WorksheetGenerator() {
         </>
       }
       sheet={
-        view.verified !== null ? (
-          <MazeSheet maze={view.verified.card} characterId={character} level={sheetLevel} ownImageHref={ownImageHref} />
+        // Only the squares have a sheet so far, and nothing on the page sets another shape yet.
+        card !== null && !isShapedMaze(card) ? (
+          <MazeSheet maze={card} characterId={character} level={sheetLevel} ownImageHref={ownImageHref} />
         ) : null
       }
     />

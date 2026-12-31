@@ -22,8 +22,8 @@ interface WallEdge {
 }
 
 /** A branch off the route counts as deep when its dead-end part is at least this many cells long. */
-const DEEP_BRANCH_CELLS = 5;
-const CANDIDATES_PER_SHEET = 20;
+export const DEEP_BRANCH_CELLS = 5;
+export const CANDIDATES_PER_SHEET = 20;
 const DEEP_BRANCH_WEIGHT = 3;
 const CENTER_WEIGHT = 10;
 

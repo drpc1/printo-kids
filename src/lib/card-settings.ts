@@ -26,6 +26,7 @@ import {
 import { COPY_DRAWING_LEVELS, DEFAULT_COPY_DRAWING_LEVEL_ID, type CopyDrawingLevelId } from "./copy-drawing/levels.ts";
 import { DEFAULT_DICTATION_LEVEL_ID, DICTATION_LEVELS, type DictationLevelId } from "./dictation/levels.ts";
 import { DEFAULT_LEVEL_ID, LEVELS, type LevelId } from "./maze/levels.ts";
+import { DEFAULT_MAZE_SHAPE_ID, MAZE_SHAPES, type MazeShapeId } from "./maze/shapes.ts";
 import {
   DEFAULT_MATH_CROSSWORD_LEVEL_ID,
   MATH_CROSSWORD_LEVELS,
@@ -66,6 +67,8 @@ import {
 /** The bar settings the profile and the device remember for each card kind. */
 export interface LabiryntSettings {
   level: LevelId;
+  /** As the parent chose it, also when the level does not offer it: read it through `effectiveMazeShape`. */
+  shape: MazeShapeId;
 }
 
 export interface SymmetrySettings {
@@ -218,7 +221,7 @@ export type CardSettingsOf<K extends CardSettingsId> = FullCards[K];
 
 /** A card with money has no currency here: its default depends on the language of the page. */
 const DEFAULTS: StoredCards = {
-  labirynt: { level: DEFAULT_LEVEL_ID },
+  labirynt: { level: DEFAULT_LEVEL_ID, shape: DEFAULT_MAZE_SHAPE_ID },
   symetria: { level: DEFAULT_SYMMETRY_LEVEL_ID, colors: false, category: DEFAULT_OBJECT_CATEGORY_ID },
   sekwencje: { level: DEFAULT_SEQUENCE_LEVEL_ID, colors: false },
   sudoku: { ...DEFAULT_SUDOKU_SETTINGS, colors: false },
@@ -300,7 +303,8 @@ export function parseCardSettings(raw: unknown): CardSettingsMap {
  * Reads the `cards` field of a stored record together with the maze level it used to carry in a top-level `level`
  * (profiles and last-used parameters before the maze joined `cards`). The maze level is the stored `cards.labirynt`
  * level when it is valid, otherwise a valid legacy `level`, otherwise the default. A record that has neither a
- * maze card nor a valid legacy level gets no maze entry, so the page starts from its default.
+ * maze card nor a valid legacy level gets no maze entry, so the page starts from its default. A legacy level keeps the
+ * shape stored in `cards.labirynt`, if there is one.
  */
 export function parseStoredCards(record: unknown): CardSettingsMap {
   if (!isRecord(record)) {
@@ -319,7 +323,7 @@ export function parseStoredCards(record: unknown): CardSettingsMap {
     return map;
   }
 
-  return { ...map, labirynt: { level: legacy } };
+  return { ...map, labirynt: { ...(map.labirynt ?? DEFAULTS.labirynt), level: legacy } };
 }
 
 function isMazeLevel(value: unknown): value is LevelId {
@@ -347,6 +351,9 @@ function fieldValue(cardId: CardSettingsId, field: string, value: unknown, fallb
   }
   if (field === "answerMode") {
     return COUNT_ANSWER_MODE_IDS.some((id) => id === value) ? value : fallback;
+  }
+  if (field === "shape") {
+    return MAZE_SHAPES.some((shape) => shape.id === value) ? value : fallback;
   }
   if (field === "size") {
     return SUDOKU_SIZES.some((size) => size.id === value) ? value : fallback;

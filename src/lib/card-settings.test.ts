@@ -11,10 +11,11 @@ import {
 } from "./card-settings.ts";
 import { CARD_KINDS } from "./cards.ts";
 import { LANGUAGES } from "../i18n/languages.ts";
+import { effectiveMazeShape, MAZE_SHAPES } from "./maze/shapes.ts";
 
 void describe("defaultCardSettings", () => {
   void test("every card has the defaults its page starts from today", () => {
-    assert.deepEqual(defaultCardSettings("pl", "labirynt"), { level: "lat5" });
+    assert.deepEqual(defaultCardSettings("pl", "labirynt"), { level: "lat5", shape: "kwadraty" });
     assert.deepEqual(defaultCardSettings("pl", "symetria"), { level: "lat5", colors: false, category: "wszystkie" });
     assert.deepEqual(defaultCardSettings("pl", "sekwencje"), { level: "lat5", colors: false });
     assert.deepEqual(defaultCardSettings("pl", "sudoku"), {
@@ -117,7 +118,9 @@ void describe("defaultCardSettings", () => {
     assert.deepEqual(parseCardSettings({ krzyzowka: { level: "poziom7" } }), { krzyzowka: { level: "poziom7" } });
     assert.deepEqual(parseCardSettings({ krzyzowka: { level: "lat5" } }), { krzyzowka: { level: "poziom2" } });
     assert.deepEqual(parseCardSettings({ krzyzowka: 3 }), {});
-    assert.deepEqual(parseCardSettings({ labirynt: { level: "lat5" } }), { labirynt: { level: "lat5" } });
+    assert.deepEqual(parseCardSettings({ labirynt: { level: "lat5" } }), {
+      labirynt: { level: "lat5", shape: "kwadraty" },
+    });
     assert.deepEqual(withCardSettings("pl", {}, "krzyzowka", { level: "poziom5" }), {
       krzyzowka: { level: "poziom5" },
     });
@@ -133,7 +136,9 @@ void describe("defaultCardSettings", () => {
     assert.deepEqual(parseCardSettings({ szlaczki: { level: "poziom1" } }), {
       szlaczki: { level: "poziom1", lines: true },
     });
-    assert.deepEqual(parseCardSettings({ labirynt: { level: "lat5" } }), { labirynt: { level: "lat5" } });
+    assert.deepEqual(parseCardSettings({ labirynt: { level: "lat5" } }), {
+      labirynt: { level: "lat5", shape: "kwadraty" },
+    });
     assert.deepEqual(parseCardSettings({ szlaczki: 3 }), {});
   });
 
@@ -307,21 +312,47 @@ void describe("parseCardSettings", () => {
 
   void test("unknown cards are ignored and the maze is read like any card", () => {
     assert.deepEqual(parseCardSettings({ labirynt: { level: "lat3" }, inne: { a: 1 } }), {
-      labirynt: { level: "lat3" },
+      labirynt: { level: "lat3", shape: "kwadraty" },
     });
   });
 
   void test("the maze takes only its own levels", () => {
-    assert.deepEqual(parseCardSettings({ labirynt: { level: "trudny" } }), { labirynt: { level: "lat5" } });
+    assert.deepEqual(parseCardSettings({ labirynt: { level: "trudny" } }), {
+      labirynt: { level: "lat5", shape: "kwadraty" },
+    });
     assert.deepEqual(parseCardSettings({ labirynt: { level: "nastolatek" } }), {
-      labirynt: { level: "nastolatek" },
+      labirynt: { level: "nastolatek", shape: "kwadraty" },
     });
     assert.deepEqual(parseCardSettings({ labirynt: "x" }), {});
   });
 
+  void test("the maze keeps a stored shape; a missing or unknown one reads as the squares", () => {
+    for (const { id } of MAZE_SHAPES) {
+      assert.deepEqual(parseCardSettings({ labirynt: { level: "lat6", shape: id } }), {
+        labirynt: { level: "lat6", shape: id },
+      });
+    }
+    for (const shape of [undefined, null, "trojkaty", "Serce", 3, {}]) {
+      assert.deepEqual(parseCardSettings({ labirynt: { level: "lat6", shape } }), {
+        labirynt: { level: "lat6", shape: "kwadraty" },
+      });
+    }
+  });
+
+  void test("a shape Poziom 1 does not offer stays stored and comes back with the next level", () => {
+    const heart: CardSettingsMap = { labirynt: { level: "lat4", shape: "serce" } };
+    const first = withCardSettings("pl", heart, "labirynt", { level: "lat3" });
+    assert.deepEqual(first, { labirynt: { level: "lat3", shape: "serce" } });
+    assert.deepEqual(parseCardSettings(JSON.parse(JSON.stringify(first))), first);
+    assert.equal(effectiveMazeShape("lat3", "serce"), "kwadraty");
+    assert.deepEqual(withCardSettings("pl", first, "labirynt", { level: "lat5" }), {
+      labirynt: { level: "lat5", shape: "serce" },
+    });
+  });
+
   void test("a full valid map reads back unchanged", () => {
     const map: CardSettingsMap = {
-      labirynt: { level: "lat6" },
+      labirynt: { level: "lat6", shape: "kwadraty" },
       symetria: { level: "lat7", colors: true, category: "zwierzeta" },
       sekwencje: { level: "lat4", colors: false },
       sudoku: { size: 9, level: "trudny", symbols: "digits", colors: false },
@@ -429,10 +460,10 @@ void describe("parseStoredCards", () => {
   });
 
   void test("the legacy level becomes the maze card and the other cards stay", () => {
-    assert.deepEqual(parseStoredCards({ level: "lat6" }), { labirynt: { level: "lat6" } });
+    assert.deepEqual(parseStoredCards({ level: "lat6" }), { labirynt: { level: "lat6", shape: "kwadraty" } });
     assert.deepEqual(parseStoredCards({ level: "lat6", cards: { sekwencje: { level: "lat7" } } }), {
       sekwencje: { level: "lat7", colors: false },
-      labirynt: { level: "lat6" },
+      labirynt: { level: "lat6", shape: "kwadraty" },
     });
   });
 
@@ -444,20 +475,29 @@ void describe("parseStoredCards", () => {
 
   void test("a valid cards.labirynt wins over the legacy level", () => {
     assert.deepEqual(parseStoredCards({ level: "lat6", cards: { labirynt: { level: "lat3" } } }), {
-      labirynt: { level: "lat3" },
+      labirynt: { level: "lat3", shape: "kwadraty" },
     });
   });
 
   void test("a cards.labirynt with a bad level takes a valid legacy level, then the default", () => {
     assert.deepEqual(parseStoredCards({ level: "lat6", cards: { labirynt: { level: "lat9" } } }), {
-      labirynt: { level: "lat6" },
+      labirynt: { level: "lat6", shape: "kwadraty" },
     });
     assert.deepEqual(parseStoredCards({ level: "lat9", cards: { labirynt: { level: "lat9" } } }), {
-      labirynt: { level: "lat5" },
+      labirynt: { level: "lat5", shape: "kwadraty" },
+    });
+  });
+
+  void test("a legacy level does not erase the shape stored next to a bad level", () => {
+    assert.deepEqual(parseStoredCards({ level: "lat6", cards: { labirynt: { level: "lat9", shape: "kolo" } } }), {
+      labirynt: { level: "lat6", shape: "kolo" },
+    });
+    assert.deepEqual(parseStoredCards({ level: "lat6", cards: { labirynt: { shape: "gwiazda" } } }), {
+      labirynt: { level: "lat6", shape: "kwadraty" },
     });
   });
 
   void test("garbage in cards is ignored and the legacy level still counts", () => {
-    assert.deepEqual(parseStoredCards({ level: "lat4", cards: 7 }), { labirynt: { level: "lat4" } });
+    assert.deepEqual(parseStoredCards({ level: "lat4", cards: 7 }), { labirynt: { level: "lat4", shape: "kwadraty" } });
   });
 });

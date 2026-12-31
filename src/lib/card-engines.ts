@@ -16,7 +16,7 @@ import type { DictationCard } from "./dictation/generate.ts";
 import type { MathCrosswordCard } from "./math-crossword/card.ts";
 import { mathCrosswordEngine } from "./math-crossword/engine.ts";
 import { mazeEngine } from "./maze/engine.ts";
-import type { Maze } from "./maze/generate.ts";
+import type { MazeCard } from "./maze/shaped.ts";
 import { moneyEngine } from "./money/engine.ts";
 import type { MoneyCard } from "./money/rules.ts";
 import { nonogramEngine, type AnyNonogramCard } from "./nonogram/engine.ts";
@@ -40,7 +40,7 @@ import { symmetryEngine } from "./symmetry/engine.ts";
 import type { SymmetryCard } from "./symmetry/generate.ts";
 
 interface CardTypeMap {
-  labirynt: Maze;
+  labirynt: MazeCard;
   symetria: SymmetryCard;
   sekwencje: SequenceCard;
   sudoku: SudokuCard;

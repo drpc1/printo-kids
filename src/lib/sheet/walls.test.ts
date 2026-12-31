@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, test } from "node:test";
 import { mazeEngine } from "../maze/engine.ts";
+import { isShapedMaze } from "../maze/shaped.ts";
 import type { Maze, MazeCell } from "../maze/generate.ts";
 import { collectWalls } from "./walls.ts";
 
@@ -44,7 +45,8 @@ void describe("collectWalls", () => {
   });
 
   void test("a generated maze has unique walls that stay inside the maze frame", () => {
-    const maze = mazeEngine.generate({ level: "lat5" }, () => 0.5, null).card;
+    const maze = mazeEngine.generate({ level: "lat5", shape: "kwadraty" }, () => 0.5, null).card;
+    assert.ok(!isShapedMaze(maze));
     const size = 7;
     const walls = collectWalls(maze, 3, 4, size);
     const lines = geometry(walls);

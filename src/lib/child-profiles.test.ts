@@ -194,14 +194,15 @@ void describe("writeChildProfiles", () => {
   void test("writing Zosia with rakieta and her maze level reads the same id, name, character, and cards", () => {
     const storage = memoryStorage(null);
     const profiles: ChildProfile[] = [
-      { id: "z1", name: "Zosia", character: "rakieta", cards: { labirynt: { level: "lat3" } } },
+      { id: "z1", name: "Zosia", character: "rakieta", cards: { labirynt: { level: "lat3", shape: "kwadraty" } } },
     ];
 
     assert.equal(writeChildProfiles(storage, profiles), true);
     assert.deepEqual(storage.writes, [
       {
         key: KEY,
-        value: '{"profiles":[{"id":"z1","name":"Zosia","character":"rakieta","cards":{"labirynt":{"level":"lat3"}}}]}',
+        value:
+          '{"profiles":[{"id":"z1","name":"Zosia","character":"rakieta","cards":{"labirynt":{"level":"lat3","shape":"kwadraty"}}}]}',
       },
     ]);
     assert.deepEqual(readChildProfiles(storage, ALLOWED), profiles);
@@ -316,7 +317,7 @@ void describe("withFavorite", () => {
 
   void test("saving the same favorite again changes nothing, the maze level included", () => {
     const profiles: ChildProfile[] = [
-      { id: "z1", name: "Zosia", character: "rakieta", cards: { labirynt: { level: "lat7" } } },
+      { id: "z1", name: "Zosia", character: "rakieta", cards: { labirynt: { level: "lat7", shape: "kwadraty" } } },
     ];
 
     assert.deepEqual(withFavorite(profiles, "z1", "rakieta", ALLOWED), profiles);
@@ -637,7 +638,12 @@ void describe("card settings in a profile", () => {
 void describe("a legacy profile level moves to cards.labirynt on read", () => {
   void test("a stored level reads as the maze level of the profile", () => {
     assertStoredRead(stored([{ id: "z1", name: "Zosia", character: "rakieta", level: "nastolatek" }]), [
-      { id: "z1", name: "Zosia", character: "rakieta", cards: { labirynt: { level: "nastolatek" } } },
+      {
+        id: "z1",
+        name: "Zosia",
+        character: "rakieta",
+        cards: { labirynt: { level: "nastolatek", shape: "kwadraty" } },
+      },
     ]);
   });
 
@@ -657,7 +663,10 @@ void describe("a legacy profile level moves to cards.labirynt on read", () => {
           id: "z1",
           name: "Zosia",
           character: "rakieta",
-          cards: { nonogram: { level: "trudny", category: "zwierzeta" }, labirynt: { level: "lat6" } },
+          cards: {
+            nonogram: { level: "trudny", category: "zwierzeta" },
+            labirynt: { level: "lat6", shape: "kwadraty" },
+          },
         },
       ],
     );
@@ -668,7 +677,7 @@ void describe("a legacy profile level moves to cards.labirynt on read", () => {
       stored([
         { id: "z1", name: "Zosia", character: "rakieta", level: "lat6", cards: { labirynt: { level: "lat3" } } },
       ]),
-      [{ id: "z1", name: "Zosia", character: "rakieta", cards: { labirynt: { level: "lat3" } } }],
+      [{ id: "z1", name: "Zosia", character: "rakieta", cards: { labirynt: { level: "lat3", shape: "kwadraty" } } }],
     );
   });
 
@@ -679,8 +688,8 @@ void describe("a legacy profile level moves to cards.labirynt on read", () => {
         { id: "a1", name: "Antek", character: "dinozaur", cards: { labirynt: { level: "lat9" } } },
       ]),
       [
-        { id: "z1", name: "Zosia", character: "rakieta", cards: { labirynt: { level: "lat6" } } },
-        { id: "a1", name: "Antek", character: "dinozaur", cards: { labirynt: { level: "lat5" } } },
+        { id: "z1", name: "Zosia", character: "rakieta", cards: { labirynt: { level: "lat6", shape: "kwadraty" } } },
+        { id: "a1", name: "Antek", character: "dinozaur", cards: { labirynt: { level: "lat5", shape: "kwadraty" } } },
       ],
     );
   });
@@ -700,7 +709,7 @@ void describe("a legacy profile level moves to cards.labirynt on read", () => {
 
   void test("a legacy level next to garbage cards still becomes the maze level", () => {
     assertStoredRead(stored([{ id: "z1", name: "Zosia", character: "rakieta", level: "lat4", cards: 7 }]), [
-      { id: "z1", name: "Zosia", character: "rakieta", cards: { labirynt: { level: "lat4" } } },
+      { id: "z1", name: "Zosia", character: "rakieta", cards: { labirynt: { level: "lat4", shape: "kwadraty" } } },
     ]);
   });
 
@@ -712,14 +721,15 @@ void describe("a legacy profile level moves to cards.labirynt on read", () => {
     assert.deepEqual(storage.writes, [
       {
         key: KEY,
-        value: '{"profiles":[{"id":"z1","name":"Zosia","character":"rakieta","cards":{"labirynt":{"level":"lat6"}}}]}',
+        value:
+          '{"profiles":[{"id":"z1","name":"Zosia","character":"rakieta","cards":{"labirynt":{"level":"lat6","shape":"kwadraty"}}}]}',
       },
     ]);
     assert.deepEqual(readChildProfiles(storage, ALLOWED), profiles);
   });
 
   void test("a favorite save and a catalog create keep the maze level in cards", () => {
-    const cards = { labirynt: { level: "lat6" } } as const;
+    const cards = { labirynt: { level: "lat6", shape: "kwadraty" } } as const;
     assert.deepEqual(
       withFavorite([{ id: "z1", name: "Zosia", character: "rakieta", cards }], "z1", "dinozaur", ALLOWED),
       [{ id: "z1", name: "Zosia", character: "dinozaur", cards }],
@@ -845,11 +855,13 @@ void describe("updateProfiles", () => {
     const storage = memoryStorage(stored([ania, olek]));
 
     updateProfiles(storage, ALLOWED, (list) => withFavorite(list, "a1", "dinozaur", ALLOWED));
-    updateProfiles(storage, ALLOWED, (list) => withProfileCards(list, "o1", { labirynt: { level: "lat6" } }));
+    updateProfiles(storage, ALLOWED, (list) =>
+      withProfileCards(list, "o1", { labirynt: { level: "lat6", shape: "kwadraty" } }),
+    );
 
     assert.deepEqual(readChildProfiles(storage, ALLOWED), [
       { ...ania, character: "dinozaur" },
-      { ...olek, cards: { labirynt: { level: "lat6" } } },
+      { ...olek, cards: { labirynt: { level: "lat6", shape: "kwadraty" } } },
     ]);
   });
 

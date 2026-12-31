@@ -5,6 +5,10 @@ import { CardInvariantError, VerifiedCard, type CardEngine } from "../card-contr
 import { mazeEngine, mazeSpec } from "./engine.ts";
 import { countPaths, generateCandidate, generateMaze, type Maze } from "./generate.ts";
 import { LEVELS, levelById, type LevelId } from "./levels.ts";
+import { cellGrid } from "./cell-grid.ts";
+import { isShapedMaze, type MazeCard, type ShapedMaze } from "./shaped.ts";
+import { effectiveMazeShape, MAZE_SHAPES } from "./shapes.ts";
+import type { LabiryntSettings } from "../card-settings.ts";
 import { cpuClock } from "../cpu-clock.ts";
 
 const MUTATION_RUN = process.env.MUTATION_RUN === "1";
@@ -20,14 +24,21 @@ function mulberry32(seed: number): () => number {
 }
 
 const LEVEL: LevelId = "lat3";
-const settings: { level: LevelId } = { level: LEVEL };
+const settings: LabiryntSettings = { level: LEVEL, shape: "kwadraty" };
+
+/** The card of the engine for the squares of a level. */
+function squareCard(level: LevelId, seed: number): VerifiedCard<Maze> {
+  const verified = mazeEngine.generate({ level, shape: "kwadraty" }, mulberry32(seed), null);
+  assert.ok(!isShapedMaze(verified.card));
+  return verified as VerifiedCard<Maze>;
+}
 
 function base(seed = 5): Maze {
   return generateMaze(LEVEL, mulberry32(seed));
 }
 
 function codes(maze: Maze, level: LevelId = LEVEL): string[] {
-  return mazeSpec.problems(maze, { level }).map((problem) => problem.code);
+  return mazeSpec.problems(maze, { level, shape: "kwadraty" }).map((problem) => problem.code);
 }
 
 function knockDown(maze: Maze, row: number, col: number, direction: "east" | "south"): void {
@@ -67,7 +78,7 @@ void describe("mazeSpec: legal cards", () => {
   void test("L1 every level and seed from the engine has the level's grid, entrance and exit", () => {
     for (const level of LEVELS) {
       for (let seed = 0; seed < 5; seed += 1) {
-        const verified = mazeEngine.generate({ level: level.id }, mulberry32(seed), null);
+        const verified = squareCard(level.id, seed);
         const maze = verified.card;
         assert.equal(maze.width, level.columns, level.id);
         assert.equal(maze.height, level.rows, level.id);
@@ -89,8 +100,8 @@ void describe("mazeSpec: legal cards", () => {
 
   void test("L4 the same seed gives equal cards, and the card is frozen", () => {
     for (const level of LEVELS) {
-      const a = mazeEngine.generate({ level: level.id }, mulberry32(42), null);
-      const b = mazeEngine.generate({ level: level.id }, mulberry32(42), null);
+      const a = squareCard(level.id, 42);
+      const b = squareCard(level.id, 42);
       assert.deepEqual(a.card, b.card, level.id);
       assert.equal(a.key, b.key, level.id);
     }
@@ -100,7 +111,7 @@ void describe("mazeSpec: legal cards", () => {
   void test("L5 a Poziom 6 card comes out in well under a second", () => {
     const started = cpuClock();
     for (let seed = 0; seed < 10; seed += 1) {
-      mazeEngine.generate({ level: "nastolatek" }, mulberry32(seed), null);
+      squareCard("nastolatek", seed);
     }
     assert.ok(MUTATION_RUN || (cpuClock() - started) / 10 < 500);
   });
@@ -108,7 +119,7 @@ void describe("mazeSpec: legal cards", () => {
   void test("L6 every cell of a generated card is reachable from the entrance", () => {
     for (const level of LEVELS) {
       for (let seed = 0; seed < 5; seed += 1) {
-        const maze = mazeEngine.generate({ level: level.id }, mulberry32(seed), null).card;
+        const maze = squareCard(level.id, seed).card;
         const seen = new Set<string>([`${maze.entrance.row},${maze.entrance.col}`]);
         const queue = [maze.entrance];
         for (const { row, col } of queue) {
@@ -258,7 +269,7 @@ void describe("mazeSpec: illegal cards, by code", () => {
 
   void test("N10 an unknown level id is a programmer error, not a card problem", () => {
     assert.throws(
-      () => mazeSpec.problems(base(), { level: "lat99" as LevelId }),
+      () => mazeSpec.problems(base(), { level: "lat99" as LevelId, shape: "kwadraty" }),
       (error: unknown) => error instanceof Error && !(error instanceof CardInvariantError),
     );
   });
@@ -270,7 +281,7 @@ void describe("mazeSpec: illegal cards, by code", () => {
       () => VerifiedCard.require(mazeSpec, defective, settings),
       (error: unknown) => error instanceof CardInvariantError && error.problems[0].code === "entrance-sealed",
     );
-    const engine: CardEngine<typeof settings, Maze> = mazeEngine;
+    const engine: CardEngine<LabiryntSettings, MazeCard> = mazeEngine;
     assert.equal(typeof engine.generate, "function");
   });
 
@@ -283,7 +294,9 @@ void describe("mazeSpec: illegal cards, by code", () => {
   });
 
   void test("N13 a cut-off cell, and a cut-off group of two cells, are unreachable-cells", () => {
-    const cases = mazeSpec.knownBad.filter((bad) => bad.expectedCode === "unreachable-cells");
+    const cases = mazeSpec.knownBad.filter(
+      (bad) => bad.expectedCode === "unreachable-cells" && !isShapedMaze(bad.card),
+    );
     assert.equal(cases.length, 2);
     for (const bad of cases) {
       const found = mazeSpec.problems(bad.card, bad.settings).map((problem) => problem.code);
@@ -294,8 +307,8 @@ void describe("mazeSpec: illegal cards, by code", () => {
 
 void describe("mazeSpec: contentKey and knownBad", () => {
   void test("the level is content: a different level gives a different key", () => {
-    assert.notEqual(mazeSpec.contentKey({ level: "lat3" }), mazeSpec.contentKey({ level: "lat4" }));
-    assert.equal(mazeSpec.contentKey({ level: "lat3" }), mazeSpec.contentKey({ level: "lat3" }));
+    assert.notEqual(mazeSpec.contentKey(settings), mazeSpec.contentKey({ ...settings, level: "lat4" }));
+    assert.equal(mazeSpec.contentKey(settings), mazeSpec.contentKey({ ...settings }));
   });
 
   void test("keyOf differs for different walls", () => {
@@ -441,5 +454,125 @@ void describe("mazeSpec: points off the grid and the words of the problems", () 
     twoMismatches.cells[2][2].east = !twoMismatches.cells[2][2].east;
     twoMismatches.cells[4][4].east = !twoMismatches.cells[4][4].east;
     assert.equal(problemsOf(twoMismatches).find((problem) => problem.code === "wall-mismatch")?.detail, "east of 2,2");
+  });
+});
+
+void describe("mazeSpec: the shapes on a cell grid", () => {
+  const SHAPES = MAZE_SHAPES.map((shape) => shape.id);
+  const heart: LabiryntSettings = { level: "lat4", shape: "serce" };
+  const circle: LabiryntSettings = { level: "lat4", shape: "kolo" };
+  const shapedCard = (wanted: LabiryntSettings, seed = 5): ShapedMaze => {
+    const { card } = mazeEngine.generate(wanted, mulberry32(seed), null);
+    assert.ok(isShapedMaze(card));
+    return structuredClone(card);
+  };
+  const found = (card: MazeCard, wanted: LabiryntSettings): string[] =>
+    mazeSpec.problems(card, wanted).map((problem) => problem.code);
+
+  void test("the engine draws the shape of the settings, and the squares where the level does not offer it", () => {
+    for (const level of LEVELS) {
+      for (const shape of SHAPES) {
+        const { card } = mazeEngine.generate({ level: level.id, shape }, mulberry32(1), null);
+        const expected = effectiveMazeShape(level.id, shape);
+        assert.equal(isShapedMaze(card) ? card.shape : "kwadraty", expected, `${level.id} ${shape}`);
+      }
+    }
+  });
+
+  void test("the squares are drawn from the same random numbers as before the shapes", () => {
+    for (const level of LEVELS) {
+      assert.deepEqual(squareCard(level.id, 11).card, generateMaze(level.id, mulberry32(11)), level.id);
+    }
+  });
+
+  void test("the effective shape is content: a shape the level does not offer keeps the key of the squares", () => {
+    const keys = SHAPES.map((shape) => mazeSpec.contentKey({ level: "lat4", shape }));
+    assert.equal(new Set(keys).size, SHAPES.length);
+    assert.equal(
+      mazeSpec.contentKey({ level: "lat3", shape: "serce" }),
+      mazeSpec.contentKey({ level: "lat3", shape: "kwadraty" }),
+    );
+  });
+
+  void test("keyOf differs between cards, shapes and finishes", () => {
+    const card = shapedCard(heart);
+    const others = [shapedCard(heart, 6), shapedCard(circle), { ...card, exit: card.exit - 1 }, base()];
+    for (const other of others) {
+      assert.notEqual(mazeSpec.keyOf(other), mazeSpec.keyOf(card));
+    }
+    assert.equal(mazeSpec.keyOf(shapedCard(heart)), mazeSpec.keyOf(card));
+  });
+
+  void test("a card of another shape is only that: the other checks do not run", () => {
+    const broken = { ...shapedCard(heart), open: [] };
+    assert.deepEqual(found(broken, circle), ["shape"]);
+    assert.deepEqual(mazeSpec.problems(broken, circle), [{ code: "shape", detail: "expected kolo, got serce" }]);
+    assert.deepEqual(found(base(), { level: LEVEL, shape: "plaster" }), ["shape"]);
+  });
+
+  void test("a side the grid does not have, and a card of another level, are grid-size and stop the other checks", () => {
+    const card = shapedCard(heart);
+    for (const side of [-1, 0.5, 100_000]) {
+      assert.deepEqual(found({ ...card, open: [side] }, heart), ["grid-size"], String(side));
+    }
+    assert.deepEqual(found(card, { ...heart, level: "lat5" }), ["grid-size"]);
+  });
+
+  void test("every known bad card of a shape has its code and no unexpected ones", () => {
+    const bad = mazeSpec.knownBad.filter(({ card, expectedCode }) => isShapedMaze(card) && expectedCode !== "shape");
+    const only = new Set(["entrance-sealed", "exit-sealed", "outer-wall-open", "several-routes", "unreachable-cells"]);
+    for (const { card, settings: wanted, expectedCode, name } of bad) {
+      const got = found(card, wanted);
+      assert.ok(got.includes(expectedCode), `${name}: got [${got.join(", ")}]`);
+      if (only.has(expectedCode)) assert.deepEqual(got, [expectedCode], name);
+    }
+    assert.deepEqual([...new Set(bad.map(({ expectedCode }) => expectedCode))].sort(), [
+      "entrance-position",
+      "entrance-sealed",
+      "exit-position",
+      "exit-sealed",
+      "grid-size",
+      "no-route",
+      "outer-wall-open",
+      "several-routes",
+      "unreachable-cells",
+    ]);
+  });
+
+  void test("a cell number off the grid is named by its position code and does not crash the route checks", () => {
+    const card = shapedCard(heart);
+    for (const cell of [-1, 100_000]) {
+      assert.deepEqual(found({ ...card, entrance: cell }, heart), ["entrance-position"]);
+      assert.ok(found({ ...card, exit: cell }, heart).includes("exit-position"));
+    }
+  });
+
+  void test("a second door to the middle of the circle is several-routes, even when it leads to a dead end only", () => {
+    const grid = cellGrid("lat4", "kolo");
+    let tried = 0;
+    for (let seed = 0; seed < 30; seed += 1) {
+      const card = shapedCard(circle, seed);
+      const doors = (cell: number) => grid.neighbours[cell].filter(({ side }) => card.open.includes(side));
+      const closed = grid.neighbours[card.exit].filter(({ side }) => !card.open.includes(side));
+      assert.deepEqual(found({ ...card, open: [...card.open, closed[0].side] }, circle), ["several-routes"]);
+      // A dead end next to the middle, cut off from the ring and joined to the middle instead.
+      const tip = closed.find(({ cell }) => doors(cell).length === 1);
+      if (tip === undefined) continue;
+      tried += 1;
+      const open = [...card.open.filter((side) => side !== doors(tip.cell)[0].side), tip.side];
+      assert.deepEqual(found({ ...card, open }, circle), ["several-routes"]);
+    }
+    assert.ok(tried > 0, "no card with a dead end next to the middle");
+  });
+
+  void test("a loop in a dead end is legal, as in the squares", () => {
+    const card = shapedCard({ level: "lat5", shape: "plaster" });
+    const legal = cellGrid("lat5", "plaster").sides.flatMap(({ cells }, side) =>
+      cells.length === 2 && !card.open.includes(side)
+        ? [found({ ...card, open: [...card.open, side] }, { level: "lat5", shape: "plaster" })]
+        : [],
+    );
+    assert.ok(legal.some((codesOfLoop) => codesOfLoop.length === 0));
+    assert.ok(legal.every((codesOfLoop) => codesOfLoop.length === 0 || codesOfLoop.join() === "several-routes"));
   });
 });
