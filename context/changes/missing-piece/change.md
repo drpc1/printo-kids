@@ -1,7 +1,7 @@
 ---
 change_id: missing-piece
 title: Karta „Brakujący element” (S-81)
-status: preparing
+status: planned
 created: 2026-12-31
 updated: 2026-12-31
 issue: 818
@@ -18,6 +18,14 @@ Framing: `frame.md`. Pomiar kawałków: `pieces-check.mts`, przykłady: `przykla
 
 - Karta drukuje się zawsze w kolorze, bez przełącznika „Kolory”, jak „Cienie”. Generator sprawdza kawałki także w odcieniach szarości, więc karta z drukarki czarno-białej też ma jedną dobrą odpowiedź.
 - Najłatwiejszy poziom jest dla dziecka, które rozpoznaje rzecz, ale nie porównuje jeszcze brzegów. Błędne kawałki są tam z tego samego obrazka.
+
+### Decyzje z planowania, 2026-12-31
+
+- Najłatwiejszy poziom: siatka 3×3, a znika tylko część z listy zatwierdzonej na arkuszu (głowa, koło, ucho kubka).
+- Bez rodzin z kreskówkowymi buzkami i pozami; na innych kartach zostają. Lista: `plan.md`.
+- Cztery fazy: makieta i zasady, logika, strona i języki, wydruk próbny.
+
+Pomiar siatek: `grid-check.mts`, przykłady: `latwy-siatki.png`.
 
 ### Zostaje na makietę
 
