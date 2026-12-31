@@ -73,6 +73,9 @@
   --symmetry-black: oklch(0.2 0 0);
   --symmetry-purple: oklch(0.48 0.17 305);
   --symmetry-brown: oklch(0.42 0.07 55);
+  /* Shades of the left and the right face of the cubes on the maze card; the top one is paper. Light, so the walls stay clear on a black-and-white print. Only in :root: paper stays white. */
+  --maze-cube-left: oklch(0.955 0 0);
+  --maze-cube-right: oklch(0.905 0 0);
   /* Real, simplified colors of the shadows card pictures (src/lib/shadows/picture-format.ts PICTURE_COLORS); --picture-line is their outline. Only in :root: paper stays white. */
   --picture-green: #3f9a3c;
   --picture-darkgreen: #2e7a30;

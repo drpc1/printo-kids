@@ -57,7 +57,7 @@ Punkt ręczny 1.11 (wydruk makiety) użytkowniczka odłożyła, a 1.12 (zapis w 
 - **Location**: src/lib/maze/cell-grid.ts (`FIELD_HEIGHT`)
 - **Detail**: Makieta miała alejkę zaokrągloną do 12,6 mm. Dokładna szerokość (12,67 mm) dałaby na Poziomie 4 dwa rzędy mniej, więc pole ma 235 mm wysokości zamiast 233. Na Poziomie 6 mieszczą się przez to dwa rzędy więcej (1169 pól zamiast 1112, droga około 440 zamiast 413). Labirynt ma najwyżej 234,5 mm.
 - **Fix**: W fazie 2 sprawdzić w teście układu, że znak, labirynt i „Meta” mieszczą się na stronie. Z rachunku zostaje około 10 mm u góry i u dołu.
-- **Decision**: PENDING (faza 2)
+- **Decision**: FIXED (faza 2)
 
 ### F3 — Nazwy i opisy kształtów weszły do słowników już teraz
 
@@ -77,7 +77,7 @@ Punkt ręczny 1.11 (wydruk makiety) użytkowniczka odłożyła, a 1.12 (zapis w 
 - **Location**: src/components/WorksheetGenerator.tsx (właściwość `sheet`)
 - **Detail**: Do fazy 2 strona rysuje tylko Kwadraty. Gdyby ktoś wpisał `shape` do pamięci przeglądarki, Generuj nie pokazałby rysunku. Strona sama nigdzie nie ustawia innego kształtu.
 - **Fix**: Faza 2 podłącza rysunek w tym samym miejscu.
-- **Decision**: PENDING (faza 2)
+- **Decision**: FIXED (faza 2)
 
 ### F5 — Nowe pliki nie są jeszcze w zakresie Strykera
 
