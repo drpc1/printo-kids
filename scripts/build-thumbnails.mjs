@@ -1,4 +1,4 @@
-// Builds the catalog thumbnails of the maze, symmetry, sudoku, sequence, nonogram, dictation, money, odd-one-out, copy-drawing, pattern-lines, math-crossword, clock, coding, size-order, number-maze, shadows and count cards from the real generators and the real
+// Builds the catalog thumbnails of the maze, shop, symmetry, sudoku, sequence, nonogram, dictation, money, odd-one-out, copy-drawing, pattern-lines, math-crossword, clock, coding, size-order, number-maze, shadows and count cards from the real generators and the real
 // sheet layouts, one set per language of the registry (public/thumbnails/<language>/). Each card has its own fixed seed,
 // so re-running yields byte-identical files. Run: npm run thumbnails
 // Literal colors are allowed here: the output is a static public asset, not a page or component.
@@ -6,6 +6,13 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { LANGUAGES } from "../src/i18n/languages.ts";
+import { writeMoneyValues } from "../src/lib/money/write-values.ts";
+import { shopPlainInstruction } from "../src/lib/sheet/card-instructions.ts";
+import { generateShopCard } from "../src/lib/shop/generate.ts";
+import { layoutShopSheet, shopPileArea, shopTagPath } from "../src/lib/shop/layout.ts";
+import { DEFAULT_SHOP_LEVEL, shopLevelById } from "../src/lib/shop/levels.ts";
+import { shopDrawingById } from "../src/lib/shop/pictures.ts";
+import { SHOP_SHEET } from "../src/lib/shop/sheet.ts";
 import { t } from "../src/i18n/t.ts";
 import { mazeEngine } from "../src/lib/maze/engine.ts";
 import { levelById } from "../src/lib/maze/levels.ts";
@@ -182,8 +189,7 @@ function shadowShapeSvg(shape, color, pad) {
   }
 }
 
-function shadowsPictureSvg(id, field, shadow) {
-  const picture = cardDrawingById(id) ?? shadowPictureById(id);
+function shadowsPictureSvg(id, field, shadow, picture = cardDrawingById(id) ?? shadowPictureById(id)) {
   if (picture === undefined) {
     throw new Error(`Unknown shadows picture ${id}`);
   }
@@ -215,6 +221,50 @@ function shadowsPictureSvg(id, field, shadow) {
         ),
       ];
   return `<g transform="translate(${num(field.x)} ${num(field.y)}) scale(${num(field.size / PICTURE_BOX)})">${parts.join("")}</g>`;
+}
+
+// One pile of coins and notes in its frame, as MoneyPile.tsx draws it without colors.
+function moneyPileSvg(values, area, currency) {
+  const MONEY = MONEY_SHEET;
+  const symbol = currency === "pln" ? null : moneyCurrencyById(currency).symbol;
+  const font = `font-family="ui-sans-serif, system-ui, sans-serif" font-weight="${MONEY.fontWeight}" text-anchor="middle" dominant-baseline="central" fill="#000"`;
+  const lines = [];
+  lines.push(
+    `<rect x="${num(area.x)}" y="${num(area.y)}" width="${num(area.width)}" height="${num(area.height)}" rx="${MONEY.pileFrameRadius}" fill="none" stroke="#000" stroke-width="${MONEY.pileFrameStroke}"/>`,
+  );
+  const laid = layoutPile(values, area.innerWidth, currency);
+  const left = area.x + MONEY.pilePadding;
+  const top = area.y + MONEY.pilePadding + (area.innerHeight - laid.height) / 2;
+  const lift = symbol === null ? 0 : MONEY.coinValueLift;
+  for (const piece of laid.pieces) {
+    const x = left + piece.x;
+    const y = top + piece.y;
+    if (piece.kind === "coin") {
+      lines.push(
+        `<circle cx="${num(x + piece.width / 2)}" cy="${num(y + piece.height / 2)}" r="${num(piece.width / 2 - MONEY.coinStroke / 2)}" fill="#fff" stroke="#000" stroke-width="${MONEY.coinStroke}"/>`,
+        `<text x="${num(x + piece.width / 2)}" y="${num(y + piece.height / 2 - lift)}" font-size="${MONEY.coinFontSize}" ${font}>${piece.value}</text>`,
+      );
+      if (symbol !== null) {
+        lines.push(
+          `<text x="${num(x + piece.width / 2)}" y="${num(y + piece.height - MONEY.coinStroke - 1.8)}" font-size="${MONEY.currencySymbolFontSize}" ${font}>${symbol}</text>`,
+        );
+      }
+    } else {
+      const inner = MONEY.noteInnerInset;
+      lines.push(
+        `<rect x="${num(x)}" y="${num(y)}" width="${piece.width}" height="${piece.height}" rx="1" fill="#fff" stroke="#000" stroke-width="${MONEY.noteStroke}"/>`,
+        `<rect x="${num(x + inner)}" y="${num(y + inner)}" width="${piece.width - 2 * inner}" height="${piece.height - 2 * inner}" rx="0.6" fill="none" stroke="#000" stroke-width="${MONEY.noteInnerStroke}"/>`,
+        `<text x="${num(x + piece.width / 2)}" y="${num(y + piece.height / 2)}" font-size="${MONEY.noteFontSize}" ${font}>${piece.value}</text>`,
+      );
+      if (symbol !== null) {
+        // At the top right corner of the note, so it ends at its x.
+        lines.push(
+          `<text x="${num(x + piece.width - inner - 1)}" y="${num(y + inner + 1.4)}" font-size="${MONEY.currencySymbolFontSize}" ${font.replace('text-anchor="middle"', 'text-anchor="end"')}>${symbol}</text>`,
+        );
+      }
+    }
+  }
+  return lines;
 }
 
 /**
@@ -605,7 +655,6 @@ function buildThumbnails(language) {
   const MONEY = MONEY_SHEET;
 
   const moneyCurrency = defaultMoneyCurrency(language);
-  const moneySymbol = moneyCurrency === "pln" ? null : moneyCurrencyById(moneyCurrency).symbol;
   const moneyCard = generateMoneyCard(
     mulberry32(MONEY_SEED),
     null,
@@ -639,48 +688,13 @@ function buildThumbnails(language) {
       moneySheet.band.y + (moneySheet.band.height - moneyPlain.height) / 2,
     ),
   ];
-  const moneyFont = `font-family="ui-sans-serif, system-ui, sans-serif" font-weight="${MONEY.fontWeight}" text-anchor="middle" dominant-baseline="central" fill="#000"`;
   moneyCard.rows.forEach((row, rowIndex) => {
     const rowLayout = moneySheet.rows[rowIndex];
     for (const [values, area] of [
       [row.left, rowLayout.left],
       [row.right, rowLayout.right],
     ]) {
-      moneyLines.push(
-        `<rect x="${num(area.x)}" y="${num(area.y)}" width="${num(area.width)}" height="${num(area.height)}" rx="${MONEY.pileFrameRadius}" fill="none" stroke="#000" stroke-width="${MONEY.pileFrameStroke}"/>`,
-      );
-      const laid = layoutPile(values, area.innerWidth, moneyCard.currency);
-      const left = area.x + MONEY.pilePadding;
-      const top = area.y + MONEY.pilePadding + (area.innerHeight - laid.height) / 2;
-      const lift = moneySymbol === null ? 0 : MONEY.coinValueLift;
-      for (const piece of laid.pieces) {
-        const x = left + piece.x;
-        const y = top + piece.y;
-        if (piece.kind === "coin") {
-          moneyLines.push(
-            `<circle cx="${num(x + piece.width / 2)}" cy="${num(y + piece.height / 2)}" r="${num(piece.width / 2 - MONEY.coinStroke / 2)}" fill="#fff" stroke="#000" stroke-width="${MONEY.coinStroke}"/>`,
-            `<text x="${num(x + piece.width / 2)}" y="${num(y + piece.height / 2 - lift)}" font-size="${MONEY.coinFontSize}" ${moneyFont}>${piece.value}</text>`,
-          );
-          if (moneySymbol !== null) {
-            moneyLines.push(
-              `<text x="${num(x + piece.width / 2)}" y="${num(y + piece.height - MONEY.coinStroke - 1.8)}" font-size="${MONEY.currencySymbolFontSize}" ${moneyFont}>${moneySymbol}</text>`,
-            );
-          }
-        } else {
-          const inner = MONEY.noteInnerInset;
-          moneyLines.push(
-            `<rect x="${num(x)}" y="${num(y)}" width="${piece.width}" height="${piece.height}" rx="1" fill="#fff" stroke="#000" stroke-width="${MONEY.noteStroke}"/>`,
-            `<rect x="${num(x + inner)}" y="${num(y + inner)}" width="${piece.width - 2 * inner}" height="${piece.height - 2 * inner}" rx="0.6" fill="none" stroke="#000" stroke-width="${MONEY.noteInnerStroke}"/>`,
-            `<text x="${num(x + piece.width / 2)}" y="${num(y + piece.height / 2)}" font-size="${MONEY.noteFontSize}" ${moneyFont}>${piece.value}</text>`,
-          );
-          if (moneySymbol !== null) {
-            // At the top right corner of the note, so it ends at its x.
-            moneyLines.push(
-              `<text x="${num(x + piece.width - inner - 1)}" y="${num(y + inner + 1.4)}" font-size="${MONEY.currencySymbolFontSize}" ${moneyFont.replace('text-anchor="middle"', 'text-anchor="end"')}>${moneySymbol}</text>`,
-            );
-          }
-        }
-      }
+      moneyLines.push(...moneyPileSvg(values, area, moneyCard.currency));
     }
     moneyLines.push(
       `<rect x="${num(rowLayout.sign.x)}" y="${num(rowLayout.sign.y)}" width="${rowLayout.sign.size}" height="${rowLayout.sign.size}" rx="2" fill="none" stroke="#000" stroke-width="${MONEY.signStroke}"/>`,
@@ -1266,6 +1280,53 @@ function buildThumbnails(language) {
   const countOutFile = outputFile(language, "policz");
   writeFileSync(countOutFile, countLines.join("\n"));
   console.log(`Wrote ${countOutFile} (${countLayout.pictures.length} pictures)`);
+  // Shop card: the same elements ShopSheet draws (src/components/ShopSheet.tsx), in literal black and white at the
+  // default level (Poziom 1) without colors (black shadows of the goods), in the default currency of the language. The
+  // band holds the plain instruction (no character).
+  const SHOP_SEED = 20261231;
+  const SHOP = SHOP_SHEET;
+  const shopCard = generateShopCard(
+    mulberry32(SHOP_SEED),
+    null,
+    shopLevelById(DEFAULT_SHOP_LEVEL),
+    defaultMoneyCurrency(language),
+  );
+  if (shopCard === null) {
+    throw new Error(`Seed ${SHOP_SEED} did not produce a valid shop card`);
+  }
+  const shopPlain = layoutPlainInstruction(shopPlainInstruction(language));
+  const shopLayout = layoutShopSheet(shopCard, shopPlain.height);
+
+  const shopLines = [
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${SHOP.pageWidth} ${SHOP.pageHeight}" width="${SHOP.pageWidth}" height="${SHOP.pageHeight}">`,
+    `<rect width="${SHOP.pageWidth}" height="${SHOP.pageHeight}" fill="#fff"/>`,
+    `<rect x="0.25" y="0.25" width="${SHOP.pageWidth - 0.5}" height="${SHOP.pageHeight - 0.5}" fill="none" stroke="#d4d4d8" stroke-width="0.5"/>`,
+    plainInstructionSvg(shopPlain, SHOP.pageWidth, shopLayout.band.y),
+  ];
+  const shopLine = `fill="#fff" stroke="#000" stroke-width="${SHOP.tagStroke}" stroke-linejoin="round"`;
+  shopLayout.rows.forEach((row, index) => {
+    const { pictureId, price } = shopCard.goods[index];
+    shopLines.push(
+      shadowsPictureSvg(pictureId, row.picture, true, shopDrawingById(pictureId)),
+      `<path d="${shopTagPath(row)}" ${shopLine}/>`,
+      `<circle cx="${row.tagHole.cx}" cy="${num(row.tagHole.cy)}" r="${SHOP.tagHoleRadius}" ${shopLine}/>`,
+      `<text x="${row.price.x}" y="${num(row.price.y)}" fill="#000" font-family="ui-sans-serif, system-ui, sans-serif" font-size="${SHOP.priceFontSize}" font-weight="600" text-anchor="middle">${writeMoneyValues(language, shopCard.currency, [price])}</text>`,
+      `<circle cx="${row.dotLeft.cx}" cy="${num(row.dotLeft.cy)}" r="${shopLayout.dotRadius}" fill="#000"/>`,
+      `<circle cx="${row.dotRight.cx}" cy="${num(row.dotRight.cy)}" r="${shopLayout.dotRadius}" fill="#000"/>`,
+      `<g transform="translate(${num(row.frame.x)} ${num(row.frame.y)}) scale(${shopLayout.pieceScale})">`,
+      ...moneyPileSvg(
+        shopCard.piles[shopCard.pileOrder[index]],
+        shopPileArea(row.frame, shopLayout.pieceScale),
+        shopCard.currency,
+      ),
+      "</g>",
+    );
+  });
+  shopLines.push("</svg>", "");
+
+  const shopOutFile = outputFile(language, "sklepik");
+  writeFileSync(shopOutFile, shopLines.join("\n"));
+  console.log(`Wrote ${shopOutFile} (${shopCard.goods.length} goods)`);
 }
 
 for (const { id } of LANGUAGES) {

@@ -48,4 +48,6 @@ export const sheet = {
   "sheet.policz.zakresl.instruction": "Count the pictures. Circle how many there are.",
   "sheet.policz.wpisz.instruction": "Count the pictures. Write how many there are.",
   "sheet.policz.wymieszane.instruction": "Count the matching pictures. Write how many there are.",
+  // "Sklepik": one instruction for every level.
+  "sheet.sklepik.instruction": "How much do you pay? Match each price to the right money.",
 } satisfies Translation<typeof source>;

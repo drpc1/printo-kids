@@ -74,7 +74,7 @@ async function pressAtOnce(page: Page): Promise<void> {
   await drukuj(page).click({ force: true });
 }
 
-for (const path of ["/odd-one-out", "/size-order", "/count", "/shadows"]) {
+for (const path of ["/odd-one-out", "/size-order", "/count", "/shadows", "/shop"]) {
   test(`${path}: Drukuj right after Generuj never prints a card with empty places`, async ({ page }) => {
     const release = await holdPictures(page);
     await open(page, path);

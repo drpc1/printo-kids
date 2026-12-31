@@ -18,6 +18,7 @@ import { PATTERN_LINES_LEVELS } from "../pattern-lines/levels.ts";
 import { PATTERN_LINES_SHEET } from "../pattern-lines/sheet.ts";
 import { SEQUENCE_SHEET } from "../sequence/sheet.ts";
 import { SHADOWS_SHEET } from "../shadows/sheet.ts";
+import { SHOP_SHEET } from "../shop/sheet.ts";
 import { SIZE_ORDER_SHEET } from "../size-order/sheet.ts";
 import { SUDOKU_SHEET } from "../sudoku/sheet.ts";
 import { SYMMETRY_SHEET } from "../symmetry/sheet.ts";
@@ -117,6 +118,12 @@ export const shadowsPlainInstruction = (language: LanguageId): PlainInstructionI
   ...page(SHADOWS_SHEET),
 });
 
+export const shopPlainInstruction = (language: LanguageId): PlainInstructionInput => ({
+  text: t(language, SHOP_SHEET.instructionKey),
+  size: SHOP_SHEET.plainInstructionSize,
+  ...page(SHOP_SHEET),
+});
+
 export const sizeOrderPlainInstruction = (language: LanguageId): PlainInstructionInput => ({
   text: t(language, SIZE_ORDER_SHEET.instructionKey),
   size: SIZE_ORDER_SHEET.plainInstructionSize,
@@ -189,6 +196,7 @@ export function allInstructions(language: LanguageId): CardInstruction[] {
     ]),
     one("sekwencje", null, SEQUENCE_SHEET.instructionKey, sequencePlainInstruction(language)),
     one("kopiuj", null, COPY_DRAWING_SHEET.instructionKey, copyDrawingPlainInstruction(language)),
+    one("sklepik", null, SHOP_SHEET.instructionKey, shopPlainInstruction(language)),
     one("sudoku", null, SUDOKU_SHEET.instructionKey, sudokuPlainInstruction(language)),
     one("symetria", null, SYMMETRY_SHEET.instructionKey, symmetryPlainInstruction(language)),
     ...varied(

@@ -28,6 +28,7 @@ export const catalog = {
   "card.nonogram.title": "Nonogramme",
   "card.odnajmniejszego.title": "Ranger par taille",
   "card.policz.title": "Compter les images",
+  "card.sklepik.title": "La petite boutique",
   "card.sekwencje.title": "Suites logiques",
   "card.kopiuj.title": "Dessin sur quadrillage",
   "card.sudoku.title": "Sudoku",

@@ -48,4 +48,6 @@ export const sheet = {
   "sheet.policz.zakresl.instruction": "Compte les images. Entoure le bon nombre.",
   "sheet.policz.wpisz.instruction": "Compte les images. Écris combien il y en a.",
   "sheet.policz.wymieszane.instruction": "Compte les images identiques. Écris leur nombre.",
+  // "Sklepik": one instruction for every level.
+  "sheet.sklepik.instruction": "Combien paies-tu\u00a0? Relie chaque prix à l’argent qu’il faut.",
 } satisfies Translation<typeof source>;

@@ -509,11 +509,11 @@ test("the skill chips narrow the catalog, keep a card under both its skills and 
   await group.getByRole("button", { name: "Czas i pieniądze" }).click();
   await expect(group.getByRole("button", { name: "Czas i pieniądze" })).toHaveAttribute("aria-pressed", "true");
   await expect(all).toHaveAttribute("aria-pressed", "false");
-  expect(await shown()).toEqual(["Kto ma więcej", "Zegar"]);
+  expect(await shown()).toEqual(["Kto ma więcej", "Sklepik", "Zegar"]);
 
   // "Kto ma więcej" has two skills, so it stays under "Liczby" too.
   await group.getByRole("button", { name: "Liczby" }).click();
-  expect(await shown()).toEqual(["Krzyżówka matematyczna", "Kto ma więcej", "Labirynt liczbowy", "Policz"]);
+  expect(await shown()).toEqual(["Krzyżówka matematyczna", "Kto ma więcej", "Labirynt liczbowy", "Policz", "Sklepik"]);
 
   await all.click();
   await expect(page.locator("a[data-card-title]:visible")).toHaveCount(total);

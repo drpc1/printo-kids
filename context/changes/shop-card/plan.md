@@ -355,17 +355,17 @@ Nowy klucz `sklepik` w ustawieniach jest opcjonalny, więc starsze profile wczyt
 
 #### Automated
 
-- [ ] 3.1 Testy jednostkowe: `npm test`
-- [ ] 3.2 Lint, zależności, typy i build: `npm run lint`, `npm run depcruise`, `npx astro check`, `npm run build`
-- [ ] 3.3 E2E na czterech projektach Chromium z własnym portem: `E2E_PORT=4399 npx playwright test --project=chromium --project=phone-360 --project=pixel-7 --project=tablet-768`
-- [ ] 3.4 Smoke na zbudowanym podglądzie: `BASE_URL=http://localhost:4399 npm run smoke`
+- [x] 3.1 Testy jednostkowe: `npm test` — 36ecf4e9
+- [x] 3.2 Lint, zależności, typy i build: `npm run lint`, `npm run depcruise`, `npx astro check`, `npm run build` — 36ecf4e9
+- [x] 3.3 E2E na czterech projektach Chromium z własnym portem: `E2E_PORT=4399 npx playwright test --project=chromium --project=phone-360 --project=pixel-7 --project=tablet-768` — 36ecf4e9
+- [x] 3.4 Smoke na zbudowanym podglądzie: `BASE_URL=http://localhost:4399 npm run smoke` — 36ecf4e9
 
 #### Manual
 
-- [ ] 3.5 Użytkowniczka sprawdza cztery poziomy, cztery waluty, kolory i podgląd wydruku (jedna strona A4), z postacią i z „Brak”
-- [ ] 3.6 Miniatura, podsumowanie profilu i opis w „Jak to działa” są poprawne
-- [ ] 3.7 Teksty angielskie zaakceptowane; de, es, pt i fr sprawdzone wzrokowo na karcie (układ, łamanie)
-- [ ] 3.8 `/10x-impl-review` przed PR fazy
+- [x] 3.5 Użytkowniczka sprawdza cztery poziomy, cztery waluty, kolory i podgląd wydruku (jedna strona A4), z postacią i z „Brak” — 0d0bbe45
+- [x] 3.6 Miniatura, podsumowanie profilu i opis w „Jak to działa” są poprawne — 0d0bbe45
+- [x] 3.7 Teksty angielskie zaakceptowane; de, es, pt i fr sprawdzone wzrokowo na karcie (układ, łamanie) — 0d0bbe45
+- [x] 3.8 `/10x-impl-review` przed PR fazy — 0d0bbe45
 
 ### Phase 4: Wydruk próbny
 

@@ -5,6 +5,8 @@
  * count from the left edge of the page.
  */
 export const SHOP_SHEET = {
+  /** The task, in the words of the PRD. */
+  instructionKey: "sheet.sklepik.instruction",
   /** A4 portrait. */
   pageWidth: 210,
   pageHeight: 297,

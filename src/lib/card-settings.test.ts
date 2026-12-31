@@ -233,6 +233,26 @@ void describe("defaultCardSettings", () => {
     }
   });
 
+  void test("the shop card starts on Level 1 without colors, in the currency of the language", () => {
+    assert.deepEqual(defaultCardSettings("pl", "sklepik"), { level: "poziom1", currency: "pln", colors: false });
+    assert.deepEqual(defaultCardSettings("en", "sklepik"), { level: "poziom1", currency: "gbp", colors: false });
+    assert.deepEqual(defaultCardSettings("de", "sklepik"), { level: "poziom1", currency: "eur", colors: false });
+  });
+
+  void test("the shop card keeps a chosen currency of its own and drops unknown values", () => {
+    const old = parseCardSettings({ sklepik: { level: "poziom3", colors: true } });
+    assert.deepEqual(old, { sklepik: { level: "poziom3", colors: true } });
+    assert.equal(cardSettingsOf("en", old, "sklepik").currency, "gbp");
+
+    assert.deepEqual(parseCardSettings({ sklepik: { level: "poziom9", currency: "chf", colors: "tak" } }), {
+      sklepik: { level: "poziom1", colors: false },
+    });
+
+    const chosen = withCardSettings("pl", {}, "sklepik", { currency: "usd" });
+    assert.equal(cardSettingsOf("de", chosen, "sklepik").currency, "usd");
+    assert.equal(cardSettingsOf("de", chosen, "pieniadze").currency, "eur");
+  });
+
   void test("a default is a copy, so changing it does not change the next default", () => {
     const money = defaultCardSettings("en", "pieniadze");
     money.level = "trudny";
