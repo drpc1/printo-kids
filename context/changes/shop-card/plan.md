@@ -348,8 +348,8 @@ Nowy klucz `sklepik` w ustawieniach jest opcjonalny, więc starsze profile wczyt
 
 #### Manual
 
-- [ ] 2.4 Podgląd kart z prawdziwego generatora wygląda jak zaakceptowana makieta
-- [ ] 2.5 `/10x-impl-review` przed PR fazy
+- [x] 2.4 Podgląd kart z prawdziwego generatora wygląda jak zaakceptowana makieta — bbe9d7f3
+- [x] 2.5 `/10x-impl-review` przed PR fazy — bbe9d7f3
 
 ### Phase 3: Strona, katalog, profil i języki
 

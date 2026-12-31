@@ -35,7 +35,7 @@
 - Odstęp między środkami kropek to 32,5 mm na każdej karcie. Najciaśniejsza wylosowana kupka ma 1,7 mm zapasu w ramce (Poziom 2 w dolarach), pozostałe co najmniej 8 mm. Ramki i rysunki nie wychodzą za margines 10 mm.
 - 28 celowych uszkodzeń `card.ts` (kopia poza repo): testy wykryły 27; pozostałe to F1.
 - `public/drawings/` ma tylko nowe pliki (116), żaden istniejący się nie zmienił. Obrazki i maski są identyczne jak te w `rysunki/` i `rysunki.data.mts` z zaakceptowanej makiety.
-- Wiersz 2.4 (podgląd jak makieta) czeka na użytkowniczkę.
+- Wiersz 2.4 (podgląd jak makieta): użytkowniczka potwierdziła 2026-12-31.
 
 ## Findings
 
