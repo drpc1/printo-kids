@@ -29,8 +29,8 @@ Sprawdzenie na papierze należy do punktów 4.2 i 4.4 planu `shop-card`.
 
 #### Automated
 
-- [x] 1.1 npm test, lint, depcruise, astro check i build przechodzą
-- [x] 1.2 tests/e2e/shop.spec.ts przechodzi
+- [x] 1.1 npm test, lint, depcruise, astro check i build przechodzą — e64b9483
+- [x] 1.2 tests/e2e/shop.spec.ts przechodzi — e64b9483
 
 #### Manual
 
