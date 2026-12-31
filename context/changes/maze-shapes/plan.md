@@ -370,11 +370,11 @@ Nie ma migracji. Zapis bez `shape` czyta się jako Kwadraty. Po wycofaniu zmiany
 
 #### Automated
 
-- [x] 2.1 Testy układu: ściany i napisy każdego kształtu, poziomu i języka mieszczą się w marginesach 10 mm
-- [x] 2.2 Testy układu: prostokąt znaku nie przecina żadnej ściany, a labirynt stoi w tym samym miejscu z postacią i bez niej
-- [x] 2.3 Testy układu: pas nad znakiem równa się pasowi pod „Meta”, a w Kole pasowi pod labiryntem
-- [x] 2.4 Test napisu: „Meta” w środku Koła mieści się w kole na każdym poziomie i w każdym języku
-- [x] 2.5 `npm test`, `npm run lint`, `npm run depcruise`, `npx astro check` i `npm run build` są zielone
+- [x] 2.1 Testy układu: ściany i napisy każdego kształtu, poziomu i języka mieszczą się w marginesach 10 mm — f24dc398
+- [x] 2.2 Testy układu: prostokąt znaku nie przecina żadnej ściany, a labirynt stoi w tym samym miejscu z postacią i bez niej — f24dc398
+- [x] 2.3 Testy układu: pas nad znakiem równa się pasowi pod „Meta”, a w Kole pasowi pod labiryntem — f24dc398
+- [x] 2.4 Test napisu: „Meta” w środku Koła mieści się w kole na każdym poziomie i w każdym języku — f24dc398
+- [x] 2.5 `npm test`, `npm run lint`, `npm run depcruise`, `npx astro check` i `npm run build` są zielone — f24dc398
 
 #### Manual
 
