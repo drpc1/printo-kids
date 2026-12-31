@@ -348,16 +348,16 @@ Nie ma migracji. Zapis bez `shape` czyta się jako Kwadraty. Po wycofaniu zmiany
 
 #### Automated
 
-- [x] 1.1 Testy siatki: każdy kształt i dozwolony poziom ma wspólny bok w najwyżej dwóch polach, spójny graf, start na osi albo najbliżej niej i co najmniej jedno pole mety
-- [x] 1.2 Testy alejki: szerokość w każdym kształcie różni się od szerokości poziomu najwyżej o 10% i maleje z poziomem
-- [x] 1.3 Testy kart: każdy kształt i dozwolony poziom przez 5 ziaren ma jedną drogę i wszystkie pola osiągalne, a środek Koła ma jedno wejście
-- [x] 1.4 Testy trudności: mediana drogi rośnie z poziomem w każdym kształcie, a od Poziomu 2 wynosi co najmniej 20 pól
-- [x] 1.5 Testy czasu: karta Poziomu 6 w każdym kształcie powstaje w średnio mniej niż 500 ms czasu procesora
-- [x] 1.6 Każdy zły przykład z `knownBad` jest odrzucony swoim kodem, a karta w innym kształcie niż ustawienia kodem `shape`
-- [x] 1.7 Dzisiejsze testy Kwadratów w `generate.test.ts`, `layout.test.ts` i `walls.test.ts` przechodzą bez zmiany oczekiwanych wartości
-- [x] 1.8 Testy ustawień: brak kształtu i nieznany kształt czytają się jako `kwadraty`, a stary `level` nie kasuje zapisanego kształtu
-- [x] 1.9 Kształt niedostępny na Poziomie 1 zostaje w ustawieniach, a `effectiveMazeShape` zwraca wtedy `kwadraty`
-- [x] 1.10 `npm test`, `npm run lint`, `npm run depcruise`, `npx astro check` i `npm run build` są zielone
+- [x] 1.1 Testy siatki: każdy kształt i dozwolony poziom ma wspólny bok w najwyżej dwóch polach, spójny graf, start na osi albo najbliżej niej i co najmniej jedno pole mety — d12ef0b6
+- [x] 1.2 Testy alejki: szerokość w każdym kształcie różni się od szerokości poziomu najwyżej o 10% i maleje z poziomem — d12ef0b6
+- [x] 1.3 Testy kart: każdy kształt i dozwolony poziom przez 5 ziaren ma jedną drogę i wszystkie pola osiągalne, a środek Koła ma jedno wejście — d12ef0b6
+- [x] 1.4 Testy trudności: mediana drogi rośnie z poziomem w każdym kształcie, a od Poziomu 2 wynosi co najmniej 20 pól — d12ef0b6
+- [x] 1.5 Testy czasu: karta Poziomu 6 w każdym kształcie powstaje w średnio mniej niż 500 ms czasu procesora — d12ef0b6
+- [x] 1.6 Każdy zły przykład z `knownBad` jest odrzucony swoim kodem, a karta w innym kształcie niż ustawienia kodem `shape` — d12ef0b6
+- [x] 1.7 Dzisiejsze testy Kwadratów w `generate.test.ts`, `layout.test.ts` i `walls.test.ts` przechodzą bez zmiany oczekiwanych wartości — d12ef0b6
+- [x] 1.8 Testy ustawień: brak kształtu i nieznany kształt czytają się jako `kwadraty`, a stary `level` nie kasuje zapisanego kształtu — d12ef0b6
+- [x] 1.9 Kształt niedostępny na Poziomie 1 zostaje w ustawieniach, a `effectiveMazeShape` zwraca wtedy `kwadraty` — d12ef0b6
+- [x] 1.10 `npm test`, `npm run lint`, `npm run depcruise`, `npx astro check` i `npm run build` są zielone — d12ef0b6
 
 #### Manual
 
