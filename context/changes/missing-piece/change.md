@@ -1,7 +1,7 @@
 ---
 change_id: missing-piece
 title: Karta „Brakujący element” (S-81)
-status: planned
+status: plan_reviewed
 created: 2026-12-31
 updated: 2026-12-31
 issue: 818
@@ -26,6 +26,12 @@ Framing: `frame.md`. Pomiar kawałków: `pieces-check.mts`, przykłady: `przykla
 - Cztery fazy: makieta i zasady, logika, strona i języki, wydruk próbny.
 
 Pomiar siatek: `grid-check.mts`, przykłady: `latwy-siatki.png`.
+
+### Decyzje z recenzji planu, 2026-12-31
+
+- Reguła brzegu jest surowsza, a kawałki z rodziny mają wyższe progi, wybrane z arkusza par granicznych. Powód i pomiar: `reviews/plan-review.md`.
+- Na liście części użytkowniczka widzi wszystkie dozwolone błędne kawałki i może skreślić pojedynczy.
+- Faza 1 ma dwie sesje: 1a (kartki i lista części, potem wydruk i decyzje) i 1b (progi, reszta rysunków, zasady w dokumentach).
 
 ### Zostaje na makietę
 

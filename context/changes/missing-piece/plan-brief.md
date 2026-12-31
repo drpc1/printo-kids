@@ -17,16 +17,18 @@ Rodzic otwiera „Brakujący element”, wybiera poziom i drukuje jedną stronę
 
 ## Key Decisions Made
 
-| Decyzja             | Wybór                                                  | Dlaczego                                                              | Skąd                |
-| ------------------- | ------------------------------------------------------ | --------------------------------------------------------------------- | ------------------- |
-| Kolor               | zawsze, bez przełącznika; reguły także w szarości      | bez koloru kawałki są za podobne, a część rodziców drukuje w szarości | Frame               |
-| Dane o kawałkach    | tabela dozwolonych par, liczona skryptem z PNG         | kilkadziesiąt KB zamiast kolorów w kodzie; test liczy ją od nowa      | Plan (pomiar)       |
-| Siatka łatwa        | 3×3, bez 2×2                                           | przy 2×2 połówki są lustrzane: zostaje 81 rysunków zamiast 334        | Plan (pomiar)       |
-| Łatwa dziura        | tylko z zatwierdzonej listy części                     | losowa często trafia w miejsce bez nazwy                              | Użytkowniczka, plan |
-| Rysunki             | 472 z 617, bez kreskówkowych buzek i póz               | styl Montessori; cienkie postacie rzadko dają dobrą dziurę            | Użytkowniczka, plan |
-| Kawałki „z rodziny” | tylko z rodzin „jedna rzecz w wersjach”                | w rodzinie „plaża” inny kawałek widać od razu                         | Plan                |
-| Jakość wycięć       | sesja ogląda wszystkie, użytkowniczka tylko podejrzane | automat nie wykrył smug klucza                                        | Plan (pomiar)       |
-| Fazy                | makieta i zasady, logika, strona i języki, wydruk      | wygląd i lista części są zatwierdzone przed kodem                     | Użytkowniczka, plan |
+| Decyzja             | Wybór                                                                     | Dlaczego                                                              | Skąd                |
+| ------------------- | ------------------------------------------------------------------------- | --------------------------------------------------------------------- | ------------------- |
+| Kolor               | zawsze, bez przełącznika; reguły także w szarości                         | bez koloru kawałki są za podobne, a część rodziców drukuje w szarości | Frame               |
+| Dane o kawałkach    | tabela dozwolonych par, liczona skryptem z PNG                            | kilkadziesiąt KB zamiast kolorów w kodzie; test liczy ją od nowa      | Plan (pomiar)       |
+| Siatka łatwa        | 3×3, bez 2×2                                                              | przy 2×2 połówki są lustrzane: zostaje 81 rysunków zamiast 334        | Plan (pomiar)       |
+| Łatwa dziura        | tylko z zatwierdzonej listy części                                        | losowa często trafia w miejsce bez nazwy                              | Użytkowniczka, plan |
+| Rysunki             | 472 z 617, bez kreskówkowych buzek i póz                                  | styl Montessori; cienkie postacie rzadko dają dobrą dziurę            | Użytkowniczka, plan |
+| Kawałki „z rodziny” | tylko z rodzin „jedna rzecz w wersjach”                                   | w rodzinie „plaża” inny kawałek widać od razu                         | Plan                |
+| Brzeg błędnego      | wyraźnie gorszy niż dobrego, tolerancja 3% boku; dla rodziny wyższe progi | pierwotna reguła przepuszczała ogon innego lisa i inną gałkę lodów    | Recenzja planu      |
+| Tabela a komputer   | `sharp` tylko dekoduje PNG, skalowanie własne                             | ten sam wynik na Windows i na Linuksie, test bez tolerancji           | Recenzja planu      |
+| Jakość wycięć       | sesja ogląda rysunki, których karta użyje, użytkowniczka tylko podejrzane | automat nie wykrył smug klucza                                        | Plan, recenzja      |
+| Fazy                | makieta i zasady, logika, strona i języki, wydruk                         | wygląd i lista części są zatwierdzone przed kodem                     | Użytkowniczka, plan |
 
 ## Scope
 
@@ -40,14 +42,14 @@ Rodzic otwiera „Brakujący element”, wybiera poziom i drukuje jedną stronę
 
 ## Phases at a Glance
 
-| Faza                       | Co dostarcza                                                | Główne ryzyko                                   |
-| -------------------------- | ----------------------------------------------------------- | ----------------------------------------------- |
-| 1. Makieta i zasady        | kartki 1:1, lista ok. 100 dziur do skreślania, zasady w PRD | obrazek nieostry w dużej wielkości              |
-| 2. Logika karty            | reguły, tabela, generator, układ A4 z testami               | próg przepuszcza zagadkę z dwiema odpowiedziami |
-| 3. Strona, katalog, języki | działająca karta w aplikacji                                | wspólne pliki ze „Sklepikiem”                   |
-| 4. Wydruk próbny           | potwierdzone wartości                                       | dziecko nie rozumie, że szuka brakującej części |
+| Faza                       | Co dostarcza                                                   | Główne ryzyko                                   |
+| -------------------------- | -------------------------------------------------------------- | ----------------------------------------------- |
+| 1. Makieta i zasady        | 1a: kartki 1:1 i lista ok. 100 dziur; 1b: progi i zasady w PRD | obrazek nieostry w dużej wielkości              |
+| 2. Logika karty            | reguły, tabela, generator, układ A4 z testami                  | próg przepuszcza zagadkę z dwiema odpowiedziami |
+| 3. Strona, katalog, języki | działająca karta w aplikacji                                   | wspólne pliki ze „Sklepikiem”                   |
+| 4. Wydruk próbny           | potwierdzone wartości                                          | dziecko nie rozumie, że szuka brakującej części |
 
-**Prerequisites:** faza 3 czeka na scalenie fazy 3 „Sklepika”. **Effort:** cztery sesje faz i dwie recenzje, dwa PR-y z kodem.
+**Prerequisites:** faza 3 czeka na scalenie fazy 3 „Sklepika”. **Effort:** pięć sesji faz (faza 1 ma dwie: 1a i 1b) i dwie recenzje, dwa PR-y z kodem.
 
 ## Open Risks & Assumptions
 
