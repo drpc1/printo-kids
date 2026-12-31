@@ -362,9 +362,9 @@ Nowy klucz `sklepik` w ustawieniach jest opcjonalny, więc starsze profile wczyt
 
 #### Manual
 
-- [ ] 3.5 Użytkowniczka sprawdza cztery poziomy, cztery waluty, kolory i podgląd wydruku (jedna strona A4), z postacią i z „Brak”
-- [ ] 3.6 Miniatura, podsumowanie profilu i opis w „Jak to działa” są poprawne
-- [ ] 3.7 Teksty angielskie zaakceptowane; de, es, pt i fr sprawdzone wzrokowo na karcie (układ, łamanie)
+- [x] 3.5 Użytkowniczka sprawdza cztery poziomy, cztery waluty, kolory i podgląd wydruku (jedna strona A4), z postacią i z „Brak” — 0d0bbe45
+- [x] 3.6 Miniatura, podsumowanie profilu i opis w „Jak to działa” są poprawne — 0d0bbe45
+- [x] 3.7 Teksty angielskie zaakceptowane; de, es, pt i fr sprawdzone wzrokowo na karcie (układ, łamanie) — 0d0bbe45
 - [x] 3.8 `/10x-impl-review` przed PR fazy — 0d0bbe45
 
 ### Phase 4: Wydruk próbny
