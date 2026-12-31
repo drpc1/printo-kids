@@ -109,7 +109,7 @@ Dodane 2026-11-29 (M-8; framing `context/changes/interactive-cards-sudoku/frame.
 - Labirynt nie przekracza wąskich marginesów strony.
 - Istnieje dokładnie jedna prawidłowa ścieżka prowadząca od startu do mety.
 - Na Poziomach 1–5 przy starcie znajduje się wybrana postać, na środku wejścia. Na Poziomie 6 wybrana postać stoi nad narożnym startem, lewą krawędzią równo z lewą krawędzią labiryntu, a pas nad znakiem równa się pasowi pod „Meta”.
-- Na Poziomach 1–5 start jest na środku górnej krawędzi, a napis „Meta” stoi pod wyjściem w losowej kolumnie dolnej krawędzi, co najmniej 2 kolumny od środka (decyzja 2026-10-30, GitHub 114). Poziom 6 ma start i metę w narożnikach. Napis startu albo mety, któremu na środku kolumny zostałoby do marginesu mniej niż 3 mm, stoi równo z zewnętrzną krawędzią labiryntu (decyzja 2026-12-24, GitHub 700).
+- W Kwadratach na Poziomach 1–5 start jest na środku górnej krawędzi, a napis „Meta” stoi pod wyjściem w losowej kolumnie dolnej krawędzi, co najmniej 2 kolumny od środka (decyzja 2026-10-30, GitHub 114). Poziom 6 Kwadratów ma start i metę w narożnikach. Start i metę pozostałych kształtów opisuje Business Logic „Kształty labiryntu” (US-59). Napis startu albo mety, któremu na środku kolumny zostałoby do marginesu mniej niż 3 mm, stoi równo z zewnętrzną krawędzią labiryntu (decyzja 2026-12-24, GitHub 700).
 - Każdy poziom ma inną szerokość alejki. Karta jest najlepszą z kilku wylosowanych według liczby głębokich odnóg przy drodze i drogi, która nie trzyma się środka kartki.
 
 ### US-02: Rodzic wskazuje własny obrazek, który zostaje w przeglądarce i staje przy starcie
@@ -1054,6 +1054,24 @@ Dodane 2026-11-29 (M-8; framing `context/changes/interactive-cards-sudoku/frame.
 - Kolory to osobny przełącznik na pasku, niezależny od poziomu, domyślnie wyłączony. Wyłączone: towary to czarne cienie rysunków, a pieniądze czarny kontur. Włączone: kolorowe rysunki i kolorowe pieniądze. Przełącznik zostawia tę samą kartę.
 - Profil i ostatnie parametry pamiętają poziom, walutę i kolory (US-08).
 
+### US-59: Rodzic wybiera kształt labiryntu
+
+- **Given** rodzic jest na stronie „Labirynt”
+- **When** wybierze na pasku „Kształt”
+- **Then** otrzymuje labirynt w tym kształcie, na wybranym poziomie, gotowy do wydruku na jednej stronie A4
+
+#### Acceptance Criteria
+
+- Kształtów jest sześć: Kwadraty, Plaster miodu, Koło, Serce, Sześciany i Duży sześcian. Domyślne są Kwadraty. To jedna lista gotowych kształtów, bez osobnego wyboru pola i obrysu.
+- Na Poziomie 1 lista ma tylko Kwadraty i Plaster miodu, od Poziomu 2 wszystkie sześć (decyzja 2026-12-31).
+- Kształt, którego poziom nie ma, zostaje zapamiętany. Karta i pasek używają wtedy Kwadratów, a po powrocie na wyższy poziom kształt wraca.
+- Każdy kształt ma dokładnie jedną drogę od startu do mety i nie ma pól, do których nie da się dojść.
+- Szerokość alejki zależy od poziomu, a nie od kształtu. Droga w Kole, Sercu, Sześcianach i Dużym sześcianie jest krótsza niż w Kwadratach na tym samym poziomie, więc karta jest łatwiejsza.
+- Zmiana kształtu przy pokazanej karcie od razu daje nową kartę (US-22).
+- Sześciany i Duży sześcian mają na podglądzie i na wydruku stałe jasne cienie na bocznych ścianach. To część rysunku, a nie kolory: przełącznika nie ma.
+- Profil i ostatnie parametry pamiętają poziom i kształt (US-08). Zapis bez kształtu czyta się jako Kwadraty.
+- Kształty są tylko na karcie „Labirynt”, nie w „Labiryncie liczbowym”. Nie ma trójkątów, domu ani kształtów sezonowych.
+
 ## Functional Requirements
 
 ### Generator i druk
@@ -1069,7 +1087,11 @@ Dodane 2026-11-29 (M-8; framing `context/changes/interactive-cards-sudoku/frame.
 - FR-005: Rodzic może wydrukować kartę jako jedną stronę A4. Priority: must-have
   > Socrates: Counter-argument considered: przeglądarki i drukarki różnie stosują marginesy oraz skalowanie. Resolution: kept; obsługiwane środowiska i mierzalne granice wydruku wymagają doprecyzowania.
 - FR-006: Rodzic bez profilu dziecka otrzymuje jako widoczne, edytowalne wartości domyślne ostatnio użyte parametry: ustawienia osobno dla każdego rodzaju karty i jedną ostatnio użytą postać dla wszystkich kart. Priority: must-have
+
   > Socrates: Counter-argument considered: wspólne urządzenie może podstawić ustawienia innego dziecka. Resolution: revised; wartości są zawsze widoczne i można je zmienić przed generowaniem, a osobne dzieci mają osobne profile.
+
+- FR-072: Rodzic może wybrać kształt labiryntu (Kwadraty, Plaster miodu, Koło, Serce, Sześciany, Duży sześcian; na Poziomie 1 Kwadraty i Plaster miodu); każdy kształt ma jedną drogę i mieści się na jednej stronie A4. Priority: must-have
+  > Socrates: Counter-argument considered: Koło, Serce i oba sześciany mają na tym samym poziomie krótszą drogę niż Kwadraty, więc „poziom” znaczy co innego. Resolution: kept; poziom mówi, czy dziecko zmieści kreskę w alejce, a na Poziomie 1, gdzie droga miałaby tylko kilka pól, tych kształtów nie ma.
 
 ### Profile dzieci
 
@@ -1285,7 +1307,9 @@ Dodane 2026-11-29 (M-8; framing `context/changes/interactive-cards-sudoku/frame.
 
 Aplikacja zawsze tworzy labirynt z dokładnie jednym rozwiązaniem, a poziom wyznaczają szerokość alejki i sposób losowania labiryntu.
 
-Rodzic wybiera jeden z sześciu numerowanych poziomów (Poziom 1–6) oraz jedną z trzydziestu dziewięciu postaci dostarczonego katalogu: Samochodzik, Rakieta, Dinozaur, Jednorożec, Kot, Pies, Robot, Smok, Strażak, Syrenka, Wróżka, od 1.12 do 6.01 Mikołaj i Renifer, od 1.12 do 29.02 Bałwanek, Pingwin i Niedźwiedź polarny oraz w swojej porze roku Bocian, Motyl, Pszczółka (wiosna), Biedronka, Krab (lato), Jeż, Lis, Wiewiórka (jesień) oraz wokół wydarzeń specjalnych Babcia, Dziadek, Miś, Amorek, Zajączek, Kurczaczek, Mama, Miś z balonem, Tata, Sowa, Chłopiec z plecakiem, Dziewczynka z plecakiem, Duszek, Nietoperz, Pająk na nitce. Może też zostać bez postaci. Obrys zostaje pionowym prostokątem na kartce A4. Osobnej kontrolki długości drogi nie ma. Każdy poziom ma inną szerokość alejki. Każde Generuj daje nowy labirynt.
+Rodzic wybiera jeden z sześciu numerowanych poziomów (Poziom 1–6) oraz jedną z trzydziestu dziewięciu postaci dostarczonego katalogu: Samochodzik, Rakieta, Dinozaur, Jednorożec, Kot, Pies, Robot, Smok, Strażak, Syrenka, Wróżka, od 1.12 do 6.01 Mikołaj i Renifer, od 1.12 do 29.02 Bałwanek, Pingwin i Niedźwiedź polarny oraz w swojej porze roku Bocian, Motyl, Pszczółka (wiosna), Biedronka, Krab (lato), Jeż, Lis, Wiewiórka (jesień) oraz wokół wydarzeń specjalnych Babcia, Dziadek, Miś, Amorek, Zajączek, Kurczaczek, Mama, Miś z balonem, Tata, Sowa, Chłopiec z plecakiem, Dziewczynka z plecakiem, Duszek, Nietoperz, Pająk na nitce. Może też zostać bez postaci. Wybiera też kształt labiryntu; domyślne Kwadraty są pionowym prostokątem z kwadratowych pól, a pozostałe opisuje „Kształty labiryntu” niżej. Osobnej kontrolki długości drogi nie ma. Każdy poziom ma inną szerokość alejki. Każde Generuj daje nowy labirynt.
+
+Siatka i droga w tabeli dotyczą Kwadratów, alejka wszystkich kształtów.
 
 | Poziom   | Dawna nazwa | Alejka       | Siatka | Losowanie                         | Droga do mety (typowo) |
 | -------- | ----------- | ------------ | ------ | --------------------------------- | ---------------------- |
@@ -1300,11 +1324,40 @@ Kolumna „Dawna nazwa” w tej i kolejnych tabelach łączy poziom z dotychczas
 
 Droga do mety nie jest progiem. To typowa długość dla siatki i sposobu losowania; pojedyncza karta może być krótsza albo dłuższa.
 
-Na Poziomach 1–5 start jest na środku górnej krawędzi, a znak postaci zostaje na środku wejścia. Wyjście jest w dolnym wierszu, w losowej kolumnie co najmniej 2 kolumny od środka, a napis „Meta” stoi pod nim. Na Poziomie 6 start i meta są w narożnikach; wybrana postać stoi nad narożnym startem, lewą krawędzią równo z lewą krawędzią labiryntu, a pas nad znakiem równa się pasowi pod „Meta”. Pętle w jego ślepych odnogach są dozwolone, jeśli nie powstaje druga droga od startu do mety; odcięte komórki (wyspy, do których nie da się dojść ze startu) nie są dozwolone (decyzja 2026-11-03). W kodzie to kod `unreachable-cells` w `mazeSpec`: karta z taką komórką nie jest pokazana.
+W Kwadratach na Poziomach 1–5 start jest na środku górnej krawędzi, a znak postaci zostaje na środku wejścia. Wyjście jest w dolnym wierszu, w losowej kolumnie co najmniej 2 kolumny od środka, a napis „Meta” stoi pod nim. Na Poziomie 6 start i meta są w narożnikach; wybrana postać stoi nad narożnym startem, lewą krawędzią równo z lewą krawędzią labiryntu, a pas nad znakiem równa się pasowi pod „Meta”. Pętle w jego ślepych odnogach są dozwolone, jeśli nie powstaje druga droga od startu do mety; odcięte komórki (wyspy, do których nie da się dojść ze startu) nie są dozwolone (decyzja 2026-11-03). W kodzie to kod `unreachable-cells` w `mazeSpec`: karta z taką komórką nie jest pokazana.
 
-Poziom 1 losuje się sposobem, który daje krótszą drogę i więcej krótkich odnóg, żeby krótka droga nie była zagadką ukrytą wśród pułapek. Poziomy 2–6 losują krętą drogę zaczynając od losowej komórki, więc odnogi są równo rozłożone między startem a metą. Generator losuje 20 labiryntów i bierze ten, który ma najwięcej głębokich odnóg przy drodze (ślepy fragment co najmniej 5 komórek) i najmniej drogi w środkowej trzeciej szerokości kartki. Dzięki temu nie trafia się karta z prawie prostą drogą w dół przy środku (GitHub 114, testy na 4-latku i 6-latku 2026-10-30).
+Poziom 1 losuje się sposobem, który daje krótszą drogę i więcej krótkich odnóg, żeby krótka droga nie była zagadką ukrytą wśród pułapek. Poziomy 2–6 losują krętą drogę zaczynając od losowej komórki, więc odnogi są równo rozłożone między startem a metą. Generator losuje 20 labiryntów i bierze ten, który ma najwięcej głębokich odnóg przy drodze (ślepy fragment co najmniej 5 komórek) i, w Kwadratach, najmniej drogi w środkowej trzeciej szerokości kartki. Dzięki temu nie trafia się karta z prawie prostą drogą w dół przy środku (GitHub 114, testy na 4-latku i 6-latku 2026-10-30).
 
 Wynikiem jest karta A4. Labirynt zajmuje większą część strony, zachowuje margines co najmniej 10 mm i spełnia reguły wybranego poziomu.
+
+### Kształty labiryntu
+
+| Kształt       | Pola                                                      | Start                        | Meta                                                           | Poziomy |
+| ------------- | --------------------------------------------------------- | ---------------------------- | -------------------------------------------------------------- | ------- |
+| Kwadraty      | kwadraty w pionowym prostokącie                           | górna krawędź, jak wyżej     | dolna krawędź, jak wyżej                                       | 1–6     |
+| Plaster miodu | sześciokąty                                               | środek górnej krawędzi       | losowe pole dolnej krawędzi, co najmniej 15% szerokości od osi | 1–6     |
+| Koło          | pierścienie podzielone na pola                            | góra koła, na osi            | środek koła, promień co najmniej 10 mm, jedno wejście          | 2–6     |
+| Serce         | sześciokąty w obrysie serca                               | dno wcięcia u góry, na osi   | czubek serca, na osi                                           | 2–6     |
+| Sześciany     | romby; trzy sąsiednie to widoczne ściany małego sześcianu | górna krawędź, najbliżej osi | losowe pole dolnej krawędzi, co najmniej 15% szerokości od osi | 2–6     |
+| Duży sześcian | romby na trzech widocznych ścianach jednego sześcianu     | górny róg sześcianu, na osi  | jedno z dwóch pól przy dolnym rogu sześcianu                   | 2–6     |
+
+- Dwa pola ze wspólnym bokiem są sąsiadami, a w boku jest ściana albo przejście. W Sześcianach i Dużym sześcianie droga przechodzi też przez krawędź sześcianu.
+- Alejka to średnica koła, które mieści się w polu. Jest taka jak na danym poziomie w Kwadratach, z różnicą do 10%, bo Koło i Duży sześcian mają całkowitą liczbę pierścieni i pól.
+- Start i meta otwierają wszystkie ukośne boki pola na obrysie, u góry albo u dołu. Meta Koła nie otwiera obrysu.
+- Wcięcie Serca ma co najmniej 36 mm szerokości, żeby zmieścił się w nim znak postaci.
+- Losowanie jest jak w Kwadratach (Poziom 1: krótsza droga i dużo krótkich odnóg, dalej kręta droga; najlepsza z 20 kart), ale bez warunku o środkowej trzeciej kartki, bo w Kole, Sercu i Dużym sześcianie start i meta leżą na osi.
+- Boczne ściany sześcianów mają stałe jasne cienie, górna jest biała.
+- Karta w innym kształcie niż wybrany nie jest pokazana.
+
+Typowa długość drogi w polach (nie jest progiem):
+
+| Kształt       | Poziom 1 | Poziom 2 | Poziom 3 | Poziom 4 | Poziom 5 | Poziom 6 |
+| ------------- | -------- | -------- | -------- | -------- | -------- | -------- |
+| Plaster miodu | 20       | 55       | 70       | 110      | 190      | 440      |
+| Koło          | –        | 30       | 40       | 55       | 95       | 215      |
+| Serce         | –        | 25       | 40       | 55       | 95       | 250      |
+| Sześciany     | –        | 30       | 40       | 60       | 125      | 280      |
+| Duży sześcian | –        | 35       | 55       | 70       | 120      | 275      |
 
 ### Karta symetrii
 
@@ -1794,7 +1847,7 @@ Profil dziecka zawiera imię, ulubioną postać i ustawienia każdego rodzaju ka
 
 | Karta                  | Zapamiętane ustawienia                      |
 | ---------------------- | ------------------------------------------- |
-| Labirynt               | poziom                                      |
+| Labirynt               | poziom, kształt                             |
 | Symetria               | poziom, kolory, kategoria                   |
 | Sekwencje              | poziom, kolory                              |
 | Sudoku                 | rozmiar, poziom, „Kształty / Cyfry”, kolory |
@@ -1821,6 +1874,7 @@ Zasady:
 - Bez profilu urządzenie pamięta ostatnie ustawienia osobno dla każdej karty i jedną ostatnio użytą postać dla wszystkich kart.
 - Profil nie przechowuje wieku. Wiek nie ustawia żadnego poziomu.
 - Przy wybranym profilu miniatury katalogu pokazują zapamiętany poziom (sudoku: rozmiar i poziom, np. „6×6 · średni”).
+- Podsumowanie labiryntu w oknie profilu to poziom, a przy innym kształcie niż Kwadraty także kształt, którego karta używa, np. „Labirynt: Poziom 3 · Serce”; plakietka w katalogu to sam poziom („poz. 3”).
 - Podsumowanie zegara w oknie profilu to poziom i tryb, a przy włączonym 24 h także „24 h”, np. „Zegar: Poziom 2 · Odczytaj” albo „Zegar: Poziom 4 · Połącz · 24 h”. Tryb stoi zawsze, także domyślny, bo zmienia całe zadanie; plakietka w katalogu to sam poziom („poz. 4”) (decyzja 2026-11-16, S-41).
 - Podsumowanie kodowania w oknie profilu to poziom i tryb, np. „Kodowanie: Poziom 2 · Zapisz”, jak w zegarze; plakietka w katalogu to sam poziom („poz. 2”) (decyzja 2026-11-17, S-42; kształt okna profilu przy 16 kartach przebudowuje S-52).
 - Podsumowanie karty „Policz” w oknie profilu to poziom i „Odpowiedź”, np. „Policz: Poziom 1 · Narysuj kropki”, a na Poziomach 3–4, gdzie wyboru nie ma, sam poziom; plakietka w katalogu to sam poziom („poz. 1”).

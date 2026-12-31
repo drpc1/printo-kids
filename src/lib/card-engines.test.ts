@@ -20,6 +20,7 @@ import { NUMBER_MAZE_LEVELS } from "./number-maze/levels.ts";
 import { SHADOWS_LEVELS } from "./shadows/levels.ts";
 import { MATH_CROSSWORD_LEVELS } from "./math-crossword/levels.ts";
 import { LEVELS } from "./maze/levels.ts";
+import { mazeShapesOf } from "./maze/shapes.ts";
 import { MONEY_CURRENCY_IDS } from "./money/currencies.ts";
 import { MONEY_LEVEL_IDS } from "./money/levels.ts";
 import { SHOP_LEVEL_IDS } from "./shop/levels.ts";
@@ -167,13 +168,19 @@ const narrowCategory = (settings: { category: ObjectCategoryChoiceId }): boolean
 
 const INVENTORY: Inventory = {
   labirynt: {
-    settingsList: LEVELS.map((level) => ({ level: level.id })),
-    label: (settings) => settings.level,
+    settingsList: LEVELS.flatMap((level) =>
+      mazeShapesOf(level.id).map((shape) => ({ level: level.id, shape: shape.id })),
+    ),
+    label: (settings) => `${settings.level}/${settings.shape}`,
     mayExhaust: () => false,
     usesPreviousKey: false,
-    base: { level: LEVELS[0].id },
-    content: [{ level: LEVELS[1].id }],
-    decoration: [],
+    base: { level: "lat3", shape: "kwadraty" },
+    content: [
+      { level: "lat4", shape: "kwadraty" },
+      { level: "lat3", shape: "plaster" },
+    ],
+    // Poziom 1 has no circle: the remembered shape waits, and the card stays made of squares.
+    decoration: [{ level: "lat3", shape: "kolo" }],
   },
   symetria: {
     settingsList: SYMMETRY_LEVELS.flatMap((level) =>
