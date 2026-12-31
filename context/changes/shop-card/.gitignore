@@ -1,0 +1,4 @@
+# Pliki do wydruku; odtwarzają je makieta.mts i cennik.mts
+*.pdf
+# Podgląd z generatora; odtwarza go podglad.mts
+podglad-*.png
