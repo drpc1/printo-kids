@@ -261,11 +261,11 @@ Brak. Ustawienia karty i zapisane profile się nie zmieniają.
 
 #### Automated
 
-- [x] 1.1 Testy są zielone, w tym zasady gry, wymiary planszy, słowniki i listy kart: `npm test`
-- [x] 1.2 Lint, zależności, typy i build są zielone: `npm run lint`, `npm run depcruise`, `npx astro check`, `npm run build`
-- [x] 1.3 E2E gry są zielone na czterech projektach Chromium z wolnym `E2E_PORT`: `npx playwright test shop-on-screen`
-- [x] 1.4 Regresja jest zielona na czterech projektach Chromium: `npx playwright test shop.spec play-speaker catalog how-it-works phone-layout translated-phone clock-on-screen shadows-on-screen`
-- [x] 1.5 Testy wykrywają zepsutą grę: po podmianie `answerOf` na `pileOrder` i po zwężeniu ramki do 48 są czerwone, a po cofnięciu zielone
+- [x] 1.1 Testy są zielone, w tym zasady gry, wymiary planszy, słowniki i listy kart: `npm test` — 1ad8f295
+- [x] 1.2 Lint, zależności, typy i build są zielone: `npm run lint`, `npm run depcruise`, `npx astro check`, `npm run build` — 1ad8f295
+- [x] 1.3 E2E gry są zielone na czterech projektach Chromium z wolnym `E2E_PORT`: `npx playwright test shop-on-screen` — 1ad8f295
+- [x] 1.4 Regresja jest zielona na czterech projektach Chromium: `npx playwright test shop.spec play-speaker catalog how-it-works phone-layout translated-phone clock-on-screen shadows-on-screen` — 1ad8f295
+- [x] 1.5 Testy wykrywają zepsutą grę: po podmianie `answerOf` na `pileOrder` i po zwężeniu ramki do 48 są czerwone, a po cofnięciu zielone — 1ad8f295
 
 #### Manual
 
