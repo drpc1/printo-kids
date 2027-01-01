@@ -75,9 +75,15 @@ test("Kolory keeps the same card and gives each row one crayon", async ({ page }
   const sheet = await generate(page);
   const before = await cardKey(sheet);
   const shapesBefore = await rowShapes(sheet);
+  // Colors off: every drawing is its gray copy; on: the drawing itself. A card always has a row of drawings.
+  const drawings = sheet.locator('[data-picture] image:is([href^="/drawings/"], [href^="/shadows/"])');
+  const gray = sheet.locator('[data-picture] image[href$="-szary.png"]');
+  expect(await drawings.count()).toBeGreaterThan(0);
+  await expect(gray).toHaveCount(await drawings.count());
 
   await page.getByRole("switch", { name: "Kolory" }).click();
   await expect(page.getByRole("switch", { name: "Kolory" })).toBeChecked();
+  await expect(gray).toHaveCount(0);
   expect(await cardKey(sheet)).toBe(before);
   // The same pictures stand in the same rows (a crayon only changes the fill, not the drawing).
   expect((await rowShapes(sheet)).length).toBe(shapesBefore.length);

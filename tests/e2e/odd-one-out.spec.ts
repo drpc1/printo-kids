@@ -196,7 +196,7 @@ test("Generuj, Drukuj and the Profil corner do not cover each other and stay on 
 });
 
 // Provenance: odd-one-out-kolorowe-ikony (GitHub 557), replace-simple-icons. With Kolory on, an icon of a category row is
-// its colored drawing; with Kolory off it is the black copy. Both files have to load, or the row prints empty. The source
+// its colored drawing; with Kolory off it is the gray copy. Both files have to load, or the row prints empty. The source
 // of a category row is random, so the test draws cards on the hardest level until one has an icon row.
 async function iconFiles(sheet: Locator): Promise<string[]> {
   return sheet
@@ -216,7 +216,7 @@ async function drawUntilIcons(page: Page, sheet: Locator): Promise<string[]> {
   throw new Error("no category row of icons in 40 cards");
 }
 
-test("with Kolory on icons are colored drawings, with Kolory off their black copies", async ({ page }) => {
+test("with Kolory on icons are colored drawings, with Kolory off their gray copies", async ({ page }) => {
   const sheet = await generate(page);
   await chooseLevel(page, "trudny");
   const colors = page.getByRole("switch", { name: "Kolory" });
@@ -228,7 +228,7 @@ test("with Kolory on icons are colored drawings, with Kolory off their black cop
     const files = await drawUntilIcons(page, sheet);
     expect(files.length).toBeGreaterThanOrEqual(6);
     for (const file of files) {
-      expect(file.endsWith("-cien.png"), file).toBe(!on);
+      expect(file.endsWith("-szary.png"), file).toBe(!on);
       const response = await page.request.get(file);
       expect(response.headers()["content-type"], file).toBe("image/png");
     }
