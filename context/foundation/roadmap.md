@@ -62,7 +62,7 @@ Rodzic przedszkolaka wyczerpał darmowe karty o właściwej skali trudności, a 
 | S-78 | clock-read-on-screen         | Dziecko wpisuje godzinę klawiaturą cyfr przy tarczy zegara (tryb Odczytaj) na ekranie i sprawdza ✓                                                           | —             | MS-05               | done        |
 | S-79 | count-card                   | Rodzic generuje i drukuje kartę „Policz” (jedna strona A4, jedna sprawdzalna odpowiedź) z poziomami, wyborem „Odpowiedź”, profilem i postacią przy poleceniu | —             | MS-06, US-54, US-55 | in-progress |
 | S-80 | count-on-screen              | Dziecko liczy obrazki karty „Policz” na ekranie, podaje, ile ich jest, i sprawdza ✓                                                                          | S-79          | MS-07, US-56        | done        |
-| S-81 | missing-piece                | Rodzic generuje i drukuje kartę „Brakujący element”: dziecko wskazuje, który z czterech kawałków pasuje do dziury w obrazku                                  | —             | MS-08               | planning    |
+| S-81 | missing-piece                | Rodzic generuje i drukuje kartę „Brakujący element”: dziecko wskazuje, który z czterech kawałków pasuje do dziury w obrazku                                  | —             | MS-08               | in-progress |
 | S-82 | shop-card                    | Rodzic generuje i drukuje kartę „Sklepik”: dziecko łączy rzecz z ceną z kupką pieniędzy, która jest tyle warta                                               | —             | MS-09               | proposed    |
 | S-83 | find-differences             | Rodzic generuje i drukuje kartę „Znajdź różnice”: dziecko zakreśla miejsca, którymi różnią się dwa obrazki                                                   | —             | MS-10               | blocked     |
 
@@ -249,7 +249,7 @@ Foundations below assume these are present and do NOT re-scaffold them.
   - Czy karta drukuje się zawsze w kolorze, jak „Cienie”? Bez koloru część błędnych kawałków różni się za słabo. — Owner: user. Block: no.
   - Co wyznacza poziom (propozycja: liczba kawałków obrazka i podobieństwo błędnych odpowiedzi, np. ten sam fragment innej lokomotywy). — Owner: user. Block: no.
 - **Risk:** Pusty albo mało charakterystyczny kawałek dałby więcej niż jedną dobrą odpowiedź, więc generator musi porównywać kawałki i odrzucać zbyt podobne. Rysunki rastrowe mają 400 × 400 px i na obrazku ok. 9 cm mogą być nieostre; rozstrzygnie wydruk 1:1.
-- **Status:** planning
+- **Status:** in-progress
 
 ### S-82: Karta „Sklepik”
 

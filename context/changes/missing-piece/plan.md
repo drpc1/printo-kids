@@ -348,16 +348,16 @@ Nowy klucz `brakujacy` w ustawieniach jest opcjonalny, więc starsze profile wcz
 
 #### Automated
 
-- [ ] 1.1 Skrypt makiety kończy się bez błędu, a każda kartka spełnia reguły 1–9
-- [ ] 1.2 Lista części ma co najmniej 60 dziur z co najmniej 20 rodzin, a każda dziura ma trzy dobre błędne kawałki
-- [ ] 1.3 Typy i format: `npx astro check`, `npx prettier --check` na zmienionych plikach
+- [x] 1.1 Skrypt makiety kończy się bez błędu, a każda kartka spełnia reguły 1–9
+- [x] 1.2 Lista części ma co najmniej 60 dziur z co najmniej 20 rodzin, a każda dziura ma trzy dobre błędne kawałki
+- [x] 1.3 Typy i format: `npx astro check`, `npx prettier --check` na zmienionych plikach
 
 #### Manual
 
-- [ ] 1.4 Użytkowniczka drukuje kartki w skali 1:1, w kolorze i w szarości, i wybiera liczbę zagadek oraz wielkość obrazka
-- [ ] 1.5 Użytkowniczka ocenia ostrość obrazka i, jeśli jest za słaba, wybiera rozwiązanie z listy w `frame.md`
-- [ ] 1.6 Użytkowniczka wybiera, co utrudnia wyższe poziomy, i ile ich jest
-- [ ] 1.7 Użytkowniczka akceptuje listę części i decyduje o rysunkach z wadą wycięcia
+- [x] 1.4 Użytkowniczka drukuje kartki w skali 1:1, w kolorze i w szarości, i wybiera liczbę zagadek oraz wielkość obrazka
+- [x] 1.5 Użytkowniczka ocenia ostrość obrazka i, jeśli jest za słaba, wybiera rozwiązanie z listy w `frame.md`
+- [x] 1.6 Użytkowniczka wybiera, co utrudnia wyższe poziomy, i ile ich jest
+- [x] 1.7 Użytkowniczka akceptuje listę części i decyduje o rysunkach z wadą wycięcia
 - [ ] 1.8 Użytkowniczka akceptuje brzmienie zasad w PRD
 - [ ] 1.9 Użytkowniczka wybiera progi dla kawałków z rodziny z arkusza par granicznych (jeśli wyższy poziom je ma)
 - [ ] 1.10 Rysunki potrzebne wybranym poziomom są obejrzane w powiększeniu, a użytkowniczka decyduje o podejrzanych
