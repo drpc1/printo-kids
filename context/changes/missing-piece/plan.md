@@ -400,15 +400,15 @@ Nowy klucz `brakujacy` w ustawieniach jest opcjonalny, więc starsze profile wcz
 
 #### Automated
 
-- [x] 2.1 Testy jednostkowe: `npm test`
-- [x] 2.2 Lint, zależności i typy: `npm run lint`, `npm run depcruise`, `npx astro check`
-- [x] 2.3 Tabela zgadza się z miarami policzonymi od nowa z plików PNG
-- [x] 2.4 Karta na każdym poziomie powstaje w mniej niż 5 s czasu CPU, bez wyczerpania prób na 500 ziarnach
+- [x] 2.1 Testy jednostkowe: `npm test` — ac5a6356
+- [x] 2.2 Lint, zależności i typy: `npm run lint`, `npm run depcruise`, `npx astro check` — ac5a6356
+- [x] 2.3 Tabela zgadza się z miarami policzonymi od nowa z plików PNG — ac5a6356
+- [x] 2.4 Karta na każdym poziomie powstaje w mniej niż 5 s czasu CPU, bez wyczerpania prób na 500 ziarnach — ac5a6356
 
 #### Manual
 
 - [ ] 2.5 Podgląd kart z prawdziwego generatora, po kilka na poziom, w kolorze i w szarości: użytkowniczka nie znajduje zagadki z dwiema dobrymi odpowiedziami
-- [x] 2.6 `/10x-impl-review` przed PR fazy
+- [x] 2.6 `/10x-impl-review` przed PR fazy — ac5a6356
 - [ ] 2.7 Podgląd zagadek najbliższych progom na każdym poziomie, z błędnym kawałkiem wklejonym w dziurę: żaden nie pasuje
 
 ### Phase 3: Strona, katalog, profil i języki
