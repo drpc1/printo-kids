@@ -4,16 +4,18 @@ import { describe, test } from "node:test";
 import { SHADOW_PICTURES, shadowPictureById } from "../shadows/families.ts";
 import { CARD_DRAWINGS, cardDrawingById, familyOfCardDrawing } from "./catalog.ts";
 import { pictureCategoryOf } from "./categories.ts";
+import { grayImage } from "./gray.ts";
 import { ICON_DRAWING_DATA } from "./icon-pictures.data.ts";
 import { CARD_DRAWING_DATA } from "./pictures.data.ts";
 
 void describe("the drawings of the three cards", () => {
-  void test("are images with a file in color and in black, each id once", () => {
+  void test("are images with a file in color, in black and in gray (scripts/drawings-gray.mjs), each id once", () => {
     assert.equal(new Set(CARD_DRAWINGS.map(({ id }) => id)).size, CARD_DRAWINGS.length);
     for (const { id, raster } of CARD_DRAWINGS) {
       assert.ok(raster, id);
       assert.ok(existsSync(`public${raster.image}`), raster.image);
       assert.ok(existsSync(`public${raster.shadow}`), raster.shadow);
+      assert.ok(existsSync(`public${grayImage(raster)}`), grayImage(raster));
     }
   });
 

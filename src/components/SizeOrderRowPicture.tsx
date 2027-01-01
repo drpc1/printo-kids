@@ -2,13 +2,14 @@ import { PictureInField } from "@/components/ShadowPicture";
 import { PICTURE_BOX } from "@/lib/shadows/picture-format";
 import { cardDrawingById } from "@/lib/drawings/catalog";
 import { drawingBounds } from "@/lib/drawings/bounds";
+import { sheetPicture } from "@/lib/drawings/gray";
 import { SIZE_ORDER_SHEET } from "@/lib/size-order/sheet";
 import type { SizeOrderPicture } from "@/lib/size-order/types";
 import { sudokuShapePath } from "@/lib/sudoku/shapes";
 
 /**
  * A card drawing as tall as `height` (its shadow's box), centred on `cx`, standing on `baseline`. With
- * colors on it keeps its own colors, so the row's crayon does not touch it; with colors off it is its black shadow.
+ * colors on it keeps its own colors, so the row's crayon does not touch it; with colors off it is its gray copy.
  */
 function DrawingPicture({
   drawingId,
@@ -34,14 +35,14 @@ function DrawingPicture({
     y: baseline - bounds.y1 * factor,
     size: PICTURE_BOX * factor,
   };
-  return <PictureInField picture={picture} field={field} shadow={!colors} marked={false} />;
+  return <PictureInField picture={sheetPicture(picture, colors)} field={field} shadow={false} marked={false} />;
 }
 
 /**
  * One picture of a row of the "Od najmniejszego" card (a sudoku shape or a card drawing),
  * `height` tall, centred on `cx` and standing on `baseline`. The printed sheet and the game view draw it the same way:
  * `ink` is the crayon of the row (or the foreground without colors), a drawing keeps its own colors with colors on and
- * is its black shadow without them.
+ * is its gray copy without them.
  */
 export function SizeOrderRowPicture({
   picture,
