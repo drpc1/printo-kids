@@ -31,7 +31,7 @@ export interface OddItem {
   icon: string | null;
   /**
    * Id of a picture of the shadows catalog (`pictures.ts`), only in a category row; null or missing for a shape or an
-   * icon. Shown in color with colors on, as a black shadow without.
+   * icon. Shown in color with colors on, as its gray copy without.
    */
   picture?: string | null;
   size: "big" | "small";
