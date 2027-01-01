@@ -10,7 +10,7 @@ PrintoKids generuje dla rodzica przedszkolaka nową, rozwiązywalną kartę na w
 
 - Każda karta ma dokładnie jedną sprawdzalną odpowiedź, wynikającą z jawnych reguł algorytmicznych, bez LLM. Karta, która łamie reguły, nie jest pokazana.
 - Jedna strona A4, margines co najmniej 10 mm, generowanie do 5 s.
-- Druk domyślnie czarny i bez odpowiedzi. Kolory to osobny przełącznik rodzica. Bez kolorów rysunki kart „Policz”, „Który nie pasuje”, „Od najmniejszego” i „Sklepik” są w jasnych odcieniach szarości; czarny cień jest tylko w „Cieniach”. Wyjątki drukowane zawsze w kolorze: postać przy poleceniu oraz obrazki „Cienie”.
+- Druk domyślnie czarny i bez odpowiedzi. Kolory to osobny przełącznik rodzica. Bez kolorów rysunki kart „Policz”, „Który nie pasuje”, „Od najmniejszego” i „Sklepik” są w jasnych odcieniach szarości; czarny cień jest tylko w „Cieniach”. Wyjątki drukowane zawsze w kolorze: postać przy poleceniu oraz obrazki kart „Cienie” i „Brakujący element”.
 - Druk i generowanie nie wymagają profilu. Dane profili i ostatnie parametry nie opuszczają urządzenia.
 - Poziomy nie mają nazw wieku: łatwy / średni / trudny albo Poziom 1…N. Wiek pod opisem poziomu mają tylko labirynt, symetria, sekwencje i dyktando.
 - Przeglądarki: Chrome, Edge, Brave, Firefox, Safari, także na telefonie. Generuj i Drukuj się nie zasłaniają.
@@ -45,6 +45,7 @@ Nagłówki w `prd.md`. „BL” oznacza sekcję w `## Business Logic`, „FR” 
 | Cienie                                                                                                                                                                                 | US-41, 42     | Cienie                           | Karta „Cienie”                                  |
 | Policz                                                                                                                                                                                 | US-54, 55     | Policz                           | Karta „Policz”                                  |
 | Sklepik                                                                                                                                                                                | US-57, 58     | Sklepik                          | Karta „Sklepik”                                 |
+| Brakujący element                                                                                                                                                                      | US-60, 61     | Brakujący element                | Karta „Brakujący element”                       |
 | Karty na ekranie (sudoku, Kto ma więcej, Który nie pasuje, Od najmniejszego, Sekwencje, Cienie, Zegar Połącz i Odczytaj, Krzyżówka matematyczna, Kodowanie, Labirynt liczbowy, Policz) | US-43–53, 56  | Karty na ekranie                 | Karty na ekranie                                |
 
 ## Tematy przekrojowe
@@ -67,7 +68,7 @@ Nagłówki w `prd.md`. „BL” oznacza sekcję w `## Business Logic`, „FR” 
 - `## Access Control`: jeden lokalny rodzic, bez kont.
 - `## Non-Goals`: zakres wykluczony po kamieniach M-5…M-8.
 - `## Po MVP`: odłożone pomysły (obrysy postaci, „Połącz kropki”, „Znajdź różnice”, kolejne karty na ekranie).
-- `## Open Questions`: otwarte pytania. Zamknięte są przekreślone (`~~`). Otwarte to m.in. 1, 5, 6, 7, 9, 11, 14, 16, 24, 25, 33, 34.
+- `## Open Questions`: otwarte pytania. Zamknięte są przekreślone (`~~`). Otwarte to m.in. 1, 5, 6, 7, 9, 11, 14, 16, 24, 25, 33, 34, 35.
 
 ## Jak utrzymywać indeks
 
