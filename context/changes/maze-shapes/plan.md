@@ -447,10 +447,10 @@ Nie ma migracji. Zapis bez `shape` czyta się jako Kwadraty. Po wycofaniu zmiany
 
 #### Automated
 
-- [x] 5.1 Testy trudności: mediana drogi w każdym nowym kształcie od Poziomu 2 to co najmniej około 65% drogi w Kwadratach i rośnie z poziomem
-- [x] 5.2 Test doboru: w Plastrze miodu najlepsza z 20 kart, w pozostałych kształtach najlepsza z 10 kart o najdłuższej drodze z 60
-- [x] 5.3 Testy alejki: Koło od Poziomu 3 ma o jeden pierścień więcej i alejkę węższą najwyżej o około 20%, reszta różni się najwyżej o 10%
-- [x] 5.4 `npm test`, `npm run lint`, `npm run depcruise`, `npx astro check`, `npm run build` i e2e kształtów labiryntu są zielone
+- [x] 5.1 Testy trudności: mediana drogi w każdym nowym kształcie od Poziomu 2 to co najmniej około 65% drogi w Kwadratach i rośnie z poziomem — 049412bd
+- [x] 5.2 Test doboru: w Plastrze miodu najlepsza z 20 kart, w pozostałych kształtach najlepsza z 10 kart o najdłuższej drodze z 60 — 049412bd
+- [x] 5.3 Testy alejki: Koło od Poziomu 3 ma o jeden pierścień więcej i alejkę węższą najwyżej o około 20%, reszta różni się najwyżej o 10% — 049412bd
+- [x] 5.4 `npm test`, `npm run lint`, `npm run depcruise`, `npx astro check`, `npm run build` i e2e kształtów labiryntu są zielone — 049412bd
 
 #### Manual
 
