@@ -16,6 +16,7 @@ const ENGLISH_TITLES = [
   "Copy the picture",
   "Counting",
   "Graphic dictation",
+  "Little Shop",
   "Maths crossword",
   "Maze",
   "Nonogram",

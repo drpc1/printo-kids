@@ -34,6 +34,7 @@ const ANIA = {
     liczby: { level: "poziom5" },
     cienie: { level: "trudny" },
     policz: { level: "poziom1", answerMode: "zakresl", colors: true },
+    sklepik: { level: "poziom2", currency: "eur", colors: true },
   },
 };
 
@@ -112,6 +113,7 @@ test("the edit window shows the rule and a read-only summary of every card", asy
   await expect(dialog.getByRole("link", { name: /^Policz\s+Poziom 1 · Zakreśl liczbę · kolory/ })).toBeVisible();
   await expect(dialog.getByRole("link", { name: /^Labirynt liczbowy\s+Poziom 5/ })).toBeVisible();
   await expect(dialog.getByRole("link", { name: /^Cienie\s+Poziom 3/ })).toBeVisible();
+  await expect(dialog.getByRole("link", { name: /^Sklepik\s+Poziom 2 · € · kolory/ })).toBeVisible();
   // The two cards Ania never used wait in the folded row: not shown until it is opened, then reachable by title.
   await expect(dialog.getByRole("link", { name: /^Sekwencje/ })).toBeHidden();
   await expect(dialog.getByRole("link", { name: /^Dyktando graficzne/ })).toBeHidden();
@@ -143,9 +145,9 @@ test("a new profile has no used card, maze included, and shows every card under 
 
   const dialog = await openEdit(page, "Zosia");
   await expect(dialog.getByRole("list", { name: "Karty z ustawieniami profilu" })).toHaveCount(0);
-  await expect(dialog.getByText("Domyślne (17)", { exact: true })).toBeVisible();
+  await expect(dialog.getByText("Domyślne (18)", { exact: true })).toBeVisible();
   const folded = dialog.getByRole("list", { name: "Karty z ustawieniami domyślnymi" });
-  await expect(folded.getByRole("link")).toHaveCount(17);
+  await expect(folded.getByRole("link")).toHaveCount(18);
   await folded.getByRole("link", { name: "Labirynt", exact: true }).click();
   await expect(page).toHaveURL(/\/maze$/);
   await expect(page.getByRole("button", { name: "Zosia", exact: true })).toBeVisible();
@@ -167,10 +169,10 @@ test("a profile with one chosen card lists one row and folds the other cards int
   // Folded until opened; the summary opens with the keyboard.
   const folded = dialog.getByRole("list", { name: "Karty z ustawieniami domyślnymi" });
   await expect(folded).toBeHidden();
-  const toggle = dialog.getByText("Domyślne (16)", { exact: true });
+  const toggle = dialog.getByText("Domyślne (17)", { exact: true });
   await dialog.locator("summary").focus();
   await page.keyboard.press("Enter");
-  await expect(folded.getByRole("link")).toHaveCount(16);
+  await expect(folded.getByRole("link")).toHaveCount(17);
   await page.keyboard.press("Enter");
   await expect(folded).toBeHidden();
 
@@ -195,7 +197,7 @@ test("a profile that used every card has no Domyślne row", async ({ page }, tes
   await page.goto("/maze");
 
   const dialog = await openEdit(page, "Ania");
-  await expect(dialog.getByRole("list", { name: "Karty z ustawieniami profilu" }).getByRole("link")).toHaveCount(17);
+  await expect(dialog.getByRole("list", { name: "Karty z ustawieniami profilu" }).getByRole("link")).toHaveCount(18);
   await expect(dialog.getByText(/^Domyślne \(/)).toHaveCount(0);
 });
 

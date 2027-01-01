@@ -34,7 +34,7 @@ milestone_status: open
   - MS-06: Nowa karta do druku „Policz” (prośba użytkowniczki 2026-12-21; US-54, US-55; bez issue).
   - MS-07: Karta „Policz” na ekranie (decyzja użytkowniczki 2026-12-28; GitHub 791).
   - MS-08: Nowa karta do druku „Brakujący element” (decyzja użytkowniczki 2026-12-29 po szkicu; GitHub 818; US i FR powstają w zmianie).
-  - MS-09: Nowa karta do druku „Sklepik” (decyzja użytkowniczki 2026-12-29: umiejętność „Czas i pieniądze” ma najmniej kart; ceny wchodzą do zakresu, grosze i reszta nie; GitHub 819; US i FR powstają w zmianie).
+  - MS-09: Nowa karta do druku „Sklepik” (decyzja użytkowniczki 2026-12-29: umiejętność „Czas i pieniądze” ma najmniej kart; ceny wchodzą do zakresu, grosze i reszta nie; GitHub 819; US-57, US-58, FR-070, FR-071).
   - MS-10: Nowa karta do druku „Znajdź różnice” (decyzja użytkowniczki 2026-12-29; GitHub 820; US i FR powstają w zmianie).
 
 ## Vision recap
@@ -63,7 +63,7 @@ Rodzic przedszkolaka wyczerpał darmowe karty o właściwej skali trudności, a 
 | S-79 | count-card                   | Rodzic generuje i drukuje kartę „Policz” (jedna strona A4, jedna sprawdzalna odpowiedź) z poziomami, wyborem „Odpowiedź”, profilem i postacią przy poleceniu | —             | MS-06, US-54, US-55 | in-progress |
 | S-80 | count-on-screen              | Dziecko liczy obrazki karty „Policz” na ekranie, podaje, ile ich jest, i sprawdza ✓                                                                          | S-79          | MS-07, US-56        | done        |
 | S-81 | missing-piece                | Rodzic generuje i drukuje kartę „Brakujący element”: dziecko wskazuje, który z czterech kawałków pasuje do dziury w obrazku                                  | —             | MS-08               | in-progress |
-| S-82 | shop-card                    | Rodzic generuje i drukuje kartę „Sklepik”: dziecko łączy rzecz z ceną z kupką pieniędzy, która jest tyle warta                                               | —             | MS-09               | proposed    |
+| S-82 | shop-card                    | Rodzic generuje i drukuje kartę „Sklepik”: dziecko łączy rzecz z ceną z kupką pieniędzy, która jest tyle warta                                               | —             | MS-09               | in-progress |
 | S-83 | find-differences             | Rodzic generuje i drukuje kartę „Znajdź różnice”: dziecko zakreśla miejsca, którymi różnią się dwa obrazki                                                   | —             | MS-10               | blocked     |
 
 ## Streams
@@ -255,15 +255,14 @@ Foundations below assume these are present and do NOT re-scaffold them.
 
 - **Outcome:** Rodzic otwiera z katalogu kartę „Sklepik”, wybiera poziom i walutę, generuje i drukuje ją jako jedną stronę A4: rzeczy mają ceny, a dziecko łączy każdą z kupką pieniędzy, która jest dokładnie tyle warta; każda cena ma jedną pasującą kupkę. Profil pamięta pasek, postać stoi przy poleceniu, karta ma miniaturę i opis w „Jak to działa”.
 - **Change ID:** shop-card
-- **PRD refs:** MS-09; US, FR i Business Logic powstają w zmianie
+- **PRD refs:** MS-09; US-57, US-58, FR-070, FR-071, Business Logic „Karta „Sklepik””, Open Questions 34
 - **Prerequisites:** —
 - **Parallel with:** S-73, S-74, S-75, S-76, S-77, S-58, S-81
 - **Blockers:** —
 - **Unknowns:**
-  - Co wyznacza poziom (propozycja: wysokość cen, liczba sztuk w kupce, a na trudnym jedna kupka bez pary). — Owner: user. Block: no.
-  - Czy ceny mają pasować do rzeczy (kubek tańszy niż rower), czy wystarczy dowolna kwota. — Owner: user. Block: no.
+  - Czy startowe wartości i Poziom 1 pasują dziecku, które nie dodaje (PRD Open Questions 34). — Owner: user. Block: no.
 - **Risk:** Dwie kupki o tej samej wartości dałyby dwie odpowiedzi, więc generator pilnuje różnych sum. Karta jest blisko „Kto ma więcej”; odróżnia ją cena i dodawanie do konkretnej kwoty.
-- **Status:** proposed
+- **Status:** in-progress
 
 ### S-83: Karta „Znajdź różnice”
 

@@ -132,6 +132,15 @@ const CARDS: CardCase[] = [
     toggle: COLORS,
   },
   {
+    id: "sklepik",
+    path: "/shop",
+    changes: [
+      { bar: "Poziom", option: "Poziom 3", shown: "3" },
+      { bar: "Waluta", option: "dolary", shown: "$" },
+    ],
+    toggle: COLORS,
+  },
+  {
     id: "policz",
     path: "/count",
     changes: [

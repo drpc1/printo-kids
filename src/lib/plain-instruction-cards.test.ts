@@ -20,15 +20,16 @@ const WIDEST_FONT_RATIO = 0.555;
 
 /** Cards whose two sentences stand under each other in the language, because they do not fit on one line. */
 const TWO_LINES: Record<LanguageId, readonly string[]> = {
-  pl: ["krzyzowka"],
-  en: ["krzyzowka", "nonogram sredni trudny", "odnajmniejszego", "policz wymieszane"],
-  de: ["krzyzowka", "nonogram sredni trudny", "odnajmniejszego", "policz wymieszane"],
+  pl: ["krzyzowka", "sklepik"],
+  en: ["krzyzowka", "nonogram sredni trudny", "odnajmniejszego", "policz wymieszane", "sklepik"],
+  de: ["krzyzowka", "nonogram sredni trudny", "odnajmniejszego", "policz wymieszane", "sklepik"],
   es: [
     "kodowanie poziom1 wykonaj",
     "kodowanie poziom2 wykonaj",
     "kodowanie poziom3 wykonaj",
     "kodowanie poziom4 wykonaj",
     "policz kropki",
+    "sklepik",
   ],
   pt: ["odnajmniejszego"],
   fr: [
@@ -39,6 +40,7 @@ const TWO_LINES: Record<LanguageId, readonly string[]> = {
     "nonogram sredni trudny",
     "odnajmniejszego",
     "pieniadze",
+    "sklepik",
   ],
 };
 

@@ -2,16 +2,20 @@
 // liveness test can require `mazeSpec.problems` to name exactly that defect.
 import type { LabiryntSettings } from "../card-settings.ts";
 import { generateMaze, type Maze } from "./generate.ts";
-import { levelById, type MazePoint } from "./levels.ts";
+import { cellGrid } from "./cell-grid.ts";
+import { levelById, type LevelId, type MazePoint } from "./levels.ts";
+import { generateShapedMaze, shapedRoute, type MazeCard, type ShapedMaze } from "./shaped.ts";
+import type { GridShapeId } from "./shapes.ts";
 
 export interface MazeKnownBad {
   name: string;
-  card: Maze;
+  card: MazeCard;
   settings: LabiryntSettings;
   expectedCode: string;
 }
 
-const BAD_SETTINGS: LabiryntSettings = { level: "lat3" };
+const BAD_SETTINGS: LabiryntSettings = { level: "lat3", shape: "kwadraty" };
+const SHAPED_LEVEL: LevelId = "lat4";
 const FIXTURE_SEED = 5;
 
 function seeded(seed: number): () => number {
@@ -101,6 +105,70 @@ function fullyOpen(source: Maze): Maze {
 }
 
 export function mazeKnownBad(): MazeKnownBad[] {
+  return [...squareKnownBad(), ...wrongShape(), ...shapedKnownBad("serce"), ...shapedKnownBad("kolo")];
+}
+
+/** A legal card that the settings did not ask for. */
+function wrongShape(): MazeKnownBad[] {
+  const square = generateMaze(SHAPED_LEVEL, seeded(FIXTURE_SEED));
+  const heart = generateShapedMaze(SHAPED_LEVEL, "serce", seeded(FIXTURE_SEED));
+  const firstLevel = generateShapedMaze("lat3", "serce", seeded(FIXTURE_SEED));
+  const bad = (name: string, card: MazeCard, settings: LabiryntSettings): MazeKnownBad => ({
+    name,
+    card,
+    settings,
+    expectedCode: "shape",
+  });
+  return [
+    bad("squares instead of a heart", square, { level: SHAPED_LEVEL, shape: "serce" }),
+    bad("a heart instead of squares", heart, { level: SHAPED_LEVEL, shape: "kwadraty" }),
+    bad("a heart instead of a circle", heart, { level: SHAPED_LEVEL, shape: "kolo" }),
+    bad("a heart on Poziom 1, which draws squares", firstLevel, { level: "lat3", shape: "serce" }),
+  ];
+}
+
+function shapedKnownBad(shape: GridShapeId): MazeKnownBad[] {
+  const settings: LabiryntSettings = { level: SHAPED_LEVEL, shape };
+  const base = generateShapedMaze(SHAPED_LEVEL, shape, seeded(FIXTURE_SEED));
+  const grid = cellGrid(SHAPED_LEVEL, shape);
+  const route = new Set(shapedRoute(base));
+  const finish = grid.finishes.find(({ cell }) => cell === base.exit);
+  const gates = [...grid.start.sides, ...(finish?.sides ?? [])];
+  const inner = grid.sides.flatMap(({ cells }, side) => (cells.length === 2 ? [side] : []));
+  const doorsOf = (cell: number): number[] =>
+    grid.neighbours[cell].filter(({ side }) => base.open.includes(side)).map(({ side }) => side);
+  const cases: MazeKnownBad[] = [];
+  const add = (name: string, change: Partial<ShapedMaze>, expectedCode: string): void => {
+    cases.push({ name: `${shape}: ${name}`, card: { ...base, ...change }, settings, expectedCode });
+  };
+  const without = (closed: number): number[] => base.open.filter((side) => side !== closed);
+  const withOpen = (side: number): number[] => [...base.open, side].sort((a, b) => a - b);
+
+  add("a side past the end of the grid", { open: withOpen(grid.sides.length) }, "grid-size");
+  add("a side number below zero", { open: withOpen(-1) }, "grid-size");
+  add("a card of another level", { level: "lat5" }, "grid-size");
+  add(
+    "entrance in the cell next to the start",
+    { entrance: grid.neighbours[base.entrance][0].cell },
+    "entrance-position",
+  );
+  for (const side of grid.start.sides) {
+    add(`outer side ${side} of the entrance closed`, { open: without(side) }, "entrance-sealed");
+  }
+  add("exit in the cell next to the finish", { exit: grid.neighbours[base.exit][0].cell }, "exit-position");
+  for (const side of finish?.sides ?? []) {
+    add(`outer side ${side} of the exit closed`, { open: without(side) }, "exit-sealed");
+  }
+  const outer = grid.sides.findIndex(({ cells }, side) => cells.length === 1 && !gates.includes(side));
+  add("an outer side open away from the start and the finish", { open: withOpen(outer) }, "outer-wall-open");
+  add("every inner side closed", { open: [...gates].sort((a, b) => a - b) }, "no-route");
+  add("every inner side open", { open: [...inner, ...gates].sort((a, b) => a - b) }, "several-routes");
+  const tip = grid.cells.findIndex((_, cell) => !route.has(cell) && doorsOf(cell).length === 1);
+  add("one cell cut off", { open: without(doorsOf(tip)[0]) }, "unreachable-cells");
+  return cases;
+}
+
+function squareKnownBad(): MazeKnownBad[] {
   const settings = BAD_SETTINGS;
   const level = levelById(settings.level);
   const base = generateMaze(settings.level, seeded(FIXTURE_SEED));

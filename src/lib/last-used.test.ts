@@ -30,7 +30,7 @@ void describe("readLastUsed", () => {
   void test("a character outside the allow-list reads none and keeps the stored cards", () => {
     assertStoredRead('{"character":"smok","cards":{"labirynt":{"level":"lat3"}}}', {
       character: "none",
-      cards: { labirynt: { level: "lat3" } },
+      cards: { labirynt: { level: "lat3", shape: "kwadraty" } },
     });
   });
 
@@ -84,11 +84,11 @@ void describe("a legacy level moves to cards.labirynt on read", () => {
   void test("a stored level reads as the maze level", () => {
     assertStoredRead('{"character":"none","level":"nastolatek"}', {
       character: "none",
-      cards: { labirynt: { level: "nastolatek" } },
+      cards: { labirynt: { level: "nastolatek", shape: "kwadraty" } },
     });
     assertStoredRead('{"character":"rakieta","level":"lat6"}', {
       character: "rakieta",
-      cards: { labirynt: { level: "lat6" } },
+      cards: { labirynt: { level: "lat6", shape: "kwadraty" } },
     });
   });
 
@@ -101,25 +101,25 @@ void describe("a legacy level moves to cards.labirynt on read", () => {
   void test("the legacy level joins the cards that are stored", () => {
     assertStoredRead('{"character":"none","level":"lat6","cards":{"sekwencje":{"level":"lat7"}}}', {
       character: "none",
-      cards: { sekwencje: { level: "lat7", colors: false }, labirynt: { level: "lat6" } },
+      cards: { sekwencje: { level: "lat7", colors: false }, labirynt: { level: "lat6", shape: "kwadraty" } },
     });
   });
 
   void test("a valid cards.labirynt wins over the legacy level", () => {
     assertStoredRead('{"character":"none","level":"lat6","cards":{"labirynt":{"level":"lat3"}}}', {
       character: "none",
-      cards: { labirynt: { level: "lat3" } },
+      cards: { labirynt: { level: "lat3", shape: "kwadraty" } },
     });
   });
 
   void test("a cards.labirynt with a bad level falls back to a valid legacy level, then to the default", () => {
     assertStoredRead('{"character":"none","level":"lat6","cards":{"labirynt":{"level":"lat9"}}}', {
       character: "none",
-      cards: { labirynt: { level: "lat6" } },
+      cards: { labirynt: { level: "lat6", shape: "kwadraty" } },
     });
     assertStoredRead('{"character":"none","cards":{"labirynt":{"level":"lat9"}}}', {
       character: "none",
-      cards: { labirynt: { level: "lat5" } },
+      cards: { labirynt: { level: "lat5", shape: "kwadraty" } },
     });
   });
 });
@@ -177,11 +177,11 @@ void describe("writeLastUsed", () => {
     writeLastUsed(storage, { character: "rakieta" });
 
     assert.deepEqual(storage.writes, [
-      { key: KEY, value: '{"character":"rakieta","cards":{"labirynt":{"level":"lat6"}}}' },
+      { key: KEY, value: '{"character":"rakieta","cards":{"labirynt":{"level":"lat6","shape":"kwadraty"}}}' },
     ]);
     assert.deepEqual(readLastUsed(storage, ALLOWED), {
       character: "rakieta",
-      cards: { labirynt: { level: "lat6" } },
+      cards: { labirynt: { level: "lat6", shape: "kwadraty" } },
     });
   });
 });
@@ -232,7 +232,7 @@ void describe("card settings in last-used", () => {
     assert.equal("level" in written, false);
     assert.deepEqual(readLastUsed(storage, ALLOWED), {
       character: "rakieta",
-      cards: { labirynt: { level: "lat6" }, sekwencje: { level: "lat7", colors: false } },
+      cards: { labirynt: { level: "lat6", shape: "kwadraty" }, sekwencje: { level: "lat7", colors: false } },
     });
   });
 
@@ -249,10 +249,10 @@ void describe("card settings in last-used", () => {
   void test("writing the cards returns true and keeps an unknown field while dropping the legacy level", () => {
     const storage = memoryStorage('{"character":"rakieta","extra":1,"level":"lat6"}');
 
-    assert.equal(writeLastUsedCards(storage, { labirynt: { level: "lat6" } }), true);
+    assert.equal(writeLastUsedCards(storage, { labirynt: { level: "lat6", shape: "kwadraty" } }), true);
 
     assert.deepEqual(storage.writes, [
-      { key: KEY, value: '{"character":"rakieta","extra":1,"cards":{"labirynt":{"level":"lat6"}}}' },
+      { key: KEY, value: '{"character":"rakieta","extra":1,"cards":{"labirynt":{"level":"lat6","shape":"kwadraty"}}}' },
     ]);
   });
 });

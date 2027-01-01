@@ -56,4 +56,6 @@ export const sheet = {
   "sheet.policz.zakresl.instruction": "Zakreśl, ile jest obrazków.",
   "sheet.policz.wpisz.instruction": "Wpisz, ile jest obrazków.",
   "sheet.policz.wymieszane.instruction": "Wpisz, ile jest obrazków każdego rodzaju.",
+  // "Sklepik": one instruction for every level.
+  "sheet.sklepik.instruction": "Ile zapłacisz? Połącz cenę z potrzebnymi pieniędzmi.",
 } as const satisfies Dictionary;

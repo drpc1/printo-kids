@@ -70,6 +70,7 @@ void describe("cardsInCatalogOrder", () => {
         "Copy the picture",
         "Counting",
         "Graphic dictation",
+        "Little Shop",
         "Maths crossword",
         "Maze",
         "Nonogram",
@@ -93,6 +94,7 @@ void describe("cardsInCatalogOrder", () => {
         "Bild abzeichnen",
         "Der Größe nach ordnen",
         "Geld vergleichen",
+        "Kaufladen",
         "Labyrinth",
         "Muster fortsetzen",
         "Nonogramm",
@@ -165,7 +167,13 @@ void describe("card skills", () => {
     );
 
   void test("assigns the skills decided on 2026-11-22", () => {
-    assert.deepEqual(titlesWith("liczby"), ["Krzyżówka matematyczna", "Kto ma więcej", "Labirynt liczbowy", "Policz"]);
+    assert.deepEqual(titlesWith("liczby"), [
+      "Krzyżówka matematyczna",
+      "Kto ma więcej",
+      "Labirynt liczbowy",
+      "Policz",
+      "Sklepik",
+    ]);
     assert.deepEqual(titlesWith("logika"), [
       "Kodowanie",
       "Który nie pasuje",
@@ -188,7 +196,7 @@ void describe("card skills", () => {
       "Skopiuj obrazek",
       "Symetria",
     ]);
-    assert.deepEqual(titlesWith("czas-pieniadze"), ["Kto ma więcej", "Zegar"]);
+    assert.deepEqual(titlesWith("czas-pieniadze"), ["Kto ma więcej", "Sklepik", "Zegar"]);
   });
 
   void test("every card has one or two distinct skills in the order of CARD_SKILLS", () => {

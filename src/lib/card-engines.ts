@@ -16,7 +16,7 @@ import type { DictationCard } from "./dictation/generate.ts";
 import type { MathCrosswordCard } from "./math-crossword/card.ts";
 import { mathCrosswordEngine } from "./math-crossword/engine.ts";
 import { mazeEngine } from "./maze/engine.ts";
-import type { Maze } from "./maze/generate.ts";
+import type { MazeCard } from "./maze/shaped.ts";
 import { moneyEngine } from "./money/engine.ts";
 import type { MoneyCard } from "./money/rules.ts";
 import { nonogramEngine, type AnyNonogramCard } from "./nonogram/engine.ts";
@@ -24,6 +24,8 @@ import type { NumberMazeCard } from "./number-maze/card.ts";
 import { numberMazeEngine } from "./number-maze/engine.ts";
 import type { ShadowsCard } from "./shadows/card.ts";
 import { shadowsEngine } from "./shadows/engine.ts";
+import { shopEngine } from "./shop/engine.ts";
+import type { ShopCard } from "./shop/types.ts";
 import { sizeOrderEngine } from "./size-order/engine.ts";
 import type { SizeOrderCard } from "./size-order/card.ts";
 import { oddOneOutEngine } from "./odd-one-out/engine.ts";
@@ -38,7 +40,7 @@ import { symmetryEngine } from "./symmetry/engine.ts";
 import type { SymmetryCard } from "./symmetry/generate.ts";
 
 interface CardTypeMap {
-  labirynt: Maze;
+  labirynt: MazeCard;
   symetria: SymmetryCard;
   sekwencje: SequenceCard;
   sudoku: SudokuCard;
@@ -55,6 +57,7 @@ interface CardTypeMap {
   liczby: NumberMazeCard;
   cienie: ShadowsCard;
   policz: CountCard;
+  sklepik: ShopCard;
 }
 
 // The card kinds and the settings ids are one union: a kind with settings but no engine (or the reverse) fails here.
@@ -79,4 +82,5 @@ export const CARD_ENGINES = {
   liczby: numberMazeEngine,
   cienie: shadowsEngine,
   policz: countEngine,
+  sklepik: shopEngine,
 } satisfies { [K in CardKindId]: CardEngine<CardSettingsOf<K>, CardTypeMap[K]> };

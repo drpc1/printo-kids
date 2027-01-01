@@ -27,6 +27,7 @@ export const catalog = {
   "card.nonogram.title": "Nonogram",
   "card.odnajmniejszego.title": "Smallest to largest",
   "card.policz.title": "Counting",
+  "card.sklepik.title": "Little Shop",
   "card.sekwencje.title": "Sequences",
   "card.kopiuj.title": "Copy the picture",
   "card.sudoku.title": "Sudoku",

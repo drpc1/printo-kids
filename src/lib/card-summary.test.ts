@@ -9,7 +9,7 @@ import type { LevelId } from "./maze/levels.ts";
 import { defaultMoneyCurrency, MONEY_CURRENCIES, type MoneyCurrencyId } from "./money/currencies.ts";
 
 function profile(level: LevelId | null, cards: CardSettingsMap = {}): ChildProfile {
-  const withMaze: CardSettingsMap = level === null ? cards : { labirynt: { level }, ...cards };
+  const withMaze: CardSettingsMap = level === null ? cards : { labirynt: { level, shape: "kwadraty" }, ...cards };
   return { id: "p1", name: "Ania", character: "none", cards: withMaze };
 }
 
@@ -390,6 +390,26 @@ void describe("cardSummaries", () => {
     assert.equal(used.detail, "Poziom 3");
   });
 
+  void test("the shop card shows its level, a currency other than the default and colors", () => {
+    const fresh = byId(cardSummaries("pl", profile("lat5")), "sklepik");
+    assert.equal(fresh.used, false);
+    assert.equal(fresh.title, "Sklepik");
+    assert.equal(fresh.href, "/pl/shop");
+
+    const plain = byId(
+      cardSummaries("pl", profile("lat5", { sklepik: { level: "poziom1", currency: "pln", colors: false } })),
+      "sklepik",
+    );
+    assert.equal(plain.badge, "poz. 1");
+    assert.equal(plain.detail, "Poziom 1");
+
+    const euro = byId(
+      cardSummaries("pl", profile("lat5", { sklepik: { level: "poziom4", currency: "eur", colors: true } })),
+      "sklepik",
+    );
+    assert.equal(euro.detail, "Poziom 4 · € · kolory");
+  });
+
   void test("sudoku 4×4 has no level and no symbol choice", () => {
     const four = byId(
       cardSummaries("pl", profile("lat5", { sudoku: { size: 4, level: "trudny", symbols: "digits", colors: true } })),
@@ -433,6 +453,7 @@ const SAVED_SETTINGS: Readonly<Record<string, CardSettingsMap>> = {
   liczby: { liczby: defaultCardSettings("pl", "liczby") },
   cienie: { cienie: defaultCardSettings("pl", "cienie") },
   policz: { policz: defaultCardSettings("pl", "policz") },
+  sklepik: { sklepik: defaultCardSettings("pl", "sklepik") },
 };
 
 void describe("the card registry and summaryParts", () => {
@@ -483,7 +504,7 @@ void describe("profileCardGroups", () => {
   });
 
   void test("the maze moves to used once its level is stored", () => {
-    const chosen = profileCardGroups("pl", profile(null, { labirynt: { level: "lat6" } }));
+    const chosen = profileCardGroups("pl", profile(null, { labirynt: { level: "lat6", shape: "kwadraty" } }));
     assert.deepEqual(
       chosen.used.map((summary) => summary.id),
       ["labirynt"],
