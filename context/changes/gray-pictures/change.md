@@ -1,7 +1,7 @@
 ---
 change_id: gray-pictures
 title: "Szare rysunki zamiast czarnych sylwetek w „Policz”, „Który nie pasuje” i „Od najmniejszego”"
-status: implementing
+status: impl_reviewed
 created: 2026-12-31
 updated: 2027-01-01
 issue: null

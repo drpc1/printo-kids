@@ -1289,7 +1289,7 @@ function buildThumbnails(language) {
   writeFileSync(countOutFile, countLines.join("\n"));
   console.log(`Wrote ${countOutFile} (${countLayout.pictures.length} pictures)`);
   // Shop card: the same elements ShopSheet draws (src/components/ShopSheet.tsx), in literal black and white at the
-  // default level (Poziom 1) without colors (black shadows of the goods), in the default currency of the language. The
+  // default level (Poziom 1) without colors (gray copies of the goods), in the default currency of the language. The
   // band holds the plain instruction (no character).
   const SHOP_SEED = 20261231;
   const SHOP = SHOP_SHEET;
