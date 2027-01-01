@@ -385,14 +385,14 @@ Nie ma migracji. Zapis bez `shape` czyta się jako Kwadraty. Po wycofaniu zmiany
 
 #### Automated
 
-- [ ] 3.1 Test kompletności słowników przechodzi dla sześciu języków
-- [ ] 3.2 E2E: wybór każdego kształtu pokazuje nową kartę w tym kształcie i zostaje po odświeżeniu, z profilem i bez profilu
-- [ ] 3.3 E2E: na Poziomie 1 lista ma tylko Kwadraty i Plaster miodu, a Serce wraca po powrocie na Poziom 2
-- [ ] 3.4 E2E: przełączenie profilu z kartą na ekranie rysuje kształt i poziom nowego profilu
-- [ ] 3.5 E2E: zmiana postaci nie zmienia ścian, a drugi Drukuj pyta o ponowny druk także w nowym kształcie
-- [ ] 3.6 E2E: układ paska na telefonie z trzema kontrolkami spełnia dzisiejsze reguły
-- [ ] 3.7 `npm test`, `npm run lint`, `npm run depcruise`, `npx astro check`, `npm run build`, `npm run smoke` i pełne e2e na projektach Chromium są zielone
-- [ ] 3.8 `node scripts/build-thumbnails.mjs` nie zmienia miniatury labiryntu
+- [x] 3.1 Test kompletności słowników przechodzi dla sześciu języków — 9642d971
+- [x] 3.2 E2E: wybór każdego kształtu pokazuje nową kartę w tym kształcie i zostaje po odświeżeniu, z profilem i bez profilu — 9642d971
+- [x] 3.3 E2E: na Poziomie 1 lista ma tylko Kwadraty i Plaster miodu, a Serce wraca po powrocie na Poziom 2 — 9642d971
+- [x] 3.4 E2E: przełączenie profilu z kartą na ekranie rysuje kształt i poziom nowego profilu — 9642d971
+- [x] 3.5 E2E: zmiana postaci nie zmienia ścian, a drugi Drukuj pyta o ponowny druk także w nowym kształcie — 9642d971
+- [x] 3.6 E2E: układ paska na telefonie z trzema kontrolkami spełnia dzisiejsze reguły — 9642d971
+- [x] 3.7 `npm test`, `npm run lint`, `npm run depcruise`, `npx astro check`, `npm run build`, `npm run smoke` i pełne e2e na projektach Chromium są zielone — 9642d971
+- [x] 3.8 `node scripts/build-thumbnails.mjs` nie zmienia miniatury labiryntu — 9642d971
 
 #### Manual
 

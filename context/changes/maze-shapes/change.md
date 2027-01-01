@@ -3,7 +3,7 @@ change_id: maze-shapes
 title: Kształty na karcie labiryntu (plaster miodu, koło, serce, sześciany, duży sześcian)
 status: impl_reviewed
 created: 2026-12-31
-updated: 2026-12-31
+updated: 2027-01-01
 issue: null
 archived_at: null
 ---
