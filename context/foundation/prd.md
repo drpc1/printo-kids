@@ -84,6 +84,8 @@ Dodane 2026-11-29 (M-8; framing `context/changes/interactive-cards-sudoku/frame.
 - Rodzic może wybrać poziom karty „Policz” (Poziom 1–4: do 5, do 10, do 10 z wymieszanymi rodzajami, do 20 z wymieszanymi rodzajami), na Poziomach 1–2 sposób odpowiedzi, i włączyć kolory; profil sam pamięta pasek.
 - Rodzic może wygenerować kartę „Sklepik”, na której dziecko łączy kreską cenę każdego towaru z kupką pieniędzy, która jest dokładnie tyle warta, zobaczyć jej podgląd i wydrukować ją jako jedną stronę A4, także z telefonu.
 - Rodzic może wybrać poziom karty „Sklepik” (Poziom 1–4: ceny do 5 bez dodawania, do 10, do 20 i do 50) i walutę oraz włączyć kolory; profil sam pamięta pasek.
+- Rodzic może wygenerować kartę „Brakujący element”, na której w każdym obrazku brakuje kwadratowego kawałka, a dziecko zakreśla pasujący spośród czterech, zobaczyć jej podgląd i wydrukować ją jako jedną stronę A4, także z telefonu.
+- Rodzic może wybrać poziom karty „Brakujący element” (łatwy: brakuje części, którą dziecko umie nazwać; średni: dowolnego miejsca; trudny: mniejszego kawałka); profil sam pamięta poziom.
 - Rodzic może dać dziecku sudoku do rozwiązania na ekranie telefonu, tabletu albo komputera, bez drukowania: dziecko wstawia kształty albo cyfry stuknięciem, bez rysowania, sprawdza planszę przyciskiem ✓, a za dobre rozwiązanie chwali je postać (2026-11-29, M-8).
 - Rodzic może dać dziecku na ekranie także karty „Kto ma więcej”, „Który nie pasuje”, „Od najmniejszego”, Sekwencje i „Cienie”: dziecko odpowiada stuknięciem (znak, obrazek, symbol z palety, połączenie kropek) albo przeciągnięciem obrazków w rzędzie („Od najmniejszego”), sprawdza kartę przyciskiem ✓, a za dobre rozwiązanie chwali je postać (2026-12-02, M-8; US-44–US-48).
 - Rodzic widzi w katalogu, które karty dziecko rozwiąże na ekranie, po tagu „Interaktywna” na miniaturze i może zawęzić katalog przełącznikiem „Interaktywne karty”, razem z wybraną umiejętnością (2026-12-02, M-8; przełącznik zamiast chipa 2026-12-05).
@@ -1072,6 +1074,39 @@ Dodane 2026-11-29 (M-8; framing `context/changes/interactive-cards-sudoku/frame.
 - Profil i ostatnie parametry pamiętają poziom i kształt (US-08). Zapis bez kształtu czyta się jako Kwadraty.
 - Kształty są tylko na karcie „Labirynt”, nie w „Labiryncie liczbowym”. Nie ma trójkątów, domu ani kształtów sezonowych.
 
+### US-60: Rodzic generuje kartę „Brakujący element” do druku
+
+> M-9, S-81. Kształt karty ustaliła użytkowniczka na wydrukowanej makiecie (`context/changes/missing-piece/`); działanie z dzieckiem sprawdza wydruk próbny (Open Questions 35).
+
+- **Given** rodzic otworzył z katalogu stronę „Brakujący element”
+- **When** uruchomi generowanie
+- **Then** otrzymuje gotową do wydruku kartę A4 z trzema zagadkami: w każdym obrazku brakuje kwadratowego kawałka, a obok stoją cztery kawałki, z których pasuje dokładnie jeden
+
+#### Acceptance Criteria
+
+- Kartka ma jedno polecenie („Którego kawałka brakuje? Zakreśl go.”), przy którym stoi wybrana postać (US-21), a pod nim trzy zagadki. Każda ma obrazek o boku 7 cm z dziurą i cztery kawałki dokładnie tej wielkości co dziura.
+- Odpowiedź jest jedna: pasuje kawałek wycięty z dziury, a trzy błędne nie pasują do obrazka wokół niej. Błędne kawałki są z tego samego obrazka, więc dobrego nie zdradza sam kolor. Aplikacja zna odpowiedź i potrafi ją sprawdzić; karta, która łamie reguły, nie jest pokazana.
+- Karta drukuje się zawsze w kolorze, bez przełącznika. Wydrukowana na drukarce czarno-białej też ma jedną dobrą odpowiedź.
+- Trzy obrazki na karcie są z różnych rodzin rysunków, a dobre kawałki nie stoją we wszystkich zagadkach na tym samym miejscu.
+- Karta nie ma nazw rzeczy, kategorii ani „Pokaż rozwiązanie”.
+- Każde Generuj daje inną kartę niż poprzednia.
+- Karta nie przekracza marginesu 10 mm i drukuje się jako jedna strona.
+- Te same warunki na telefonie co w US-04: Generuj i Drukuj nie nachodzą na siebie, karta mieści się na A4 w szerokości i w długości, podgląd zostaje. Przeglądarki jak w US-04, w tym Brave.
+
+### US-61: Rodzic wybiera poziom karty „Brakujący element”
+
+- **Given** rodzic jest na stronie „Brakujący element”
+- **When** wybierze poziom (łatwy, średni albo trudny)
+- **Then** karta ma dziury i kawałki zgodne z tym poziomem
+
+#### Acceptance Criteria
+
+- Łatwy jest dla dziecka, które rozpoznaje rzecz, ale nie porównuje jeszcze brzegów: zawsze brakuje części, którą umie nazwać (głowa, koło, ucho kubka).
+- Na średnim brakuje dowolnego miejsca obrazka. Na trudnym też, a kawałek jest mniejszy.
+- Opisy poziomów: łatwy „brakuje głowy, koła albo ucha”, średni „brakuje dowolnego miejsca”, trudny „dowolne miejsce, mniejsze kawałki”. Bez wieku pod opisem. Domyślny jest łatwy.
+- Zmiana poziomu przy pokazanej karcie od razu układa nową kartę (US-22), a zmiana postaci zostawia tę samą.
+- Profil i ostatnie parametry pamiętają poziom (US-08).
+
 ## Functional Requirements
 
 ### Generator i druk
@@ -1243,6 +1278,13 @@ Dodane 2026-11-29 (M-8; framing `context/changes/interactive-cards-sudoku/frame.
 - FR-071: Rodzic może wybrać poziom karty „Sklepik” (Poziom 1–4: ceny do 5 bez dodawania, do 10, do 20 i do 50) i walutę (złote, euro, dolary, funty) oraz włączyć kolory; kolory nie zmieniają karty. Priority: must-have
   > Socrates: Counter-argument considered: karta mogłaby zaczynać od dodawania monet, jak „Kto ma więcej”. Resolution: revised; dziecko, które zna cyfry, ale jeszcze nie dodaje, nie miałoby wtedy żadnej karty o pieniądzach.
 
+### Brakujący element
+
+- FR-073: Rodzic może wygenerować kartę „Brakujący element” z trzema obrazkami, w których brakuje kwadratowego kawałka, a dziecko zakreśla pasujący spośród czterech, z jedną sprawdzalną odpowiedzią także na wydruku czarno-białym, zobaczyć jej podgląd i wydrukować ją jako jedną stronę A4, także na telefonie. Priority: must-have
+  > Socrates: Counter-argument considered: wystarczy, że cztery kawałki różnią się od siebie. Resolution: revised; dziecko widzi dziurę, a nie dobry kawałek, więc każdy błędny kawałek musi nie pasować do obrazka wokół niej.
+- FR-074: Rodzic może wybrać poziom karty „Brakujący element” (łatwy, średni, trudny: część, którą dziecko umie nazwać, dowolne miejsce, mniejszy kawałek). Priority: must-have
+  > Socrates: Counter-argument considered: kawałki podobnych rzeczy, na przykład innej lokomotywy, byłyby trudniejsze. Resolution: kept bez nich; dobry kawałek często zdradzałby wtedy kolor.
+
 ### Karty na ekranie
 
 - FR-053: Rodzic może dać dziecku kartę sudoku do rozwiązania na ekranie telefonu, tabletu albo komputera, bez drukowania: dziecko wstawia symbole stuknięciem (symbol, potem pola, albo pole, potem symbol), wykorzystane symbole zamieniają się w puste pola, sprawdza planszę przyciskiem ✓ przy pełnej planszy, a po dobrym rozwiązaniu chwali je postać; gra niczego nie zapisuje. Priority: must-have
@@ -1297,6 +1339,7 @@ Dodane 2026-11-29 (M-8; framing `context/changes/interactive-cards-sudoku/frame.
 - „Cienie” (2026-11-20, S-47) spełniają te same granice co labirynt: generowanie do 5 sekund, jedna strona A4, margines co najmniej 10 mm, obrazki w kolorze i czarne cienie, bez kresek odpowiedzi na kartce, te same przeglądarki na komputerze i na telefonie, w tym Brave. Obrazki tej karty drukują się w kolorze bez przełącznika, jak postać.
 - Karta „Policz” spełnia te same granice co labirynt: generowanie do 5 sekund (także Poziom 4 z rozłożeniem wszystkich obrazków bez stykania), jedna strona A4, margines co najmniej 10 mm, czarny druk bez odpowiedzi na kartce (z włączonymi kolorami obrazki w kolorach), te same przeglądarki na komputerze i na telefonie, w tym Brave.
 - Karta „Sklepik” spełnia te same granice co labirynt: generowanie do 5 sekund w każdej walucie, jedna strona A4, margines co najmniej 10 mm, czarny druk bez odpowiedzi na kartce (z włączonymi kolorami towary i pieniądze w kolorach), te same przeglądarki na komputerze i na telefonie, w tym Brave.
+- Karta „Brakujący element” spełnia te same granice co labirynt: generowanie do 5 sekund, jedna strona A4, margines co najmniej 10 mm, obrazki w kolorze bez przełącznika i bez zaznaczonej odpowiedzi na kartce, te same przeglądarki na komputerze i na telefonie, w tym Brave.
 - Postać przy poleceniu (US-21) jest jedynym elementem, który drukuje się w kolorze niezależnie od przełącznika kolorów karty.
 - Lokalne profile dzieci, zapamiętane w nich ustawienia kart i ostatnie parametry pozostają dostępne między wizytami do czasu usunięcia ich przez rodzica albo wyczyszczenia danych przeglądarki.
 - Dane profili dzieci, zapamiętane w nich ustawienia kart, ostatnie parametry i zapamiętany język nie opuszczają urządzenia; aplikacja nie przekazuje ich nikomu. Wyjątkiem jest zdanie głośnika w widoku gry, które może zdradzić poziom i tryb karty, i słowo pory dnia w „Zegarze” (punkt niżej). Licznik odsłon to osobna sprawa: na produkcji (nie na stagingu) strony ładują zewnętrzny skrypt Cloudflare Web Analytics, a przeglądarka wysyła mu dane odsłony, m.in. adres strony i adres IP; skrypt nie dostaje od aplikacji profili ani ustawień (`src/lib/analytics.ts`, GitHub 271). Formularz opinii ze stopki (US-22) jest zewnętrzny i anonimowy; rodzic wypełnia go sam, a aplikacja nic do niego nie przekazuje.
@@ -1819,17 +1862,44 @@ Kolory (US-58): osobne ustawienie rodzica, niezależne od poziomu, domyślnie wy
 
 Reguły, które generator sprawdza: liczba par, ceny, nominały i liczba sztuk są zgodne z poziomem i walutą; kupka jest warta tyle, ile jej cena, a ceny się nie powtarzają; cena mieści się w przedziale towaru, a na Poziomie 1 towar jest drobiazgiem; towary są z różnych rodzin i różnych rodzajów, a ich cienie się różnią; Poziom 1 ma pojedynczą sztukę i kupki jedynek, bez dodawania; żadna kupka nie stoi w rzędzie swojego towaru; kupka mieści się w ramce, a wszystko na A4 z marginesem 10 mm. Karta, która łamie którąś z tych reguł, nie jest pokazana. W dolarach nie ma cen 39 i 49, bo wymagałyby więcej niż sześciu banknotów. Każde Generuj daje inną kartę niż poprzednia.
 
+### Karta „Brakujący element”
+
+Aplikacja zawsze tworzy kartę, w której do każdej dziury pasuje dokładnie jeden kawałek. Kartka to pionowy prostokąt A4 z poleceniem „Którego kawałka brakuje? Zakreśl go.” i trzema zagadkami pod nim. Zagadka to obrazek o boku 7 cm, w którym jedno pole siatki jest puste (dziura), i cztery kawałki wielkości dziury: dobry i trzy błędne. Wszystkie są polami tego samego obrazka, bez obracania i odbijania.
+
+| Poziom | Dziecko                                 | Siatka | Dziura                             | Kawałek |
+| ------ | --------------------------------------- | ------ | ---------------------------------- | ------- |
+| łatwy  | rozpoznaje rzecz, nie porównuje brzegów | 3×3    | część z listy, którą umie nazwać   | 2,3 cm  |
+| średni | porównuje kawałek z obrazkiem           | 3×3    | dowolne pole, które spełnia reguły | 2,3 cm  |
+| trudny | porównuje drobniejsze kawałki           | 4×4    | dowolne pole, które spełnia reguły | 1,75 cm |
+
+Na średnim i trudnym może też zniknąć część z listy łatwego.
+
+Obrazki to kolorowe rysunki rastrowe z katalogu rysunków (`src/lib/drawings/`), bez rodzin z kreskówkowymi buzkami i pozami i bez rysunków z widoczną wadą wycięcia. Rysunek pominięty na tej karcie zostaje na innych. Karta drukuje się zawsze w kolorze, jak „Cienie”.
+
+Reguły, które generator sprawdza:
+
+- liczba zagadek, siatka i rodzaj dziury są zgodne z poziomem, a na łatwym dziura jest na zatwierdzonej liście części;
+- każda zagadka jest z innej rodziny rysunków;
+- rysunek zajmuje co najmniej jedną czwartą dziury i każdego kawałka, więc żaden nie jest prawie pusty;
+- zagadka ma cztery kawałki, a dokładnie jeden z nich jest z dziury;
+- każde dwa kawałki zagadki wyraźnie się różnią;
+- brzeg błędnego kawałka nie zgadza się z obrazkiem wokół dziury, także po lekkim przesunięciu, i zgadza się wyraźnie gorzej niż brzeg dobrego;
+- błędny kawałek nie jest prawie lustrzanym odbiciem dobrego;
+- dobre kawałki nie stoją we wszystkich zagadkach na tym samym miejscu.
+
+Różnicę, brzeg i odbicie aplikacja sprawdza w kolorze i w odcieniach szarości.
+
 ### Umiejętności kart
 
 Dodane 2026-11-22 (S-43, GitHub 374). Każdy rodzaj karty ma jedną albo dwie umiejętności („Co dziś ćwiczymy?”); pokazują je miniatury katalogu i chipy nad nim. Zasada: umiejętność pasuje, gdy rodzic się nie zdziwi (stąd Zegar i „Od najmniejszego” poza „Liczbami”). Nazwa pojęcia to „umiejętność”, nie „kategoria” (to kategoria obiektów), „tag” ani „filtr”. W kodzie: `CARD_SKILLS`, `CardKind.skills`. Chipy są w kolejności alfabetycznej po „Wszystkie”; nowa umiejętność wpada w swoje miejsce alfabetu.
 
-| Umiejętność      | Karty                                                                     |
-| ---------------- | ------------------------------------------------------------------------- |
-| Czas i pieniądze | Kto ma więcej, Sklepik, Zegar                                             |
-| Liczby           | Krzyżówka matematyczna, Kto ma więcej, Labirynt liczbowy, Policz, Sklepik |
-| Logika           | Kodowanie, Który nie pasuje, Labirynt, Nonogram, Sekwencje, Sudoku        |
-| Rysowanie        | Dyktando graficzne, Labirynt, Skopiuj obrazek, Symetria, Szlaczki         |
-| Spostrzegawczość | Cienie, Który nie pasuje, Od najmniejszego, Skopiuj obrazek, Symetria     |
+| Umiejętność      | Karty                                                                                    |
+| ---------------- | ---------------------------------------------------------------------------------------- |
+| Czas i pieniądze | Kto ma więcej, Sklepik, Zegar                                                            |
+| Liczby           | Krzyżówka matematyczna, Kto ma więcej, Labirynt liczbowy, Policz, Sklepik                |
+| Logika           | Kodowanie, Który nie pasuje, Labirynt, Nonogram, Sekwencje, Sudoku                       |
+| Rysowanie        | Dyktando graficzne, Labirynt, Skopiuj obrazek, Symetria, Szlaczki                        |
+| Spostrzegawczość | Brakujący element, Cienie, Który nie pasuje, Od najmniejszego, Skopiuj obrazek, Symetria |
 
 Filtr: jeden wybór, „Wszystkie” domyślne, bez zapamiętywania w profilu, w ostatnich parametrach i w adresie.
 
@@ -1837,7 +1907,7 @@ Tag „Interaktywna” (2026-12-02, M-8): to znacznik wersji na ekranie, nie umi
 
 ### Poziomy
 
-Ustalone 2026-10-26: żadna karta nie nazywa poziomów wiekiem. Karty z trzema poziomami mają łatwy / średni / trudny (nonogram, dyktando graficzne; sudoku ma dodatkowo osobny wybór rozmiaru). Karty z większą liczbą poziomów mają własną skalę „Poziom 1…N”, od najłatwiejszego: labirynt 1–6, symetria 1–4, sekwencje 1–4, szlaczki 1–4, krzyżówka matematyczna 1–7 (od M-6, 2026-11-13, S-40; bez wieku pod opisem), zegar 1–5 (od 2026-11-15; bez wieku pod opisem), kodowanie 1–4 (od M-7, 2026-11-17, S-42; bez wieku pod opisem). Od M-5 łatwy / średni / trudny mają też „Kto ma więcej”, „Który nie pasuje” i „Skopiuj obrazek”; żadna z czterech nowych kart nie ma wieku pod opisem. Od M-7 łatwy / średni / trudny ma też „Od najmniejszego” (2026-11-18, S-48), bez wieku pod opisem. Tak samo „Cienie” (2026-11-20, S-47), bez wieku pod opisem; od 2026-11-22 (GitHub 452) „Cienie” mają Poziom 1–4, bo doszedł czwarty poziom z pozami. „Labirynt liczbowy” ma Poziom 1–6 (od M-7, 2026-11-20, S-49), bez wieku pod opisem; jego numery nie są porównywalne z poziomami labiryntu. „Policz” i „Sklepik” mają Poziom 1–4, bez wieku pod opisem. Numery i nazwy nie są porównywalne między kartami.
+Ustalone 2026-10-26: żadna karta nie nazywa poziomów wiekiem. Karty z trzema poziomami mają łatwy / średni / trudny (nonogram, dyktando graficzne; sudoku ma dodatkowo osobny wybór rozmiaru). Karty z większą liczbą poziomów mają własną skalę „Poziom 1…N”, od najłatwiejszego: labirynt 1–6, symetria 1–4, sekwencje 1–4, szlaczki 1–4, krzyżówka matematyczna 1–7 (od M-6, 2026-11-13, S-40; bez wieku pod opisem), zegar 1–5 (od 2026-11-15; bez wieku pod opisem), kodowanie 1–4 (od M-7, 2026-11-17, S-42; bez wieku pod opisem). Od M-5 łatwy / średni / trudny mają też „Kto ma więcej”, „Który nie pasuje” i „Skopiuj obrazek”; żadna z czterech nowych kart nie ma wieku pod opisem. Od M-7 łatwy / średni / trudny ma też „Od najmniejszego” (2026-11-18, S-48), bez wieku pod opisem. Tak samo „Cienie” (2026-11-20, S-47), bez wieku pod opisem; od 2026-11-22 (GitHub 452) „Cienie” mają Poziom 1–4, bo doszedł czwarty poziom z pozami. „Labirynt liczbowy” ma Poziom 1–6 (od M-7, 2026-11-20, S-49), bez wieku pod opisem; jego numery nie są porównywalne z poziomami labiryntu. „Policz” i „Sklepik” mają Poziom 1–4, bez wieku pod opisem. „Brakujący element” ma łatwy / średni / trudny, bez wieku pod opisem. Numery i nazwy nie są porównywalne między kartami.
 
 Każdy wiersz listy poziomów ma nazwę, pół zdania o tym, co zmienia poziom, i, przy labiryncie, symetrii, sekwencjach i dyktandzie, typowy wiek pod opisem; wiersz ma trzy linie, np. „Poziom 1” / „duża kratka, podpowiedź przy osi” / „zwykle ok. 4 lata”. Sudoku i nonogram nie mają wieku. Zapisane identyfikatory poziomów mogą zostać w danych; zmienia się etykieta, więc zapisane profile i ostatnie parametry wczytują się bez migracji.
 
@@ -1865,6 +1935,7 @@ Profil dziecka zawiera imię, ulubioną postać i ustawienia każdego rodzaju ka
 | Cienie                 | poziom                                      |
 | Policz                 | poziom, „Odpowiedź”, kolory                 |
 | Sklepik                | poziom, waluta, kolory                      |
+| Brakujący element      | poziom                                      |
 
 Zasady:
 
@@ -1879,6 +1950,7 @@ Zasady:
 - Podsumowanie kodowania w oknie profilu to poziom i tryb, np. „Kodowanie: Poziom 2 · Zapisz”, jak w zegarze; plakietka w katalogu to sam poziom („poz. 2”) (decyzja 2026-11-17, S-42; kształt okna profilu przy 16 kartach przebudowuje S-52).
 - Podsumowanie karty „Policz” w oknie profilu to poziom i „Odpowiedź”, np. „Policz: Poziom 1 · Narysuj kropki”, a na Poziomach 3–4, gdzie wyboru nie ma, sam poziom; plakietka w katalogu to sam poziom („poz. 1”).
 - Podsumowanie karty „Sklepik” w oknie profilu to poziom, waluta i „kolory”, gdy są włączone, jak w „Kto ma więcej”; plakietka w katalogu to sam poziom („poz. 1”).
+- Podsumowanie karty „Brakujący element” w oknie profilu i plakietka w katalogu to sam poziom.
 - „Pokaż rozwiązanie” w nonogramie, dyktandzie i krzyżówce matematycznej nie jest zapamiętywane i zawsze startuje wyłączone.
 - Zgodność wstecz: dawne pole poziomu w profilu i w ostatnich parametrach zostaje poziomem labiryntu; dawna postać profilu zostaje ulubioną, a dawna postać ostatnich parametrów ostatnio użytą postacią.
 
@@ -1985,6 +2057,7 @@ Wygenerowane karty nie są zapisywane; ich cykl życia kończy się po wydruku a
 - Czwarta karta M-7 (2026-11-20) to „Cienie” (US-41–US-42, FR-051–FR-052; S-47). Nie obejmuje kategorii obrazków, przełącznika „Kolory” (obrazki są zawsze w kolorze), cieni obróconych, odbitych albo w innej wielkości niż obrazek, sylwetek z katalogu szablonów, ikon z „Który nie pasuje”, cieni postaci z katalogu ani „Pokaż rozwiązanie”.
 - Nowa karta M-9 to „Policz”: do druku (US-54–US-55, FR-067–FR-068; S-79) i na ekranie (US-56, FR-069; S-80). Nie obejmuje porównywania liczebności („więcej / mniej”), działań, liczenia powyżej 20, liczenia różnych rysunków jednej rzeczy, nazw rzeczy w poleceniu, układu kropek jak na kostce, wyboru „Odpowiedzi” na Poziomach 3–4, kategorii obrazków ani „Pokaż rozwiązanie”.
 - „Sklepik” (US-57–US-58, FR-070–FR-071; S-82) należy do M-9 i jest tylko do druku. Nie obejmuje groszy, centów i pensów, reszty, kwoty „ułóż dokładnie tę kwotę”, kupki bez pary, nazw towarów na kartce, wyboru działu sklepu, wersji na ekranie ani „Pokaż rozwiązanie”.
+- „Brakujący element” (US-60–US-61, FR-073–FR-074; S-81) należy do M-9 i jest tylko do druku. Nie obejmuje przełącznika kolorów, wyboru kategorii, kawałków z innych obrazków, kawałków obróconych, odbitych i niekwadratowych, nazw rzeczy na kartce, wersji na ekranie ani „Pokaż rozwiązanie”.
 - Kamień M-8 (2026-11-29) zaczyna od sudoku na ekranie (US-43, FR-053), a od 2026-12-02 obejmuje też „Kto ma więcej”, „Który nie pasuje”, „Od najmniejszego”, Sekwencje i „Cienie” (US-44–US-48, FR-054–FR-058), a od 2026-12-14 Zegar w trybie Połącz, Kodowanie, „Labirynt liczbowy” i Krzyżówkę matematyczną (US-49–US-52, FR-060–FR-063). Zegar w trybie Odczytaj (US-53, FR-066) i „Policz” na ekranie (US-56, FR-069) należą do M-9. Kamień M-8 nie obejmuje innych kart na ekranie (Zegara w trybie Dorysuj, Nonogramu), trybu na stronie głównej, w którym dziecko samo wybiera kartę, nagranych głosów, wyboru głosu, tempa i głośności przez rodzica ani czytania polecenia bez stuknięcia w głośnik (głośnik czyta je syntezą mowy przeglądarki, Business Logic „Karty na ekranie”), podpowiedzi w trakcie gry poza szarzeniem wykorzystanego symbolu (np. pokazywania powtórek w rzędzie), przeciągania symboli (wyjątki: obrazki rzędu w „Od najmniejszego”, US-46, od 2026-12-05, i prowadzenie drogi palcem w „Labiryncie liczbowym”, US-51, od 2026-12-14), zapisu trwającej gry i wyników, licznika rozwiązanych kart, czasu, punktów ani rankingów.
 - Kamień M-5 nie obejmuje groszy i centów, banknotu 200 €, monet dolarowych, cen i reszty w „Kto ma więcej”, kwoty „ułóż dokładnie tę kwotę” ani oceny rysunku dziecka na kartach „Skopiuj obrazek” i szlaczki (decyzja 2026-11-01).
 - MVP nie używa LLM do generowania ani oceniania kart — rezultat podlega jawnym regułom algorytmicznym.
@@ -2061,3 +2134,4 @@ Poza tą listą zostają kolorowanki oraz działania na liczbach z dopiskiem wal
 32. ~~Krzyżówka matematyczna na ekranie: jak wygląda klawiatura cyfr i które poziomy mają grę na telefonie (Poziom 7 daje pole ok. 25–30 px)?~~ — Zamknięte 2026-12-14; pełna treść i uzasadnienie: `context/archive/prd-closed-open-questions.md` (pytanie 32).
 33. **Czy karta „Policz” działa z dzieckiem i czy jej startowe wartości (liczby, wielkość obrazków, pola odpowiedzi) mu pasują?** — Owner: user. Block: no. Do sprawdzenia na wydruku w skali 1:1: czy przy „Narysuj kropki” dziecko liczy, czy stawia kropkę za każdy obrazek bez liczenia; czy przy „Zakreśl liczbę” liczy, czy zgaduje; czy na Poziomach 3–4 dolicza obrazek, który stoi nad polem odpowiedzi; czy nie gubi się przy 20 obrazkach jednego rodzaju. Na ekranie (US-56): czy obrazki Poziomu 4 (ok. 25–30 px na telefonie) da się policzyć i odhaczyć palcem oraz co z tym, że dziecko przy małych liczbach liczy, a przy większych zgaduje, bo ✓ odpowiada od razu (jedna próba).
 34. **Czy karta „Sklepik” działa z dzieckiem i czy jej startowe wartości (ceny, liczba sztuk, wielkość pieniędzy, lista towarów) mu pasują?** — Owner: user. Block: no. Do sprawdzenia na wydruku w skali 1:1: czy dziecko, które nie dodaje, samo rozwiąże Poziom 1; czy nie liczy monety 5 zł jako jednej sztuki; czy pojazdy, dinozaury i roboty czyta jako zabawki; czy bez kolorów poznaje towary na szarych rysunkach.
+35. **Czy karta „Brakujący element” działa z dzieckiem?** — Owner: user. Block: no. Do sprawdzenia na wydruku w skali 1:1, w kolorze i na drukarce czarno-białej: czy dziecko, które nie porównuje brzegów, rozwiąże łatwy poziom i rozumie polecenie; czy nie zakreśla rozsądnego kawałka, który karta uznaje za błędny; czy kawałek 1,75 cm na trudnym nie jest za mały; czy rysunki z miękkim konturem są dość ostre.

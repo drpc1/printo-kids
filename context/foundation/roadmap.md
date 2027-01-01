@@ -3,7 +3,7 @@ project: PrintoKids
 version: 1
 status: draft
 created: 2026-09-27
-updated: 2026-12-31
+updated: 2027-01-01
 prd_version: 9
 main_goal: quality
 top_blocker: decisions
@@ -33,7 +33,7 @@ milestone_status: open
   - MS-05: Zegar w trybie Odczytaj na ekranie z klawiaturą cyfr (GitHub 697).
   - MS-06: Nowa karta do druku „Policz” (prośba użytkowniczki 2026-12-21; US-54, US-55; bez issue).
   - MS-07: Karta „Policz” na ekranie (decyzja użytkowniczki 2026-12-28; GitHub 791).
-  - MS-08: Nowa karta do druku „Brakujący element” (decyzja użytkowniczki 2026-12-29 po szkicu; GitHub 818; US i FR powstają w zmianie).
+  - MS-08: Nowa karta do druku „Brakujący element” (decyzja użytkowniczki 2026-12-29 po szkicu; GitHub 818; US-60, US-61, FR-073, FR-074).
   - MS-09: Nowa karta do druku „Sklepik” (decyzja użytkowniczki 2026-12-29: umiejętność „Czas i pieniądze” ma najmniej kart; ceny wchodzą do zakresu, grosze i reszta nie; GitHub 819; US-57, US-58, FR-070, FR-071).
   - MS-10: Nowa karta do druku „Znajdź różnice” (decyzja użytkowniczki 2026-12-29; GitHub 820; US i FR powstają w zmianie).
 
@@ -241,14 +241,14 @@ Foundations below assume these are present and do NOT re-scaffold them.
 
 - **Outcome:** Rodzic otwiera z katalogu kartę „Brakujący element”, wybiera poziom, generuje i drukuje ją jako jedną stronę A4: w obrazku brakuje kwadratowego kawałka, a dziecko zakreśla pasujący spośród czterech; pasuje dokładnie jeden. Profil pamięta pasek, postać stoi przy poleceniu, karta ma miniaturę i opis w „Jak to działa”.
 - **Change ID:** missing-piece
-- **PRD refs:** MS-08; US, FR i Business Logic powstają w zmianie
+- **PRD refs:** MS-08; US-60, US-61, FR-073, FR-074, Business Logic „Karta „Brakujący element””, Open Questions 35
 - **Prerequisites:** —
 - **Parallel with:** S-73, S-74, S-75, S-76, S-77, S-58
 - **Blockers:** —
 - **Unknowns:**
-  - Czy karta drukuje się zawsze w kolorze, jak „Cienie”? Bez koloru część błędnych kawałków różni się za słabo. — Owner: user. Block: no.
-  - Co wyznacza poziom (propozycja: liczba kawałków obrazka i podobieństwo błędnych odpowiedzi, np. ten sam fragment innej lokomotywy). — Owner: user. Block: no.
-- **Risk:** Pusty albo mało charakterystyczny kawałek dałby więcej niż jedną dobrą odpowiedź, więc generator musi porównywać kawałki i odrzucać zbyt podobne. Rysunki rastrowe mają 400 × 400 px i na obrazku ok. 9 cm mogą być nieostre; rozstrzygnie wydruk 1:1.
+  - ~~Czy karta drukuje się zawsze w kolorze, jak „Cienie”?~~ — Tak, a jedna dobra odpowiedź zostaje także w szarości (2026-12-31).
+  - ~~Co wyznacza poziom?~~ — Dziura i siatka: łatwy to część, którą dziecko umie nazwać (3×3), średni dowolne miejsce (3×3), trudny dowolne miejsce (4×4). Błędne kawałki zawsze z tego samego obrazka (2027-01-01).
+- **Risk:** Pusty albo mało charakterystyczny kawałek dałby więcej niż jedną dobrą odpowiedź, więc generator musi porównywać kawałki i odrzucać zbyt podobne. Rysunki rastrowe mają 400 × 400 px; na makiecie z obrazkiem 7 cm kot był lekko rozmyty, ale do przyjęcia. Najmniej ostre rysunki sprawdzi wydruk próbny.
 - **Status:** in-progress
 
 ### S-82: Karta „Sklepik”

@@ -37,29 +37,67 @@ Rodzic otwiera z katalogu „Brakujący element”, wybiera poziom, klika Generu
 
 ## Implementation Approach
 
-Cztery fazy (zatwierdzone 2026-12-31). Każda ma osobną sesję, gałąź z `origin/main` i PR do `main`; faza 1 idzie dalej na gałęzi planu. Fazy z kodem mają `/10x-impl-review` przed PR. Faza 2 rusza po akceptacji makiety. Faza 3 rusza dopiero po scaleniu fazy 3 „Sklepika” (`shop-card`), bo obie zmieniają katalog, profil i tłumaczenia. Fazy 1 i 2 obu kart też zmieniają wspólne pliki: PRD, `prd-index.md`, glosariusz, roadmapę i skrypt `test` w `package.json`. Gałąź, która wchodzi druga, scala `origin/main`, zachowuje wpisy obu kart i sprawdza, czy skrypt `test` ma pliki testów obu.
+Cztery fazy (zatwierdzone 2026-12-31). Każda ma osobną sesję, gałąź z `origin/main` i PR do `main`; faza 1 idzie dalej na gałęzi planu. Fazy z kodem mają `/10x-impl-review` przed PR. Faza 2 rusza po akceptacji makiety. „Sklepik” (`shop-card`) jest już w `main` ze wszystkimi fazami kodu, więc faza 3 na nic nie czeka i dopisuje kartę obok niego w katalogu, profilu i tłumaczeniach. Przed każdą fazą gałąź scala `origin/main` i zachowuje cudze wpisy we wspólnych plikach: PRD, `prd-index.md`, glosariuszu, roadmapie i skrypcie `test` w `package.json`.
 
 Nazwy: karta `brakujacy`, strona `/missing-piece`, `src/lib/missing-piece/`, `MissingPieceCard`, `MissingPieceSettings { level }`, `MissingPieceGenerator`, `MissingPieceSheet`. Domena: „zagadka” (`puzzle`), „dziura” (`hole`), „kawałek” (`piece`), „część” (`part`: nazwana rzecz w dziurze, np. głowa).
 
-Model: `MissingPieceCard { levelId, puzzles: { pictureId, hole: Cell, pieces: PieceRef[] }[] }`, gdzie `Cell { col, row }`, a `PieceRef { pictureId, cell }`. Dobry kawałek to ten z `pictureId` i polem dziury.
+Model: `MissingPieceCard { levelId, puzzles: { pictureId, hole: Cell, pieces: Cell[] }[] }`, gdzie `Cell { col, row }`. Kawałki są zawsze z obrazka zagadki, a dobry to ten z polem dziury.
 
 **Dane.** Skrypt porównuje kawałki w plikach PNG i zapisuje tabelę dozwolonych par. Generator i reguły czytają tylko tabelę, więc działają od razu, tak samo w przeglądarce i w Node. Osobny test liczy miary od nowa z plików i porównuje je z tabelą.
 
-**Rodziny, które nie wchodzą** (decyzja 2026-12-31): `morskie-kawaii`, `kraby`, `zwierzatka`, `autka`, `astronauci`, `pilkarze`, `baletnice`, `rycerze`, `dziewczynki`, `chlopcy`, `roboty`, `balwanki`, `stracharze`, `samoloty`, `klucze`, `lampki`. Zostają 472 rysunki.
+**Rodziny, które nie wchodzą** (decyzja 2026-12-31): `morskie-kawaii`, `kraby`, `zwierzatka`, `autka`, `astronauci`, `pilkarze`, `baletnice`, `rycerze`, `dziewczynki`, `chlopcy`, `roboty`, `balwanki`, `stracharze`, `samoloty`, `klucze`, `lampki`. Zostają 472 rysunki, a po pominiętych z wadą wycięcia 469.
 
 Reguły karty, które sprawdza `missingPieceCardProblems`:
 
-1. Liczba zagadek, siatka i pochodzenie kawałków zgodne z poziomem.
+1. Liczba zagadek, siatka i rodzaj dziury są zgodne z poziomem, a kawałki to różne pola tej samej siatki tego samego obrazka.
 2. Każdy rysunek jest z dopuszczonej rodziny; każda zagadka z innej rodziny.
 3. Dziura i kawałki nie są ubogie: rysunek zajmuje co najmniej próg pola (start: 25%). Na najłatwiejszym poziomie dziura jest na zatwierdzonej liście części.
 4. Zagadka ma cztery kawałki, a dokładnie jeden to dobry.
 5. Każde dwa z czterech kawałków różnią się w kolorze i w szarości co najmniej o próg (start: 0,12).
-6. Brzeg każdego błędnego kawałka nie zgadza się z obrazkiem wokół dziury, w kolorze i w szarości. Obowiązują dwa warunki: niezgodność przy tolerancji przesunięcia 3% boku obrazka wynosi co najmniej próg (start: 0,06), a niezgodność przy tolerancji 1% jest większa niż u dobrego kawałka co najmniej o drugi próg (start: 0,03). Kawałki z rodziny mają wyższe progi (start: 0,10 i 0,06).
-7. Błędny kawałek z tego samego obrazka nie jest prawie lustrzanym odbiciem dobrego (start: 0,12).
-8. Kawałek „z rodziny” to to samo pole innego rysunku z rodziny typu „jedna rzecz w wersjach”.
+6. Brzeg każdego błędnego kawałka nie zgadza się z obrazkiem wokół dziury, w kolorze i w szarości. Obowiązują dwa warunki: niezgodność przy tolerancji przesunięcia 3% boku obrazka wynosi co najmniej próg (start: 0,06), a niezgodność przy tolerancji 1% jest większa niż u dobrego kawałka co najmniej o drugi próg (start: 0,03).
+7. Błędny kawałek nie jest prawie lustrzanym odbiciem dobrego (start: 0,12).
+8. Odpadła razem z kawałkami z rodziny.
 9. Dobre kawałki nie stoją we wszystkich zagadkach na tym samym miejscu.
 
-Progi, liczbę zagadek, wielkości i skalę poziomów ustala faza 1. Pewne są dwie rzeczy: najłatwiejszy poziom ma siatkę 3×3, dziurę z listy części i kawałki z tego samego obrazka, a oś trudności wybiera użytkowniczka z wariantów na makiecie.
+Progi, liczbę zagadek, wielkości i skalę poziomów ustala faza 1. Pewne są dwie rzeczy: najłatwiejszy poziom ma siatkę 3×3, dziurę z listy części i kawałki z tego samego obrazka, a oś trudności wybiera użytkowniczka z wariantów na makiecie. Ustalone wartości są niżej.
+
+## Ustalenia z fazy 1
+
+Te wartości obowiązują w fazach 2–4. Powody i daty: `change.md`, „Decyzje po wydruku makiety”.
+
+**Kartka.** Trzy zagadki na każdym poziomie, obrazek 7 cm. Kawałek ma wielkość dziury: ok. 2,3 cm przy siatce 3×3 i 1,75 cm przy 4×4. Druk zawsze w kolorze.
+
+**Poziomy.** Błędne kawałki są zawsze z tego samego obrazka.
+
+| Poziom | `grid` | `holes`   | Dziury | Rysunki | Rodziny | Dziury po propozycjach z 1b |
+| ------ | ------ | --------- | ------ | ------- | ------- | --------------------------- |
+| łatwy  | 3      | `czesci`  | 110    | 110     | 50      | 110                         |
+| średni | 3      | `dowolne` | 1901   | 328     | 69      | 1868                        |
+| trudny | 4      | `dowolne` | 3862   | 453     | 71      | 3792                        |
+
+Liczby daje `poziomy.mts`: 469 rysunków z 74 rodzin, po odjęciu `SKIPPED`, z regułami 3 i 5–7. Dziura się liczy, gdy ma co najmniej jedną trójkę dobrych błędnych kawałków. Każdy poziom ma zapas, więc progi zostają bez zmian.
+
+**Progi** (`LIMITS` i `LIMITS.seam.own` w `miary.mts`): wypełnienie 25%; różnica kawałków 0,12; niezgodność brzegu 0,06 przy tolerancji 3% i przewaga 0,03 przy 1%; różnica lustrzana 0,12.
+
+**Odpadło**: kawałki z rodziny, a z nimi reguła 8, osobne progi, lista `VERSION_FAMILIES`, arkusz par granicznych (punkt 3 fazy 1) i krok 1.9. Numery pozostałych reguł się nie zmieniają, bo odwołują się do nich skrypty.
+
+**Rysunki.** `safari-5`, `safari-8` i `bajka-9` są pomijane tylko na tej karcie (decyzja). Większy margines kwadratu mają rysunki z `WIDER_MARGIN` w `miary.mts`.
+
+**Propozycje z sesji 1b, czekają na decyzję użytkowniczki:**
+
+- Pominąć na tej karcie dziewięć rysunków: `parasole-7`, `auta-8`, `ryby-tropikalne-7`, `sport-1`, `sport-7`, `szkola-2`, `szkola-5`, `instrumenty-3`, `plaza-6` (`wyciecia-2.png`, `propozycje.mts`). Żaden nie jest na liście części.
+- Zostawić rysunki z miękkim konturem. Najmniej ostre mają 65–69 przy 100 dla `koty-1`, a tak samo miękkie są części już przyjęte, na przykład `zwierzeta-farma-2-2` (64). Rozstrzyga papier w fazie 4. Granica 70 zabrałaby też pięć części z łatwego poziomu.
+- Średni i trudny poziom mogą trafić na dziurę z listy części. Zakaz niczego dziecku nie daje, a zabrałby najlepsze dziury.
+
+Przyjęte propozycje faza 2 dopisuje do listy pominiętych rysunków, zanim policzy tabelę. Faza 3 dopisuje „Brakujący element” do wiersza „Karty” w `context/domain/glossary.md`; teraz zmiana przesunęłaby całą tabelę, którą edytuje też inna sesja.
+
+## Sesje i modele
+
+| Faza | Model i rozumowanie                                      | Dlaczego wystarczy                                                                                                                      |
+| ---- | -------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| 2    | Opus 5.6, high                                           | Reguła jednej odpowiedzi, zgodność tabeli na dwóch systemach i testy, które mają wykryć złą zagadkę: błąd tu widać dopiero na papierze. |
+| 3    | Sonnet 5.6, high; `/10x-impl-review` na Opus 5.6, medium | Strona, rejestry i teksty idą gotowym wzorem „Cieni” i „Sklepiku”, a testy pilnują kompletności. Mocniejszy model czyta całość raz.     |
+| 4    | Sonnet 5.6, medium                                       | Wydruk ocenia użytkowniczka; sesja zmienia co najwyżej kilka wartości i dokumenty.                                                      |
 
 ## Critical Implementation Details
 
@@ -79,7 +117,7 @@ Użytkowniczka wybiera wygląd, liczbę zagadek i oś trudności z kartek 1:1, a
 Faza ma dwie sesje na tej samej gałęzi:
 
 - **Sesja 1a**: miary, kartki (punkt 1) i lista części (punkt 2) z przeglądem tylko tych rysunków, które są na kartkach i na liście. Kończy się commitem oraz wydrukiem i decyzjami użytkowniczki. Zamyka kroki 1.1–1.7.
-- **Sesja 1b**: przegląd pozostałych rysunków, których potrzebują wybrane poziomy, arkusz par granicznych (punkt 3) i zasady w dokumentach (punkt 4). Zamyka kroki 1.8–1.10.
+- **Sesja 1b**: przegląd pozostałych rysunków, których potrzebują wybrane poziomy, i zasady w dokumentach (punkt 4). Zamyka kroki 1.8 i 1.10; punkt 3 i krok 1.9 odpadły.
 
 ### Changes Required:
 
@@ -103,7 +141,7 @@ Faza ma dwie sesje na tej samej gałęzi:
 
 **Contract**: `czesci.mts` zawiera `{ pictureId, col, row, part, without? }[]`, gdzie `without` to pola skreślonych kawałków. Po skreśleniach zostaje co najmniej 60 dziur z co najmniej 20 rodzin, każda z trzema kawałkami, które spełniają regułę 5; jeśli mniej, sesja dokłada nowe do przejrzenia. Rysunek z wadą jest pomijany tylko na tej karcie. Jeśli ma zniknąć także z innych kart, dostaje zamiennik w osobnej zmianie. Rodziny „jedna rzecz w wersjach” są spisane w tym samym pliku.
 
-#### 3. Arkusz par granicznych (sesja 1b, tylko jeśli wyższy poziom ma kawałki z rodziny)
+#### 3. Arkusz par granicznych (odpadł: żaden poziom nie ma kawałków z rodziny)
 
 **File**: `context/changes/missing-piece/graniczne.mts`, `graniczne-*.png`
 
@@ -117,7 +155,7 @@ Faza ma dwie sesje na tej samej gałęzi:
 
 **Intent**: Po akceptacji zapisać regułę w PRD, a decyzje, pomiary i daty w `change.md`. W tym planie powstaje sekcja „Ustalenia z fazy 1” z wartościami, które obowiązują w dalszych fazach.
 
-**Contract**: Dwie US i dwa FR z następnymi wolnymi numerami. „Sklepik” na swojej gałęzi zajął US-57, US-58, FR-070, FR-071 i Open Question 34, więc tu są to US-59, US-60, FR-072, FR-073 i Open Question 35 (próba z dzieckiem). Sekcja Business Logic „Karta „Brakujący element”” z tabelą poziomów, regułami 1–9 i polskim poleceniem. Wiersze w tabelach „Profil i zapamiętane ustawienia”, „Umiejętności kart” i poleceń postaci; wpis w Non-Goals. W `prd-index.md` wiersz mapy i karta wśród wyjątków drukowanych zawsze w kolorze. Glosariusz: „Brakujący element”, „dziura”, „kawałek”, „część”. W roadmapie rozstrzygnięte „Unknowns” S-81.
+**Contract**: Dwie US i dwa FR z następnymi wolnymi numerami. US-59 i FR-072 ma już kształt labiryntu, więc tu są to US-60, US-61, FR-073, FR-074 i Open Question 35 (próba z dzieckiem). Sekcja Business Logic „Karta „Brakujący element”” z tabelą poziomów, regułami i polskim poleceniem. Wiersze w tabelach „Profil i zapamiętane ustawienia”, „Umiejętności kart” i poleceń postaci; wpis w Non-Goals. W `prd-index.md` wiersz mapy i karta wśród wyjątków drukowanych zawsze w kolorze. Glosariusz: „Brakujący element”, „dziura”, „kawałek”, „część”. W roadmapie rozstrzygnięte „Unknowns” S-81.
 
 ### Success Criteria:
 
@@ -153,9 +191,9 @@ Miary, tabela kawałków, reguły, generator i układ A4 z testami, bez strony i
 
 **File**: `src/lib/missing-piece/pictures.ts`, `src/lib/missing-piece/pictures.test.ts`
 
-**Intent**: Zaakceptowane rodziny, pominięte rysunki, rodziny „w wersjach” i lista części jako dane produktu oraz jedna funkcja kwadratu.
+**Intent**: Zaakceptowane rodziny, pominięte rysunki i lista części jako dane produktu oraz jedna funkcja kwadratu.
 
-**Contract**: `MISSING_PIECE_FAMILIES`, `VARIANT_FAMILY_IDS`, `TELLING_PARTS: { pictureId, cell, part, without? }[]`, `pictureSquare(id): { x, y, side }` w pudełku 100×100, z większym marginesem dla rysunków z krótkiej listy. Test: identyfikatory istnieją w `src/lib/drawings/catalog.ts`, listy się nie powtarzają. Test w `pieces.test.ts` sprawdza na pikselach PNG, że poza kwadratem nie ma rysunku.
+**Contract**: `MISSING_PIECE_FAMILIES`, `SKIPPED_PICTURES`, `TELLING_PARTS: { pictureId, cell, part, without? }[]`, `pictureSquare(id): { x, y, side }` w pudełku 100×100, z większym marginesem dla rysunków z krótkiej listy. Test: identyfikatory istnieją w `src/lib/drawings/catalog.ts`, listy się nie powtarzają. Test w `pieces.test.ts` sprawdza na pikselach PNG, że poza kwadratem nie ma rysunku.
 
 #### 2. Miary, skrypt i tabela
 
@@ -163,7 +201,7 @@ Miary, tabela kawałków, reguły, generator i układ A4 z testami, bez strony i
 
 **Intent**: Czyste funkcje liczą miary na tablicach pikseli. Skrypt dekoduje PNG przez `sharp`, resztę liczy `measure.ts`, a wynik zapisuje w tabeli. Karta pyta tabelę o pary.
 
-**Contract**: `measure.ts` ma skalowanie i miary z `miary.mts` (wypełnienie, różnica, różnica lustrzana, dwa warunki brzegu z reguły 6), liczone w kolorze i w szarości, oraz progi z fazy 1, osobne dla kawałków z rodziny. `pieces.ts` udostępnia `isFull(piece)`, `differs(a, b)`, `isWrongFor(hole, piece)`; nieznana para i kawałek z `without` dają `false`, czyli zakaz. Tabela obejmuje tylko siatki i pochodzenie kawałków używane przez poziomy. Nowy PNG, zmieniona lista rodzin albo próg wymagają `npm run missing-piece:table`; komunikat testu podaje to polecenie. `sharp` trafia do `devDependencies` w wersji z `package-lock.json`.
+**Contract**: `measure.ts` ma skalowanie i miary z `miary.mts` (wypełnienie, różnica, różnica lustrzana, dwa warunki brzegu z reguły 6), liczone w kolorze i w szarości, oraz progi z „Ustaleń z fazy 1”. `pieces.ts` udostępnia `isFull(pictureId, grid, cell)`, `differs(pictureId, grid, a, b)`, `isWrongFor(pictureId, grid, hole, piece)`; nieznany rysunek i kawałek z `without` dają `false`, czyli zakaz. Zakaz z `without` dotyczy siatki 3×3 na każdym poziomie. Tabela obejmuje siatki 3×3 i 4×4, tylko pary z tego samego obrazka. Nowy PNG, zmieniona lista rodzin albo próg wymagają `npm run missing-piece:table`; komunikat testu podaje to polecenie. `sharp` trafia do `devDependencies` w wersji z `package-lock.json`.
 
 #### 3. Poziomy, karta, generator, silnik
 
@@ -171,7 +209,7 @@ Miary, tabela kawałków, reguły, generator i układ A4 z testami, bez strony i
 
 **Intent**: Generator układa kartę, a reguły sprawdzają ją niezależnie od niego.
 
-**Contract**: Poziom to `{ id, puzzleCount, grid, holes: "czesci" | "dowolne", source: "ten-sam" | "rodzina" }`; do trzech poziomów nazwy łatwy, średni, trudny, przy większej liczbie „Poziom 1…N” (PRD „Poziomy”). `missingPieceCardProblems(card, level)` ma osobny kod dla każdej z reguł 1–9; `missingPieceCardKey`; `answerOf` zwraca miejsce dobrego kawałka w każdej zagadce. `generateMissingPieceCard(random, level, previousKey)` z limitem prób i kartą różną od poprzedniej. `missingPieceSpec` i `missingPieceEngine` według `src/lib/shadows/engine.ts`, `contentKey` to poziom. `knownBad` co najmniej: dwa dobre kawałki, żaden dobry, błędny kawałek z pasującym brzegiem, uboga dziura, dwie zagadki z jednej rodziny. `MissingPieceSettings` powstaje w `src/lib/missing-piece/`, a do `card-settings.ts` trafia w fazie 3.
+**Contract**: Poziom to `{ id, puzzleCount, grid: 3 | 4, holes: "czesci" | "dowolne" }`: łatwy, średni, trudny według tabeli w „Ustaleniach z fazy 1”. `missingPieceCardProblems(card, level)` ma osobny kod dla każdej z reguł 1–7 i 9; `missingPieceCardKey`; `answerOf` zwraca miejsce dobrego kawałka w każdej zagadce. `generateMissingPieceCard(random, level, previousKey)` z limitem prób i kartą różną od poprzedniej. `missingPieceSpec` i `missingPieceEngine` według `src/lib/shadows/engine.ts`, `contentKey` to poziom. `knownBad` co najmniej: dwa dobre kawałki, żaden dobry, błędny kawałek z pasującym brzegiem, uboga dziura, dwie zagadki z jednej rodziny, kawałek z `without`. `MissingPieceSettings` powstaje w `src/lib/missing-piece/`, a do `card-settings.ts` trafia w fazie 3.
 
 #### 4. Układ A4
 
@@ -204,7 +242,7 @@ Miary, tabela kawałków, reguły, generator i układ A4 z testami, bez strony i
 
 ### Overview
 
-Karta staje się dostępna dla rodzica. Faza rusza po scaleniu fazy 3 „Sklepika” do `main`.
+Karta staje się dostępna dla rodzica. „Sklepik” jest już w `main`, więc faza rusza po scaleniu fazy 2.
 
 ### Changes Required:
 
@@ -230,7 +268,7 @@ Karta staje się dostępna dla rodzica. Faza rusza po scaleniu fazy 3 „Sklepik
 
 **Intent**: Karta w sześciu językach rejestru. Teksty poza polskim są startowe; angielskie są na produkcji, więc użytkowniczka czyta je przed PR. Hiszpański i portugalski są w wariantach europejskich.
 
-**Contract**: Opisy poziomów po polsku wynikają z fazy 1. Opis karty i „Jak to działa” mówią, że karta drukuje się w kolorze i działa też na drukarce czarno-białej. `TWO_LINES` według wyniku testu.
+**Contract**: Opisy poziomów po polsku są w PRD (US-61). Opis karty i „Jak to działa” mówią, że karta drukuje się w kolorze i działa też na drukarce czarno-białej. `TWO_LINES` według wyniku testu.
 
 | Język | Tytuł              | Polecenie                            |
 | ----- | ------------------ | ------------------------------------ |
@@ -291,7 +329,7 @@ Karta ze stagingu na papierze i z dzieckiem.
 
 #### Manual Verification:
 
-- Wydruk ze stagingu w skali 1:1, w kolorze i na drukarce czarno-białej, jest ostry i mieści się na jednej stronie
+- Wydruk ze stagingu w skali 1:1, w kolorze i na drukarce czarno-białej, jest ostry i mieści się na jednej stronie (szarości na papierze nikt jeszcze nie sprawdził; do wydruku trzeba też rysunku z miękkim konturem, na przykład `zwierzeta-farma-5`)
 - Dziecko, które rozpoznaje rzecz, ale nie porównuje brzegów, rozwiązuje najłatwiejszy poziom; użytkowniczka zapisuje, czy szuka brakującej części i czy rozumie polecenie
 - Dziecko nie zakreśla rozsądnego kawałka, który karta uznaje za błędny; każdy taki przypadek użytkowniczka zapisuje
 - `/10x-impl-review` przed PR, jeśli faza zmieniła kod
@@ -306,7 +344,7 @@ Karta ze stagingu na papierze i z dzieckiem.
 - Miary na małych sztucznych obrazkach: ten sam kawałek daje różnicę 0; kontur przesunięty o 2% boku nie liczy się jako niezgodność; przy konturze biegnącym wzdłuż cięcia liczy się przewaga nad brzegiem dobrego; kawałek tylko innego koloru o tej samej jasności przechodzi w kolorze, a odpada w szarości; lustrzany odpada.
 - Dziura w rogu, na brzegu i w środku: liczą się tylko boki, które stykają się z obrazkiem.
 - Tabela: pełna zgodność z miarami z plików PNG. Skalowanie na małym obrazku daje wartości policzone ręcznie. Podmieniony PNG albo zmieniony próg daje czerwony test z poleceniem do uruchomienia.
-- Każda z reguł 1–9 ma kartę, która ją łamie, i dostaje właściwy kod.
+- Każda z reguł 1–7 i 9 ma kartę, która ją łamie, i dostaje właściwy kod.
 - Na wielu ziarnach i na każdym poziomie: karta jest poprawna, zagadki są z różnych rodzin, a na najłatwiejszym poziomie każda dziura jest na liście części.
 - Każda pozycja listy części daje się ułożyć w zagadkę.
 - Układ: kawałek ma wielkość dziury, nic nie przecina marginesu 10 mm, pola się nie nakładają.
@@ -337,7 +375,7 @@ Nowy klucz `brakujacy` w ustawieniach jest opcjonalny, więc starsze profile wcz
 - Recenzja planu: `reviews/plan-review.md`, przykłady: `reviews/dwie-odpowiedzi.png`
 - Szkic: `context/changes/new-cards-mockups/brakujacy-kawalek.png`
 - Wzory: `src/lib/shadows/engine.ts`, `src/lib/shadows/layout.ts`, `src/components/ShadowsGenerator.tsx`, `src/components/ShadowsSheet.tsx`, `scripts/build-thumbnails.mjs`
-- Wzór planu: `context/changes/count-card/plan.md`, `context/changes/shop-card/plan.md` (gałąź `claude/shop-card`)
+- Wzór planu: `context/changes/count-card/plan.md`, `context/changes/shop-card/plan.md`
 - Issue: drpc1/printo-kids#818
 
 ## Progress

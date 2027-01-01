@@ -55,3 +55,15 @@ Użytkowniczka wydrukowała kartki 1–3.
 - `safari-5`, `safari-8` i `bajka-9` są pomijane na tej karcie z powodu wad wycięcia; na innych kartach zostają bez zmian.
 - Lista części przyjęta bez skreśleń: 110 dziur, 110 rysunków, 50 rodzin (`czesci.mts`).
 - Szarość: na kartce 4 w każdej zagadce widać jeden pasujący kawałek. Nie zapisano, czy oceniała ją na papierze, więc faza 4 sprawdza szarość na wydruku.
+
+### Sesja 1b, 2027-01-01: pomiary i propozycje
+
+Nic z tej części nie jest jeszcze decyzją użytkowniczki.
+
+- Dziury po przyjętych pominięciach (`poziomy.mts`): łatwy 110 (110 rysunków, 50 rodzin), średni 1901 (328 rysunków, 69 rodzin), trudny 3862 (453 rysunki, 71 rodzin).
+- Po proponowanych pominięciach: łatwy 110, średni 1868 (322 rysunki), trudny 3792 (444 rysunki). Liczba rodzin się nie zmienia.
+- Średni i trudny potrzebują razem 454 rysunków. 115 było w sesji 1a, pozostałe 339 obejrzane na arkuszach zbiorczych (`przeglad.mts`), a podejrzane w zbliżeniu.
+- Podejrzane z numerami i propozycją: `wyciecia-2.png`, dane w `propozycje.mts`. Propozycja: 9 pominąć, 9 zostawić.
+- Ostrość liczona względem `koty-1` (100): mediana 98, najmniej ostre nowe `zwierzeta-farma-5` 65. Poniżej 70 jest też pięć części z przyjętej listy.
+- Zasady zapisane w PRD (US-60, US-61, FR-073, FR-074, „Karta „Brakujący element””, Open Questions 35), `prd-index.md`, glosariuszu i roadmapie czekają na akceptację brzmienia.
+- Rozstrzygnięte w sesji, do potwierdzenia: opisy poziomów, domyślny łatwy poziom, średni i trudny mogą trafić na część z listy, podsumowanie w profilu to sam poziom.

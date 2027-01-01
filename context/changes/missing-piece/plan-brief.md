@@ -1,5 +1,7 @@
 # „Brakujący element” (S-81) — skrót planu
 
+> Skrót sprzed makiety. Po fazie 1 odpadły kawałki z rodziny, a „Sklepik” jest już w `main`; obowiązują „Ustalenia z fazy 1” w `plan.md`.
+
 > Pełny plan: `context/changes/missing-piece/plan.md`
 > Framing: `context/changes/missing-piece/frame.md`
 
