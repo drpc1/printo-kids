@@ -45,6 +45,8 @@ export const play = {
   "play.picture": "Obrazek {number}",
   "play.pictureInRow": "Obrazek {row}.{position}",
   "play.shadow": "Cień {number}",
+  "play.good": "Towar {number}",
+  "play.pile": "Kupka pieniędzy {number}",
   "play.dial": "Tarcza {number}",
   "play.previousDial": "Poprzednia tarcza",
   "play.nextDial": "Następna tarcza",

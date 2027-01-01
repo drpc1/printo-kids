@@ -47,25 +47,16 @@ writeFileSync(
 
 mkdirSync(resolve(OUT, "zrzuty"), { recursive: true });
 const browser = await chromium.launch();
-const shots = [
-  ["p1-pod", "poziom=poziom1&uklad=pod&wyglad=kolor"],
-  ["p1-obok", "poziom=poziom1&uklad=obok&wyglad=kolor"],
-  ["p4-pod", "poziom=poziom4&uklad=pod&wyglad=kolor"],
-  ["p4-obok", "poziom=poziom4&uklad=obok&wyglad=kolor"],
-  ["p4-pod-cien", "poziom=poziom4&uklad=pod&wyglad=cien"],
-  ["p1-pod-cien", "poziom=poziom1&uklad=pod&wyglad=cien"],
-  ["p4-pod-mieszany", "poziom=poziom4&uklad=pod&wyglad=mieszany"],
-  ["p1-pod-mieszany", "poziom=poziom1&uklad=pod&wyglad=mieszany"],
-  ["p4-pod-telefon-poziom-blad", "poziom=poziom4&uklad=pod&wyglad=kolor&ekran=telefon-poziom&stan=blad"],
-  ["p4-pod-blad", "poziom=poziom4&uklad=pod&wyglad=kolor&stan=blad"],
-  ["p4-obok-blad", "poziom=poziom4&uklad=obok&wyglad=kolor&stan=blad"],
-  ["p1-pod-zaznaczenie", "poziom=poziom1&uklad=pod&wyglad=kolor&stan=zaznaczenie"],
-  ["p1-pod-pochwala", "poziom=poziom1&uklad=pod&wyglad=kolor&stan=pochwala"],
-  ["p4-pod-telefon-poziom", "poziom=poziom4&uklad=pod&wyglad=kolor&ekran=telefon-poziom"],
-  ["p1-pod-tablet", "poziom=poziom1&uklad=pod&wyglad=kolor&ekran=tablet-pion"],
-  ["p4-pod-tablet", "poziom=poziom4&uklad=pod&wyglad=kolor&ekran=tablet-pion"],
-  ["p3-pod-dolary", "poziom=poziom3&uklad=pod&wyglad=kolor&waluta=usd"],
-];
+const look = "wyglad=mieszany";
+const shots = [1, 4].flatMap((level) => [
+  [`p${level}-pion`, `poziom=poziom${level}&${look}`],
+  [`p${level}-pion-blad`, `poziom=poziom${level}&${look}&stan=blad`],
+  [`p${level}-poziom`, `poziom=poziom${level}&${look}&ekran=telefon-poziom`],
+  [`p${level}-poziom-kolor`, `poziom=poziom${level}&wyglad=kolor&ekran=telefon-poziom`],
+  [`p${level}-poziom-blad`, `poziom=poziom${level}&${look}&ekran=telefon-poziom&stan=blad`],
+  [`p${level}-poziom-dlugi`, `poziom=poziom${level}&${look}&ekran=telefon-dlugi-poziom`],
+  [`p${level}-tablet`, `poziom=poziom${level}&${look}&ekran=tablet-pion`],
+]);
 await Promise.all(
   shots.map(async ([name, query]) => {
     const page = await browser.newPage({ viewport: { width: 800, height: 1040 }, deviceScaleFactor: 2 });

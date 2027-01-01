@@ -1,7 +1,5 @@
 import { useLayoutEffect, useState } from "react";
-
-/** The `play-wide` variant of `src/styles/global.css`: a screen turned sideways, where `PlayShell` has three columns. */
-const PLAY_WIDE = "(orientation: landscape) and (min-aspect-ratio: 5/4)";
+import { PLAY_WIDE } from "@/hooks/usePlayWide";
 
 /** Kept free between the board and the side columns against rounding. */
 const SLACK_PX = 2;

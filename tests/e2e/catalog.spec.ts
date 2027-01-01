@@ -530,6 +530,7 @@ const ON_SCREEN_CARDS = [
   "Od najmniejszego",
   "Policz",
   "Sekwencje",
+  "Sklepik",
   "Sudoku",
   "Zegar",
 ];

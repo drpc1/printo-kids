@@ -3,6 +3,7 @@ import { CardPage } from "@/components/CardPage";
 import { CharacterChoiceControl } from "@/components/CharacterChoiceControl";
 import { LevelChoice } from "@/components/LevelChoice";
 import { SettingToggle } from "@/components/SettingToggle";
+import { ShopPlay } from "@/components/ShopPlay";
 import { ShopSheet } from "@/components/ShopSheet";
 import { SudokuChoice } from "@/components/SudokuChoice";
 import { useCardPage } from "@/hooks/useCardPage";
@@ -30,6 +31,7 @@ import type { ShopCard } from "@/lib/shop/types";
  * The "Sklepik" card page: the character, the currency, the level and "Kolory", then the card. Level and currency lay
  * out a new card (remembered at once, drawn right away when one is shown); colors only change how the same card is
  * drawn. The currency is this card's own: choosing it does not change the one of "Kto ma więcej".
+ * "Rozwiąż na ekranie" opens the game view over the page with the card shown.
  */
 export default function ShopGenerator() {
   const language = useLanguage();
@@ -37,6 +39,7 @@ export default function ShopGenerator() {
   const { profiles, activeId, ask, waitingForChild } = visit;
   const [levelOpen, setLevelOpen] = useState(false);
   const [currencyOpen, setCurrencyOpen] = useState(false);
+  const [playing, setPlaying] = useState(false);
   const [sheet, setSheet] = useState<SheetState<ShopCard>>({ kind: "idle", failure: null });
   const memory = useCardSettings("sklepik", visit, handleProfileSwitch);
   const { level: levelId, currency, colors } = memory.settings;
@@ -139,52 +142,69 @@ export default function ShopGenerator() {
   );
 
   return (
-    <CardPage
-      profiles={profiles}
-      activeId={activeId}
-      ask={ask}
-      waitingForChild={waitingForChild}
-      barCharacter={bar.character}
-      corner={memory.corner}
-      newProfileCards={memory.newProfileCards}
-      note={memory.note ?? favorite.note}
-      sheetShown={view.kind !== "idle"}
-      generateFailed={view.failure !== null}
-      failedText={
-        view.failure === null
-          ? undefined
-          : failureReason(language, view.failure, {
-              levelLabel: levelLabel(language, shopLevelById(levelId).name),
-            })
-      }
-      onGenerate={handleGenerate}
-      printDisabled={view.kind !== "showing"}
-      printedBefore={view.printed}
-      onRegenerate={handleGenerate}
-      onPrinted={() => {
-        setSheet(markPrinted);
-      }}
-      controls={
-        <>
-          {characterControl}
-          {currencyControl}
-          {levelControl}
-          {colorsControl}
-        </>
-      }
-      sheet={
-        <>
-          {view.verified !== null ? (
-            <ShopSheet
-              card={view.verified.card}
-              cardKey={view.verified.key}
-              characterId={bar.character}
-              characterSrc={bar.characterSrc}
-              colors={colors}
-            />
-          ) : null}
-        </>
-      }
-    />
+    <>
+      <CardPage
+        profiles={profiles}
+        activeId={activeId}
+        ask={ask}
+        waitingForChild={waitingForChild}
+        barCharacter={bar.character}
+        corner={memory.corner}
+        newProfileCards={memory.newProfileCards}
+        note={memory.note ?? favorite.note}
+        sheetShown={view.kind !== "idle"}
+        generateFailed={view.failure !== null}
+        failedText={
+          view.failure === null
+            ? undefined
+            : failureReason(language, view.failure, {
+                levelLabel: levelLabel(language, shopLevelById(levelId).name),
+              })
+        }
+        onGenerate={handleGenerate}
+        printDisabled={view.kind !== "showing"}
+        printedBefore={view.printed}
+        onRegenerate={handleGenerate}
+        onPlay={() => {
+          setPlaying(true);
+        }}
+        playDisabled={view.kind !== "showing" || waitingForChild}
+        onPrinted={() => {
+          setSheet(markPrinted);
+        }}
+        controls={
+          <>
+            {characterControl}
+            {currencyControl}
+            {levelControl}
+            {colorsControl}
+          </>
+        }
+        sheet={
+          <>
+            {view.verified !== null ? (
+              <ShopSheet
+                card={view.verified.card}
+                cardKey={view.verified.key}
+                characterId={bar.character}
+                characterSrc={bar.characterSrc}
+                colors={colors}
+              />
+            ) : null}
+          </>
+        }
+      />
+      {playing ? (
+        <ShopPlay
+          card={view.kind === "showing" && view.verified !== null ? view.verified.card : null}
+          colors={colors}
+          characterSrc={bar.characterSrc}
+          onNewCard={handleGenerate}
+          onClose={() => {
+            setPlaying(false);
+          }}
+        />
+      ) : null}
+    </>
   );
 }

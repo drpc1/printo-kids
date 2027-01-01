@@ -277,6 +277,7 @@ void describe("cards on screen", () => {
         "Od najmniejszego",
         "Policz",
         "Sekwencje",
+        "Sklepik",
         "Sudoku",
         "Zegar",
       ],

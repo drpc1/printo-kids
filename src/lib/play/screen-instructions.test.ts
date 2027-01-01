@@ -19,6 +19,7 @@ import { ODD_ONE_OUT_SHEET } from "../odd-one-out/sheet.ts";
 import { instructionSpeech } from "./instruction-speech.ts";
 import { SEQUENCE_SHEET } from "../sequence/sheet.ts";
 import { SHADOWS_SHEET } from "../shadows/sheet.ts";
+import { SHOP_SHEET } from "../shop/sheet.ts";
 import { SIZE_ORDER_SHEET } from "../size-order/sheet.ts";
 import { SUDOKU_SHEET } from "../sudoku/sheet.ts";
 import { levelLabel } from "../level-text.ts";
@@ -123,6 +124,20 @@ const SPOKEN: readonly Spoken[] = [
       es: "Une cada dibujo con su sombra.",
       pt: "Liga cada imagem à sua sombra.",
       fr: "Relie chaque image à son ombre.",
+    },
+    screen: false,
+  },
+  {
+    name: "Sklepik",
+    speaker: SHOP_SHEET.instructionKey,
+    paper: SHOP_SHEET.instructionKey,
+    expected: {
+      pl: "Ile zapłacisz? Połącz cenę z potrzebnymi pieniędzmi.",
+      en: "How much do you pay? Match each price to the right money.",
+      de: "Wie viel bezahlst du? Verbinde den Preis mit dem passenden Geld.",
+      es: "¿Cuánto pagas? Une cada precio con el dinero que necesitas.",
+      pt: "Quanto pagas? Liga cada preço ao dinheiro certo.",
+      fr: "Combien paies-tu\u00a0? Relie chaque prix à l’argent qu’il faut.",
     },
     screen: false,
   },
@@ -300,12 +315,12 @@ const SPOKEN: readonly Spoken[] = [
 ];
 
 void describe("the sentences the speaker of the game view reads", () => {
-  void test("eleven cards, with every level of the number maze, every level and mode of the coding card, both modes of the clock and every answer of Policz", () => {
+  void test("twelve cards, with every level of the number maze, every level and mode of the coding card, both modes of the clock and every answer of Policz", () => {
     const cards = new Set(
       SPOKEN.map((line) => line.name.replace(/ (Poziom \d|Odczytaj|Połącz|Narysuj|Zakreśl|Wpisz).*$/, "")),
     );
-    assert.equal(cards.size, 11);
-    assert.equal(SPOKEN.length, 13 + CODING_LEVELS.length * 2 + NUMBER_MAZE_LEVELS.length);
+    assert.equal(cards.size, 12);
+    assert.equal(SPOKEN.length, 14 + CODING_LEVELS.length * 2 + NUMBER_MAZE_LEVELS.length);
   });
 
   for (const { id: language } of LANGUAGES) {

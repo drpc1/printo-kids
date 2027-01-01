@@ -4,7 +4,7 @@
 
 Karta „Sklepik” dostaje widok gry. Dziecko łączy dwoma stuknięciami towar z ceną z kupką pieniędzy, która jest dokładnie tyle warta, i sprawdza ✓ (proponowane numery: S-84, US-60, FR-073).
 
-Użytkowniczka obejrzała makietę 2026-12-31 i wybrała metkę pod towarem, towary zawsze w kolorze, wszystkie cztery poziomy, bordowe złe kreski i dwie fazy.
+Użytkowniczka obejrzała makietę 2026-12-31 i wybrała metkę pod towarem, towary zawsze w kolorze, wszystkie cztery poziomy, bordowe złe kreski i dwie fazy. 2027-01-01 doprecyzowała: „telefon w pionie metka pod towarem, telefon w poziomie metka powinna być obok”.
 
 ## Current State Analysis
 
@@ -59,6 +59,17 @@ Sprawdzają to testy jednostkowe, e2e na czterech projektach Chromium i próba n
 | Metka pod obrazkiem               | 56 × 25          | 56 × 25     |
 | Wnętrze ramki w jednostkach kupki | 38 (P1), 58 (P2) | 58          |
 | Ramka z kupką, najwyżej           | 160 × 90         | 160 × 72    |
+
+Tabela opisuje pion. W poziomie (wariant `play-wide` z `PlayShell`, czyli też tablet obrócony i komputer) metka stoi obok towaru:
+
+| Wartość                           | Poziomy 1–2 | Poziomy 3–4 |
+| --------------------------------- | ----------- | ----------- |
+| Szerokość planszy bez marginesu 3 | 440         | 440         |
+| Wysokość rzędu                    | 96          | 78          |
+| Pole obrazka, od x = 0            | 72          | 70          |
+| Metka obok, na środku rzędu       | 58 × 28     | 58 × 28     |
+
+Metka stoi 4 za obrazkiem, kropka 12 za metką. Ramka z kupką i skala pieniędzy są jak w pionie. `boardAspect` zależy od układu, a obrót w trakcie gry zostawia kreski.
 
 Skala pieniędzy to największa, przy której ramka mieści się w tym limicie. Jest jedna na poziom, więc wielkość monet nie podpowiada kupki. Kreska ma grubość 7, a zasięg gumki 22.
 
@@ -161,7 +172,7 @@ Zdanie w opisie po polsku: „Kartę możesz wydrukować albo stuknąć „Rozwi
 
 #### Manual Verification:
 
-- Poziomy 1 i 4 na telefonie w pionie i w poziomie oraz na tablecie wyglądają jak makieta z metką pod towarem
+- Poziomy 1 i 4 na telefonie w pionie i w poziomie oraz na tablecie wyglądają jak makieta: w pionie metka pod towarem, w poziomie obok
 - Użytkowniczka akceptuje teksty po polsku i angielsku
 - `/10x-impl-review` fazy 1 jest zapisany w `reviews/`, a trafne uwagi poprawione przed PR
 
@@ -250,15 +261,15 @@ Brak. Ustawienia karty i zapisane profile się nie zmieniają.
 
 #### Automated
 
-- [ ] 1.1 Testy są zielone, w tym zasady gry, wymiary planszy, słowniki i listy kart: `npm test`
-- [ ] 1.2 Lint, zależności, typy i build są zielone: `npm run lint`, `npm run depcruise`, `npx astro check`, `npm run build`
-- [ ] 1.3 E2E gry są zielone na czterech projektach Chromium z wolnym `E2E_PORT`: `npx playwright test shop-on-screen`
-- [ ] 1.4 Regresja jest zielona na czterech projektach Chromium: `npx playwright test shop.spec play-speaker catalog how-it-works phone-layout translated-phone clock-on-screen shadows-on-screen`
-- [ ] 1.5 Testy wykrywają zepsutą grę: po podmianie `answerOf` na `pileOrder` i po zwężeniu ramki do 48 są czerwone, a po cofnięciu zielone
+- [x] 1.1 Testy są zielone, w tym zasady gry, wymiary planszy, słowniki i listy kart: `npm test`
+- [x] 1.2 Lint, zależności, typy i build są zielone: `npm run lint`, `npm run depcruise`, `npx astro check`, `npm run build`
+- [x] 1.3 E2E gry są zielone na czterech projektach Chromium z wolnym `E2E_PORT`: `npx playwright test shop-on-screen`
+- [x] 1.4 Regresja jest zielona na czterech projektach Chromium: `npx playwright test shop.spec play-speaker catalog how-it-works phone-layout translated-phone clock-on-screen shadows-on-screen`
+- [x] 1.5 Testy wykrywają zepsutą grę: po podmianie `answerOf` na `pileOrder` i po zwężeniu ramki do 48 są czerwone, a po cofnięciu zielone
 
 #### Manual
 
-- [ ] 1.6 Poziomy 1 i 4 na telefonie w pionie i w poziomie oraz na tablecie wyglądają jak makieta z metką pod towarem
+- [ ] 1.6 Poziomy 1 i 4 na telefonie w pionie i w poziomie oraz na tablecie wyglądają jak makieta: w pionie metka pod towarem, w poziomie obok
 - [ ] 1.7 Użytkowniczka akceptuje teksty po polsku i angielsku
 - [ ] 1.8 `/10x-impl-review` fazy 1 jest zapisany w `reviews/`, a trafne uwagi poprawione przed PR
 

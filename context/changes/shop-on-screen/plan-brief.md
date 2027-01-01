@@ -17,17 +17,17 @@ Na stronie „Sklepik” jest przycisk „Rozwiąż na ekranie”. Dziecko łąc
 
 ## Key Decisions Made
 
-| Decyzja           | Wybór                               | Dlaczego                                         |
-| ----------------- | ----------------------------------- | ------------------------------------------------ |
-| Odpowiedź dziecka | dwa stuknięcia w pola albo kropki   | tak samo jak w „Cieniach” i „Zegarze”            |
-| Metka z ceną      | pod towarem, inaczej niż na kartce  | prawie dwa razy więcej miejsca na kreski         |
-| Towary            | zawsze w kolorze                    | dziecko zawsze je pozna                          |
-| Pieniądze         | według przełącznika „Kolory”        | rodzic wybiera kontur albo kolor, jak w druku    |
-| Szare rysunki     | zmieniają tylko druk (PR 836)       | w grze towary są kolorowe                        |
-| Poziomy i waluty  | wszystkie                           | Poziom 4 mieści się na 360 × 640 bez przewijania |
-| Błędy             | bordowe złe kreski, bez dobrej pary | tak samo jak w innych grach z kreską             |
-| Głośnik           | czyta zdanie z kartki               | dziecko robi to samo co na papierze              |
-| Fazy              | dwie                                | nowych zasad jest mało                           |
+| Decyzja           | Wybór                                 | Dlaczego                                                             |
+| ----------------- | ------------------------------------- | -------------------------------------------------------------------- |
+| Odpowiedź dziecka | dwa stuknięcia w pola albo kropki     | tak samo jak w „Cieniach” i „Zegarze”                                |
+| Metka z ceną      | w pionie pod towarem, w poziomie obok | w pionie więcej miejsca na kreski, w poziomie szerokości nie brakuje |
+| Towary            | zawsze w kolorze                      | dziecko zawsze je pozna                                              |
+| Pieniądze         | według przełącznika „Kolory”          | rodzic wybiera kontur albo kolor, jak w druku                        |
+| Szare rysunki     | zmieniają tylko druk (PR 836)         | w grze towary są kolorowe                                            |
+| Poziomy i waluty  | wszystkie                             | Poziom 4 mieści się na 360 × 640 bez przewijania                     |
+| Błędy             | bordowe złe kreski, bez dobrej pary   | tak samo jak w innych grach z kreską                                 |
+| Głośnik           | czyta zdanie z kartki                 | dziecko robi to samo co na papierze                                  |
+| Fazy              | dwie                                  | nowych zasad jest mało                                               |
 
 ## Scope
 

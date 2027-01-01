@@ -22,25 +22,28 @@ const PUBLIC = "../../../public";
 const DEVICES = {
   "telefon-pion": { label: "Telefon w pionie (360 × 640)", width: 360, height: 640 },
   "telefon-poziom": { label: "Telefon w poziomie (640 × 360)", width: 640, height: 360 },
+  "telefon-dlugi-poziom": { label: "Telefon w poziomie (780 × 360)", width: 780, height: 360 },
   "tablet-pion": { label: "Tablet w pionie (768 × 1024)", width: 768, height: 1024 },
 };
 
 /** Jednostka planszy to ok. 1 px na telefonie 360 px. Szerokość ta sama, wysokość rzędu zależy od liczby par. */
-const WIDTH = 342;
+/** W poziomie ekran ma zapas szerokości, więc metka stoi obok towaru, a plansza jest szersza. */
+const WIDTHS = { pod: 342, obok: 440 };
 const MARGIN = 3;
 const DOT_RADIUS = 6;
 /** Wnętrze ramki w jednostkach kupki: na Poziomie 1 dwie–trzy monety w rzędzie, wyżej trzy banknoty. */
 const boardOf = (levelId, variant) => {
+  const WIDTH = WIDTHS[variant];
   const four = levelId === "poziom1" || levelId === "poziom2";
   const inner = levelId === "poziom1" ? 38 : 58;
   const pileHeight = 23.5 + 6;
   const row = four ? 96 : 78;
   const scale = Math.min(160 / (inner + 6), (row - 6) / pileHeight);
   const frame = { width: (inner + 6) * scale, height: pileHeight * scale };
-  const picture = variant === "obok" ? Math.min(60, row - 10) : row - 6 - 26;
+  const picture = variant === "obok" ? Math.min(72, row - 8) : row - 6 - 26;
   const tag =
     variant === "obok"
-      ? { x: picture + 3, width: 48, height: 28, dy: 0 }
+      ? { x: picture + 4, width: 58, height: 28, dy: 0 }
       : { x: picture / 2 - 28 + 4, width: 56, height: 25, dy: (row - 6) / 2 - 12.5 };
   const left = variant === "obok" ? tag.x + tag.width : Math.max(picture, tag.x + tag.width);
   return {
@@ -57,6 +60,7 @@ const boardOf = (levelId, variant) => {
 
 function Board({ card, state, onTap, variant, colorGoods, colorMoney }) {
   const b = boardOf(card.levelId, variant);
+  const WIDTH = WIDTHS[variant];
   const height = card.goods.length * b.row;
   const cy = (row) => (row + 0.5) * b.row;
   const wrong = new Set(state.wrong);
@@ -212,7 +216,7 @@ function Game({ levelId, currency, variant, colorGoods, colorMoney, device, star
     return s;
   });
   const b = boardOf(levelId, variant);
-  const aspect = (WIDTH + 2 * MARGIN) / (card.goods.length * b.row + 2 * MARGIN);
+  const aspect = (WIDTHS[variant] + 2 * MARGIN) / (card.goods.length * b.row + 2 * MARGIN);
   const next = () => {
     setSeed(seed + 1);
     setState(rules.start(card.goods.length));
@@ -292,7 +296,6 @@ function App() {
   const [s, setS] = useState({
     poziom: params.get("poziom") ?? "poziom1",
     waluta: params.get("waluta") ?? "pln",
-    uklad: params.get("uklad") ?? "pod",
     wyglad: params.get("wyglad") ?? "mieszany",
     ekran: params.get("ekran") ?? "telefon-pion",
   });
@@ -312,12 +315,6 @@ function App() {
             value={s.waluta}
             onChange={set("waluta")}
             options={{ pln: "złote", eur: "euro", usd: "dolary", gbp: "funty" }}
-          />
-          <Choice
-            label="Metka"
-            value={s.uklad}
-            onChange={set("uklad")}
-            options={{ pod: "pod towarem (wybrany)", obok: "obok towaru" }}
           />
           <Choice
             label="Wygląd"
@@ -341,7 +338,7 @@ function App() {
         key={JSON.stringify(s)}
         levelId={s.poziom}
         currency={s.waluta}
-        variant={s.uklad}
+        variant={DEVICES[s.ekran].width > DEVICES[s.ekran].height ? "obok" : "pod"}
         colorGoods={s.wyglad !== "cien"}
         colorMoney={s.wyglad === "kolor"}
         device={DEVICES[s.ekran]}

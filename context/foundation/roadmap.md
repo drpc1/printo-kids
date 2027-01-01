@@ -3,7 +3,7 @@ project: PrintoKids
 version: 1
 status: draft
 created: 2026-09-27
-updated: 2026-12-30
+updated: 2027-01-01
 prd_version: 9
 main_goal: quality
 top_blocker: decisions
@@ -22,7 +22,7 @@ milestone_status: open
 
 **M-9: Wersje językowe, nagrane polecenia, „Jak poszło” i pięć kart** — Status: open
 
-- **Intent:** Rodzic używa PrintoKids w pięciu językach (PL, EN, DE, ES, PT; francuski w tym samym kamieniu): interfejs, karty z tym, co drukuje się na kartce, i głośnik z nagranymi poleceniami zamiast syntezy mowy. Obok tego rodzic po grze na ekranie widzi, jak poszło, bez zapisu, a katalog dostaje pięć kart: Zegar w trybie Odczytaj na ekranie, „Policz” do druku i na ekranie oraz „Brakujący element”, „Sklepik” i „Znajdź różnice” do druku. Druk A4 z marginesem 10 mm zostaje bez zmian w każdym języku.
+- **Intent:** Rodzic używa PrintoKids w pięciu językach (PL, EN, DE, ES, PT; francuski w tym samym kamieniu): interfejs, karty z tym, co drukuje się na kartce, i głośnik z nagranymi poleceniami zamiast syntezy mowy. Obok tego rodzic po grze na ekranie widzi, jak poszło, bez zapisu, a katalog dostaje sześć kart: Zegar w trybie Odczytaj na ekranie, „Policz” i „Sklepik” do druku i na ekranie oraz „Brakujący element” i „Znajdź różnice” do druku. Druk A4 z marginesem 10 mm zostaje bez zmian w każdym języku.
 - **Source materials:** opis użytkowniczki (2026-12-21) i kamień M-9 na GitHubie (issues #698–#705), plus #697 i pięć kart dodanych w rozmowie; bez nowego PRD (nowe US i FR powstają w zmianach, zgodnie z AGENTS.md).
 - **Done when:** every F-NN and S-NN below is `done`. Sekcje „Po tym kamieniu” i „Parked” nie wliczają się. GitHub M-10 (#706–#708) i M-11 (#709–#714) to następne kamienie.
 - **Scope anchors:**
@@ -36,6 +36,7 @@ milestone_status: open
   - MS-08: Nowa karta do druku „Brakujący element” (decyzja użytkowniczki 2026-12-29 po szkicu; GitHub 818; US i FR powstają w zmianie).
   - MS-09: Nowa karta do druku „Sklepik” (decyzja użytkowniczki 2026-12-29: umiejętność „Czas i pieniądze” ma najmniej kart; ceny wchodzą do zakresu, grosze i reszta nie; GitHub 819; US-57, US-58, FR-070, FR-071).
   - MS-10: Nowa karta do druku „Znajdź różnice” (decyzja użytkowniczki 2026-12-29; GitHub 820; US i FR powstają w zmianie).
+  - MS-11: Karta „Sklepik” na ekranie (decyzja użytkowniczki 2026-12-31; US-60, FR-073; bez issue).
 
 ## Vision recap
 
@@ -65,6 +66,7 @@ Rodzic przedszkolaka wyczerpał darmowe karty o właściwej skali trudności, a 
 | S-81 | missing-piece                | Rodzic generuje i drukuje kartę „Brakujący element”: dziecko wskazuje, który z czterech kawałków pasuje do dziury w obrazku                                  | —             | MS-08               | proposed    |
 | S-82 | shop-card                    | Rodzic generuje i drukuje kartę „Sklepik”: dziecko łączy rzecz z ceną z kupką pieniędzy, która jest tyle warta                                               | —             | MS-09               | in-progress |
 | S-83 | find-differences             | Rodzic generuje i drukuje kartę „Znajdź różnice”: dziecko zakreśla miejsca, którymi różnią się dwa obrazki                                                   | —             | MS-10               | blocked     |
+| S-84 | shop-on-screen               | Dziecko łączy na ekranie cenę towaru z kupką pieniędzy, która jest tyle warta                                                                                | S-82          | MS-11               | in-progress |
 
 ## Streams
 
@@ -77,7 +79,7 @@ Navigation aid — groups items that share a Prerequisites chain. Canonical orde
 | C      | Gra na ekranie            | `S-58` → `S-78`                                     | Podsumowanie dla rodzica i Zegar Odczytaj dotykają widoku gry; niezależne od języków, ich teksty idą przez F-04, gdy wejdzie wcześniej. |
 | D      | Karta „Policz”            | `S-79` → `S-80`                                     | Wersja na ekranie nie czeka na wydruk próbny S-79; S-80 dotyka też widoku gry ze strumienia C.                                          |
 | E      | Karta „Brakujący element” | `S-81`                                              | Tylko do druku; niezależna od pozostałych strumieni, jej teksty dochodzą w każdym języku kamienia.                                      |
-| F      | Karta „Sklepik”           | `S-82`                                              | Tylko do druku; bierze pieniądze i waluty z „Kto ma więcej”, jej teksty dochodzą w każdym języku kamienia.                              |
+| F      | Karta „Sklepik”           | `S-82` → `S-84`                                     | Wersja na ekranie nie czeka na wydruk próbny S-82.                                                                                      |
 | G      | Karta „Znajdź różnice”    | `S-83`                                              | Tylko do druku; czeka na wygenerowanie obrazków, nie blokuje pozostałych kart.                                                          |
 
 ## Baseline
@@ -278,6 +280,19 @@ Foundations below assume these are present and do NOT re-scaffold them.
 - **Risk:** Narzędzie do obrazków zmienia przy okazji inne szczegóły sceny, więc każda różnica musi być wycięta i sprawdzona. Mało scen szybko się powtórzy. Obrazki powstają przed wydaniem; w aplikacji nie ma AI.
 - **Status:** blocked
 
+### S-84: Karta „Sklepik” na ekranie
+
+- **Outcome:** Dziecko widzi na ekranie kartę „Sklepik” z paska rodzica, łączy dwoma stuknięciami każdy towar z kupką, która jest tyle warta, i sprawdza ✓; złe kreski są bordowe bez dobrej pary, po dobrym sprawdzeniu chwali postać, potem nowa karta z tymi samymi ustawieniami; głośnik czyta zdanie polecenia, gra niczego nie zapisuje; karta ma tag „Interaktywna”.
+- **Change ID:** shop-on-screen
+- **PRD refs:** MS-11, US-60, FR-073, Business Logic „Karty na ekranie” i „Karta „Sklepik””
+- **Prerequisites:** S-82 (karta i strona są na `main`)
+- **Parallel with:** S-73, S-74, S-75, S-76, S-77, S-58, S-78, S-81, S-83
+- **Blockers:** —
+- **Unknowns:**
+  - Czy monety Poziomów 3–4 da się odczytać na telefonie 360 px (PRD Open Questions 34). — Owner: user. Block: no.
+- **Risk:** Najwięcej elementów w rzędzie ze wszystkich gier z kreską; małe pieniądze na telefonie. Makieta mieści je bez przewijania, a czytelność rozstrzyga próba.
+- **Status:** in-progress
+
 ## Backlog Handoff
 
 Issues na GitHubie kamienia M-9: #698–#705, #697, #791 i #818–#820. #697 i #705 leżą poza dawnym zestawem „roadmap-slice”; slice'y bez issue (S-79) dostają je przy planowaniu.
@@ -298,6 +313,7 @@ Issues na GitHubie kamienia M-9: #698–#705, #697, #791 i #818–#820. #697 i #
 | S-81       | missing-piece                | Karta „Brakujący element”       | yes                   | GitHub 818; szkic w context/changes/new-cards-mockups          |
 | S-82       | shop-card                    | Karta „Sklepik”                 | yes                   | GitHub 819; szkic w context/changes/new-cards-mockups          |
 | S-83       | find-differences             | Karta „Znajdź różnice”          | no                    | GitHub 820; czeka na obrazki                                   |
+| S-84       | shop-on-screen               | Karta „Sklepik” na ekranie      | yes                   | plan w context/changes/shop-on-screen                          |
 
 ## Open Roadmap Questions
 

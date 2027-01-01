@@ -1,5 +1,5 @@
 // Provenance: english-version (phase 6; S-72, GitHub 700)
-// Protects the game views on /en/, on a 360 px phone: every one of the eleven cards opens from "Solve on screen", names the
+// Protects the game views on /en/, on a 360 px phone: every one of the twelve cards opens from "Solve on screen", names the
 // view, its fields and its buttons in English, leaves through the "Game in progress" question, and has a speaker that
 // reads the English sentence in a British voice (speech-mock.ts). A Polish voice alone gives no speaker. The rules of
 // the games and the Polish names are in the *-on-screen.spec.ts files, the speaker in depth in play-speaker.spec.ts.
@@ -42,6 +42,13 @@ async function joinDots(view: Locator, from: string, to: string): Promise<void> 
 }
 
 const CARDS: readonly GameCard[] = [
+  {
+    path: "/en/shop",
+    title: "Little Shop",
+    names: [/^Card$/, /^Item 1$/, /^Pile of money 1$/, /^Rubber$/],
+    sentence: "How much do you pay? Match each price to the right money.",
+    move: (view) => joinDots(view, "good-0", "pile-0"),
+  },
   {
     path: "/en/sudoku",
     title: "Sudoku",

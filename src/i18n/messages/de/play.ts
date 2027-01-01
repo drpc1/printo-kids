@@ -36,6 +36,8 @@ export const play = {
   "play.picture": "Bild {number}",
   "play.pictureInRow": "Bild {row}.{position}",
   "play.shadow": "Schatten {number}",
+  "play.good": "Ware {number}",
+  "play.pile": "Geldhaufen {number}",
   "play.dial": "Zifferblatt {number}",
   "play.previousDial": "Voriges Zifferblatt",
   "play.nextDial": "Nächstes Zifferblatt",

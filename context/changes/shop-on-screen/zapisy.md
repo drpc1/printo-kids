@@ -13,7 +13,7 @@ Faza 1 wpisuje je do dokumentów. Numery sprawdzone 2027-01-01 na `main` (94c4d7
 #### Acceptance Criteria
 
 - „Rozwiąż na ekranie” jest na wszystkich czterech poziomach i w każdej walucie. Gra pokazuje kartę z paska: te same towary, ceny, kupki i kolejność co na kartce.
-- Metka z ceną stoi pod towarem, a nie obok jak na kartce, żeby zostało miejsce na kreski. Cena jest zapisana jak w języku strony.
+- W pionie metka z ceną stoi pod towarem, żeby zostało miejsce na kreski, a w poziomie (układ `play-wide`: telefon i tablet obrócone, komputer) obok towaru, jak na kartce. Obrót w trakcie gry zostawia kreski. Cena jest zapisana jak w języku strony.
 - Towary są zawsze w kolorze. Pieniądze idą za przełącznikiem „Kolory”: wyłączone to czarny kontur, włączone to kolorowe pieniądze.
 - Kreska działa jak w „Cieniach” (US-48): towar, metka albo kropka, potem kupka albo jej kropka (albo odwrotnie); zaznaczenie, zdejmowanie kreski, przejmowanie kropki i gumka tak samo. Pole stuknięcia ma co najmniej 56 px.
 - ✓ jest aktywny, gdy każdy towar ma kreskę. Sprawdzenie porównuje pary z odpowiedzią karty (US-57); złe kreski są bordowe, bez pokazania dobrej pary.

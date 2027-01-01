@@ -152,6 +152,13 @@ const OTHER_CARDS: readonly OtherCard[] = [
     sentence: "Połącz każdy obrazek z jego cieniem.",
   },
   {
+    name: "Sklepik",
+    path: "/shop",
+    image: "Sklepik",
+    view: "Sklepik na ekranie",
+    sentence: "Ile zapłacisz? Połącz cenę z potrzebnymi pieniędzmi.",
+  },
+  {
     name: "Zegar Odczytaj",
     path: "/clock",
     image: "Zegar",
