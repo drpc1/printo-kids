@@ -110,9 +110,9 @@ test("Poziom 1 offers only the squares and the honeycomb, and the heart comes ba
   await expect(page.getByRole("button", { name: "Kształt: Kwadraty" })).toBeVisible();
   await expectShaped(page, false);
   await shapeButton(page).click();
-  const rows = page.getByRole("dialog").getByRole("button", { pressed: false });
-  await expect(rows).toHaveText([/^Plaster miodu/]);
-  await expect(page.getByRole("dialog").getByRole("button", { pressed: true })).toHaveText(/^Kwadraty/);
+  // Every button of the dialog but its close button is a row of the list.
+  const rows = page.getByRole("dialog").getByRole("button").filter({ hasNotText: "Zamknij" });
+  await expect(rows).toHaveText([/^Kwadraty/, /^Plaster miodu/]);
   await page.keyboard.press("Escape");
 
   await chooseLevel(page, 2);
