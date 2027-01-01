@@ -23,6 +23,7 @@ export const levels = {
   "levels.labirynt.lat6": "wąskie alejki, długa kręta droga",
   "levels.labirynt.lat7": "bardzo wąskie alejki, bardzo długa droga",
   "levels.labirynt.nastolatek": "najwęższe alejki, start i meta w rogach",
+  "levels.labirynt.nastolatekShaped": "najwęższe alejki, najdłuższa droga",
   "mazeShape.kwadraty.label": "Kwadraty",
   "mazeShape.kwadraty.description": "prostokątny labirynt z kwadratów",
   "mazeShape.plaster.label": "Plaster miodu",

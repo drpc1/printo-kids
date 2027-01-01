@@ -30,6 +30,8 @@ export const cardPage = {
   "bar.choiceLabel": "{label}\u00a0:",
   "bar.level": "Niveau",
   "bar.chooseLevel": "Choisir un niveau",
+  "bar.shape": "Forme",
+  "bar.chooseShape": "Choisir une forme",
   "bar.nonogramLevel": "Niveau de la fiche «\u00a0Nonogramme\u00a0»",
   "bar.copyDrawingLevel": "Niveau de la fiche «\u00a0Dessin sur quadrillage\u00a0»",
   "bar.category": "Catégorie",

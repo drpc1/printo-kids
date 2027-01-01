@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { CharacterChoiceControl } from "@/components/CharacterChoiceControl";
 import { LevelChoiceRows } from "@/components/LevelChoiceRows";
+import { MazeShapeChoice } from "@/components/MazeShapeChoice";
 import { ShapedMazeSheet } from "@/components/ShapedMazeSheet";
 import { useCardSettings } from "@/hooks/useCardSettings";
 import { useChildProfileVisit, type ProfileBar } from "@/hooks/useChildProfileVisit";
@@ -18,6 +19,7 @@ import { mazeEngine, mazeSpec } from "@/lib/maze/engine";
 import type { Maze } from "@/lib/maze/generate";
 import { levelById, type Level, type LevelId } from "@/lib/maze/levels";
 import { isShapedMaze, type MazeCard } from "@/lib/maze/shaped";
+import type { MazeShapeId } from "@/lib/maze/shapes";
 import { MAZE_SHEET } from "@/lib/maze/sheet";
 import {
   characterContentLeft,
@@ -52,6 +54,7 @@ export default function WorksheetGenerator() {
   const [sheet, setSheet] = useState<SheetState<MazeCard>>({ kind: "idle", failure: null });
   const [choiceOpen, setChoiceOpen] = useState(false);
   const [levelOpen, setLevelOpen] = useState(false);
+  const [shapeOpen, setShapeOpen] = useState(false);
   const catalogChoice = characterRow(character === OWN_IMAGE_ID ? "none" : character);
   const barLabel = characterName(language, character);
   const barThumb = character === OWN_IMAGE_ID ? ownImageHref : catalogChoice.src;
@@ -88,6 +91,10 @@ export default function WorksheetGenerator() {
     setSheet(applySettings(sheet, mazeEngine, memory.remember({ level: id }), Math.random));
   }
 
+  function handleShapeSelect(id: MazeShapeId): void {
+    setSheet(applySettings(sheet, mazeEngine, memory.remember({ shape: id }), Math.random));
+  }
+
   function applyProfileBar(bar: ProfileBar): void {
     setCharacter(bar.character);
     if (bar.ownImageHref !== undefined) {
@@ -101,7 +108,13 @@ export default function WorksheetGenerator() {
   const view = sheetView(sheet, mazeSpec.contentKey(memory.settings));
   const card = view.verified?.card ?? null;
   const levelControl = (
-    <LevelChoiceControl level={sheetLevel} open={levelOpen} onOpenChange={setLevelOpen} onSelect={handleLevelSelect} />
+    <LevelChoiceControl
+      level={sheetLevel}
+      shape={memory.settings.shape}
+      open={levelOpen}
+      onOpenChange={setLevelOpen}
+      onSelect={handleLevelSelect}
+    />
   );
   return (
     <CardPage
@@ -139,6 +152,13 @@ export default function WorksheetGenerator() {
             favorite={favorite.offer}
           />
           {levelControl}
+          <MazeShapeChoice
+            levelId={level}
+            shapeId={memory.settings.shape}
+            open={shapeOpen}
+            onOpenChange={setShapeOpen}
+            onSelect={handleShapeSelect}
+          />
         </>
       }
       sheet={
@@ -154,11 +174,13 @@ export default function WorksheetGenerator() {
 
 function LevelChoiceControl({
   level,
+  shape,
   open,
   onOpenChange,
   onSelect,
 }: {
   level: Level;
+  shape: MazeShapeId;
   open: boolean;
   onOpenChange: (open: boolean) => void;
   onSelect: (id: LevelId) => void;
@@ -183,6 +205,7 @@ function LevelChoiceControl({
         <DialogTitle className={cn("sr-only")}>{t(language, "bar.chooseLevel")}</DialogTitle>
         <LevelChoiceRows
           selected={level.id}
+          shape={shape}
           onSelect={(id) => {
             onSelect(id);
             onOpenChange(false);

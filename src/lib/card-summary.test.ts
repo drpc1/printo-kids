@@ -6,6 +6,7 @@ import { cardSummaries, profileCardGroups, splitCardSummaries } from "./card-sum
 import { CARD_KINDS, cardsInCatalogOrder } from "./cards.ts";
 import type { ChildProfile } from "./child-profiles.ts";
 import type { LevelId } from "./maze/levels.ts";
+import type { MazeShapeId } from "./maze/shapes.ts";
 import { defaultMoneyCurrency, MONEY_CURRENCIES, type MoneyCurrencyId } from "./money/currencies.ts";
 
 function profile(level: LevelId | null, cards: CardSettingsMap = {}): ChildProfile {
@@ -71,6 +72,16 @@ void describe("cardSummaries", () => {
 
     const digits = cardSummaries("en", profile(null, { sudoku: { ...saved.sudoku, size: 6, symbols: "digits" } }));
     assert.equal(byId(digits, "sudoku").detail, "6×6 · easy · numbers");
+  });
+
+  void test("the maze row names the shape the card is drawn in, and not the squares", () => {
+    const detail = (level: LevelId, shape: MazeShapeId) =>
+      byId(cardSummaries("pl", profile(null, { labirynt: { level, shape } })), "labirynt").detail;
+    assert.equal(detail("lat5", "serce"), "Poziom 3 · Serce");
+    assert.equal(detail("lat5", "kwadraty"), "Poziom 3");
+    assert.equal(detail("lat3", "plaster"), "Poziom 1 · Plaster miodu");
+    // Poziom 1 does not offer the heart, so its card is made of squares.
+    assert.equal(detail("lat3", "serce"), "Poziom 1");
   });
 
   void test("the sign of the money card is left out only for the default currency of the page's language", () => {

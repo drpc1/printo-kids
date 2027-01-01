@@ -67,7 +67,7 @@ Punkt ręczny 1.11 (wydruk makiety) użytkowniczka odłożyła, a 1.12 (zapis w 
 - **Location**: src/i18n/messages/\*/levels.ts (`mazeShape.*`)
 - **Detail**: Plan wpisuje teksty do fazy 3, ale `MAZE_SHAPES` z fazy 1 ma `labelKey` i `descriptionKey`, a klucz bez tekstu się nie kompiluje. Teksty są w sześciu językach, a strona ich jeszcze nie pokazuje. Nie ma ich w plikach `translation-review.md`.
 - **Fix**: W fazie 3 przejrzeć tłumaczenia razem z `bar.shape` i dopisać je do plików przeglądu.
-- **Decision**: PENDING (faza 3)
+- **Decision**: FIXED (faza 3: teksty przejrzane i dopisane do arkuszy en, de i es; skrypt arkusza zna klucze `mazeShape.*`)
 
 ### F4 — Ręcznie wpisany kształt daje pustą kartkę
 

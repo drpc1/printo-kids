@@ -118,7 +118,7 @@ async function expectRowRules(page: Page, checkGaps = true): Promise<number> {
 // Every card page, with the controls its row has before the first card. Sudoku opens at 6×6 so the row holds the
 // symbol buttons and the colors switch as well.
 const CARD_PAGES: { path: string; label: string; controls: RegExp[]; prepare?: (page: Page) => Promise<void> }[] = [
-  { path: "/maze", label: "maze", controls: [/^Postać:/, /^Poziom:/] },
+  { path: "/maze", label: "maze", controls: [/^Postać:/, /^Poziom:/, /^Kształt:/] },
   { path: "/symmetry", label: "symmetry", controls: [/^Postać:/, /^Poziom:/, /^Kategoria:/] },
   { path: "/sequences", label: "sequences", controls: [/^Postać:/, /^Poziom:/] },
   {
