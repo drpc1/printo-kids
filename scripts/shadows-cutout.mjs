@@ -193,6 +193,23 @@ const FAMILY_SHEETS = [
   },
   { family: "kapelusze", label: "kapelusze", file: "lato-L4.jpg", drop: [], cuts: [], whiten: true, floor: 0.025 },
   { family: "kraby", label: "kraby", file: "lato-L5.jpg", drop: [], cuts: [], whiten: true, floor: 0.025 },
+  // Zwierzęta świata (GitHub 831), arkusz w context/changes/shadows-world-animals/arkusze/. `holes`: prześwity między
+  // łapami leniwca a gałęzią, przy pniu koali oraz między łapami kangura.
+  {
+    family: "zwierzeta-swiata",
+    label: "zwierzęta świata",
+    file: "zwierzeta-swiata.jpg",
+    drop: [],
+    cuts: [],
+    holes: [
+      [965, 276],
+      [1063, 309],
+      [1153, 314],
+      [286, 939],
+      [887, 1085],
+      [1006, 1211],
+    ],
+  },
 ];
 // Rysunki kart „Policz”, „Który nie pasuje” i „Od najmniejszego” (zmiana redraw-flat-pictures), arkusze w
 // context/archive/2026-12-29-redraw-flat-pictures/arkusze/. `ids` to id zastępowanych płaskich rysunków w kolejności czytania

@@ -1213,7 +1213,7 @@ function buildThumbnails(language) {
   // Shadows card: the same elements ShadowsSheet draws (src/components/ShadowsSheet.tsx) at the default level (łatwy),
   // with positions from `layoutShadowsSheet` and the pictures drawn by `shadowsPictureSvg` above. The band holds the plain
   // instruction (no character).
-  const SHADOWS_SEED = 20261121;
+  const SHADOWS_SEED = 20270140;
   const SHADOWS = SHADOWS_SHEET;
   const shadowsCard = generateShadowsCard(mulberry32(SHADOWS_SEED), shadowsLevelById(DEFAULT_SHADOWS_LEVEL_ID));
   if (shadowsCard === null) {

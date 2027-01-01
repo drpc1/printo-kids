@@ -19,7 +19,7 @@ void describe("the drawings of the count card", () => {
     assert.equal(COUNT_EXCLUDED_PICTURES.length, 9);
     assert.ok(COUNT_EXCLUDED_PICTURES.every((id) => all.includes(id)));
     assert.equal(pool.length, all.length - 9);
-    assert.equal(pool.length, 257);
+    assert.equal(pool.length, 266);
     for (const id of COUNT_EXCLUDED_PICTURES) assert.equal(countPictureCategory(id), undefined, id);
   });
 
