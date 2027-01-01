@@ -45,7 +45,7 @@ Model: `MissingPieceCard { levelId, puzzles: { pictureId, hole: Cell, pieces: Ce
 
 **Dane.** Skrypt porównuje kawałki w plikach PNG i zapisuje tabelę dozwolonych par. Generator i reguły czytają tylko tabelę, więc działają od razu, tak samo w przeglądarce i w Node. Osobny test liczy miary od nowa z plików i porównuje je z tabelą.
 
-**Rodziny, które nie wchodzą** (decyzja 2026-12-31): `morskie-kawaii`, `kraby`, `zwierzatka`, `autka`, `astronauci`, `pilkarze`, `baletnice`, `rycerze`, `dziewczynki`, `chlopcy`, `roboty`, `balwanki`, `stracharze`, `samoloty`, `klucze`, `lampki`. Zostają 472 rysunki, a po pominiętych z wadą wycięcia 469.
+**Rodziny, które nie wchodzą** (decyzja 2026-12-31): `morskie-kawaii`, `kraby`, `zwierzatka`, `autka`, `astronauci`, `pilkarze`, `baletnice`, `rycerze`, `dziewczynki`, `chlopcy`, `roboty`, `balwanki`, `stracharze`, `samoloty`, `klucze`, `lampki`. Zostają 472 rysunki, a po pominiętych z wadą wycięcia 460.
 
 Reguły karty, które sprawdza `missingPieceCardProblems`:
 
@@ -69,27 +69,23 @@ Te wartości obowiązują w fazach 2–4. Powody i daty: `change.md`, „Decyzje
 
 **Poziomy.** Błędne kawałki są zawsze z tego samego obrazka.
 
-| Poziom | `grid` | `holes`   | Dziury | Rysunki | Rodziny | Dziury po propozycjach z 1b |
-| ------ | ------ | --------- | ------ | ------- | ------- | --------------------------- |
-| łatwy  | 3      | `czesci`  | 110    | 110     | 50      | 110                         |
-| średni | 3      | `dowolne` | 1901   | 328     | 69      | 1868                        |
-| trudny | 4      | `dowolne` | 3862   | 453     | 71      | 3792                        |
+| Poziom | `grid` | `holes`   | Dziury | Rysunki | Rodziny |
+| ------ | ------ | --------- | ------ | ------- | ------- |
+| łatwy  | 3      | `czesci`  | 110    | 110     | 50      |
+| średni | 3      | `dowolne` | 1868   | 322     | 69      |
+| trudny | 4      | `dowolne` | 3792   | 444     | 71      |
 
-Liczby daje `poziomy.mts`: 469 rysunków z 74 rodzin, po odjęciu `SKIPPED`, z regułami 3 i 5–7. Dziura się liczy, gdy ma co najmniej jedną trójkę dobrych błędnych kawałków. Każdy poziom ma zapas, więc progi zostają bez zmian.
+Liczby daje `poziomy.mts`: 460 rysunków z 74 rodzin, po odjęciu `SKIPPED`, z regułami 3 i 5–7. Dziura się liczy, gdy ma co najmniej jedną trójkę dobrych błędnych kawałków. Każdy poziom ma zapas, więc progi zostają bez zmian.
 
 **Progi** (`LIMITS` i `LIMITS.seam.own` w `miary.mts`): wypełnienie 25%; różnica kawałków 0,12; niezgodność brzegu 0,06 przy tolerancji 3% i przewaga 0,03 przy 1%; różnica lustrzana 0,12.
 
 **Odpadło**: kawałki z rodziny, a z nimi reguła 8, osobne progi, lista `VERSION_FAMILIES`, arkusz par granicznych (punkt 3 fazy 1) i krok 1.9. Numery pozostałych reguł się nie zmieniają, bo odwołują się do nich skrypty.
 
-**Rysunki.** `safari-5`, `safari-8` i `bajka-9` są pomijane tylko na tej karcie (decyzja). Większy margines kwadratu mają rysunki z `WIDER_MARGIN` w `miary.mts`.
+**Rysunki.** Tylko na tej karcie jest pominiętych 12 rysunków z wadą: `safari-5`, `safari-8`, `bajka-9`, `parasole-7`, `auta-8`, `ryby-tropikalne-7`, `sport-1`, `sport-7`, `szkola-2`, `szkola-5`, `instrumenty-3`, `plaza-6` (`SKIPPED` w `miary.mts`). Rysunki z miękkim konturem zostają; ich ostrość na papierze sprawdza faza 4. Większy margines kwadratu mają rysunki z `WIDER_MARGIN` w `miary.mts`.
 
-**Propozycje z sesji 1b, czekają na decyzję użytkowniczki:**
+**Dziury.** Średni i trudny poziom mogą trafić na dziurę z listy części.
 
-- Pominąć na tej karcie dziewięć rysunków: `parasole-7`, `auta-8`, `ryby-tropikalne-7`, `sport-1`, `sport-7`, `szkola-2`, `szkola-5`, `instrumenty-3`, `plaza-6` (`wyciecia-2.png`, `propozycje.mts`). Żaden nie jest na liście części.
-- Zostawić rysunki z miękkim konturem. Najmniej ostre mają 65–69 przy 100 dla `koty-1`, a tak samo miękkie są części już przyjęte, na przykład `zwierzeta-farma-2-2` (64). Rozstrzyga papier w fazie 4. Granica 70 zabrałaby też pięć części z łatwego poziomu.
-- Średni i trudny poziom mogą trafić na dziurę z listy części. Zakaz niczego dziecku nie daje, a zabrałby najlepsze dziury.
-
-Przyjęte propozycje faza 2 dopisuje do listy pominiętych rysunków, zanim policzy tabelę. Faza 3 dopisuje „Brakujący element” do wiersza „Karty” w `context/domain/glossary.md`; teraz zmiana przesunęłaby całą tabelę, którą edytuje też inna sesja.
+Faza 3 dopisuje „Brakujący element” do wiersza „Karty” w `context/domain/glossary.md`; teraz zmiana przesunęłaby całą tabelę, którą edytuje też inna sesja.
 
 ## Sesje i modele
 
@@ -396,9 +392,9 @@ Nowy klucz `brakujacy` w ustawieniach jest opcjonalny, więc starsze profile wcz
 - [x] 1.5 Użytkowniczka ocenia ostrość obrazka i, jeśli jest za słaba, wybiera rozwiązanie z listy w `frame.md`
 - [x] 1.6 Użytkowniczka wybiera, co utrudnia wyższe poziomy, i ile ich jest
 - [x] 1.7 Użytkowniczka akceptuje listę części i decyduje o rysunkach z wadą wycięcia
-- [ ] 1.8 Użytkowniczka akceptuje brzmienie zasad w PRD
-- [ ] 1.9 Użytkowniczka wybiera progi dla kawałków z rodziny z arkusza par granicznych (jeśli wyższy poziom je ma)
-- [ ] 1.10 Rysunki potrzebne wybranym poziomom są obejrzane w powiększeniu, a użytkowniczka decyduje o podejrzanych
+- [x] 1.8 Użytkowniczka akceptuje brzmienie zasad w PRD
+- [x] 1.9 Użytkowniczka wybiera progi dla kawałków z rodziny z arkusza par granicznych (jeśli wyższy poziom je ma)
+- [x] 1.10 Rysunki potrzebne wybranym poziomom są obejrzane w powiększeniu, a użytkowniczka decyduje o podejrzanych
 
 ### Phase 2: Logika karty
 

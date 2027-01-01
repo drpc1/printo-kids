@@ -16,7 +16,6 @@ import {
   triples,
   type Cell,
 } from "./miary.mts";
-import { PROPOSED_SKIPS } from "./propozycje.mts";
 
 export interface Hole {
   pictureId: string;
@@ -88,14 +87,6 @@ const isPart = (h: Hole) => PARTS.some((p) => p.pictureId === h.pictureId && sam
 report("łatwy (3×3, lista części)", found[3].filter(isPart));
 report("średni (3×3)", found[3]);
 report("trudny (4×4)", found[4]);
-const kept = (h: Hole) => !PROPOSED_SKIPS.has(h.pictureId);
-console.log(`Po ${PROPOSED_SKIPS.size} proponowanych pominięciach (propozycje.mts):`);
-report(
-  "łatwy",
-  found[3].filter((h) => isPart(h) && kept(h)),
-);
-report("średni", found[3].filter(kept));
-report("trudny", found[4].filter(kept));
 const needed = new Set([...found[3], ...found[4]].map((h) => h.pictureId));
 console.log(`Średni i trudny razem: ${needed.size} rysunków`);
 console.log(

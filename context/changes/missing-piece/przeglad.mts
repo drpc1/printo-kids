@@ -74,7 +74,7 @@ async function proposalSheet() {
       const color = proposal === "pomijamy" ? "#b00020" : "#1a7a34";
       const label =
         `<svg width="${width}" height="${head}" font-family="Arial" font-size="21"><text y="22" font-weight="700">${i === 0 ? "" : `${i}. `}${pictureId}</text>` +
-        `<text x="${width}" y="22" text-anchor="end" font-weight="700" fill="${color}">${proposal}</text><text y="48" font-size="19">${what}, ostrość ${sharp100.get(pictureId)}</text></svg>`;
+        `<text x="${width}" y="22" text-anchor="end" font-weight="700" fill="${color}">${proposal}</text><text y="48" font-size="19">${what}, ostrość ${Math.round(((await sharpness(pictureId)) / base) * 100)}</text></svg>`;
       return [
         { input: Buffer.from(label), left, top },
         { input: await image().resize(side).png().toBuffer(), left, top: top + head },

@@ -58,7 +58,7 @@ Użytkowniczka wydrukowała kartki 1–3.
 
 ### Sesja 1b, 2027-01-01: pomiary i propozycje
 
-Nic z tej części nie jest jeszcze decyzją użytkowniczki.
+Stan przed decyzją użytkowniczki; decyzje są niżej.
 
 - Dziury po przyjętych pominięciach (`poziomy.mts`): łatwy 110 (110 rysunków, 50 rodzin), średni 1901 (328 rysunków, 69 rodzin), trudny 3862 (453 rysunki, 71 rodzin).
 - Po proponowanych pominięciach: łatwy 110, średni 1868 (322 rysunki), trudny 3792 (444 rysunki). Liczba rodzin się nie zmienia.
@@ -67,3 +67,11 @@ Nic z tej części nie jest jeszcze decyzją użytkowniczki.
 - Ostrość liczona względem `koty-1` (100): mediana 98, najmniej ostre nowe `zwierzeta-farma-5` 65. Poniżej 70 jest też pięć części z przyjętej listy.
 - Zasady zapisane w PRD (US-60, US-61, FR-073, FR-074, „Karta „Brakujący element””, Open Questions 35), `prd-index.md`, glosariuszu i roadmapie czekają na akceptację brzmienia.
 - Rozstrzygnięte w sesji, do potwierdzenia: opisy poziomów, domyślny łatwy poziom, średni i trudny mogą trafić na część z listy, podsumowanie w profilu to sam poziom.
+
+### Decyzje po sesji 1b, 2027-01-01
+
+Użytkowniczka zaakceptowała całość („Akceptuję całość”):
+
+- Zasady w PRD, `prd-index.md`, glosariuszu i roadmapie, razem z rzeczami rozstrzygniętymi w sesji 1b.
+- `wyciecia-2.png`: rysunki 1–9 pomijane na tej karcie, 10–18 zostają.
+- Krok 1.9 jest zamknięty jako bezprzedmiotowy: żaden poziom nie ma kawałków z rodziny.

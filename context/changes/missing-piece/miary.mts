@@ -26,8 +26,21 @@ export const EXCLUDED = new Set([
   "lampki",
 ]);
 
-/** Rysunki z wadą wycięcia, pomijane tylko na tej karcie (decyzja 2027-01-01, wyciecia.png). */
-export const SKIPPED = new Set(["safari-5", "safari-8", "bajka-9"]);
+/** Rysunki z wadą wycięcia, pomijane tylko na tej karcie (decyzje 2027-01-01, wyciecia.png i wyciecia-2.png). */
+export const SKIPPED = new Set([
+  "safari-5",
+  "safari-8",
+  "bajka-9",
+  "parasole-7",
+  "auta-8",
+  "ryby-tropikalne-7",
+  "sport-1",
+  "sport-7",
+  "szkola-2",
+  "szkola-5",
+  "instrumenty-3",
+  "plaza-6",
+]);
 
 export const FAMILIES = CARD_FAMILIES.filter((family) => !EXCLUDED.has(family.id)).map((family) => ({
   ...family,

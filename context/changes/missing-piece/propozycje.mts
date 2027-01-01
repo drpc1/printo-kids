@@ -1,5 +1,5 @@
-// Propozycje z przeglądu rysunków w sesji 1b (wyciecia-2.png). To nie są decyzje: rysunek przechodzi do SKIPPED w
-// miary.mts dopiero, gdy użytkowniczka go skreśli. Same dane.
+// Przegląd rysunków w sesji 1b (wyciecia-2.png). Użytkowniczka przyjęła wszystkie propozycje 2027-01-01; pominięte są w
+// SKIPPED w miary.mts. Same dane.
 export interface Suspect {
   pictureId: string;
   what: string;
@@ -33,5 +33,3 @@ export const PROPOSALS: readonly Suspect[] = [
   { pictureId: "meble-8", what: "miękki kontur", proposal: "zostaje", zoom: [0.1, 0, 0.45] },
   { pictureId: "plaza-2", what: "miękki kontur", proposal: "zostaje", zoom: [0, 0, 0.45] },
 ];
-
-export const PROPOSED_SKIPS = new Set(PROPOSALS.filter((s) => s.proposal === "pomijamy").map((s) => s.pictureId));
