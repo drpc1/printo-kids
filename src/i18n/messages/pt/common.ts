@@ -5,9 +5,7 @@ export const common = {
   "footer.howItWorks": "Como funciona",
   "footer.feedback": "Dê-nos a sua opinião",
   "footer.opensInNewTab": "(abre num novo separador)",
-  // The English form, until there is a Portuguese one (S-75, question 7 of the plan).
-  "footer.feedbackUrl":
-    "https://docs.google.com/forms/d/e/1FAIpQLSfifMp9IpuaUKvhFRsGE2_bLOi8MGqYvVZm7wf5YFKcKsITtg/viewform",
+  "footer.feedbackUrl": "https://forms.gle/bPvrEHK4WUu1D87r6",
   "nav.allCards": "Todas as fichas",
   "language.switchLabel": "Idioma",
   "language.switchName": "{code} {name}, mudar de idioma",

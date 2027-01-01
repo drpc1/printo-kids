@@ -10,6 +10,7 @@ const WORKSHEET_HOME = "src/components/GeneratorShell.astro";
 const SITE_FOOTER = "src/components/SiteFooter.astro";
 const MAZE_PAGE = "src/pages/maze.astro";
 const WORKSHEET_GENERATOR = "src/components/WorksheetGenerator.tsx";
+const SHAPED_MAZE_SHEET = "src/components/ShapedMazeSheet.tsx";
 const CHARACTER_CHOICE_CONTROL = "src/components/CharacterChoiceControl.tsx";
 const SYMMETRY_PAGE = "src/pages/symmetry.astro";
 const SYMMETRY_GENERATOR = "src/components/SymmetryGenerator.tsx";
@@ -85,6 +86,14 @@ void describe("print contract", () => {
     assert.ok(svgClass.includes("print:w-[210mm]"));
     assert.ok(svgClass.includes("print:h-[297mm]"));
     assert.ok(svgClass.includes("print:overflow-hidden"));
+  });
+
+  void test("a maze shape prints with the same classes as the squares and asks the printer to keep the shades", () => {
+    const source = readRepoFile(SHAPED_MAZE_SHEET);
+
+    assert.equal(svgClassName(source), svgClassName(readRepoFile(WORKSHEET_GENERATOR)));
+    assert.match(source, /printColorAdjust:\s*"exact"/);
+    assert.match(source, /WebkitPrintColorAdjust:\s*"exact"/);
   });
 
   void test("the printed SVG shrinks into the printable area when the browser adds printer margins", () => {

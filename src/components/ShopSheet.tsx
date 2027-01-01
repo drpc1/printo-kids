@@ -10,14 +10,14 @@ import { shopPlainInstruction } from "@/lib/sheet/card-instructions";
 import { layoutPlainInstruction } from "@/lib/sheet/plain-instruction";
 import { instructionBoxHeight } from "@/lib/sheet/speech";
 import { layoutShopSheet, shopPileArea, shopTagPath } from "@/lib/shop/layout";
-import { shopDrawingById } from "@/lib/shop/pictures";
+import { shopSheetPicture } from "@/lib/shop/pictures";
 import { SHOP_SHEET } from "@/lib/shop/sheet";
 import type { ShopCard } from "@/lib/shop/types";
 import { cn } from "@/lib/utils";
 
 /**
  * The A4 sheet of "Sklepik": the instruction, then one row per pair with the good and its price tag on the left, a pile
- * of money on the right and a dot on the inner side of each. Without colors a good is its black shadow.
+ * of money on the right and a dot on the inner side of each. Without colors a good is its gray copy.
  */
 export function ShopSheet({
   card,
@@ -63,11 +63,11 @@ export function ShopSheet({
       )}
       {layout.rows.map((row, index) => {
         const item = card.goods[index];
-        const picture = shopDrawingById(item.pictureId);
+        const picture = shopSheetPicture(item.pictureId, colors);
         const pile = card.pileOrder[index];
         return (
           <g key={index} data-row={index}>
-            {picture !== undefined ? <PictureInField picture={picture} field={row.picture} shadow={!colors} /> : null}
+            {picture !== undefined ? <PictureInField picture={picture} field={row.picture} shadow={false} /> : null}
             <path
               d={shopTagPath(row)}
               fill="var(--card)"

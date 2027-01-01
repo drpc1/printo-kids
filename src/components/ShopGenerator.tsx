@@ -23,7 +23,7 @@ import {
 } from "@/lib/sheet-state";
 import { shopEngine, shopSpec } from "@/lib/shop/engine";
 import { SHOP_LEVELS, shopLevelById, type ShopLevelId } from "@/lib/shop/levels";
-import { shopDrawingById } from "@/lib/shop/pictures";
+import { shopDrawingById, shopGrayImage } from "@/lib/shop/pictures";
 import type { ShopCard } from "@/lib/shop/types";
 
 /**
@@ -49,7 +49,7 @@ export default function ShopGenerator() {
       const raster = shopDrawingById(pictureId)?.raster;
       if (raster !== undefined) {
         new Image().src = raster.image;
-        new Image().src = raster.shadow;
+        new Image().src = shopGrayImage(raster);
       }
     }
   }, [shownCard]);

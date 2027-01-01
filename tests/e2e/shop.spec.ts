@@ -107,13 +107,16 @@ test("every level lays out its pairs inside the 10 mm margin, with one pile per 
 test("colors keep the card; the level and the currency lay out a new one", async ({ page }) => {
   await open(page);
   const sheet = await generate(page);
-  await expect(sheet.locator("[data-picture][data-shadow]")).toHaveCount(await sheet.locator("[data-picture]").count());
+  const goods = sheet.locator("[data-picture] image");
+  const gray = sheet.locator('[data-picture] image[href$="-szary.png"]');
+  await expect(gray).toHaveCount(await goods.count());
+  await expect(sheet.locator("[data-shadow]")).toHaveCount(0);
   await expect(sheet.locator("image[data-money-image]")).toHaveCount(0);
   const black = await task(sheet);
 
   await page.getByRole("switch", { name: "Kolory" }).click();
   await expect(sheet.locator("image[data-money-image]").first()).toBeAttached();
-  await expect(sheet.locator("[data-shadow]")).toHaveCount(0);
+  await expect(gray).toHaveCount(0);
   expect(await task(sheet)).toEqual(black);
 
   const before = await sheet.getAttribute("data-card-key");

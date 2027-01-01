@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { CharacterChoiceControl } from "@/components/CharacterChoiceControl";
 import { LevelChoiceRows } from "@/components/LevelChoiceRows";
+import { ShapedMazeSheet } from "@/components/ShapedMazeSheet";
 import { useCardSettings } from "@/hooks/useCardSettings";
 import { useChildProfileVisit, type ProfileBar } from "@/hooks/useChildProfileVisit";
 import { useFavoriteCharacter } from "@/hooks/useFavoriteCharacter";
@@ -17,6 +18,7 @@ import { mazeEngine, mazeSpec } from "@/lib/maze/engine";
 import type { Maze } from "@/lib/maze/generate";
 import { levelById, type Level, type LevelId } from "@/lib/maze/levels";
 import { isShapedMaze, type MazeCard } from "@/lib/maze/shaped";
+import { MAZE_SHEET } from "@/lib/maze/sheet";
 import {
   characterContentLeft,
   characterName,
@@ -37,12 +39,6 @@ import {
 } from "@/lib/sheet-state";
 import { collectWalls } from "@/lib/sheet/walls";
 import { cn } from "@/lib/utils";
-
-const PAGE_WIDTH = 210;
-const PAGE_HEIGHT = 297;
-const INSET = 10;
-const CHARACTER_MARK_SIZE = 30;
-const SHEET_LABEL_SIZE = 7;
 
 export default function WorksheetGenerator() {
   const language = useLanguage();
@@ -146,10 +142,11 @@ export default function WorksheetGenerator() {
         </>
       }
       sheet={
-        // Only the squares have a sheet so far, and nothing on the page sets another shape yet.
-        card !== null && !isShapedMaze(card) ? (
+        card === null ? null : isShapedMaze(card) ? (
+          <ShapedMazeSheet maze={card} characterId={character} ownImageHref={ownImageHref} />
+        ) : (
           <MazeSheet maze={card} characterId={character} level={sheetLevel} ownImageHref={ownImageHref} />
-        ) : null
+        )
       }
     />
   );
@@ -210,17 +207,17 @@ function MazeSheet({
   const language = useLanguage();
   const characterSrc = characterId === OWN_IMAGE_ID ? ownImageHref : characterSheetSrc(characterId);
   const sheet = layoutSheet({
-    pageWidth: PAGE_WIDTH,
-    pageHeight: PAGE_HEIGHT,
-    inset: INSET,
+    pageWidth: MAZE_SHEET.pageWidth,
+    pageHeight: MAZE_SHEET.pageHeight,
+    inset: MAZE_SHEET.inset,
     columns: maze.width,
     rows: maze.height,
     entranceColumn: maze.entrance.col,
     exitColumn: maze.exit.col,
-    markSize: CHARACTER_MARK_SIZE,
+    markSize: MAZE_SHEET.markSize,
     characterSelected: level.showCharacter && characterSrc !== null,
     levelShowsCharacter: level.showCharacter,
-    labelHeight: SHEET_LABEL_SIZE,
+    labelHeight: MAZE_SHEET.labelSize,
     startText: t(language, "sheet.label.start"),
     finishText: t(language, "sheet.label.finish"),
   });
@@ -257,7 +254,7 @@ function MazeSheet({
           y={start.y}
           fill="var(--foreground)"
           fontFamily="ui-sans-serif, system-ui, sans-serif"
-          fontSize={SHEET_LABEL_SIZE}
+          fontSize={MAZE_SHEET.labelSize}
           textAnchor={start.textAnchor}
           dominantBaseline="middle"
         >
@@ -269,7 +266,7 @@ function MazeSheet({
         y={sheet.meta.y}
         fill="var(--foreground)"
         fontFamily="ui-sans-serif, system-ui, sans-serif"
-        fontSize={SHEET_LABEL_SIZE}
+        fontSize={MAZE_SHEET.labelSize}
         textAnchor={sheet.meta.textAnchor}
         dominantBaseline="middle"
       >
