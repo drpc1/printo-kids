@@ -1,7 +1,7 @@
 ---
 change_id: missing-piece
 title: Karta „Brakujący element” (S-81)
-status: implementing
+status: impl_reviewed
 created: 2026-12-31
 updated: 2027-01-01
 issue: 818
@@ -75,3 +75,13 @@ Użytkowniczka zaakceptowała całość („Akceptuję całość”):
 - Zasady w PRD, `prd-index.md`, glosariuszu i roadmapie, razem z rzeczami rozstrzygniętymi w sesji 1b.
 - `wyciecia-2.png`: rysunki 1–9 pomijane na tej karcie, 10–18 zostają.
 - Krok 1.9 jest zamknięty jako bezprzedmiotowy: żaden poziom nie ma kawałków z rodziny.
+
+### Sesja 6 (faza 2), 2027-01-01: pomiary
+
+- Miary w `src/lib/missing-piece/measure.ts` dają to samo co `miary.mts`: 0 rozbieżności na 143 520 parach z 460 rysunków. Dziury: 110 / 1868 / 3792, jak w fazie 1.
+- Tabela ma 86 KB, po kompresji 22 KB.
+- Rodzina `zwierzeta-swiata` (9 rysunków, doszła do katalogu po przeglądzie) nie jest na karcie: lista rodzin jest jawna. Wejdzie, gdy ktoś obejrzy jej wycięcia.
+- Podgląd: `podglad.mts` (`karty`, `progi 1.25 1.5 2 2.5`); pliki nie są w repozytorium.
+- Na 12 kartach z generatora (36 zagadek, każda w kolorze i w szarości) sesja nie znalazła zagadki z dwiema odpowiedziami. Przy samym progu brzegu znalazła błędne kawałki, które wyglądają na pasujące, m.in. `wianki-2` i `ryby-tropikalne-3` (trudny), `wianki-6` (średni), `wieze-8` (łatwy).
+- Koszt podniesienia obu progów brzegu (0,06 i 0,03), w dziurach łatwy / średni / trudny: ×1,5: 107 / 1823 / 3716; ×2: 100 / 1726 / 3584; ×2,5: 92 / 1567 / 3379. Karta ma dziś parę poniżej 1,5 progu w 30% / 26% / 40% przypadków, a poniżej 2 progów w 58% / 58% / 74%; większość takich par i tak widocznie nie pasuje.
+- Przy ×1,5 zostają wątpliwe `lokomotywy-5` (średni) i `kosciol-2` (trudny), przy ×2 `ser-2`, `pizza-2` i `pojazdy-specjalne-8` (trudny).
