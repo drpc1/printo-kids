@@ -392,9 +392,9 @@ Nowy klucz `brakujacy` w ustawieniach jest opcjonalny, więc starsze profile wcz
 - [x] 1.5 Użytkowniczka ocenia ostrość obrazka i, jeśli jest za słaba, wybiera rozwiązanie z listy w `frame.md`
 - [x] 1.6 Użytkowniczka wybiera, co utrudnia wyższe poziomy, i ile ich jest
 - [x] 1.7 Użytkowniczka akceptuje listę części i decyduje o rysunkach z wadą wycięcia
-- [x] 1.8 Użytkowniczka akceptuje brzmienie zasad w PRD
-- [x] 1.9 Użytkowniczka wybiera progi dla kawałków z rodziny z arkusza par granicznych (jeśli wyższy poziom je ma)
-- [x] 1.10 Rysunki potrzebne wybranym poziomom są obejrzane w powiększeniu, a użytkowniczka decyduje o podejrzanych
+- [x] 1.8 Użytkowniczka akceptuje brzmienie zasad w PRD — 11655a51
+- [x] 1.9 Użytkowniczka wybiera progi dla kawałków z rodziny z arkusza par granicznych (jeśli wyższy poziom je ma) — 11655a51
+- [x] 1.10 Rysunki potrzebne wybranym poziomom są obejrzane w powiększeniu, a użytkowniczka decyduje o podejrzanych — 11655a51
 
 ### Phase 2: Logika karty
 
