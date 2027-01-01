@@ -2,7 +2,7 @@
 
 ## Overview
 
-Karta „Sklepik” dostaje widok gry. Dziecko łączy dwoma stuknięciami towar z ceną z kupką pieniędzy, która jest dokładnie tyle warta, i sprawdza ✓ (proponowane numery: S-84, US-60, FR-073).
+Karta „Sklepik” dostaje widok gry. Dziecko łączy dwoma stuknięciami towar z ceną z kupką pieniędzy, która jest dokładnie tyle warta, i sprawdza ✓ (proponowane numery: S-84, US-62, FR-075).
 
 Użytkowniczka obejrzała makietę 2026-12-31 i wybrała metkę pod towarem, towary zawsze w kolorze, wszystkie cztery poziomy, bordowe złe kreski i dwie fazy. 2027-01-01 doprecyzowała: „telefon w pionie metka pod towarem, telefon w poziomie metka powinna być obok”.
 
@@ -15,7 +15,7 @@ Użytkowniczka obejrzała makietę 2026-12-31 i wybrała metkę pod towarem, tow
 
 ## Desired End State
 
-Na `/shop` przycisk „Rozwiąż na ekranie” działa na każdym poziomie i w każdej walucie. Gra spełnia US-60 z [zapisy.md](zapisy.md) punkt po punkcie i wygląda jak wybrany wariant makiety. Druk, pasek i profil działają jak przed zmianą, a gra niczego nie zapisuje.
+Na `/shop` przycisk „Rozwiąż na ekranie” działa na każdym poziomie i w każdej walucie. Gra spełnia US-62 z [zapisy.md](zapisy.md) punkt po punkcie i wygląda jak wybrany wariant makiety. Druk, pasek i profil działają jak przed zmianą, a gra niczego nie zapisuje.
 
 Sprawdzają to testy jednostkowe, e2e na czterech projektach Chromium i próba na telefonie z dzieckiem.
 
@@ -44,7 +44,7 @@ Sprawdzają to testy jednostkowe, e2e na czterech projektach Chromium i próba n
 | ------------------ | ----------------------------------------------------- | ----------- | --------------------------------------------------------------------------------------------------------- |
 | 1. Gra             | `claude-sonnet-5-6`                                   | średnie     | Zasady kreski i widok gry mają gotowe wzory, wymiary są w tym planie, a pomyłki łapią testy i e2e.        |
 | 2. Próba i mutacje | `claude-sonnet-5-6`                                   | średnie     | Konfiguracja Stryker jest kopią istniejącej, a wynik próby ocenia użytkowniczka.                          |
-| Przegląd faz 1 i 2 | `claude-opus-5-6`, `/10x-impl-review` przed każdym PR | średnie     | Świeże spojrzenie mocniejszego modelu na zgodność z US-60 i na testy, które przechodzą mimo zepsutej gry. |
+| Przegląd faz 1 i 2 | `claude-opus-5-6`, `/10x-impl-review` przed każdym PR | średnie     | Świeże spojrzenie mocniejszego modelu na zgodność z US-62 i na testy, które przechodzą mimo zepsutej gry. |
 
 ## Critical Implementation Details
 

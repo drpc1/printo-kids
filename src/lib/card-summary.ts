@@ -12,6 +12,7 @@ import { dictationLevelById } from "./dictation/levels.ts";
 import { levelLabel, type LevelName } from "./level-text.ts";
 import { mathCrosswordLevelById } from "./math-crossword/levels.ts";
 import { levelById } from "./maze/levels.ts";
+import { DEFAULT_MAZE_SHAPE_ID, effectiveMazeShape, mazeShapesOf } from "./maze/shapes.ts";
 import { defaultMoneyCurrency, moneyCurrencyById, type MoneyCurrencyId } from "./money/currencies.ts";
 import { moneyLevelById } from "./money/levels.ts";
 import { nonogramSizeById } from "./nonogram/sizes.ts";
@@ -72,8 +73,16 @@ function summaryParts(language: LanguageId, cardId: string, profile: ChildProfil
   const cards: CardSettingsMap = profile.cards ?? {};
   switch (cardId as CardSettingsId) {
     case "labirynt": {
-      const level = levelById(cardSettingsOf(language, cards, "labirynt").level);
-      return { badge: badgeOf(language, level), level: levelLabel(language, level.name), extras: [] };
+      const settings = cardSettingsOf(language, cards, "labirynt");
+      const level = levelById(settings.level);
+      // The shape the card is really drawn in; the squares, the default, are not named.
+      const shapeId = effectiveMazeShape(settings.level, settings.shape);
+      const shape = mazeShapesOf(settings.level).find((offered) => offered.id === shapeId);
+      return {
+        badge: badgeOf(language, level),
+        level: levelLabel(language, level.name),
+        extras: shape === undefined || shape.id === DEFAULT_MAZE_SHAPE_ID ? [] : [t(language, shape.labelKey)],
+      };
     }
     case "symetria": {
       const settings = cards.symetria;

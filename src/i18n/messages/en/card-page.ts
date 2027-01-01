@@ -27,6 +27,8 @@ export const cardPage = {
   "bar.choiceLabel": "{label}:",
   "bar.level": "Level",
   "bar.chooseLevel": "Choose a level",
+  "bar.shape": "Shape",
+  "bar.chooseShape": "Choose a shape",
   "bar.nonogramLevel": "‘Nonogram’ card level",
   "bar.copyDrawingLevel": "‘Copy the picture’ card level",
   "bar.category": "Category",

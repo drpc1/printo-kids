@@ -2,7 +2,7 @@ import { MONEY_SHEET } from "../money/sheet.ts";
 import type { ShopLevel, ShopLevelId } from "./levels.ts";
 
 /**
- * The board of the "Sklepik" game view (PRD US-60), in board units (about 1 px on a phone 360 px wide): the good with
+ * The board of the "Sklepik" game view (PRD US-62), in board units (about 1 px on a phone 360 px wide): the good with
  * its price tag on the left, the pile of money on the right, a dot on the inner side of each. Values from the mockup
  * (context/changes/shop-on-screen/makieta.tsx). On an upright screen the tag stands under the good, which leaves room for
  * the lines; on a wide one (`play-wide`) there is width to spare, so it stands beside the good, as on paper.

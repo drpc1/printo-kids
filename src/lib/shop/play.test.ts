@@ -1,4 +1,4 @@
-// Provenance: shop-on-screen (S-84, phase 1). The rules of the on-screen "Sklepik" game (US-60): the line rules are
+// Provenance: shop-on-screen (S-84, phase 1). The rules of the on-screen "Sklepik" game (US-62): the line rules are
 // shared with "Cienie" (src/lib/connect-play); here the card's answer, on cards from the generator.
 import assert from "node:assert/strict";
 import { describe, test } from "node:test";

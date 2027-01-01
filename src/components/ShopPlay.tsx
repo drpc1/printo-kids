@@ -25,7 +25,7 @@ import { SHOP_SHEET } from "@/lib/shop/sheet";
 import { cn } from "@/lib/utils";
 
 /**
- * The game view of a "Sklepik" card (PRD US-60, Business Logic "Karty na ekranie"): the goods and the piles of money on
+ * The game view of a "Sklepik" card (PRD US-62, Business Logic "Karty na ekranie"): the goods and the piles of money on
  * the whole screen, the child taps a good and then the pile worth its price (or the other way round) and a line joins
  * their dots, the eraser takes a line off, ✓ checks. No bar, profile corner, footer or text to read besides the prices;
  * it never prints and saves nothing. The rules live in `src/lib/shop/play.ts`; this view keeps the state. The way out

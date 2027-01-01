@@ -1,4 +1,4 @@
-// Provenance: shop-on-screen (S-84, phase 1; PRD US-60, FR-073)
+// Provenance: shop-on-screen (S-84, phase 1; PRD US-62, FR-075)
 // The "Sklepik" game view: "Rozwiąż na ekranie" opens the shown card on the whole screen with the same goods, prices and
 // piles, the child joins a good and the pile worth its price with two taps, ✓ checks, wrong lines turn burgundy without
 // the right pair, and a right check is praised. The goods are always in color, the money follows "Kolory", and the game

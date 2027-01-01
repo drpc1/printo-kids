@@ -1,4 +1,4 @@
-// Provenance: shop-on-screen (S-84, phase 1; PRD US-60, Business Logic "Karty na ekranie")
+// Provenance: shop-on-screen (S-84, phase 1; PRD US-62, Business Logic "Karty na ekranie")
 // The game view of "Sklepik" fits every screen without scrolling at every level: the tap fields (each half row: a good
 // or a pile with its dot), ✓, the eraser and the back arrow stay inside the window and apart, a tap field is at least
 // 56 px, and every price stays inside its tag. On an upright screen the tag
@@ -15,7 +15,7 @@ interface Box {
   height: number;
 }
 
-/** PRD US-60: a tap field of at least 56 px. */
+/** PRD US-62: a tap field of at least 56 px. */
 const MIN_TAP = 56;
 const LEVELS = ["Poziom 1", "Poziom 2", "Poziom 3", "Poziom 4"] as const;
 

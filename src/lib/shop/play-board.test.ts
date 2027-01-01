@@ -1,4 +1,4 @@
-// Provenance: shop-on-screen (S-84, phase 1). The sizes of the on-screen "Sklepik" board (US-60): every pile fits its
+// Provenance: shop-on-screen (S-84, phase 1). The sizes of the on-screen "Sklepik" board (US-62): every pile fits its
 // frame and the parts of a row do not cover each other, upright and wide, without a browser.
 import assert from "node:assert/strict";
 import { describe, test } from "node:test";

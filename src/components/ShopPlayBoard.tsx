@@ -115,7 +115,7 @@ function BoardGoods({
 }
 
 /**
- * The board of the game view (PRD US-60): the card's goods and piles, a dot on the inner side of each, the lines the
+ * The board of the game view (PRD US-62): the card's goods and piles, a dot on the inner side of each, the lines the
  * child drew between dots, and a tap field on every half row. Each half row is a button for assistive technology and
  * carries data attributes for the end-to-end tests (`data-answer` is the row of the good's pile, which the view never
  * shows). The board is one SVG that scales to the space the game view gives it.

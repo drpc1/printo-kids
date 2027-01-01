@@ -86,11 +86,11 @@ test("Odpowiedź and Kolory keep the same pictures in the same places", async ({
   await expect(sheet.locator("[data-choice]")).toHaveCount(0);
   expect(await places(sheet)).toEqual(before);
 
-  // Colors off: every picture is the black shadow of its drawing; on: the drawing itself.
-  const shadows = sheet.locator("[data-picture] [data-shadow]");
-  await expect(shadows).toHaveCount(before.length);
+  // Colors off: every picture is the gray copy of its drawing; on: the drawing itself.
+  const gray = sheet.locator('[data-picture] image[href$="-szary.png"]');
+  await expect(gray).toHaveCount(before.length);
   await page.getByRole("switch", { name: "Kolory" }).click();
-  await expect(shadows).toHaveCount(0);
+  await expect(gray).toHaveCount(0);
   expect(await places(sheet)).toEqual(before);
 });
 

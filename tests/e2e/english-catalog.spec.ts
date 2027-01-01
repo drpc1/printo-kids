@@ -165,7 +165,7 @@ test("How it works is in English, with the card rows in catalog order", async ({
   await expect(groupFor(page, "Cards").getByRole("heading", { level: 3 })).toHaveText(ENGLISH_TITLES);
   const maze = rowFor(page, "Maze");
   await maze.locator("summary").click();
-  await expect(maze.locator("p").first()).toContainText("from the start at the top to the finish at the bottom");
+  await expect(maze.locator("p").first()).toContainText("from the start to the finish");
   await expect(maze.getByRole("link", { name: "Open Maze", exact: true })).toHaveAttribute("href", "/en/maze");
 
   const screen = rowFor(page, "Cards on screen");

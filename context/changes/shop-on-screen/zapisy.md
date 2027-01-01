@@ -1,10 +1,10 @@
 # Propozycje zapisów w PRD, roadmapie i glosariuszu
 
-Faza 1 wpisuje je do dokumentów. Numery sprawdzone 2027-01-01 na `main` (94c4d765) i w otwartych PR 836 i 837: wolne są US-60, FR-073, S-84, MS-11. Sprawdź je jeszcze raz przed wpisaniem.
+Faza 1 wpisała je do dokumentów. Numery sprawdzone ponownie 2027-01-02 na `main` (0400ffd3) przy scaleniu: US-60, US-61, FR-073 i FR-074 zajął „Brakujący element”, więc gra ma US-62, FR-075, S-84 i MS-11.
 
 ## PRD
 
-### US-60: Rodzic daje dziecku kartę „Sklepik” do rozwiązania na ekranie
+### US-62: Rodzic daje dziecku kartę „Sklepik” do rozwiązania na ekranie
 
 - **Given** rodzic wygenerował kartę „Sklepik”
 - **When** stuknie „Rozwiąż na ekranie” i poda urządzenie dziecku
@@ -20,15 +20,15 @@ Faza 1 wpisuje je do dokumentów. Numery sprawdzone 2027-01-01 na `main` (94c4d7
 - „Nowa karta” po pochwale ma ten sam poziom, walutę i kolory.
 - Wiersz karty na stronie „Jak to działa” wspomina o ekranie.
 
-### FR-073 (sekcja „Karty na ekranie”)
+### FR-075 (sekcja „Karty na ekranie”)
 
-- FR-073: Rodzic może dać dziecku kartę „Sklepik” do rozwiązania na ekranie: dziecko łączy dwoma stuknięciami towar z ceną z kupką pieniędzy, która jest dokładnie tyle warta, sprawdza ✓, a po dobrym rozwiązaniu chwali je postać. Priority: must-have
+- FR-075: Rodzic może dać dziecku kartę „Sklepik” do rozwiązania na ekranie: dziecko łączy dwoma stuknięciami towar z ceną z kupką pieniędzy, która jest dokładnie tyle warta, sprawdza ✓, a po dobrym rozwiązaniu chwali je postać. Priority: must-have
   > Socrates: Counter-argument considered: po złym sprawdzeniu dziecko może zamienić dwie bordowe kreski bez liczenia. Resolution: kept; tak samo działają „Cienie” i „Zegar”, a próba z dzieckiem sprawdzi, czy liczy.
 
 ### Business Logic „Karty na ekranie”
 
-- Akapit „Kierunek”: „W M-9 dochodzą Zegar w trybie Odczytaj (US-53), „Policz” (US-56) i „Sklepik” (US-60)”.
-- „Pozostałe karty na ekranie (US-44–US-53, US-56, US-60)”.
+- Akapit „Kierunek”: „W M-9 dochodzą Zegar w trybie Odczytaj (US-53), „Policz” (US-56) i „Sklepik” (US-62)”.
+- „Pozostałe karty na ekranie (US-44–US-53, US-56, US-62)”.
 - Tabela odpowiedzi: `| Sklepik | kreska z kropki towaru do kropki kupki, jak w „Cieniach” | każdy towar ma kreskę | nie dotyczy (bez palety) |`
 - Zdanie o złej kresce: „a w „Cieniach”, „Zegarze” (Połącz) i „Sklepiku” bordową złą kreską”.
 - Tabela głośnika: `| Sklepik | z kartki: „Ile zapłacisz? Połącz cenę z potrzebnymi pieniędzmi.” |`
@@ -36,14 +36,14 @@ Faza 1 wpisuje je do dokumentów. Numery sprawdzone 2027-01-01 na `main` (94c4d7
 
 ### Inne miejsca
 
-- `## Non-Goals`, wpis o „Sklepiku”: „do druku (US-57–US-58, FR-070–FR-071; S-82) i na ekranie (US-60, FR-073; S-84)”, a z listy wyłączeń znika „wersji na ekranie”.
-- `## Non-Goals`, wpis o M-8, i „Po MVP”, „Kolejne karty na ekranie”: do kart ekranowych M-9 dochodzi „Sklepik” (US-60).
-- Open Questions 34, dopisane zdanie: „Na ekranie (US-60): czy na telefonie da się odczytać monety Poziomów 3–4 (ok. 22–25 px) i czy dziecko liczy, a nie zamienia bordowe kreski.”
-- `prd-index.md`: „Sklepik” i US-60 w wierszu „Karty na ekranie”.
+- `## Non-Goals`, wpis o „Sklepiku”: „do druku (US-57–US-58, FR-070–FR-071; S-82) i na ekranie (US-62, FR-075; S-84)”, a z listy wyłączeń znika „wersji na ekranie”.
+- `## Non-Goals`, wpis o M-8, i „Po MVP”, „Kolejne karty na ekranie”: do kart ekranowych M-9 dochodzi „Sklepik” (US-62).
+- Open Questions 34, dopisane zdanie: „Na ekranie (US-62): czy na telefonie da się odczytać monety Poziomów 3–4 (ok. 22–25 px) i czy dziecko liczy, a nie zamienia bordowe kreski.”
+- `prd-index.md`: „Sklepik” i US-62 w wierszu „Karty na ekranie”.
 
 ## Roadmapa
 
-- `MS-11: Karta „Sklepik” na ekranie (decyzja użytkowniczki 2026-12-31; US-60, FR-073; bez issue).`
+- `MS-11: Karta „Sklepik” na ekranie (decyzja użytkowniczki 2026-12-31; US-62, FR-075; bez issue).`
 - „Intent”: „„Policz” i „Sklepik” do druku i na ekranie oraz „Brakujący element” i „Znajdź różnice” do druku”, a liczba kart rośnie z pięciu na sześć.
 - Strumień F: ``| F | Karta „Sklepik” | `S-82` → `S-84` | Wersja na ekranie nie czeka na wydruk próbny S-82. |``; znika „Tylko do druku”.
 - Wiersz w „At a glance” i w tabeli zgłoszeń: `S-84`, `shop-on-screen`, zależność od S-82, stan `in-progress`.
@@ -52,7 +52,7 @@ Faza 1 wpisuje je do dokumentów. Numery sprawdzone 2027-01-01 na `main` (94c4d7
 
 - **Outcome:** Dziecko widzi na ekranie kartę „Sklepik” z paska rodzica, łączy dwoma stuknięciami każdy towar z kupką, która jest tyle warta, i sprawdza ✓; złe kreski są bordowe bez dobrej pary, po dobrym sprawdzeniu chwali postać, potem nowa karta z tymi samymi ustawieniami; głośnik czyta zdanie polecenia, gra niczego nie zapisuje; karta ma tag „Interaktywna”.
 - **Change ID:** shop-on-screen
-- **PRD refs:** MS-11, US-60, FR-073, Business Logic „Karty na ekranie” i „Karta „Sklepik””
+- **PRD refs:** MS-11, US-62, FR-075, Business Logic „Karty na ekranie” i „Karta „Sklepik””
 - **Prerequisites:** S-82 (karta i strona są na `main`)
 - **Parallel with:** S-73, S-74, S-75, S-76, S-77, S-58, S-78, S-81, S-83
 - **Blockers:** —

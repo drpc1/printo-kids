@@ -23,7 +23,7 @@ void describe("shop goods", () => {
     }
   });
 
-  void test("every picture has its gray copy for a card without colors (scripts/shop-gray.mjs)", () => {
+  void test("every picture has its gray copy for a card without colors (scripts/drawings-gray.mjs)", () => {
     for (const id of GOODS.flatMap((good) => good.pictureIds)) {
       const gray = shopSheetPicture(id, false)?.raster?.image;
       assert.ok(gray?.endsWith("-szary.png"), id);

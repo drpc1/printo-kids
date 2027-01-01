@@ -21,6 +21,7 @@ export const levels = {
   "levels.labirynt.lat6": "schmale Gänge, langer verschlungener Weg",
   "levels.labirynt.lat7": "sehr schmale Gänge, sehr langer Weg",
   "levels.labirynt.nastolatek": "schmalste Gänge, Start und Ziel in den Ecken",
+  "levels.labirynt.nastolatekShaped": "schmalste Gänge, längster Weg",
   "mazeShape.kwadraty.label": "Quadrate",
   "mazeShape.kwadraty.description": "rechteckiges Labyrinth aus Quadraten",
   "mazeShape.plaster.label": "Bienenwabe",

@@ -54,7 +54,7 @@ Przegląd przed każdym PR: `/10x-impl-review` na `claude-opus-5-6`, rozumowanie
 ## Open Risks & Assumptions
 
 - Czytelność monet oceniono na zrzutach, nie na prawdziwym telefonie. Rozstrzyga faza 2.
-- Numery US-60, FR-073, S-84 i MS-11 są propozycją i mogą się przesunąć, jeśli wcześniej zajmie je inna zmiana.
+- Numery US-62, FR-075, S-84 i MS-11 są sprawdzone na `main` 2027-01-02.
 - Nie ma zgłoszenia na GitHubie; `issue` w `change.md` jest puste.
 
 ## Success Criteria (Summary)

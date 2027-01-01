@@ -2,7 +2,7 @@ import { createConnectPlay, type ConnectDot, type ConnectPlayState } from "../co
 import { answerOf, type ShopCard } from "./card.ts";
 
 /**
- * The rules of a "Sklepik" card solved on screen (PRD US-60, Business Logic "Karty na ekranie"). The line rules are the
+ * The rules of a "Sklepik" card solved on screen (PRD US-62, Business Logic "Karty na ekranie"). The line rules are the
  * shared `connect-play` ones with the goods on the left and the piles of money on the right, as on paper; this file
  * names them for the card and feeds them the card's answer. Nothing here is saved anywhere.
  */

@@ -32,6 +32,8 @@ export const cardPage = {
   "bar.choiceLabel": "{label}:",
   "bar.level": "Poziom",
   "bar.chooseLevel": "Wybierz poziom",
+  "bar.shape": "Kształt",
+  "bar.chooseShape": "Wybierz kształt",
   "bar.nonogramLevel": "Poziom karty „Nonogram”",
   "bar.copyDrawingLevel": "Poziom karty „Skopiuj obrazek”",
   "bar.category": "Kategoria",

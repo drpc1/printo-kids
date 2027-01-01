@@ -33,10 +33,10 @@ milestone_status: open
   - MS-05: Zegar w trybie Odczytaj na ekranie z klawiaturą cyfr (GitHub 697).
   - MS-06: Nowa karta do druku „Policz” (prośba użytkowniczki 2026-12-21; US-54, US-55; bez issue).
   - MS-07: Karta „Policz” na ekranie (decyzja użytkowniczki 2026-12-28; GitHub 791).
-  - MS-08: Nowa karta do druku „Brakujący element” (decyzja użytkowniczki 2026-12-29 po szkicu; GitHub 818; US i FR powstają w zmianie).
+  - MS-08: Nowa karta do druku „Brakujący element” (decyzja użytkowniczki 2026-12-29 po szkicu; GitHub 818; US-60, US-61, FR-073, FR-074).
   - MS-09: Nowa karta do druku „Sklepik” (decyzja użytkowniczki 2026-12-29: umiejętność „Czas i pieniądze” ma najmniej kart; ceny wchodzą do zakresu, grosze i reszta nie; GitHub 819; US-57, US-58, FR-070, FR-071).
   - MS-10: Nowa karta do druku „Znajdź różnice” (decyzja użytkowniczki 2026-12-29; GitHub 820; US i FR powstają w zmianie).
-  - MS-11: Karta „Sklepik” na ekranie (decyzja użytkowniczki 2026-12-31; US-60, FR-073; bez issue).
+  - MS-11: Karta „Sklepik” na ekranie (decyzja użytkowniczki 2026-12-31; US-62, FR-075; bez issue).
 
 ## Vision recap
 
@@ -63,7 +63,7 @@ Rodzic przedszkolaka wyczerpał darmowe karty o właściwej skali trudności, a 
 | S-78 | clock-read-on-screen         | Dziecko wpisuje godzinę klawiaturą cyfr przy tarczy zegara (tryb Odczytaj) na ekranie i sprawdza ✓                                                           | —             | MS-05               | done        |
 | S-79 | count-card                   | Rodzic generuje i drukuje kartę „Policz” (jedna strona A4, jedna sprawdzalna odpowiedź) z poziomami, wyborem „Odpowiedź”, profilem i postacią przy poleceniu | —             | MS-06, US-54, US-55 | in-progress |
 | S-80 | count-on-screen              | Dziecko liczy obrazki karty „Policz” na ekranie, podaje, ile ich jest, i sprawdza ✓                                                                          | S-79          | MS-07, US-56        | done        |
-| S-81 | missing-piece                | Rodzic generuje i drukuje kartę „Brakujący element”: dziecko wskazuje, który z czterech kawałków pasuje do dziury w obrazku                                  | —             | MS-08               | proposed    |
+| S-81 | missing-piece                | Rodzic generuje i drukuje kartę „Brakujący element”: dziecko wskazuje, który z czterech kawałków pasuje do dziury w obrazku                                  | —             | MS-08               | in-progress |
 | S-82 | shop-card                    | Rodzic generuje i drukuje kartę „Sklepik”: dziecko łączy rzecz z ceną z kupką pieniędzy, która jest tyle warta                                               | —             | MS-09               | in-progress |
 | S-83 | find-differences             | Rodzic generuje i drukuje kartę „Znajdź różnice”: dziecko zakreśla miejsca, którymi różnią się dwa obrazki                                                   | —             | MS-10               | blocked     |
 | S-84 | shop-on-screen               | Dziecko łączy na ekranie cenę towaru z kupką pieniędzy, która jest tyle warta                                                                                | S-82          | MS-11               | in-progress |
@@ -243,15 +243,15 @@ Foundations below assume these are present and do NOT re-scaffold them.
 
 - **Outcome:** Rodzic otwiera z katalogu kartę „Brakujący element”, wybiera poziom, generuje i drukuje ją jako jedną stronę A4: w obrazku brakuje kwadratowego kawałka, a dziecko zakreśla pasujący spośród czterech; pasuje dokładnie jeden. Profil pamięta pasek, postać stoi przy poleceniu, karta ma miniaturę i opis w „Jak to działa”.
 - **Change ID:** missing-piece
-- **PRD refs:** MS-08; US, FR i Business Logic powstają w zmianie
+- **PRD refs:** MS-08; US-60, US-61, FR-073, FR-074, Business Logic „Karta „Brakujący element””, Open Questions 35
 - **Prerequisites:** —
 - **Parallel with:** S-73, S-74, S-75, S-76, S-77, S-58
 - **Blockers:** —
 - **Unknowns:**
-  - Czy karta drukuje się zawsze w kolorze, jak „Cienie”? Bez koloru część błędnych kawałków różni się za słabo. — Owner: user. Block: no.
-  - Co wyznacza poziom (propozycja: liczba kawałków obrazka i podobieństwo błędnych odpowiedzi, np. ten sam fragment innej lokomotywy). — Owner: user. Block: no.
-- **Risk:** Pusty albo mało charakterystyczny kawałek dałby więcej niż jedną dobrą odpowiedź, więc generator musi porównywać kawałki i odrzucać zbyt podobne. Rysunki rastrowe mają 400 × 400 px i na obrazku ok. 9 cm mogą być nieostre; rozstrzygnie wydruk 1:1.
-- **Status:** proposed
+  - ~~Czy karta drukuje się zawsze w kolorze, jak „Cienie”?~~ — Tak, a jedna dobra odpowiedź zostaje także w szarości (2026-12-31).
+  - ~~Co wyznacza poziom?~~ — Dziura i siatka: łatwy to część, którą dziecko umie nazwać (3×3), średni dowolne miejsce (3×3), trudny dowolne miejsce (4×4). Błędne kawałki zawsze z tego samego obrazka (2027-01-01).
+- **Risk:** Pusty albo mało charakterystyczny kawałek dałby więcej niż jedną dobrą odpowiedź, więc generator musi porównywać kawałki i odrzucać zbyt podobne. Rysunki rastrowe mają 400 × 400 px; na makiecie z obrazkiem 7 cm kot był lekko rozmyty, ale do przyjęcia. Najmniej ostre rysunki sprawdzi wydruk próbny.
+- **Status:** in-progress
 
 ### S-82: Karta „Sklepik”
 
@@ -284,7 +284,7 @@ Foundations below assume these are present and do NOT re-scaffold them.
 
 - **Outcome:** Dziecko widzi na ekranie kartę „Sklepik” z paska rodzica, łączy dwoma stuknięciami każdy towar z kupką, która jest tyle warta, i sprawdza ✓; złe kreski są bordowe bez dobrej pary, po dobrym sprawdzeniu chwali postać, potem nowa karta z tymi samymi ustawieniami; głośnik czyta zdanie polecenia, gra niczego nie zapisuje; karta ma tag „Interaktywna”.
 - **Change ID:** shop-on-screen
-- **PRD refs:** MS-11, US-60, FR-073, Business Logic „Karty na ekranie” i „Karta „Sklepik””
+- **PRD refs:** MS-11, US-62, FR-075, Business Logic „Karty na ekranie” i „Karta „Sklepik””
 - **Prerequisites:** S-82 (karta i strona są na `main`)
 - **Parallel with:** S-73, S-74, S-75, S-76, S-77, S-58, S-78, S-81, S-83
 - **Blockers:** —
