@@ -2,11 +2,11 @@
 
 Plik buduje `node --experimental-strip-types scripts/translation-review.mjs --language=es`. Nie poprawiaj go ręcznie: poprawki wchodzą do `src/i18n/messages/es/*.ts`, a arkusz buduje się od nowa.
 
-Tekstów: **421** (słownik aplikacji 377, słownik stron 44). Czyta głośnik: 15. Drukuje się na kartce: 36.
+Tekstów: **452** (słownik aplikacji 406, słownik stron 46). Czyta głośnik: 17. Drukuje się na kartce: 37.
 
 Strony otwieraj lokalnie albo na stagingu; na produkcji hiszpański jeszcze nie działa. Nawiasy `{…}` to miejsca na imię, liczbę albo nazwę. Formy „one” / „other” to liczba pojedyncza i mnoga.
 
-## Zdania, które czyta głośnik (15)
+## Zdania, które czyta głośnik (17)
 
 <!-- prettier-ignore-start -->
 
@@ -19,6 +19,8 @@ Strony otwieraj lokalnie albo na stagingu; na produkcji hiszpański jeszcze nie 
 | `speech.liczby.byTwo.instruction` | Licz co dwa: dwa, cztery, sześć i dalej, od startu do mety. | Count in twos: two, four, six and so on, from start to finish. | Cuenta de dos en dos: dos, cuatro, seis, y así desde el inicio hasta la meta. | głośnik | `/es/number-maze` → „Resolver en pantalla” |
 | `speech.liczby.byFive.instruction` | Licz co pięć: pięć, dziesięć, piętnaście i dalej, od startu do mety. | Count in fives: five, ten, fifteen and so on, from start to finish. | Cuenta de cinco en cinco: cinco, diez, quince, y así desde el inicio hasta la meta. | głośnik | `/es/number-maze` → „Resolver en pantalla” |
 | `speech.kodowanie.wykonaj.instruction` | Poprowadź drogę zgodnie ze strzałkami. | Trace the route that the arrows show. | Traza el camino que indican las flechas. | głośnik | `/es/coding` → „Resolver en pantalla” |
+| `speech.policz.kropki.instruction` | Postaw tyle kropek, ile jest obrazków. | Count the pictures. Put in the same number of dots. | Cuenta los dibujos. Pon el mismo número de puntos. | głośnik | `/es/count` → „Resolver en pantalla” |
+| `speech.policz.zakresl.instruction` | Wybierz, ile jest obrazków. | Count the pictures. Choose how many there are. | Cuenta los dibujos. Elige cuántos hay. | głośnik | `/es/count` → „Resolver en pantalla” |
 | `sheet.sekwencje.instruction` | Co pasuje w puste pole? Uzupełnij. | What goes in the empty box? Fill it in. | ¿Qué va en la casilla vacía? Complétala. | druk, głośnik | `/es/sequences` |
 | `sheet.sudoku.instruction` | Uzupełnij puste pola. Nic się nie powtarza w rzędzie, kolumnie i bloku. | Fill in the empty squares. No repeats in any row, column or box. | Completa las casillas vacías. No repitas nada en filas, columnas ni bloques. | druk, głośnik | `/es/sudoku` |
 | `sheet.krzyzowka.instruction` | Uzupełnij krzyżówkę. Działania czytaj w prawo i w dół. | Fill in the crossword. Read the sums across and down. | Completa las cuentas en horizontal y en vertical. | druk, głośnik | `/es/math-crossword` |
@@ -30,7 +32,7 @@ Strony otwieraj lokalnie albo na stagingu; na produkcji hiszpański jeszcze nie 
 
 <!-- prettier-ignore-end -->
 
-## Teksty drukowane na kartce (36)
+## Teksty drukowane na kartce (37)
 
 Zdania z „głośnik” w kolumnie „Gdzie widać” są też w tabeli wyżej. Limit liczy się dla najwęższego dymka i najszerszej czcionki.
 
@@ -70,10 +72,11 @@ Zdania z „głośnik” w kolumnie „Gdzie widać” są też w tabeli wyżej.
 | `sheet.kodowanie.zapisz.instruction` | Zapisz strzałkami najkrótszą drogę do mety. Jedna strzałka to jeden krok. | Use arrows to show the shortest way to the finish. One arrow is one step. | Busca el camino más corto a la meta. Escribe una flecha por cada paso. | druk, głośnik | `/es/coding` | 1 zdanie do 59 znaków albo 2 zdania do 52 |
 | `sheet.kodowanie.zapisz.instructionGrouped` | Zapisz najkrótszą drogę do mety. Liczba kratek i strzałka. | Write the shortest way to the finish. Write a number and an arrow for each step. | Escribe el camino más corto a la meta. Pon el número de casillas y la flecha. | druk, głośnik | `/es/coding` | 1 zdanie do 59 znaków albo 2 zdania do 52 |
 | `sheet.kodowanie.wykonaj.instruction` | Idź za strzałkami. Zakreśl, dokąd dojdziesz. | Follow the arrows. Circle where you end up. | Sigue las flechas. Rodea el dibujo al que llegas. | druk | `/es/coding` | 1 zdanie do 59 znaków albo 2 zdania do 52 |
-| `sheet.policz.kropki.instruction` | Policz obrazki. Narysuj tyle samo kropek. | Count the pictures. Draw the same number of dots. | Cuenta los dibujos. Dibuja el mismo número de puntos. | druk | karta w przygotowaniu, bez strony | 1 zdanie do 59 znaków albo 2 zdania do 52 |
-| `sheet.policz.zakresl.instruction` | Policz obrazki. Zakreśl, ile ich jest. | Count the pictures. Circle how many there are. | Cuenta los dibujos. Rodea cuántos hay. | druk | karta w przygotowaniu, bez strony | 1 zdanie do 59 znaków albo 2 zdania do 52 |
-| `sheet.policz.wpisz.instruction` | Policz obrazki. Wpisz, ile ich jest. | Count the pictures. Write how many there are. | Cuenta los dibujos. Escribe cuántos hay. | druk | karta w przygotowaniu, bez strony | 1 zdanie do 59 znaków albo 2 zdania do 52 |
-| `sheet.policz.wymieszane.instruction` | Policz takie same obrazki. Wpisz, ile ich jest. | Count the matching pictures. Write how many there are. | Cuenta los dibujos iguales. Escribe cuántos hay. | druk | karta w przygotowaniu, bez strony | 1 zdanie do 59 znaków albo 2 zdania do 52 |
+| `sheet.policz.kropki.instruction` | Narysuj tyle kropek, ile jest obrazków. | Count the pictures. Draw the same number of dots. | Cuenta los dibujos. Dibuja el mismo número de puntos. | druk | `/es/count` | 1 zdanie do 59 znaków albo 2 zdania do 52 |
+| `sheet.policz.zakresl.instruction` | Zakreśl, ile jest obrazków. | Count the pictures. Circle how many there are. | Cuenta los dibujos. Rodea cuántos hay. | druk | `/es/count` | 1 zdanie do 59 znaków albo 2 zdania do 52 |
+| `sheet.policz.wpisz.instruction` | Wpisz, ile jest obrazków. | Count the pictures. Write how many there are. | Cuenta los dibujos. Escribe cuántos hay. | druk | `/es/count` | 1 zdanie do 59 znaków albo 2 zdania do 52 |
+| `sheet.policz.wymieszane.instruction` | Wpisz, ile jest obrazków każdego rodzaju. | Count the matching pictures. Write how many there are. | Cuenta los dibujos iguales. Escribe cuántos hay. | druk | `/es/count` | 1 zdanie do 59 znaków albo 2 zdania do 52 |
+| `sheet.sklepik.instruction` | Ile zapłacisz? Połącz cenę z potrzebnymi pieniędzmi. | How much do you pay? Match each price to the right money. | ¿Cuánto pagas? Une cada precio con el dinero que necesitas. | druk | `/es/shop` | 1 zdanie do 59 znaków albo 2 zdania do 52 |
 
 <!-- prettier-ignore-end -->
 
@@ -86,14 +89,14 @@ Zdania z „głośnik” w kolumnie „Gdzie widać” są też w tabeli wyżej.
 | `footer.howItWorks` | Jak to działa | How it works | Cómo funciona | ekran | każda strona (stopka, nawigacja, przełącznik) |
 | `footer.feedback` | Podziel się opinią | Share feedback | Danos tu opinión | ekran | każda strona (stopka, nawigacja, przełącznik) |
 | `footer.opensInNewTab` | (otwiera się w nowej karcie) | (opens in a new tab) | (se abre en una pestaña nueva) | ekran | każda strona (stopka, nawigacja, przełącznik) |
-| `footer.feedbackUrl` | https://forms.gle/cgw7HiNhspN73CPV8 | https://docs.google.com/forms/d/e/1FAIpQLSfifMp9IpuaUKvhFRsGE2_bLOi8MGqYvVZm7wf5YFKcKsITtg/viewform | https://docs.google.com/forms/d/e/1FAIpQLSfifMp9IpuaUKvhFRsGE2_bLOi8MGqYvVZm7wf5YFKcKsITtg/viewform | ekran | każda strona (stopka, nawigacja, przełącznik) |
+| `footer.feedbackUrl` | https://forms.gle/cgw7HiNhspN73CPV8 | https://docs.google.com/forms/d/e/1FAIpQLSfifMp9IpuaUKvhFRsGE2_bLOi8MGqYvVZm7wf5YFKcKsITtg/viewform | https://forms.gle/QWviDUk44HSxWSxG9 | ekran | każda strona (stopka, nawigacja, przełącznik) |
 | `nav.allCards` | Wszystkie karty | All cards | Todas las fichas | ekran | każda strona (stopka, nawigacja, przełącznik) |
 | `language.switchLabel` | Język | Language | Idioma | ekran | każda strona (stopka, nawigacja, przełącznik) |
 | `language.switchName` | {code} {name}, zmień język | {code} {name}, change language | {code} {name}, cambiar idioma | ekran | każda strona (stopka, nawigacja, przełącznik) |
 
 <!-- prettier-ignore-end -->
 
-## Katalog (27)
+## Katalog (29)
 
 <!-- prettier-ignore-start -->
 
@@ -120,6 +123,8 @@ Zdania z „głośnik” w kolumnie „Gdzie widać” są też w tabeli wyżej.
 | `card.liczby.title` | Labirynt liczbowy | Number maze | Laberinto numérico | ekran | `/es/`, `/es/number-maze` |
 | `card.nonogram.title` | Nonogram | Nonogram | Nonograma | ekran | `/es/`, `/es/nonogram` |
 | `card.odnajmniejszego.title` | Od najmniejszego | Smallest to largest | De menor a mayor | ekran | `/es/`, `/es/size-order` |
+| `card.policz.title` | Policz | Counting | Contar | ekran | `/es/`, `/es/count` |
+| `card.sklepik.title` | Sklepik | Little Shop | La tiendecita | ekran | `/es/`, `/es/shop` |
 | `card.sekwencje.title` | Sekwencje | Sequences | Secuencias | ekran | `/es/`, `/es/sequences` |
 | `card.kopiuj.title` | Skopiuj obrazek | Copy the picture | Copia el dibujo | ekran | `/es/`, `/es/copy-drawing` |
 | `card.sudoku.title` | Sudoku | Sudoku | Sudoku | ekran | `/es/`, `/es/sudoku` |
@@ -129,7 +134,7 @@ Zdania z „głośnik” w kolumnie „Gdzie widać” są też w tabeli wyżej.
 
 <!-- prettier-ignore-end -->
 
-## Strona karty i pasek (41)
+## Strona karty i pasek (43)
 
 <!-- prettier-ignore-start -->
 
@@ -154,6 +159,8 @@ Zdania z „głośnik” w kolumnie „Gdzie widać” są też w tabeli wyżej.
 | `bar.choiceLabel` | {label}: | {label}: | {label}: | ekran | pasek na stronach kart |
 | `bar.level` | Poziom | Level | Nivel | ekran | pasek na stronach kart |
 | `bar.chooseLevel` | Wybierz poziom | Choose a level | Elegir nivel | ekran | pasek na stronach kart |
+| `bar.shape` | Kształt | Shape | Forma | ekran | `/es/maze` |
+| `bar.chooseShape` | Wybierz kształt | Choose a shape | Elegir forma | ekran | `/es/maze` |
 | `bar.nonogramLevel` | Poziom karty „Nonogram” | ‘Nonogram’ card level | Nivel de «Nonograma» | ekran | `/es/nonogram` |
 | `bar.copyDrawingLevel` | Poziom karty „Skopiuj obrazek” | ‘Copy the picture’ card level | Nivel de «Copia el dibujo» | ekran | `/es/copy-drawing` |
 | `bar.category` | Kategoria | Category | Categoría | ekran | `/es/symmetry`, `/es/nonogram`, `/es/dictation`, `/es/copy-drawing` |
@@ -162,7 +169,7 @@ Zdania z „głośnik” w kolumnie „Gdzie widać” są też w tabeli wyżej.
 | `bar.chooseMode` | Wybierz tryb | Choose a mode | Elegir modo | ekran | `/es/clock`, `/es/coding` |
 | `bar.size` | Rozmiar | Size | Tamaño | ekran | `/es/sudoku` |
 | `bar.chooseSize` | Wybierz rozmiar | Choose a size | Elegir tamaño | ekran | `/es/sudoku` |
-| `bar.currency` | Waluta | Currency | Moneda | ekran | `/es/money` |
+| `bar.currency` | Waluta | Currency | Moneda | ekran | `/es/money`, `/es/shop` |
 | `bar.colors` | Kolory | Colours | Colores | ekran | pasek na stronach kart |
 | `bar.lines` | Linie | Lines | Líneas | ekran | `/es/patterns` |
 | `bar.h24` | 24 h | 24 h | 24 h | ekran | `/es/clock` |
@@ -179,7 +186,7 @@ Zdania z „głośnik” w kolumnie „Gdzie widać” są też w tabeli wyżej.
 
 <!-- prettier-ignore-end -->
 
-## Poziomy, tryby, kategorie, waluty (132)
+## Poziomy, tryby, kategorie, waluty (149)
 
 <!-- prettier-ignore-start -->
 
@@ -202,6 +209,19 @@ Zdania z „głośnik” w kolumnie „Gdzie widać” są też w tabeli wyżej.
 | `levels.labirynt.lat6` | wąskie alejki, długa kręta droga | narrow paths, long winding route | pasillos estrechos, camino largo con curvas | ekran | `/es/maze`, `/es/how-it-works` |
 | `levels.labirynt.lat7` | bardzo wąskie alejki, bardzo długa droga | very narrow paths, very long route | pasillos muy estrechos, camino muy largo | ekran | `/es/maze`, `/es/how-it-works` |
 | `levels.labirynt.nastolatek` | najwęższe alejki, start i meta w rogach | narrowest paths, start and finish in the corners | los pasillos más estrechos, inicio y meta en las esquinas | ekran | `/es/maze`, `/es/how-it-works` |
+| `levels.labirynt.nastolatekShaped` | najwęższe alejki, najdłuższa droga | narrowest paths, longest route | los pasillos más estrechos, el camino más largo | ekran | `/es/maze`, `/es/how-it-works` |
+| `mazeShape.kwadraty.label` | Kwadraty | Squares | Cuadrados | ekran | `/es/maze` |
+| `mazeShape.kwadraty.description` | prostokątny labirynt z kwadratów | rectangular maze made of squares | laberinto rectangular de cuadrados | ekran | `/es/maze` |
+| `mazeShape.plaster.label` | Plaster miodu | Honeycomb | Panal | ekran | `/es/maze` |
+| `mazeShape.plaster.description` | pola jak w plastrze miodu | six-sided cells, like a honeycomb | casillas como las de un panal | ekran | `/es/maze` |
+| `mazeShape.kolo.label` | Koło | Circle | Círculo | ekran | `/es/maze` |
+| `mazeShape.kolo.description` | start na brzegu, meta w środku | start on the edge, finish in the middle | inicio en el borde, meta en el centro | ekran | `/es/maze` |
+| `mazeShape.serce.label` | Serce | Heart | Corazón | ekran | `/es/maze` |
+| `mazeShape.serce.description` | start we wcięciu u góry, meta w czubku | start in the notch at the top, finish at the tip | inicio en el hueco de arriba, meta en la punta | ekran | `/es/maze` |
+| `mazeShape.szesciany.label` | Sześciany | Cubes | Cubos | ekran | `/es/maze` |
+| `mazeShape.szesciany.description` | droga po ścianach małych sześcianów | route across the faces of small cubes | camino por las caras de cubos pequeños | ekran | `/es/maze` |
+| `mazeShape.duzyszescian.label` | Duży sześcian | Big cube | Cubo grande | ekran | `/es/maze` |
+| `mazeShape.duzyszescian.description` | droga po trzech ścianach jednego sześcianu | route across three faces of one cube | camino por tres caras de un cubo | ekran | `/es/maze` |
 | `levels.symetria.lat4` | duża kratka, podpowiedź przy osi | large squares, a hint next to the axis | casillas grandes, con ayuda junto al eje | ekran | `/es/symmetry`, `/es/how-it-works` |
 | `levels.symetria.lat5` | średnia kratka, bez podpowiedzi | medium squares, no hints | casillas medianas, sin ayuda | ekran | `/es/symmetry`, `/es/how-it-works` |
 | `levels.symetria.lat6` | mniejsza kratka, bez podpowiedzi | smaller squares, no hints | casillas más pequeñas, sin ayuda | ekran | `/es/symmetry`, `/es/how-it-works` |
@@ -222,34 +242,34 @@ Zdania z „głośnik” w kolumnie „Gdzie widać” są też w tabeli wyżej.
 | `levels.kopiuj.latwy` | duża kratka, prosty obrazek | large squares, simple picture | casillas grandes, dibujo sencillo | ekran | `/es/copy-drawing`, `/es/how-it-works` |
 | `levels.kopiuj.sredni` | mniejsza kratka, więcej szczegółów | smaller squares, more detail | casillas más pequeñas, más detalles | ekran | `/es/copy-drawing`, `/es/how-it-works` |
 | `levels.kopiuj.trudny` | drobna kratka, bogaty obrazek | tiny squares, rich picture | casillas muy pequeñas, dibujo con muchos detalles | ekran | `/es/copy-drawing`, `/es/how-it-works` |
-| `money.value.pln` | {value} | {value} | {value} | ekran | `/es/money`, `/es/how-it-works` |
-| `money.value.eur` | {value} | €{value} | {value} | ekran | `/es/money`, `/es/how-it-works` |
-| `money.value.usd` | {value} | ${value} | {value} | ekran | `/es/money`, `/es/how-it-works` |
-| `money.value.gbp` | {value} | £{value} | {value} | ekran | `/es/money`, `/es/how-it-works` |
-| `money.list.pln` | {values} zł | {values} zł | {values} zł | ekran | `/es/money`, `/es/how-it-works` |
-| `money.list.eur` | {values} € | {values} | {values} € | ekran | `/es/money`, `/es/how-it-works` |
-| `money.list.usd` | {values} $ | {values} | {values} $ | ekran | `/es/money`, `/es/how-it-works` |
-| `money.list.gbp` | {values} £ | {values} | {values} £ | ekran | `/es/money`, `/es/how-it-works` |
-| `money.coin.one` | moneta {values} | {values} coin | moneda de {values} | ekran | `/es/money`, `/es/how-it-works` |
-| `money.coin.many` | monety {values} | {values} coins | monedas de {values} | ekran | `/es/money`, `/es/how-it-works` |
-| `money.note.one` | banknot {values} | {values} note | billete de {values} | ekran | `/es/money`, `/es/how-it-works` |
-| `money.note.many` | banknoty {values} | {values} notes | billetes de {values} | ekran | `/es/money`, `/es/how-it-works` |
-| `money.level.latwy` | {pieces}, małe kupki, liczba sztuk nie myli | {pieces}, small piles, more pieces never means less money | {pieces}, montones pequeños, la cantidad de piezas no engaña | ekran | `/es/money`, `/es/how-it-works` |
-| `money.level.sredni` | {pieces}, liczba sztuk czasem myli | {pieces}, more pieces sometimes means less money | {pieces}, la cantidad de piezas a veces engaña | ekran | `/es/money`, `/es/how-it-works` |
-| `money.level.trudnyCoinsAndNotes` | monety i banknoty do {amount}, liczba sztuk często myli | coins and notes up to {amount}, more pieces often means less money | monedas y billetes de hasta {amount}, la cantidad de piezas engaña a menudo | ekran | `/es/money`, `/es/how-it-works` |
-| `money.level.trudnyNotes` | banknoty do {amount}, liczba sztuk często myli | notes up to {amount}, more pieces often means less money | billetes de hasta {amount}, la cantidad de piezas engaña a menudo | ekran | `/es/money`, `/es/how-it-works` |
-| `currency.pln.name` | złote | złoty | eslotis | ekran | `/es/money`, `/es/how-it-works` |
-| `currency.pln.heading` | Złote | Złoty | Eslotis | ekran | `/es/money`, `/es/how-it-works` |
-| `currency.pln.description` | monety i banknoty w złotych | coins and notes in złoty | monedas y billetes en eslotis | ekran | `/es/money`, `/es/how-it-works` |
-| `currency.eur.name` | euro | euros | euros | ekran | `/es/money`, `/es/how-it-works` |
-| `currency.eur.heading` | Euro | Euros | Euros | ekran | `/es/money`, `/es/how-it-works` |
-| `currency.eur.description` | monety i banknoty w euro | coins and notes in euros | monedas y billetes en euros | ekran | `/es/money`, `/es/how-it-works` |
-| `currency.usd.name` | dolary | dollars | dólares | ekran | `/es/money`, `/es/how-it-works` |
-| `currency.usd.heading` | Dolary | Dollars | Dólares | ekran | `/es/money`, `/es/how-it-works` |
-| `currency.usd.description` | banknoty w dolarach | notes in dollars | billetes en dólares | ekran | `/es/money`, `/es/how-it-works` |
-| `currency.gbp.name` | funty | pounds | libras | ekran | `/es/money`, `/es/how-it-works` |
-| `currency.gbp.heading` | Funty | Pounds | Libras | ekran | `/es/money`, `/es/how-it-works` |
-| `currency.gbp.description` | monety i banknoty w funtach | coins and notes in pounds | monedas y billetes en libras | ekran | `/es/money`, `/es/how-it-works` |
+| `money.value.pln` | {value} | {value} | {value} | ekran | `/es/money`, `/es/shop`, `/es/how-it-works` |
+| `money.value.eur` | {value} | €{value} | {value} | ekran | `/es/money`, `/es/shop`, `/es/how-it-works` |
+| `money.value.usd` | {value} | ${value} | {value} | ekran | `/es/money`, `/es/shop`, `/es/how-it-works` |
+| `money.value.gbp` | {value} | £{value} | {value} | ekran | `/es/money`, `/es/shop`, `/es/how-it-works` |
+| `money.list.pln` | {values} zł | {values} zł | {values} zł | ekran | `/es/money`, `/es/shop`, `/es/how-it-works` |
+| `money.list.eur` | {values} € | {values} | {values} € | ekran | `/es/money`, `/es/shop`, `/es/how-it-works` |
+| `money.list.usd` | {values} $ | {values} | {values} $ | ekran | `/es/money`, `/es/shop`, `/es/how-it-works` |
+| `money.list.gbp` | {values} £ | {values} | {values} £ | ekran | `/es/money`, `/es/shop`, `/es/how-it-works` |
+| `money.coin.one` | moneta {values} | {values} coin | moneda de {values} | ekran | `/es/money`, `/es/shop`, `/es/how-it-works` |
+| `money.coin.many` | monety {values} | {values} coins | monedas de {values} | ekran | `/es/money`, `/es/shop`, `/es/how-it-works` |
+| `money.note.one` | banknot {values} | {values} note | billete de {values} | ekran | `/es/money`, `/es/shop`, `/es/how-it-works` |
+| `money.note.many` | banknoty {values} | {values} notes | billetes de {values} | ekran | `/es/money`, `/es/shop`, `/es/how-it-works` |
+| `money.level.latwy` | {pieces}, małe kupki, liczba sztuk nie myli | {pieces}, small piles, more pieces never means less money | {pieces}, montones pequeños, la cantidad de piezas no engaña | ekran | `/es/money`, `/es/shop`, `/es/how-it-works` |
+| `money.level.sredni` | {pieces}, liczba sztuk czasem myli | {pieces}, more pieces sometimes means less money | {pieces}, la cantidad de piezas a veces engaña | ekran | `/es/money`, `/es/shop`, `/es/how-it-works` |
+| `money.level.trudnyCoinsAndNotes` | monety i banknoty do {amount}, liczba sztuk często myli | coins and notes up to {amount}, more pieces often means less money | monedas y billetes de hasta {amount}, la cantidad de piezas engaña a menudo | ekran | `/es/money`, `/es/shop`, `/es/how-it-works` |
+| `money.level.trudnyNotes` | banknoty do {amount}, liczba sztuk często myli | notes up to {amount}, more pieces often means less money | billetes de hasta {amount}, la cantidad de piezas engaña a menudo | ekran | `/es/money`, `/es/shop`, `/es/how-it-works` |
+| `currency.pln.name` | złote | złoty | eslotis | ekran | `/es/money`, `/es/shop`, `/es/how-it-works` |
+| `currency.pln.heading` | Złote | Złoty | Eslotis | ekran | `/es/money`, `/es/shop`, `/es/how-it-works` |
+| `currency.pln.description` | monety i banknoty w złotych | coins and notes in złoty | monedas y billetes en eslotis | ekran | `/es/money`, `/es/shop`, `/es/how-it-works` |
+| `currency.eur.name` | euro | euros | euros | ekran | `/es/money`, `/es/shop`, `/es/how-it-works` |
+| `currency.eur.heading` | Euro | Euros | Euros | ekran | `/es/money`, `/es/shop`, `/es/how-it-works` |
+| `currency.eur.description` | monety i banknoty w euro | coins and notes in euros | monedas y billetes en euros | ekran | `/es/money`, `/es/shop`, `/es/how-it-works` |
+| `currency.usd.name` | dolary | dollars | dólares | ekran | `/es/money`, `/es/shop`, `/es/how-it-works` |
+| `currency.usd.heading` | Dolary | Dollars | Dólares | ekran | `/es/money`, `/es/shop`, `/es/how-it-works` |
+| `currency.usd.description` | banknoty w dolarach | notes in dollars | billetes en dólares | ekran | `/es/money`, `/es/shop`, `/es/how-it-works` |
+| `currency.gbp.name` | funty | pounds | libras | ekran | `/es/money`, `/es/shop`, `/es/how-it-works` |
+| `currency.gbp.heading` | Funty | Pounds | Libras | ekran | `/es/money`, `/es/shop`, `/es/how-it-works` |
+| `currency.gbp.description` | monety i banknoty w funtach | coins and notes in pounds | monedas y billetes en libras | ekran | `/es/money`, `/es/shop`, `/es/how-it-works` |
 | `levels.krzyzowka.poziom1` | dodawanie do 10 | addition up to 10 | sumas hasta 10 | ekran | `/es/math-crossword`, `/es/how-it-works` |
 | `levels.krzyzowka.poziom2` | dodawanie i odejmowanie do 10 | addition and subtraction up to 10 | sumas y restas hasta 10 | ekran | `/es/math-crossword`, `/es/how-it-works` |
 | `levels.krzyzowka.poziom3` | dodawanie i odejmowanie do 20 | addition and subtraction up to 20 | sumas y restas hasta 20 | ekran | `/es/math-crossword`, `/es/how-it-works` |
@@ -307,16 +327,20 @@ Zdania z „głośnik” w kolumnie „Gdzie widać” są też w tabeli wyżej.
 | `category.zima` | Zima | Winter | Invierno | ekran | pasek „Categoría”: `/es/symmetry`, `/es/nonogram`, `/es/dictation`, `/es/copy-drawing` |
 | `category.wiosna` | Wiosna | Spring | Primavera | ekran | pasek „Categoría”: `/es/symmetry`, `/es/nonogram`, `/es/dictation`, `/es/copy-drawing` |
 | `category.lato` | Lato | Summer | Verano | ekran | pasek „Categoría”: `/es/symmetry`, `/es/nonogram`, `/es/dictation`, `/es/copy-drawing` |
-| `levels.policz.poziom1` | do 5, jeden rodzaj w rzędzie | up to 5, one kind in a row | hasta 5, una clase en cada fila | ekran | karta w przygotowaniu, bez strony, `/es/how-it-works` |
-| `levels.policz.poziom2` | do 10, jeden rodzaj w rzędzie | up to 10, one kind in a row | hasta 10, una clase en cada fila | ekran | karta w przygotowaniu, bez strony, `/es/how-it-works` |
-| `levels.policz.poziom3` | do 10, cztery rodzaje wymieszane | up to 10, four kinds mixed together | hasta 10, cuatro clases mezcladas | ekran | karta w przygotowaniu, bez strony, `/es/how-it-works` |
-| `levels.policz.poziom4` | do 20, trzy rodzaje wymieszane | up to 20, three kinds mixed together | hasta 20, tres clases mezcladas | ekran | karta w przygotowaniu, bez strony, `/es/how-it-works` |
-| `answer.policz.kropki.name` | Narysuj kropki | Draw dots | Dibujar puntos | ekran | karta w przygotowaniu, bez strony |
-| `answer.policz.kropki.description` | dziecko rysuje tyle samo kropek | the child draws the same number of dots | se dibuja el mismo número de puntos | ekran | karta w przygotowaniu, bez strony |
-| `answer.policz.zakresl.name` | Zakreśl liczbę | Circle the number | Rodear el número | ekran | karta w przygotowaniu, bez strony |
-| `answer.policz.zakresl.description` | dziecko wybiera jedną z trzech liczb | the child picks one of three numbers | se elige uno de tres números | ekran | karta w przygotowaniu, bez strony |
-| `answer.policz.wpisz.name` | Wpisz liczbę | Write the number | Escribir el número | ekran | karta w przygotowaniu, bez strony |
-| `answer.policz.wpisz.description` | dziecko pisze liczbę | the child writes the number | se escribe el número | ekran | karta w przygotowaniu, bez strony |
+| `levels.policz.poziom1` | do 5, jeden rodzaj w rzędzie | up to 5, one kind in a row | hasta 5, una clase en cada fila | ekran | `/es/count`, `/es/how-it-works` |
+| `levels.policz.poziom2` | do 10, jeden rodzaj w rzędzie | up to 10, one kind in a row | hasta 10, una clase en cada fila | ekran | `/es/count`, `/es/how-it-works` |
+| `levels.policz.poziom3` | do 10, cztery rodzaje wymieszane | up to 10, four kinds mixed together | hasta 10, cuatro clases mezcladas | ekran | `/es/count`, `/es/how-it-works` |
+| `levels.policz.poziom4` | do 20, trzy rodzaje wymieszane | up to 20, three kinds mixed together | hasta 20, tres clases mezcladas | ekran | `/es/count`, `/es/how-it-works` |
+| `levels.sklepik.poziom1` | ceny do 5, jeszcze bez dodawania | prices up to 5, no adding yet | precios hasta 5, todavía sin sumar | ekran | `/es/shop`, `/es/how-it-works` |
+| `levels.sklepik.poziom2` | ceny do 10 | prices up to 10 | precios hasta 10 | ekran | `/es/shop`, `/es/how-it-works` |
+| `levels.sklepik.poziom3` | ceny do 20 | prices up to 20 | precios hasta 20 | ekran | `/es/shop`, `/es/how-it-works` |
+| `levels.sklepik.poziom4` | ceny do 50 | prices up to 50 | precios hasta 50 | ekran | `/es/shop`, `/es/how-it-works` |
+| `answer.policz.kropki.name` | Narysuj kropki | Draw dots | Dibujar puntos | ekran | `/es/count` |
+| `answer.policz.kropki.description` | dziecko rysuje tyle samo kropek | the child draws the same number of dots | se dibuja el mismo número de puntos | ekran | `/es/count` |
+| `answer.policz.zakresl.name` | Zakreśl liczbę | Circle the number | Rodear el número | ekran | `/es/count` |
+| `answer.policz.zakresl.description` | dziecko wybiera jedną z trzech liczb | the child picks one of three numbers | se elige uno de tres números | ekran | `/es/count` |
+| `answer.policz.wpisz.name` | Wpisz liczbę | Write the number | Escribir el número | ekran | `/es/count` |
+| `answer.policz.wpisz.description` | dziecko pisze liczbę | the child writes the number | se escribe el número | ekran | `/es/count` |
 
 <!-- prettier-ignore-end -->
 
@@ -411,7 +435,7 @@ Zdania z „głośnik” w kolumnie „Gdzie widać” są też w tabeli wyżej.
 
 <!-- prettier-ignore-end -->
 
-## Widok gry (54)
+## Widok gry (59)
 
 <!-- prettier-ignore-start -->
 
@@ -454,6 +478,11 @@ Zdania z „głośnik” w kolumnie „Gdzie widać” są też w tabeli wyżej.
 | `play.digitalClock` | Zegar cyfrowy {number} | Digital clock {number} | Reloj digital {number} | ekran | widok gry („Resolver en pantalla”) na kartach na ekranie |
 | `play.clockHours` | Tarcza {number}, godzina: {value} | Clock face {number}, hour: {value} | Reloj de agujas {number}, hora: {value} | ekran | widok gry („Resolver en pantalla”) na kartach na ekranie |
 | `play.clockMinutes` | Tarcza {number}, minuty: {value} | Clock face {number}, minutes: {value} | Reloj de agujas {number}, minutos: {value} | ekran | widok gry („Resolver en pantalla”) na kartach na ekranie |
+| `play.count.row` | Rząd {number}: {value} | Row {number}: {value} | Fila {number}: {value} | ekran | widok gry („Resolver en pantalla”) na kartach na ekranie |
+| `play.count.kind` | Rodzaj {number}: {value} | Kind {number}: {value} | Clase {number}: {value} | ekran | widok gry („Resolver en pantalla”) na kartach na ekranie |
+| `play.count.previousRow` | Poprzedni rząd | Previous row | Fila anterior | ekran | widok gry („Resolver en pantalla”) na kartach na ekranie |
+| `play.count.nextRow` | Następny rząd | Next row | Fila siguiente | ekran | widok gry („Resolver en pantalla”) na kartach na ekranie |
+| `play.count.dots` | Pole na kropki | Box for the dots | Recuadro para los puntos | ekran | widok gry („Resolver en pantalla”) na kartach na ekranie |
 | `play.sign.less` | Mniejsze niż | Less than | Menor que | ekran | widok gry („Resolver en pantalla”) na kartach na ekranie |
 | `play.sign.equal` | Równe | Equal to | Igual | ekran | widok gry („Resolver en pantalla”) na kartach na ekranie |
 | `play.sign.greater` | Większe niż | Greater than | Mayor que | ekran | widok gry („Resolver en pantalla”) na kartach na ekranie |
@@ -474,7 +503,7 @@ Zdania z „głośnik” w kolumnie „Gdzie widać” są też w tabeli wyżej.
 
 <!-- prettier-ignore-end -->
 
-## Opisy kart i zdania pod nagłówkiem (18)
+## Opisy kart i zdania pod nagłówkiem (20)
 
 <!-- prettier-ignore-start -->
 
@@ -487,10 +516,12 @@ Zdania z „głośnik” w kolumnie „Gdzie widać” są też w tabeli wyżej.
 | `card.krzyzowka.description` | Dziecko uzupełnia puste pola krzyżówki, w której działania takie jak „3 + 4 = 7” biegną w prawo albo w dół i krzyżują się we wspólnych liczbach. Na kartce każde pole jest osobną kratką, część liczb jest wpisana, a resztę da się wyliczyć bez zgadywania. Poziom zmienia rodzaj działań, największą liczbę i wielkość krzyżówki. Kartę możesz wydrukować albo stuknąć „Rozwiąż na ekranie” i podać dziecku telefon, tablet lub komputer. Dziecko stuka wtedy puste pole, wpisuje liczbę klawiaturą cyfr, sprawdza kartę przyciskiem ✓, a za dobre rozwiązanie chwali je postać. Na telefonie stuknięcie małego pola przybliża planszę. | The child fills in the empty boxes of a crossword in which sums such as ‘3 + 4 = 7’ run across or down and cross at shared numbers. On the sheet each box is a separate square, some numbers are filled in, and the rest can be worked out without guessing. The level changes the kind of sums, the largest number and the size of the crossword. You can print the card or tap ‘Solve on screen’ and hand the child a phone, tablet or computer. The child then taps an empty box, types the number on the number pad, checks the card with the ✓ button, and the character praises a correct answer. On a phone, tapping a small box zooms in on the board. | El niño completa las casillas vacías de un crucigrama en el que cuentas como «3 + 4 = 7» van hacia la derecha o hacia abajo y se cruzan en números comunes. En la hoja, cada número y cada signo tiene su casilla; algunos números ya están escritos y los demás se pueden calcular sin adivinar. El nivel cambia el tipo de operaciones, el número más alto y el tamaño del crucigrama. Puedes imprimir la ficha o tocar «Resolver en pantalla» y darle al niño un móvil, una tableta o un ordenador. Entonces toca una casilla vacía, escribe el número con el teclado numérico y comprueba la ficha con el botón ✓; si todo está bien, el personaje lo celebra. En el móvil, al tocar una casilla pequeña se amplía el tablero. | ekran | `/es/how-it-works` |
 | `card.pieniadze.description` | Dziecko porównuje, w której z dwóch kupek monet i banknotów jest więcej pieniędzy, i wpisuje między nimi „&lt;”, „&gt;” albo „=”. Na kartce jest pięć rzędów po dwie kupki z pustym polem pośrodku, a nominał to liczba na każdej monecie i banknocie. Waluta to złote, euro, dolary albo funty, a poziom zmienia nominały, wielkość sum i to, czy liczba sztuk myli. Kartę możesz wydrukować albo stuknąć „Rozwiąż na ekranie” i podać dziecku telefon, tablet lub komputer. Dziecko stuka wtedy w każdym rzędzie „&lt;”, „&gt;” albo „=”, sprawdza kartę przyciskiem ✓, a za dobre rozwiązanie chwali je postać. | The child works out which of two piles of coins and notes holds more money and writes ‘&lt;’, ‘&gt;’ or ‘=’ between them. The sheet has five rows of two piles with an empty box in the middle, and the value is the number on each coin and note. The currency is pounds, złoty, euros or dollars, and the level changes the coins and notes, how large the totals are and whether the number of pieces is misleading. You can print the card or tap ‘Solve on screen’ and hand the child a phone, tablet or computer. The child then taps ‘&lt;’, ‘&gt;’ or ‘=’ in each row, checks the card with the ✓ button, and the character praises a correct answer. | El niño compara dos montones de monedas y billetes para ver en cuál hay más dinero y escribe entre ellos «&lt;», «&gt;» o «=». En la hoja hay cinco filas con dos montones y una casilla vacía en medio, y el valor aparece como número en cada moneda y cada billete. Se puede elegir entre euros, eslotis, dólares y libras, y el nivel cambia las monedas y los billetes, el total de cada montón y si la cantidad de piezas engaña. Puedes imprimir la ficha o tocar «Resolver en pantalla» y darle al niño un móvil, una tableta o un ordenador. Entonces toca en cada fila «&lt;», «&gt;» o «=» y comprueba la ficha con el botón ✓; si todo está bien, el personaje lo celebra. | ekran | `/es/how-it-works` |
 | `card.niepasuje.description` | Dziecko zakreśla w każdym rzędzie obrazek, który łamie regułę rzędu: ma inny kształt, rozmiar, liczbę, kolor albo rodzaj obiektu niż reszta. Na kartce jest pięć albo sześć rzędów obrazków w ramkach i w każdym jest jedna odpowiedź. Poziom zmienia liczbę obrazków, rodzaje reguł i to, ile cech mąci; kolory włączasz osobno. Kartę możesz wydrukować albo stuknąć „Rozwiąż na ekranie” i podać dziecku telefon, tablet lub komputer. Dziecko stuka wtedy w każdym rzędzie obrazek, który nie pasuje, sprawdza kartę przyciskiem ✓, a za dobre rozwiązanie chwali je postać. | In each row the child circles the picture that breaks the rule of the row: it has a different shape, size, number, colour or kind of object from the rest. The sheet has five or six rows of pictures in frames, and each row has one answer. The level changes the number of pictures, the kinds of rules and how many features are there to mislead; you switch colours on separately. You can print the card or tap ‘Solve on screen’ and hand the child a phone, tablet or computer. The child then taps the picture that does not fit in each row, checks the card with the ✓ button, and the character praises a correct answer. | El niño rodea en cada fila el dibujo que no cumple la regla: tiene otra forma, otro tamaño, otra cantidad u otro color, o es otro tipo de objeto. En la hoja hay cinco o seis filas de dibujos enmarcados y en cada una hay una sola respuesta. El nivel cambia el número de dibujos, los tipos de reglas y cuántas características despistan; los colores se activan aparte. Puedes imprimir la ficha o tocar «Resolver en pantalla» y darle al niño un móvil, una tableta o un ordenador. Entonces toca en cada fila el intruso y comprueba la ficha con el botón ✓; si todo está bien, el personaje lo celebra. | ekran | `/es/how-it-works` |
-| `card.labirynt.description` | Dziecko prowadzi palcem albo kredką od startu u góry do mety na dole. Na kartce jest labirynt z jedną prawidłową drogą, a znak wybranej postaci stoi przy starcie. Poziom zmienia szerokość alejki i długość drogi. | The child traces a way with a finger or a crayon from the start at the top to the finish at the bottom. The sheet has a maze with one correct route, and the chosen character stands at the start. The level changes the width of the paths and the length of the route. | El niño va con el dedo o con un lápiz desde el inicio, arriba, hasta la meta, abajo. En la hoja hay un laberinto con un solo camino correcto, y el personaje elegido está junto al inicio. El nivel cambia la anchura de los pasillos y la longitud del camino. | ekran | `/es/how-it-works` |
+| `card.labirynt.description` | Dziecko prowadzi palcem albo kredką od startu do mety. Na kartce jest labirynt z jedną prawidłową drogą, a znak wybranej postaci stoi przy starcie. Labirynt może być z kwadratów, jak plaster miodu, w kształcie koła lub serca albo z sześcianów; koło, serce i sześciany są od Poziomu 2. Poziom zmienia szerokość alejki i długość drogi. | The child traces a way with a finger or a crayon from the start to the finish. The sheet has a maze with one correct route, and the chosen character stands at the start. The maze can be made of squares, look like a honeycomb, have the shape of a circle or a heart, or be made of cubes; the circle, the heart and the cubes start at Level 2. The level changes the width of the paths and the length of the route. | El niño va con el dedo o con un lápiz desde el inicio hasta la meta. En la hoja hay un laberinto con un solo camino correcto, y el personaje elegido está junto al inicio. El laberinto puede ser de cuadrados, como un panal, con forma de círculo o de corazón, o de cubos; el círculo, el corazón y los cubos están a partir del Nivel 2. El nivel cambia la anchura de los pasillos y la longitud del camino. | ekran | `/es/how-it-works` |
 | `card.liczby.description` | Dziecko rysuje drogę od startu do mety po sąsiednich kratkach z kolejnymi liczbami, w prawo, w lewo, w górę albo w dół, bez skosów, i omija liczby-pułapki. Na kartce jest kratka cała wypełniona liczbami: start w lewym górnym rogu, meta w prawym dolnym, obie w grubej ramce, a droga jest jedna. Poziom zmienia wielkość kratki, zakres liczb i to, czy liczy się co 1, co 2, czy co 5. Kartę możesz wydrukować albo stuknąć „Rozwiąż na ekranie” i podać dziecku telefon, tablet lub komputer. Dziecko stuka wtedy kolejne kratki od startu albo prowadzi po nich palcem, sprawdza drogę przyciskiem ✓, a za dobre rozwiązanie chwali je postać. | The child draws a route from the start to the finish across neighbouring squares with consecutive numbers, right, left, up or down, never diagonally, and avoids the trap numbers. The sheet has a grid full of numbers: the start in the top left corner and the finish in the bottom right, both in a thick frame, and there is only one route. The level changes the size of the grid, the range of numbers and whether you count in ones, twos or fives. You can print the card or tap ‘Solve on screen’ and hand the child a phone, tablet or computer. The child then taps the squares one after another from the start or traces over them with a finger, checks the route with the ✓ button, and the character praises a correct answer. | El niño dibuja el camino del inicio a la meta por casillas vecinas con números consecutivos, hacia la derecha, la izquierda, arriba o abajo, nunca en diagonal, y evita los números trampa. En la hoja hay una cuadrícula llena de números: el inicio en la esquina superior izquierda y la meta en la inferior derecha, las dos con un borde grueso, y hay un solo camino. El nivel cambia el tamaño de la cuadrícula, hasta qué número se llega y si se cuenta de 1 en 1, de 2 en 2 o de 5 en 5. Puedes imprimir la ficha o tocar «Resolver en pantalla» y darle al niño un móvil, una tableta o un ordenador. Entonces toca las casillas una a una desde el inicio, o pasa el dedo por ellas, y comprueba el camino con el botón ✓; si todo está bien, el personaje lo celebra. | ekran | `/es/how-it-works` |
 | `card.nonogram.description` | Dziecko zamalowuje kratki według liczb przy wierszach i kolumnach, a po rozwiązaniu odkrywa obrazek. Na kartce jest pusta kratka z liczbami, a na poziomie łatwym znaczki przy wierszach zamiast liczb przy kolumnach. Karta nie zdradza, co się ukryło. | The child colours in squares following the numbers by the rows and columns, and once it is solved discovers a picture. The sheet has an empty grid with numbers, and at the easy level small colour clues by the rows instead of numbers by the columns. The card does not give away what is hidden. | El niño colorea casillas según los números de las filas y las columnas y al final descubre un dibujo. En la hoja hay una cuadrícula vacía con números; en el nivel fácil hay pistas junto a las filas en lugar de números en las columnas. La ficha no revela qué se esconde. | ekran | `/es/how-it-works` |
 | `card.odnajmniejszego.description` | Dziecko numeruje obrazki w rzędzie od najmniejszego do największego: wpisuje 1, 2, 3… w pustym polu pod obrazkiem albo rysuje tyle kropek. Na kartce jest kilka rzędów, w każdym ten sam obrazek (ikona, kształt albo rysunek) w trzech, czterech albo pięciu wielkościach w pomieszanej kolejności, stojąca na wspólnej linii. Poziom zmienia liczbę obrazków i rzędów oraz to, jak mało różnią się wielkości; po włączeniu kolorów każdy rząd ma jedną kredkę. Kartę możesz wydrukować albo stuknąć „Rozwiąż na ekranie” i podać dziecku telefon, tablet lub komputer. Dziecko przeciąga wtedy obrazki w rzędzie i wstawia je między inne, aż stoją od najmniejszego, sprawdza kartę przyciskiem ✓, a za dobre rozwiązanie chwali je postać. | The child numbers the pictures in a row from the smallest to the largest: writes 1, 2, 3… in the empty box under each picture or draws that many dots. The sheet has a few rows, each with the same picture (an icon, a shape or a drawing) in three, four or five sizes in a mixed-up order, standing on a shared line. The level changes the number of pictures and rows and how little the sizes differ; with colours switched on, each row has its own crayon colour. You can print the card or tap ‘Solve on screen’ and hand the child a phone, tablet or computer. The child then drags the pictures in a row and drops them between the others until they stand from the smallest, checks the card with the ✓ button, and the character praises a correct answer. | El niño numera los dibujos de cada fila de menor a mayor: escribe 1, 2, 3… en la casilla vacía de debajo del dibujo o pinta ese número de puntos. En la hoja hay varias filas, cada una con el mismo dibujo (un icono, una forma o una ilustración) en tres, cuatro o cinco tamaños desordenados sobre una misma línea. El nivel cambia el número de dibujos y de filas y lo poco que se diferencian los tamaños; con los colores activados, cada fila tiene un solo color. Puedes imprimir la ficha o tocar «Resolver en pantalla» y darle al niño un móvil, una tableta o un ordenador. Entonces arrastra los dibujos de la fila y los coloca entre los demás hasta que quedan de menor a mayor, y comprueba la ficha con el botón ✓; si todo está bien, el personaje lo celebra. | ekran | `/es/how-it-works` |
+| `card.policz.description` | Dziecko liczy rozrzucone obrazki i pokazuje, ile ich jest: rysuje tyle samo kropek, zakreśla jedną z trzech liczb albo ją wpisuje. Na kartce są cztery rzędy, każdy z jednym rodzajem obrazka i miejscem na odpowiedź, albo jedno pole z wymieszanymi obrazkami, a pod nim po jednym obrazku każdego rodzaju i puste pole na liczbę. Poziom zmienia, do ilu dziecko liczy i czy rodzaje są wymieszane; „Odpowiedź” wybierasz na poziomach z rzędami, a po włączeniu kolorów obrazki są kolorowe. Kartę możesz wydrukować albo stuknąć „Rozwiąż na ekranie” i podać dziecku telefon, tablet lub komputer. Dziecko stawia wtedy kropki stuknięciem, wybiera jedną z trzech liczb albo wpisuje liczbę klawiaturą cyfr, a policzone obrazki może odhaczać. Kartę sprawdza przyciskiem ✓, a za dobre rozwiązanie chwali je postać. | The child counts scattered pictures and shows how many there are: draws the same number of dots, circles one of three numbers or writes the number. The sheet has four rows, each with one kind of picture and a place for the answer, or one field with mixed pictures and, under it, one picture of each kind with an empty box for the number. The level changes how far the child counts and whether the kinds are mixed; you choose ‘Answer’ on the levels with rows, and with colours switched on the pictures are in colour. You can print the card or tap ‘Solve on screen’ and hand the child a phone, tablet or computer. The child then taps to put in dots, chooses one of three numbers or types the number on a number keypad, and can tap the pictures already counted to mark them. They check the card with the ✓ button and the character praises a correct answer. | El niño cuenta dibujos repartidos y muestra cuántos hay: dibuja el mismo número de puntos, rodea uno de tres números o escribe el número. En la hoja hay cuatro filas, cada una con una sola clase de dibujo y un sitio para la respuesta, o un recuadro con dibujos mezclados y, debajo, un dibujo de cada clase con una casilla vacía para el número. El nivel cambia hasta cuánto cuenta y si las clases están mezcladas; la «Respuesta» se elige en los niveles con filas, y con los colores activados los dibujos salen en color. Puedes imprimir la ficha o tocar «Resolver en pantalla» y darle al niño un móvil, una tableta o un ordenador. Entonces pone puntos con un toque, elige uno de tres números o escribe el número con el teclado numérico, y puede tocar los dibujos ya contados para marcarlos. Comprueba la ficha con el botón ✓ y, si todo está bien, el personaje lo celebra. | ekran | `/es/how-it-works` |
+| `card.sklepik.description` | Dziecko łączy kreską cenę każdego towaru z kupką pieniędzy, która jest dokładnie tyle warta. Po lewej stronie kartki są towary z cenami na metkach (cztery albo pięć), a po prawej tyle samo kupek monet i banknotów w innej kolejności, więc każda cena ma jedną kupkę. Waluta to złote, euro, dolary albo funty, a poziom zmienia ceny i to, czy trzeba dodawać: na Poziomie 1 kupka to same jedynki albo jedna sztuka. Po włączeniu kolorów towary i pieniądze są kolorowe. | The child draws a line from the price of each item to the pile of money that is worth exactly that much. On the left there are four or five items with price tags, and on the right the same number of piles of coins and notes in a different order, so each price has one pile. The currency is złoty, euros, dollars or pounds, and the level changes the prices and whether there is adding to do: on Level 1 a pile is ones only or a single coin or note. With colors on, the items and the money are in color. | El niño une con una línea el precio de cada artículo con el montón de dinero que vale exactamente eso. A la izquierda hay cuatro o cinco artículos con etiquetas de precio y, a la derecha, otros tantos montones de monedas y billetes en otro orden, así que cada precio tiene un montón. La moneda puede ser eslotis, euros, dólares o libras, y el nivel cambia los precios y si hay que sumar: en el Nivel 1 un montón son solo unos o una sola moneda o un solo billete. Con los colores activados, los artículos y el dinero salen en color. | ekran | `/es/how-it-works` |
 | `card.sekwencje.description` | Dziecko dopisuje albo dorysowuje brakujące elementy w kilku ciągach kształtów i liczb. Na kartce jest kilka rzędów pól, w których część jest pusta, a każdy ciąg ma jedną prawidłową odpowiedź. Poziom zmienia długość ciągów i rodzaj reguł. Kartę możesz wydrukować albo stuknąć „Rozwiąż na ekranie” i podać dziecku telefon, tablet lub komputer. Dziecko wstawia wtedy stuknięciem kształty i liczby w puste pola, sprawdza kartę przyciskiem ✓, a za dobre rozwiązanie chwali je postać. | The child writes or draws the missing items in a few sequences of shapes and numbers. The sheet has a few rows of boxes, some of them empty, and each sequence has one correct answer. The level changes the length of the sequences and the kind of rules. You can print the card or tap ‘Solve on screen’ and hand the child a phone, tablet or computer. The child then taps shapes and numbers into the empty boxes, checks the card with the ✓ button, and the character praises a correct answer. | El niño escribe o dibuja lo que falta en varias series de formas y números. En la hoja hay varias filas de casillas, algunas vacías, y cada serie tiene una sola respuesta correcta. El nivel cambia la longitud de las series y el tipo de reglas. Puedes imprimir la ficha o tocar «Resolver en pantalla» y darle al niño un móvil, una tableta o un ordenador. Entonces pone formas y números en las casillas vacías con un toque y comprueba la ficha con el botón ✓; si todo está bien, el personaje lo celebra. | ekran | `/es/how-it-works` |
 | `card.kopiuj.description` | Dziecko przerysowuje czarny obrazek z jednej kratki do pustej kratki obok, zamalowując te same kratki. Na kartce są dwie kratki tej samej wielkości: w lewej jest gotowy obrazek, a prawa jest pusta. Poziom zmienia wielkość kratki i bogactwo obrazka, a kategorią wybierasz rodzaj obiektów; karta nie zdradza, co to jest. | The child copies a black picture from one grid onto the empty grid next to it by colouring in the same squares. The sheet has two grids of the same size: the left one holds the finished picture and the right one is empty. The level changes the size of the grid and how detailed the picture is, and the category chooses the kind of objects; the card does not give away what the picture is. | El niño copia un dibujo negro de una cuadrícula en la cuadrícula vacía de al lado, coloreando las mismas casillas. En la hoja hay dos cuadrículas del mismo tamaño: en la izquierda está el dibujo terminado y la derecha está vacía. El nivel cambia el tamaño de la cuadrícula y los detalles del dibujo, y con la categoría eliges el tipo de objetos; la ficha no revela qué es. | ekran | `/es/how-it-works` |
 | `card.sudoku.description` | Dziecko uzupełnia puste pola planszy 4×4, 6×6 albo 9×9 tak, by żaden kształt albo cyfra nie powtórzyły się w wierszu, kolumnie i bloku; przy kształtach pod planszą jest lista figur do użycia, a rozmiar i poziom wybierasz osobno. Kartę możesz wydrukować albo stuknąć „Rozwiąż na ekranie” i podać dziecku telefon, tablet lub komputer. Dziecko wstawia wtedy kształty albo cyfry stuknięciem, sprawdza planszę przyciskiem ✓, a za dobre rozwiązanie chwali je postać. | The child fills in the empty squares of a 4×4, 6×6 or 9×9 board so that no shape or number repeats in a row, column or box; with shapes, a list of the shapes to use is under the board, and you choose the size and the level separately. You can print the card or tap ‘Solve on screen’ and hand the child a phone, tablet or computer. The child then taps shapes or numbers into place, checks the board with the ✓ button, and the character praises a correct answer. | El niño completa las casillas vacías de un tablero de 4×4, 6×6 o 9×9 sin repetir ninguna forma ni ningún número en la misma fila, columna o bloque; si se juega con formas, debajo del tablero están las que hay que usar, y el tamaño y el nivel se eligen por separado. Puedes imprimir la ficha o tocar «Resolver en pantalla» y darle al niño un móvil, una tableta o un ordenador. Entonces pone las formas o los números con un toque y comprueba el tablero con el botón ✓; si todo está bien, el personaje lo celebra. | ekran | `/es/how-it-works` |
@@ -540,13 +571,13 @@ Zdania z „głośnik” w kolumnie „Gdzie widać” są też w tabeli wyżej.
 
 Przeszukane: `src` bez testów i bez `src/i18n/messages/pl*`. Nie znalazł się żaden tekst dla rodzica do przeniesienia. Zostaje:
 
-| Gdzie                                                       | Co i dlaczego                                                                                     |
-| ----------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
-| `src/lib/money/currencies.ts`                               | „zł”: znak waluty, ten sam w obu językach (przycisk paska na obu stronach).                       |
-| `src/i18n/messages/es/levels.ts`, `es/pages.ts`             | „złoty”, „zł”: nazwa waluty w hiszpańskim tekście.                                                |
-| `src/lib/clock/engine.ts`                                   | Nazwy przypadków `knownBad` (dane testu żywotności) z nazwą trybu („Połącz”).                     |
-| `src/lib/clock/play.ts`                                     | Komunikat błędu programisty z id trybu („Połącz”).                                                |
-| `src/lib/odd-one-out/icons.ts`, `icons/*.ts`, `pictures.ts` | Wewnętrzne nazwy ikon i kategorii rysunków; widok nazywa obrazek numerem („Dibujo 1.1”).          |
-| `src/lib/pattern-lines/patterns.ts`                         | Wewnętrzne nazwy wzorów szlaczków.                                                                |
-| `src/lib/shadows/families.ts`, `shadows/pictures/*`         | Wewnętrzne nazwy rodzin, póz i części rysunków; widok nazywa je numerem („Dibujo 1”, „Sombra 1”). |
-| Komentarze w całym `src`                                    | Cytują polskie napisy i pojęcia domeny.                                                           |
+| Gdzie                                               | Co i dlaczego                                                                                     |
+| --------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| `src/lib/money/currencies.ts`                       | „zł”: znak waluty, ten sam w obu językach (przycisk paska na obu stronach).                       |
+| `src/i18n/messages/es/levels.ts`, `es/pages.ts`     | „złoty”, „zł”: nazwa waluty w hiszpańskim tekście.                                                |
+| `src/lib/clock/engine.ts`                           | Nazwy przypadków `knownBad` (dane testu żywotności) z nazwą trybu („Połącz”).                     |
+| `src/lib/clock/play.ts`                             | Komunikat błędu programisty z id trybu („Połącz”).                                                |
+| `src/lib/odd-one-out/icons.ts`, `pictures.ts`       | Wewnętrzne nazwy ikon i kategorii rysunków; widok nazywa obrazek numerem („Dibujo 1.1”).          |
+| `src/lib/pattern-lines/patterns.ts`                 | Wewnętrzne nazwy wzorów szlaczków.                                                                |
+| `src/lib/shadows/families.ts`, `shadows/pictures/*` | Wewnętrzne nazwy rodzin, póz i części rysunków; widok nazywa je numerem („Dibujo 1”, „Sombra 1”). |
+| Komentarze w całym `src`                            | Cytują polskie napisy i pojęcia domeny.                                                           |
