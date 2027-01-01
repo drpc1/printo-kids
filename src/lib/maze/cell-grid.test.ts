@@ -130,10 +130,12 @@ void describe("cell grid: sides and neighbours", () => {
 });
 
 void describe("cell grid: the size on the sheet", () => {
-  void test("the alley is within 10% of the alley of the level, in every single cell", () => {
+  void test("the alley is within 10% of the alley of the level, in the circle from Poziom 3 about 20% narrower at most", () => {
     for (const { grid, level, name } of CASES) {
       const wanted = 190 / (LEVELS.find((entry) => entry.id === level)?.columns ?? 0);
-      const near = (width: number): boolean => Math.abs(width / wanted - 1) <= 0.1;
+      const extraRing = grid.shape === "kolo" && level !== "lat3" && level !== "lat4";
+      const least = (extraRing ? 0.79 : 0.9) * wanted;
+      const near = (width: number): boolean => width >= least && width <= 1.1 * wanted;
       assert.ok(near(grid.alley), `${name}: ${grid.alley} instead of ${wanted}`);
       grid.cells.forEach((_, cell) => {
         const width = widthAt(grid, cell);
@@ -165,6 +167,24 @@ void describe("cell grid: the size on the sheet", () => {
       assert.ok(right - left <= 190 + EPSILON && right - left > 165, `${name}: ${right - left} wide`);
       assert.ok(bottom - top <= 235 + EPSILON && bottom - top > 165, `${name}: ${bottom - top} high`);
     }
+  });
+
+  void test("the circle has one ring more from Poziom 3", () => {
+    const rings = casesOf("kolo").map(({ grid, level }) => {
+      const radii = grid.sides.flatMap(({ line }) => (line.kind === "arc" ? [line.radius.toFixed(2)] : []));
+      // The circles are the walls around the rings and the one around the finish.
+      return { level, rings: new Set(radii).size - 1 };
+    });
+    assert.deepEqual(
+      rings.filter(({ level }) => level !== "lat3"),
+      [
+        { level: "lat4", rings: 5 },
+        { level: "lat5", rings: 7 },
+        { level: "lat6", rings: 8 },
+        { level: "lat7", rings: 10 },
+        { level: "nastolatek", rings: 14 },
+      ],
+    );
   });
 
   void test("the finish of the circle has a radius of at least 10 mm, so the word Meta fits in it", () => {
