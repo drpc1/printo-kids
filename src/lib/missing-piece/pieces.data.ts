@@ -33,8 +33,6 @@ export const PIECE_TABLE: Readonly<Record<string, string>> = {
     "29effd6dff2bf7b6dff2fffffff7ffff73effbccc0e6bffb9dccffff666333333676a99166bffb9dceefff666333b33e6e8991efddffffffffff7ffbdfffffffbbd8ce00ef0afffb919ce04febffff39101",
   "zonkil-2":
     "29aa792df52ba792df5230efff51ef52e7ff12ccc444aff399cefbdf462239fff466299844aff399cef3bf462239fff466299840004629fef31400402fffffff30108820fff790900100400ffe793210100",
-  "lawenda-2":
-    "29aa792df52ba792df52d4cf13eefff51403028cc4c4aff399ceffff46623bfff466299904aff399ceffff46623bfff46629990600dfefefe3c00e9ddfffffff30400400fffffff20100440fed703100110",
   "jablko-2":
     "effffffffffbffbffff7fffffffffffffffffb9efdceffffffff7ff6ff7bffffffff9dffdeffffbfff7ff6ff6bffffffff9dfb7f77ffffffffffbefffffffffefffffffff9dffdefffffffffffdfffffff1",
   "gruszka-2":
@@ -247,8 +245,6 @@ export const PIECE_TABLE: Readonly<Record<string, string>> = {
     "830fffa3e470fffa3e47e3efffffffffff17ef1cf1008fffffffffffff70f70f70ef08f3008ffffffffff7ff60f70f70ef08f30f700f70cf30ed1effffffffffffffffbfffdffffff7f1ce106f00b708f30",
   "auta-11":
     "830fffa3e470fffa3e47efffd3effffff7f7ef0ee108fff3cfffffffff78b78b707f0cd308fff38ffffff7ff68b78b707f0cd30f708f70cf30ed1effffffffefffffffbfffdfffeffff16e107f08b708d30",
-  "auta-12":
-    "bfdfbffffffdfbfffff7dffffffffffff7ffff1ee108f7f5cfff9f77fffbffbf73ffcdf708f7f5cfffbd77fffbffbf73ffcdfb8fffcff7efffff1edcffdcfffefffffffff9dffdffffffffbfffbff7fff71",
   "auta-13":
     "83affffbeffbffffbee7ffffd3effffdffffee1ef108ffffffffffffff79f79f70ff8cf308ffffffffffffff79f79f70ff8cf30ff0dff7cf30ed1efffffff7eff7ffffbffffffffff7ffffbfff38f7f7f71",
   "lodki-1":
@@ -323,8 +319,6 @@ export const PIECE_TABLE: Readonly<Record<string, string>> = {
     "6beeffeffd6feffeffc675efffdffff7fffb969dd4c7effffddfffffe7767bfffce62bb9c7fffffddfffffef667bfffce62bb96640fffffffffeffffffffffffffffffdffffffffffffdcc0eef06770bb30",
   "drzewa-9":
     "fbefffffff7bffbffff7ffffffffffff73e7c6ccc066fffdddceffff6663337ff776a9996ebff9bdcefff76e633bbbbeee8999efdffffffffff7ffffdfdfffeffff7fe62fffffffbbb9cec2fefffbf39b11",
-  "pojazdy-specjalne-1":
-    "8ffffffffffbfffffff7ffdffffffffff7ffff1ef108ffffffffffffff7bf7bff6ffadf718ffffffffffffff6bf7bf76ff9dfb07f0dfffeff3ef5fffffffffffffffffffffdfffffffffffffffaff7ffff1",
   "pojazdy-specjalne-2":
     "b38fffffeef0fffffee7cfffffffffffffe7f71ef108ffffdfffffffff78f78f70ff0cf308ffffdfffffffff78f78f70ff0cf347f0dfffcdfffd1eb8f1088fffffffffbffffffffff7ffffb0ffbff7fff71",
   "pojazdy-specjalne-3":
@@ -765,8 +759,6 @@ export const PIECE_TABLE: Readonly<Record<string, string>> = {
     "fbefffffff7bffbffff7ffffffffffff7fffffdedceefbee7defffff6f6b7bffffffbdb97ef77dbcefffffeb6b7bffffff9db9befffffffff7bef7bfffbff7fff7ffffbdfffffffff7f1ae0ffe8ff388a30",
   "wianki-4":
     "fefffffffffbffbffff7ffffffffffffffffffdefdeeffffffffffffffffffffffffffff7efffdbffffff7ffefffffffffdffbffff7fdff5fffffffbfffbdfb7fffff7ffb7ff6fffffffffffbfffebffff1",
-  "wianki-5":
-    "fefffffffffbffbffff7dfffbffdfaeeffbffffeffffffffffffebffffffdffffffff7ff7efffdbffdffd7ffefefffffffdfebbffffffffff7fffffffffffff7ffffffff57b757fffffffdbfffdfffeff51",
   "wianki-6":
     "fefffffffffbffbffff75fffbffffffffeffffffffffffffffffffffffffffffffffffff7efffdbffffff7ffefffffffffdffbffffffdff7fffffffafffbdff7ffbef5ffb7ff6fff7dffffffbfffeffff71",
   "wianki-7":
@@ -889,8 +881,6 @@ export const PIECE_TABLE: Readonly<Record<string, string>> = {
     "a7affffbf5faffffbf5fefffbffffffff7f31edcf2a28fffffffffff6efff73fb2e798f5229fffffffffff6efff33fb2e798f56e3077ff7fffbffbffffffff7fffbfffffffffffffff8ff7fff760f308b30",
   "pisanka-2":
     "affffffffffbffbffff77ffffdfffffff6fffbdefdeeffffffdffff6f77bffffffffbdfb7efffdbffffff7fe6bffffffff9dfbfffffffffff7fffbfeffdcff6efffefdfff9dffceffdffddfffdfffeffff1",
-  "szyszka-2":
-    "abaffffffffbffbffff7ffffffffffffffffffdcede6bffbdffffffff773bfffffffb9dbf6bffb9ffefff7ff63bfffffffb9db76727ffffffbdc9efffffffffffffffffffbdffdeffdf5ce7fffffff39db1",
   "zoladz-2":
     "edef7ffffdbff7ffffcbfffffdffff7fffff1f9fe6cffff3ffffbfffc7fffffffe773fddcffff3ffffffffc7fffffffe773fdd6733fffffffffffffffffefffffff7fffffdfffff3bddeffffffffbf3b9d1",
   "chmura-2":
@@ -917,8 +907,4 @@ export const PIECE_TABLE: Readonly<Record<string, string>> = {
     "0d1a7cfffff1979ffff7fbfd5befffbfffffff14ce108f02844effff22711fffffffbccf108f02804effff22619fffffffb88b106080f708900814264fff708910800066ffffffffffffdd9fffdfffeff70",
   "wiatrak-2":
     "29eefd6df73b97a2dfd639eef59bff3fffffffdccce79ffb85deffff76713bffffffb899729ff98bceffffa6613bffffff9899bfedffbffff7ffe1666ffefffe38d84c66fffffff389d04c6fddffdd30991",
-  "pagoda-2":
-    "2dbefdfffffbb7bffff7fffffffffffffefffb1ccc808ff389cfffff27703fffffff18d9108ff185eefff74e60bbffffff189b3676fffffff3dcdefeeffffffffffeedfefffffffffdfeffffffffffffff1",
-  "blok-2":
-    "ff5ffffffe70ffbfffe74fffbffefffdf6fffbefff19f7fc7edfbdf3f7dfffff7fffcff308f7fc3efefdf3feafffff7fffcff3888fdccf76ef32ef98efdcff6ef72efd9ffddffeeff5eff19ff9dffcef740",
 };

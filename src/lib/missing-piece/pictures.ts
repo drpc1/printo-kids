@@ -84,8 +84,9 @@ export const MISSING_PIECE_FAMILIES: readonly string[] = [
   "blok-2",
 ];
 
-/** Drawings with a visible cutout flaw: left out of this card only. */
+/** Drawings left out of this card only: a visible cutout flaw, or a wrong piece that looks right in the hole. */
 export const SKIPPED_PICTURES: ReadonlySet<string> = new Set([
+  // A visible cutout flaw.
   "safari-5",
   "safari-8",
   "bajka-9",
@@ -98,6 +99,14 @@ export const SKIPPED_PICTURES: ReadonlySet<string> = new Set([
   "szkola-5",
   "instrumenty-3",
   "plaza-6",
+  // A wrong piece goes on with a repeated pattern or adds a wheel that fits.
+  "wianki-5",
+  "auta-12",
+  "pojazdy-specjalne-1",
+  "pagoda-2",
+  "szyszka-2",
+  "blok-2",
+  "lawenda-2",
 ]);
 
 const FAMILY_OF = new Map<string, string>(
@@ -233,7 +242,6 @@ export const TELLING_PARTS: readonly TellingPart[] = [
   { pictureId: "traktor-2", cell: { col: 0, row: 2 }, part: "duże koło", without: [{ col: 2, row: 2 }] },
   { pictureId: "ciezarowka-2", cell: { col: 0, row: 2 }, part: "koło" },
   { pictureId: "kurtka-2", cell: { col: 1, row: 0 }, part: "kaptur" },
-  { pictureId: "blok-2", cell: { col: 1, row: 2 }, part: "drzwi" },
 ];
 
 /** The entry of the list for this hole of the 3×3 grid, or undefined. */

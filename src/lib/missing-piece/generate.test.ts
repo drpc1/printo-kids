@@ -17,9 +17,9 @@ const holesOfLevel = (id: MissingPieceLevelId) =>
 void describe("holes the generator may use", () => {
   // The numbers of plan.md, „Ustalenia z fazy 1”: another number means another set of pieces than approved.
   for (const [id, count] of [
-    ["latwy", 107],
-    ["sredni", 1823],
-    ["trudny", 3716],
+    ["latwy", 106],
+    ["sredni", 1782],
+    ["trudny", 3652],
   ] as const) {
     void test(`${id}: ${count}, as in the approved plan`, () => {
       assert.equal(holesOfLevel(id).length, count);
@@ -108,7 +108,7 @@ void describe("generateMissingPieceCard", () => {
         [hole(puzzle), ...puzzle.pieces.map(({ col, row }) => `${col},${row}`).sort()].join(" "),
       );
       // Every family with a hole appears, most pictures do, and neither the hole nor the wrong pieces are fixed.
-      assert.equal(families, { latwy: 50, sredni: 69, trudny: 71 }[level.id], level.id);
+      assert.equal(families, { latwy: 49, sredni: 65, trudny: 68 }[level.id], level.id);
       assert.ok(pictures >= { latwy: 100, sredni: 280, trudny: 370 }[level.id], `${level.id}: ${pictures} pictures`);
       if (level.holes === "dowolne") assert.ok(holes > 2 * pictures, `${level.id}: ${holes} holes`);
       assert.ok(sets > 1.2 * holes, `${level.id}: ${sets} sets of pieces`);
