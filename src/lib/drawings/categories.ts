@@ -16,7 +16,11 @@ export interface PictureCategoryInfo {
 }
 
 export const PICTURE_CATEGORIES: readonly PictureCategoryInfo[] = [
-  { id: "zwierzeta", name: "Zwierzęta", familyIds: ["zwierzeta", "psy", "koty", "zwierzatka", "dinozaury"] },
+  {
+    id: "zwierzeta",
+    name: "Zwierzęta",
+    familyIds: ["zwierzeta", "psy", "koty", "zwierzatka", "dinozaury", "zwierzeta-swiata"],
+  },
   { id: "ptaki-owady", name: "Ptaki i owady", familyIds: ["ptaki", "motyle", "chrzaszcze"] },
   {
     id: "morze",
