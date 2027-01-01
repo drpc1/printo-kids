@@ -54,7 +54,7 @@ Reguły karty, które sprawdza `missingPieceCardProblems`:
 3. Dziura i kawałki nie są ubogie: rysunek zajmuje co najmniej próg pola (start: 25%). Na najłatwiejszym poziomie dziura jest na zatwierdzonej liście części.
 4. Zagadka ma cztery kawałki, a dokładnie jeden to dobry.
 5. Każde dwa z czterech kawałków różnią się w kolorze i w szarości co najmniej o próg (start: 0,12).
-6. Brzeg każdego błędnego kawałka nie zgadza się z obrazkiem wokół dziury, w kolorze i w szarości. Obowiązują dwa warunki: niezgodność przy tolerancji przesunięcia 3% boku obrazka wynosi co najmniej próg (start: 0,06), a niezgodność przy tolerancji 1% jest większa niż u dobrego kawałka co najmniej o drugi próg (start: 0,03).
+6. Brzeg każdego błędnego kawałka nie zgadza się z obrazkiem wokół dziury, w kolorze i w szarości. Obowiązują dwa warunki: niezgodność przy tolerancji przesunięcia 3% boku obrazka wynosi co najmniej próg (0,09), a niezgodność przy tolerancji 1% jest większa niż u dobrego kawałka co najmniej o drugi próg (0,045).
 7. Błędny kawałek nie jest prawie lustrzanym odbiciem dobrego (start: 0,12).
 8. Odpadła razem z kawałkami z rodziny.
 9. Dobre kawałki nie stoją we wszystkich zagadkach na tym samym miejscu.
@@ -71,13 +71,13 @@ Te wartości obowiązują w fazach 2–4. Powody i daty: `change.md`, „Decyzje
 
 | Poziom | `grid` | `holes`   | Dziury | Rysunki | Rodziny |
 | ------ | ------ | --------- | ------ | ------- | ------- |
-| łatwy  | 3      | `czesci`  | 110    | 110     | 50      |
-| średni | 3      | `dowolne` | 1868   | 322     | 69      |
-| trudny | 4      | `dowolne` | 3792   | 444     | 71      |
+| łatwy  | 3      | `czesci`  | 107    | 107     | 50      |
+| średni | 3      | `dowolne` | 1823   | 320     | 69      |
+| trudny | 4      | `dowolne` | 3716   | 443     | 71      |
 
-Liczby daje `poziomy.mts`: 460 rysunków z 74 rodzin, po odjęciu `SKIPPED`, z regułami 3 i 5–7. Dziura się liczy, gdy ma co najmniej jedną trójkę dobrych błędnych kawałków. Każdy poziom ma zapas, więc progi zostają bez zmian.
+Liczby pilnuje `generate.test.ts`: 460 rysunków z 74 rodzin, po odjęciu `SKIPPED_PICTURES`, z regułami 3 i 5–7. Dziura się liczy, gdy ma co najmniej jedną trójkę dobrych błędnych kawałków. Każdy poziom ma zapas.
 
-**Progi** (`LIMITS` i `LIMITS.seam.own` w `miary.mts`): wypełnienie 25%; różnica kawałków 0,12; niezgodność brzegu 0,06 przy tolerancji 3% i przewaga 0,03 przy 1%; różnica lustrzana 0,12.
+**Progi** (`LIMITS` w `src/lib/missing-piece/measure.ts`): wypełnienie 25%; różnica kawałków 0,12; niezgodność brzegu 0,09 przy tolerancji 3% i przewaga 0,045 przy 1%; różnica lustrzana 0,12. Progi brzegu obowiązują od decyzji z 2027-01-01 (`change.md`, sesja 6); `miary.mts` i `poziomy.mts` mają jeszcze wartości z fazy 1.
 
 **Odpadło**: kawałki z rodziny, a z nimi reguła 8, osobne progi, lista `VERSION_FAMILIES`, arkusz par granicznych (punkt 3 fazy 1) i krok 1.9. Numery pozostałych reguł się nie zmieniają, bo odwołują się do nich skrypty.
 

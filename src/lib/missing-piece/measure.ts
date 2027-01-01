@@ -19,16 +19,16 @@ export const sameCell = (a: Cell, b: Cell): boolean => a.col === b.col && a.row 
 export const cellsOf = (grid: Grid): Cell[] =>
   Array.from({ length: grid * grid }, (_, index) => ({ col: index % grid, row: Math.floor(index / grid) }));
 
-/** The limits chosen in phase 1 (`context/changes/missing-piece/plan.md`, „Ustalenia z fazy 1”). */
+/** The approved limits (`context/changes/missing-piece/plan.md`, „Ustalenia z fazy 1”): a change of one is a decision, not a fix. */
 export const LIMITS = {
   /** Least share of a field that the drawing takes. */
   ink: 0.25,
   /** Least difference of any two pieces of a puzzle. */
   difference: 0.12,
   /** Least mismatch of the edge of a wrong piece when it may slide by 3% of the picture. */
-  misfit: 0.06,
+  misfit: 0.09,
   /** By how much that edge must be worse than the edge of the right piece when it may slide by 1%. */
-  misfitLead: 0.03,
+  misfitLead: 0.045,
   /** Least difference of a wrong piece from the mirror image of the right one. */
   mirror: 0.12,
 } as const;

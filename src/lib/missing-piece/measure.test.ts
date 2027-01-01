@@ -169,7 +169,7 @@ void describe("the edge of a piece in a hole", () => {
     const wrong = edgeMisfit(along, 3, cell(1, 1), cell(0, 0), "color", 1);
     assert.equal(right, 1);
     assert.equal(wrong, 1);
-    assert.ok(edgeMisfit(along, 3, cell(1, 1), cell(0, 0), "color", 3) >= 0.06);
+    assert.ok(edgeMisfit(along, 3, cell(1, 1), cell(0, 0), "color", 3) >= 0.09);
     assert.ok(!edgeMismatches(along, 3, cell(1, 1), cell(0, 0)));
   });
 

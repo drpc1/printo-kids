@@ -45,7 +45,7 @@ void describe("pictures of the missing piece card", () => {
   void test("every telling part is a 3×3 field of a picture on the card, listed once", () => {
     const places = TELLING_PARTS.map(({ pictureId, cell }) => `${pictureId}@${cell.col},${cell.row}`);
     assert.ok(unique(places));
-    assert.equal(TELLING_PARTS.length, 110);
+    assert.equal(TELLING_PARTS.length, 107);
     for (const { pictureId, cell, part, without = [] } of TELLING_PARTS) {
       assert.ok(familyOfPicture(pictureId) !== undefined, pictureId);
       assert.ok(part.length > 0, pictureId);

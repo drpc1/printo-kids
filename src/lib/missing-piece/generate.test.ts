@@ -15,13 +15,13 @@ const holesOfLevel = (id: MissingPieceLevelId) =>
   MISSING_PIECE_PICTURES.flatMap((pictureId) => puzzleHoles(pictureId, missingPieceLevelById(id)));
 
 void describe("holes the generator may use", () => {
-  // The numbers of phase 1 (plan.md, „Ustalenia z fazy 1”): another number means another set of pieces than approved.
+  // The numbers of plan.md, „Ustalenia z fazy 1”: another number means another set of pieces than approved.
   for (const [id, count] of [
-    ["latwy", 110],
-    ["sredni", 1868],
-    ["trudny", 3792],
+    ["latwy", 107],
+    ["sredni", 1823],
+    ["trudny", 3716],
   ] as const) {
-    void test(`${id}: ${count}, as measured in phase 1`, () => {
+    void test(`${id}: ${count}, as in the approved plan`, () => {
       assert.equal(holesOfLevel(id).length, count);
     });
   }

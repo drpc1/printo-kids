@@ -39,7 +39,7 @@
   - Tradeoff: Zostają wątpliwe `lokomotywy-5` i `kosciol-2`, więc więcej rysunków trzeba pominąć ręcznie.
   - Confidence: MEDIUM — jak wyżej.
   - Blind spot: Jak wyżej.
-- **Decision**: PENDING (decyzja użytkowniczki, kroki 2.5 i 2.7)
+- **Decision**: FIXED (Fix B, decyzja użytkowniczki 2027-01-01: 0,09 i 0,045). Lista rysunków do pominięcia czeka na jej zgodę (`change.md`, sesja 6)
 
 ### F2 — Testy nie sprawdzały różnorodności kart
 
