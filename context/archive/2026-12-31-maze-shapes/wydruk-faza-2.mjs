@@ -1,6 +1,6 @@
 /* eslint-disable -- jednorazowy skrypt wydruku, nie kod produktu */
 // Karty próbne fazy 2 w jednym pliku PDF: prawdziwy generator, układ i rysunek (ShapedMazeSheet), bez makiety.
-// Uruchom w katalogu repozytorium: node context/changes/maze-shapes/wydruk-faza-2.mjs
+// Uruchom w katalogu repozytorium: node context/archive/2026-12-31-maze-shapes/wydruk-faza-2.mjs
 // Przy tych samych ziarnach powstają te same karty. Drukuj w skali 100%, bez dopasowania do strony.
 import { readFileSync, rmSync } from "node:fs";
 import { dirname, resolve } from "node:path";
