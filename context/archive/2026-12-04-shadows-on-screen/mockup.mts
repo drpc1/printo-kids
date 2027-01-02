@@ -35,7 +35,11 @@ function themeTokens(): string {
     .replace(/\/\*[\s\S]*?\*\//g, "")
     .split(";")
     .map((line) => line.trim())
-    .filter((line) => /^--(background|foreground|card|primary|primary-foreground|muted|muted-foreground|border|symmetry-[a-z]+):/.test(line))
+    .filter((line) =>
+      /^--(background|foreground|card|primary|primary-foreground|muted|muted-foreground|border|symmetry-[a-z]+):/.test(
+        line,
+      ),
+    )
     .map((line) => `${line};`)
     .join("\n        ");
 }
@@ -54,14 +58,18 @@ function cardsFor(levelIndex: number): Compact[] {
     const key = card.pictures.join(",");
     if (keys.has(key) || rasters.some((raster) => raster === undefined)) continue;
     keys.add(key);
-    cards.push({ i: rasters.map((r) => r!.image), h: rasters.map((r) => r!.shadow), o: card.shadowOrder });
+    cards.push({ i: rasters.map((r) => r!.image), h: rasters.map((r) => r!.shadow!), o: card.shadowOrder });
   }
   if (cards.length < CARDS_PER_LEVEL) throw new Error(`za mało kart ${level.id}: ${cards.length}`);
   return cards;
 }
 
 const data = {
-  levels: SHADOWS_LEVELS.map((level, index) => ({ id: level.id, label: LEVEL_LABELS[level.id], cards: cardsFor(index) })),
+  levels: SHADOWS_LEVELS.map((level, index) => ({
+    id: level.id,
+    label: LEVEL_LABELS[level.id],
+    cards: cardsFor(index),
+  })),
 };
 
 function radios(name: string, options: readonly { id: string; label: string; hint?: string }[]): string {
@@ -84,8 +92,16 @@ const setup = `
     data.levels.map((level) => ({ id: level.id, label: level.label })),
   )}</fieldset>
   <fieldset><legend>Stuknięcie kropki, która ma już kreskę</legend>${radios("retap", [
-    { id: "remove", label: "A. Zdejmuje kreskę", hint: "kreska znika od razu; żeby połączyć inaczej, stuka się dwie kropki od nowa" },
-    { id: "move", label: "B. Zaznacza kropkę, kreska czeka na przeniesienie", hint: "kreska zostaje (blednie), stuknięcie kropki po drugiej stronie ją przenosi, drugie stuknięcie tej samej kropki ją zdejmuje" },
+    {
+      id: "remove",
+      label: "A. Zdejmuje kreskę",
+      hint: "kreska znika od razu; żeby połączyć inaczej, stuka się dwie kropki od nowa",
+    },
+    {
+      id: "move",
+      label: "B. Zaznacza kropkę, kreska czeka na przeniesienie",
+      hint: "kreska zostaje (blednie), stuknięcie kropki po drugiej stronie ją przenosi, drugie stuknięcie tej samej kropki ją zdejmuje",
+    },
   ])}</fieldset>
   <fieldset><legend>Kolor kreski</legend>${radios("color", [
     { id: "primary", label: "Kolor akcentu (zielony)", hint: "jak obwódka w „Który nie pasuje”" },

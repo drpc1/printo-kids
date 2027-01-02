@@ -71,4 +71,4 @@ Sprawdzone: wszystkie 684 szare pliki istnieją, żaden nie jest zbędny i każd
 - **Location**: public/drawings/*-cien.png (117 plików, 2,9 MB)
 - **Detail**: Pokazywały je tylko cztery karty, które mają teraz szare kopie. „Cienie” biorą czarne pliki z `public/shadows/`, a porównywanie cieni używa masek z kodu. Pliki są nadal wdrażane i wymaga ich test katalogu.
 - **Fix**: Zostawić w tym PR. Usunięcie wymaga zmiany `RasterPicture.shadow`, `shadows-cutout.mjs` i testu, więc to osobne sprzątanie.
-- **Decision**: PENDING
+- **Decision**: FIXED (osobna zmiana po scaleniu PR 843: 117 plików usuniętych, `RasterPicture.shadow` mają tylko obrazki „Cieni”)
