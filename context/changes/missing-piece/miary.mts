@@ -1,3 +1,6 @@
+// @ts-nocheck — historia fazy 1. Miary karty są teraz w src/lib/missing-piece/measure.ts (te same wyniki, sprawdzone na
+// wszystkich parach 460 rysunków 2027-01-01); tu nic nie zmieniać. Lista FAMILIES czyta dzisiejszy
+// katalog, więc ma już rodzinę `zwierzeta-swiata`, której karta nie używa.
 // Miary karty „Brakujący element”: kwadrat obrazka, skalowanie do 96×96 i reguły 3 oraz 5–8 z plan.md. Faza 2 przenosi je
 // do src/lib/missing-piece/measure.ts bez zmiany wyników. Wszystko liczy się na liczbach całkowitych, a `sharp` tylko
 // dekoduje PNG, więc wynik jest taki sam na każdym komputerze.

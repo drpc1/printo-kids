@@ -45,7 +45,7 @@ Model: `MissingPieceCard { levelId, puzzles: { pictureId, hole: Cell, pieces: Ce
 
 **Dane.** Skrypt porównuje kawałki w plikach PNG i zapisuje tabelę dozwolonych par. Generator i reguły czytają tylko tabelę, więc działają od razu, tak samo w przeglądarce i w Node. Osobny test liczy miary od nowa z plików i porównuje je z tabelą.
 
-**Rodziny, które nie wchodzą** (decyzja 2026-12-31): `morskie-kawaii`, `kraby`, `zwierzatka`, `autka`, `astronauci`, `pilkarze`, `baletnice`, `rycerze`, `dziewczynki`, `chlopcy`, `roboty`, `balwanki`, `stracharze`, `samoloty`, `klucze`, `lampki`. Zostają 472 rysunki, a po pominiętych z wadą wycięcia 460.
+**Rodziny, które nie wchodzą** (decyzja 2026-12-31): `morskie-kawaii`, `kraby`, `zwierzatka`, `autka`, `astronauci`, `pilkarze`, `baletnice`, `rycerze`, `dziewczynki`, `chlopcy`, `roboty`, `balwanki`, `stracharze`, `samoloty`, `klucze`, `lampki`. Od 2027-01-02 nie wchodzi też 18 rodzin, które stylem odstają od reszty: płaskie (`dinozaury`, `lodki`, `konewki`, `drzewa`, `pojazdy-specjalne`, `psy`, `sport`, `szkola`, `meble`) i z grubą czarną kreską (`chrzaszcze`, `korony`, `kapelusze`, `owoce-lata`, `letnie-rzeczy`, `lato-plaza`, `instrumenty`, `ryby-tropikalne`, `rakiety`). Karta stawia obok siebie trzy rysunki, więc różnice stylu widać od razu. Na innych kartach te rodziny zostają, a tu mogą wrócić, gdy dostaną nowe rysunki w stylu docelowym i ktoś obejrzy ich wycięcia.
 
 Reguły karty, które sprawdza `missingPieceCardProblems`:
 
@@ -54,7 +54,7 @@ Reguły karty, które sprawdza `missingPieceCardProblems`:
 3. Dziura i kawałki nie są ubogie: rysunek zajmuje co najmniej próg pola (start: 25%). Na najłatwiejszym poziomie dziura jest na zatwierdzonej liście części.
 4. Zagadka ma cztery kawałki, a dokładnie jeden to dobry.
 5. Każde dwa z czterech kawałków różnią się w kolorze i w szarości co najmniej o próg (start: 0,12).
-6. Brzeg każdego błędnego kawałka nie zgadza się z obrazkiem wokół dziury, w kolorze i w szarości. Obowiązują dwa warunki: niezgodność przy tolerancji przesunięcia 3% boku obrazka wynosi co najmniej próg (start: 0,06), a niezgodność przy tolerancji 1% jest większa niż u dobrego kawałka co najmniej o drugi próg (start: 0,03).
+6. Brzeg każdego błędnego kawałka nie zgadza się z obrazkiem wokół dziury, w kolorze i w szarości. Obowiązują dwa warunki: niezgodność przy tolerancji przesunięcia 3% boku obrazka wynosi co najmniej próg (0,09), a niezgodność przy tolerancji 1% jest większa niż u dobrego kawałka co najmniej o drugi próg (0,045).
 7. Błędny kawałek nie jest prawie lustrzanym odbiciem dobrego (start: 0,12).
 8. Odpadła razem z kawałkami z rodziny.
 9. Dobre kawałki nie stoją we wszystkich zagadkach na tym samym miejscu.
@@ -71,17 +71,17 @@ Te wartości obowiązują w fazach 2–4. Powody i daty: `change.md`, „Decyzje
 
 | Poziom | `grid` | `holes`   | Dziury | Rysunki | Rodziny |
 | ------ | ------ | --------- | ------ | ------- | ------- |
-| łatwy  | 3      | `czesci`  | 110    | 110     | 50      |
-| średni | 3      | `dowolne` | 1868   | 322     | 69      |
-| trudny | 4      | `dowolne` | 3792   | 444     | 71      |
+| łatwy  | 3      | `czesci`  | 74     | 74      | 34      |
+| średni | 3      | `dowolne` | 1110   | 195     | 47      |
+| trudny | 4      | `dowolne` | 2410   | 293     | 50      |
 
-Liczby daje `poziomy.mts`: 460 rysunków z 74 rodzin, po odjęciu `SKIPPED`, z regułami 3 i 5–7. Dziura się liczy, gdy ma co najmniej jedną trójkę dobrych błędnych kawałków. Każdy poziom ma zapas, więc progi zostają bez zmian.
+Liczby pilnuje `generate.test.ts`: 306 rysunków z 53 rodzin, po odjęciu `SKIPPED_PICTURES`, z regułami 3 i 5–7. Dziura się liczy, gdy ma co najmniej jedną trójkę dobrych błędnych kawałków. Każdy poziom ma zapas.
 
-**Progi** (`LIMITS` i `LIMITS.seam.own` w `miary.mts`): wypełnienie 25%; różnica kawałków 0,12; niezgodność brzegu 0,06 przy tolerancji 3% i przewaga 0,03 przy 1%; różnica lustrzana 0,12.
+**Progi** (`LIMITS` w `src/lib/missing-piece/measure.ts`): wypełnienie 25%; różnica kawałków 0,12; niezgodność brzegu 0,09 przy tolerancji 3% i przewaga 0,045 przy 1%; różnica lustrzana 0,12. Progi brzegu obowiązują od decyzji z 2027-01-01 (`change.md`, sesja 6); `miary.mts` i `poziomy.mts` mają jeszcze wartości z fazy 1.
 
 **Odpadło**: kawałki z rodziny, a z nimi reguła 8, osobne progi, lista `VERSION_FAMILIES`, arkusz par granicznych (punkt 3 fazy 1) i krok 1.9. Numery pozostałych reguł się nie zmieniają, bo odwołują się do nich skrypty.
 
-**Rysunki.** Tylko na tej karcie jest pominiętych 12 rysunków z wadą: `safari-5`, `safari-8`, `bajka-9`, `parasole-7`, `auta-8`, `ryby-tropikalne-7`, `sport-1`, `sport-7`, `szkola-2`, `szkola-5`, `instrumenty-3`, `plaza-6` (`SKIPPED` w `miary.mts`). Rysunki z miękkim konturem zostają; ich ostrość na papierze sprawdza faza 4. Większy margines kwadratu mają rysunki z `WIDER_MARGIN` w `miary.mts`.
+**Rysunki.** Tylko na tej karcie jest pominiętych 6 rysunków z wadą: `safari-5`, `safari-8`, `bajka-9`, `parasole-7`, `auta-8`, `plaza-6`, oraz 6 rysunków, w których błędny kawałek wygląda na pasujący: `wianki-5`, `auta-12`, `pagoda-2`, `szyszka-2`, `blok-2` i `lawenda-2` (`SKIPPED_PICTURES` w `src/lib/missing-piece/pictures.ts`). `pagoda-2`, `szyszka-2` i `blok-2` były jedynymi rysunkami swoich rodzin. Wady mają też `ryby-tropikalne-7`, `sport-1`, `sport-7`, `szkola-2`, `szkola-5` i `instrumenty-3`, a mylący kawałek `pojazdy-specjalne-1`: wypadły z całymi rodzinami i trzeba o nich pamiętać, gdy rodzina wraca. Rysunki z miękkim konturem zostają; ich ostrość na papierze sprawdza faza 4. Większy margines kwadratu mają rysunki z `WIDER_MARGIN` w `miary.mts`.
 
 **Dziury.** Średni i trudny poziom mogą trafić na dziurę z listy części.
 
@@ -400,16 +400,16 @@ Nowy klucz `brakujacy` w ustawieniach jest opcjonalny, więc starsze profile wcz
 
 #### Automated
 
-- [ ] 2.1 Testy jednostkowe: `npm test`
-- [ ] 2.2 Lint, zależności i typy: `npm run lint`, `npm run depcruise`, `npx astro check`
-- [ ] 2.3 Tabela zgadza się z miarami policzonymi od nowa z plików PNG
-- [ ] 2.4 Karta na każdym poziomie powstaje w mniej niż 5 s czasu CPU, bez wyczerpania prób na 500 ziarnach
+- [x] 2.1 Testy jednostkowe: `npm test` — ac5a6356
+- [x] 2.2 Lint, zależności i typy: `npm run lint`, `npm run depcruise`, `npx astro check` — ac5a6356
+- [x] 2.3 Tabela zgadza się z miarami policzonymi od nowa z plików PNG — ac5a6356
+- [x] 2.4 Karta na każdym poziomie powstaje w mniej niż 5 s czasu CPU, bez wyczerpania prób na 500 ziarnach — ac5a6356
 
 #### Manual
 
-- [ ] 2.5 Podgląd kart z prawdziwego generatora, po kilka na poziom, w kolorze i w szarości: użytkowniczka nie znajduje zagadki z dwiema dobrymi odpowiedziami
-- [ ] 2.6 `/10x-impl-review` przed PR fazy
-- [ ] 2.7 Podgląd zagadek najbliższych progom na każdym poziomie, z błędnym kawałkiem wklejonym w dziurę: żaden nie pasuje
+- [x] 2.5 Podgląd kart z prawdziwego generatora, po kilka na poziom, w kolorze i w szarości: użytkowniczka nie znajduje zagadki z dwiema dobrymi odpowiedziami — 0285ddf6
+- [x] 2.6 `/10x-impl-review` przed PR fazy — ac5a6356
+- [x] 2.7 Podgląd zagadek najbliższych progom na każdym poziomie, z błędnym kawałkiem wklejonym w dziurę: żaden nie pasuje — 0285ddf6
 
 ### Phase 3: Strona, katalog, profil i języki
 

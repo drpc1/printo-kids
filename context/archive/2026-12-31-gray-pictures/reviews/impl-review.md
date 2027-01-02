@@ -18,9 +18,9 @@
 | Safety & Quality    | WARNING |
 | Architecture        | PASS    |
 | Pattern Consistency | PASS    |
-| Success Criteria    | WARNING |
+| Success Criteria    | PASS    |
 
-Sprawdzone: wszystkie 684 szare pliki istnieją, żaden nie jest zbędny i każdy odpowiada dzisiejszemu rysunkowi (średnia różnica jasności najwyżej 1,3 na 255). Dziesięć najjaśniejszych (m.in. płatek śniegu, chmura, gęś, iglo) ma czytelny kontur na ekranie. Kartka, gra na ekranie, wczytywanie przed drukiem i miniatury biorą szare kopie; „Cienie” dalej biorą czarne. `npm test`, lint, depcruise, `astro check` i build przeszły lokalnie, a `ci` i `smoke` w PR. Job `e2e` przeszedł przed scaleniem PR 842. Success Criteria ma WARNING, bo wydruk próbny 1:1 czeka na użytkowniczkę.
+Sprawdzone: wszystkie 684 szare pliki istnieją, żaden nie jest zbędny i każdy odpowiada dzisiejszemu rysunkowi (średnia różnica jasności najwyżej 1,3 na 255). Dziesięć najjaśniejszych (m.in. płatek śniegu, chmura, gęś, iglo) ma czytelny kontur na ekranie. Kartka, gra na ekranie, wczytywanie przed drukiem i miniatury biorą szare kopie; „Cienie” dalej biorą czarne. `npm test`, lint, depcruise, `astro check` i build przeszły lokalnie, a `ci` i `smoke` w PR. Job `e2e` przeszedł przed scaleniem PR 842. Wydruk próbny 1:1 użytkowniczka potwierdziła 2027-01-02: odcienie są w porządku.
 
 ## Findings
 
