@@ -409,7 +409,7 @@ Nowy klucz `brakujacy` w ustawieniach jest opcjonalny, więc starsze profile wcz
 
 - [ ] 2.5 Podgląd kart z prawdziwego generatora, po kilka na poziom, w kolorze i w szarości: użytkowniczka nie znajduje zagadki z dwiema dobrymi odpowiedziami
 - [x] 2.6 `/10x-impl-review` przed PR fazy — ac5a6356
-- [ ] 2.7 Podgląd zagadek najbliższych progom na każdym poziomie, z błędnym kawałkiem wklejonym w dziurę: żaden nie pasuje
+- [x] 2.7 Podgląd zagadek najbliższych progom na każdym poziomie, z błędnym kawałkiem wklejonym w dziurę: żaden nie pasuje — 0285ddf6
 
 ### Phase 3: Strona, katalog, profil i języki
 
