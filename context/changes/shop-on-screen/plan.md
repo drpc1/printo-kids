@@ -270,8 +270,8 @@ Brak. Ustawienia karty i zapisane profile się nie zmieniają.
 #### Manual
 
 - [ ] 1.6 Poziomy 1 i 4 na telefonie w pionie i w poziomie oraz na tablecie wyglądają jak makieta: w pionie metka pod towarem, w poziomie obok
-- [ ] 1.7 Użytkowniczka akceptuje teksty po polsku i angielsku
-- [ ] 1.8 `/10x-impl-review` fazy 1 jest zapisany w `reviews/`, a trafne uwagi poprawione przed PR
+- [x] 1.7 Użytkowniczka akceptuje teksty po polsku i angielsku — add9ef81
+- [x] 1.8 `/10x-impl-review` fazy 1 jest zapisany w `reviews/`, a trafne uwagi poprawione przed PR — add9ef81
 
 ### Phase 2: Próba i mutacje
 
