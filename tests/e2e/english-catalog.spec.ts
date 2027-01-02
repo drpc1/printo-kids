@@ -173,6 +173,6 @@ test("How it works is in English, with the card rows in catalog order", async ({
   await expect(screen).toContainText("‘Interactive’ tag");
   await expect(screen).toContainText("‘Interactive cards’ switch");
   await expect(screen).toContainText(
-    "Clock, Coding, Counting, Maths crossword, Number maze, Odd one out, Sequences, Shadows, Smallest to largest, Sudoku and Which has more",
+    "Clock, Coding, Counting, Little Shop, Maths crossword, Number maze, Odd one out, Sequences, Shadows, Smallest to largest, Sudoku and Which has more",
   );
 });

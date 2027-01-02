@@ -1,5 +1,5 @@
 // Provenance: english-version (phase 6; S-72, GitHub 700)
-// Protects the game views on /en/, on a 360 px phone: every one of the eleven cards opens from "Solve on screen", names the
+// Protects the game views on /en/, on a 360 px phone: every one of the twelve cards opens from "Solve on screen", names the
 // view, its fields and its buttons in English, leaves through the "Game in progress" question, and has a speaker that
 // reads the English sentence in a British voice (speech-mock.ts). A Polish voice alone gives no speaker. The rules of
 // the games and the Polish names are in the *-on-screen.spec.ts files, the speaker in depth in play-speaker.spec.ts.
@@ -52,6 +52,13 @@ const CARDS: readonly GameCard[] = [
       await view.locator(TOOL_SELECTOR).and(view.locator(":enabled")).first().click();
       await view.locator("[data-cell]:not([data-given])").first().click();
     },
+  },
+  {
+    path: "/en/shop",
+    title: "Little Shop",
+    names: [/^Card$/, /^Item 1$/, /^Pile of money 1$/, /^Rubber$/],
+    sentence: "How much do you pay? Match each price to the right money.",
+    move: (view) => joinDots(view, "good-0", "pile-0"),
   },
   {
     path: "/en/money",
@@ -280,8 +287,15 @@ test("/en/number-maze: the captions on the board are the English words of the sh
   await expectInsideWindow(page, captions.last(), "Finish");
 });
 
+/** A card of `CARDS` by its address, so a new card in the list does not change which one a test opens. */
+function cardAt(path: string): GameCard {
+  const card = CARDS.find((candidate) => candidate.path === path);
+  if (card === undefined) throw new Error(`no card at ${path}`);
+  return card;
+}
+
 test("/en/sudoku: a solved board offers a new board in English", async ({ page }) => {
-  const view = await openGame(page, CARDS[0], [LOCAL_BRITISH]);
+  const view = await openGame(page, cardAt("/en/sudoku"), [LOCAL_BRITISH]);
   const cells = view.locator("[data-cell]");
   const size = Math.sqrt(await cells.count());
   const block = { rows: Math.floor(Math.sqrt(size)), columns: size / Math.floor(Math.sqrt(size)) };

@@ -138,6 +138,7 @@ export const CARD_KINDS = [
     descriptionKey: "card.sklepik.description",
     href: "/shop",
     skills: ["czas-pieniadze", "liczby"],
+    onScreen: true,
   },
   {
     id: "kopiuj",

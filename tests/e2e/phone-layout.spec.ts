@@ -221,6 +221,41 @@ test("the sudoku page fits the screen and Generuj, Drukuj, Rozwiąż na ekranie 
   expect(boxes.graj.height).toBeGreaterThanOrEqual(44);
 });
 
+test("the shop page fits the screen and Generuj, Drukuj, Rozwiąż na ekranie and Profil do not cover each other", async ({
+  page,
+}) => {
+  await page.goto("/shop");
+  await expect(page.getByRole("button", { name: "Generuj" })).toBeVisible();
+  await expectNoSidewaysScroll(page);
+
+  await page.getByRole("button", { name: "Generuj" }).click();
+  await expect(page.getByRole("img", { name: "Sklepik" })).toBeVisible();
+  await settle(page);
+  await expectNoSidewaysScroll(page);
+
+  const width = viewportWidth(page);
+  const boxes = {
+    generuj: await viewportBox(page.getByRole("button", { name: "Generuj" })),
+    drukuj: await viewportBox(page.getByRole("button", { name: "Drukuj" })),
+    profil: await viewportBox(page.getByRole("button", { name: "Profil", exact: true })),
+    // shop-on-screen (S-84): the game button takes its own line on a phone and sits between them from sm up.
+    graj: await viewportBox(page.getByRole("button", { name: "Rozwiąż na ekranie" })),
+  };
+  const names = Object.keys(boxes) as (keyof typeof boxes)[];
+  for (const [i, first] of names.entries()) {
+    for (const second of names.slice(i + 1)) {
+      expect(overlaps(boxes[first], boxes[second]), `${first} overlaps ${second}`).toBe(false);
+    }
+  }
+  for (const box of Object.values(boxes)) {
+    expect(box.x).toBeGreaterThanOrEqual(0);
+    expect(box.x + box.width).toBeLessThanOrEqual(width);
+  }
+  expect(boxes.generuj.height).toBeGreaterThanOrEqual(44);
+  expect(boxes.drukuj.height).toBeGreaterThanOrEqual(44);
+  expect(boxes.graj.height).toBeGreaterThanOrEqual(44);
+});
+
 test("every sudoku size with digits fits the screen and keeps Rozmiar, Poziom, Cyfry, Generuj, Drukuj and Profil apart", async ({
   page,
 }) => {
