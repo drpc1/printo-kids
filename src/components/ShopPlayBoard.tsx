@@ -1,6 +1,7 @@
-import { useMemo, type MouseEvent } from "react";
+import { useMemo, useState, type MouseEvent } from "react";
 import { MoneyPile } from "@/components/MoneyPile";
 import { PictureInField } from "@/components/ShadowPicture";
+import { useElementSize } from "@/hooks/useElementSize";
 import { useLanguage } from "@/hooks/useLanguage";
 import type { LanguageId } from "@/i18n/languages";
 import { t } from "@/i18n/t";
@@ -11,7 +12,7 @@ import { shopPileArea } from "@/lib/shop/layout";
 import { shopLevelById } from "@/lib/shop/levels";
 import { shopDrawingById } from "@/lib/shop/pictures";
 import { linkedGood, type ShopDot, type ShopPlayState, type ShopSide } from "@/lib/shop/play";
-import { shopPlayBoard, type ShopPlayBoardLayout } from "@/lib/shop/play-board";
+import { coinsTooSmall, shopPlayBoard, type ShopPlayBoardLayout } from "@/lib/shop/play-board";
 import { cn } from "@/lib/utils";
 
 /** The pointed end of the price tag. */
@@ -44,18 +45,27 @@ function halfRow(
   return { x, y: row * layout.rowHeight, width, height: layout.rowHeight };
 }
 
+/** Whether the coins on the board are now too small to read without a big digit. Follows the size of the board. */
+function useBigValues(board: SVGSVGElement | null, card: ShopCard, wide: boolean): boolean {
+  const size = useElementSize(board);
+  return size !== null && coinsTooSmall(shopPlayBoard(shopLevelById(card.levelId), wide), size);
+}
+
 /**
  * The goods with their price tags and the piles, in the card's order. The goods are always in color; the money follows
- * "Kolory". Drawn once per card, so a tap never redraws an image.
+ * "Kolory", with a big digit on each piece when the coins are small on the screen. Drawn once per card, so a tap never
+ * redraws an image.
  */
 function BoardGoods({
   card,
   colors,
+  bigValues,
   language,
   layout,
 }: {
   card: ShopCard;
   colors: boolean;
+  bigValues: boolean;
   language: LanguageId;
   layout: ShopPlayBoardLayout;
 }) {
@@ -105,6 +115,7 @@ function BoardGoods({
                 area={shopPileArea({ ...frame, x: 0, y: 0 }, layout.pieceScale)}
                 colors={colors}
                 currency={card.currency}
+                bigValues={bigValues}
               />
             </g>
           </g>
@@ -136,6 +147,8 @@ export function ShopPlayBoard({
 }) {
   const language = useLanguage();
   const layout = shopPlayBoard(shopLevelById(card.levelId), wide);
+  const [board, setBoard] = useState<SVGSVGElement | null>(null);
+  const bigValues = useBigValues(board, card, wide);
   const answer = answerOf(card);
   const wrong = new Set(state.wrong);
   const goods = useMemo(
@@ -143,11 +156,12 @@ export function ShopPlayBoard({
       <BoardGoods
         card={card}
         colors={colors}
+        bigValues={bigValues}
         language={language}
         layout={shopPlayBoard(shopLevelById(card.levelId), wide)}
       />
     ),
-    [card, colors, language, wide],
+    [card, colors, bigValues, language, wide],
   );
   const rows = card.goods.map((_, row) => row);
   const sides: readonly ShopSide[] = ["good", "pile"];
@@ -176,6 +190,7 @@ export function ShopPlayBoard({
 
   return (
     <svg
+      ref={setBoard}
       viewBox={`${-layout.margin} ${-layout.margin} ${layout.width + 2 * layout.margin} ${layout.height + 2 * layout.margin}`}
       role="group"
       aria-label={t(language, "play.card")}

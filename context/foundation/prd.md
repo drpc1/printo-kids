@@ -1118,6 +1118,7 @@ Dodane 2026-11-29 (M-8; framing `context/changes/interactive-cards-sudoku/frame.
 - „Rozwiąż na ekranie” jest na wszystkich czterech poziomach i w każdej walucie. Gra pokazuje kartę z paska: te same towary, ceny, kupki i kolejność co na kartce.
 - W pionie metka z ceną stoi pod towarem, żeby zostało miejsce na kreski, a w poziomie (układ `play-wide`: telefon i tablet obrócone, komputer) obok towaru, jak na kartce. Obrót w trakcie gry zostawia kreski. Cena jest zapisana jak w języku strony.
 - Towary są zawsze w kolorze. Pieniądze idą za przełącznikiem „Kolory”: wyłączone to czarny kontur, włączone to kolorowe pieniądze.
+- Gdy moneta ma na ekranie mniej niż 42 px (telefon w pionie i w poziomie, na każdym poziomie), każda kolorowa moneta i każdy banknot mają na środku dużą, ciemną cyfrę z wartością na gładkim polu w kolorze obrazka. Na tablecie, komputerze, na kartce i w „Kto ma więcej” zostają same obrazki.
 - Kreska działa jak w „Cieniach” (US-48): towar, metka albo kropka, potem kupka albo jej kropka (albo odwrotnie); zaznaczenie, zdejmowanie kreski, przejmowanie kropki i gumka tak samo. Pole stuknięcia ma co najmniej 56 px.
 - ✓ jest aktywny, gdy każdy towar ma kreskę. Sprawdzenie porównuje pary z odpowiedzią karty (US-57); złe kreski są bordowe, bez pokazania dobrej pary.
 - „Nowa karta” po pochwale ma ten sam poziom, walutę i kolory.

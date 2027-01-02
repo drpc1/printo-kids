@@ -28,6 +28,14 @@ const BESIDE = { pictureMaxSize: 72, pictureRowSpace: 8, tag: { width: 58, heigh
  */
 const INNER_WIDTH: Record<ShopLevelId, number> = { poziom1: 38, poziom2: 58, poziom3: 58, poziom4: 58 };
 
+/**
+ * A coin under this many pixels across is too small to read the value printed on its colored picture, so the picture
+ * gets a big digit. Measured on screen, not by device: on phones up to 440 px wide the widest coin is about 41 px
+ * (Level 1, upright), on tablets and computers the smallest is about 43 px (Level 4, a laptop or a tablet sideways
+ * with the browser's bars).
+ */
+const READABLE_COIN = 42;
+
 export interface ShopPlayBoardLayout {
   width: number;
   height: number;
@@ -92,4 +100,13 @@ export function shopPlayBoard(level: ShopLevel, wide: boolean): ShopPlayBoardLay
     lineWidth: 7,
     lineHitRadius: 22,
   };
+}
+
+/** Whether the coins are too small to read on a board drawn in a box of `box` pixels (the board keeps its shape in it). */
+export function coinsTooSmall(layout: ShopPlayBoardLayout, box: { width: number; height: number }): boolean {
+  const pixels = Math.min(
+    box.width / (layout.width + 2 * layout.margin),
+    box.height / (layout.height + 2 * layout.margin),
+  );
+  return MONEY_SHEET.coinDiameter * layout.pieceScale * pixels < READABLE_COIN;
 }

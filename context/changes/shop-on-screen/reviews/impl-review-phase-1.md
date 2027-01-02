@@ -8,7 +8,7 @@
 - **Date**: 2027-01-02
 - **Commit**: dd575469 (scalenie `main` 0400ffd3 z grą 1ad8f295)
 - **Verdict**: NEEDS ATTENTION
-- **Findings**: 1 critical, 2 warnings, 3 observations
+- **Findings**: 1 critical, 3 warnings, 3 observations
 
 ## Verdicts
 
@@ -112,6 +112,16 @@ Zepsute wersje kodu (w kopii poza repo): `pileOrder` w sprawdzaniu, ramka 48 i k
 - **Detail**: Dopisek „Także w „Sklepiku”…” zaczyna się bez kropki po poprzednim zdaniu, w trzech wierszach.
 - **Fix**: Dodać kropki.
 - **Decision**: FIXED
+
+### F7 — Kolorowe pieniądze są na telefonie nieczytelne
+
+- **Severity**: ⚠️ WARNING
+- **Impact**: 🔎 MEDIUM — real tradeoff; pause to reason through it
+- **Dimension**: Safety & Quality
+- **Location**: src/components/MoneyPile.tsx
+- **Detail**: Przegląd tego nie wykrył: dotychczasowe zrzuty Poziomu 4 były z wyłączonymi kolorami, więc pokazywały czytelny czarny kontur. Przy włączonych kolorach wartość jest wydrukowana na obrazku, a moneta na telefonie ma 22–25 px. Zauważyła to użytkowniczka w próbie na telefonie.
+- **Fix**: Duża cyfra na gładkim polu na środku każdej sztuki, gdy moneta ma na ekranie mniej niż 42 px; tylko w grze „Sklepik”.
+- **Decision**: FIXED — decyzja użytkowniczki 2027-01-02, wzór w `zrzuty/porownanie-monety.png`
 
 ## Czeka na użytkowniczkę
 

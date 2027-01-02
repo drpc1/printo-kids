@@ -1,22 +1,80 @@
+import { BIG_VALUE, bigValueField } from "@/lib/money/big-values";
 import { moneyImage } from "@/lib/money/colors";
 import { moneyCurrencyById, type MoneyCurrencyId } from "@/lib/money/currencies";
-import { layoutPile, type MoneyPileArea } from "@/lib/money/layout";
+import { layoutPile, type MoneyPileArea, type PilePiece } from "@/lib/money/layout";
 import { MONEY_SHEET } from "@/lib/money/sheet";
+
+/** A point on the rim of a coin, `angle` degrees from its right end. */
+function rimPoint(cx: number, cy: number, radius: number, angle: number): string {
+  const turn = (angle * Math.PI) / 180;
+  return `${cx + radius * Math.cos(turn)} ${cy + radius * Math.sin(turn)}`;
+}
+
+/** The value as a big digit on a plain field over the picture, for a piece too small to read its own digit. */
+function BigValue({ piece, x, y, currency }: { piece: PilePiece; x: number; y: number; currency: MoneyCurrencyId }) {
+  const field = bigValueField(piece.value, currency);
+  const cx = x + piece.width / 2;
+  const cy = y + piece.height / 2;
+  const size = field.kind === "coin" ? BIG_VALUE.coinFontSize : BIG_VALUE.noteFontSize;
+  const rim = BIG_VALUE.rimRadius * piece.width;
+  const windowWidth = BIG_VALUE.noteWindowWidth * piece.width;
+  return (
+    <g data-big-value={piece.value}>
+      {field.kind === "coin" ? (
+        <>
+          {field.rim !== undefined ? (
+            <path
+              d={`M ${rimPoint(cx, cy, rim, -BIG_VALUE.rimAngle)} A ${rim} ${rim} 0 0 1 ${rimPoint(cx, cy, rim, BIG_VALUE.rimAngle)}`}
+              fill="none"
+              stroke={field.rim.color}
+              strokeWidth={BIG_VALUE.rimWidth * piece.width}
+            />
+          ) : null}
+          <circle cx={cx} cy={cy} r={field.radius * piece.width} fill={field.color} />
+        </>
+      ) : (
+        <rect
+          x={cx - windowWidth / 2}
+          y={y + BIG_VALUE.noteWindowInset}
+          width={windowWidth}
+          height={piece.height - 2 * BIG_VALUE.noteWindowInset}
+          rx={BIG_VALUE.noteWindowCorner}
+          fill={field.color}
+        />
+      )}
+      <text
+        x={cx}
+        y={cy + BIG_VALUE.baseline * size}
+        fill="var(--foreground)"
+        fontFamily="ui-sans-serif, system-ui, sans-serif"
+        fontSize={size}
+        fontWeight={BIG_VALUE.fontWeight}
+        textAnchor="middle"
+        {...(piece.value >= 10 ? { textLength: BIG_VALUE.noteValueWidth, lengthAdjust: "spacingAndGlyphs" } : {})}
+      >
+        {piece.value}
+      </text>
+    </g>
+  );
+}
 
 /**
  * One pile of coins and notes in a frame, in sheet units (mm). The printed card and the game view draw the same pile.
- * Colors draw the pieces as pictures, otherwise as the black drawing.
+ * Colors draw the pieces as pictures, otherwise as the black drawing. `bigValues` puts a big digit on every picture.
  */
 export function MoneyPile({
   values,
   area,
   colors,
   currency,
+  bigValues = false,
 }: {
   values: readonly number[];
   area: MoneyPileArea;
   colors: boolean;
   currency: MoneyCurrencyId;
+  /** With colors on: a big digit on each picture, for pieces too small to read on a screen. */
+  bigValues?: boolean;
 }) {
   const laid = layoutPile(values, area.innerWidth, currency);
   // The black drawing shows the sign of the euro, the dollar and the pound (złoty pieces carry none, as before).
@@ -54,7 +112,9 @@ export function MoneyPile({
                 height={piece.height}
                 preserveAspectRatio="xMidYMid meet"
               />
-              {currency === "usd" ? (
+              {bigValues ? (
+                <BigValue piece={piece} x={x} y={y} currency={currency} />
+              ) : currency === "usd" ? (
                 // The dollar pictures carry the value in small corner digits that vanish in print, so a badge repeats it.
                 <g data-value-badge>
                   <rect
