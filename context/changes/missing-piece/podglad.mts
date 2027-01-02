@@ -4,6 +4,7 @@
 //   node --experimental-strip-types context/changes/missing-piece/podglad.mts karty
 //   node --experimental-strip-types context/changes/missing-piece/podglad.mts progi 1.25 1.5
 // Liczby po `progi` dokładają strony z parami, które zostałyby po podniesieniu obu progów brzegu tyle razy, i ich koszt.
+// Gdy poprzedni PDF jest otwarty i zablokowany, zmienna WERSJA (np. `-2`) dopisuje się do nazwy nowego.
 // Pliki podglądu nie wchodzą do repozytorium (.gitignore).
 import { dirname } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -240,5 +241,6 @@ const what = process.argv[2];
 const factors = process.argv.slice(3).map(Number);
 if (what !== "karty" && what !== "progi") throw new Error("Podaj `karty` albo `progi`");
 const pages = what === "karty" ? cardPages() : await nearPages();
-await save(pages, OUT, 1240, `podglad-${what}.pdf`);
-console.log(`Zapisano podglad-${what}.pdf i ${pages.length} PNG`);
+const pdf = `podglad-${what}${process.env.WERSJA ?? ""}.pdf`;
+await save(pages, OUT, 1240, pdf);
+console.log(`Zapisano ${pdf} i ${pages.length} PNG`);

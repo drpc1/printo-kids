@@ -3,7 +3,7 @@ change_id: missing-piece
 title: Karta „Brakujący element” (S-81)
 status: impl_reviewed
 created: 2026-12-31
-updated: 2027-01-01
+updated: 2027-01-02
 issue: 818
 archived_at: null
 ---
@@ -91,3 +91,8 @@ Użytkowniczka zaakceptowała całość („Akceptuję całość”):
 - **`lokomotywy-5` zostaje z jej decyzji**, mimo że na średnim poziomie błędny kawałek z dodatkowym kołem może wyglądać na pasujący. Generator nie ma dla niej wyjątku.
 - Po pominięciu: 453 rysunki, dziury 106 / 1782 / 3652, rodziny 49 / 65 / 68. Z listy części wypadły drzwi bloku. Na średnim nie ma już rodziny `auta`, bo `auta-12` było jej jedynym rysunkiem z dziurą; na trudnym auta zostają.
 - `kosciol-2`, `ser-2`, `pizza-2` i `pojazdy-specjalne-8` w powiększeniu widocznie nie pasują, więc zostają.
+- **Ocena użytkowniczki po obejrzeniu podglądu kart (2027-01-02, krok 2.5)**: „zagadki da sie rozwiazać bez problemu. Martwi mnie jednak rozjazd stylów obrazków”.
+- **Decyzja użytkowniczki (2027-01-02): „pomin 18”**, czyli 18 rodzin o innym stylu nie wchodzi na tę kartę. Płaskie: `dinozaury`, `lodki`, `konewki`, `drzewa`, `pojazdy-specjalne`, `psy`, `sport`, `szkola`, `meble`. Z grubą czarną kreską: `chrzaszcze`, `korony`, `kapelusze`, `owoce-lata`, `letnie-rzeczy`, `lato-plaza`, `instrumenty`, `ryby-tropikalne`, `rakiety`. `lokomotywy` zostają. Na innych kartach rodziny zostają; tu mogą wrócić z nowymi rysunkami w stylu docelowym, po obejrzeniu wycięć.
+- Po tej zmianie: 306 rysunków z 53 rodzin, dziury 74 / 1110 / 2410, rodziny 34 / 47 / 50. Z listy części wypadły 32 pozycje z tych rodzin. Minimum z fazy 1 (60 dziur z 20 rodzin na łatwym) jest spełnione.
+- Przegląd po tej zmianie: 12 nowych kart bez zagadki z dwiema odpowiedziami. Na stronach progów, poza przyjętą `lokomotywy-5`, na pasujące wyglądają jeszcze `plaza-5` (trudny, dziura 2/3, kawałek 4/3) i `wieze-7` (trudny, dziura 3/2, kawałek 3/3). **Czeka na decyzję użytkowniczki**, nic nie jest pominięte.
+- Styl, który nadal odstaje (do jej oceny, nic nie jest pominięte): płaskie z ciemną kreską `auta`, `wieze`, `morskie-wydluzone`, `parasole` i w mniejszym stopniu `motyle`, `czajniki`; kreskówkowe buzie `ogrod-8`, `plac-zabaw-7`, `wiosna-polska-3`, `wiosna-polska-5`.

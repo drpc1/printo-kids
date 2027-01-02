@@ -30,9 +30,9 @@ void describe("pictures of the missing piece card", () => {
     assert.ok(unique(MISSING_PIECE_PICTURES));
   });
 
-  void test("the pictures are the 453 accepted drawings; three of the 74 families have none left", () => {
-    assert.equal(MISSING_PIECE_FAMILIES.length, 74);
-    assert.equal(MISSING_PIECE_PICTURES.length, 453);
+  void test("the pictures are the 306 accepted drawings; three of the 56 families have none left", () => {
+    assert.equal(MISSING_PIECE_FAMILIES.length, 56);
+    assert.equal(MISSING_PIECE_PICTURES.length, 306);
     const used = new Set(MISSING_PIECE_PICTURES.map(familyOfPicture));
     assert.deepEqual(
       MISSING_PIECE_FAMILIES.filter((id) => !used.has(id)),
@@ -40,9 +40,18 @@ void describe("pictures of the missing piece card", () => {
     );
   });
 
-  void test("a skipped picture, a cartoon family and a family nobody reviewed are not on the card", () => {
+  void test("a skipped picture, a family of another style and a family nobody reviewed are not on the card", () => {
     assert.equal(familyOfPicture("koty-1"), "koty");
-    for (const id of ["safari-5", "wianki-5", "roboty-1", "klucze-1", "zwierzeta-swiata-1", "no-such-picture"]) {
+    for (const id of [
+      "safari-5",
+      "wianki-5",
+      "korony-1",
+      "psy-1",
+      "roboty-1",
+      "klucze-1",
+      "zwierzeta-swiata-1",
+      "no-such-picture",
+    ]) {
       assert.equal(familyOfPicture(id), undefined, id);
     }
   });
@@ -50,7 +59,7 @@ void describe("pictures of the missing piece card", () => {
   void test("every telling part is a 3×3 field of a picture on the card, listed once", () => {
     const places = TELLING_PARTS.map(({ pictureId, cell }) => `${pictureId}@${cell.col},${cell.row}`);
     assert.ok(unique(places));
-    assert.equal(TELLING_PARTS.length, 106);
+    assert.equal(TELLING_PARTS.length, 74);
     for (const { pictureId, cell, part, without = [] } of TELLING_PARTS) {
       assert.ok(familyOfPicture(pictureId) !== undefined, pictureId);
       assert.ok(part.length > 0, pictureId);

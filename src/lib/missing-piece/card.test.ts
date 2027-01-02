@@ -82,7 +82,7 @@ void describe("rules of the missing piece card", () => {
   });
 
   void test("rule 7: a wrong piece that mirrors the right one", () => {
-    const problems = problemsWith(puzzle("korony-3", "2,2", "2,2", "0,2", "1,0", "0,1"));
+    const problems = problemsWith(puzzle("kubek-dwa-uszy-2", "0,1", "0,1", "2,1", "1,0", "1,1"));
     assert.deepEqual(problems, ["piece-mirrors-right"]);
   });
 

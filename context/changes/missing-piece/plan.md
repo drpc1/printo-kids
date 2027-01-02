@@ -45,7 +45,7 @@ Model: `MissingPieceCard { levelId, puzzles: { pictureId, hole: Cell, pieces: Ce
 
 **Dane.** Skrypt porównuje kawałki w plikach PNG i zapisuje tabelę dozwolonych par. Generator i reguły czytają tylko tabelę, więc działają od razu, tak samo w przeglądarce i w Node. Osobny test liczy miary od nowa z plików i porównuje je z tabelą.
 
-**Rodziny, które nie wchodzą** (decyzja 2026-12-31): `morskie-kawaii`, `kraby`, `zwierzatka`, `autka`, `astronauci`, `pilkarze`, `baletnice`, `rycerze`, `dziewczynki`, `chlopcy`, `roboty`, `balwanki`, `stracharze`, `samoloty`, `klucze`, `lampki`. Zostają 472 rysunki, a po pominiętych („Rysunki” niżej) 453.
+**Rodziny, które nie wchodzą** (decyzja 2026-12-31): `morskie-kawaii`, `kraby`, `zwierzatka`, `autka`, `astronauci`, `pilkarze`, `baletnice`, `rycerze`, `dziewczynki`, `chlopcy`, `roboty`, `balwanki`, `stracharze`, `samoloty`, `klucze`, `lampki`. Od 2027-01-02 nie wchodzi też 18 rodzin, które stylem odstają od reszty: płaskie (`dinozaury`, `lodki`, `konewki`, `drzewa`, `pojazdy-specjalne`, `psy`, `sport`, `szkola`, `meble`) i z grubą czarną kreską (`chrzaszcze`, `korony`, `kapelusze`, `owoce-lata`, `letnie-rzeczy`, `lato-plaza`, `instrumenty`, `ryby-tropikalne`, `rakiety`). Karta stawia obok siebie trzy rysunki, więc różnice stylu widać od razu. Na innych kartach te rodziny zostają, a tu mogą wrócić, gdy dostaną nowe rysunki w stylu docelowym i ktoś obejrzy ich wycięcia.
 
 Reguły karty, które sprawdza `missingPieceCardProblems`:
 
@@ -71,17 +71,17 @@ Te wartości obowiązują w fazach 2–4. Powody i daty: `change.md`, „Decyzje
 
 | Poziom | `grid` | `holes`   | Dziury | Rysunki | Rodziny |
 | ------ | ------ | --------- | ------ | ------- | ------- |
-| łatwy  | 3      | `czesci`  | 106    | 106     | 49      |
-| średni | 3      | `dowolne` | 1782   | 314     | 65      |
-| trudny | 4      | `dowolne` | 3652   | 436     | 68      |
+| łatwy  | 3      | `czesci`  | 74     | 74      | 34      |
+| średni | 3      | `dowolne` | 1110   | 195     | 47      |
+| trudny | 4      | `dowolne` | 2410   | 293     | 50      |
 
-Liczby pilnuje `generate.test.ts`: 453 rysunki z 71 rodzin, po odjęciu `SKIPPED_PICTURES`, z regułami 3 i 5–7. Dziura się liczy, gdy ma co najmniej jedną trójkę dobrych błędnych kawałków. Każdy poziom ma zapas.
+Liczby pilnuje `generate.test.ts`: 306 rysunków z 53 rodzin, po odjęciu `SKIPPED_PICTURES`, z regułami 3 i 5–7. Dziura się liczy, gdy ma co najmniej jedną trójkę dobrych błędnych kawałków. Każdy poziom ma zapas.
 
 **Progi** (`LIMITS` w `src/lib/missing-piece/measure.ts`): wypełnienie 25%; różnica kawałków 0,12; niezgodność brzegu 0,09 przy tolerancji 3% i przewaga 0,045 przy 1%; różnica lustrzana 0,12. Progi brzegu obowiązują od decyzji z 2027-01-01 (`change.md`, sesja 6); `miary.mts` i `poziomy.mts` mają jeszcze wartości z fazy 1.
 
 **Odpadło**: kawałki z rodziny, a z nimi reguła 8, osobne progi, lista `VERSION_FAMILIES`, arkusz par granicznych (punkt 3 fazy 1) i krok 1.9. Numery pozostałych reguł się nie zmieniają, bo odwołują się do nich skrypty.
 
-**Rysunki.** Tylko na tej karcie jest pominiętych 12 rysunków z wadą: `safari-5`, `safari-8`, `bajka-9`, `parasole-7`, `auta-8`, `ryby-tropikalne-7`, `sport-1`, `sport-7`, `szkola-2`, `szkola-5`, `instrumenty-3`, `plaza-6`, oraz 7 rysunków, w których błędny kawałek wygląda na pasujący: `wianki-5`, `auta-12`, `pojazdy-specjalne-1`, `pagoda-2`, `szyszka-2`, `blok-2` i `lawenda-2` (`SKIPPED_PICTURES` w `src/lib/missing-piece/pictures.ts`). `pagoda-2`, `szyszka-2` i `blok-2` były jedynymi rysunkami swoich rodzin. Rysunki z miękkim konturem zostają; ich ostrość na papierze sprawdza faza 4. Większy margines kwadratu mają rysunki z `WIDER_MARGIN` w `miary.mts`.
+**Rysunki.** Tylko na tej karcie jest pominiętych 6 rysunków z wadą: `safari-5`, `safari-8`, `bajka-9`, `parasole-7`, `auta-8`, `plaza-6`, oraz 6 rysunków, w których błędny kawałek wygląda na pasujący: `wianki-5`, `auta-12`, `pagoda-2`, `szyszka-2`, `blok-2` i `lawenda-2` (`SKIPPED_PICTURES` w `src/lib/missing-piece/pictures.ts`). `pagoda-2`, `szyszka-2` i `blok-2` były jedynymi rysunkami swoich rodzin. Wady mają też `ryby-tropikalne-7`, `sport-1`, `sport-7`, `szkola-2`, `szkola-5` i `instrumenty-3`, a mylący kawałek `pojazdy-specjalne-1`: wypadły z całymi rodzinami i trzeba o nich pamiętać, gdy rodzina wraca. Rysunki z miękkim konturem zostają; ich ostrość na papierze sprawdza faza 4. Większy margines kwadratu mają rysunki z `WIDER_MARGIN` w `miary.mts`.
 
 **Dziury.** Średni i trudny poziom mogą trafić na dziurę z listy części.
 

@@ -72,7 +72,7 @@ function knownBad(): readonly Bad[] {
     bad(
       "a mirror image of the right piece",
       "piece-mirrors-right",
-      puzzle("korony-3", [2, 2], [2, 2], [0, 2], [1, 0], [0, 1]),
+      puzzle("kubek-dwa-uszy-2", [0, 1], [0, 1], [2, 1], [1, 0], [1, 1]),
     ),
     bad("two pieces that look alike", "pieces-alike", puzzle("dzbanek-2", [0, 0], [0, 0], [1, 0], [1, 1], [2, 0])),
     {
