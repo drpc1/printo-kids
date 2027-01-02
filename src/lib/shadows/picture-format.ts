@@ -74,8 +74,8 @@ export type ShadowShape = ShapeBase &
 export interface RasterPicture {
   /** Path of the colored image under public/. */
   image: string;
-  /** Path of the black copy under public/. */
-  shadow: string;
+  /** Path of the black copy under public/; only the pictures of the "Cienie" catalog have one. */
+  shadow?: string;
   mask: string;
 }
 

@@ -20,6 +20,7 @@ import {
 } from "@/lib/sheet-state";
 import { levelLabel, levelOption, levelOptions } from "@/lib/level-text";
 import { cardDrawingById } from "@/lib/drawings/catalog";
+import { grayImage } from "@/lib/drawings/gray";
 import type { SizeOrderCard } from "@/lib/size-order/card";
 import { sizeOrderEngine, sizeOrderSpec } from "@/lib/size-order/engine";
 import { SIZE_ORDER_LEVELS, sizeOrderLevelById, type SizeOrderLevelId } from "@/lib/size-order/levels";
@@ -42,7 +43,7 @@ export default function SizeOrderGenerator() {
   const { level: levelId, colors } = memory.settings;
   const view = sheetView(sheet, sizeOrderSpec.contentKey(memory.settings));
 
-  // A drawing may be an image (the colored one and its black shadow, which the Kolory switch swaps), so both are loaded
+  // A drawing may be an image (the colored one and its gray copy, which the Kolory switch swaps), so both are loaded
   // ahead of Drukuj for the drawings of the card on the sheet.
   const shownCard = view.verified?.card;
   useEffect(() => {
@@ -50,7 +51,7 @@ export default function SizeOrderGenerator() {
       const raster = row.picture.kind === "drawing" ? cardDrawingById(row.picture.id)?.raster : undefined;
       if (raster !== undefined) {
         new Image().src = raster.image;
-        new Image().src = raster.shadow;
+        new Image().src = grayImage(raster);
       }
     }
   }, [shownCard]);

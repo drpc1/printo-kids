@@ -1,5 +1,6 @@
 import { PictureInField } from "@/components/ShadowPicture";
 import { cardDrawingById } from "@/lib/drawings/catalog";
+import { sheetPicture } from "@/lib/drawings/gray";
 import { groupLayout, iconSize, shapeDrawSize } from "@/lib/odd-one-out/layout";
 import { itemDrawing, type OddItem } from "@/lib/odd-one-out/rules";
 import { ODD_ONE_OUT_SHEET } from "@/lib/odd-one-out/sheet";
@@ -23,7 +24,7 @@ export function OddOneOutPicture({
   cy: number;
   slot: number;
   scale: number;
-  /** Colors on: a drawing shows in color; off, as its black shadow. */
+  /** Colors on: a drawing shows in color; off, as its gray copy. */
   colors: boolean;
 }) {
   const drawing = itemDrawing(item);
@@ -36,7 +37,7 @@ export function OddOneOutPicture({
     const field = { x: cx - size / 2, y: cy - size / 2, size };
     return (
       <g data-icon={item.icon ?? undefined}>
-        <PictureInField picture={picture} field={field} shadow={!colors} marked={false} />
+        <PictureInField picture={sheetPicture(picture, colors)} field={field} shadow={false} marked={false} />
       </g>
     );
   }

@@ -16,15 +16,15 @@ Rodzic wybiera na pasku jeden z sześciu kształtów, dostaje kartę z jedną dr
 
 ## Key Decisions Made
 
-| Decyzja             | Wybór                                                             | Dlaczego                                                                                                   |
-| ------------------- | ----------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
-| Kształty            | Kwadraty, Plaster miodu, Koło, Serce, Sześciany, Duży sześcian    | Sześciany to prośba użytkowniczki; Duży sześcian to propozycja z makiety; oba zostają (decyzja 2026-12-31) |
-| Ustawienie          | Jedna lista „Kształt”                                             | Osobne „pole” i „obrys” dałyby dużo słabych połączeń                                                       |
-| Poziomy             | Na Poziomie 1 tylko Kwadraty i Plaster miodu, reszta od Poziomu 2 | Na Poziomie 1 droga w Kole ma zwykle 8 pól, a w Sercu 11                                                   |
-| Trudność            | Alejka jak na danym poziomie, krótsza droga                       | Poziom nadal mówi, czy dziecko zmieści kreskę                                                              |
-| Rysunek sześcianów  | Stałe jasne cienie, w Sześcianach grubsze ściany                  | Bez cieni nie widać sześcianów, a cienkie ściany w nich giną                                               |
-| Dzisiejszy labirynt | Bez zmian w kodzie i wyglądzie                                    | Najmniejsze ryzyko dla karty, której rodzice już używają                                                   |
-| Kolejność           | Po scaleniu „Sklepiku”                                            | Obie zmiany dotykają tych samych plików                                                                    |
+| Decyzja             | Wybór                                                                                                   | Dlaczego                                                                                                   |
+| ------------------- | ------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| Kształty            | Kwadraty, Plaster miodu, Koło, Serce, Sześciany, Duży sześcian                                          | Sześciany to prośba użytkowniczki; Duży sześcian to propozycja z makiety; oba zostają (decyzja 2026-12-31) |
+| Ustawienie          | Jedna lista „Kształt”                                                                                   | Osobne „pole” i „obrys” dałyby dużo słabych połączeń                                                       |
+| Poziomy             | Na Poziomie 1 tylko Kwadraty i Plaster miodu, reszta od Poziomu 2                                       | Na Poziomie 1 droga w Kole ma zwykle 8 pól, a w Sercu 11                                                   |
+| Trudność            | Alejka jak na danym poziomie, dobór kart z najdłuższą drogą; w Kole od Poziomu 3 jeden pierścień więcej | Po obejrzeniu kart Koło na Poziomie 3 było zdecydowanie za łatwe (decyzja 2027-01-01, Faza 5)              |
+| Rysunek sześcianów  | Stałe jasne cienie, w Sześcianach grubsze ściany                                                        | Bez cieni nie widać sześcianów, a cienkie ściany w nich giną                                               |
+| Dzisiejszy labirynt | Bez zmian w kodzie i wyglądzie                                                                          | Najmniejsze ryzyko dla karty, której rodzice już używają                                                   |
+| Kolejność           | Po scaleniu „Sklepiku”                                                                                  | Obie zmiany dotykają tych samych plików                                                                    |
 
 Reguła Poziomu 1 była uzgodniona dla Koła i Serca. Plan obejmuje nią też oba sześciany, bo ich droga na Poziomie 1 ma 13 i 18 pól.
 
@@ -54,6 +54,7 @@ Nowe kształty to graf: pole ma listę boków, a wspólny bok łączy sąsiadów
 | 2. Kartka A4              | Rysunek każdego kształtu w marginesach                          | Postać i „Meta” przy skośnych brzegach      |
 | 3. Pasek i zapamiętywanie | Rodzic wybiera kształt, 6 języków, e2e                          | Trzecia kontrolka na wąskim telefonie       |
 | 4. Próby i domknięcie     | Wydruk, dziecko, testy mutacyjne, dokumenty                     | Dziecko może nie rozumieć sześcianów        |
+| 5. Trudniejsze kształty   | Dłuższa droga w Kole, Sercu i obu sześcianach                   | Węższa alejka w Kole                        |
 
 **Prerequisites:** scalony „Sklepik”, próbny wydruk makiety.
 **Estimated effort:** cztery osobne sesje, po jednej na fazę, plus wydruk i próba z dzieckiem. Fazy 1–2: Opus 5.6 (rozumowanie high, potem medium); fazy 3–4: Sonnet 5.6 (medium).
@@ -62,7 +63,7 @@ Nowe kształty to graf: pole ma listę boków, a wspólny bok łączy sąsiadów
 
 - Czytelność cieni na drukarce czarno-białej nie jest jeszcze sprawdzona. Pierwsza próba to wydruk makiety w fazie 1.
 - Nie wiadomo, czy przedszkolak rozumie, że droga przechodzi przez krawędź sześcianu. Sprawdzi to próba w fazie 4.
-- Koło, Serce i oba sześciany są łatwiejsze niż Kwadraty na tym samym poziomie. To świadoma decyzja.
+- Droga w Kole, Sercu i Sześcianach jest nadal trochę krótsza niż w Kwadratach na tym samym poziomie. Pokaże to próba z dzieckiem.
 
 ## Success Criteria (Summary)
 

@@ -131,6 +131,8 @@ const paths = (...ids) =>
 
 const BAR_PAGES = {
   "bar.currency": ["pieniadze", "sklepik"],
+  "bar.shape": ["labirynt"],
+  "bar.chooseShape": ["labirynt"],
   "bar.mode": ["zegar", "kodowanie"],
   "bar.chooseMode": ["zegar", "kodowanie"],
   "bar.h24": ["zegar"],
@@ -175,6 +177,8 @@ function pageOf(key) {
       return `widok gry (${named("play.open")}) na kartach na ekranie`;
     case "levels":
       return `${paths(second)}, ${HOW_IT_WORKS}`;
+    case "mazeShape":
+      return paths("labirynt");
     case "answer":
     case "mode":
       return paths(second);

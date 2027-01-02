@@ -10,7 +10,7 @@ PrintoKids generuje dla rodzica przedszkolaka nową, rozwiązywalną kartę na w
 
 - Każda karta ma dokładnie jedną sprawdzalną odpowiedź, wynikającą z jawnych reguł algorytmicznych, bez LLM. Karta, która łamie reguły, nie jest pokazana.
 - Jedna strona A4, margines co najmniej 10 mm, generowanie do 5 s.
-- Druk domyślnie czarny i bez odpowiedzi. Kolory to osobny przełącznik rodzica. Wyjątki drukowane zawsze w kolorze: postać przy poleceniu oraz obrazki kart „Cienie” i „Brakujący element”.
+- Druk domyślnie czarny i bez odpowiedzi. Kolory to osobny przełącznik rodzica. Bez kolorów rysunki kart „Policz”, „Który nie pasuje”, „Od najmniejszego” i „Sklepik” są w jasnych odcieniach szarości; czarny cień jest tylko w „Cieniach”. Wyjątki drukowane zawsze w kolorze: postać przy poleceniu oraz obrazki kart „Cienie” i „Brakujący element”.
 - Druk i generowanie nie wymagają profilu. Dane profili i ostatnie parametry nie opuszczają urządzenia.
 - Poziomy nie mają nazw wieku: łatwy / średni / trudny albo Poziom 1…N. Wiek pod opisem poziomu mają tylko labirynt, symetria, sekwencje i dyktando.
 - Przeglądarki: Chrome, Edge, Brave, Firefox, Safari, także na telefonie. Generuj i Drukuj się nie zasłaniają.

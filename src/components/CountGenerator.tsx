@@ -24,6 +24,7 @@ import {
   type SheetState,
 } from "@/lib/sheet-state";
 import { cardDrawingById } from "@/lib/drawings/catalog";
+import { grayImage } from "@/lib/drawings/gray";
 
 /**
  * The "Policz" card page: Generuj, the character, level, "Odpowiedź" (row levels only) and Kolory controls, the card,
@@ -43,7 +44,7 @@ export default function CountGenerator() {
   const { level: levelId, answerMode, colors } = memory.settings;
   const view = sheetView(sheet, countSpec.contentKey(memory.settings));
 
-  // A drawing may be an image (the colored one and its black shadow, which the Kolory switch swaps), so both are loaded
+  // A drawing may be an image (the colored one and its gray copy, which the Kolory switch swaps), so both are loaded
   // ahead of Drukuj and of the game view for the drawings of the card on the sheet.
   const shownCard = view.verified?.card;
   useEffect(() => {
@@ -51,7 +52,7 @@ export default function CountGenerator() {
       const raster = cardDrawingById(pictureId)?.raster;
       if (raster !== undefined) {
         new Image().src = raster.image;
-        new Image().src = raster.shadow;
+        new Image().src = grayImage(raster);
       }
     }
   }, [shownCard]);

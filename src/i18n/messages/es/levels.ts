@@ -21,6 +21,7 @@ export const levels = {
   "levels.labirynt.lat6": "pasillos estrechos, camino largo con curvas",
   "levels.labirynt.lat7": "pasillos muy estrechos, camino muy largo",
   "levels.labirynt.nastolatek": "los pasillos más estrechos, inicio y meta en las esquinas",
+  "levels.labirynt.nastolatekShaped": "los pasillos más estrechos, el camino más largo",
   "mazeShape.kwadraty.label": "Cuadrados",
   "mazeShape.kwadraty.description": "laberinto rectangular de cuadrados",
   "mazeShape.plaster.label": "Panal",

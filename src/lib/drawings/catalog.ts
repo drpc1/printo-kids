@@ -14,7 +14,7 @@ const NEW_BY_REPLACED = new Map<string, (typeof CARD_DRAWING_DATA)[number]>(
 );
 
 function drawnPicture({ id, mask }: { id: string; mask: string }, label: string): ShadowPicture {
-  return { id, label, shapes: [], raster: { image: `/drawings/${id}.png`, shadow: `/drawings/${id}-cien.png`, mask } };
+  return { id, label, shapes: [], raster: { image: `/drawings/${id}.png`, mask } };
 }
 
 function cardPicture(picture: ShadowPicture): ShadowPicture[] {

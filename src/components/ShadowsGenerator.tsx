@@ -46,7 +46,7 @@ export default function ShadowsGenerator() {
   useEffect(() => {
     for (const id of shownCard?.pictures ?? []) {
       const raster = shadowPictureById(id)?.raster;
-      if (raster !== undefined) {
+      if (raster?.shadow !== undefined) {
         new Image().src = raster.image;
         new Image().src = raster.shadow;
       }

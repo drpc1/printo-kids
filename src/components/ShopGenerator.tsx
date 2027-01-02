@@ -9,6 +9,7 @@ import { useCardPage } from "@/hooks/useCardPage";
 import { useCardSettings } from "@/hooks/useCardSettings";
 import { useLanguage } from "@/hooks/useLanguage";
 import { t } from "@/i18n/t";
+import { grayImage } from "@/lib/drawings/gray";
 import type { CardSettingsOf } from "@/lib/card-settings";
 import { levelLabel, levelOption, levelOptions } from "@/lib/level-text";
 import { moneyImagePaths } from "@/lib/money/colors";
@@ -23,7 +24,7 @@ import {
 } from "@/lib/sheet-state";
 import { shopEngine, shopSpec } from "@/lib/shop/engine";
 import { SHOP_LEVELS, shopLevelById, type ShopLevelId } from "@/lib/shop/levels";
-import { shopDrawingById, shopGrayImage } from "@/lib/shop/pictures";
+import { shopDrawingById } from "@/lib/shop/pictures";
 import type { ShopCard } from "@/lib/shop/types";
 
 /**
@@ -49,7 +50,7 @@ export default function ShopGenerator() {
       const raster = shopDrawingById(pictureId)?.raster;
       if (raster !== undefined) {
         new Image().src = raster.image;
-        new Image().src = shopGrayImage(raster);
+        new Image().src = grayImage(raster);
       }
     }
   }, [shownCard]);

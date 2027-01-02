@@ -94,6 +94,7 @@ import { CODING_SHEET } from "../src/lib/coding/sheet.ts";
 import { generateSizeOrderCard } from "../src/lib/size-order/generate.ts";
 import { drawingBounds } from "../src/lib/drawings/bounds.ts";
 import { cardDrawingById } from "../src/lib/drawings/catalog.ts";
+import { sheetPicture } from "../src/lib/drawings/gray.ts";
 import { generateCountCard } from "../src/lib/count/generate.ts";
 import { pictureField, layoutCountSheet } from "../src/lib/count/layout.ts";
 import {
@@ -221,6 +222,15 @@ function shadowsPictureSvg(id, field, shadow, picture = cardDrawingById(id) ?? s
         ),
       ];
   return `<g transform="translate(${num(field.x)} ${num(field.y)}) scale(${num(field.size / PICTURE_BOX)})">${parts.join("")}</g>`;
+}
+
+// A drawing of the card catalog without colors: its gray copy.
+function grayPictureSvg(id, field) {
+  const picture = cardDrawingById(id);
+  if (picture === undefined) {
+    throw new Error(`Unknown card drawing ${id}`);
+  }
+  return shadowsPictureSvg(id, field, false, sheetPicture(picture, false));
 }
 
 // One pile of coins and notes in its frame, as MoneyPile.tsx draws it without colors.
@@ -748,7 +758,7 @@ function buildThumbnails(language) {
       const drawing = itemDrawing(item);
       if (drawing !== undefined) {
         const size = iconSize(oddSheet.slot, scale);
-        oddLines.push(shadowsPictureSvg(drawing, { x: cx - size / 2, y: cy - size / 2, size }, true));
+        oddLines.push(grayPictureSvg(drawing, { x: cx - size / 2, y: cy - size / 2, size }));
         return;
       }
       const group = groupLayout(item.count, oddSheet.slot, scale);
@@ -1123,7 +1133,7 @@ function buildThumbnails(language) {
     }
     rowLayout.slots.forEach((slot) => {
       if (row.picture.kind === "drawing") {
-        // Without colors a drawing is its black shadow, as tall as the slot (its shadow's box), on the baseline.
+        // Without colors a drawing is its gray copy, as tall as the slot (its shadow's box), on the baseline.
         const bounds = drawingBounds(row.picture.id);
         if (bounds === null) {
           throw new Error(`Drawing ${row.picture.id} has no shadow box`);
@@ -1134,7 +1144,7 @@ function buildThumbnails(language) {
           y: rowLayout.baseline - bounds.y1 * factor,
           size: PICTURE_BOX * factor,
         };
-        sizeLines.push(shadowsPictureSvg(row.picture.id, field, true));
+        sizeLines.push(grayPictureSvg(row.picture.id, field));
       } else {
         sizeLines.push(
           `<path d="${sudokuShapePath(row.picture.id, slot.cx, rowLayout.baseline - slot.height / 2, slot.height - SIZE.shapeStroke)}" fill="#fff" stroke="#000" stroke-width="${SIZE.shapeStroke}" stroke-linejoin="round"/>`,
@@ -1233,7 +1243,7 @@ function buildThumbnails(language) {
   console.log(`Wrote ${shadowsOutFile} (${shadowsCard.pictures.length} pairs)`);
 
   // Count card: the same elements CountSheet draws (src/components/CountSheet.tsx), in literal black and white at the
-  // default level (Poziom 1) with "Narysuj kropki" and without colors (black shadows of the drawings), positions from `layoutCountSheet`. The band
+  // default level (Poziom 1) with "Narysuj kropki" and without colors (gray copies of the drawings), positions from `layoutCountSheet`. The band
   // holds the plain instruction (no character).
   const COUNT_SEED = 20261227;
   const COUNT = COUNT_SHEET;
@@ -1259,9 +1269,7 @@ function buildThumbnails(language) {
   // Every drawing once, then a use per picture: an image drawing is embedded as a data URI and would repeat otherwise.
   countLines.push("<defs>");
   for (const { pictureId } of countCard.groups) {
-    countLines.push(
-      `<g id="${pictureId}">${shadowsPictureSvg(pictureId, { x: 0, y: 0, size: PICTURE_BOX }, true)}</g>`,
-    );
+    countLines.push(`<g id="${pictureId}">${grayPictureSvg(pictureId, { x: 0, y: 0, size: PICTURE_BOX })}</g>`);
   }
   countLines.push("</defs>");
   for (const picture of countLayout.pictures) {
@@ -1281,7 +1289,7 @@ function buildThumbnails(language) {
   writeFileSync(countOutFile, countLines.join("\n"));
   console.log(`Wrote ${countOutFile} (${countLayout.pictures.length} pictures)`);
   // Shop card: the same elements ShopSheet draws (src/components/ShopSheet.tsx), in literal black and white at the
-  // default level (Poziom 1) without colors (black shadows of the goods), in the default currency of the language. The
+  // default level (Poziom 1) without colors (gray copies of the goods), in the default currency of the language. The
   // band holds the plain instruction (no character).
   const SHOP_SEED = 20261231;
   const SHOP = SHOP_SHEET;

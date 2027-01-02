@@ -23,8 +23,11 @@ interface Drawing {
 
 const pngPath = (path: string) => resolve("public", path.slice(1));
 
-/** Kwadrat wokół rysunku, jak w makiecie: dłuższy bok + 4 jednostki, na białym tle. */
-async function load(path: string, id: string, size: number): Promise<Buffer> {
+/**
+ * Kwadrat wokół rysunku, jak w makiecie: dłuższy bok + 4 jednostki, na białym tle. `black` daje czarną sylwetkę tego
+ * samego kształtu (z przezroczystości rysunku, bo rysunki kart nie mają już osobnych czarnych plików).
+ */
+async function load(path: string, id: string, size: number, black = false): Promise<Buffer> {
   const b = drawingBounds(id);
   if (b === null) throw new Error(id);
   const px = 4; // PNG ma 400 px na 100 jednostek
@@ -32,7 +35,9 @@ async function load(path: string, id: string, size: number): Promise<Buffer> {
   const left = Math.round(((b.x0 + b.x1) / 2) * px - side / 2);
   const top = Math.round(((b.y0 + b.y1) / 2) * px - side / 2);
   const pad = 100;
-  const padded = await sharp(pngPath(path))
+  const source = sharp(pngPath(path)).ensureAlpha();
+  const drawing = await (black ? source.linear([0, 0, 0, 1], [17, 17, 17, 0]) : source).png().toBuffer();
+  const padded = await sharp(drawing)
     .flatten({ background: "#fff" })
     .extend({ top: pad, bottom: pad, left: pad, right: pad, background: "#fff" })
     .toBuffer();
@@ -44,13 +49,14 @@ async function load(path: string, id: string, size: number): Promise<Buffer> {
     .toBuffer();
 }
 
-const floats = async (path: string, id: string) => Float32Array.from(await load(path, id, N), (v) => v / 255);
+const floats = async (path: string, id: string, black = false) =>
+  Float32Array.from(await load(path, id, N, black), (v) => v / 255);
 const drawings: Drawing[] = await Promise.all(
   CARD_FAMILIES.flatMap((family) =>
     family.pictures.flatMap(({ id, raster }) => {
       if (raster === undefined) return [];
       return [
-        Promise.all([floats(raster.image, id), floats(raster.shadow, id)]).then(([color, black]) => {
+        Promise.all([floats(raster.image, id), floats(raster.image, id, true)]).then(([color, black]) => {
           const gray = new Float32Array(color.length);
           for (let i = 0; i < color.length; i += 3)
             gray.fill(0.299 * color[i] + 0.587 * color[i + 1] + 0.114 * color[i + 2], i, i + 3);

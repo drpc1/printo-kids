@@ -101,7 +101,8 @@ void describe("shadows catalog", () => {
     assert.ok(raster.length >= 250);
     for (const picture of raster) {
       assert.equal(picture.shapes.length, 0, picture.id);
-      for (const file of [picture.raster?.image ?? "", picture.raster?.shadow ?? ""]) {
+      for (const file of [picture.raster?.image, picture.raster?.shadow]) {
+        assert.ok(file, `${picture.id}: no image or no black copy`);
         assert.ok(existsSync(resolve("public", file.slice(1))), `${picture.id}: ${file}`);
       }
       const mask = shadowMask(picture);

@@ -90,6 +90,8 @@ const HEART_NOTCH_DEPTH = 20;
 /** The middle of the circle holds the word "Meta". */
 const CIRCLE_CENTRE_RADIUS = 10;
 const FIRST_RING_CELLS = 6;
+/** From this many columns (Poziom 3) the circle gets one ring more than the alley asks for, to lengthen its route. */
+const EXTRA_RING_FROM_COLUMNS = 13;
 /** A ring gets twice as many cells once they would be longer than this many alleys on the inside. */
 const LONGEST_RING_CELL = 1.7;
 /** The finish at the bottom edge stays at least this part of the width away from the middle, where the start is. */
@@ -122,7 +124,7 @@ function buildGrid(columns: number, shape: GridShapeId): CellGrid {
 }
 
 function draftGrid(columns: number, shape: GridShapeId): Draft {
-  // The alley of the level; the circle and the big cube take the nearest whole number of rings or cells instead.
+  // The alley of the level; the circle and the big cube have their own, from a whole number of rings or cells.
   const alley = FIELD_WIDTH / columns;
   switch (shape) {
     case "plaster":
@@ -259,12 +261,13 @@ function insideHeart(across: number, down: number): boolean {
 function circle(columns: number): Draft {
   const radius = FIELD_WIDTH / 2;
   const middle = { x: radius, y: radius };
-  let rings = Math.round(columns / 2) - 1;
+  const extra = columns >= EXTRA_RING_FROM_COLUMNS ? 1 : 0;
+  let rings = Math.round(columns / 2) - 1 + extra;
   let alley = radius / (rings + 1);
   let centreRadius = alley;
   if (alley < CIRCLE_CENTRE_RADIUS) {
     centreRadius = CIRCLE_CENTRE_RADIUS;
-    rings = Math.round(((radius - centreRadius) * columns) / FIELD_WIDTH);
+    rings = Math.round(((radius - centreRadius) * columns) / FIELD_WIDTH) + extra;
     alley = (radius - centreRadius) / rings;
   }
 

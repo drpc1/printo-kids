@@ -21,6 +21,7 @@ export const levels = {
   "levels.labirynt.lat6": "allées étroites, long chemin sinueux",
   "levels.labirynt.lat7": "allées très étroites, chemin très long",
   "levels.labirynt.nastolatek": "allées les plus étroites, départ et arrivée dans les coins",
+  "levels.labirynt.nastolatekShaped": "allées les plus étroites, chemin le plus long",
   "mazeShape.kwadraty.label": "Carrés",
   "mazeShape.kwadraty.description": "labyrinthe rectangulaire fait de carrés",
   "mazeShape.plaster.label": "Nid d’abeille",
