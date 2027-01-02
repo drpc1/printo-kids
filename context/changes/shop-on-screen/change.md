@@ -1,9 +1,9 @@
 ---
 change_id: shop-on-screen
 title: Karta „Sklepik” do rozwiązania na ekranie
-status: implementing
+status: impl_reviewed
 created: 2026-12-31
-updated: 2027-01-01
+updated: 2027-01-02
 issue: null
 archived_at: null
 ---

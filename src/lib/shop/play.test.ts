@@ -6,7 +6,7 @@ import { seeded } from "../count/test-random.ts";
 import { answerOf, type ShopCard } from "./card.ts";
 import { generateShopCard } from "./generate.ts";
 import { SHOP_LEVELS, type ShopLevel } from "./levels.ts";
-import { canCheck, checkPlay, startPlay, tapDot, type ShopPlayState } from "./play.ts";
+import { canCheck, checkPlay, pressKey, startPlay, tapDot, type ShopPlayState } from "./play.ts";
 
 const sumOf = (pile: readonly number[]): number => pile.reduce((total, value) => total + value, 0);
 
@@ -68,5 +68,8 @@ void describe("the rules of the Sklepik game", () => {
     assert.ok(card);
     assert.equal(checkPlay(connect(card, rowsByValue(card)), card).solved, true);
     assert.equal(checkPlay(connect(card, card.pileOrder), card).solved, false);
+    // Enter checks with the same answer.
+    assert.equal(pressKey(connect(card, rowsByValue(card)), card, "Enter").solved, true);
+    assert.equal(pressKey(connect(card, card.pileOrder), card, "Enter").solved, false);
   });
 });

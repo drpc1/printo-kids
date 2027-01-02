@@ -43,13 +43,6 @@ async function joinDots(view: Locator, from: string, to: string): Promise<void> 
 
 const CARDS: readonly GameCard[] = [
   {
-    path: "/en/shop",
-    title: "Little Shop",
-    names: [/^Card$/, /^Item 1$/, /^Pile of money 1$/, /^Rubber$/],
-    sentence: "How much do you pay? Match each price to the right money.",
-    move: (view) => joinDots(view, "good-0", "pile-0"),
-  },
-  {
     path: "/en/sudoku",
     title: "Sudoku",
     names: [/^Board$/, /^Row 1, column 1: (empty|\w+, given)$/, /^Rubber$/],
@@ -59,6 +52,13 @@ const CARDS: readonly GameCard[] = [
       await view.locator(TOOL_SELECTOR).and(view.locator(":enabled")).first().click();
       await view.locator("[data-cell]:not([data-given])").first().click();
     },
+  },
+  {
+    path: "/en/shop",
+    title: "Little Shop",
+    names: [/^Card$/, /^Item 1$/, /^Pile of money 1$/, /^Rubber$/],
+    sentence: "How much do you pay? Match each price to the right money.",
+    move: (view) => joinDots(view, "good-0", "pile-0"),
   },
   {
     path: "/en/money",
@@ -287,8 +287,15 @@ test("/en/number-maze: the captions on the board are the English words of the sh
   await expectInsideWindow(page, captions.last(), "Finish");
 });
 
+/** A card of `CARDS` by its address, so a new card in the list does not change which one a test opens. */
+function cardAt(path: string): GameCard {
+  const card = CARDS.find((candidate) => candidate.path === path);
+  if (card === undefined) throw new Error(`no card at ${path}`);
+  return card;
+}
+
 test("/en/sudoku: a solved board offers a new board in English", async ({ page }) => {
-  const view = await openGame(page, CARDS[0], [LOCAL_BRITISH]);
+  const view = await openGame(page, cardAt("/en/sudoku"), [LOCAL_BRITISH]);
   const cells = view.locator("[data-cell]");
   const size = Math.sqrt(await cells.count());
   const block = { rows: Math.floor(Math.sqrt(size)), columns: size / Math.floor(Math.sqrt(size)) };

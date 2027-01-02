@@ -223,6 +223,7 @@ export function ShopPlayBoard({
                 </g>
               ) : null}
               <circle
+                data-dot-mark={`${side}-${row}`}
                 cx={dotX(side)}
                 cy={cy}
                 r={layout.dotRadius}

@@ -54,6 +54,8 @@ void describe("the board of the Sklepik game", () => {
         assert.ok(frame.height <= board.rowHeight - 6 + EPSILON);
         assert.ok(Math.max(picture.x + picture.size, tag.x + tag.width) <= board.fromX - board.dotRadius);
         assert.ok(board.toX + board.dotRadius <= frame.x);
+        // The dot stands right beside its frame, not somewhere between the columns.
+        assert.ok(frame.x - board.toX <= 2 * board.dotRadius + EPSILON);
         assert.ok(board.fromX + board.dotRadius < board.toX - board.dotRadius);
         assert.equal(board.height, level.pairCount * board.rowHeight);
         assert.equal(frame.x + frame.width, board.width);

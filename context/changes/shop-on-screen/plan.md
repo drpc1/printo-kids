@@ -64,7 +64,7 @@ Tabela opisuje pion. W poziomie (wariant `play-wide` z `PlayShell`, czyli też t
 
 | Wartość                           | Poziomy 1–2 | Poziomy 3–4 |
 | --------------------------------- | ----------- | ----------- |
-| Szerokość planszy bez marginesu 3 | 440         | 440         |
+| Szerokość planszy bez marginesu 3 | 415         | 415         |
 | Wysokość rzędu                    | 96          | 78          |
 | Pole obrazka, od x = 0            | 72          | 70          |
 | Metka obok, na środku rzędu       | 58 × 28     | 58 × 28     |
@@ -166,8 +166,8 @@ Zdanie w opisie po polsku: „Kartę możesz wydrukować albo stuknąć „Rozwi
 
 - Testy są zielone, w tym zasady gry, wymiary planszy, słowniki i listy kart: `npm test`
 - Lint, zależności, typy i build są zielone: `npm run lint`, `npm run depcruise`, `npx astro check`, `npm run build`
-- E2E gry są zielone na czterech projektach Chromium z wolnym `E2E_PORT`: `npx playwright test shop-on-screen`
-- Regresja jest zielona na czterech projektach Chromium: `npx playwright test shop.spec play-speaker catalog how-it-works phone-layout translated-phone clock-on-screen shadows-on-screen`
+- E2E gry są zielone na czterech projektach Chromium z wolnym `E2E_PORT`: `npx playwright test shop-on-screen.spec shop-on-screen-layout` (samo `shop-on-screen` pasuje też do nazwy folderu worktree i uruchamia wszystkie testy)
+- Regresja jest zielona na czterech projektach Chromium: `npx playwright test shop.spec play-speaker catalog how-it-works phone-layout translated-phone clock-on-screen shadows-on-screen coding-on-screen english-play`
 - Testy wykrywają zepsutą grę: po podmianie `answerOf` na `pileOrder` i po zwężeniu ramki do 48 są czerwone, a po cofnięciu zielone
 
 #### Manual Verification:

@@ -86,6 +86,25 @@ async function expectTagPlaces(page: Page, label: string): Promise<void> {
     .toEqual([wide ? "beside" : "under"]);
 }
 
+/** Both ends of every line stand on the dots of its good and its pile. */
+async function expectLinesOnDots(page: Page, label: string): Promise<void> {
+  const misses = await game(page)
+    .locator("[data-line]")
+    .evaluateAll((lines) =>
+      lines.flatMap((line) => {
+        const good = line.getAttribute("data-line") ?? "";
+        const svg = line.closest("svg");
+        const pile = svg?.querySelector(`[data-dot="good-${good}"]`)?.getAttribute("data-link") ?? "";
+        const from = svg?.querySelector(`[data-dot-mark="good-${good}"]`);
+        const to = svg?.querySelector(`[data-dot-mark="pile-${pile}"]`);
+        const same = (end: string, dot: Element | null | undefined) =>
+          ["x", "y"].every((axis) => dot?.getAttribute(`c${axis}`) === line.getAttribute(`${axis}${end}`));
+        return same("1", from) && same("2", to) ? [] : [good];
+      }),
+    );
+  expect(misses, `${label}: lines off their dots`).toEqual([]);
+}
+
 async function expectFits(page: Page, label: string): Promise<void> {
   const { width, height } = await page.evaluate(() => ({ width: window.innerWidth, height: window.innerHeight }));
   const view = await page.locator("[data-shop-play]").evaluate((element) => ({
@@ -154,6 +173,22 @@ for (const level of LEVELS) {
   }
 }
 
+for (const level of LEVELS) {
+  test(`✓ has room beside the board on a 4:3 tablet held sideways at ${level}`, async ({ page }, testInfo) => {
+    test.skip(testInfo.project.name !== "tablet-768", "checked once, on the tablet");
+    await page.setViewportSize({ width: 1024, height: 768 });
+    await openGame(page, level);
+    await expectFits(page, `${level} on a tablet`);
+    const piles = await Promise.all((await game(page).locator('[data-dot^="pile-"]').all()).map(box));
+    const pilesEnd = Math.max(...piles.map((pile) => pile.x + pile.width));
+    for (const name of ["Sprawdź", "Gumka"]) {
+      const button = await box(game(page).getByRole("button", { name }));
+      expect(button.x - pilesEnd, `${name}: room on the side of the piles`).toBeGreaterThanOrEqual(8);
+      expect(1024 - button.x - button.width, `${name}: room on the side of the edge`).toBeGreaterThanOrEqual(6);
+    }
+  });
+}
+
 test("turning the phone keeps the lines and moves the tags", async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== "phone-360", "checked once, on the 360 px phone");
   await page.setViewportSize({ width: 360, height: 640 });
@@ -161,11 +196,19 @@ test("turning the phone keeps the lines and moves the tags", async ({ page }, te
   await game(page).locator('[data-dot="good-0"]').click();
   await game(page).locator('[data-dot="pile-2"]').click();
   await expectTagPlaces(page, "upright");
+  await expectLinesOnDots(page, "upright");
 
   await page.setViewportSize({ width: 640, height: 360 });
   await expectTagPlaces(page, "sideways");
   await expect(game(page).locator('[data-dot="good-0"]')).toHaveAttribute("data-link", "2");
   await expect(game(page).locator("[data-line]")).toHaveCount(1);
+  await expectLinesOnDots(page, "sideways");
+
+  // The eraser takes the line off with a tap a finger's width beside its middle, in the turned layout too.
+  await game(page).getByRole("button", { name: "Gumka" }).click();
+  const line = await box(game(page).locator('[data-line="0"]'));
+  await page.mouse.click(line.x + line.width / 2 + 12, line.y + line.height / 2);
+  await expect(game(page).locator("[data-line]")).toHaveCount(0);
 });
 
 test("dollar prices stay inside their tags in English", async ({ page }, testInfo) => {
