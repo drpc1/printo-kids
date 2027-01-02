@@ -111,14 +111,33 @@ void describe("cell grid: sides and neighbours", () => {
     }
   });
 
-  void test("the top face of the big cube is above its left and right face", () => {
-    for (const { grid, name } of casesOf("duzyszescian")) {
+  void test("the top face of the cubes is above the left face, which lies left of the right one", () => {
+    for (const { grid, name } of [...casesOf("szesciany"), ...casesOf("duzyszescian")]) {
       const mean = (face: string, axis: "x" | "y"): number => {
         const cells = grid.cells.filter((cell) => cell.face === face);
         return cells.reduce((sum, cell) => sum + cell.centre[axis], 0) / cells.length;
       };
       assert.ok(mean("top", "y") < mean("left", "y") && mean("top", "y") < mean("right", "y"), name);
       assert.ok(mean("left", "x") < mean("top", "x") && mean("top", "x") < mean("right", "x"), name);
+    }
+  });
+
+  void test("a side of the circle with one cell lies on its outer edge, so no passage inside is lost", () => {
+    for (const { grid, name } of casesOf("kolo")) {
+      for (const { cells, line } of grid.sides) {
+        if (cells.length === 1) {
+          assert.ok(line.kind === "arc" && Math.abs(line.radius - 95) < EPSILON, name);
+        }
+      }
+    }
+  });
+
+  void test("the heart narrows to a tip at the bottom", () => {
+    for (const { grid, name } of casesOf("serce")) {
+      const lowest = Math.max(...grid.cells.map((cell) => cell.centre.y));
+      const across = grid.cells.filter((cell) => cell.centre.y > lowest - EPSILON).map((cell) => cell.centre.x);
+      const width = Math.max(...across) - Math.min(...across);
+      assert.ok(width <= 0.35 * (grid.outline.right - grid.outline.left), `${name}: ${width} wide at the bottom`);
     }
   });
 

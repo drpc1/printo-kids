@@ -434,7 +434,7 @@ Nie ma migracji. Zapis bez `shape` czyta się jako Kwadraty. Po wycofaniu zmiany
 
 #### Automated
 
-- [ ] 4.1 `npm run mutate:maze` zawężone do nowych plików kończy się, a każdy ocalały mutant ma decyzję w `reviews/stryker-results.md`
+- [x] 4.1 `npm run mutate:maze` zawężone do nowych plików kończy się, a każdy ocalały mutant ma decyzję w `reviews/stryker-results.md`
 - [ ] 4.2 `npm test`, `npm run lint`, `npm run depcruise`, `npx astro check`, `npm run build` i pełne e2e na projektach Chromium są zielone po poprawkach
 
 #### Manual
@@ -455,4 +455,4 @@ Nie ma migracji. Zapis bez `shape` czyta się jako Kwadraty. Po wycofaniu zmiany
 #### Manual
 
 - [ ] 5.5 Koło i Duży sześcian na Poziomie 3 są odpowiednio trudne
-- [ ] 5.6 Testy mutacyjne zmienionych linii `shaped.ts` i `cell-grid.ts` powtórzone po scaleniu
+- [x] 5.6 Testy mutacyjne zmienionych linii `shaped.ts` i `cell-grid.ts` powtórzone po scaleniu

@@ -47,6 +47,28 @@ void describe("layoutShapedSheet", () => {
     assert.equal(new Set(CARDS.map(nameOf)).size, 26);
   });
 
+  void test("the page is an A4 sheet", () => {
+    for (const card of CARDS) {
+      assert.deepEqual(layoutOf(card, true).page, { width: PAGE_WIDTH, height: PAGE_HEIGHT }, nameOf(card));
+    }
+  });
+
+  void test("without a character the word at the start stands just above the opening", () => {
+    for (const card of CARDS) {
+      const sheet = layoutOf(card, false);
+      assert.ok(sheet.start !== null);
+      const { sides, start } = cellGrid(card.level, card.shape);
+      const opening = Math.min(
+        ...start.sides.flatMap((side) => {
+          const { line, middle } = sides[side];
+          return [line.from, middle, line.to].map((point) => toPage(point, sheet).y);
+        }),
+      );
+      const gap = opening - boxOf(sheet.start).bottom;
+      assert.ok(gap > 0 && gap < 3, `${nameOf(card)}: ${gap}`);
+    }
+  });
+
   void test("the ink of the walls stays inside the 10 mm margins, with a character and without one", () => {
     for (const card of CARDS) {
       for (const characterSelected of [true, false]) {
@@ -209,6 +231,23 @@ void describe("faceCells", () => {
         const alley = cellGrid(card.level, card.shape).alley * sheet.grid.scale;
         // A rhombus of 60° whose sides are the alley apart.
         near(area(left) / left.length, (2 * alley * alley) / Math.sqrt(3), nameOf(card));
+      }
+    }
+  });
+
+  void test("every corner of a shaded face is a corner of the walls", () => {
+    for (const card of CARDS) {
+      const sheet = layoutOf(card, true);
+      const ends = cellGrid(card.level, card.shape).sides.flatMap(({ line }) =>
+        [line.from, line.to].map((point) => toPage(point, sheet)),
+      );
+      for (const face of ["top", "left", "right"] as const) {
+        for (const corner of faceCells(card, sheet, face).flat()) {
+          assert.ok(
+            ends.some((end) => Math.hypot(end.x - corner.x, end.y - corner.y) < 0.01),
+            `${nameOf(card)} ${face}: ${key(corner)}`,
+          );
+        }
       }
     }
   });
