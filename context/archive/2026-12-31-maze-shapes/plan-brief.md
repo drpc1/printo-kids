@@ -1,6 +1,6 @@
 # Kształty na karcie labiryntu: skrót planu
 
-> Pełny plan: `context/changes/maze-shapes/plan.md`
+> Pełny plan: `context/archive/2026-12-31-maze-shapes/plan.md`
 
 ## What & Why
 

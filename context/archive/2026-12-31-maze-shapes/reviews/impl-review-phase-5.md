@@ -2,7 +2,7 @@
 
 # Implementation Review: Kształty na karcie labiryntu
 
-- **Plan**: context/changes/maze-shapes/plan.md
+- **Plan**: context/archive/2026-12-31-maze-shapes/plan.md
 - **Scope**: Phase 5 of 5
 - **Reviewed phases**: 5
 - **Date**: 2027-01-02
