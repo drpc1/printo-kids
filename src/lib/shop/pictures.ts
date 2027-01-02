@@ -8,7 +8,7 @@ import { SHOP_DRAWING_DATA } from "./pictures.data.ts";
 const OWN = new Map<string, ShadowPicture>(
   SHOP_DRAWING_DATA.map(({ id, mask }) => [
     id,
-    { id, label: id, shapes: [], raster: { image: `/drawings/${id}.png`, shadow: `/drawings/${id}-cien.png`, mask } },
+    { id, label: id, shapes: [], raster: { image: `/drawings/${id}.png`, mask } },
   ]),
 );
 

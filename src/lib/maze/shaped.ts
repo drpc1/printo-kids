@@ -23,20 +23,27 @@ export function isShapedMaze(card: Readonly<MazeCard>): card is Readonly<ShapedM
   return "shape" in card;
 }
 
-/** The best of 20 random cards, like `generateMaze`: the one with the most deep branches next to its route. */
+/**
+ * How many random cards are drawn, and how many of them, those with the longest routes, stay in the choice. These
+ * shapes have fewer cells than the squares, and the number of deep branches alone often picks a short route.
+ */
+const LONG_ROUTE_CHOICE = { drawn: 60, longest: 10 };
+/** The honeycomb has routes as long as the squares, so it is chosen like them: every card drawn stays. */
+const HONEYCOMB_CHOICE = { drawn: CANDIDATES_PER_SHEET, longest: CANDIDATES_PER_SHEET };
+
+/** The card with the most deep branches next to its route, out of the drawn cards with the longest routes. */
 export function generateShapedMaze(levelId: LevelId, shape: GridShapeId, random: () => number): ShapedMaze {
   const grid = cellGrid(levelId, shape);
-  let best = shapedCandidate(levelId, shape, random);
-  let bestScore = deepBranches(grid, best);
-  for (let attempt = 1; attempt < CANDIDATES_PER_SHEET; attempt += 1) {
-    const candidate = shapedCandidate(levelId, shape, random);
-    const score = deepBranches(grid, candidate);
-    if (score > bestScore) {
-      best = candidate;
-      bestScore = score;
-    }
+  const { drawn, longest } = shape === "plaster" ? HONEYCOMB_CHOICE : LONG_ROUTE_CHOICE;
+  const candidates = Array.from({ length: drawn }, () => {
+    const card = shapedCandidate(levelId, shape, random);
+    return { card, ...difficultyOf(grid, card) };
+  });
+  if (longest < drawn) {
+    candidates.sort((a, b) => b.routeCells - a.routeCells);
   }
-  return best;
+  return candidates.slice(0, longest).reduce((best, next) => (next.deepBranches > best.deepBranches ? next : best))
+    .card;
 }
 
 /** One random maze of the shape, with its finish drawn from the finishes of the grid. */
@@ -151,8 +158,14 @@ export function shapedReach(maze: Readonly<ShapedMaze>): number {
   return walkFrom(cellGrid(maze.level, maze.shape), new Set(maze.open), maze.entrance).order.length;
 }
 
-/** The branches off the route whose dead-end part is at least `DEEP_BRANCH_CELLS` long. The card must be a tree. */
-function deepBranches(grid: CellGrid, maze: ShapedMaze): number {
+interface Difficulty {
+  routeCells: number;
+  /** The branches off the route whose dead-end part is at least `DEEP_BRANCH_CELLS` long. */
+  deepBranches: number;
+}
+
+/** The card must be a tree. */
+function difficultyOf(grid: CellGrid, maze: ShapedMaze): Difficulty {
   const walk = walkFrom(grid, new Set(maze.open), maze.entrance);
   const route = new Set(routeOf(walk, maze.exit));
   const depth = grid.cells.map(() => 1);
@@ -165,7 +178,7 @@ function deepBranches(grid: CellGrid, maze: ShapedMaze): number {
       deep += 1;
     }
   }
-  return deep;
+  return { routeCells: route.size, deepBranches: deep };
 }
 
 /**

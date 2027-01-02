@@ -87,4 +87,4 @@ Punkt ręczny 1.11 (wydruk makiety) użytkowniczka odłożyła, a 1.12 (zapis w 
 - **Location**: stryker/maze.config.json
 - **Detail**: Zakres `maze` nie obejmuje `shapes.ts`, `cell-grid.ts` i `shaped.ts` ani ich testów.
 - **Fix**: Dodać je w fazie 4, zgodnie z planem.
-- **Decision**: PENDING (faza 4)
+- **Decision**: FIXED (faza 4, `stryker/maze.config.json`; wyniki w `reviews/stryker-results.md`)

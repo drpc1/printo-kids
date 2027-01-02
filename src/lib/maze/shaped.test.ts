@@ -121,6 +121,18 @@ void describe("shaped maze: a generated card", () => {
     }
   });
 
+  void test("the finish in the middle of the circle has one door, whatever cell the carving starts in", () => {
+    for (const level of levelsOf("kolo")) {
+      for (let seed = 0; seed < 5; seed += 1) {
+        const seeded = mulberry32(seed);
+        let draws = 0;
+        // The second number picks the first cell of the carving: the highest one would reach the finish.
+        const card = shapedCandidate(level, "kolo", () => ((draws += 1) === 2 ? 0.999999 : seeded()));
+        assert.equal(doorsOf(card, card.exit).length, 1, `${level} ${seed}`);
+      }
+    }
+  });
+
   void test("isShapedMaze tells it from a maze of squares", () => {
     const point = { row: 0, col: 0 };
     assert.equal(isShapedMaze(generateShapedMaze("lat4", "kolo", mulberry32(1))), true);
@@ -129,23 +141,25 @@ void describe("shaped maze: a generated card", () => {
 });
 
 void describe("shaped maze: difficulty", () => {
-  void test("the route gets longer with every level, and from Poziom 2 it has at least 20 cells (median)", () => {
+  void test("the route gets longer with every level, and is not much shorter than in the squares (median)", () => {
+    // About 65% of the route in the squares of the level, which has 49, 78, 101, 174 and 379 cells.
+    const least: Record<LevelId, number> = { lat3: 0, lat4: 32, lat5: 50, lat6: 65, lat7: 113, nastolatek: 246 };
     for (const shape of SHAPES) {
       const medians = levelsOf(shape).map((level) => {
         const lengths = Array.from(
-          { length: 31 },
+          { length: 15 },
           (_, seed) => shapedRoute(generateShapedMaze(level, shape, mulberry32(1000 + seed))).length,
         );
         return { level, cells: median(lengths) };
       });
       medians.forEach(({ level, cells }, index) => {
         assert.ok(index === 0 || cells > medians[index - 1].cells, `${shape}: ${JSON.stringify(medians)}`);
-        assert.ok(level === "lat3" || cells >= 20, `${shape} ${level}: ${cells}`);
+        assert.ok(cells >= least[level], `${shape} ${level}: ${cells}`);
       });
     }
   });
 
-  void test("the card is the candidate with the most deep branches next to its route", () => {
+  void test("the card has the most deep branches: of 20 in the honeycomb, elsewhere of the 10 longest routes of 60", () => {
     /** The longest way into the part behind `cell`, in cells. */
     const depth = (maze: ShapedMaze, cell: number, from: number): number =>
       1 +
@@ -164,11 +178,19 @@ void describe("shaped maze: difficulty", () => {
     for (const [level, shape] of [
       ["lat3", "plaster"],
       ["lat4", "kolo"],
+      ["lat4", "serce"],
       ["lat4", "szesciany"],
+      ["lat4", "duzyszescian"],
     ] as const) {
       for (let seed = 0; seed < 5; seed += 1) {
         const random = mulberry32(seed);
-        const candidates = Array.from({ length: 20 }, () => shapedCandidate(level, shape, random));
+        const drawn = Array.from({ length: shape === "plaster" ? 20 : 60 }, () =>
+          shapedCandidate(level, shape, random),
+        );
+        const candidates =
+          shape === "plaster"
+            ? drawn
+            : drawn.sort((a, b) => shapedRoute(b).length - shapedRoute(a).length).slice(0, 10);
         const scores = candidates.map(deepBranches);
         const best = candidates[scores.indexOf(Math.max(...scores))];
         assert.deepEqual(generateShapedMaze(level, shape, mulberry32(seed)), best, `${shape} ${level} ${seed}`);

@@ -1068,7 +1068,7 @@ Dodane 2026-11-29 (M-8; framing `context/changes/interactive-cards-sudoku/frame.
 - Na Poziomie 1 lista ma tylko Kwadraty i Plaster miodu, od Poziomu 2 wszystkie sześć (decyzja 2026-12-31).
 - Kształt, którego poziom nie ma, zostaje zapamiętany. Karta i pasek używają wtedy Kwadratów, a po powrocie na wyższy poziom kształt wraca.
 - Każdy kształt ma dokładnie jedną drogę od startu do mety i nie ma pól, do których nie da się dojść.
-- Szerokość alejki zależy od poziomu, a nie od kształtu. Droga w Kole, Sercu, Sześcianach i Dużym sześcianie jest krótsza niż w Kwadratach na tym samym poziomie, więc karta jest łatwiejsza.
+- Szerokość alejki zależy od poziomu, a nie od kształtu. Wyjątkiem jest Koło, które od Poziomu 3 ma węższą alejkę (decyzja 2027-01-01). Droga w Kole, Sercu, Sześcianach i Dużym sześcianie jest zwykle trochę krótsza niż w Kwadratach na tym samym poziomie.
 - Zmiana kształtu przy pokazanej karcie od razu daje nową kartę (US-22).
 - Sześciany i Duży sześcian mają na podglądzie i na wydruku stałe jasne cienie na bocznych ścianach. To część rysunku, a nie kolory: przełącznika nie ma.
 - Profil i ostatnie parametry pamiętają poziom i kształt (US-08). Zapis bez kształtu czyta się jako Kwadraty.
@@ -1404,10 +1404,11 @@ Wynikiem jest karta A4. Labirynt zajmuje większą część strony, zachowuje ma
 | Duży sześcian | romby na trzech widocznych ścianach jednego sześcianu     | górny róg sześcianu, na osi  | jedno z dwóch pól przy dolnym rogu sześcianu                   | 2–6     |
 
 - Dwa pola ze wspólnym bokiem są sąsiadami, a w boku jest ściana albo przejście. W Sześcianach i Dużym sześcianie droga przechodzi też przez krawędź sześcianu.
-- Alejka to średnica koła, które mieści się w polu. Jest taka jak na danym poziomie w Kwadratach, z różnicą do 10%, bo Koło i Duży sześcian mają całkowitą liczbę pierścieni i pól.
+- Alejka to średnica koła, które mieści się w polu. Jest taka jak na danym poziomie w Kwadratach, z różnicą do 10%, bo Koło i Duży sześcian mają całkowitą liczbę pierścieni i pól. Od Poziomu 3 Koło ma o jeden pierścień więcej, więc jego alejka jest węższa niż w Kwadratach, najwyżej o około 20%.
 - Start i meta otwierają wszystkie ukośne boki pola na obrysie, u góry albo u dołu. Meta Koła nie otwiera obrysu.
 - Wcięcie Serca ma co najmniej 36 mm szerokości, żeby zmieścił się w nim znak postaci.
-- Losowanie jest jak w Kwadratach (Poziom 1: krótsza droga i dużo krótkich odnóg, dalej kręta droga; najlepsza z 20 kart), ale bez warunku o środkowej trzeciej kartki, bo w Kole, Sercu i Dużym sześcianie start i meta leżą na osi.
+- Losowanie jest jak w Kwadratach (Poziom 1: krótsza droga i dużo krótkich odnóg, dalej kręta droga), ale bez warunku o środkowej trzeciej kartki, bo w Kole, Sercu i Dużym sześcianie start i meta leżą na osi.
+- Plaster miodu to karta z największą liczbą głębokich odnóg przy drodze z 20 wylosowanych. W Kole, Sercu, Sześcianach i Dużym sześcianie z 60 wylosowanych kart zostaje 10 z najdłuższą drogą, a z nich wygrywa ta z największą liczbą głębokich odnóg.
 - Boczne ściany sześcianów mają stałe jasne cienie, górna jest biała.
 - Karta w innym kształcie niż wybrany nie jest pokazana.
 
@@ -1416,10 +1417,10 @@ Typowa długość drogi w polach (nie jest progiem):
 | Kształt       | Poziom 1 | Poziom 2 | Poziom 3 | Poziom 4 | Poziom 5 | Poziom 6 |
 | ------------- | -------- | -------- | -------- | -------- | -------- | -------- |
 | Plaster miodu | 20       | 55       | 70       | 110      | 190      | 440      |
-| Koło          | –        | 30       | 40       | 55       | 95       | 215      |
-| Serce         | –        | 25       | 40       | 55       | 95       | 250      |
-| Sześciany     | –        | 30       | 40       | 60       | 125      | 280      |
-| Duży sześcian | –        | 35       | 55       | 70       | 120      | 275      |
+| Koło          | –        | 45       | 75       | 100      | 140      | 280      |
+| Serce         | –        | 40       | 60       | 90       | 135      | 275      |
+| Sześciany     | –        | 45       | 55       | 85       | 150      | 330      |
+| Duży sześcian | –        | 60       | 75       | 95       | 150      | 305      |
 
 ### Karta symetrii
 
