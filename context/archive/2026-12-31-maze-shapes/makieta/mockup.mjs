@@ -1,5 +1,5 @@
 /* eslint-disable -- jednorazowa makieta, nie kod produktu */
-// Makieta kształtów labiryntu: node context/changes/maze-shapes/makieta/mockup.mjs
+// Makieta kształtów labiryntu: node context/archive/2026-12-31-maze-shapes/makieta/mockup.mjs
 // Każde pole to lista boków; dwa pola z tym samym środkiem boku są sąsiadami. Dzięki temu kwadraty, sześciokąty,
 // trójkąty, romby (sześciany) i pierścienie losuje jeden i ten sam algorytm.
 import { dirname, resolve } from "node:path";

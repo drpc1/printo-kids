@@ -277,7 +277,7 @@ Karty są sprawdzone na papierze i z dzieckiem, testy przeszły próbę mutacyjn
 
 #### 1. Testy mutacyjne
 
-**File**: `stryker/maze.config.json`, `context/changes/maze-shapes/reviews/stryker-results.md`
+**File**: `stryker/maze.config.json`, `context/archive/2026-12-31-maze-shapes/reviews/stryker-results.md`
 
 **Intent**: Sprawdzić, czy testy łapią błędy w regułach nowych kształtów. Asercję dodać tylko tam, gdzie mutant oznacza błąd widoczny dla rodzica albo dziecka.
 
@@ -285,7 +285,7 @@ Karty są sprawdzone na papierze i z dzieckiem, testy przeszły próbę mutacyjn
 
 #### 2. Wynik prób i dokumenty
 
-**File**: `context/changes/maze-shapes/change.md`, `context/foundation/prd.md`, `context/foundation/test-plan.md`, `AGENTS.md`
+**File**: `context/archive/2026-12-31-maze-shapes/change.md`, `context/foundation/prd.md`, `context/foundation/test-plan.md`, `AGENTS.md`
 
 **Intent**: Zapisać wynik prób, wprowadzić poprawki z wydruku i dopisać miejsce wyników mutacji.
 
@@ -368,7 +368,7 @@ Nie ma migracji. Zapis bez `shape` czyta się jako Kwadraty. Po wycofaniu zmiany
 
 ## References
 
-- Makieta i pomiary: `context/changes/maze-shapes/makieta/mockup.mjs`
+- Makieta i pomiary: `context/archive/2026-12-31-maze-shapes/makieta/mockup.mjs`
 - Podglądy: `makieta/podglad-szesciany.png`, `makieta/podglad-obrysy.png`, `makieta/podglad-pola.png`, `makieta/podglad-poziomy.png`
 - Wzór wyboru na pasku: `src/components/ClockModeChoice.tsx`
 - Wcześniejsza zmiana trudności labiryntu: `context/archive/2026-10-30-gh114-maze-too-easy/`
