@@ -1,7 +1,7 @@
 // Cuts the single coin and note pictures of the "Kto ma więcej" card out of the author's mockup sheets
 // (`context/ideas/waluty/makieta-eur.jpg`, `makieta-usd.jpg`, `makieta-gbp.jpg`) into transparent, 256-colour PNGs in `public/money/`.
 //
-// Needs `sharp`, which is not a dependency of the project: `npm i --no-save sharp`, then `node scripts/money-cut-images.mjs`.
+// Run: `node scripts/money-cut-images.mjs`.
 //
 // Method: the sheets are JPGs on a beige background, every piece inside a white sticker margin and a dashed cut line.
 // Light pixels, plus the small dark specks of the dashes, are flooded from the border; what the flood does not reach is

@@ -1875,7 +1875,7 @@ Aplikacja zawsze tworzy kartę, w której do każdej dziury pasuje dokładnie je
 
 Na średnim i trudnym może też zniknąć część z listy łatwego.
 
-Obrazki to kolorowe rysunki rastrowe z katalogu rysunków (`src/lib/drawings/`), bez rodzin z kreskówkowymi buzkami i pozami i bez rysunków z widoczną wadą wycięcia. Rysunek pominięty na tej karcie zostaje na innych. Karta drukuje się zawsze w kolorze, jak „Cienie”.
+Obrazki to kolorowe rysunki rastrowe z katalogu rysunków (`src/lib/drawings/`), bez rodzin z kreskówkowymi buzkami i pozami, bez rodzin, które stylem odstają od reszty (decyzja 2027-01-02, GitHub 818), i bez rysunków z widoczną wadą wycięcia. Rysunek pominięty na tej karcie zostaje na innych. Karta drukuje się zawsze w kolorze, jak „Cienie”.
 
 Reguły, które generator sprawdza:
 

@@ -1,9 +1,9 @@
 ---
 change_id: missing-piece
 title: Karta „Brakujący element” (S-81)
-status: implementing
+status: impl_reviewed
 created: 2026-12-31
-updated: 2027-01-01
+updated: 2027-01-02
 issue: 818
 archived_at: null
 ---
@@ -75,3 +75,25 @@ Użytkowniczka zaakceptowała całość („Akceptuję całość”):
 - Zasady w PRD, `prd-index.md`, glosariuszu i roadmapie, razem z rzeczami rozstrzygniętymi w sesji 1b.
 - `wyciecia-2.png`: rysunki 1–9 pomijane na tej karcie, 10–18 zostają.
 - Krok 1.9 jest zamknięty jako bezprzedmiotowy: żaden poziom nie ma kawałków z rodziny.
+
+### Sesja 6 (faza 2), 2027-01-01: pomiary
+
+- Miary w `src/lib/missing-piece/measure.ts` dają to samo co `miary.mts`: 0 rozbieżności na 143 520 parach z 460 rysunków. Dziury: 110 / 1868 / 3792, jak w fazie 1.
+- Tabela ma 86 KB, po kompresji 22 KB.
+- Rodzina `zwierzeta-swiata` (9 rysunków, doszła do katalogu po przeglądzie) nie jest na karcie: lista rodzin jest jawna. Wejdzie, gdy ktoś obejrzy jej wycięcia.
+- Podgląd: `podglad.mts` (`karty`, `progi 1.25 1.5 2 2.5`); pliki nie są w repozytorium.
+- Na 12 kartach z generatora (36 zagadek, każda w kolorze i w szarości) sesja nie znalazła zagadki z dwiema odpowiedziami. Przy samym progu brzegu znalazła błędne kawałki, które wyglądają na pasujące, m.in. `wianki-2` i `ryby-tropikalne-3` (trudny), `wianki-6` (średni), `wieze-8` (łatwy).
+- Koszt podniesienia obu progów brzegu (0,06 i 0,03), w dziurach łatwy / średni / trudny: ×1,5: 107 / 1823 / 3716; ×2: 100 / 1726 / 3584; ×2,5: 92 / 1567 / 3379. Karta ma dziś parę poniżej 1,5 progu w 30% / 26% / 40% przypadków, a poniżej 2 progów w 58% / 58% / 74%; większość takich par i tak widocznie nie pasuje.
+- Przy ×1,5 zostają wątpliwe `lokomotywy-5` (średni) i `kosciol-2` (trudny), przy ×2 `ser-2`, `pizza-2` i `pojazdy-specjalne-8` (trudny).
+- **Decyzja użytkowniczki: oba progi brzegu ×1,5**, czyli 0,09 i 0,045. Dziury: 107 / 1823 / 3716. Z listy części wypadły `buty-9` (pompony), `narzedzia-9` (rączka) i `zwierzeta-farma-2-9` (głowa), bo nie mają już trzech dobrych błędnych kawałków; te rysunki zostają na średnim i trudnym.
+- Po zmianie progu: 12 nowych kart z generatora (36 zagadek) bez zagadki z dwiema odpowiedziami. Przejrzana najbliższa progowi para z każdego rysunku, który ma parę poniżej 1,34 progu (łatwy 26, średni 197, trudny 395 rysunków), ok. 50 z nich w powiększeniu.
+- **Decyzja użytkowniczki (2027-01-02, po arkuszu ośmiu wątpliwych rysunków): siedem pominiętych na tej karcie**: `wianki-5`, `auta-12`, `pojazdy-specjalne-1`, `pagoda-2`, `szyszka-2`, `blok-2` i `lawenda-2`. Błędny kawałek przedłuża w nich powtarzalny wzór albo dokłada pasujące koło. Na innych kartach zostają.
+- **`lokomotywy-5` zostaje z jej decyzji**, mimo że na średnim poziomie błędny kawałek z dodatkowym kołem może wyglądać na pasujący. Generator nie ma dla niej wyjątku.
+- Po pominięciu: 453 rysunki, dziury 106 / 1782 / 3652, rodziny 49 / 65 / 68. Z listy części wypadły drzwi bloku. Na średnim nie ma już rodziny `auta`, bo `auta-12` było jej jedynym rysunkiem z dziurą; na trudnym auta zostają.
+- `kosciol-2`, `ser-2`, `pizza-2` i `pojazdy-specjalne-8` w powiększeniu widocznie nie pasują, więc zostają.
+- **Ocena użytkowniczki po obejrzeniu podglądu kart (2027-01-02, krok 2.5)**: „zagadki da sie rozwiazać bez problemu. Martwi mnie jednak rozjazd stylów obrazków”.
+- **Decyzja użytkowniczki (2027-01-02): „pomin 18”**, czyli 18 rodzin o innym stylu nie wchodzi na tę kartę. Płaskie: `dinozaury`, `lodki`, `konewki`, `drzewa`, `pojazdy-specjalne`, `psy`, `sport`, `szkola`, `meble`. Z grubą czarną kreską: `chrzaszcze`, `korony`, `kapelusze`, `owoce-lata`, `letnie-rzeczy`, `lato-plaza`, `instrumenty`, `ryby-tropikalne`, `rakiety`. `lokomotywy` zostają. Na innych kartach rodziny zostają; tu mogą wrócić z nowymi rysunkami w stylu docelowym, po obejrzeniu wycięć.
+- Po tej zmianie: 306 rysunków z 53 rodzin, dziury 74 / 1110 / 2410, rodziny 34 / 47 / 50. Z listy części wypadły 32 pozycje z tych rodzin. Minimum z fazy 1 (60 dziur z 20 rodzin na łatwym) jest spełnione.
+- Przegląd po tej zmianie: 12 nowych kart bez zagadki z dwiema odpowiedziami. Na stronach progów, poza przyjętą `lokomotywy-5`, na pasujące wyglądają jeszcze `plaza-5` (trudny, dziura 2/3, kawałek 4/3) i `wieze-7` (trudny, dziura 3/2, kawałek 3/3). **Decyzja użytkowniczki (2027-01-02, krok 2.7)**: „jak dla mnie nic nie jest mylace”. Oba rysunki zostają, tak jak `lokomotywy-5`; generator nie ma dla nich wyjątku.
+- **Ocena użytkowniczki nowych kart, także pod względem stylu (2027-01-02, krok 2.5)**: „Są w porządku”. Niczego więcej nie pomijamy.
+- Styl, który według sesji nadal trochę odstaje (zostaje na karcie): płaskie z ciemną kreską `auta`, `wieze`, `morskie-wydluzone`, `parasole` i w mniejszym stopniu `motyle`, `czajniki`; kreskówkowe buzie `ogrod-8`, `plac-zabaw-7`, `wiosna-polska-3`, `wiosna-polska-5`.
