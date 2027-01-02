@@ -17,3 +17,7 @@ Makieta: `makieta/mockup.mjs` (karty i pomiary) oraz podglądy `makieta/podglad-
 Decyzje: `plan-brief.md`, tabela „Key Decisions Made”.
 
 Zmiana jest poza kamieniem M-9 i nie ma pozycji w roadmapie ani issue na GitHubie.
+
+### Próby odłożone, 2027-01-02
+
+Użytkowniczka zamknęła zmianę bez prób ręcznych i zrobi je później. Trudność Koła i Dużego sześcianu na Poziomie 3 oceniła „na oko” jako dobrą; sprawdzi ją z większą grupą dzieci. Pytania z prób są w PRD, Open Questions 36. W planie zostają nieodhaczone punkty ręczne: 1.11, 1.12, 2.6, 2.7, 3.9, 3.10, 4.3, 4.4, 4.5 i 5.5.

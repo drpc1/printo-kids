@@ -52,4 +52,4 @@ Przegląd zrobiła ta sama sesja, która pisała zmianę, bez subagentów. Punkt
 - **Location**: context/changes/maze-shapes/plan.md
 - **Detail**: `npm test`, lint, depcruise, `astro check` i build są zielone lokalnie. Pełne e2e nie szło, bo kod produktu się nie zmienił.
 - **Fix**: Odhaczyć 4.2 po zielonym jobie `e2e` w PR.
-- **Decision**: PENDING (CI)
+- **Decision**: FIXED (joby `ci`, `smoke` i `e2e` w PR 846 były zielone)
