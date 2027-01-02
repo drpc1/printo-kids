@@ -54,7 +54,7 @@ Sprawdzenie: `npm test`, `npm run lint`, `npm run depcruise`, `npx astro check`,
 
 Karta labiryntu staje się sumą dwóch typów: dzisiejszego `Maze` i nowego `ShapedMaze`. Nowy typ ma pole `shape`, po którym się je rozróżnia. `ShapedMaze` nie przechowuje geometrii: zapisuje kształt, poziom, numery otwartych boków oraz pola startu i mety. Geometria wynika z `cellGrid(level, shape)`, funkcji czystej z pamięcią podręczną. Dzięki temu karta jest mała, a kontrola porównuje ją z siatką, której generator nie może zepsuć.
 
-Szerokość alejki poziomu to 190 mm podzielone przez liczbę jego kolumn. W nowych kształtach jest to średnica koła wpisanego w pole. Koło i Duży sześcian biorą najbliższą całkowitą liczbę pierścieni albo pól, więc ich alejka różni się od poziomu najwyżej o 10%.
+Szerokość alejki poziomu to 190 mm podzielone przez liczbę jego kolumn. W nowych kształtach jest to średnica koła wpisanego w pole. Koło i Duży sześcian biorą najbliższą całkowitą liczbę pierścieni albo pól, więc ich alejka różni się od poziomu najwyżej o 10%. Wyjątek od Fazy 5: Koło od Poziomu 3 ma jeden pierścień więcej.
 
 Koło, Serce, Sześciany i Duży sześcian są od Poziomu 2. Na Poziomie 1 pasek pokazuje Kwadraty i Plaster miodu. Zapamiętany kształt spoza listy zostaje w ustawieniach, a karta i pasek używają wtedy Kwadratów. Tę regułę zna jedna funkcja, `effectiveMazeShape(level, shape)`, używana przez silnik, `contentKey`, pasek i podsumowanie profilu.
 
@@ -306,6 +306,37 @@ Karty są sprawdzone na papierze i z dzieckiem, testy przeszły próbę mutacyjn
 
 ---
 
+## Phase 5: Trudniejsze kształty
+
+### Overview
+
+Dopisana 2027-01-01, po obejrzeniu kart na stronie: „koło poziom 3 jest zdecydowanie zbyt łatwy, duży sześcian chyba też”. Zmiana wprowadza się niezależnie od Fazy 4, a testy mutacyjne zmienionych miejsc trzeba powtórzyć po jej scaleniu.
+
+Na Poziomie 3 droga miała zwykle 34 pola w Kole, 54 w Dużym sześcianie, 39 w Sercu i 36 w Sześcianach, a w Kwadratach 78. Wybór karty patrzył tylko na liczbę głębokich odnóg, więc często wygrywała krótka droga.
+
+### Changes Required:
+
+- `src/lib/maze/shaped.ts`: w Kole, Sercu i obu sześcianach 60 kandydatów, z nich 10 z najdłuższą drogą, a z tych ten z największą liczbą głębokich odnóg. Plaster miodu bez zmian, bo jego droga jest jak w Kwadratach.
+- `src/lib/maze/cell-grid.ts`: Koło od Poziomu 3 ma jeden pierścień więcej. Alejka na Poziomie 3 ma 11,9 mm zamiast 13,6 mm.
+
+Mediana drogi po zmianie (pola, 80 kart, Poziomy 2–6):
+
+| Kształt       | Poziom 2 | Poziom 3 | Poziom 4 | Poziom 5 | Poziom 6 |
+| ------------- | -------- | -------- | -------- | -------- | -------- |
+| Kwadraty      | 49       | 78       | 101      | 174      | 379      |
+| Koło          | 45       | 75       | 99       | 138      | 282      |
+| Serce         | 42       | 61       | 88       | 135      | 277      |
+| Sześciany     | 46       | 57       | 83       | 150      | 332      |
+| Duży sześcian | 58       | 76       | 96       | 150      | 304      |
+
+Odrzucone: karta z najdłuższą drogą bez warunku o odnogach, bo zostają w niej tylko dwie lub trzy głębokie odnogi; węższa alejka w Dużym sześcianie, bo sam dobór zrównuje go z Kwadratami.
+
+### Success Criteria:
+
+Lista jest w `## Progress`, Phase 5. Porównanie na Poziomie 3: `makieta/trudnosc-poziom-3.png` (wariant B w Dużym sześcianie odrzucony).
+
+---
+
 ## Testing Strategy
 
 ### Unit Tests:
@@ -411,3 +442,17 @@ Nie ma migracji. Zapis bez `shape` czyta się jako Kwadraty. Po wycofaniu zmiany
 - [ ] 4.3 Wydruk ze strony: każdy kształt na Poziomach 2, 3 i 6 to jedna strona A4 z marginesem 10 mm i czytelnymi ścianami, także na drukarce czarno-białej
 - [ ] 4.4 Druk z telefonu (Safari, Chrome i Brave na iOS) daje jedną stronę dla Koła i Dużego sześcianu
 - [ ] 4.5 Dziecko rozwiązuje kartę w co najmniej dwóch nowych kształtach i rozumie, gdzie jest start i meta, a w sześcianach, że droga przechodzi przez krawędź
+
+### Phase 5: Trudniejsze kształty
+
+#### Automated
+
+- [x] 5.1 Testy trudności: mediana drogi w każdym nowym kształcie od Poziomu 2 to co najmniej około 65% drogi w Kwadratach i rośnie z poziomem — 049412bd
+- [x] 5.2 Test doboru: w Plastrze miodu najlepsza z 20 kart, w pozostałych kształtach najlepsza z 10 kart o najdłuższej drodze z 60 — 049412bd
+- [x] 5.3 Testy alejki: Koło od Poziomu 3 ma o jeden pierścień więcej i alejkę węższą najwyżej o około 20%, reszta różni się najwyżej o 10% — 049412bd
+- [x] 5.4 `npm test`, `npm run lint`, `npm run depcruise`, `npx astro check`, `npm run build` i e2e kształtów labiryntu są zielone — 049412bd
+
+#### Manual
+
+- [ ] 5.5 Koło i Duży sześcian na Poziomie 3 są odpowiednio trudne
+- [ ] 5.6 Testy mutacyjne zmienionych linii `shaped.ts` i `cell-grid.ts` powtórzone po scaleniu
