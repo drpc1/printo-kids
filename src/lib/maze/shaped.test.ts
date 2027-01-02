@@ -121,6 +121,18 @@ void describe("shaped maze: a generated card", () => {
     }
   });
 
+  void test("the finish in the middle of the circle has one door, whatever cell the carving starts in", () => {
+    for (const level of levelsOf("kolo")) {
+      for (let seed = 0; seed < 5; seed += 1) {
+        const seeded = mulberry32(seed);
+        let draws = 0;
+        // The second number picks the first cell of the carving: the highest one would reach the finish.
+        const card = shapedCandidate(level, "kolo", () => ((draws += 1) === 2 ? 0.999999 : seeded()));
+        assert.equal(doorsOf(card, card.exit).length, 1, `${level} ${seed}`);
+      }
+    }
+  });
+
   void test("isShapedMaze tells it from a maze of squares", () => {
     const point = { row: 0, col: 0 };
     assert.equal(isShapedMaze(generateShapedMaze("lat4", "kolo", mulberry32(1))), true);
